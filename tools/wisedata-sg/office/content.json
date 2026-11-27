@@ -1,0 +1,1314 @@
+{
+ "products": {
+  "agents": {
+   "kind": "product",
+   "label": "Wise Agents",
+   "h1": "Agents that ask first.",
+   "lede": "Brief an agent like a colleague. It plans the work, does it from your encrypted files, and a reviewer checks it. Payments, new recipients and deletions outside the vault wait for you.",
+   "fig": "Metatron’s cube · thirteen nodes, every one joined to every other",
+   "points": [
+    {
+     "t": "Brief in. Work out.",
+     "d": "A task becomes a plan of up to six steps, worked two at a time by the agents best suited to it. A reviewer scores the result; below 85 out of 100, the work is redone before you see it.",
+     "spec": ""
+    },
+    {
+     "t": "You hold the brake",
+     "d": "Paying, sending to a new recipient, signing in and deleting outside the vault stop for approval every time. Money is never on autopilot, and one Stop key halts every agent at once.",
+     "spec": ""
+    },
+    {
+     "t": "Research and routines",
+     "d": "Agents research the web for a task, up to three searches a step, and keep what they learn as company knowledge you can correct. Routines repeat as often as hourly on your company node.",
+     "spec": ""
+    }
+   ],
+   "steps": [
+    "Describe the company: who you are, what you do, who your clients are.",
+    "Choose the model that answers: on the device, on your server, or your own API key.",
+    "Hire the first agent and give it a task."
+   ],
+   "note": "Routines that run while everyone is away need your company node; without it, work runs when someone starts it. AI runs on your devices, your node or your own API key; network AI is not part of the membership.",
+   "cmp_title": "Agents, compared.",
+   "cmp_sub": "The big assistants run in their maker’s cloud. Wise Office runs where you say.",
+   "cmp": [
+    [
+     "",
+     "Wise Office",
+     "Microsoft 365 Copilot",
+     "ChatGPT Business"
+    ],
+    [
+     "Where the AI runs",
+     "Your device, your server, or a provider with your own key",
+     "Microsoft’s cloud",
+     "OpenAI’s cloud"
+    ],
+    [
+     "Who holds the keys to your files",
+     "You. Files are encrypted on your devices",
+     "Microsoft: service-side encryption at rest and in transit",
+     "OpenAI: AES-256 encryption at rest"
+    ],
+    [
+     "Trained on your data",
+     "Not by us. With your own key, that provider’s terms apply",
+     "No",
+     "No, by default"
+    ],
+    [
+     "Payments, new recipients, deletions outside the vault",
+     "Always wait for a person. No setting turns this off for money",
+     "Not stated on the page we read",
+     "Not stated on the page we read"
+    ],
+    [
+     "Price",
+     "US$369 a year for one person (Solo); US$369 a month for the whole company",
+     "US$21 list price, added to a Microsoft 365 plan",
+     "US$20"
+    ]
+   ],
+   "cmp_note": "Rivals’ facts are from their own pages, read on 22 November 2026; their prices are US dollars per person a month, as listed for yearly billing; Wise Office is US$369 a year for one person (Solo) or US$369 a month for the whole company. “Not compared here” means we make no claim about it. Sources: Microsoft: data, privacy and security for Microsoft 365 Copilot, Microsoft 365 Copilot Business: pricing, OpenAI: business data privacy, security and compliance, OpenAI: business pricing.",
+   "cmp_sources": [
+    [
+     "Microsoft: data, privacy and security for Microsoft 365 Copilot",
+     "https://learn.microsoft.com/en-us/copilot/plan/microsoft-365-copilot-privacy"
+    ],
+    [
+     "Microsoft 365 Copilot Business: pricing",
+     "https://www.microsoft.com/en-us/copilot/pricing/business"
+    ],
+    [
+     "OpenAI: business data privacy, security and compliance",
+     "https://openai.com/business-data/"
+    ],
+    [
+     "OpenAI: business pricing",
+     "https://openai.com/business/pricing"
+    ]
+   ],
+   "faq": [
+    {
+     "q": "What can an agent do without asking?",
+     "a": "Read what you allowed, research, draft and prepare. Payments, messages to new recipients, sign-ins and deletions outside the vault always wait for a person’s yes, and an “always allow” never covers money."
+    },
+    {
+     "q": "Which model does the work?",
+     "a": "The one you set: a private model on the device, a model on your own server, or a provider with your own API key. Each answer records which one it was."
+    },
+    {
+     "q": "Is anything we give the agents used to train a model?",
+     "a": "Not by us. On the device or your own server nothing leaves; with your own API key, the provider’s own terms apply, and the log in your vault shows what was sent."
+    }
+   ],
+   "slug": "agents"
+  },
+  "terminal": {
+   "kind": "product",
+   "label": "Wise Terminal",
+   "h1": "Your office, at a prompt.",
+   "lede": "Type or speak. Ask your own files, give the office a task, set a reminder or send a note to a colleague, all from one private line that answers on the model you choose.",
+   "fig": "Seed of life · every answer grown from one line",
+   "points": [
+    {
+     "t": "Commands, not menus",
+     "d": "/office hands a task to your agents, /find searches your threads, notes and files, /note keeps a thought, /send reaches a colleague by their Wise ID, and /remind and /schedule run from your company node.",
+     "spec": ""
+    },
+    {
+     "t": "Speak to it",
+     "d": "Hold to talk, or keep a hands-free conversation going, and hear the answers read back. Record a voice or video note straight into the thread.",
+     "spec": ""
+    },
+    {
+     "t": "Answers from your files",
+     "d": "It answers from what you saved and names the model that answered: a private model on your device, your server or your own key. Its memory is indexed on your device and sealed in your vault.",
+     "spec": ""
+    }
+   ],
+   "steps": [
+    "Open the Terminal.",
+    "Ask a question, or type / to see its commands.",
+    "Pick who answers: your device, your server or your own key."
+   ],
+   "note": "The on-device model needs a browser with WebGPU. Until it is downloaded, network AI answers only if you turn it on, and its operator reads each request to answer it. Reminders and scheduled sends need a company node.",
+   "cmp_title": "Private AI, compared.",
+   "cmp_sub": "A private chat is good. A private chat that runs on your own machine is better.",
+   "cmp": [
+    [
+     "",
+     "Wise Office",
+     "ChatGPT Business",
+     "Proton Lumo"
+    ],
+    [
+     "Where the model runs",
+     "On your device, your server, or with your own key",
+     "OpenAI’s cloud",
+     "Servers Proton controls"
+    ],
+    [
+     "Who can read your chats",
+     "No one, on your device or server",
+     "Encrypted at rest (AES-256) in OpenAI’s cloud",
+     "Zero-access encrypted history: not even Proton"
+    ],
+    [
+     "Trained on your chats",
+     "Not by us. With your own key, that provider’s terms apply",
+     "No, by default",
+     "No"
+    ],
+    [
+     "Answers from your company files",
+     "Yes, from your encrypted vault",
+     "Not compared here",
+     "Not compared here"
+    ],
+    [
+     "Before the first answer",
+     "A 560 MB model download, in a browser with WebGPU",
+     "Nothing: it runs in OpenAI’s cloud",
+     "Nothing: it runs on Proton’s servers"
+    ]
+   ],
+   "cmp_note": "Rivals’ facts are from their own pages, read on 22 November 2026; their prices are US dollars per person a month, as listed for yearly billing; Wise Office is US$369 a year for one person (Solo) or US$369 a month for the whole company. “Not compared here” means we make no claim about it. Sources: OpenAI: business data privacy, security and compliance, Proton: Lumo for Business, Proton: Lumo privacy policy.",
+   "cmp_sources": [
+    [
+     "OpenAI: business data privacy, security and compliance",
+     "https://openai.com/business-data/"
+    ],
+    [
+     "Proton: Lumo for Business",
+     "https://proton.me/business/lumo"
+    ],
+    [
+     "Proton: Lumo privacy policy",
+     "https://proton.me/support/lumo-privacy"
+    ]
+   ],
+   "faq": [
+    {
+     "q": "What can I type?",
+     "a": "A plain question, or a command: /office, /find, /note, /goal, /project, /remind, /schedule, /send, /contact and /help. Type / and the Terminal lists them."
+    },
+    {
+     "q": "Is this a ChatGPT alternative that keeps data private?",
+     "a": "For confidential work, yes: with the on-device model or your own server, prompts and answers never leave your hardware. With your own API key, the request goes to that provider under its terms."
+    },
+    {
+     "q": "Does it read all our files?",
+     "a": "Only what you allow. Each use of your data by AI outside the device is written to a log in your vault that you can read."
+    },
+    {
+     "q": "Can our own AI tools use it?",
+     "a": "Yes, if they speak MCP, the open protocol: your company node serves them your memory, within the limits you set."
+    }
+   ],
+   "slug": "terminal"
+  },
+  "drive": {
+   "kind": "product",
+   "label": "Wise Drive",
+   "h1": "Files no server can read.",
+   "lede": "Contracts, statements and board papers are encrypted on the device that adds them. We store sealed blocks and never the key, so a breach of our storage exposes nothing readable.",
+   "fig": "Cube in the hexagon · a block sealed inside a block",
+   "points": [
+    {
+     "t": "Sealed before upload",
+     "d": "Every file is cut into blocks and sealed with AES-256-GCM on the device. Only someone holding your keys can put them back together.",
+     "spec": ""
+    },
+    {
+     "t": "Links on your terms",
+     "d": "Share a file for an hour, a day, a week, a month or until you turn the link off. Turning it off stops new opens; what someone already opened stays with them.",
+     "spec": ""
+    },
+    {
+     "t": "Fast at any size",
+     "d": "Ten thousand files list in 8 milliseconds in our tests.",
+     "spec": ""
+    }
+   ],
+   "steps": [
+    "Sign in with a passkey. No email, no password.",
+    "Drop in your folders. They are sealed as they arrive.",
+    "Share with a link that expires, or with a colleague’s Wise ID."
+   ],
+   "note": "Keep a second copy of anything you cannot lose: on another device, your company node or your network space.",
+   "cmp_title": "Drive, compared.",
+   "cmp_sub": "On most business drives, encryption with your own keys is an upgrade. Here it is the default.",
+   "cmp": [
+    [
+     "",
+     "Wise Office",
+     "Google Drive (Business Standard)",
+     "Dropbox (Standard)",
+     "Tresorit (Business)"
+    ],
+    [
+     "Encrypted with keys only you hold",
+     "Always",
+     "Client-side encryption only on Enterprise Plus, Frontline Plus, Education Standard and Education Plus",
+     "End-to-end encryption listed on Advanced (US$24, 3 people or more), not on Standard",
+     "Yes: “not even Tresorit can see your data”"
+    ],
+    [
+     "AI agents that work on your files",
+     "Yes, on the model you choose",
+     "Gemini, in Google’s cloud",
+     "“Integrate with leading AI tools”",
+     "None listed"
+    ],
+    [
+     "Price",
+     "US$369 a year for one person (Solo); US$369 a month for the whole company",
+     "US$14",
+     "US$15",
+     "US$23.20, at least 3 people"
+    ],
+    [
+     "Desktop sync app",
+     "Not yet: browser and phone app",
+     "Yes",
+     "Yes",
+     "Yes: “Sync Across Devices”"
+    ]
+   ],
+   "cmp_note": "Rivals’ facts are from their own pages, read on 22 November 2026; their prices are US dollars per person a month, as listed for yearly billing; Wise Office is US$369 a year for one person (Solo) or US$369 a month for the whole company. “Not compared here” means we make no claim about it. Sources: Google Workspace: pricing, Google Workspace: about client-side encryption, Dropbox: business plans, Tresorit: business pricing.",
+   "cmp_sources": [
+    [
+     "Google Workspace: pricing",
+     "https://workspace.google.com/pricing"
+    ],
+    [
+     "Google Workspace: about client-side encryption",
+     "https://knowledge.workspace.google.com/admin/security/about-client-side-encryption"
+    ],
+    [
+     "Dropbox: business plans",
+     "https://www.dropbox.com/business/plans-comparison"
+    ],
+    [
+     "Tresorit: business pricing",
+     "https://tresorit.com/pricing/business"
+    ]
+   ],
+   "faq": [
+    {
+     "q": "Can Wise Data read our files?",
+     "a": "No. Files are encrypted on your devices and the keys never reach us. Our servers can see the size and time of a block, never its contents."
+    },
+    {
+     "q": "What happens if a laptop is lost?",
+     "a": "A new device needs the person’s 24 recovery words, or a link from another device they are signed in on; a passkey unlocks only a device that already holds the vault. The files then sync back from their other devices or your network space."
+    },
+    {
+     "q": "Do we need special software?",
+     "a": "No. Drive works in the browser and as an installable app on phones."
+    }
+   ],
+   "slug": "drive"
+  },
+  "docs": {
+   "kind": "product",
+   "label": "Wise Docs",
+   "h1": "Word. Excel. PDF. Sealed.",
+   "lede": "Open a .docx or .xlsx and edit it in place, with version history. Mark up and redact PDFs. Every page is sealed on your device.",
+   "fig": "Golden rectangle · each square holds the next",
+   "points": [
+    {
+     "t": "Documents and sheets",
+     "d": "Edit Word documents in place, and spreadsheets up to 20,000 rows and 200 columns with about 120 functions. Only the cells you change are written back to the original file.",
+     "spec": ""
+    },
+    {
+     "t": "PDFs, properly redacted",
+     "d": "Add text, highlights, signatures and dates, fill a PDF’s own forms, and redact so that what sits under the black box is gone from the file, not just covered.",
+     "spec": ""
+    },
+    {
+     "t": "Notes for every project",
+     "d": "Pages with / blocks and Markdown, templates, dictation, and imports from Notion, Markdown or HTML.",
+     "spec": ""
+    }
+   ],
+   "steps": [
+    "Drop in a .docx, .xlsx or PDF, or start a page.",
+    "Edit. It saves as you work, with every version kept.",
+    "Share for reading, or edit together in a team space (beta)."
+   ],
+   "note": "Presentations open for viewing; editing them is coming. Notes have no comments yet.",
+   "cmp_title": "Docs, compared.",
+   "cmp_sub": "The big editors do more. Here, only you hold the keys.",
+   "cmp": [
+    [
+     "",
+     "Wise Office",
+     "Google Docs and Sheets",
+     "Microsoft 365"
+    ],
+    [
+     "Encrypted with keys only you hold",
+     "Always",
+     "Client-side encryption only on Enterprise Plus, Frontline Plus, Education Standard and Education Plus",
+     "Service-side encryption at rest and in transit"
+    ],
+    [
+     "Several people editing at once",
+     "In beta, in a team space",
+     "Yes",
+     "Yes"
+    ],
+    [
+     "Presentations",
+     "View only",
+     "Yes",
+     "Yes"
+    ],
+    [
+     "Price",
+     "US$369 a year for one person (Solo); US$369 a month for the whole company",
+     "US$14 (Business Standard)",
+     "US$7 (Business Basic)"
+    ]
+   ],
+   "cmp_note": "Rivals’ facts are from their own pages, read on 22 November 2026; their prices are US dollars per person a month, as listed for yearly billing; Wise Office is US$369 a year for one person (Solo) or US$369 a month for the whole company. “Not compared here” means we make no claim about it. Sources: Google Workspace: pricing, Google Workspace: about client-side encryption, Microsoft: data, privacy and security for Microsoft 365 Copilot, Microsoft 365: business plans and pricing.",
+   "cmp_sources": [
+    [
+     "Google Workspace: pricing",
+     "https://workspace.google.com/pricing"
+    ],
+    [
+     "Google Workspace: about client-side encryption",
+     "https://knowledge.workspace.google.com/admin/security/about-client-side-encryption"
+    ],
+    [
+     "Microsoft: data, privacy and security for Microsoft 365 Copilot",
+     "https://learn.microsoft.com/en-us/copilot/plan/microsoft-365-copilot-privacy"
+    ],
+    [
+     "Microsoft 365: business plans and pricing",
+     "https://www.microsoft.com/en-us/microsoft-365/business/microsoft-365-plans-and-pricing"
+    ]
+   ],
+   "faq": [
+    {
+     "q": "Will our Word and Excel files survive editing?",
+     "a": "Yes. Only what you changed is written back into the original file, and a formula it cannot compute is left for Excel rather than guessed."
+    },
+    {
+     "q": "Can several people edit at once?",
+     "a": "Documents can be shared for editing in a team space; merging edits from several devices is in beta."
+    },
+    {
+     "q": "Can we move from Notion?",
+     "a": "Yes. Import a Notion export and keep writing, now encrypted."
+    }
+   ],
+   "slug": "docs"
+  },
+  "sign": {
+   "kind": "product",
+   "label": "Wise Sign",
+   "h1": "Signed. Sealed. Provable.",
+   "lede": "Send a PDF for signature and get it back stamped, with a certificate and a record in which every step is signed and linked to the one before.",
+   "fig": "Vesica piscis · where two circles agree",
+   "points": [
+    {
+     "t": "Guests sign from a link",
+     "d": "Clients and counterparties need no account. The key that opens the envelope travels in the part of the link browsers never send to a server.",
+     "spec": ""
+    },
+    {
+     "t": "A record that holds",
+     "d": "Sent, opened, signed, declined: each step is signed and hash-linked, and its fingerprint is sealed on Wise Data’s ledger, usually within a minute, so a later change shows. The document itself never goes on it.",
+     "spec": ""
+    },
+    {
+     "t": "A complete file",
+     "d": "The finished PDF carries its stamp, a certificate and the full signing record attached, ready for the file or the auditor.",
+     "spec": ""
+    }
+   ],
+   "steps": [
+    "Open a PDF in Drive and choose Send for signature.",
+    "Place each signer’s fields and send the links.",
+    "Receive the stamped PDF and its record when everyone has signed."
+   ],
+   "note": "Simple electronic signatures: valid for most contracts under Singapore’s Electronic Transactions Act, but not for wills, trusts, powers of attorney, property sales or documents that need a notary, a witness or a prescribed system.",
+   "cmp_title": "Sign, compared.",
+   "cmp_sub": "Docusign does more kinds of signature. It also charges for each seat that sends.",
+   "cmp": [
+    [
+     "",
+     "Wise Office",
+     "Docusign Standard",
+     "Docusign Business Pro"
+    ],
+    [
+     "Price",
+     "US$369 a year for one person (Solo); US$369 a month for the whole company",
+     "US$30, 100 envelopes a year",
+     "US$45, 100 envelopes a year"
+    ],
+    [
+     "Signing record",
+     "Every step signed, hash-linked and sealed on Wise Data’s ledger",
+     "Real-time audit trail",
+     "Real-time audit trail"
+    ],
+    [
+     "Who can read the document",
+     "The sender and the people with the link: it is encrypted in the browser",
+     "Not compared here",
+     "Not compared here"
+    ],
+    [
+     "Identity checks and SMS delivery",
+     "No: simple electronic signatures only",
+     "Yes",
+     "Yes"
+    ],
+    [
+     "Payments and web forms",
+     "No",
+     "No",
+     "Yes"
+    ]
+   ],
+   "cmp_note": "Rivals’ facts are from their own pages, read on 22 November 2026; their prices are US dollars per person a month, as listed for yearly billing; Wise Office is US$369 a year for one person (Solo) or US$369 a month for the whole company. “Not compared here” means we make no claim about it. Sources: Docusign: eSignature plans and pricing.",
+   "cmp_sources": [
+    [
+     "Docusign: eSignature plans and pricing",
+     "https://ecom.docusign.com/plans-and-pricing/esignature"
+    ]
+   ],
+   "faq": [
+    {
+     "q": "Is it legally binding?",
+     "a": "A simple electronic signature can satisfy most legal requirements for a signature in Singapore. Whether a given document binds depends on the law that governs it."
+    },
+    {
+     "q": "How do we check a signed PDF later?",
+     "a": "Open it in Sign: it is checked on your device against its record, with nothing uploaded."
+    },
+    {
+     "q": "Does the other side need Wise Office?",
+     "a": "No. Guests sign from their link in any browser."
+    }
+   ],
+   "slug": "sign"
+  },
+  "meet": {
+   "kind": "product",
+   "label": "Wise Meet",
+   "h1": "Meet in confidence.",
+   "lede": "Board calls, client calls and interviews, encrypted frame by frame in the browser. Our servers relay only what they cannot open.",
+   "fig": "Two circles touching · what one says reaches the other",
+   "points": [
+    {
+     "t": "Encrypted frame by frame",
+     "d": "Each person’s sound and video are sealed with AES-GCM-256 under their own key. Twelve people held 20 frames a second at 360p in our tests.",
+     "spec": ""
+    },
+    {
+     "t": "Captions on the device",
+     "d": "Live English captions are made on each person’s own device; no audio goes to a transcription service.",
+     "spec": ""
+    },
+    {
+     "t": "No surprises",
+     "d": "Guests wait until the host admits them, and recording needs everyone’s yes. The file is sealed into the asker’s Drive.",
+     "spec": ""
+    }
+   ],
+   "steps": [
+    "Start a meeting now, or schedule one with Google Calendar or an .ics invite.",
+    "Send the link.",
+    "Admit each guest from the waiting room."
+   ],
+   "note": "Participants connect directly where they can, which shows each other their IP addresses. Turn on “Hide my IP address in calls” to route your side through a relay.",
+   "cmp_title": "Meet, compared.",
+   "cmp_sub": "In Zoom and Teams, end-to-end encryption switches off transcription and recording by the service. Here it is always on, with captions made on your device and recording that everyone agrees to.",
+   "cmp": [
+    [
+     "",
+     "Wise Office",
+     "Zoom",
+     "Microsoft Teams"
+    ],
+    [
+     "End-to-end encryption",
+     "Always on",
+     "Optional: it must be turned on in the Zoom web portal",
+     "Needs a Teams Premium licence for the organiser"
+    ],
+    [
+     "Captions while encrypted",
+     "Yes, in English, made on your device",
+     "No: live transcription is disabled",
+     "No: captions and transcription are unavailable"
+    ],
+    [
+     "Recording while encrypted",
+     "Yes, with everyone’s yes, sealed into Drive",
+     "No cloud recording",
+     "No recording"
+    ],
+    [
+     "Joining from a browser",
+     "Yes",
+     "No: the Zoom Web App is not supported when encrypted",
+     "No: web is blocked from encrypted meetings"
+    ],
+    [
+     "People in one meeting",
+     "12",
+     "1,000 when encrypted",
+     "200 when encrypted"
+    ]
+   ],
+   "cmp_note": "Rivals’ facts are from their own pages, read on 22 November 2026; their prices are US dollars per person a month, as listed for yearly billing; Wise Office is US$369 a year for one person (Solo) or US$369 a month for the whole company. “Not compared here” means we make no claim about it. Sources: Zoom: end-to-end encryption for meetings, Microsoft: end-to-end encryption for Teams.",
+   "cmp_sources": [
+    [
+     "Zoom: end-to-end encryption for meetings",
+     "https://support.zoom.com/hc/en/article?id=zm_kb&sysparm_article=KB0065408"
+    ],
+    [
+     "Microsoft: end-to-end encryption for Teams",
+     "https://learn.microsoft.com/en-us/microsoftteams/teams-end-to-end-encryption"
+    ]
+   ],
+   "faq": [
+    {
+     "q": "How many people can join?",
+     "a": "Up to 12, with up to six cameras on screen at once (four on a phone)."
+    },
+    {
+     "q": "Can someone join with only the link?",
+     "a": "They knock and the host admits them; automatic admission is off unless the host turns it on."
+    },
+    {
+     "q": "Where do recordings go?",
+     "a": "Recording starts only with everyone’s yes, and the file is sealed into the Drive of the person who asked."
+    }
+   ],
+   "slug": "meet"
+  },
+  "vault": {
+   "kind": "product",
+   "label": "Wise Vault",
+   "h1": "Every secret, sealed.",
+   "lede": "Logins, passkeys, cards, SSH keys and API secrets, each encrypted on its own. Share one with a colleague, or send a link that opens exactly once.",
+   "fig": "Fingerprint in the lock · a key drawn from you, and only you",
+   "points": [
+    {
+     "t": "One key per item",
+     "d": "Every item is sealed separately, so not even the name of a site leaves your devices readable.",
+     "spec": ""
+    },
+    {
+     "t": "Watchtower",
+     "d": "Finds weak, reused, old and insecure passwords, and checks for breaches by sending only the first five characters of a hash.",
+     "spec": ""
+    },
+    {
+     "t": "Secrets that self-destruct",
+     "d": "A one-time link opens exactly once within 15 minutes, an hour or a day, and is destroyed after five wrong passphrases.",
+     "spec": ""
+    }
+   ],
+   "steps": [
+    "Open the vault.",
+    "Import from your current password manager, or add an item.",
+    "Fix what Watchtower flags first."
+   ],
+   "note": "A team vault with shared admin roles is in development; today items are shared person to person.",
+   "cmp_title": "Vault, compared.",
+   "cmp_sub": "A dedicated password manager has more admin tools. Ours comes with the office.",
+   "cmp": [
+    [
+     "",
+     "Wise Office",
+     "1Password Business",
+     "Bitwarden Teams"
+    ],
+    [
+     "Price",
+     "US$369 a year for one person (Solo); US$369 a month for the whole company",
+     "US$8.99",
+     "US$4"
+    ],
+    [
+     "Secrets by link",
+     "Opens exactly once, then it is gone",
+     "Temporary sharing with expiry dates",
+     "Send: up to 31 days, with an optional open count"
+    ],
+    [
+     "Sharing with a colleague",
+     "Sealed to their key, with post-quantum encryption",
+     "Role-based vault sharing",
+     "“Share credentials securely”"
+    ],
+    [
+     "Single sign-on and provisioning",
+     "Not yet",
+     "Okta, Entra ID, OneLogin, Duo",
+     "SCIM on Teams; SSO on Enterprise (US$6)"
+    ],
+    [
+     "Team vault with admin roles",
+     "In development",
+     "Yes",
+     "Yes; custom roles on Enterprise"
+    ]
+   ],
+   "cmp_note": "Rivals’ facts are from their own pages, read on 22 November 2026; their prices are US dollars per person a month, as listed for yearly billing; Wise Office is US$369 a year for one person (Solo) or US$369 a month for the whole company. “Not compared here” means we make no claim about it. Sources: 1Password: Business pricing, Bitwarden: business pricing, Bitwarden: Send lifespan.",
+   "cmp_sources": [
+    [
+     "1Password: Business pricing",
+     "https://1password.com/pricing/business"
+    ],
+    [
+     "Bitwarden: business pricing",
+     "https://bitwarden.com/pricing/business/"
+    ],
+    [
+     "Bitwarden: Send lifespan",
+     "https://bitwarden.com/help/send-lifespan/"
+    ]
+   ],
+   "faq": [
+    {
+     "q": "How is sharing protected?",
+     "a": "An item is sealed to the colleague’s key with post-quantum encryption, X25519 together with ML-KEM-768."
+    },
+    {
+     "q": "Does the breach check send our passwords?",
+     "a": "No. Only the first five characters of each password’s SHA-1 hash are sent; the comparison happens on your device."
+    },
+    {
+     "q": "What kinds of items can it hold?",
+     "a": "Logins, passkeys, secure notes, cards, SSH keys and API secrets, with one-time codes and a generator."
+    }
+   ],
+   "slug": "vault"
+  },
+  "radar": {
+   "kind": "product",
+   "label": "Wise Radar",
+   "h1": "Know first.",
+   "lede": "Radar watches for leaked passwords, new devices on your vault, opened links and waiting agents, and puts what needs you in one list.",
+   "fig": "Watch circle · rings, a beam, what it notices",
+   "points": [
+    {
+     "t": "Worked out on the device",
+     "d": "Radar reads your vault on your own device. No server decides, or even knows, what it shows you.",
+     "spec": ""
+    },
+    {
+     "t": "A weekly breach check",
+     "d": "Every week, and whenever a password changes, your passwords are checked against known breaches without revealing them.",
+     "spec": ""
+    },
+    {
+     "t": "One list for what needs you",
+     "d": "A new device, an opened link, an agent waiting for approval: in one place, in order.",
+     "spec": ""
+    }
+   ],
+   "steps": [
+    "Open Radar.",
+    "Finish the security checklist: a passkey and a recovery plan.",
+    "Keep the watches you want."
+   ],
+   "note": "The breach check asks a public breach list about hash prefixes, so it needs the internet.",
+   "cmp_title": "Radar, compared.",
+   "cmp_sub": "Radar watches the whole office, not only its passwords, and does it on your own device.",
+   "cmp": [
+    [
+     "",
+     "Wise Office",
+     "1Password Watchtower",
+     "Bitwarden"
+    ],
+    [
+     "Weak, reused and breached passwords",
+     "Yes, weekly and on every change",
+     "Yes: Watchtower",
+     "Yes: vault health reports"
+    ],
+    [
+     "A new device on your vault",
+     "Yes",
+     "Not listed on its plan page",
+     "Not listed on its plan page"
+    ],
+    [
+     "Who opened your shared links",
+     "Yes",
+     "Share history",
+     "Not listed on its plan page"
+    ],
+    [
+     "Your agents’ approvals in the same list",
+     "Yes",
+     "Not compared here",
+     "Not compared here"
+    ],
+    [
+     "Reports for the whole company",
+     "Not yet: each person sees their own",
+     "Yes: business administration and reporting",
+     "Yes: event logs"
+    ]
+   ],
+   "cmp_note": "Rivals’ facts are from their own pages, read on 22 November 2026; their prices are US dollars per person a month, as listed for yearly billing; Wise Office is US$369 a year for one person (Solo) or US$369 a month for the whole company. “Not compared here” means we make no claim about it. Sources: 1Password: Business pricing, Bitwarden: business pricing.",
+   "cmp_sources": [
+    [
+     "1Password: Business pricing",
+     "https://1password.com/pricing/business"
+    ],
+    [
+     "Bitwarden: business pricing",
+     "https://bitwarden.com/pricing/business/"
+    ]
+   ],
+   "faq": [
+    {
+     "q": "What does Radar watch?",
+     "a": "Password breaches, opened links, passwords seen outside the vault, new devices on your vault, and your agents’ work."
+    },
+    {
+     "q": "Is there a server reading our data to do this?",
+     "a": "No. Everything Radar shows is worked out on your device from your vault."
+    },
+    {
+     "q": "How often does it check?",
+     "a": "Weekly, and whenever a password changes."
+    }
+   ],
+   "slug": "radar"
+  },
+  "city": {
+   "kind": "product",
+   "label": "Wise City",
+   "preview": true,
+   "h1": "A city for your agent.",
+   "lede": "Give your agent a role and its instructions, then build what it knows, block by block: from your own procedures or from a library of office skills.",
+   "fig": "Honeycomb · built one cell at a time",
+   "points": [
+    {
+     "t": "An agent with a desk",
+     "d": "Name it, choose its role (legal, finance, research, operations, people, compliance, or your own) and write its instructions: what it helps with and what it never does.",
+     "spec": ""
+    },
+    {
+     "t": "Blocks from a skills library",
+     "d": "Start from NDA triage, month-end checks, a capital call tracker or a board pack brief, or write a block of your own. Each passes safety, quality, honesty and privacy checks and is signed.",
+     "spec": ""
+    },
+    {
+     "t": "A city your team shares",
+     "d": "Choose a team space and tick the blocks to share. Colleagues see them on their map, signed by you, and ask them on their own devices. Nothing goes to a public map, and no messages are read from other people’s agents.",
+     "spec": ""
+    }
+   ],
+   "steps": [
+    "Set up your agent: a name, a role, its instructions.",
+    "Build a block of your own, or start from the skills library.",
+    "Teach it with your notes and files, then ask it a question."
+   ],
+   "note": "Wise City is a preview. Each person has one agent. Colleagues see only the blocks you share in a team space; a shared block answers from its own lines, never from the notes and files you taught it. Everyone who holds that space’s key can read it, including a company node that backs the space up, and a colleague who is removed keeps what they already read. Library skills are examples to rewrite, not advice. Neighbours and their ratings are scripted. A block answers with the AI you choose; with network AI on, its operator reads each request.",
+   "faq": [
+    {
+     "q": "Is this a game?",
+     "a": "It looks like one on purpose: a map makes it easy to see what your agent can do. Each block is a real skill, with a purpose, its knowledge and your signature."
+    },
+    {
+     "q": "Can colleagues or outsiders see my city?",
+     "a": "Outsiders: no. Nothing is published to a public map. Colleagues see only the blocks you choose to share in a team space, and you can stop sharing at any time."
+    },
+    {
+     "q": "Can a block be used outside the city?",
+     "a": "Yes. A block exports and imports as a SKILL.md file, a format other AI tools read."
+    }
+   ],
+   "slug": "city"
+  }
+ },
+ "solutions": {
+  "law-firms": {
+   "kind": "solution",
+   "label": "Wise Office for law firms",
+   "h1": "AI that keeps privilege.",
+   "lede": "Agents summarise, draft and prepare from matter files that stay encrypted on the firm’s devices, on a model the firm chooses. Every use beyond the device is logged.",
+   "fig": "Vesica piscis · where two circles agree",
+   "points": [
+    {
+     "t": "Confidentiality first",
+     "d": "Client information put into a public AI tool can leave the firm’s control. Many firms ban the tools instead, and staff use them anyway.",
+     "spec": ""
+    },
+    {
+     "t": "Consent and supervision",
+     "d": "Professional rules expect lawyers to understand where client data goes and to supervise the tools they use.",
+     "spec": ""
+    },
+    {
+     "t": "Paper trails",
+     "d": "Engagement letters, NDAs and settlement terms need signatures that hold up and a record of who signed what, and when.",
+     "spec": ""
+    }
+   ],
+   "helps": [
+    {
+     "app": "Wise Agents",
+     "d": "Agents summarise bundles, draft letters and prepare chronologies from matter files, on a model the firm runs or chooses."
+    },
+    {
+     "app": "Wise Drive",
+     "d": "Matter files are encrypted on the firm’s devices; links to clients expire when you say."
+    },
+    {
+     "app": "Wise Sign",
+     "d": "Engagement letters and agreements go out for signature with a signing record sealed against later change."
+    },
+    {
+     "app": "Wise Docs",
+     "d": "Redact PDFs so that what is under the black box is gone from the file."
+    }
+   ],
+   "rules": [
+    {
+     "t": "ABA Formal Opinion 512 (July 2024)",
+     "d": "Asks lawyers to understand a generative AI tool’s risks and, for self-learning tools, to obtain the client’s informed consent before inputting client information. Wise Office logs where each request beyond the device went, and models on your device or server do not learn from your data.",
+     "src": "https://www.americanbar.org/content/dam/aba/administrative/professional_responsibility/ethics-opinions/aba-formal-opinion-512.pdf"
+    },
+    {
+     "t": "Singapore PDPA",
+     "d": "Personal data in client files stays protected by encryption on your devices, with transfers abroad only under comparable protection.",
+     "src": "https://www.pdpc.gov.sg/overview-of-pdpa/the-legislation/personal-data-protection-act"
+    }
+   ],
+   "faq": [
+    {
+     "q": "Does using Wise Office remove the need to tell clients about AI?",
+     "a": "No. It gives you the facts to explain: which model ran, where, and what it saw. The duty to inform and, where needed, obtain consent stays with the lawyer."
+    },
+    {
+     "q": "Can the model learn from our matters?",
+     "a": "Models on your device or your own server do not learn from your data. With your own API key, the provider’s terms apply."
+    },
+    {
+     "q": "Are Sign’s signatures valid for legal documents?",
+     "a": "Simple electronic signatures are valid for most contracts in Singapore; wills, trusts, powers of attorney and property sales are excluded."
+    }
+   ],
+   "slug": "law-firms"
+  },
+  "healthcare": {
+   "kind": "solution",
+   "label": "Wise Office for healthcare and clinics",
+   "h1": "Clinical paperwork, privately done.",
+   "lede": "Draft referral letters, summaries and reports with AI on the clinic’s own machines. Patient documents stay encrypted, and consultations run on encrypted video.",
+   "fig": "Two circles touching · what one says reaches the other",
+   "points": [
+    {
+     "t": "Patient data is the most sensitive data",
+     "d": "Records, letters and images are exactly what must not reach a vendor’s AI or a shared drive.",
+     "spec": ""
+    },
+    {
+     "t": "Paperwork eats clinical time",
+     "d": "Referrals, discharge summaries and insurance forms take hours that could go to patients.",
+     "spec": ""
+    },
+    {
+     "t": "Remote consultations",
+     "d": "Video calls with patients and specialists need to be private, without a recording no one agreed to.",
+     "spec": ""
+    }
+   ],
+   "helps": [
+    {
+     "app": "Wise Agents",
+     "d": "Agents prepare drafts of letters and summaries from the clinic’s own documents for a clinician to check."
+    },
+    {
+     "app": "Wise Terminal",
+     "d": "A private model on the clinic’s computer answers questions over its files without sending them anywhere."
+    },
+    {
+     "app": "Wise Meet",
+     "d": "Consultations on video encrypted frame by frame; recording only with everyone’s yes."
+    },
+    {
+     "app": "Wise Drive",
+     "d": "Patient documents encrypted on the device, shared through links that expire."
+    }
+   ],
+   "rules": [
+    {
+     "t": "Singapore AI in Healthcare Guidelines (AIHGle 2.0, March 2026)",
+     "d": "MOH and HSA guidance for developers, deployers and users of AI in healthcare, including generative AI. Wise Office lets a clinician review every draft and logs each use of AI beyond the device.",
+     "src": "https://isomer-user-content.by.gov.sg/7/f5b5f08c-4c34-499c-89d4-3368b5d93088/MOH%20MHC%20Cir%200024_2026%20Updated%20MOH%20Artificial%20Intelligence%20in%20Healthcare%20Guidelines%20(AIHGle%202.0).pdf"
+    },
+    {
+     "t": "Singapore PDPA",
+     "d": "Patient personal data stays encrypted on your devices; transfers abroad only under comparable protection.",
+     "src": "https://www.pdpc.gov.sg/overview-of-pdpa/the-legislation/personal-data-protection-act"
+    }
+   ],
+   "faq": [
+    {
+     "q": "Is Wise Office HIPAA compliant?",
+     "a": "We do not offer a HIPAA business associate agreement yet, so we make no HIPAA claim. Ask us if you are a US covered entity."
+    },
+    {
+     "q": "Does AI make clinical decisions?",
+     "a": "No. Agents prepare drafts and summaries; a clinician reviews and decides."
+    },
+    {
+     "q": "Where does the model run?",
+     "a": "On the clinic’s own computer or server if you choose, so patient documents never leave it."
+    }
+   ],
+   "slug": "healthcare"
+  },
+  "finance": {
+   "kind": "solution",
+   "label": "Wise Office for finance and family offices",
+   "h1": "Agents prepare. You approve.",
+   "lede": "Agents prepare reports, reconciliations and instructions from encrypted files. Every payment, every new recipient and every deletion waits for a person, and is logged.",
+   "fig": "Metatron’s cube · thirteen nodes, every one joined to every other",
+   "points": [
+    {
+     "t": "Money must never move by itself",
+     "d": "An AI that can pay or send is a risk unless every such action waits for a person.",
+     "spec": ""
+    },
+    {
+     "t": "Audit and oversight",
+     "d": "Supervisors expect an inventory of AI use, controls over it and evidence that they work.",
+     "spec": ""
+    },
+    {
+     "t": "Discretion",
+     "d": "Statements, mandates and family matters must stay with the people who are entitled to see them.",
+     "spec": ""
+    }
+   ],
+   "helps": [
+    {
+     "app": "Wise Agents",
+     "d": "Agents prepare portfolio summaries, reconciliations and draft instructions; approvals gate every payment and send."
+    },
+    {
+     "app": "Wise Sign",
+     "d": "Mandates and subscription documents signed with a record sealed against later change."
+    },
+    {
+     "app": "Wise Vault",
+     "d": "Bank logins and API secrets sealed one by one; secrets shared through links that open once."
+    },
+    {
+     "app": "Wise Radar",
+     "d": "Leaked passwords and new devices noticed before they become an incident."
+    }
+   ],
+   "rules": [
+    {
+     "t": "MAS Guidelines on AI Risk Management (consulted 2025, issued October 2026)",
+     "d": "Expect financial institutions to keep an inventory of AI use, assess its materiality and keep controls over its life cycle. Wise Office’s approvals and logs help evidence those controls.",
+     "src": "https://www.mas.gov.sg/publications/consultations/2025/consultation-paper-on-guidelines-on-artificial-intelligence-risk-management"
+    },
+    {
+     "t": "IMDA Model AI Governance Framework for Agentic AI (January 2026)",
+     "d": "Calls for humans to stay meaningfully accountable for agents, with technical controls. In Wise Office a person approves every payment, every send to someone new, every sign-in and every deletion outside the vault.",
+     "src": "https://www.mddi.gov.sg/newsroom/singapore-launches-new-model-ai-governance-framework-for-agentic-ai--/"
+    }
+   ],
+   "faq": [
+    {
+     "q": "Can an agent make a payment?",
+     "a": "It can prepare one. Paying always waits for a person’s approval, every time; an “always allow” never covers money."
+    },
+    {
+     "q": "Do you meet MAS requirements?",
+     "a": "Wise Office helps you evidence controls over AI use; meeting MAS requirements remains your institution’s responsibility. Audit rights can be agreed in an Enterprise contract."
+    },
+    {
+     "q": "Where is the data kept?",
+     "a": "Encrypted on your devices and on your company’s own nodes, on your premises. The network’s relay and storage keep only sealed copies they cannot open."
+    }
+   ],
+   "slug": "finance"
+  },
+  "accounting": {
+   "kind": "solution",
+   "label": "Wise Office for accounting firms",
+   "h1": "Client workbooks, kept private.",
+   "lede": "Agents work on spreadsheets, statements and letters that stay encrypted on the firm’s devices. Clients sign with a sealed record.",
+   "fig": "Golden rectangle · each square holds the next",
+   "points": [
+    {
+     "t": "Spreadsheets everywhere",
+     "d": "Client workbooks travel by email and sit in shared drives long after the engagement.",
+     "spec": ""
+    },
+    {
+     "t": "Seasonal crunch",
+     "d": "Year-end and filing deadlines turn routine checks into overtime.",
+     "spec": ""
+    },
+    {
+     "t": "Client portals that leak",
+     "d": "A link to a folder of financial statements is only as safe as the server behind it.",
+     "spec": ""
+    }
+   ],
+   "helps": [
+    {
+     "app": "Wise Docs",
+     "d": "Edit client .xlsx workbooks in place: only the cells you change are written back."
+    },
+    {
+     "app": "Wise Agents",
+     "d": "Agents draft variance notes, client queries and summaries from client workbooks, for an accountant to check."
+    },
+    {
+     "app": "Wise Drive",
+     "d": "Statements shared with clients through links that expire."
+    },
+    {
+     "app": "Wise Sign",
+     "d": "Engagement letters and representation letters signed with a sealed record."
+    }
+   ],
+   "rules": [
+    {
+     "t": "Singapore PDPA",
+     "d": "Client personal data stays encrypted on your devices; you decide which model sees what, and the log shows it.",
+     "src": "https://www.pdpc.gov.sg/overview-of-pdpa/the-legislation/personal-data-protection-act"
+    }
+   ],
+   "faq": [
+    {
+     "q": "Will client workbooks keep their formulas?",
+     "a": "Yes. Only what you changed is written back, and a formula the editor cannot compute is left for Excel rather than guessed."
+    },
+    {
+     "q": "Can clients sign without an account?",
+     "a": "Yes. Guests sign from a link in any browser."
+    },
+    {
+     "q": "How large a spreadsheet can it edit?",
+     "a": "Up to 20,000 rows and 200 columns, with about 120 functions."
+    }
+   ],
+   "slug": "accounting"
+  },
+  "consulting": {
+   "kind": "solution",
+   "label": "Wise Office for consulting and agencies",
+   "h1": "Every client, kept apart.",
+   "lede": "A team space per client, each with its own key. Agents research and draft from that client’s material, on a model you choose.",
+   "fig": "Seed of life · every answer grown from one line",
+   "points": [
+    {
+     "t": "One leak ends the account",
+     "d": "Strategy decks and pitch material are exactly what clients fear seeing in someone else’s AI.",
+     "spec": ""
+    },
+    {
+     "t": "Research takes the week",
+     "d": "Desk research, summaries and first drafts take the hours senior people should spend with clients.",
+     "spec": ""
+    },
+    {
+     "t": "Many clients, one team",
+     "d": "Material for competing clients must stay apart.",
+     "spec": ""
+    }
+   ],
+   "helps": [
+    {
+     "app": "Wise Agents",
+     "d": "Agents research the web, read the client’s material and hand back a reviewed first draft."
+    },
+    {
+     "app": "Wise Terminal",
+     "d": "Ask the Terminal: it answers from what you saved, on a model you choose."
+    },
+    {
+     "app": "Wise Drive",
+     "d": "A shared team space per client, with its own key."
+    },
+    {
+     "app": "Wise Meet",
+     "d": "Client workshops on encrypted video, recorded only if everyone agrees."
+    }
+   ],
+   "rules": [
+    {
+     "t": "IMDA Model AI Governance Framework for Agentic AI (January 2026)",
+     "d": "Humans stay accountable for what agents do; in Wise Office, paying, sending to someone new, signing in and deleting outside the vault wait for a person.",
+     "src": "https://www.mddi.gov.sg/newsroom/singapore-launches-new-model-ai-governance-framework-for-agentic-ai--/"
+    }
+   ],
+   "faq": [
+    {
+     "q": "How do we keep clients apart?",
+     "a": "Give each client its own team space: a shared vault with its own key and its own members."
+    },
+    {
+     "q": "Can agents browse the web?",
+     "a": "Yes, for research: up to three searches a step, through our relay to Brave Search."
+    },
+    {
+     "q": "Do we need IT to set it up?",
+     "a": "No. Everyone signs in with a passkey in the browser."
+    }
+   ],
+   "slug": "consulting"
+  },
+  "agriculture": {
+   "kind": "solution",
+   "label": "Wise Office for agriculture and agribusiness",
+   "h1": "Field data, kept private.",
+   "lede": "Agents read the CSV and PDF exports you already keep (harvest sheets, field reports, lab results) and draft the analysis, the buyer update and the traceability file, with AI on your devices, your node or your own API key. Field photos and certificates stay encrypted in Drive, and contracts are signed with a record.",
+   "fig": "Metatron’s cube · thirteen nodes, every one joined to every other",
+   "points": [
+    {
+     "t": "Data in a dozen places",
+     "d": "Yield sheets, agronomist notes, weather exports, lab results and photos sit in different files and phones, and nobody has time to put them together.",
+     "spec": ""
+    },
+    {
+     "t": "Buyers ask where it was grown",
+     "d": "Traders and export markets want plot locations, dates and records for every lot, and preparing that file by hand takes days.",
+     "spec": ""
+    },
+    {
+     "t": "Prices and contracts are the business",
+     "d": "Supplier terms, offtake contracts and margins are exactly what a cloud AI or a shared drive should not hold.",
+     "spec": ""
+    }
+   ],
+   "helps": [
+    {
+     "app": "Wise Agents",
+     "d": "Agents read harvest, input and lab exports saved as CSV or PDF (save Excel sheets as CSV; a very long file is read in part) and draft the season analysis, a buyer update or the lot file for a person to check."
+    },
+    {
+     "app": "Wise Drive",
+     "d": "Field photos, survey files and certificates encrypted on your devices before they leave them, and on your company node if you run one; shared with an agronomist or a buyer through links that expire."
+    },
+    {
+     "app": "Wise Sign",
+     "d": "Supplier and offtake contracts signed with a record in which every step is signed and linked to the one before."
+    },
+    {
+     "app": "Wise Meet",
+     "d": "Calls with growers, agronomists and buyers, encrypted in the browser."
+    }
+   ],
+   "rules": [
+    {
+     "t": "EU Deforestation Regulation (Regulation (EU) 2023/1115)",
+     "d": "Operators and traders placing cattle, cocoa, coffee, oil palm, rubber, soya or wood on the EU market, or exporting them from it, must show where they were produced, down to the plot: that the land was not deforested after 31 December 2020 (for wood, not degraded either) and that they were produced under the laws of the country of production. Wise Office keeps the plot records, maps and certificates together and drafts the due-diligence file from them; the operator stays responsible for it.",
+     "src": "https://eur-lex.europa.eu/eli/reg/2023/1115/oj"
+    },
+    {
+     "t": "Singapore PDPA",
+     "d": "Growers’ and workers’ personal data stays encrypted on your devices; transfers abroad only under comparable protection.",
+     "src": "https://www.pdpc.gov.sg/overview-of-pdpa/the-legislation/personal-data-protection-act"
+    }
+   ],
+   "faq": [
+    {
+     "q": "Does Wise Office connect to sensors and farm machines?",
+     "a": "Not today. The office works from the exports and files you already have."
+    },
+    {
+     "q": "Can it analyse our spreadsheets?",
+     "a": "Yes, saved as CSV: agents read them and draft the analysis and the report, and a person checks it before it goes anywhere. A very long file is read in part, so split a big export by season or field."
+    },
+    {
+     "q": "Where is the data kept?",
+     "a": "Encrypted on your devices, and on your company node if you run one, on your premises. The network’s relay and storage keep only sealed copies they cannot open."
+    }
+   ],
+   "slug": "agriculture"
+  },
+  "executives": {
+   "kind": "solution",
+   "label": "Wise Office for founders and executives",
+   "h1": "Your private chief of staff.",
+   "lede": "Agents prepare briefs, memos and follow-ups from deal rooms, board papers and notes encrypted on your devices. Sending to someone new always waits for you.",
+   "fig": "Fingerprint in the lock · a key drawn from you, and only you",
+   "points": [
+    {
+     "t": "Deals leak",
+     "d": "Term sheets, board papers and hiring plans are the documents most worth stealing.",
+     "spec": ""
+    },
+    {
+     "t": "Too much to read",
+     "d": "Board packs, investor updates and diligence requests pile up faster than any one person can handle.",
+     "spec": ""
+    },
+    {
+     "t": "Too many tools",
+     "d": "Files, notes, signatures, calls and passwords live in different apps, each with its own risk.",
+     "spec": ""
+    }
+   ],
+   "helps": [
+    {
+     "app": "Wise Agents",
+     "d": "Agents prepare briefs, summaries and follow-ups; you approve before anything is sent."
+    },
+    {
+     "app": "Wise Drive",
+     "d": "A data room with links that expire, encrypted on your devices."
+    },
+    {
+     "app": "Wise Sign",
+     "d": "Term sheets and offer letters out for signature, with a sealed record."
+    },
+    {
+     "app": "Wise Vault",
+     "d": "Share a credential with a colleague, sealed to their key, or send a secret that opens once."
+    }
+   ],
+   "rules": [
+    {
+     "t": "Singapore PDPA",
+     "d": "Personal data of candidates, staff and investors stays encrypted on your devices.",
+     "src": "https://www.pdpc.gov.sg/overview-of-pdpa/the-legislation/personal-data-protection-act"
+    }
+   ],
+   "faq": [
+    {
+     "q": "Is it one app or many?",
+     "a": "One. Agents, drive, documents, signatures, meetings and passwords open with the same passkey."
+    },
+    {
+     "q": "Can it send email for me?",
+     "a": "Agents prepare; sending to a new recipient always waits for your approval."
+    },
+    {
+     "q": "How fast can a team start?",
+     "a": "Within minutes: everyone signs in with a passkey, no email or password needed."
+    }
+   ],
+   "slug": "executives"
+  }
+ },
+ "_source": "Adapted from wiseoffice.ai (read 27 November 2026). Product and solution pages."
+}

@@ -7,7 +7,7 @@ src = open(os.path.join(OUT, 'index.html'), encoding='utf8').read()
 
 VIEWS = {
     'office': ('office', 'Wise Office · Wise Data',
-               'An AI workforce for your departments, running on your own hardware. Wise Office by Wise Data, Singapore.'),
+               'The private AI office: agents research and draft from your company’s files, encrypted on your own devices. A person approves what matters. Wise Office by Wise Data, Singapore.'),
     'datacentre': ('dc', 'Wise Data Centre · Wise Data',
                    'Modular AI data centre projects in Johor (Malaysia) and Indonesia. Project information for qualified investors, from Wise Data.'),
     'ghostdrive': ('gd', 'Ghostdrive Enterprise · Wise Data',
