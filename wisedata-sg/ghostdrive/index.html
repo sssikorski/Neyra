@@ -2479,6 +2479,12 @@ li.n{color:var(--dim)!important}
 .sd-fine a{color:var(--muted)}
 body.sd-lock{overflow:hidden}
 /* SEED-CSS-END */
+/* DC-HIDE-START */
+/* Wise Data Centre hidden for the business-account review. Delete this block to show it again. */
+.dc-hide{display:none!important}
+.hm-pl i[style*="lg-dc"],.hm-ci[style*="lg-dc"]{background-image:var(--lg-wd)!important}
+@media (min-width:761px){.hm-stats:has(>.dc-hide){grid-template-columns:repeat(2,minmax(0,1fr))}}
+/* DC-HIDE-END */
 </style>
 
 </head>
@@ -2582,7 +2588,7 @@ body.sd-lock{overflow:hidden}
         <div class="hm-lb" data-l="3"><span class="hm-n">Talk</span><b>OnWise</b><span class="hm-d">People and agents in one messenger.</span></div>
         <div class="hm-lb" data-l="2"><span class="hm-n">Work</span><b>Wise Office</b><span class="hm-d">The private AI office.</span></div>
         <div class="hm-lb" data-l="1"><span class="hm-n">Remember</span><b>Ghostdrive Enterprise</b><span class="hm-d">Company memory, sealed on your devices.</span></div>
-        <div class="hm-lb" data-l="0"><span class="hm-n">Power</span><b>Wise Data compute</b><span class="hm-d">NVIDIA nodes today. Data centres next.</span></div>
+        <div class="hm-lb" data-l="0"><span class="hm-n">Power</span><b>Wise Data compute</b><span class="hm-d">NVIDIA nodes today.<span class="dc-hide"> Data centres next.</span></span></div>
       </div>
     </div>
   </div>
@@ -2596,7 +2602,7 @@ body.sd-lock{overflow:hidden}
     <div class="hm-stats">
       <div class="hm-stat dc-rv"><span class="hm-big"><span class="dcs-n" data-to="40" data-suf="%">40%</span></span><p>of enterprise apps are expected to include task-specific AI agents by the end of 2026. In 2025 it was under 5%.</p><a class="hm-src" href="https://www.gartner.com/en/newsroom/press-releases/2025-08-26-gartner-predicts-40-percent-of-enterprise-apps-will-feature-task-specific-ai-agents-by-2026-up-from-less-than-5-percent-in-2025" target="_blank" rel="noopener">Gartner forecast, Aug 2025 ↗</a></div>
       <div class="hm-stat dc-rv"><span class="hm-big"><span class="dcs-n" data-to="27" data-suf="%">27%</span></span><p>of organisations had banned generative AI tools, at least for a while, over privacy and data security. 63% limit what staff can enter.</p><a class="hm-src" href="https://www.cfodive.com/news/one-in-four-companies-ban-genai/705966/" target="_blank" rel="noopener">Cisco survey of 2,600 professionals, Jan 2024 ↗</a></div>
-      <div class="hm-stat dc-rv"><span class="hm-big hm-word">Johor</span><p>sits at the centre of one of Asia's fastest-growing data centre markets. Power and land decide who can build there.</p><a class="hm-src" href="#dc-why">See the data centre case →</a></div>
+      <div class="hm-stat dc-rv dc-hide"><span class="hm-big hm-word">Johor</span><p>sits at the centre of one of Asia's fastest-growing data centre markets. Power and land decide who can build there.</p><a class="hm-src" href="#dc-why">See the data centre case →</a></div>
     </div>
     <p class="we-big dc-rv">Useful AI, on infrastructure you can point to.<br><span>That's the gap Wise Data is built for.</span></p>
   </div>
@@ -2786,9 +2792,9 @@ body.sd-lock{overflow:hidden}
     <h2>Sealed before it leaves.<br>Kept on your nodes.</h2>
     <p class="lede">How Ghostdrive protects a file, step by step.</p>
     <ol class="gsteps">
-      <li class="dc-rv"><div class="gs-top"><span class="gs-n">01</span><span class="st t-live">LIVE</span></div><b>Sealed on the device</b><p>Files are encrypted on the laptop or phone before they move. Keys come from a passkey or 24 recovery words and stay with you.</p><code>AES-256-GCM · HKDF-SHA256</code></li>
-      <li class="dc-rv"><div class="gs-top"><span class="gs-n">02</span><span class="st t-live">LIVE</span></div><b>Split into blocks</b><p>Each file becomes small blocks, each checked against its fingerprint on read. Edit a page, and only the changed blocks sync.</p><code>Blocks ≤256 KiB · SHA2-256</code></li>
-      <li class="dc-rv"><div class="gs-top"><span class="gs-n">03</span><span class="st t-live">LIVE</span></div><b>Kept by your nodes</b><p>Blocks live on your devices and on company nodes in your office or data centre. File content is stored on your devices and company nodes, not in a vendor-run cloud.</p><code>Company node · backup node</code></li>
+      <li class="dc-rv"><div class="gs-top"><span class="gs-n">01</span><span class="st t-road">IN DEVELOPMENT</span></div><b>Sealed on the device</b><p>Files are encrypted on the laptop or phone before they move. Keys come from a passkey or 24 recovery words and stay with you.</p><code>AES-256-GCM · HKDF-SHA256</code></li>
+      <li class="dc-rv"><div class="gs-top"><span class="gs-n">02</span><span class="st t-road">IN DEVELOPMENT</span></div><b>Split into blocks</b><p>Each file becomes small blocks, each checked against its fingerprint on read. Edit a page, and only the changed blocks sync.</p><code>Blocks ≤256 KiB · SHA2-256</code></li>
+      <li class="dc-rv"><div class="gs-top"><span class="gs-n">03</span><span class="st t-road">IN DEVELOPMENT</span></div><b>Kept by your nodes</b><p>Blocks live on your devices and on company nodes in your office or data centre. File content is stored on your devices and company nodes, not in a vendor-run cloud.</p><code>Company node · backup node</code></li>
       <li class="dc-rv"><div class="gs-top"><span class="gs-n">04</span><span class="st t-live">LIVE</span></div><b>Read by your AI</b><p>The model runs on the device or on your node. Wise Office works from your Data Room, and asks before it spends, signs or sends.</p><code>On-device model · your node</code></li>
     </ol>
     <div class="gstat">

@@ -59,6 +59,23 @@ rep("function pathView(){const p=location.pathname.replace(/index\\.html$/,'');f
 # OnWise is in development: the home card must not say LIVE
 s = re.sub(r'(<a class="hm-card dc-rv" href="/onwise/">.*?)<span class="st t-live">LIVE</span>', r'\1<span class="st t-road">IN DEVELOPMENT</span>', s, count=1, flags=re.S)
 
+# Wise Data Centre in the home animation and the "why" stats: hidden, not deleted.
+# To show it again, delete the block between DC-HIDE-START and DC-HIDE-END in the stylesheet.
+rep('<span class="hm-d">NVIDIA nodes today. Data centres next.</span>', '<span class="hm-d">NVIDIA nodes today.<span class="dc-hide"> Data centres next.</span></span>')
+rep('<div class="hm-stat dc-rv"><span class="hm-big hm-word">Johor</span>', '<div class="hm-stat dc-rv dc-hide"><span class="hm-big hm-word">Johor</span>')
+H0, H1 = '/* DC-HIDE-START */', '/* DC-HIDE-END */'
+hide = H0 + """
+/* Wise Data Centre hidden for the business-account review. Delete this block to show it again. */
+.dc-hide{display:none!important}
+.hm-pl i[style*="lg-dc"],.hm-ci[style*="lg-dc"]{background-image:var(--lg-wd)!important}
+@media (min-width:761px){.hm-stats:has(>.dc-hide){grid-template-columns:repeat(2,minmax(0,1fr))}}
+""" + H1
+if H0 in s:
+    s = s[:s.index(H0)] + hide + s[s.index(H1) + len(H1):]
+else:
+    i = s.index('</style>', max(s.index('/* WO-CSS-START */'), 0))
+    s = s[:i] + hide + '\n' + s[i:]
+
 # a neutral example on the Wise Office page
 rep('Draft the investor update from the numbers in the data room.', 'Draft the board update from the numbers in the data room.')
 

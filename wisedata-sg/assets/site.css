@@ -2462,6 +2462,12 @@ li.n{color:var(--dim)!important}
 .sd-fine a{color:var(--muted)}
 body.sd-lock{overflow:hidden}
 /* SEED-CSS-END */
+/* DC-HIDE-START */
+/* Wise Data Centre hidden for the business-account review. Delete this block to show it again. */
+.dc-hide{display:none!important}
+.hm-pl i[style*="lg-dc"],.hm-ci[style*="lg-dc"]{background-image:var(--lg-wd)!important}
+@media (min-width:761px){.hm-stats:has(>.dc-hide){grid-template-columns:repeat(2,minmax(0,1fr))}}
+/* DC-HIDE-END */
 
 
 /* sub-pages */
