@@ -29,4 +29,4 @@ The Wise Office page follows the positioning of wiseoffice.ai, in the wisedata.s
   Screens in `wisedata-sg/assets/onwise/` are captured from the prototype at 390 x 844.
 - `seed/seed.html`, `seed.css`, `seed.js`: the seed-round toast shown on every product page, and the waitlist
   dialog opened by any element with `data-waitlist`. Submissions go through Web3Forms to the site's inbox.
-  The toast stays closed for 3 days after a visitor closes it.
+  The toast shows again on every page load and every switch between product pages; nothing is stored in the browser.

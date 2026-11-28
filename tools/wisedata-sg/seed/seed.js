@@ -1,23 +1,24 @@
 (function(){
 var toast=document.getElementById('sdToast'),modal=document.getElementById('sdModal'),form=document.getElementById('wlForm');
 if(!toast||!modal||!form)return;
-var KEY='b84ed68e-46ee-4709-a0e0-4530f626387f',STORE='wdSeedToast',DAYS=3;
+var KEY='b84ed68e-46ee-4709-a0e0-4530f626387f';
 var LIVE=location.protocol.indexOf('http')===0&&!/claude\.ai|claudeusercontent|anthropic|localhost|127\.0\.0\.1/.test(location.hostname);
-function get(){try{return Number(localStorage.getItem(STORE)||0)}catch(_){return 0}}
-function set(){try{localStorage.setItem(STORE,String(Date.now()))}catch(_){}}
-function hideToast(remember){toast.hidden=true;if(remember)set()}
-var recent=Date.now()-get()<DAYS*864e5;
-if(!recent)setTimeout(function(){if(modal.hidden){toast.hidden=false;toast.classList.add('in')}},2200);
-document.getElementById('sdToastX').addEventListener('click',function(){hideToast(true)});
+/* Shown on every page load and on every switch between product pages. Nothing is stored in the browser. */
+var tmr=null;
+function hideToast(){toast.hidden=true;toast.classList.remove('in');clearTimeout(tmr)}
+function showSoon(ms){clearTimeout(tmr);tmr=setTimeout(function(){if(modal.hidden){toast.hidden=false;toast.classList.remove('in');void toast.offsetWidth;toast.classList.add('in')}},ms)}
+showSoon(2200);
+addEventListener('viewchange',function(){showSoon(1600)});
+document.getElementById('sdToastX').addEventListener('click',hideToast);
 
 var last=null;
 function open(kind){
-  last=document.activeElement;hideToast(true);
+  last=document.activeElement;hideToast();
   var sel=form.elements.interest;if(kind==='seed')sel.value='seed';else if(kind==='onwise')sel.value='access';
   modal.hidden=false;modal.classList.add('in');document.body.classList.add('sd-lock');
   setTimeout(function(){form.elements.name.focus()},60);
 }
-function close(){modal.hidden=true;modal.classList.remove('in');document.body.classList.remove('sd-lock');if(last&&last.focus)last.focus()}
+function close(){modal.hidden=true;modal.classList.remove('in');document.body.classList.remove('sd-lock');if(last&&last.focus)last.focus();showSoon(5000)}
 document.addEventListener('click',function(e){
   var t=e.target.closest('[data-waitlist]');if(t){e.preventDefault();open(t.getAttribute('data-waitlist'));return}
   if(e.target.closest('[data-sd-close]'))close();

@@ -12,6 +12,10 @@ PAGES = [
     ('terms', 'Terms of Use'),
     ('cookies', 'Cookie Policy'),
     ('legal', 'Legal Notice'),
+    ('terms-of-service', 'Terms of Service'),
+    ('refunds', 'Refund Policy'),
+    ('contact', 'Contact'),
+    ('about', 'About'),
 ]
 
 CSS = """
@@ -59,7 +63,8 @@ footer nav a[aria-current]{text-decoration:underline;text-underline-offset:4px}
 """
 
 
-def page(slug, title, intro, body_html, toc):
+def page(slug, title, intro, body_html, toc, eyebrow='Legal', effective=None):
+    effective = effective or EFFECTIVE
     toc_html = ''
     if toc:
         items = ''.join('<li><a href="#%s">%s</a></li>' % (i, html.escape(t)) for i, t in toc)
@@ -91,9 +96,9 @@ def page(slug, title, intro, body_html, toc):
   <a class="back" href="/">← wisedata.sg</a>
 </div></header>
 <main><div class="wrap">
-  <div class="eyebrow">Legal</div>
+  <div class="eyebrow">{eyebrow}</div>
   <h1>{title}</h1>
-  <div class="meta">{CO} · Effective {EFFECTIVE}</div>
+  <div class="meta">{CO} · UEN {UEN} · Effective {effective}</div>
   {toc_html}
   {body_html}
 </div></main>
@@ -126,7 +131,7 @@ privacy = [
 <p>We collect only what we need. Depending on how you deal with us, this may include:</p>
 <div class="tw"><table>
 <tr><th>Source</th><th>Data</th></tr>
-<tr><td>Contact and enquiry forms (demo requests, pilot requests, investor briefing requests, OnWise access requests, general enquiries)</td><td>Name; company; work email address; team size; use case or message; for investor briefings, your indicative ticket range and any details you choose to give us</td></tr>
+<tr><td>Contact and enquiry forms (demo requests, pilot requests, investor briefing requests, the OnWise and seed round waitlist, general enquiries)</td><td>Name; company; work email address; team size; use case or message; for investor briefings, your indicative ticket range and any details you choose to give us</td></tr>
 <tr><td>Email and other correspondence</td><td>Name, email address, phone number if you provide it, the content of your messages and any documents you send us</td></tr>
 <tr><td>Meetings and calls</td><td>Contact details, job title, company and notes of our discussions</td></tr>
 <tr><td>Website visits</td><td>Technical data our hosting provider records in server logs, such as IP address, browser and device type, pages requested, and date and time. We do not use analytics or advertising trackers (see our <a href="/cookies/">Cookie Policy</a>)</td></tr>
@@ -156,7 +161,7 @@ privacy = [
  ('sharing', 'Who we share it with', """
 <p>We share personal data only as needed for the purposes above, with:</p>
 <ul>
-<li><b>Service providers</b> who process data for us, including: Web3Forms (delivers website form submissions to us); Spaceship (Spacemail email service); GitHub, Inc. (website hosting through GitHub Pages); and Exabytes (domain registration and DNS). These providers may only use data to provide their services to us or under their own terms;</li>
+<li><b>Service providers</b> who process data for us, including: Web3Forms (delivers website form submissions to us); Stripe, Inc. (card payments for paid plans, once card billing opens; we do not see full card numbers); Spaceship (Spacemail email service); GitHub, Inc. (website hosting through GitHub Pages); and Exabytes (domain registration and DNS). These providers may only use data to provide their services to us or under their own terms;</li>
 <li><b>Professional advisers</b> such as lawyers, accountants and auditors, under duties of confidentiality;</li>
 <li><b>Our group, partners and suppliers</b> where needed to deliver something you requested, for example Ghostdrive, whose technology underlies some of our offerings, and only with your agreement or where an engagement requires it;</li>
 <li><b>Authorities, regulators and courts</b> where required or permitted by law; and</li>
@@ -208,6 +213,7 @@ terms = [
 <p>These Terms of Use ("<b>Terms</b>") govern your use of the website at wisedata.sg and its sub-pages (the "<b>Site</b>"), operated by {CO} (UEN {UEN}) ("<b>Wise Data</b>", "<b>we</b>", "<b>us</b>"). By using the Site you agree to these Terms and to our <a href="/privacy/">Privacy Policy</a>, <a href="/cookies/">Cookie Policy</a> and <a href="/legal/">Legal Notice</a>. If you do not agree, please do not use the Site.</p>"""),
 
  ('purpose', 'What the Site is for', """
+<p>Paid Wise Office plans and other paid services are covered by our <a href="/terms-of-service/">Terms of Service</a> and <a href="/refunds/">Refund and Cancellation Policy</a>.</p>
 <p>The Site provides general information about Wise Data and its products and services, including Wise Office, Ghostdrive Enterprise, OnWise and Wise Data Centre, and lets you contact us. It is intended for business users and is not directed at consumers or children.</p>
 <p>Information on the Site is a general description only. It is not an offer capable of acceptance, and it does not by itself create a contract. Services are supplied under a separate written agreement, proposal or order form signed or accepted by both parties (a "<b>Services Agreement</b>"). If a Services Agreement conflicts with these Terms, the Services Agreement prevails for the services it covers.</p>"""),
 
@@ -337,8 +343,28 @@ def main():
         open(os.path.join(d, 'index.html'), 'w', encoding='utf8').write(page(slug, title, intro, body, toc))
         print('wrote', slug)
 
+    import company_pages as cp
+    for slug, (title, intro, items, eyebrow) in cp.SPECS.items():
+        toc, body = sections(items)
+        d = os.path.join(OUT, slug)
+        os.makedirs(d, exist_ok=True)
+        open(os.path.join(d, 'index.html'), 'w', encoding='utf8').write(page(slug, title, intro, body, toc, eyebrow, cp.EFFECTIVE))
+        print('wrote', slug)
+
+    # shared footer links on the main site
+    import re
+    ip = os.path.join(OUT, 'index.html')
+    if os.path.exists(ip):
+        t = open(ip, encoding='utf8').read()
+        links = ('<span class="legal-links"><a href="/about/">About</a><a href="/contact/">Contact</a><a href="/terms-of-service/">Terms of Service</a>'
+                 '<a href="/refunds/">Refund Policy</a><a href="/privacy/">Privacy Policy</a><a href="/terms/">Terms of Use</a>'
+                 '<a href="/cookies/">Cookie Policy</a><a href="/legal/">Legal Notice</a><button')
+        t2, n = re.subn(r'<span class="legal-links">.*?<button', links, t, count=1, flags=re.S)
+        assert n == 1
+        open(ip, 'w', encoding='utf8').write(t2)
+
     # sitemap + robots
-    urls = ['', 'privacy/', 'terms/', 'cookies/', 'legal/']
+    urls = ['', 'about/', 'contact/', 'terms-of-service/', 'refunds/', 'privacy/', 'terms/', 'cookies/', 'legal/']
     sm = '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + ''.join(
         '  <url><loc>https://wisedata.sg/%s</loc></url>\n' % u for u in urls) + '</urlset>\n'
     open(os.path.join(OUT, 'sitemap.xml'), 'w').write(sm)

@@ -21,7 +21,10 @@ def block(text, start, end, new):
 # 1. the OnWise <main>
 a = s.index('<main id="wee" class="v-wee">')
 b = s.index('</main>', a) + len('</main>')
-s = s[:a] + rd('onwise', 'main.html') + s[b:]
+import sys
+sys.path.insert(0, HERE)
+import mocks
+s = s[:a] + mocks.fill(rd('onwise', 'main.html')) + s[b:]
 
 # 2. the OnWise script, inside the shared script (between its own section and the home page section)
 J0, J1 = '/* ===== OnWise page (v3: built from the app prototype) ===== */', '/* ===== OnWise page end ===== */'

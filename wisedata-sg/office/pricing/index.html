@@ -131,7 +131,7 @@
       <div class="wo-ctas"><button type="button" class="btn btn-primary" data-waitlist="onwise">Join the waitlist</button><a class="btn btn-ghost" href="/office/">See Wise Office</a></div>
       <p class="fine" style="margin-top:22px">Screens are from the OnWise app in development. Names, companies and figures in them are examples.</p>
     </div>
-    <figure class="ow-ph one ow-sm"><img src="/assets/onwise/welcome.webp" alt="The OnWise welcome screen: You talk. Your agents talk. Work moves." width="390" height="844" loading="lazy"></figure>
+    <figure class="mk one" data-mock="welcome" role="img" aria-label="The OnWise welcome screen: You talk. Your agents talk. Work moves."><div class="mk-scr" aria-hidden="true"><span class="mk-isl"></span><div class="mk-wl"><span class="mk-logo"></span><b>You talk.<br>Your agents talk.<br><em>Work moves.</em></b><span>One messenger for your team, your AI workforce and the companies you work with.</span></div><div class="mk-cta w"><svg viewBox="0 0 24 24"><path d="M15.5 3.5c0 1.6-1.2 3-2.8 3 0-1.6 1.3-3 2.8-3zM18.5 15.6c-.6 1.6-1.9 4.4-3.6 4.4-1.4 0-1.8-.8-3.1-.8s-1.8.8-3.1.8c-1.8 0-3.9-3.7-3.9-7 0-3 1.9-4.6 3.7-4.6 1.3 0 2.2.8 3.3.8 1 0 1.9-.8 3.3-.8 1.1 0 2.4.6 3.2 1.7-2.8 1.5-2.4 5.6.2 6.5z"/></svg> Continue with Apple</div><div class="mk-cta o"><svg viewBox="0 0 24 24"><path d="M19.5 12.2c0-.6-.1-1.1-.2-1.6H12v3.1h4.2a3.6 3.6 0 0 1-1.6 2.3v1.9h2.6c1.5-1.4 2.3-3.4 2.3-5.7z"/><path d="M12 20c2.2 0 4-.7 5.2-1.9l-2.6-1.9c-.7.5-1.6.8-2.6.8-2 0-3.7-1.4-4.3-3.2H5.1v2c1.3 2.6 4 4.2 6.9 4.2z"/><path d="M7.7 13.8a4.6 4.6 0 0 1 0-3V8.8H5.1a8 8 0 0 0 0 7.1z"/><path d="M12 7.3c1.1 0 2.1.4 2.9 1.1l2.2-2.2A7.6 7.6 0 0 0 12 4a8 8 0 0 0-6.9 4.8l2.6 2c.6-1.8 2.3-3.5 4.3-3.5z"/></svg> Continue with Google</div><div class="mk-alt">Use work email instead</div></div></figure>
   </div>
 </section>
 
@@ -257,7 +257,7 @@
       <span class="v-gd">Ghostdrive Enterprise: Ghostdrive is an encrypted storage and memory system. Wise Data provides enterprise deployment, hardware, Wise Office and support. Feature status and technical details are as published by Ghostdrive, October 2026. Compliance mapping is advisory, not legal advice.</span>
       <span class="v-wee">Screens are from the OnWise app in development. Names, companies and figures in them are examples. Features and plans may change before launch. OnWise stores files and memory on Ghostdrive; encryption details are as published by Ghostdrive.</span>
       <span class="v-office">The task and approval shown are an example. Prices in US dollars; taxes are added where the law requires them. Wise Office is in early access: plans start on request. Rivals’ facts are from their own pages, read on 22 November 2026.</span>
-      <span class="legal-links"><a href="/privacy/">Privacy Policy</a><a href="/terms/">Terms of Use</a><a href="/cookies/">Cookie Policy</a><a href="/legal/">Legal Notice</a><button type="button" class="sharebtn" id="shareBtn">Share this page</button></span>
+      <span class="legal-links"><a href="/about/">About</a><a href="/contact/">Contact</a><a href="/terms-of-service/">Terms of Service</a><a href="/refunds/">Refund Policy</a><a href="/privacy/">Privacy Policy</a><a href="/terms/">Terms of Use</a><a href="/cookies/">Cookie Policy</a><a href="/legal/">Legal Notice</a><button type="button" class="sharebtn" id="shareBtn">Share this page</button></span>
       <span>Wise Data Pte. Ltd. · UEN 202317584K · 883 North Bridge Road, #17-05, Southbank, Singapore 198785 · be@wisedata.sg · © 2026</span>
     </div>
   </div>
@@ -312,23 +312,24 @@ document.addEventListener('click',ev=>{if(!m.hidden&&!ev.target.closest('.nav'))
 (function(){
 var toast=document.getElementById('sdToast'),modal=document.getElementById('sdModal'),form=document.getElementById('wlForm');
 if(!toast||!modal||!form)return;
-var KEY='b84ed68e-46ee-4709-a0e0-4530f626387f',STORE='wdSeedToast',DAYS=3;
+var KEY='b84ed68e-46ee-4709-a0e0-4530f626387f';
 var LIVE=location.protocol.indexOf('http')===0&&!/claude\.ai|claudeusercontent|anthropic|localhost|127\.0\.0\.1/.test(location.hostname);
-function get(){try{return Number(localStorage.getItem(STORE)||0)}catch(_){return 0}}
-function set(){try{localStorage.setItem(STORE,String(Date.now()))}catch(_){}}
-function hideToast(remember){toast.hidden=true;if(remember)set()}
-var recent=Date.now()-get()<DAYS*864e5;
-if(!recent)setTimeout(function(){if(modal.hidden){toast.hidden=false;toast.classList.add('in')}},2200);
-document.getElementById('sdToastX').addEventListener('click',function(){hideToast(true)});
+/* Shown on every page load and on every switch between product pages. Nothing is stored in the browser. */
+var tmr=null;
+function hideToast(){toast.hidden=true;toast.classList.remove('in');clearTimeout(tmr)}
+function showSoon(ms){clearTimeout(tmr);tmr=setTimeout(function(){if(modal.hidden){toast.hidden=false;toast.classList.remove('in');void toast.offsetWidth;toast.classList.add('in')}},ms)}
+showSoon(2200);
+addEventListener('viewchange',function(){showSoon(1600)});
+document.getElementById('sdToastX').addEventListener('click',hideToast);
 
 var last=null;
 function open(kind){
-  last=document.activeElement;hideToast(true);
+  last=document.activeElement;hideToast();
   var sel=form.elements.interest;if(kind==='seed')sel.value='seed';else if(kind==='onwise')sel.value='access';
   modal.hidden=false;modal.classList.add('in');document.body.classList.add('sd-lock');
   setTimeout(function(){form.elements.name.focus()},60);
 }
-function close(){modal.hidden=true;modal.classList.remove('in');document.body.classList.remove('sd-lock');if(last&&last.focus)last.focus()}
+function close(){modal.hidden=true;modal.classList.remove('in');document.body.classList.remove('sd-lock');if(last&&last.focus)last.focus();showSoon(5000)}
 document.addEventListener('click',function(e){
   var t=e.target.closest('[data-waitlist]');if(t){e.preventDefault();open(t.getAttribute('data-waitlist'));return}
   if(e.target.closest('[data-sd-close]'))close();
