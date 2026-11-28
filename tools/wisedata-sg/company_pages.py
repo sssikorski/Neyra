@@ -7,6 +7,8 @@ CO = 'Wise Data Pte. Ltd.'
 UEN = '202317584K'
 ADDR = '883 North Bridge Road, #17-05, Southbank, Singapore 198785'
 MAIL = 'be@wisedata.sg'
+PHONE = '+65 9021 4767'
+TEL = '+6590214767'
 EFFECTIVE = '28 November 2026'
 
 terms_service = [
@@ -70,7 +72,7 @@ terms_service = [
 <p>These Terms are governed by the laws of Singapore, and the courts of Singapore have jurisdiction over any dispute. A person who is not a party to these Terms has no right under the Contracts (Rights of Third Parties) Act 2001 to enforce them.</p>"""),
 
  ('contact', 'Contact', f"""
-<div class="box"><p>{CO}<br>UEN {UEN}<br>{ADDR}<br>Email: <a href="mailto:{MAIL}">{MAIL}</a></p></div>"""),
+<div class="box"><p>{CO}<br>UEN {UEN}<br>{ADDR}<br>Email: <a href="mailto:{MAIL}">{MAIL}</a><br>Phone: <a href="tel:{TEL}">{PHONE}</a></p></div>"""),
 ]
 
 refunds = [
@@ -105,13 +107,13 @@ refunds = [
 <p>This policy does not take away any right you have under Singapore law, including under the Consumer Protection (Fair Trading) Act 2003 where it applies to you.</p>"""),
 
  ('contact', 'Contact', f"""
-<div class="box"><p>{CO}<br>UEN {UEN}<br>{ADDR}<br>Email: <a href="mailto:{MAIL}">{MAIL}</a></p></div>"""),
+<div class="box"><p>{CO}<br>UEN {UEN}<br>{ADDR}<br>Email: <a href="mailto:{MAIL}">{MAIL}</a><br>Phone: <a href="tel:{TEL}">{PHONE}</a></p></div>"""),
 ]
 
 contact = [
  ('company', 'Company', f"""
-<div class="box"><p><b>{CO}</b><br>Company registration number (UEN): {UEN}<br>Registered address: {ADDR}<br>Email: <a href="mailto:{MAIL}">{MAIL}</a><br>Website: <a href="https://wisedata.sg/">wisedata.sg</a></p></div>
-<p>We answer email on business days, Monday to Friday, 9:00 to 18:00 Singapore time (GMT+8), usually within 2 business days.</p>"""),
+<div class="box"><p><b>{CO}</b><br>Company registration number (UEN): {UEN}<br>Registered address: {ADDR}<br>Email: <a href="mailto:{MAIL}">{MAIL}</a><br>Phone: <a href="tel:{TEL}">{PHONE}</a><br>Website: <a href="https://wisedata.sg/">wisedata.sg</a></p></div>
+<p>We answer the phone and email on business days, Monday to Friday, 9:00 to 18:00 Singapore time (GMT+8). Email replies usually come within 2 business days.</p>"""),
 
  ('topics', 'Where to send what', f"""
 <div class="tw"><table>
@@ -152,7 +154,7 @@ about = [
 </ul>"""),
 
  ('contact', 'Contact', f"""
-<div class="box"><p>{CO}<br>UEN {UEN}<br>{ADDR}<br>Email: <a href="mailto:{MAIL}">{MAIL}</a></p></div>"""),
+<div class="box"><p>{CO}<br>UEN {UEN}<br>{ADDR}<br>Email: <a href="mailto:{MAIL}">{MAIL}</a><br>Phone: <a href="tel:{TEL}">{PHONE}</a></p></div>"""),
 ]
 
 # slug: (title, intro, items, eyebrow)

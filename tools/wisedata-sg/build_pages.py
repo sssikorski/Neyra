@@ -6,6 +6,8 @@ CO = 'Wise Data Pte. Ltd.'
 UEN = '202317584K'
 ADDR = '883 North Bridge Road, #17-05, Southbank, Singapore 198785'
 MAIL = 'be@wisedata.sg'
+PHONE = '+65 9021 4767'
+TEL = '+6590214767'
 
 PAGES = [
     ('privacy', 'Privacy Policy'),
@@ -104,7 +106,7 @@ def page(slug, title, intro, body_html, toc, eyebrow='Legal', effective=None):
 </div></main>
 <footer><div class="wrap">
   <nav aria-label="Legal">{nav}</nav>
-  <div>{CO} · UEN {UEN} · {ADDR} · <a href="mailto:{MAIL}">{MAIL}</a> · © 2026</div>
+  <div>{CO} · UEN {UEN} · {ADDR} · <a href="mailto:{MAIL}">{MAIL}</a> · <a href="tel:{TEL}">{PHONE}</a> · © 2026</div>
 </div></footer>
 </body>
 </html>
@@ -203,7 +205,7 @@ privacy = [
 <p>We may update this policy from time to time, for example when our practices or the law change. The latest version is always at <b>wisedata.sg/privacy/</b>, with its effective date at the top. If we make a material change, we will take reasonable steps to bring it to your attention.</p>"""),
 
  ('contact', 'Contact us and complaints', f"""
-<div class="box"><p><b>Data Protection Officer</b><br>{CO}<br>{ADDR}<br>Email: <a href="mailto:{MAIL}">{MAIL}</a></p></div>
+<div class="box"><p><b>Data Protection Officer</b><br>{CO}<br>{ADDR}<br>Email: <a href="mailto:{MAIL}">{MAIL}</a><br>Phone: <a href="tel:{TEL}">{PHONE}</a></p></div>
 <p>If you have a question, request or complaint about how we handle personal data, please contact our Data Protection Officer first so we can address it. If you are not satisfied with our response, you may contact the Personal Data Protection Commission of Singapore at <a href="https://www.pdpc.gov.sg" rel="noopener">pdpc.gov.sg</a>.</p>"""),
 ]
 
@@ -255,7 +257,7 @@ terms = [
 <p>We may change the Site and these Terms at any time. The updated Terms apply from the effective date shown on this page; continuing to use the Site after that date means you accept them.</p>"""),
 
  ('contact', 'Contact', f"""
-<div class="box"><p>{CO}<br>UEN {UEN}<br>{ADDR}<br>Email: <a href="mailto:{MAIL}">{MAIL}</a></p></div>"""),
+<div class="box"><p>{CO}<br>UEN {UEN}<br>{ADDR}<br>Email: <a href="mailto:{MAIL}">{MAIL}</a><br>Phone: <a href="tel:{TEL}">{PHONE}</a></p></div>"""),
 ]
 
 # ---------------------------------------------------------------- COOKIES
@@ -290,7 +292,7 @@ cookies = [
 # ------------------------------------------------------------------ LEGAL
 legal = [
  ('company', 'Who we are', f"""
-<div class="box"><p><b>{CO}</b><br>Company registration (UEN): {UEN}<br>Registered address: {ADDR}<br>Email: <a href="mailto:{MAIL}">{MAIL}</a></p></div>
+<div class="box"><p><b>{CO}</b><br>Company registration (UEN): {UEN}<br>Registered address: {ADDR}<br>Email: <a href="mailto:{MAIL}">{MAIL}</a><br>Phone: <a href="tel:{TEL}">{PHONE}</a></p></div>
 <p>The Site at wisedata.sg is operated by {CO}, a company incorporated in Singapore.</p>"""),
 
  ('general', 'General information only', """
@@ -361,6 +363,7 @@ def main():
                  '<a href="/cookies/">Cookie Policy</a><a href="/legal/">Legal Notice</a><button')
         t2, n = re.subn(r'<span class="legal-links">.*?<button', links, t, count=1, flags=re.S)
         assert n == 1
+        t2 = t2.replace('be@wisedata.sg · © 2026', 'be@wisedata.sg · +65 9021 4767 · © 2026')
         open(ip, 'w', encoding='utf8').write(t2)
 
     # sitemap + robots
