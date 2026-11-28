@@ -126,14 +126,14 @@ privacy = [
  ('about', 'About this policy', f"""
 <p>{CO} (UEN {UEN}), a company incorporated in Singapore ("<b>Wise Data</b>", "<b>we</b>", "<b>us</b>"), respects your privacy. This policy explains how we collect, use, disclose and look after personal data when you visit <b>wisedata.sg</b> or contact us, in line with Singapore's Personal Data Protection Act 2012 (the "<b>PDPA</b>").</p>
 <p>"Personal data" means data about an individual who can be identified from that data, or from that data and other information we have or are likely to have access to.</p>
-<p>This policy covers our website and our dealings with enquirers, prospective customers, investors and business contacts. It does not cover the data our customers store or process in Wise Office, Ghostdrive Enterprise or OnWise; see section 12.</p>
+<p>This policy covers our website and our dealings with enquirers, prospective customers and business contacts. It does not cover the data our customers store or process in Wise Office, Ghostdrive Enterprise or OnWise; see section 12.</p>
 <p>By using our website or submitting your details to us, you acknowledge this policy. Where the PDPA requires your consent, we obtain it as described below.</p>"""),
 
  ('collect', 'Personal data we collect', """
 <p>We collect only what we need. Depending on how you deal with us, this may include:</p>
 <div class="tw"><table>
 <tr><th>Source</th><th>Data</th></tr>
-<tr><td>Contact and enquiry forms (demo requests, pilot requests, investor briefing requests, the OnWise and seed round waitlist, general enquiries)</td><td>Name; company; work email address; team size; use case or message; for investor briefings, your indicative ticket range and any details you choose to give us</td></tr>
+<tr><td>Contact and enquiry forms (demo requests, pilot requests, the OnWise waitlist, general enquiries)</td><td>Name; company; work email address; team size; use case or message</td></tr>
 <tr><td>Email and other correspondence</td><td>Name, email address, phone number if you provide it, the content of your messages and any documents you send us</td></tr>
 <tr><td>Meetings and calls</td><td>Contact details, job title, company and notes of our discussions</td></tr>
 <tr><td>Website visits</td><td>Technical data our hosting provider records in server logs, such as IP address, browser and device type, pages requested, and date and time. We do not use analytics or advertising trackers (see our <a href="/cookies/">Cookie Policy</a>)</td></tr>
@@ -146,9 +146,8 @@ privacy = [
  ('purposes', 'Why we use personal data', """
 <p>We use personal data to:</p>
 <ul>
-<li>respond to your enquiry and give you the information, demo, pilot, proposal or investor briefing you asked for;</li>
+<li>respond to your enquiry and give you the information, demo, pilot or proposal you asked for;</li>
 <li>evaluate whether and how we can work with you, prepare proposals and enter into and perform contracts;</li>
-<li>for investor enquiries, assess eligibility (for example, whether you are an institutional or accredited investor) and comply with applicable securities, anti-money-laundering and sanctions requirements;</li>
 <li>communicate with you about our products and services where you have asked us to or have consented;</li>
 <li>operate, secure and improve our website, and detect and prevent misuse or fraud;</li>
 <li>comply with law, respond to lawful requests from authorities and establish, exercise or defend legal claims; and</li>
@@ -216,14 +215,14 @@ terms = [
 
  ('purpose', 'What the Site is for', """
 <p>Paid Wise Office plans and other paid services are covered by our <a href="/terms-of-service/">Terms of Service</a> and <a href="/refunds/">Refund and Cancellation Policy</a>.</p>
-<p>The Site provides general information about Wise Data and its products and services, including Wise Office, Ghostdrive Enterprise, OnWise and Wise Data Centre, and lets you contact us. It is intended for business users and is not directed at consumers or children.</p>
+<p>The Site provides general information about Wise Data and its products and services, including Wise Office, Ghostdrive Enterprise and OnWise, and lets you contact us. It is intended for business users and is not directed at consumers or children.</p>
 <p>Information on the Site is a general description only. It is not an offer capable of acceptance, and it does not by itself create a contract. Services are supplied under a separate written agreement, proposal or order form signed or accepted by both parties (a "<b>Services Agreement</b>"). If a Services Agreement conflicts with these Terms, the Services Agreement prevails for the services it covers.</p>"""),
 
  ('info', 'Accuracy and indicative information', """
 <p>We take reasonable care to keep the Site accurate and current, but we do not warrant that it is complete or error-free. In particular, prices, calculators, cost and savings estimates, timelines, performance figures and market data are <b>indicative</b> only, and any price or commitment is confirmed only in a proposal or Services Agreement. Example conversations, screens and visuals are illustrative. Product features and specifications may change.</p>"""),
 
  ('ip', 'Intellectual property', f"""
-<p>The Site and its content, including text, graphics, logos, animations, software and layout, are owned by or licensed to {CO} and are protected by copyright, trade mark and other laws. "Wise Data", "Wise Office", "Wise Data Centre" and "OnWise" are marks of Wise Data. Other names, including Ghostdrive and NVIDIA, belong to their respective owners and are used for identification only.</p>
+<p>The Site and its content, including text, graphics, logos, animations, software and layout, are owned by or licensed to {CO} and are protected by copyright, trade mark and other laws. "Wise Data", "Wise Office" and "OnWise" are marks of Wise Data. Other names, including Ghostdrive and NVIDIA, belong to their respective owners and are used for identification only.</p>
 <p>You may view the Site and print or download extracts for your own internal business use. You must not copy, reproduce, republish, modify, frame or commercially exploit the Site or its content, or remove any notices from it, without our prior written permission.</p>"""),
 
  ('use', 'Acceptable use', """
@@ -244,7 +243,7 @@ terms = [
 <p>The Site may link to or rely on third-party websites and services. We do not control them, do not endorse them and are not responsible for their content or practices.</p>"""),
 
  ('disclaimer', 'Disclaimers', """
-<p>To the fullest extent permitted by law, the Site and its content are provided "<b>as is</b>" and "<b>as available</b>", and we exclude all warranties, conditions and representations, whether express or implied, including as to accuracy, fitness for a particular purpose, availability and freedom from errors or harmful components. Nothing on the Site is legal, financial, tax, investment or compliance advice. See the <a href="/legal/">Legal Notice</a> for important notices, including about Wise Data Centre.</p>"""),
+<p>To the fullest extent permitted by law, the Site and its content are provided "<b>as is</b>" and "<b>as available</b>", and we exclude all warranties, conditions and representations, whether express or implied, including as to accuracy, fitness for a particular purpose, availability and freedom from errors or harmful components. Nothing on the Site is legal, financial, tax, investment or compliance advice. See the <a href="/legal/">Legal Notice</a> for important notices.</p>"""),
 
  ('liability', 'Limitation of liability', """
 <p>To the fullest extent permitted by law, Wise Data and its directors, officers, employees and affiliates are not liable for any indirect, incidental, special or consequential loss, or any loss of profit, revenue, business, goodwill or data, arising out of or in connection with your use of or reliance on the Site, whether in contract, tort (including negligence) or otherwise. Where liability cannot be excluded, our total liability for all claims relating to the Site is limited to S$1,000.</p>
@@ -298,16 +297,6 @@ legal = [
  ('general', 'General information only', """
 <p>The content of this Site is provided for general information about Wise Data and its products and services. It is not legal, financial, tax, investment, accounting or compliance advice, and you should not rely on it as such. Compliance mappings and regulatory references are advisory only; you should obtain your own professional advice for your circumstances.</p>"""),
 
- ('datacentre', 'Wise Data Centre: not an offer of securities', """
-<div class="box"><p><b>Information only.</b> Nothing on this Site, including the Wise Data Centre pages and investor briefing, is an offer of securities or any other investment product, an invitation or solicitation to make an offer or to invest, or investment advice. No prospectus or offer document has been registered with the Monetary Authority of Singapore in connection with it.</p></div>
-<ul>
-<li>Any investment would be made only on the basis of definitive documentation and subject to eligibility checks, due diligence and applicable law.</li>
-<li>Information about investment opportunities is directed only to institutional investors and accredited investors, as defined in the Securities and Futures Act 2001 of Singapore, and we may ask you to confirm your status before sharing further details.</li>
-<li>Wise Data Centre projects are in development. Illustrations, renders and animations are concept visuals and do not depict existing facilities.</li>
-<li>Costs, returns, timelines and capacities shown are indicative estimates based on stated assumptions. They are not forecasts, guarantees or promises, and actual results may differ materially. Past or market performance is not a guide to the future.</li>
-<li>Market figures come from the sources cited, as at the dates given. We have not independently verified third-party information.</li>
-<li>Investing in infrastructure and data centre projects involves risk, including loss of capital. Seek independent professional advice before making any investment decision.</li>
-</ul>"""),
 
  ('forward', 'Forward-looking statements', """
 <p>Some statements on the Site look to the future, such as plans, expectations, targets and market opportunities. They reflect our current views and are subject to risks and uncertainties, including regulatory, power availability, construction, supply chain, market and financing risks, which could cause actual outcomes to differ materially. We undertake no obligation to update them except as required by law.</p>"""),
@@ -334,7 +323,7 @@ SPECS = {
     'privacy': ('Privacy Policy', 'How Wise Data collects, uses, discloses and protects personal data under Singapore\'s Personal Data Protection Act.', privacy),
     'terms': ('Terms of Use', 'The terms that apply when you use the Wise Data website.', terms),
     'cookies': ('Cookie Policy', 'Wise Data\'s website sets no cookies and uses no analytics or advertising trackers.', cookies),
-    'legal': ('Legal Notice', 'Company details, disclaimers and important notices for the Wise Data website, including Wise Data Centre.', legal),
+    'legal': ('Legal Notice', 'Company details, disclaimers and important notices for the Wise Data website.', legal),
 }
 
 def main():

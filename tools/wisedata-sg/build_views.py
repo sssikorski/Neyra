@@ -8,8 +8,6 @@ src = open(os.path.join(OUT, 'index.html'), encoding='utf8').read()
 VIEWS = {
     'office': ('office', 'Wise Office · Wise Data',
                'The private AI office: agents research and draft from your company’s files, encrypted on your own devices. A person approves what matters. Wise Office by Wise Data, Singapore.'),
-    'datacentre': ('dc', 'Wise Data Centre · Wise Data',
-                   'Modular AI data centre projects in Johor (Malaysia) and Indonesia. Project information for qualified investors, from Wise Data.'),
     'ghostdrive': ('gd', 'Ghostdrive Enterprise · Wise Data',
                    'Encrypted company files and private AI on your own nodes. Ghostdrive Enterprise, deployed by Wise Data.'),
     'onwise': ('wee', 'OnWise · Wise Data',
@@ -57,10 +55,19 @@ nf = re.sub(r'<div class="eyebrow">Legal</div>', '<div class="eyebrow">404</div>
 nf = re.sub(r'<div class="meta">.*?</div>', '', nf, count=1)
 open(os.path.join(OUT, '404.html'), 'w', encoding='utf8').write(nf)
 
-urls = ['', 'office/', 'datacentre/', 'ghostdrive/', 'onwise/', 'about/', 'contact/', 'terms-of-service/', 'refunds/', 'privacy/', 'terms/', 'cookies/', 'legal/']
+urls = ['', 'office/', 'ghostdrive/', 'onwise/', 'about/', 'contact/', 'terms-of-service/', 'refunds/', 'privacy/', 'terms/', 'cookies/', 'legal/']
 sm = '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + ''.join(
     '  <url><loc>https://wisedata.sg/%s</loc></url>\n' % u for u in urls) + '</urlset>\n'
 open(os.path.join(OUT, 'sitemap.xml'), 'w').write(sm)
+# /datacentre/ is off the site for now; its address goes to the home page
+os.makedirs(os.path.join(OUT, 'datacentre'), exist_ok=True)
+open(os.path.join(OUT, 'datacentre', 'index.html'), 'w', encoding='utf8').write('''<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><title>Wise Data</title>
+<meta name="robots" content="noindex"><link rel="canonical" href="https://wisedata.sg/">
+<meta http-equiv="refresh" content="0; url=/">
+<script>location.replace('/')</script></head>
+<body><p><a href="/">Wise Data</a></p></body></html>
+''')
 # old /wee/ address redirects to /onwise/
 os.makedirs(os.path.join(OUT, 'wee'), exist_ok=True)
 open(os.path.join(OUT, 'wee', 'index.html'), 'w', encoding='utf8').write('''<!doctype html>

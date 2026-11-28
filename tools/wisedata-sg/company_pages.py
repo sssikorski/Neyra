@@ -23,10 +23,9 @@ terms_service = [
 <tr><td>Wise Office</td><td>Software as a service: a private AI office with agents, encrypted Drive, Docs, Sign, Meet, Vault, Radar and related apps, used on your own devices and your company's node</td><td>Early access, paid plans available on request</td></tr>
 <tr><td>Ghostdrive Enterprise</td><td>Deployment, hardware sourcing and support for encrypted company storage and private AI on your own machines</td><td>Pilots under a written proposal</td></tr>
 <tr><td>OnWise</td><td>A messenger for people, AI agents and companies</td><td>In development. Nothing is sold yet; the waitlist is free</td></tr>
-<tr><td>Wise Data Centre</td><td>Data centre projects in development</td><td>Not offered for sale on this website. Information only</td></tr>
 </table></div>
-<p>We do not sell physical goods through the website, and we do not accept investments, deposits or payments for securities through it.</p>
-<p>Wise Data does not hold money for customers or transfer money on their behalf. Payment features shown in our products, such as an OnWise wallet or payments in a deal room, are planned to be provided by licensed payment partners under their own terms.</p>"""),
+<p>We do not sell physical goods through the website.</p>
+<p>Wise Data sells software and services only. We do not hold money for customers, take deposits or transfer money on anyone's behalf.</p>"""),
 
  ('prices', 'Plans and prices', """
 <div class="tw"><table>
@@ -81,7 +80,7 @@ refunds = [
 <li>Changed your mind? Ask within <b>14 days</b> of your first payment for a plan and we refund it in full.</li>
 <li>Membership Plus can be cancelled at any time; it ends at the end of the month you paid for.</li>
 <li>Charged twice or charged the wrong amount? We refund the difference in full, whenever you tell us.</li>
-<li>The OnWise waitlist is free. We take no payments for OnWise or for the Wise Data seed round through this website.</li>
+<li>The OnWise waitlist is free. We take no payments for OnWise.</li>
 </ul>"""),
 
  ('plans', 'Refunds by plan', """
@@ -121,8 +120,7 @@ contact = [
 <tr><td>A Wise Office demo, plans and billing</td><td><a href="/office/#start">Book a demo</a>, or email <a href="mailto:{MAIL}">{MAIL}</a></td></tr>
 <tr><td>Cancellation or a refund</td><td>Email <a href="mailto:{MAIL}">{MAIL}</a> with your invoice number. See the <a href="/refunds/">Refund and Cancellation Policy</a></td></tr>
 <tr><td>A Ghostdrive Enterprise pilot</td><td><a href="/ghostdrive/#gd-pilot">Book a pilot</a></td></tr>
-<tr><td>Early access to OnWise, and seed round news</td><td><a href="/onwise/#wee-beta">Join the waitlist</a></td></tr>
-<tr><td>Wise Data Centre information for qualified investors</td><td><a href="/datacentre/#dc-brief">Request a briefing</a></td></tr>
+<tr><td>Early access to OnWise</td><td><a href="/onwise/#wee-beta">Join the waitlist</a></td></tr>
 <tr><td>Personal data and privacy requests</td><td>Our Data Protection Officer, at <a href="mailto:{MAIL}">{MAIL}</a>. See the <a href="/privacy/">Privacy Policy</a></td></tr>
 <tr><td>A security issue</td><td>Email <a href="mailto:{MAIL}">{MAIL}</a> with "Security" in the subject</td></tr>
 </table></div>"""),
@@ -130,7 +128,7 @@ contact = [
 
 about = [
  ('who', 'Who we are', f"""
-<p>{CO} is a Singapore company (UEN {UEN}) that builds private AI infrastructure for businesses: software that lets a company use AI on its own data without handing that data to someone else, and the machines and data centres it runs on.</p>
+<p>{CO} is a Singapore company (UEN {UEN}) that builds private AI software and infrastructure for businesses: software that lets a company use AI on its own data without handing that data to someone else, and the machines it runs on.</p>
 <p>We serve companies in Singapore and Southeast Asia, from founders and professional firms to larger teams that need to keep client data under their own control.</p>"""),
 
  ('products', 'What we offer', """
@@ -139,7 +137,6 @@ about = [
 <tr><td><a href="/office/">Wise Office</a></td><td>A private AI office: agents research and draft from a company's encrypted files, and a person approves what matters</td><td>Early access, paid plans from US$369</td></tr>
 <tr><td><a href="/ghostdrive/">Ghostdrive Enterprise</a></td><td>Encrypted company storage and memory for AI, deployed on the company's own machines</td><td>Pilots</td></tr>
 <tr><td><a href="/onwise/">OnWise</a></td><td>A messenger for a team, its AI agents and the companies it works with</td><td>In development, free waitlist</td></tr>
-<tr><td><a href="/datacentre/">Wise Data Centre</a></td><td>Modular AI data centre projects in Johor, Malaysia and Indonesia</td><td>Projects in development, information only</td></tr>
 </table></div>"""),
 
  ('money', 'How we earn', """
@@ -162,5 +159,5 @@ SPECS = {
     'terms-of-service': ('Terms of Service', 'The terms for buying and using Wise Data\'s paid services, including Wise Office plans, prices, payment, delivery, renewal and cancellation.', terms_service, 'Legal'),
     'refunds': ('Refund and Cancellation Policy', 'How cancellations and refunds work for Wise Office and other Wise Data services.', refunds, 'Legal'),
     'contact': ('Contact', 'How to reach Wise Data Pte. Ltd.: email, registered address, company registration number and where to send each kind of request.', contact, 'Company'),
-    'about': ('About Wise Data', 'Wise Data Pte. Ltd. is a Singapore company building private AI infrastructure: Wise Office, Ghostdrive Enterprise, OnWise and Wise Data Centre.', about, 'Company'),
+    'about': ('About Wise Data', 'Wise Data Pte. Ltd. is a Singapore company building private AI software and infrastructure: Wise Office, Ghostdrive Enterprise and OnWise.', about, 'Company'),
 }

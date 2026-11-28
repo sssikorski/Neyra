@@ -85,7 +85,7 @@ DECISIONS = ('<div class="mk-hd"><div class="mk-seg mk-s"><span class="on">Decis
              + '<div class="mk-big"><b>24 decisions</b><span>Approve, or open to look first.</span></div>'
              + '<div class="mk-card"><span class="mk-src">Digest · CEO · Weekly digest</span><b>Your week in one page</b><p>56 tasks, 68% without a person stepping in.</p><div class="mk-bt"><span class="w">Open</span><span>Details</span></div></div>'
              + '<div class="mk-card"><span class="mk-src">Chats · Agent 1 · Q4 close</span><b>Approve the Q4 forecast</b><p>Margin 31%, two points above Q3. The board pack waits on this.</p><div class="mk-bt"><span class="w">Approve</span><span>Details</span></div></div>'
-             + '<div class="mk-card"><span class="mk-src">Wallet · Agent 1 · Finance</span><b>Pay Kinto Cloud %s</b><p>GPU credits, November invoice. Due Friday.</p><div class="mk-bt"><span class="w">Review</span><span>Details</span></div></div>' % ('<em class="mk-face">%s Face ID</em>' % ic('face'))
+             + '<div class="mk-card"><span class="mk-src">Finance · Agent 1 · Invoices</span><b>Pay Kinto Cloud %s</b><p>GPU credits, November invoice. Due Friday.</p><div class="mk-bt"><span class="w">Review</span><span>Details</span></div></div>' % ('<em class="mk-face">%s Face ID</em>' % ic('face'))
              + tabbar('chat'))
 
 CLIENT = ('<div class="mk-hd">%s<span class="mk-av mk-s alt"><span>CX</span></span><div class="mk-ht"><b>Client X renewal</b><span>4 people, 2 agents</span></div>%s%s</div>' % (ib('back', cls='bare'), ib('video', cls='bare'), ib('phone', cls='bare'))

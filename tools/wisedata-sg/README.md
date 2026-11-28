@@ -4,8 +4,9 @@ After editing `wisedata-sg/index.html`, regenerate the derived files, in this or
 
     python3 tools/wisedata-sg/build_pages.py           # privacy, terms, cookies, legal pages
     python3 tools/wisedata-sg/office/apply_office.py   # Wise Office page (office/main.html, office.css, office.js) into index.html
-    python3 tools/wisedata-sg/onwise/apply_onwise.py   # OnWise page and the seed-round toast with its waitlist form
-    python3 tools/wisedata-sg/build_views.py           # /office/, /datacentre/, /ghostdrive/, /onwise/, 404, sitemap
+    python3 tools/wisedata-sg/onwise/apply_onwise.py   # OnWise page and its waitlist dialog
+    python3 tools/wisedata-sg/apply_compliance.py      # review mode: Wise Data Centre and investor wording off the site
+    python3 tools/wisedata-sg/build_views.py           # /office/, /ghostdrive/, /onwise/ (/datacentre/ redirects home), 404, sitemap
     python3 tools/wisedata-sg/build_office.py          # Wise Office sub-pages, assets/site.css, sitemap entries
 
 `index.html` is the single source: the product URLs are copies of it with their own title and canonical,
@@ -23,10 +24,9 @@ The Wise Office page follows the positioning of wiseoffice.ai, in the wisedata.s
   `/office/security/` and `/office/data/`. These pages reuse the header, menu, footer and styles of `index.html`
   (written to `assets/site.css`).
 
-## OnWise and the seed-round toast
+## OnWise and the waitlist
 
 - `onwise/main.html`, `onwise.css`, `onwise.js`: the `/onwise/` view, built from the OnWise app prototype.
   Screens in `wisedata-sg/assets/onwise/` are captured from the prototype at 390 x 844.
-- `seed/seed.html`, `seed.css`, `seed.js`: the seed-round toast shown on every product page, and the waitlist
-  dialog opened by any element with `data-waitlist`. Submissions go through Web3Forms to the site's inbox.
-  The toast shows again on every page load and every switch between product pages; nothing is stored in the browser.
+- `seed/seed.html`, `seed.css`, `seed.js`: the OnWise waitlist dialog, opened by any element with `data-waitlist`
+  (the seed-round toast is switched off). Submissions go through Web3Forms to the site's inbox.

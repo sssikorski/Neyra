@@ -1,24 +1,18 @@
 (function(){
-var toast=document.getElementById('sdToast'),modal=document.getElementById('sdModal'),form=document.getElementById('wlForm');
-if(!toast||!modal||!form)return;
+var modal=document.getElementById('sdModal'),form=document.getElementById('wlForm');
+if(!modal||!form)return;
 var KEY='b84ed68e-46ee-4709-a0e0-4530f626387f';
 var LIVE=location.protocol.indexOf('http')===0&&!/claude\.ai|claudeusercontent|anthropic|localhost|127\.0\.0\.1/.test(location.hostname);
-/* Shown on every page load and on every switch between product pages. Nothing is stored in the browser. */
-var tmr=null;
-function hideToast(){toast.hidden=true;toast.classList.remove('in');clearTimeout(tmr)}
-function showSoon(ms){clearTimeout(tmr);tmr=setTimeout(function(){if(modal.hidden){toast.hidden=false;toast.classList.remove('in');void toast.offsetWidth;toast.classList.add('in')}},ms)}
-showSoon(2200);
-addEventListener('viewchange',function(){showSoon(1600)});
-document.getElementById('sdToastX').addEventListener('click',hideToast);
+/* The OnWise waitlist dialog, opened by any element with data-waitlist. No toast, nothing stored in the browser. */
 
 var last=null;
 function open(kind){
-  last=document.activeElement;hideToast();
-  var sel=form.elements.interest;if(kind==='seed')sel.value='seed';else if(kind==='onwise')sel.value='access';
+  last=document.activeElement;
+  var sel=form.elements.interest;sel.value='access';
   modal.hidden=false;modal.classList.add('in');document.body.classList.add('sd-lock');
   setTimeout(function(){form.elements.name.focus()},60);
 }
-function close(){modal.hidden=true;modal.classList.remove('in');document.body.classList.remove('sd-lock');if(last&&last.focus)last.focus();showSoon(5000)}
+function close(){modal.hidden=true;modal.classList.remove('in');document.body.classList.remove('sd-lock');if(last&&last.focus)last.focus()}
 document.addEventListener('click',function(e){
   var t=e.target.closest('[data-waitlist]');if(t){e.preventDefault();open(t.getAttribute('data-waitlist'));return}
   if(e.target.closest('[data-sd-close]'))close();
