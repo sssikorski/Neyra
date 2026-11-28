@@ -2487,6 +2487,14 @@ body.sd-lock{overflow:hidden}
 /* DC-HIDE-END */
 </style>
 
+<style id="cur-css">
+.cur-tg{display:inline-flex;gap:4px;padding:4px;margin-top:26px;border-radius:999px;border:1px solid var(--line-strong);background:var(--panel)}
+.cur-tg button{font:600 13px/1 var(--f-display);color:var(--muted);background:none;border:0;border-radius:999px;padding:9px 14px;cursor:pointer}
+.cur-tg button[aria-pressed="true"]{background:var(--blue);color:#fff}
+.cur-tg+.wo-plans{margin-top:18px}
+.cur-tg+.wo-tw{margin-top:14px}
+.wo-plans .pp b .px,.px{font:inherit;color:inherit;letter-spacing:inherit}
+</style>
 </head>
 <body data-view="wee">
 <header class="nav">
@@ -2795,7 +2803,7 @@ body.sd-lock{overflow:hidden}
       <li class="dc-rv"><div class="gs-top"><span class="gs-n">01</span><span class="st t-road">IN DEVELOPMENT</span></div><b>Sealed on the device</b><p>Files are encrypted on the laptop or phone before they move. Keys come from a passkey or 24 recovery words and stay with you.</p><code>AES-256-GCM · HKDF-SHA256</code></li>
       <li class="dc-rv"><div class="gs-top"><span class="gs-n">02</span><span class="st t-road">IN DEVELOPMENT</span></div><b>Split into blocks</b><p>Each file becomes small blocks, each checked against its fingerprint on read. Edit a page, and only the changed blocks sync.</p><code>Blocks ≤256 KiB · SHA2-256</code></li>
       <li class="dc-rv"><div class="gs-top"><span class="gs-n">03</span><span class="st t-road">IN DEVELOPMENT</span></div><b>Kept by your nodes</b><p>Blocks live on your devices and on company nodes in your office or data centre. File content is stored on your devices and company nodes, not in a vendor-run cloud.</p><code>Company node · backup node</code></li>
-      <li class="dc-rv"><div class="gs-top"><span class="gs-n">04</span><span class="st t-live">LIVE</span></div><b>Read by your AI</b><p>The model runs on the device or on your node. Wise Office works from your Data Room, and asks before it spends, signs or sends.</p><code>On-device model · your node</code></li>
+      <li class="dc-rv"><div class="gs-top"><span class="gs-n">04</span><span class="st t-road">IN DEVELOPMENT</span></div><b>Read by your AI</b><p>The model runs on the device or on your node. Wise Office works from your Data Room, and asks before it spends, signs or sends.</p><code>On-device model · your node</code></li>
     </ol>
     <div class="gstat">
       <div><span class="st t-live">LIVE</span><span>Vault, passkeys and recovery words, notes, memory search, Wise Office, device sync, messages, company node</span></div>
@@ -3055,7 +3063,7 @@ body.sd-lock{overflow:hidden}
     <span class="kc-h">Plans</span>
     <h2>For you, and for your work.</h2>
     <p class="lede">Two plans, each with a free trial. Prices are announced at launch.</p>
-    <div class="wo-plans">
+    <div class="cur-tg" role="group" aria-label="Currency"><button type="button" data-cur="sgd" aria-pressed="true">S$ SGD</button><button type="button" data-cur="usd" aria-pressed="false">US$ USD</button></div><div class="wo-plans">
       <div class="pl">
         <span class="pn">Wise Person</span>
         <p class="pd">Your own agents for life admin. Rooms with family and friends.</p>
@@ -3321,17 +3329,17 @@ body.sd-lock{overflow:hidden}
   <div class="wrap">
     <span class="kc-h">Compared</span>
     <h2>The big assistants run in their maker’s cloud. Wise Office runs where you say.</h2>
-    <div class="wo-tw"><table class="wo-t wo-cmp">
+    <div class="cur-tg" role="group" aria-label="Currency"><button type="button" data-cur="sgd" aria-pressed="true">S$ SGD</button><button type="button" data-cur="usd" aria-pressed="false">US$ USD</button></div><div class="wo-tw"><table class="wo-t wo-cmp">
       <thead><tr><th scope="col"><span class="sr">Question</span></th><th scope="col" class="us">Wise Office</th><th scope="col">Microsoft 365 Copilot</th><th scope="col">ChatGPT Business</th></tr></thead>
       <tbody>
         <tr><th scope="row">Where the AI runs</th><td class="us">Your device, your server, or a provider with your own key</td><td>Microsoft’s cloud</td><td>OpenAI’s cloud</td></tr>
         <tr><th scope="row">Who holds the keys to your files</th><td class="us">You. Files are encrypted on your devices</td><td>Microsoft: service-side encryption at rest and in transit</td><td>OpenAI: AES-256 encryption at rest</td></tr>
         <tr><th scope="row">Trained on your data</th><td class="us">Not by us. With your own key, that provider’s terms apply</td><td>No</td><td>No, by default</td></tr>
         <tr><th scope="row">Payments, new recipients, deletions outside the vault</th><td class="us">Always wait for a person. No setting turns this off for money</td><td>Not stated on the page we read</td><td>Not stated on the page we read</td></tr>
-        <tr><th scope="row">Price</th><td class="us">US$369 a year for one person (Solo); US$369 a month for the whole company</td><td>US$21 list price, added to a Microsoft 365 plan</td><td>US$20</td></tr>
+        <tr><th scope="row">Price</th><td class="us"><span class="px" data-sgd="S$498" data-usd="US$369">S$498</span> a year for one person (Solo); <span class="px" data-sgd="S$498" data-usd="US$369">S$498</span> a month for the whole company</td><td><span class="px" data-sgd="S$28.35" data-usd="US$21">S$28.35</span> list price, added to a Microsoft 365 plan</td><td><span class="px" data-sgd="S$27" data-usd="US$20">S$27</span></td></tr>
       </tbody>
     </table></div>
-    <p class="fine wo-src">Rivals’ facts are from their own pages, read on 22 November 2026; their prices are US dollars per person a month, as listed for yearly billing. Sources: <a href="https://learn.microsoft.com/en-us/copilot/plan/microsoft-365-copilot-privacy" rel="noopener" target="_blank">Microsoft 365 Copilot privacy</a>, <a href="https://www.microsoft.com/en-us/copilot/pricing/business" rel="noopener" target="_blank">Copilot Business pricing</a>, <a href="https://openai.com/business-data/" rel="noopener" target="_blank">OpenAI business data</a>, <a href="https://openai.com/business/pricing" rel="noopener" target="_blank">OpenAI business pricing</a>.</p>
+    <p class="fine wo-src">Rivals’ facts are from their own pages, read on 22 November 2026; their prices are per person a month, as listed in US dollars for yearly billing and shown here at US$1 = S$1.35. Sources: <a href="https://learn.microsoft.com/en-us/copilot/plan/microsoft-365-copilot-privacy" rel="noopener" target="_blank">Microsoft 365 Copilot privacy</a>, <a href="https://www.microsoft.com/en-us/copilot/pricing/business" rel="noopener" target="_blank">Copilot Business pricing</a>, <a href="https://openai.com/business-data/" rel="noopener" target="_blank">OpenAI business data</a>, <a href="https://openai.com/business/pricing" rel="noopener" target="_blank">OpenAI business pricing</a>.</p>
   </div>
 </section>
 
@@ -3340,22 +3348,22 @@ body.sd-lock{overflow:hidden}
   <div class="wrap">
     <span class="kc-h">Plans</span>
     <h2>Just you, or everyone.</h2>
-    <p class="lede">Solo for one person, US$369 a year. Membership Plus for the company, US$369 a month: up to 369 people in one workspace, on your own node.</p>
-    <div class="wo-plans">
+    <p class="lede">Solo for one person, <span class="px" data-sgd="S$498" data-usd="US$369">S$498</span> a year. Membership Plus for the company, <span class="px" data-sgd="S$498" data-usd="US$369">S$498</span> a month: up to 369 people in one workspace, on your own node.</p>
+    <div class="cur-tg" role="group" aria-label="Currency"><button type="button" data-cur="sgd" aria-pressed="true">S$ SGD</button><button type="button" data-cur="usd" aria-pressed="false">US$ USD</button></div><div class="wo-plans">
       <div class="pl">
         <span class="pn">Solo</span>
-        <div class="pp"><b>US$369</b><span>for one person, a year, paid once</span></div>
+        <div class="pp"><b><span class="px" data-sgd="S$498" data-usd="US$369">S$498</span></b><span>for one person, a year, paid once</span></div>
         <p class="pd">Your own private office, for a year.</p>
         <ul><li>One person</li><li>All available apps, from Agents to Drive, Sign and Meet</li><li>Agents that work for you, with your approval</li><li>AI on your devices or your own API key</li><li>One payment a year, no auto-renewal</li><li>Email support</li></ul>
       </div>
       <div class="pl hl">
         <span class="pn">Wise Membership Plus</span>
-        <div class="pp"><b>US$369</b><span>per company, a month</span></div>
+        <div class="pp"><b><span class="px" data-sgd="S$498" data-usd="US$369">S$498</span></b><span>per company, a month</span></div>
         <p class="pd">Your whole company in one private office.</p>
         <ul><li>Up to 369 people</li><li>One shared workspace</li><li>All available apps, from Agents to Drive, Sign and Meet</li><li>Your company’s own node, at the edge</li><li>AI on your devices, your node or your own API key</li><li>10 TB of sealed network backup, shared</li><li>Invite your team into the workspace</li><li>Priority support</li></ul>
       </div>
     </div>
-    <p class="fine wo-pnote">Making an account is free, so you can look around first. Agents need Solo or Membership Plus; adding people or calls to your company needs Membership Plus. In early access plans start on request, and our team helps your IT start your company’s node. Prices in US dollars; taxes are added where the law requires them. See the <a href="/terms-of-service/">Terms of Service</a> and <a href="/refunds/">Refund and Cancellation Policy</a>.</p>
+    <p class="fine wo-pnote">Making an account is free, so you can look around first. Agents need Solo or Membership Plus; adding people or calls to your company needs Membership Plus. In early access plans start on request, and our team helps your IT start your company’s node. Prices in Singapore dollars (SGD); taxes are added where the law requires them. See the <a href="/terms-of-service/">Terms of Service</a> and <a href="/refunds/">Refund and Cancellation Policy</a>.</p>
     <p class="wo-more"><a href="/office/pricing/">Pricing questions, answered <span aria-hidden="true">→</span></a></p>
   </div>
 </section>
@@ -3370,7 +3378,7 @@ body.sd-lock{overflow:hidden}
       <div><dt>Nodes</dt><dd>Your own, on your premises</dd></div>
       <div><dt>Models</dt><dd>On your own servers</dd></div>
       <div><dt>Contract</dt><dd>Data processing agreement</dd></div>
-      <div><dt>Billing</dt><dd>Monthly, in US dollars</dd></div>
+      <div><dt>Billing</dt><dd>Monthly, in Singapore dollars</dd></div>
       <div><dt>Plan</dt><dd>Membership Plus</dd></div>
     </dl>
     <div class="wo-ctas"><a class="btn btn-primary" href="#start">Talk to sales</a><a class="btn btn-ghost" href="/office/enterprise/">See Enterprise <span aria-hidden="true">→</span></a></div>
@@ -3403,7 +3411,7 @@ body.sd-lock{overflow:hidden}
         <div><span class="w">STEP 1</span><div><b>A first call.</b><span class="s">We find the first piece of work worth handing to agents, and who approves it.</span></div></div>
         <div><span class="w">STEP 2</span><div><b>A pilot.</b><span class="s">A small team tries it on real work before you commit.</span></div></div>
         <div><span class="w">STEP 3</span><div><b>A security briefing.</b><span class="s">Your IT gets the architecture, the cryptography and the list of what our servers can see.</span></div></div>
-        <div><span class="w">STEP 4</span><div><b>One contract.</b><span class="s">An order form with Wise Data Pte. Ltd. under Singapore law, billed monthly in US dollars.</span></div></div>
+        <div><span class="w">STEP 4</span><div><b>One contract.</b><span class="s">An order form with Wise Data Pte. Ltd. under Singapore law, billed monthly in Singapore dollars.</span></div></div>
         <div><span class="w">STEP 5</span><div><b>Your nodes, started.</b><span class="s">Your IT starts the company’s nodes with our help, and we help your team sign in and hire the first agents.</span></div></div>
       </div>
     </div>
@@ -3435,7 +3443,7 @@ body.sd-lock{overflow:hidden}
       <span class="v-home">Examples on this site are illustrative. Products marked in development are not yet available for purchase.</span>
       <span class="v-gd">Ghostdrive Enterprise: Ghostdrive is an encrypted storage and memory system. Wise Data provides enterprise deployment, hardware, Wise Office and support. Feature status and technical details are as published by Ghostdrive, October 2026. Compliance mapping is advisory, not legal advice.</span>
       <span class="v-wee">Screens are from the OnWise app in development. Names, companies and figures in them are examples. Features and plans may change before launch. OnWise stores files and memory on Ghostdrive; encryption details are as published by Ghostdrive.</span>
-      <span class="v-office">The task and approval shown are an example. Prices in US dollars; taxes are added where the law requires them. Wise Office is in early access: plans start on request. Rivals’ facts are from their own pages, read on 22 November 2026.</span>
+      <span class="v-office">The task and approval shown are an example. Prices in Singapore dollars (SGD); taxes are added where the law requires them. Wise Office is in early access: plans start on request. Rivals’ facts are from their own pages, read on 22 November 2026.</span>
       <span class="legal-links"><a href="/about/">About</a><a href="/contact/">Contact</a><a href="/terms-of-service/">Terms of Service</a><a href="/refunds/">Refund Policy</a><a href="/privacy/">Privacy Policy</a><a href="/terms/">Terms of Use</a><a href="/cookies/">Cookie Policy</a><a href="/legal/">Legal Notice</a><button type="button" class="sharebtn" id="shareBtn">Share this page</button></span>
       <span>Wise Data Pte. Ltd. · UEN 202317584K · 883 North Bridge Road, #17-05, Southbank, Singapore 198785 · be@wisedata.sg · +65 9021 4767 · © 2026</span>
     </div>
@@ -3889,5 +3897,13 @@ form.addEventListener('submit',async function(e){
 })();
 </script>
 <!-- SEED-END -->
+<script id="cur-js">
+(function(){var K='wdCurrency';
+function set(c){document.querySelectorAll('.px').forEach(function(e){e.textContent=e.getAttribute(c==='usd'?'data-usd':'data-sgd')});
+document.querySelectorAll('.cur-tg button').forEach(function(b){b.setAttribute('aria-pressed',String(b.getAttribute('data-cur')===c))});
+try{localStorage.setItem(K,c)}catch(_){}}
+document.addEventListener('click',function(e){var b=e.target.closest('.cur-tg button');if(b)set(b.getAttribute('data-cur'))});
+var c='sgd';try{c=localStorage.getItem(K)||'sgd'}catch(_){}if(c!=='sgd')set(c);})();
+</script>
 </body>
 </html>

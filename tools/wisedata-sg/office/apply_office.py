@@ -65,7 +65,7 @@ rep('<b>Wise Office</b><span>AI agents for your departments. Call one. It gets d
 rep_re(r'<nav class="v-office" aria-label="Footer">.*?</nav>',
        '<nav class="v-office" aria-label="Footer"><a href="#apps">Apps</a><a href="/office/pricing/">Pricing</a><a href="/office/security/">Security</a><a href="/office/enterprise/">Enterprise</a><a href="/office/data/">Data</a><a href="#start">Book a demo</a></nav>')
 rep('<span class="v-office">Conversations shown are illustrative. Prices and calculator results are indicative, in US dollars unless shown otherwise, and confirmed in a proposal.</span>',
-    '<span class="v-office">The task and approval shown are an example. Prices in US dollars; taxes are added where the law requires them. Wise Office is in early access: plans start on request. Rivals’ facts are from their own pages, read on 22 November 2026.</span>')
+    '<span class="v-office">The task and approval shown are an example. Prices in Singapore dollars (SGD); taxes are added where the law requires them. Wise Office is in early access: plans start on request. Rivals’ facts are from their own pages, read on 22 November 2026.</span>')
 
 # 5. home page copy
 rep('<span class="hm-d">An AI workforce for your departments.</span>', '<span class="hm-d">The private AI office.</span>')
