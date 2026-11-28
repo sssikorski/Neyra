@@ -9,7 +9,6 @@ OUT = os.environ.get('WD_OUT', os.path.join(HERE, '..', '..', 'wisedata-sg'))
 SRC = open(os.path.join(OUT, 'index.html'), encoding='utf8').read()
 C = json.load(open(os.path.join(HERE, 'office', 'content.json'), encoding='utf8'))
 e = lambda t: html.escape(t, quote=False)
-SIGNUP = 'https://wiseoffice.ai/#signup'
 
 # ---------- shared parts from index.html ----------
 def largest_style(s):
@@ -206,7 +205,7 @@ def faq(items, title='Questions, answered.'):
 
 def cta(title='Think beyond smart.', lede='Tell us the first piece of work worth handing to agents. We start small and on your terms.'):
     return f"""<section class="band bt start-cta"><div class="wrap"><span class="kc-h">Your office. Your keys.</span><h2>{e(title)}</h2><p class="lede">{e(lede)}</p>
-<div class="wo-ctas"><a class="btn btn-primary" href="/office/#start">Book a demo</a><a class="btn btn-ghost" href="/office/pricing/">See pricing</a><a class="btn btn-ghost" href="{SIGNUP}" rel="noopener">Sign up <span aria-hidden="true">↗</span></a></div></div></section>"""
+<div class="wo-ctas"><a class="btn btn-primary" href="/office/#start">Book a demo</a><a class="btn btn-ghost" href="/office/pricing/">See pricing</a></div></div></section>"""
 
 
 def table(rows, cmp=False):
@@ -227,7 +226,7 @@ written = []
 for slug, p in C['products'].items():
     name = p['label']
     m = hero([('Wise Office', '/office/'), ('Apps', '/office/#apps'), (name, None)], name, p['h1'], p['lede'],
-             [('Book a demo', '/office/#start', 'btn-primary'), ('Sign up <span aria-hidden="true">↗</span>', SIGNUP, 'btn-ghost')],
+             [('Book a demo', '/office/#start', 'btn-primary'), ('See pricing', '/office/pricing/', 'btn-ghost')],
              chip='Preview' if p.get('preview') else None)
     m += caps(p['points'], kc='What it does', title='What %s does.' % name)
     steps = ''.join('<li>%s</li>' % e(s) for s in p['steps'])
@@ -265,7 +264,7 @@ plans = SRC[SRC.index('<div class="wo-plans">'):]
 plans = plans[:plans.index('<p class="wo-more">')]
 m = hero([('Wise Office', '/office/'), ('Pricing', None)], 'Pricing', 'Just you, or everyone.',
          'Solo for one person, US$369 a year. Membership Plus for your whole company, US$369 a month.',
-         [('Book a demo', '/office/#start', 'btn-primary'), ('Sign up <span aria-hidden="true">↗</span>', SIGNUP, 'btn-ghost')])
+         [('Book a demo', '/office/#start', 'btn-primary')])
 m += '<section class="band bt"><div class="wrap"><span class="kc-h">Plans</span><h2>Two plans. Every app.</h2>%s<p class="fine wo-pnote">Card billing through Stripe opens to early customers first; until then, plans start on request.</p></div></section>' % plans.strip()
 m += faq([
  {'q': 'What does Membership Plus include?', 'a': 'Every app in Wise Office for up to 369 people in one shared workspace, on your company’s own node, with 10 TB of sealed network backup shared across the company and priority support. One price for the company, not per person.'},
