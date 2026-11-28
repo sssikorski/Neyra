@@ -83,6 +83,8 @@ def fix_hash_links(block):
 
 HEADER = fix_hash_links(grab('<header class="nav">', '</header>'))
 FOOTER = fix_hash_links(grab('<footer>', '</footer>'))
+SEED = (open(os.path.join(HERE, 'seed', 'seed.html'), encoding='utf8').read().strip() + '\n<script>\n'
+        + open(os.path.join(HERE, 'seed', 'seed.js'), encoding='utf8').read().strip() + '\n</script>')
 FAVICON = '<link rel="icon" type="image/png" href="/favicon.png">\n<link rel="apple-touch-icon" href="/favicon.png">'
 SCRIPT = """<script>
 (function(){const b=document.getElementById('burger'),m=document.getElementById('menu');if(!b||!m)return;
@@ -123,6 +125,7 @@ def page(path, title, desc, main):
 </main>
 {FOOTER}
 {SCRIPT}
+{SEED}
 </body>
 </html>
 """

@@ -1,0 +1,38 @@
+<div class="sd-toast" id="sdToast" role="region" aria-label="Wise Data seed round" hidden>
+  <button type="button" class="sd-x" id="sdToastX" aria-label="Close">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
+  </button>
+  <span class="sd-k"><i></i>Seed round · Coming soon</span>
+  <b class="sd-t">Wise Data is preparing a seed round to launch OnWise.</b>
+  <p class="sd-p">The agentic messenger and business network: people, their AI agents and the companies they work with, in one app.</p>
+  <div class="sd-b"><button type="button" class="btn btn-primary" data-waitlist="seed">Join the waitlist</button><a class="sd-l" href="/onwise/">About OnWise <span aria-hidden="true">→</span></a></div>
+</div>
+<div class="sd-modal" id="sdModal" hidden>
+  <div class="sd-back" data-sd-close></div>
+  <div class="sd-dlg" role="dialog" aria-modal="true" aria-labelledby="sdTitle">
+    <button type="button" class="sd-x" data-sd-close aria-label="Close">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
+    </button>
+    <span class="sd-k"><i></i>OnWise · Waitlist</span>
+    <h2 id="sdTitle">Join the waitlist.</h2>
+    <p class="sd-p">Early access to OnWise, and first news of the Wise Data seed round.</p>
+    <form id="wlForm" novalidate>
+      <div class="sd-two">
+        <label>Name<input name="name" autocomplete="name" required></label>
+        <label>Email<input name="email" type="email" autocomplete="email" required></label>
+      </div>
+      <label><span>Company <span class="sd-o">(optional)</span></span><input name="company" autocomplete="organization"></label>
+      <label>I am interested in<select name="interest">
+        <option value="access">Early access to OnWise, for me or my team</option>
+        <option value="seed">The seed round, as an investor</option>
+        <option value="partner">Partnering with Wise Data</option>
+        <option value="press">Press and media</option>
+      </select></label>
+      <label><span>Anything to add <span class="sd-o">(optional)</span></span><textarea name="message" rows="3"></textarea></label>
+      <input type="checkbox" name="botcheck" tabindex="-1" autocomplete="off" aria-hidden="true" class="sd-hp">
+      <button class="btn btn-primary" type="submit">Join the waitlist</button>
+      <p class="sd-note" id="sdNote" role="status"></p>
+      <p class="sd-fine">Information only. This is not an offer of securities or an invitation to invest. Any investment will be open only to institutional and accredited investors, subject to eligibility and definitive agreements. By joining, you agree to our <a href="/privacy/">Privacy Policy</a>.</p>
+    </form>
+  </div>
+</div>
