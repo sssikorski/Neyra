@@ -24,11 +24,27 @@ b = s.index('</main>', a) + len('</main>')
 import sys
 sys.path.insert(0, HERE)
 import mocks
-s = s[:a] + mocks.fill(rd('onwise', 'main.html')) + s[b:]
+new_main = mocks.fill(rd('onwise', 'main.html'))
+
+
+def section(html, sid):
+    """One <section id="sid">...</section> from a page."""
+    i = html.index('id="%s"' % sid)
+    i = html.rindex('<section', 0, i)
+    j = html.index('</section>', i) + len('</section>')
+    return html[i:j]
+
+
+# the motion-designed page (legacy_main.html) is the base; two app screens and the live waitlist come from main.html
+legacy = rd('onwise', 'legacy_main.html')
+cut = legacy.index('</section>', legacy.index('id="wee-plan"')) + len('</section>')
+legacy = legacy[:cut] + '\n' + section(new_main, 'wee-office') + '\n' + section(new_main, 'wee-decide') + legacy[cut:]
+legacy = legacy.replace(section(legacy, 'wee-beta'), section(new_main, 'wee-beta'))
+s = s[:a] + legacy + s[b:]
 
 # 2. the OnWise script, inside the shared script (between its own section and the home page section)
 J0, J1 = '/* ===== OnWise page (v3: built from the app prototype) ===== */', '/* ===== OnWise page end ===== */'
-js = J0 + '\n' + rd('onwise', 'onwise.js') + '\n' + J1 + '\n'
+js = J0 + '\n' + rd('onwise', 'legacy.js') + '\n' + J1 + '\n'
 if J0 in s:
     s = block(s, J0, J1 + '\n', js)
 else:
@@ -69,15 +85,15 @@ def rep_re(pattern, new):
 
 # 5. header, menu and footer for the OnWise view
 rep_re(r'(?<=<nav class="links v-wee" aria-label="Sections">).*?(?=</nav>)',
-       '\n      <a href="#wee-app">The app</a>\n      <a href="#wee-office">Workforce</a>\n      <a href="#wee-rooms">Rooms</a>\n      <a href="#wee-market">Market</a>\n      <a href="#wee-plans">Plans</a>\n    ')
+       '\n      <a href="#wee-ways">Five ways</a>\n      <a href="#wee-calls">Calls</a>\n      <a href="#wee-plan">Delegate</a>\n      <a href="#wee-office">Workforce</a>\n      <a href="#wee-o2o">Office to office</a>\n      <a href="#wee-trust">Trust</a>\n    ')
 rep_re(r'<(?:a|button)[^>]*class="btn btn-primary v-wee"[^>]*>.*?</(?:a|button)>',
        '<button type="button" class="btn btn-primary v-wee" data-waitlist="onwise">Join the waitlist</button>')
 rep_re(r'<div class="menu-l v-wee">.*?</div>',
-       '<div class="menu-l v-wee"><a href="#wee-app">The app</a><a href="#wee-office">Workforce</a><a href="#wee-decide">Decisions</a><a href="#wee-rooms">Rooms</a><a href="#wee-market">Market</a><a href="#wee-tables">Tables</a><a href="#wee-plans">Plans</a><a href="#wee-beta">Waitlist</a></div>')
+       '<div class="menu-l v-wee"><a href="#wee-ways">Five ways to talk</a><a href="#wee-calls">Calls</a><a href="#wee-plan">Delegate</a><a href="#wee-office">Workforce</a><a href="#wee-decide">Decisions</a><a href="#wee-o2o">Office to office</a><a href="#wee-room">Rooms</a><a href="#wee-trust">Trust</a><a href="#wee-beta">Waitlist</a></div>')
 rep_re(r'<nav class="v-wee" aria-label="Footer">.*?</nav>',
-       '<nav class="v-wee" aria-label="Footer"><a href="#wee-app">The app</a><a href="#wee-rooms">Rooms</a><a href="#wee-market">Market</a><a href="#wee-plans">Plans</a><a href="#wee-beta">Waitlist</a></nav>')
+       '<nav class="v-wee" aria-label="Footer"><a href="#wee-ways">Five ways</a><a href="#wee-calls">Calls</a><a href="#wee-plan">Delegate</a><a href="#wee-o2o">Office to office</a><a href="#wee-trust">Trust</a><a href="#wee-beta">Waitlist</a></nav>')
 rep_re(r'<span class="v-wee">.*?</span>',
-       '<span class="v-wee">Screens are from the OnWise app in development. Names, companies and figures in them are examples. Features and plans may change before launch. OnWise stores files and memory on Ghostdrive; encryption details are as published by Ghostdrive.</span>')
+       '<span class="v-wee">Conversations and screens shown are illustrative; names, companies and figures are examples. Features and plans may change before launch. OnWise stores files and memory on Ghostdrive; encryption details are as published by Ghostdrive.</span>')
 
 open(P, 'w', encoding='utf8').write(s)
 print('applied OnWise landing and seed toast to', P)
