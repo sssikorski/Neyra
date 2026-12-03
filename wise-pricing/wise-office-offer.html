@@ -1,0 +1,219 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Wise Office — Offer</title>
+<style>
+@font-face{font-family:'Inter Tight';font-weight:400 700;src:url(assets/inter-tight.woff2) format('woff2')}
+@font-face{font-family:'IBM Plex Sans';font-weight:400 600;src:url(assets/plex-sans.woff2) format('woff2')}
+@font-face{font-family:'Plex Mono';font-weight:400;src:url(assets/plex-mono-400.woff2) format('woff2')}
+@font-face{font-family:'Plex Mono';font-weight:500;src:url(assets/plex-mono-500.woff2) format('woff2')}
+@page{size:338.67mm 190.5mm;margin:0}
+:root{
+  --ink:#05070D; --panel:#0A0E19; --panel-2:#0E1324;
+  --line:rgba(132,156,255,.15); --line-strong:rgba(132,156,255,.32);
+  --fg:#EEF1FA; --muted:#8C94AB; --dim:#5B6378;
+  --blue:#2C55F0; --blue-hi:#7B97FF; --live:#2BD576;
+  --f-display:"Inter Tight","Inter",Arial,sans-serif;
+  --f-body:"IBM Plex Sans","Inter",Arial,sans-serif;
+  --f-mono:"Plex Mono",ui-monospace,monospace;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{background:var(--ink)}
+body{font-family:var(--f-body);color:var(--fg);-webkit-print-color-adjust:exact;print-color-adjust:exact;font-feature-settings:"tnum" 1}
+.slide{width:338.67mm;height:190.5mm;padding:13mm 20mm 10mm;background:var(--ink);position:relative;overflow:hidden;display:flex;flex-direction:column;page-break-after:always;break-after:page}
+.slide:last-child{page-break-after:auto;break-after:auto}
+.slide::before{content:"";position:absolute;inset:0;background:radial-gradient(70% 70% at 100% 0%,rgba(44,85,240,.20),transparent 60%),radial-gradient(50% 60% at 0% 100%,rgba(1,63,253,.08),transparent 60%);pointer-events:none}
+.slide>*{position:relative}
+.top{display:flex;justify-content:space-between;align-items:center}
+.top img{height:8mm}
+.eyebrow{font-family:var(--f-mono);font-size:9pt;letter-spacing:.18em;text-transform:uppercase;color:var(--blue-hi)}
+h1{font-family:var(--f-display);font-weight:600;letter-spacing:-0.025em;line-height:1.02;font-size:44pt;margin-top:9mm;max-width:17em}
+h1 .dim{color:var(--muted)}
+.sub{font-size:14pt;color:var(--muted);line-height:1.45;margin-top:5mm;max-width:40em}
+.sub b{color:var(--fg);font-weight:500}
+.foot{margin-top:auto;display:flex;justify-content:space-between;align-items:flex-end;gap:10mm;font-family:var(--f-mono);font-size:7.5pt;letter-spacing:.12em;text-transform:uppercase;color:var(--dim);padding-top:5mm}
+.notes{font-family:var(--f-body);text-transform:none;letter-spacing:0;font-size:7.5pt;line-height:1.5;color:var(--dim);max-width:62em}
+
+/* slide 1 */
+.apps{display:grid;grid-template-columns:repeat(5,1fr);gap:4mm;margin-top:11mm}
+.app{border:1px solid var(--line);background:var(--panel);border-radius:14px;padding:6mm 5mm 6mm}
+.app .name{font-family:var(--f-display);font-size:17pt;font-weight:600;letter-spacing:-0.015em}
+.app .dot{display:inline-block;width:8px;height:8px;border-radius:2px;background:var(--blue);margin-right:8px;vertical-align:middle;transform:translateY(-2px)}
+.app p{font-size:10pt;color:var(--muted);line-height:1.45;margin-top:3mm}
+.app.lead{border-color:var(--line-strong);background:linear-gradient(180deg,rgba(44,85,240,.22),var(--panel) 70%)}
+.base{margin-top:4mm;border:1px solid var(--line);border-radius:14px;display:grid;grid-template-columns:repeat(4,1fr);background:rgba(10,14,25,.6)}
+.base div{padding:4.5mm 5mm;border-right:1px solid var(--line);font-size:10pt;color:var(--muted);line-height:1.4}
+.base div:last-child{border-right:0}
+.base b{display:block;color:var(--fg);font-weight:500;font-size:10.5pt;margin-bottom:.8mm}
+
+/* slide 2 */
+.chain{display:grid;grid-template-columns:1fr auto 1fr auto 1fr;gap:6mm;align-items:center;margin-top:11mm}
+.num{border:1px solid var(--line);background:var(--panel);border-radius:16px;padding:7mm 7mm 6mm}
+.num .n{font-family:var(--f-display);font-size:40pt;font-weight:600;letter-spacing:-0.03em;line-height:1}
+.num .n sup{font-size:12pt;color:var(--blue-hi);font-weight:500;margin-left:2px;vertical-align:top;position:relative;top:4px}
+.num .t{font-size:11pt;color:var(--muted);margin-top:3mm;line-height:1.4}
+.num.hi{border-color:var(--line-strong);background:linear-gradient(180deg,rgba(44,85,240,.24),var(--panel) 75%)}
+.arrow{font-family:var(--f-display);font-size:22pt;color:var(--blue-hi)}
+.team{margin-top:7mm;display:grid;grid-template-columns:1.25fr 1fr;gap:6mm}
+.team .box{border:1px solid var(--line);border-radius:16px;padding:6mm 7mm;background:rgba(10,14,25,.6)}
+.team .k{font-family:var(--f-mono);font-size:8.5pt;letter-spacing:.16em;text-transform:uppercase;color:var(--dim)}
+.team .row{display:flex;gap:10mm;margin-top:3mm;align-items:baseline}
+.team .big{font-family:var(--f-display);font-size:26pt;font-weight:600;letter-spacing:-0.02em}
+.team .lbl{font-size:10pt;color:var(--muted);margin-top:1mm}
+.team .safe{font-size:11.5pt;color:var(--muted);line-height:1.5;margin-top:3mm}
+.team .safe b{color:var(--fg);font-weight:500}
+
+/* slide 3 */
+.plans{display:grid;grid-template-columns:1fr 1.55fr 1fr;gap:5mm;margin-top:6mm;align-items:stretch}
+.plan{border:1px solid var(--line);background:var(--panel);border-radius:16px;padding:5mm 6mm;display:flex;flex-direction:column}
+.plan.main{border-color:var(--line-strong);background:linear-gradient(180deg,rgba(44,85,240,.22),var(--panel) 60%);box-shadow:0 0 0 1px rgba(44,85,240,.28)}
+.plan .tier{font-family:var(--f-mono);font-size:9pt;letter-spacing:.18em;text-transform:uppercase;color:var(--blue-hi)}
+.plan .price{font-family:var(--f-display);font-size:30pt;font-weight:600;letter-spacing:-0.025em;margin-top:3mm;line-height:1}
+.plan .price span{display:block;font-family:var(--f-body);font-size:10pt;color:var(--muted);font-weight:400;letter-spacing:0;margin-top:1.5mm}
+.plan .who{font-size:10.5pt;color:var(--muted);margin-top:2.5mm;line-height:1.4}
+.plan ul{list-style:none;margin-top:3.5mm;padding-top:3mm;border-top:1px solid var(--line)}
+.plan li{font-size:10pt;line-height:1.35;margin-bottom:1.6mm;padding-left:5mm;position:relative;color:#d3d8e8}
+.plan li::before{content:"";position:absolute;left:0;top:.48em;width:5px;height:5px;border-radius:50%;background:var(--blue)}
+.main .split{display:grid;grid-template-columns:1fr 1fr;gap:6mm;margin-top:4mm;padding-top:3.5mm;border-top:1px solid var(--line)}
+.main .split ul{margin-top:0;padding-top:0;border-top:0}
+.bands{width:100%;border-collapse:collapse}
+.bands td{font-size:10pt;padding:1.2mm 0;border-bottom:1px solid var(--line)}
+.bands tr:last-child td{border-bottom:0}
+.bands td:last-child{text-align:right;font-family:var(--f-display);font-weight:600;font-size:11pt}
+.bands td:first-child{color:var(--muted)}
+.bands .h td{font-family:var(--f-mono);font-size:7.5pt;letter-spacing:.14em;text-transform:uppercase;color:var(--dim);font-weight:400;padding-top:0}
+.promise{margin-top:4mm;display:grid;grid-template-columns:1.6fr 1fr 1fr;gap:5mm}
+.promise div{border-left:3px solid var(--blue);padding:1.5mm 0 1.5mm 5mm;font-size:10pt;color:var(--muted);line-height:1.45}
+.promise b{display:block;color:var(--fg);font-family:var(--f-display);font-size:12.5pt;font-weight:600;letter-spacing:-0.01em;margin-bottom:.8mm}
+.cta{font-family:var(--f-display);text-transform:none;letter-spacing:-0.01em;font-size:13pt;color:var(--fg);font-weight:500}
+.cta span{color:var(--blue-hi)}
+</style>
+</head>
+<body>
+
+<!-- 1 · TECHNOLOGY & STACK -->
+<section class="slide">
+  <div class="top"><span class="eyebrow">Wise Office</span><img src="assets/wisedata-logo.png" alt="Wise Data"></div>
+  <h1>AI that works for you.<br><span class="dim">Data that never leaves you.</span></h1>
+  <p class="sub">A private AI office that runs on your own machines. <b>Agents do the work. Your people approve what matters.</b></p>
+
+  <div class="apps">
+    <div class="app lead"><div class="name"><span class="dot"></span>Office</div><p>AI agents that take on your company’s routine work, from research to first drafts.</p></div>
+    <div class="app"><div class="name"><span class="dot"></span>Ghost</div><p>One private line to your company’s AI. Ask your files, hand off tasks.</p></div>
+    <div class="app"><div class="name"><span class="dot"></span>Drive</div><p>File storage sealed on your device. Servers only ever hold ciphertext.</p></div>
+    <div class="app"><div class="name"><span class="dot"></span>Pass</div><p>Passwords, passkeys and secrets, each sealed with its own key.</p></div>
+    <div class="app"><div class="name"><span class="dot"></span>Radar</div><p>Know the moment a password leaks or a new device opens your vault.</p></div>
+  </div>
+
+  <div class="base">
+    <div><b>Runs on your node</b>In your office, or a dedicated Wise Data environment.</div>
+    <div><b>Encrypted on your device</b>AES-256-GCM, before a file goes anywhere.</div>
+    <div><b>A person approves</b>Payments, new recipients and deletions wait for you.</div>
+    <div><b>Every action logged</b>You see what the AI did, and when.</div>
+  </div>
+
+  <div class="foot"><span>wiseoffice.ai</span><span>01 / 03</span></div>
+</section>
+
+<!-- 2 · VALUE -->
+<section class="slide">
+  <div class="top"><span class="eyebrow">What you get back</span><img src="assets/wisedata-logo.png" alt="Wise Data"></div>
+  <h1>16 hours back.<br><span class="dim">Every person. Every month.</span></h1>
+
+  <div class="chain">
+    <div class="num"><div class="n">3 h 47 m<sup>1</sup></div><div class="t">saved per person, per week, by people who use AI at work</div></div>
+    <div class="arrow">→</div>
+    <div class="num"><div class="n">≈16 h</div><div class="t">per person, per month</div></div>
+    <div class="arrow">→</div>
+    <div class="num hi"><div class="n">≈$417<sup>2</sup></div><div class="t">of skilled time returned, per person, per month</div></div>
+  </div>
+
+  <div class="team">
+    <div class="box">
+      <div class="k">A team of 100, everyone on board</div>
+      <div class="row">
+        <div><div class="big">≈1,600 hours</div><div class="lbl">returned every month</div></div>
+        <div><div class="big">≈$41,700</div><div class="lbl">of time, every month</div></div>
+      </div>
+    </div>
+    <div class="box">
+      <div class="k">And one risk less</div>
+      <p class="safe">Your files stay encrypted on your own devices. <b>The average data breach in ASEAN costs $3.67 million.</b><sup style="color:var(--blue-hi);font-size:8pt">3</sup></p>
+    </div>
+  </div>
+
+  <div class="foot">
+    <span class="notes">1. Net average for employees using generative AI, Nexthink analysis of 3.4 million employees. 2. At US$25 per hour, the average associate lawyer salary in Singapore (Payscale, 2026). 3. IBM, Cost of a Data Breach Report 2026. Results depend on how your team works; we measure them with you in your first 30 days.</span>
+    <span>02 / 03</span>
+  </div>
+</section>
+
+<!-- 3 · PRICE -->
+<section class="slide">
+  <div class="top"><span class="eyebrow">Pricing</span><img src="assets/wisedata-logo.png" alt="Wise Data"></div>
+  <h1 style="font-size:36pt;margin-top:5mm">One price. <span class="dim">Your whole company.</span></h1>
+
+  <div class="plans">
+    <div class="plan">
+      <div class="tier">Free</div>
+      <div class="price">$0<span>forever</span></div>
+      <div class="who">For one person. See how AI works on your own files.</div>
+      <ul>
+        <li>Wise Office on your device</li>
+        <li>Files, search and passwords</li>
+        <li>A first taste of AI agents</li>
+      </ul>
+    </div>
+
+    <div class="plan main">
+      <div class="tier">Enterprise</div>
+      <div class="price">from $990<span>per month</span></div>
+      <div class="who">For companies of 10 to 1,000 people. Unlimited users.</div>
+      <div class="split">
+        <ul>
+          <li>Unlimited users across your company</li>
+          <li>All Wise Office apps</li>
+          <li>AI agents for every department</li>
+          <li>Your node or a dedicated environment</li>
+          <li>Onboarding and support included</li>
+        </ul>
+        <table class="bands">
+          <tr class="h"><td>Company size</td><td></td></tr>
+          <tr><td>10–25</td><td>$990</td></tr>
+          <tr><td>26–50</td><td>$1,900</td></tr>
+          <tr><td>51–100</td><td>$2,900</td></tr>
+          <tr><td>101–250</td><td>$5,900</td></tr>
+          <tr><td>251–500</td><td>$9,900</td></tr>
+          <tr><td>501–1,000</td><td>$14,900</td></tr>
+        </table>
+      </div>
+    </div>
+
+    <div class="plan">
+      <div class="tier">Sovereign</div>
+      <div class="price">from $40,000<span>per month</span></div>
+      <div class="who">For enterprises, government and regulated industries.</div>
+      <ul>
+        <li>Your data centre or a dedicated environment under NDA</li>
+        <li>PDPA compliance mapping</li>
+        <li>Audit logs and SLA</li>
+        <li>One point of contact in Singapore</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="promise">
+    <div><b>Results in 30 days, or your money back.</b>If your team doesn’t gain an average of 3 hours a week per active user in the first month, we refund it in full.</div>
+    <div><b>12 months for the price of 10.</b>When you pay annually.</div>
+    <div><b>Founding customers save 30%.</b>The first 20 companies, for 24 months.</div>
+  </div>
+
+  <div class="foot">
+    <span class="cta">Start today: <span>be@wisedata.sg</span> · <span>wiseoffice.ai</span></span>
+    <span class="notes" style="text-align:right">Prices in US$ per month, billed annually, excluding taxes. Hardware not included.</span>
+  </div>
+</section>
+
+</body>
+</html>
