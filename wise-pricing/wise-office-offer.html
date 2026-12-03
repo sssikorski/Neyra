@@ -43,7 +43,7 @@ h1 .dim{color:var(--muted)}
 .app p{font-size:10pt;color:var(--muted);line-height:1.45;margin-top:3mm}
 .app.lead{border-color:var(--line-strong);background:linear-gradient(180deg,rgba(44,85,240,.22),var(--panel) 70%)}
 .base{margin-top:4mm;border:1px solid var(--line);border-radius:14px;display:grid;grid-template-columns:repeat(4,1fr);background:rgba(10,14,25,.6)}
-.base div{padding:4.5mm 5mm;border-right:1px solid var(--line);font-size:10pt;color:var(--muted);line-height:1.4}
+.base div{padding:3.5mm 5mm;border-right:1px solid var(--line);font-size:10pt;color:var(--muted);line-height:1.4}
 .base div:last-child{border-right:0}
 .base b{display:block;color:var(--fg);font-weight:500;font-size:10.5pt;margin-bottom:.8mm}
 
@@ -88,6 +88,33 @@ h1 .dim{color:var(--muted)}
 .promise b{display:block;color:var(--fg);font-family:var(--f-display);font-size:12.5pt;font-weight:600;letter-spacing:-0.01em;margin-bottom:.8mm}
 .cta{font-family:var(--f-display);text-transform:none;letter-spacing:-0.01em;font-size:13pt;color:var(--fg);font-weight:500}
 .cta span{color:var(--blue-hi)}
+
+/* stack */
+.stack{display:grid;grid-template-columns:1fr 1.35fr 1fr;gap:4mm;margin-top:6mm}
+.col{border:1px solid var(--line);background:var(--panel);border-radius:14px;padding:4.5mm 5.5mm}
+.col.lead{border-color:var(--line-strong);background:linear-gradient(180deg,rgba(44,85,240,.22),var(--panel) 70%)}
+.col .k,.side .k{font-family:var(--f-mono);font-size:8.5pt;letter-spacing:.18em;text-transform:uppercase;color:var(--blue-hi);margin-bottom:3mm}
+.item{font-size:9.4pt;color:var(--muted);line-height:1.35;margin-bottom:2.3mm}
+.item:last-child{margin-bottom:0}
+.item b{display:block;font-family:var(--f-display);font-size:12pt;font-weight:600;color:var(--fg);letter-spacing:-0.01em;margin-bottom:.4mm}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:0 5mm}
+.grid2 .item{margin-bottom:2.1mm}
+/* problem / solution */
+.ps{display:grid;grid-template-columns:1fr 1fr;gap:6mm;margin-top:9mm}
+.side{border:1px solid var(--line);background:var(--panel);border-radius:16px;padding:6mm 7mm;display:flex;flex-direction:column}
+.side.sol{border-color:var(--line-strong);background:linear-gradient(180deg,rgba(44,85,240,.22),var(--panel) 70%)}
+.side h3{font-family:var(--f-display);font-size:17pt;font-weight:600;letter-spacing:-0.015em;line-height:1.2}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:4mm;margin-top:5mm}
+.stats .n,.result .n{font-family:var(--f-display);font-size:24pt;font-weight:600;letter-spacing:-0.02em;line-height:1}
+.stats sup,.result sup{font-size:9pt;color:var(--blue-hi);font-weight:500;margin-left:1px;vertical-align:top;position:relative;top:3px}
+.stats .t,.result .t{font-size:9.5pt;color:var(--muted);line-height:1.4;margin-top:2mm}
+.so{margin-top:auto;padding-top:4mm;border-top:1px solid var(--line);font-size:11pt;color:var(--fg)}
+.side ul{list-style:none;margin-top:5mm}
+.side li{font-size:11pt;color:var(--muted);line-height:1.4;margin-bottom:2.6mm;padding-left:5mm;position:relative}
+.side li::before{content:"";position:absolute;left:0;top:.5em;width:6px;height:6px;border-radius:50%;background:var(--blue)}
+.side li b{color:var(--fg);font-weight:500}
+.result{margin-top:auto;padding-top:4mm;border-top:1px solid var(--line-strong);display:flex;align-items:baseline;gap:4mm}
+.result .t{margin-top:0;font-size:11pt}
 </style>
 </head>
 <body>
@@ -95,56 +122,73 @@ h1 .dim{color:var(--muted)}
 <!-- 1 · TECHNOLOGY & STACK -->
 <section class="slide">
   <div class="top"><span class="eyebrow">Wise Office</span><img src="assets/wisedata-logo.png" alt="Wise Data"></div>
-  <h1>AI that works for you.<br><span class="dim">Data that never leaves you.</span></h1>
-  <p class="sub">A private AI office that runs on your own machines. <b>Agents do the work. Your people approve what matters.</b></p>
+  <h1 style="font-size:36pt;margin-top:6mm">A private AI office.<br><span class="dim">On your own machines.</span></h1>
+  <p class="sub" style="margin-top:3.5mm;font-size:13pt">The enterprise layer of Ghostdrive. <b>AI agents, a secure workspace and your own infrastructure, in one stack.</b></p>
 
-  <div class="apps">
-    <div class="app lead"><div class="name"><span class="dot"></span>Office</div><p>AI agents that take on your company’s routine work, from research to first drafts.</p></div>
-    <div class="app"><div class="name"><span class="dot"></span>Ghost</div><p>One private line to your company’s AI. Ask your files, hand off tasks.</p></div>
-    <div class="app"><div class="name"><span class="dot"></span>Drive</div><p>File storage sealed on your device. Servers only ever hold ciphertext.</p></div>
-    <div class="app"><div class="name"><span class="dot"></span>Pass</div><p>Passwords, passkeys and secrets, each sealed with its own key.</p></div>
-    <div class="app"><div class="name"><span class="dot"></span>Radar</div><p>Know the moment a password leaks or a new device opens your vault.</p></div>
+  <div class="stack">
+    <div class="col lead">
+      <div class="k">AI workforce</div>
+      <div class="item"><b>Office</b>AI agents in departments that plan and do your routine work, on a schedule.</div>
+      <div class="item"><b>Ghost</b>One private line to your company’s AI. Ask your files, hand off tasks.</div>
+    </div>
+    <div class="col">
+      <div class="k">Secure workspace</div>
+      <div class="grid2">
+        <div class="item"><b>Drive</b>Files sealed on your device.</div>
+        <div class="item"><b>Notes</b>Docs, sheets and PDFs, edited in place.</div>
+        <div class="item"><b>Sign</b>E-signatures with a record nobody can rewrite.</div>
+        <div class="item"><b>Calls</b>Encrypted meetings for up to 12.</div>
+        <div class="item"><b>Pass</b>Passwords and secrets, with breach alerts.</div>
+      </div>
+    </div>
+    <div class="col">
+      <div class="k">Your infrastructure</div>
+      <div class="item"><b>Your node</b>On your premises, or a dedicated Wise Data environment.</div>
+      <div class="item"><b>Your model</b>On the device, on your node, or under your own key.</div>
+      <div class="item"><b>Our team</b>Deployment, onboarding and support in Singapore.</div>
+    </div>
   </div>
 
   <div class="base">
-    <div><b>Runs on your node</b>In your office, or a dedicated Wise Data environment.</div>
     <div><b>Encrypted on your device</b>AES-256-GCM, before a file goes anywhere.</div>
+    <div><b>Keys never leave you</b>Not even we can read your data.</div>
     <div><b>A person approves</b>Payments, new recipients and deletions wait for you.</div>
-    <div><b>Every action logged</b>You see what the AI did, and when.</div>
+    <div><b>Every AI action signed</b>A record of what was done, and who allowed it.</div>
   </div>
 
-  <div class="foot"><span>wiseoffice.ai</span><span>01 / 03</span></div>
+  <div class="foot"><span>Powered by Ghostdrive · open source</span><span>01 / 03</span></div>
 </section>
 
-<!-- 2 · VALUE -->
+<!-- 2 · PROBLEM & SOLUTION -->
 <section class="slide">
-  <div class="top"><span class="eyebrow">What you get back</span><img src="assets/wisedata-logo.png" alt="Wise Data"></div>
-  <h1>16 hours back.<br><span class="dim">Every person. Every month.</span></h1>
+  <div class="top"><span class="eyebrow">Why Wise Office</span><img src="assets/wisedata-logo.png" alt="Wise Data"></div>
+  <h1>Bring AI to your data.<br><span class="dim">Not your data to AI.</span></h1>
 
-  <div class="chain">
-    <div class="num"><div class="n">3 h 47 m<sup>1</sup></div><div class="t">saved per person, per week, by people who use AI at work</div></div>
-    <div class="arrow">→</div>
-    <div class="num"><div class="n">≈16 h</div><div class="t">per person, per month</div></div>
-    <div class="arrow">→</div>
-    <div class="num hi"><div class="n">≈$417<sup>2</sup></div><div class="t">of skilled time returned, per person, per month</div></div>
-  </div>
-
-  <div class="team">
-    <div class="box">
-      <div class="k">A team of 100, everyone on board</div>
-      <div class="row">
-        <div><div class="big">≈1,600 hours</div><div class="lbl">returned every month</div></div>
-        <div><div class="big">≈$41,700</div><div class="lbl">of time, every month</div></div>
+  <div class="ps">
+    <div class="side">
+      <div class="k">The problem</div>
+      <h3>AI is only as good as what it can see. What matters most is confidential.</h3>
+      <div class="stats">
+        <div><div class="n">27%<sup>1</sup></div><div class="t">of organisations have banned generative AI, at least for a while, over privacy and security</div></div>
+        <div><div class="n">63%<sup>1</sup></div><div class="t">limit what their people can put into it</div></div>
+        <div><div class="n">$3.67M<sup>2</sup></div><div class="t">the average cost of a data breach in ASEAN</div></div>
       </div>
+      <p class="so">So teams choose: take the risk, or lose the hours.</p>
     </div>
-    <div class="box">
-      <div class="k">And one risk less</div>
-      <p class="safe">Your files stay encrypted on your own devices. <b>The average data breach in ASEAN costs $3.67 million.</b><sup style="color:var(--blue-hi);font-size:8pt">3</sup></p>
+    <div class="side sol">
+      <div class="k">The solution</div>
+      <h3>Wise Office works on your files without ever taking them.</h3>
+      <ul>
+        <li><b>Sealed on your devices.</b> Files are encrypted before they go anywhere.</li>
+        <li><b>AI where you choose.</b> Your device, your node, or your own key.</li>
+        <li><b>Agents do the work.</b> People approve what matters.</li>
+      </ul>
+      <div class="result"><div class="n">≈16 hours<sup>3</sup></div><div class="t">back for every person, every month</div></div>
     </div>
   </div>
 
   <div class="foot">
-    <span class="notes">1. Net average for employees using generative AI, Nexthink analysis of 3.4 million employees. 2. At US$25 per hour, the average associate lawyer salary in Singapore (Payscale, 2026). 3. IBM, Cost of a Data Breach Report 2026. Results depend on how your team works; we measure them with you in your first 30 days.</span>
+    <span class="notes">1. Cisco Data Privacy Benchmark, survey of 2,600 professionals, 2024. 2. IBM, Cost of a Data Breach Report 2026. 3. Net average of 3 h 47 m a week saved by employees using generative AI, Nexthink analysis of 3.4 million employees. Results depend on how your team works; we measure them with you in your first 30 days.</span>
     <span>02 / 03</span>
   </div>
 </section>
@@ -173,7 +217,7 @@ h1 .dim{color:var(--muted)}
       <div class="split">
         <ul>
           <li>Unlimited users across your company</li>
-          <li>All Wise Office apps</li>
+          <li>Office, Ghost and every app</li>
           <li>AI agents for every department</li>
           <li>Your node or a dedicated environment</li>
           <li>Onboarding and support included</li>
