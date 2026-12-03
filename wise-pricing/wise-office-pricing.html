@@ -1,0 +1,326 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<title>Wise Office — прайсинг и оффер</title>
+<style>
+@font-face{font-family:'Plex Mono';font-weight:400;src:url(assets/plex-mono-400.woff2) format('woff2')}
+@font-face{font-family:'Plex Mono';font-weight:500;src:url(assets/plex-mono-500.woff2) format('woff2')}
+@page{size:A4;margin:0}
+:root{
+  --ink:#05070D; --panel:#0A0E19; --panel-2:#0E1324;
+  --line:rgba(132,156,255,.15); --line-strong:rgba(132,156,255,.32);
+  --fg:#EEF1FA; --muted:#8C94AB; --dim:#5B6378;
+  --blue:#2C55F0; --electric:#013FFD; --blue-hi:#7B97FF; --live:#2BD576; --warn:#E2677A;
+  --f-sans:"Inter","Inter Display","Helvetica Neue",Arial,sans-serif;
+  --f-mono:"Plex Mono","DejaVu Sans Mono",ui-monospace,monospace;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{background:var(--ink)}
+body{font-family:var(--f-sans);color:var(--fg);font-size:10.5pt;line-height:1.5;-webkit-print-color-adjust:exact;print-color-adjust:exact;font-feature-settings:"tnum" 1,"cv11" 1}
+.page{width:210mm;height:297mm;padding:13mm 15mm 10mm;background:var(--ink);position:relative;overflow:hidden;page-break-after:always;break-after:page;display:flex;flex-direction:column}
+.page:last-child{page-break-after:auto;break-after:auto}
+.page::before{content:"";position:absolute;inset:0;background:radial-gradient(120% 60% at 85% -10%,rgba(44,85,240,.22),transparent 60%);pointer-events:none}
+.page>*{position:relative}
+.eyebrow{font-family:var(--f-mono);font-size:8.5pt;letter-spacing:.16em;text-transform:uppercase;color:var(--blue-hi);display:flex;gap:10px;align-items:center}
+.eyebrow .lvl{color:var(--dim)}
+h1,h2,h3{letter-spacing:-0.02em;text-wrap:balance}
+h1{font-size:40pt;line-height:1.04;font-weight:600;margin-top:10mm}
+h2{font-size:21pt;line-height:1.1;font-weight:600;margin-top:4mm;max-width:21em}
+h3{font-size:13pt;line-height:1.25;font-weight:600;letter-spacing:-0.01em}
+.lede{font-size:10.8pt;color:var(--muted);max-width:36em;margin-top:3.5mm;line-height:1.5}
+.lede b{color:var(--fg);font-weight:500}
+.fine{font-size:8.5pt;color:var(--dim)}
+.chip{font-family:var(--f-mono);font-size:7.5pt;letter-spacing:.12em;padding:3px 8px 2px;border-radius:999px;white-space:nowrap;display:inline-flex;align-items:center;gap:6px;line-height:1.2;color:var(--blue-hi);background:rgba(44,85,240,.12);border:1px solid rgba(123,151,255,.4)}
+.chip.live{color:var(--live);background:rgba(43,213,118,.1);border-color:rgba(43,213,118,.4)}
+.foot{margin-top:auto;display:flex;justify-content:space-between;align-items:center;padding-top:4mm;border-top:1px solid var(--line);font-family:var(--f-mono);font-size:7.5pt;letter-spacing:.1em;color:var(--dim);text-transform:uppercase}
+.logo{height:11mm;width:auto;display:block}
+.pagehead{display:flex;justify-content:space-between;align-items:center}
+.pagehead img{height:7mm}
+
+/* cover */
+.cover{justify-content:space-between}
+.cover .mid{margin-top:auto;margin-bottom:auto}
+.cover h1 .hi{color:var(--blue-hi)}
+.meta{display:grid;grid-template-columns:repeat(3,1fr);gap:0;border:1px solid var(--line);border-radius:12px;background:var(--panel);overflow:hidden}
+.meta div{padding:5mm 5mm;border-right:1px solid var(--line)}
+.meta div:last-child{border-right:0}
+.meta .k{font-family:var(--f-mono);font-size:7.5pt;letter-spacing:.14em;text-transform:uppercase;color:var(--dim)}
+.meta .v{font-size:10.5pt;margin-top:2mm;font-weight:500}
+.warn{margin-top:6mm;display:flex;gap:8px;align-items:center;color:var(--muted);font-size:9pt}
+.warn i{width:7px;height:7px;border-radius:50%;background:var(--warn);display:inline-block;flex:0 0 auto}
+
+/* cards */
+.cards{display:grid;grid-template-columns:1fr 1.1fr 1fr;gap:3.5mm;margin-top:6mm;align-items:stretch}
+.card{border:1px solid var(--line);background:var(--panel);border-radius:14px;padding:5mm 4.8mm;display:flex;flex-direction:column}
+.card.main{border-color:var(--line-strong);background:linear-gradient(180deg,rgba(44,85,240,.18),var(--panel) 55%);box-shadow:0 0 0 1px rgba(44,85,240,.25)}
+.card .tier{font-family:var(--f-mono);font-size:8pt;letter-spacing:.16em;text-transform:uppercase;color:var(--blue-hi);display:flex;justify-content:space-between;align-items:center}
+.card .price{font-size:21pt;white-space:nowrap;font-weight:600;letter-spacing:-0.02em;margin-top:4mm;line-height:1.05}
+.card .price small{font-size:9pt;color:var(--muted);font-weight:400;letter-spacing:0;display:block;margin-top:1.5mm}
+.card .who{font-size:9.5pt;color:var(--muted);margin-top:3mm;min-height:11mm}
+.card ul{list-style:none;margin-top:4mm;border-top:1px solid var(--line);padding-top:3.5mm}
+.card li{font-size:9.3pt;padding-left:4.5mm;position:relative;margin-bottom:2.2mm;color:#cfd5e6;line-height:1.4}
+.card li::before{content:"";position:absolute;left:0;top:.5em;width:5px;height:5px;border-radius:50%;background:var(--blue)}
+.card .entry{margin-top:auto;padding-top:4mm;border-top:1px solid var(--line);font-size:9pt;color:var(--muted)}
+.card .entry b{display:block;font-family:var(--f-mono);font-size:7.5pt;letter-spacing:.14em;text-transform:uppercase;color:var(--dim);font-weight:400;margin-bottom:1mm}
+.results{display:grid;grid-template-columns:repeat(3,1fr);gap:3.5mm;margin-top:4mm}
+.results div{font-size:9.3pt;color:var(--muted);padding:4mm 4.5mm;border-left:2px solid var(--blue);background:rgba(44,85,240,.06);border-radius:0 8px 8px 0;line-height:1.45}
+.results div b{display:block;color:var(--fg);font-weight:600;font-size:9.5pt;margin-bottom:1mm}
+
+/* tables */
+table{width:100%;border-collapse:collapse;margin-top:5mm;border:1px solid var(--line);border-radius:12px;overflow:hidden;background:var(--panel)}
+th{font-family:var(--f-mono);font-size:7.5pt;letter-spacing:.14em;text-transform:uppercase;color:var(--dim);font-weight:400;text-align:left;padding:2.8mm 5mm;border-bottom:1px solid var(--line-strong);background:var(--panel-2)}
+td{padding:2.6mm 5mm;border-bottom:1px solid var(--line);font-size:10.5pt}
+tr:last-child td{border-bottom:0}
+td.big{font-size:13pt;font-weight:600;letter-spacing:-0.01em}
+td.mut{color:var(--muted)}
+tr.sweet td{background:rgba(44,85,240,.12)}
+tr.sweet td:first-child{box-shadow:inset 3px 0 0 var(--blue)}
+.tag{font-family:var(--f-mono);font-size:7pt;letter-spacing:.12em;color:var(--blue-hi);text-transform:uppercase;margin-left:6px}
+table.data td{font-size:8.8pt;padding:2.3mm 4.5mm;vertical-align:top}
+table.data td:first-child{width:30%;color:var(--fg);font-weight:500}
+table.data td:nth-child(2){color:#cfd5e6}
+
+/* value box */
+.value{margin-top:5mm;border:1px solid var(--line-strong);border-radius:14px;background:linear-gradient(180deg,rgba(44,85,240,.14),var(--panel));padding:5mm}
+.value .steps{display:grid;grid-template-columns:1fr auto 1fr auto 1fr;gap:3mm;align-items:center;margin-top:4mm}
+.value .step{background:var(--ink);border:1px solid var(--line);border-radius:10px;padding:4mm}
+.value .step .n{font-size:18pt;font-weight:600;letter-spacing:-0.02em}
+.value .step .t{font-size:8.5pt;color:var(--muted);margin-top:1mm;line-height:1.35}
+.value .arrow{color:var(--blue-hi);font-size:14pt}
+.value .roi{margin-top:4.5mm;display:flex;gap:4mm;align-items:center;flex-wrap:wrap;font-size:10pt;color:var(--muted)}
+.value .roi b{color:var(--fg)}
+
+/* rules */
+.rules{margin-top:5mm;display:grid;grid-template-columns:1fr 1fr;gap:3mm}
+.rule{border:1px solid var(--line);background:var(--panel);border-radius:12px;padding:4mm 4.5mm}
+.rule .num{font-family:var(--f-mono);font-size:8pt;letter-spacing:.14em;color:var(--blue-hi)}
+.rule h3{margin-top:2mm;font-size:11.5pt}
+.rule p{font-size:9pt;color:var(--muted);margin-top:1.5mm;line-height:1.45}
+.rule p b{color:var(--fg);font-weight:500}
+.rule.wide{grid-column:span 2}
+.math{margin-top:4mm;border:1px dashed var(--line-strong);border-radius:12px;padding:4mm 5mm;background:rgba(44,85,240,.06);font-size:9.5pt;color:var(--muted);line-height:1.55}
+.math b{color:var(--fg);font-weight:600}
+.math .big{display:block;font-size:14pt;color:var(--fg);font-weight:600;margin-bottom:1.5mm;letter-spacing:-0.01em}
+
+.assump{margin-top:4mm;display:grid;grid-template-columns:1fr 1fr;gap:3mm 5mm}
+.assump div{font-size:8.6pt;color:var(--muted);padding-left:5mm;position:relative;line-height:1.45}
+.assump div::before{content:"";position:absolute;left:0;top:.45em;width:6px;height:6px;border-radius:1px;background:var(--warn)}
+.assump b{color:var(--fg);font-weight:500}
+.src{margin-top:3mm;columns:2;column-gap:7mm;font-size:7.3pt;color:var(--dim);line-height:1.5}
+.src li{margin-bottom:1.3mm;break-inside:avoid;list-style:none;padding-left:3mm;position:relative}
+.src li::before{content:"·";position:absolute;left:0;color:var(--blue-hi)}
+.src span{color:var(--muted)}
+.quote{margin-top:5mm;border-left:3px solid var(--blue);padding:2mm 0 2mm 5mm;font-size:12pt;line-height:1.4;font-weight:500;letter-spacing:-0.01em}
+</style>
+</head>
+<body>
+
+<!-- 1. COVER -->
+<section class="page cover">
+  <div class="pagehead"><img class="logo" src="assets/wisedata-logo.png" alt="Wise Data"><span class="chip">INTERNAL</span></div>
+  <div class="mid">
+    <div class="eyebrow"><span>Wise Office</span><span class="lvl">/ Pricing &amp; offer</span></div>
+    <h1>Прайсинг<br>и оффер<br><span class="hi">Wise Office</span></h1>
+    <p class="lede">Три пакета, правила сделки и расчёт, на котором стоит цена. <b>Версия для проверки рынка</b>: цены рабочие и подтверждаются первыми сделками.</p>
+  </div>
+  <div>
+    <div class="meta">
+      <div><div class="k">Версия</div><div class="v">1.0 · 3 декабря 2026</div></div>
+      <div><div class="k">Валюта</div><div class="v">USD в месяц</div></div>
+      <div><div class="k">Договор</div><div class="v">на год, безлимит пользователей</div></div>
+    </div>
+    <div class="warn"><i></i>Внутренний документ. Не для показа клиентам и инвесторам.</div>
+  </div>
+</section>
+
+<!-- 2. OFFER -->
+<section class="page">
+  <div class="pagehead"><div class="eyebrow"><span>01</span><span class="lvl">/ Offer</span></div><img src="assets/wisedata-logo.png" alt=""></div>
+  <h2>Вы платите час работы сотрудника в месяц. Команда возвращает шестнадцать.</h2>
+  <p class="lede">Данные не покидают ваши серверы. Если за 30 дней результата нет, <b>мы возвращаем деньги.</b></p>
+
+  <div class="cards">
+    <div class="card">
+      <div class="tier"><span>Free</span></div>
+      <div class="price">$0<small>навсегда</small></div>
+      <div class="who">1 человек. Попробовать Wise Office на своих файлах.</div>
+      <ul>
+        <li>Wise Office на вашем устройстве</li>
+        <li>Файлы и поиск</li>
+        <li>Ограниченное число задач агентам в месяц</li>
+        <li>Менеджер паролей</li>
+      </ul>
+      <div class="entry"><b>Вход</b>Скачать и пользоваться</div>
+    </div>
+    <div class="card main">
+      <div class="tier"><span>Enterprise</span><span class="chip">Основной</span></div>
+      <div class="price">от $990<small>в месяц · цена по размеру компании</small></div>
+      <div class="who">Компании 10–1 000 человек, которые работают с конфиденциальными данными.</div>
+      <ul>
+        <li>Безлимит пользователей в компании</li>
+        <li>Весь Wise Office и Ghostdrive</li>
+        <li>Агенты по отделам</li>
+        <li>Выделенная среда в Сингапуре</li>
+        <li>Журнал каждого действия</li>
+        <li>Внедрение и поддержка</li>
+      </ul>
+      <div class="entry"><b>Вход</b>Первый месяц с гарантией возврата</div>
+    </div>
+    <div class="card">
+      <div class="tier"><span>Sovereign</span></div>
+      <div class="price">от $40 000<small>в месяц · от $480 тыс. в год</small></div>
+      <div class="who">Больше 1 000 человек, госструктуры, банки, регулируемые отрасли.</div>
+      <ul>
+        <li>Выделенная среда или ваш дата-центр</li>
+        <li>Работа по NDA</li>
+        <li>Соответствие закону (PDPA)</li>
+        <li>Журналы для аудита</li>
+        <li>Гарантия доступности (SLA)</li>
+        <li>Отдельный менеджер</li>
+      </ul>
+      <div class="entry"><b>Вход</b>Пилот на одной команде, $25 тыс. засчитывается в контракт</div>
+    </div>
+  </div>
+
+  <div class="results">
+    <div><b>Free</b>Узнайте, как ИИ работает с вашими файлами, пока они остаются у вас.</div>
+    <div><b>Enterprise</b>Команда использует ИИ на данных клиентов без риска утечки. Агенты берут рутину, люди занимаются решениями.</div>
+    <div><b>Sovereign</b>ИИ для всей организации внутри вашей инфраструктуры и вашей юрисдикции.</div>
+  </div>
+
+  <div class="foot"><span>Wise Office · Pricing &amp; offer</span><span>02</span></div>
+</section>
+
+<!-- 3. ENTERPRISE PRICING -->
+<section class="page">
+  <div class="pagehead"><div class="eyebrow"><span>02</span><span class="lvl">/ Enterprise pricing</span></div><img src="assets/wisedata-logo.png" alt=""></div>
+  <h2>Цена зависит от размера компании. Пользователей можно сколько угодно.</h2>
+  <p class="lede">Цена в месяц при договоре на год. Основная масса клиентов, на которых вы зарабатываете, — компании на <b>50–500 человек</b>.</p>
+
+  <table>
+    <thead><tr><th>Сотрудников</th><th>Цена в месяц</th><th>Около на человека<br>(верх диапазона)</th></tr></thead>
+    <tbody>
+      <tr><td>10–25</td><td class="big">$990</td><td class="mut">$40</td></tr>
+      <tr><td>26–50</td><td class="big">$1 900</td><td class="mut">$38</td></tr>
+      <tr class="sweet"><td>51–100<span class="tag">целевой</span></td><td class="big">$2 900</td><td class="mut">$29</td></tr>
+      <tr class="sweet"><td>101–250<span class="tag">целевой</span></td><td class="big">$5 900</td><td class="mut">$24</td></tr>
+      <tr class="sweet"><td>251–500<span class="tag">целевой</span></td><td class="big">$9 900</td><td class="mut">$20</td></tr>
+      <tr><td>501–1 000</td><td class="big">$14 900</td><td class="mut">$15</td></tr>
+    </tbody>
+  </table>
+
+  <div class="value">
+    <div class="eyebrow"><span>Расчёт ценности</span><span class="lvl">/ компания на 100 человек</span></div>
+    <div class="steps">
+      <div class="step"><div class="n">3 ч 47 мин</div><div class="t">возвращает ИИ сотруднику в неделю (Nexthink, 3,4 млн сотрудников)</div></div>
+      <div class="arrow">→</div>
+      <div class="step"><div class="n">≈16 ч</div><div class="t">в месяц на сотрудника<br>(×4,33 недели)</div></div>
+      <div class="arrow">→</div>
+      <div class="step"><div class="n">≈$417</div><div class="t">стоимость этих часов при $25 в час (зарплата юриста-ассоциата в Сингапуре)</div></div>
+    </div>
+    <div class="roi">
+      <span>Тариф 51–100 — это <b>$29 на человека, около часа работы в месяц.</b></span>
+      <span>Отдача: <b>около 8×</b> при 60% активных пользователей и <b>около 14×</b> при 100%.</span>
+    </div>
+  </div>
+
+  <div class="math">
+    <span class="big">≈$100 тыс. в месяц с 23 клиентов</span>
+    15 клиентов по $2 900 + 7 по $5 900 + 1 по $14 900 = <b>$99,7 тыс.</b> Если все первые клиенты берут Founding-скидку 30%, понадобится около 33.
+  </div>
+
+  <div class="foot"><span>Wise Office · Pricing &amp; offer</span><span>03</span></div>
+</section>
+
+<!-- 4. DEAL RULES -->
+<section class="page">
+  <div class="pagehead"><div class="eyebrow"><span>03</span><span class="lvl">/ Deal rules</span></div><img src="assets/wisedata-logo.png" alt=""></div>
+  <h2>Правила сделки, чтобы отказаться было глупо.</h2>
+  <p class="lede">Цену из прайса не режем. Скидка даётся только в обмен на что-то: срок, логотип, кейс.</p>
+
+  <div class="rules">
+    <div class="rule wide">
+      <div class="num">01</div>
+      <h3>Гарантия результата</h3>
+      <p>Первый месяц по обычной цене. Если за 30 дней команда не получит в среднем <b>минимум 3 часа в неделю на активного пользователя</b>, мы возвращаем деньги. Пилот идёт на вашей выделенной среде, клиент ничего не покупает заранее. Продукт должен сам считать сэкономленное время, иначе гарантию нечем доказать.</p>
+    </div>
+    <div class="rule">
+      <div class="num">02</div>
+      <h3>Founding: первые 20 клиентов</h3>
+      <p><b>−30% на 24 месяца,</b> цена фиксируется. Взамен кейс и право показать логотип. Лимит настоящий: он держится на вашей мощности внедрения.</p>
+    </div>
+    <div class="rule">
+      <div class="num">03</div>
+      <h3>Оплата за год вперёд</h3>
+      <p><b>10 месяцев вместо 12.</b> Помесячная оплата — с надбавкой 25%.</p>
+    </div>
+    <div class="rule">
+      <div class="num">04</div>
+      <h3>Правило границы</h3>
+      <p>Если компания превышает границу диапазона <b>не больше чем на 10%</b>, она остаётся в нижнем диапазоне. Клиент не упирается в ступеньку, вы не теряете сделку из-за одного человека.</p>
+    </div>
+    <div class="rule">
+      <div class="num">05</div>
+      <h3>Субсидии для сингапурских SME</h3>
+      <p>EDG и PSG закрыты с 29 сентября 2026, теперь грант <b>EDGE</b>. Источники называют субсидию до 50%. Условия и право участия проверить на сайте Enterprise Singapore, затем помогать клиенту с заявкой.</p>
+    </div>
+    <div class="rule wide">
+      <div class="num">06</div>
+      <h3>Sovereign: вход через пилот</h3>
+      <p>Пилот на одной команде под NDA за <b>$25 тыс.</b>, сумма засчитывается в контракт. Цикл сделки 6–12 месяцев, тендеры. На старте нужны 1–2 якорных клиента, а не поток.</p>
+    </div>
+  </div>
+
+  <div class="quote">«Вы платите около часа работы сотрудника в месяц, и команда возвращает 16. Ваши данные не покидают ваши серверы, и если за 30 дней результата нет, мы возвращаем деньги.»</div>
+
+  <div class="foot"><span>Wise Office · Pricing &amp; offer</span><span>04</span></div>
+</section>
+
+<!-- 5. MARKET BASIS -->
+<section class="page">
+  <div class="pagehead"><div class="eyebrow"><span>04</span><span class="lvl">/ Market basis</span></div><img src="assets/wisedata-logo.png" alt=""></div>
+  <h2>На чём стоит цена.</h2>
+
+  <table class="data">
+    <thead><tr><th>Данные</th><th>Значение</th></tr></thead>
+    <tbody>
+      <tr><td>Время, которое возвращает ИИ</td><td>3 ч 47 мин в неделю по телеметрии 3,4 млн сотрудников (Nexthink). Gartner: 5,7 ч брутто, но лишь 1,7 ч идёт на ценную работу. OpenAI: 40–60 минут в рабочий день.</td></tr>
+      <tr><td>Стоимость часа специалиста</td><td>Юрист-ассоциат в Сингапуре, зарплата около S$76 500 в год (Payscale) ≈ S$33 или $25 в час. Источники расходятся: другие дают около S$120 тыс.</td></tr>
+      <tr><td>Стоимость утечки</td><td>В Юго-Восточной Азии в среднем $3,67 млн на инцидент (IBM, 2026); в мире $4,44 млн.</td></tr>
+      <tr><td>Штрафы</td><td>Сингапур: до 10% оборота в стране или S$1 млн. Малайзия: до RM1 млн и 3 лет.</td></tr>
+      <tr><td>Цены на рынке (за место в месяц)</td><td>Copilot около $30; Glean $50–75, минимум около 100 мест; Harvey $400–1 200; Proton $13–20; приватный ИИ на своём сервере — только индивидуальные КП. Все оценки сторонние.</td></tr>
+    </tbody>
+  </table>
+
+  <div class="eyebrow" style="margin-top:5mm"><span>Допущения</span><span class="lvl">/ проверить до первой продажи</span></div>
+  <div class="assump">
+    <div><b>Измерение часов.</b> Гарантия работает, только если продукт сам считает сэкономленное время.</div>
+    <div><b>Расходы на выделенную среду</b> в пилоте. Я принял, что вы можете это позволить.</div>
+    <div><b>Курс S$ к $</b> около 0,77.</div>
+    <div><b>Цены в Юго-Восточной Азии:</b> данных по реальным сделкам в регионе нет, вилка опирается на пересчёт ориентиров через стоимость труда.</div>
+    <div><b>Грант EDGE:</b> размер субсидии и право продукта участвовать не подтверждены.</div>
+    <div><b>Что продаётся:</b> только то, что работает сегодня; много модулей Ghostdrive и OnWise ещё в разработке.</div>
+  </div>
+
+  <div class="eyebrow" style="margin-top:5mm"><span>Источники</span></div>
+  <ul class="src">
+    <li><span>IBM: ASEAN data breach costs hit record (CRN Asia)</span> crnasia.com/news/2026/cybersecurity/ibm-asean-data-breach-costs-hit-record-us-4</li>
+    <li><span>Average global data breach cost now $4.44M</span> helpnetsecurity.com/2025/08/04/ibm-cost-data-breach-report-2025</li>
+    <li><span>Singapore PDPA penalties (Baker McKenzie)</span> resourcehub.bakermckenzie.com, Singapore, penalties</li>
+    <li><span>Malaysia PDPA amendments (Mayer Brown)</span> mayerbrown.com, 2025/07 key amendments to Malaysia’s PDPA</li>
+    <li><span>EDGE Grant (Enterprise Singapore)</span> enterprisesg.gov.sg/financial-support/edge-grant</li>
+    <li><span>Associate attorney salary in Singapore (Payscale)</span> payscale.com/research/SG</li>
+    <li><span>GenAI boosts productivity by nearly 4 hours a week (Nexthink)</span> nexthink.com/press/genai-boosts-productivity</li>
+    <li><span>OpenAI: AI saves workers nearly an hour a day (Bloomberg)</span> bloomberg.com/news/articles/2025-12-08</li>
+    <li><span>Glean pricing (eesel)</span> eesel.ai/blog/glean-pricing</li>
+    <li><span>Harvey AI pricing (Spellbook)</span> spellbook.com/learn/harvey-ai-pricing</li>
+    <li><span>Microsoft 365 Copilot pricing (TechTarget)</span> techtarget.com, M365 Copilot pricing and licensing</li>
+    <li><span>Proton for Business plans</span> proton.me/business/plans</li>
+  </ul>
+
+  <div class="foot"><span>Wise Office · Pricing &amp; offer</span><span>05</span></div>
+</section>
+
+</body>
+</html>
