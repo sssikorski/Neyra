@@ -88,10 +88,10 @@ h1 .dim{color:var(--muted)}
 .s2head p b{color:var(--fg);font-weight:500}
 .forces{display:grid;grid-template-columns:repeat(3,1fr);gap:4mm;margin-top:4.5mm}
 .force{border:1px solid var(--line);border-radius:4mm;overflow:hidden;display:flex;flex-direction:column;background:var(--panel)}
-.force .prob{padding:3.2mm 5mm 2.6mm}
+.force .prob{padding:2.8mm 5mm 2.2mm}
 .force .ph{display:flex;align-items:center;gap:3mm}
 .force .ph .k{color:var(--muted)}
-.force .rt{font-size:8.6pt;color:var(--muted);line-height:1.4;margin-top:1.2mm;min-height:11.6mm}
+.force .rt{font-size:8.4pt;color:var(--muted);line-height:1.35;margin-top:1mm;min-height:11mm}
 .force .ph .num{color:var(--blue-hi);margin-right:2.4mm}
 .force h3{font-family:var(--f-display);font-size:12pt;font-weight:600;letter-spacing:-0.01em;line-height:1.24;margin-top:3mm}
 .force .arrow{display:flex;align-items:center;gap:2mm;padding:0 5mm;color:var(--blue-hi);font-family:var(--f-mono);font-size:6.6pt;letter-spacing:.16em;text-transform:uppercase}
@@ -193,33 +193,33 @@ h1 .dim{color:var(--muted)}
 
   <div class="s1">
     <div class="lead" style="display:flex;flex-direction:column">
-      <h1>Your own AI workforce. <span class="grad">Your data never leaves your control.</span></h1>
-      <p class="tag">Run AI departments across your <b>docs, chats and deals</b>, on hardware you own, protected by post-quantum encryption.</p>
+      <h1>Your own AI workforce. <span class="grad">Your data stays in your control.</span></h1>
+      <p class="tag">Run AI departments across your <b>docs, chats and deals</b>, on your own hardware, protected by post-quantum cryptography and <b>keys you control</b>.</p>
 
       <div class="archk"><span class="k">The architecture</span></div>
       <div class="arch">
         <div class="plate"><span class="ico sm ghost">{{network}}</span><div><b>OnWise</b><span>Do business with partners and clients, privately</span></div><span class="r">Network</span></div>
         <div class="plate"><span class="ico sm">{{bot}}</span><div><b>AI Business Departments</b><span>Review NDAs, reconcile invoices, draft board memos</span></div><span class="r">Execution</span></div>
         <div class="plate hi"><span class="ico sm">{{layers}}</span><div><b>Wise Office</b><span>Every tool your company runs on</span></div><span class="r">Workspace</span></div>
-        <div class="plate"><span class="ico sm ghost">{{shield-check}}</span><div><b>Wise Data</b><span class="tags"><i>Encryption</i><i>Your keys only</i><i>Tamper-proof logs</i></span></div><span class="r">Security</span></div>
+        <div class="plate"><span class="ico sm ghost">{{shield-check}}</span><div><b>Wise Data</b><span class="tags"><i>Client-side encryption</i><i>Your keys</i><i>Signed audit log</i></span></div><span class="r">Security</span></div>
         <div class="plate"><span class="ico sm ghost">{{server}}</span><div><b>Your hardware</b><span class="tags"><i>Mac mini</i><i>NVIDIA DGX Spark</i><i>GPU servers</i></span></div><span class="r">Owned by you</span></div>
       </div>
-      <div class="motto">From Mac mini to DGX. Your keys. <span>Your rules.</span></div>
+      <div class="motto">From Mac mini to NVIDIA DGX. Your keys. <span>Your policy.</span></div>
     </div>
 
     <div class="suite">
       <div class="suitehead">
-        <div><h2>One unified workspace. <span>Zero third-party clouds.</span></h2><p class="sub">Eight tools in one encrypted environment, so your AI agents see the full company context and no outside server sees anything.</p></div>
+        <div><h2>One unified workspace. <span>Zero third-party clouds.</span></h2><p class="sub">Eight tools in one encrypted environment. Your AI agents work with full company context while your keys and data stay under your control.</p></div>
       </div>
       <div class="apps">
-        <div class="app ai"><span class="ico">{{bot}}</span><div class="nm">AI Departments</div><p>Teams for Legal, Finance and Ops that draft, analyse and execute. People keep every final approval.</p><div class="inst"><div class="k">Today, teams use</div><div>Manual routine, Copilot</div></div></div>
-        <div class="app ai"><span class="ico">{{sparkles}}</span><div class="nm">OnWise<em>AI</em></div><p>Instant answers and tasks done across every file, chat and deal. Grounded in your data, locked to your keys.</p><div class="inst"><div class="k">Today, teams use</div><div>ChatGPT, Gemini</div></div></div>
-        <div class="app"><span class="ico">{{folder-lock}}</span><div class="nm">Drive<em>Zero-knowledge</em></div><p>Encrypted on your device before upload. Breach a server and all you get is unreadable noise.</p><div class="inst"><div class="k">Today, teams use</div><div>Google Drive, OneDrive, Dropbox</div></div></div>
-        <div class="app"><span class="ico">{{file-text}}</span><div class="nm">Docs<em>Redaction</em></div><p>Edit Word, Excel and PDFs natively. Redactions remove the text for good. No uploads to outside clouds.</p><div class="inst"><div class="k">Today, teams use</div><div>Notion, Microsoft Office, Acrobat</div></div></div>
-        <div class="app"><span class="ico">{{signature}}</span><div class="nm">Sign</div><p>Send, sign and seal. Every signature kept in a record no one can alter.</p><div class="inst"><div class="k">Today, teams use</div><div>DocuSign</div></div></div>
-        <div class="app"><span class="ico">{{video}}</span><div class="nm">Meet</div><p>Encrypted video meetings for up to 12. What’s said stays in the room.</p><div class="inst"><div class="k">Today, teams use</div><div>Zoom, Google Meet</div></div></div>
-        <div class="app"><span class="ico">{{messages-square}}</span><div class="nm">Messenger</div><p>Team chats and groups with post-quantum encryption.</p><div class="inst"><div class="k">Today, teams use</div><div>WhatsApp, Slack</div></div></div>
-        <div class="app"><span class="ico">{{key-round}}</span><div class="nm">Pass</div><p>Passwords, passkeys and secrets, with an alert the moment one leaks.</p><div class="inst"><div class="k">Today, teams use</div><div>1Password, LastPass</div></div></div>
+        <div class="app ai"><span class="ico">{{bot}}</span><div class="nm">AI Departments</div><p>Teams for Legal, Finance and Ops that draft, analyse and execute. Every high-impact action needs explicit human approval and is audit-logged.</p><div class="inst"><div class="k">Today, teams use</div><div>Manual routine, Copilot</div></div></div>
+        <div class="app ai"><span class="ico">{{sparkles}}</span><div class="nm">OnWise<em>AI</em></div><p>Private enterprise AI grounded in your files, chats and deals. Runs in your controlled environment under your keys, never training public models.</p><div class="inst"><div class="k">Today, teams use</div><div>ChatGPT, Gemini</div></div></div>
+        <div class="app"><span class="ico">{{folder-lock}}</span><div class="nm">Drive<em>Zero-knowledge</em></div><p>Encrypted on your device before upload (AES-256) with keys you hold. Servers only ever store ciphertext.</p><div class="inst"><div class="k">Today, teams use</div><div>Google Drive, OneDrive, Dropbox</div></div></div>
+        <div class="app"><span class="ico">{{file-text}}</span><div class="nm">Docs<em>Redaction</em></div><p>Edit Word, Excel and PDFs in place. Redactions strip the underlying content, not just mask it. No external cloud uploads.</p><div class="inst"><div class="k">Today, teams use</div><div>Notion, Microsoft Office, Acrobat</div></div></div>
+        <div class="app"><span class="ico">{{signature}}</span><div class="nm">Sign</div><p>Send, sign and seal with verifiable cryptographic signatures and tamper-evident audit records.</p><div class="inst"><div class="k">Today, teams use</div><div>DocuSign</div></div></div>
+        <div class="app"><span class="ico">{{video}}</span><div class="nm">Meet</div><p>Encrypted video meetings for up to 12, with protected session keys. Sensitive talks stay inside your trusted boundary.</p><div class="inst"><div class="k">Today, teams use</div><div>Zoom, Google Meet</div></div></div>
+        <div class="app"><span class="ico">{{messages-square}}</span><div class="nm">Messenger</div><p>Team chats and groups with post-quantum key exchange (ML-KEM-768). Confidential now, and after quantum advances.</p><div class="inst"><div class="k">Today, teams use</div><div>WhatsApp, Slack</div></div></div>
+        <div class="app"><span class="ico">{{key-round}}</span><div class="nm">Pass</div><p>Passwords, passkeys and secrets, encrypted, with real-time breach alerts.</p><div class="inst"><div class="k">Today, teams use</div><div>1Password, LastPass</div></div></div>
       </div>
     </div>
   </div>
@@ -232,24 +232,24 @@ h1 .dim{color:var(--muted)}
   <div class="top"><span class="eyebrow"><i class="bar"></i>Wise Office <span class="d">/ 02 Why now</span></span><span class="eyebrow"><span class="d">by Wise Data</span></span></div>
   <div class="s2head">
     <h1 style="font-size:29pt">AI without governance<br><span class="grad">is a liability.</span></h1>
-    <p>Public AI tools put your IP on someone else’s servers. Unchecked agents make costly mistakes. Today’s encryption won’t survive the next decade. <b>Wise Office solves all three in its architecture.</b></p>
+    <p>Public AI exposes your IP, autonomous agents carry operational risk, and legacy cryptography faces post-quantum deprecation. <b>Wise Office addresses all three by design.</b></p>
   </div>
 
   <div class="forces">
     <div class="force">
-      <div class="prob"><div class="ph"><span class="ico ghost">{{bot}}</span><span class="k"><span class="num">01</span>Agentic risk</span></div><h3>Rogue execution</h3><p class="rt">Agents don’t just write text. They send emails, move money and edit contracts. One wrong step becomes a financial or legal crisis.</p></div>
-      <div class="ans"><div class="ah"><span class="ico sm green">{{check}}</span><h4>Human approval, hard-coded</h4></div>
-        <p>Payments, external sends, secrets and deletions pause for a person’s sign-off. One kill switch halts every agent. Every action lands in a tamper-proof log.</p></div>
+      <div class="prob"><div class="ph"><span class="ico ghost">{{bot}}</span><span class="k"><span class="num">01</span>Agentic risk</span></div><h3>Rogue execution</h3><p class="rt">Agents don’t just answer. They move funds, send external messages and modify files. One wrong action can become a financial, legal or reputational incident.</p></div>
+      <div class="ans"><div class="ah"><span class="ico sm green">{{check}}</span><h4>Policy-enforced human sign-off</h4></div>
+        <p>Payments, new recipients, secrets and deletions pause for explicit approval. A global kill switch halts every agent, and each action is written to a signed, tamper-evident audit log.</p></div>
     </div>
     <div class="force">
-      <div class="prob"><div class="ph"><span class="ico ghost">{{globe-lock}}</span><span class="k"><span class="num">02</span>Data sovereignty</span></div><h3>Silent IP leakage</h3><p class="rt">Every prompt sent to a public AI puts pricing, deal plans and client data on third-party servers, under foreign jurisdictions.</p></div>
-      <div class="ans"><div class="ah"><span class="ico sm green">{{check}}</span><h4>Private by default</h4></div>
-        <p>Open models run on your own hardware, with your keys. Data is encrypted on the device before it moves. Nothing reaches an outside AI unless you allow it.</p></div>
+      <div class="prob"><div class="ph"><span class="ico ghost">{{globe-lock}}</span><span class="k"><span class="num">02</span>Data sovereignty</span></div><h3>Silent IP leakage</h3><p class="rt">Prompts sent to third-party AI can expose pricing, M&A plans and client records across borders.</p></div>
+      <div class="ans"><div class="ah"><span class="ico sm green">{{check}}</span><h4>Sovereign execution, your keys</h4></div>
+        <p>Models run on your hardware or a dedicated environment. Data is encrypted client-side, and egress is deny-by-default: nothing reaches an outside AI without authorisation.</p></div>
     </div>
     <div class="force">
-      <div class="prob"><div class="ph"><span class="ico ghost">{{atom}}</span><span class="k"><span class="num">03</span>Quantum risk</span></div><h3>Harvest now, decrypt later</h3><p class="rt">Adversaries collect encrypted traffic today to crack it once quantum computers mature. Patents, deals and board talks stay exposed for years.</p></div>
-      <div class="ans"><div class="ah"><span class="ico sm green">{{check}}</span><h4>Quantum-resistant today</h4></div>
-        <p>Messages and shared items use NIST-standard hybrid post-quantum encryption. Files are sealed with AES-256. Years ahead of the 2030 deadline.</p></div>
+      <div class="prob"><div class="ph"><span class="ico ghost">{{atom}}</span><span class="k"><span class="num">03</span>Quantum risk</span></div><h3>Harvest now, decrypt later</h3><p class="rt">Adversaries capture encrypted data today to decrypt it once quantum computers mature, putting long-term secrets, deals and IP at risk.</p></div>
+      <div class="ans"><div class="ah"><span class="ico sm green">{{check}}</span><h4>Post-quantum ready today</h4></div>
+        <p>Key exchange is hybrid post-quantum (ML-KEM-768, NIST FIPS 203). Data is sealed with AES-256. Ahead of NIST’s 2030 deprecation and 2035 phase-out.</p></div>
     </div>
   </div>
 
@@ -261,17 +261,17 @@ h1 .dim{color:var(--muted)}
   </div>
 
   <div class="move">
-    <div class="lead2"><span class="k">Switching, handled</span><b>We move your whole company. In a single day.</b><span>Enterprise-grade AI security, no cryptography team to hire. We deploy and run the stack with you.</span></div>
+    <div class="lead2"><span class="k">Switching, handled</span><b>We move your whole company. In a single day.</b><span>Enterprise-grade security, no cryptography team to build. We deploy and run it with you.</span></div>
     <div class="steps">
-      <div><div class="sh">{{cable}}<em>Step 1</em></div><b>Connect</b><p>We plug into your current tools through their APIs.</p></div>
-      <div><div class="sh">{{database}}<em>Step 2</em></div><b>Transfer</b><p>Files, docs, chats and passwords move to your hardware, encrypted.</p></div>
-      <div><div class="sh">{{user-check}}<em>Step 3</em></div><b>Go live</b><p>Your teams start work the same day. We stay with you.</p></div>
-      <div><div class="sh">{{unplug}}<em>Step 4</em></div><b>Disconnect</b><p>We help you close old accounts and delete the copies. No outside vendor keeps your data.</p></div>
+      <div><div class="sh">{{cable}}<em>Step 1</em></div><b>Connect</b><p>We integrate with your current tools via APIs, with a defined access scope.</p></div>
+      <div><div class="sh">{{database}}<em>Step 2</em></div><b>Transfer</b><p>Files, docs, chats and secrets move into your encrypted environment.</p></div>
+      <div><div class="sh">{{user-check}}<em>Step 3</em></div><b>Go live</b><p>Teams launch the same day, with guided onboarding and key and policy setup.</p></div>
+      <div><div class="sh">{{unplug}}<em>Step 4</em></div><b>Disconnect</b><p>We decommission legacy accounts and purge external copies to shrink your attack surface.</p></div>
     </div>
   </div>
 
   <div class="foot">
-    <span class="notes">1. NIST IR 8547, Oct 2026. 2. ETR, State of Security 2026. 3. Entrust / Ponemon 2026, 4,149 respondents. 4. ISC2 Workforce Study 2025. Post-quantum: ML-KEM-768, NIST FIPS 203; signatures use Ed25519 today. One-day switch: standard cloud tools with API access; large archives keep syncing in the background.</span>
+    <span class="notes">1. NIST IR 8547, Oct 2026. 2. ETR, State of Security 2026. 3. Entrust / Ponemon 2026, 4,149 respondents. 4. ISC2 Workforce Study 2025. Post-quantum key exchange: ML-KEM-768, NIST FIPS 203. Signatures use Ed25519 today, not yet post-quantum. One-day switch: standard cloud tools with API access; large archives keep syncing in the background.</span>
     <span>02 / 03</span>
   </div>
 </section>
@@ -279,13 +279,13 @@ h1 .dim{color:var(--muted)}
 <!-- ======================= 03 · THE OFFER ======================= -->
 <section class="slide">
   <div class="top"><span class="eyebrow"><i class="bar"></i>Wise Office <span class="d">/ 03 Pricing</span></span><img src="assets/wisedata-logo.png" alt="Wise Data"></div>
-  <div class="s2head" style="margin-top:3mm"><h1 style="font-size:26pt">Predictable flat pricing.<br><span class="grad">No per-seat AI tax.</span></h1><p>Grow your team and your AI agents <b>without watching the software bill explode.</b></p></div>
+  <div class="s2head" style="margin-top:3mm"><h1 style="font-size:26pt">Predictable flat pricing.<br><span class="grad">No per-seat AI tax.</span></h1><p>Scale your people and AI agents <b>without per-seat surcharges or unpredictable credit spikes.</b></p></div>
 
   <div class="plans">
     <div class="plan">
       <div class="th"><span class="name">Personal sandbox</span></div>
       <div class="amt">$0<small>forever</small></div>
-      <div class="who">Test private AI agents on your own files before rolling out to your team.</div>
+      <div class="who">Evaluate private AI agents on local files before team rollout.</div>
       <ul><li>{{check}}Wise Office on your device</li><li>{{check}}Drive, Docs and Pass</li><li>{{check}}A first look at AI agents</li></ul>
     </div>
     <div class="plan main">
@@ -293,7 +293,7 @@ h1 .dim{color:var(--muted)}
       <div class="amt"><span class="from">from</span>$990<small>per month</small></div>
       <div class="who">For companies of 10 to 1,000. Every person included.</div>
       <div class="split">
-        <ul><li>{{check}}Unlimited users</li><li>{{check}}Every app, plus OnWise AI</li><li>{{check}}AI departments for every team</li><li>{{check}}On your hardware or a dedicated node</li><li>{{check}}White-glove migration in a day</li></ul>
+        <ul><li>{{check}}Unlimited users</li><li>{{check}}Every app, plus OnWise AI</li><li>{{check}}AI departments for every team</li><li>{{check}}Your hardware or a dedicated node</li><li>{{check}}Day-one migration</li></ul>
         <table class="bands">
           <tr class="h"><td>People</td><td>Monthly</td><td class="gap"></td><td>People</td><td>Monthly</td></tr>
           <tr><td>10–25</td><td>$990</td><td class="gap"></td><td>101–250</td><td>$5,900</td></tr>
@@ -305,8 +305,8 @@ h1 .dim{color:var(--muted)}
     <div class="plan">
       <div class="th"><span class="name">Sovereign</span></div>
       <div class="amt"><span class="from">from</span>$40,000<small>per month</small></div>
-      <div class="who">For government, finance and regulated industries.</div>
-      <ul><li>{{check}}In your data centre, or dedicated under NDA</li><li>{{check}}PDPA compliance mapping</li><li>{{check}}Full audit trail and SLA</li><li>{{check}}A dedicated team in Singapore</li></ul>
+      <div class="who">For regulated enterprises, finance and public sector.</div>
+      <ul><li>{{check}}On-prem or isolated node, under NDA</li><li>{{check}}Customer-controlled key management</li><li>{{check}}PDPA mapping, full audit trail, SLA</li><li>{{check}}Dedicated Singapore team</li></ul>
     </div>
   </div>
 
@@ -335,7 +335,7 @@ h1 .dim{color:var(--muted)}
         <span class="k" style="margin-bottom:0">A company of 50 people</span>
         <div class="bar"><div class="l"><span>8 disconnected tools, $133 per person</span><b>$6,628/mo</b></div><div class="t" style="width:100%"></div></div>
         <div class="bar us"><div class="l"><span>Wise Office Enterprise, no per-user fees</span><b>$1,900/mo</b></div><div class="t" style="width:28.7%"></div></div>
-        <div class="sum"><b>Stop paying $6,628 a month for 8 disconnected tools.</b> Get everything, plus AI departments, for 71% less.</div>
+        <div class="sum"><b>Stop paying $6,628/mo for 8 disconnected tools</b> that widen your attack surface. $1,900/mo for 50 users: 71% less.</div>
       </div>
     </div>
     <a class="contact" href="mailto:be@wisedata.sg?subject=Wise%20Office%20assessment">
