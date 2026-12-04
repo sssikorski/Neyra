@@ -33,6 +33,7 @@ svg{display:block}
 .eyebrow{font-family:var(--f-mono);font-size:8pt;letter-spacing:.2em;text-transform:uppercase;color:var(--blue-hi);display:flex;align-items:center;gap:3mm}
 .eyebrow .d{color:var(--dim)}
 .eyebrow .bar{width:7mm;height:1.5px;background:var(--blue)}
+.aiw,.plate .aiw,.suitehead .aiw{display:inline!important;font-family:"IBM Plex Sans",sans-serif;font-weight:600;font-size:inherit!important;color:inherit!important;margin:0!important}
 h1{font-family:var(--f-display);font-weight:600;letter-spacing:-0.03em;line-height:1.0;font-size:33pt}
 h1 .dim{color:var(--muted)}
 .grad{color:#9FB3FF}
@@ -125,7 +126,7 @@ h1 .dim{color:var(--muted)}
 
 /* ================= SLIDE 3 ================= */
 .plans{display:grid;grid-template-columns:.85fr 1.95fr .95fr;gap:4mm;margin-top:3.5mm;align-items:stretch}
-.plan{border:1px solid var(--line);border-radius:4mm;padding:3.6mm 5.4mm;display:flex;flex-direction:column;background:var(--panel)}
+.plan{border:1px solid var(--line);border-radius:4mm;padding:3mm 5.4mm;display:flex;flex-direction:column;background:var(--panel)}
 .plan.main{border-color:rgba(123,151,255,.55);background:var(--panel);box-shadow:none}
 .plan .th{display:flex;justify-content:space-between;align-items:center}
 .plan .name{font-family:var(--f-mono);font-size:8.4pt;letter-spacing:.18em;text-transform:uppercase;color:var(--blue-hi)}
@@ -160,7 +161,7 @@ h1 .dim{color:var(--muted)}
 .stack b{display:block;font-size:8pt;font-weight:500;color:#DCE2F2;white-space:nowrap}
 .stack span{display:none;font-size:6.9pt;color:var(--dim);margin-top:.2mm}
 .stack em{display:block;font-style:normal;font-family:var(--f-display);font-weight:600;font-size:10.5pt;margin-top:.6mm}
-.bars{display:flex;flex-direction:column;justify-content:center;gap:2.6mm}
+.bars{display:flex;flex-direction:column;justify-content:center;gap:1.8mm}
 .bar .l{display:flex;justify-content:space-between;align-items:baseline;font-size:8.4pt;color:var(--muted)}
 .bar .l b{font-family:var(--f-display);font-size:13pt;font-weight:600;color:var(--fg);letter-spacing:-0.01em}
 .bar .t{height:2.4mm;border-radius:999px;margin-top:1.2mm;background:rgba(140,148,171,.35)}
@@ -171,7 +172,7 @@ h1 .dim{color:var(--muted)}
 .offers{display:grid;grid-template-columns:repeat(3,1fr);margin-top:2.6mm;border:1px solid var(--line);border-radius:4mm;background:var(--panel)}
 .offers>div{display:flex;gap:2.6mm;align-items:center;padding:2.2mm 4mm;border-right:1px solid var(--line)}
 .offers>div:last-child{border-right:0}
-.offers{grid-template-columns:1.2fr 1fr!important}
+.offers{grid-template-columns:1fr 1fr!important}
 .offers .guar{border:1px solid rgba(123,151,255,.6)!important;border-radius:4mm;margin:-1px}
 .offers .guar svg{width:6mm;height:6mm}
 .offers .guar b{font-size:11pt;color:#fff}
@@ -193,13 +194,13 @@ h1 .dim{color:var(--muted)}
 
   <div class="s1">
     <div class="lead" style="display:flex;flex-direction:column">
-      <h1>Your own AI workforce. <span class="grad">Your data stays in your control.</span></h1>
+      <h1>Your own <span class="aiw">AI</span> workforce. <span class="grad">Your data stays in your control.</span></h1>
       <p class="tag">Run AI departments across your <b>docs, chats and deals</b>, on your own hardware, protected by post-quantum cryptography and <b>keys you control</b>.</p>
 
       <div class="archk"><span class="k">The architecture</span></div>
       <div class="arch">
         <div class="plate"><span class="ico sm ghost">{{network}}</span><div><b>OnWise</b><span>Do business with partners and clients, privately</span></div><span class="r">Network</span></div>
-        <div class="plate"><span class="ico sm">{{bot}}</span><div><b>AI Business Departments</b><span>Review NDAs, reconcile invoices, draft board memos</span></div><span class="r">Execution</span></div>
+        <div class="plate"><span class="ico sm">{{bot}}</span><div><b><span class="aiw">AI</span> Business Departments</b><span>Review NDAs, reconcile invoices, draft board memos</span></div><span class="r">Execution</span></div>
         <div class="plate hi"><span class="ico sm">{{layers}}</span><div><b>Wise Office</b><span>Every tool your company runs on</span></div><span class="r">Workspace</span></div>
         <div class="plate"><span class="ico sm ghost">{{shield-check}}</span><div><b>Wise Data</b><span class="tags"><i>Client-side encryption</i><i>Your keys</i><i>Signed audit log</i></span></div><span class="r">Security</span></div>
         <div class="plate"><span class="ico sm ghost">{{server}}</span><div><b>Your hardware</b><span class="tags"><i>Mac mini</i><i>NVIDIA DGX Spark</i><i>GPU servers</i></span></div><span class="r">Owned by you</span></div>
@@ -209,15 +210,15 @@ h1 .dim{color:var(--muted)}
 
     <div class="suite">
       <div class="suitehead">
-        <div><h2>One unified workspace. <span>Zero third-party clouds.</span></h2><p class="sub">Eight core apps in one encrypted environment, so your AI agents operate on full company context while your keys and data never leave your control.</p></div>
+        <div><h2>One unified workspace. <span>Zero third-party clouds.</span></h2><p class="sub">One encrypted environment across your workspace and AI agents, giving agents full company context while your keys and data never leave your control.</p></div>
       </div>
       <div class="apps">
-        <div class="app ai"><span class="ico">{{bot}}</span><div class="nm">AI Departments</div><p>Teams for Legal, Finance and Ops that draft, analyse and execute workflows. Every high-impact action requires explicit human approval and writes to a signed audit log.</p><div class="inst"><div class="k">Today, teams use</div><div>Manual routine, Copilot</div></div></div>
+        <div class="app ai"><span class="ico">{{bot}}</span><div class="nm"><span class="aiw">AI</span> Departments</div><p>Teams for Legal, Finance and Ops that draft, analyse and execute workflows. Every high-impact action requires explicit human approval and writes to a signed audit log.</p><div class="inst"><div class="k">Today, teams use</div><div>Manual routine, Copilot</div></div></div>
         <div class="app ai"><span class="ico">{{sparkles}}</span><div class="nm">OnWise<em>AI</em></div><p>Private enterprise AI grounded in your files, chats and deals. Runs inside your controlled environment under your keys, never training public models.</p><div class="inst"><div class="k">Today, teams use</div><div>ChatGPT, Gemini</div></div></div>
         <div class="app"><span class="ico">{{folder-lock}}</span><div class="nm">Drive<em>Zero-knowledge</em></div><p>Encrypted on your device before upload (AES-256) with keys you hold. Servers only ever store ciphertext.</p><div class="inst"><div class="k">Today, teams use</div><div>Google Drive, OneDrive, Dropbox</div></div></div>
         <div class="app"><span class="ico">{{file-text}}</span><div class="nm">Docs<em>Redaction</em></div><p>Edit Word, Excel and PDFs in place. Redactions strip underlying content permanently, with no external cloud uploads.</p><div class="inst"><div class="k">Today, teams use</div><div>Notion, Microsoft Office, Acrobat</div></div></div>
         <div class="app"><span class="ico">{{signature}}</span><div class="nm">Sign</div><p>Send, sign and seal with verifiable cryptographic signatures and tamper-evident audit records.</p><div class="inst"><div class="k">Today, teams use</div><div>DocuSign</div></div></div>
-        <div class="app"><span class="ico">{{video}}</span><div class="nm">Meet</div><p>Encrypted video meetings for up to 12, with media encrypted in the browser and relays passing only encrypted packets.</p><div class="inst"><div class="k">Today, teams use</div><div>Zoom, Google Meet</div></div></div>
+        <div class="app"><span class="ico">{{video}}</span><div class="nm">Meet</div><p>Encrypted video meetings for up to 12 participants, with media encrypted in the browser and relays passing only encrypted packets.</p><div class="inst"><div class="k">Today, teams use</div><div>Zoom, Google Meet</div></div></div>
         <div class="app"><span class="ico">{{messages-square}}</span><div class="nm">Messenger</div><p>Team chats and groups with post-quantum key exchange (ML-KEM-768). Protected against future quantum decryption as well as current threats.</p><div class="inst"><div class="k">Today, teams use</div><div>WhatsApp, Slack</div></div></div>
         <div class="app"><span class="ico">{{key-round}}</span><div class="nm">Pass</div><p>Passwords, passkeys and secrets, each encrypted under its own key, with weekly exposure and breach checks.</p><div class="inst"><div class="k">Today, teams use</div><div>1Password, LastPass</div></div></div>
       </div>
@@ -231,7 +232,7 @@ h1 .dim{color:var(--muted)}
 <section class="slide">
   <div class="top"><span class="eyebrow"><i class="bar"></i>Wise Office <span class="d">/ 02 Why now</span></span><span class="eyebrow"><span class="d">by Wise Data</span></span></div>
   <div class="s2head">
-    <h1 style="font-size:29pt">AI without governance<br><span class="grad">is a liability.</span></h1>
+    <h1 style="font-size:29pt"><span class="aiw">AI</span> without governance<br><span class="grad">is a liability.</span></h1>
     <p>Public AI exposes your IP, autonomous agents create operational risk, and legacy cryptography faces post-quantum deprecation. <b>Wise Office addresses all three in its architecture.</b></p>
   </div>
 
@@ -279,7 +280,7 @@ h1 .dim{color:var(--muted)}
 <!-- ======================= 03 · THE OFFER ======================= -->
 <section class="slide">
   <div class="top"><span class="eyebrow"><i class="bar"></i>Wise Office <span class="d">/ 03 Pricing</span></span><img src="assets/wisedata-logo.png" alt="Wise Data"></div>
-  <div class="s2head" style="margin-top:3mm"><h1 style="font-size:26pt">Predictable flat pricing.<br><span class="grad">No per-seat AI tax.</span></h1><p>Scale your team and AI agents <b>without per-seat surcharges or unpredictable token and credit spikes.</b></p></div>
+  <div class="s2head" style="margin-top:3mm"><h1 style="font-size:26pt">Predictable flat pricing.<br><span class="grad">No per-seat <span class="aiw">AI</span> tax.</span></h1><p>Scale your team and AI agents <b>without per-seat surcharges or unpredictable token and credit spikes.</b></p></div>
 
   <div class="plans">
     <div class="plan">
@@ -334,7 +335,7 @@ h1 .dim{color:var(--muted)}
         <span class="k" style="margin-bottom:0">A company of 50 people</span>
         <div class="bar"><div class="l"><span>8 disconnected tools, $133 per person</span><b>$6,628/mo</b></div><div class="t" style="width:100%"></div></div>
         <div class="bar us"><div class="l"><span>Wise Office Enterprise, no per-user fees</span><b>$1,900/mo</b></div><div class="t" style="width:28.7%"></div></div>
-        <div class="sum"><b>Stop paying $6,628/mo across 8 disconnected tools</b> that fragment context and widen your attack surface. $1,900/mo for 50 users: 71% less.</div>
+        <div class="sum"><b>Stop paying $6,628/mo across 8 disconnected tools</b> that fragment context and widen your attack surface. Get the full suite + AI departments for $1,900/mo (50 users): 71% less.</div>
       </div>
     </div>
     <a class="contact" href="mailto:be@wisedata.sg?subject=Wise%20Office%20assessment">
@@ -344,7 +345,7 @@ h1 .dim{color:var(--muted)}
   </div>
 
   <div class="foot">
-    <span class="notes">US$ per month, billed annually, excl. taxes; hardware not included. Tool prices: public US list, per user, December 2026; mixes vary. Product names are trademarks of their respective owners, named for comparison only.</span>
+    <span class="notes">US$ per month, billed annually, excl. taxes; hardware not included. Tool stack: public US list prices per user (annual billing, Dec 2026); actual mixes vary.<br>Product names are trademarks of their respective owners and are used for comparison only.</span>
     <span>03 / 03</span>
   </div>
 </section>
