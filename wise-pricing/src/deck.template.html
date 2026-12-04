@@ -41,14 +41,11 @@ h1 .dim{color:var(--muted)}
 .notes{font-family:var(--f-body);text-transform:none;letter-spacing:0;font-size:6.9pt;line-height:1.5;color:var(--dim);max-width:80em}
 .pill{display:inline-block;font-family:var(--f-mono);font-size:6.2pt;letter-spacing:.12em;text-transform:uppercase;padding:1.5px 6px 1px;border-radius:999px;border:1px solid rgba(233,182,92,.45);color:var(--amber);background:rgba(233,182,92,.08);vertical-align:middle}
 /* icon tiles */
-.ico{width:10mm;height:10mm;border-radius:2.8mm;display:flex;align-items:center;justify-content:center;flex:0 0 auto;color:#fff;
-  background:linear-gradient(145deg,#4C72FF 0%,#2C55F0 45%,#0A33D6 100%);
-  box-shadow:inset 0 1px 0 rgba(255,255,255,.35),inset 0 -6px 12px rgba(0,0,30,.25),0 6px 16px -6px rgba(1,63,253,.75)}
-.ico svg{width:5.4mm;height:5.4mm;stroke-width:1.8}
-.ico.sm{width:7mm;height:7mm;border-radius:2mm}
-.ico.sm svg{width:3.9mm;height:3.9mm}
-.ico.ghost{background:rgba(123,151,255,.10);box-shadow:inset 0 0 0 1px rgba(123,151,255,.35);color:var(--blue-hi)}
-.ico.green{background:linear-gradient(145deg,#3BE08A,#17A85A);box-shadow:inset 0 1px 0 rgba(255,255,255,.35),0 6px 16px -6px rgba(43,213,118,.6)}
+.ico{display:flex;align-items:center;justify-content:flex-start;flex:0 0 auto;color:var(--blue-hi)}
+.ico svg{width:7mm;height:7mm;stroke-width:1.6}
+.ico.sm svg{width:5mm;height:5mm;stroke-width:1.7}
+.ico.ghost{color:var(--muted)}
+.ico.green{color:var(--live)}
 
 /* ================= SLIDE 1 ================= */
 .s1{display:grid;grid-template-columns:100mm 1fr;gap:9mm;margin-top:6mm;flex:1;min-height:0}
@@ -114,42 +111,37 @@ h1 .dim{color:var(--muted)}
 .signals .say span{font-size:8.4pt;color:var(--muted);margin-top:1mm;line-height:1.35;display:block}
 
 /* ================= SLIDE 3 ================= */
-.s3head{margin-top:6mm;display:flex;justify-content:space-between;align-items:flex-end}
-.s3head h1{white-space:nowrap}
-.s3head .every{display:flex;gap:2mm;flex-wrap:wrap;justify-content:flex-end;max-width:150mm}
-.chip{display:inline-flex;align-items:center;gap:1.5mm;font-size:8.4pt;color:#DCE2F2;border:1px solid rgba(43,213,118,.30);background:rgba(43,213,118,.06);border-radius:999px;padding:1.2mm 3mm 1.2mm 2.2mm}
-.chip svg{width:3.4mm;height:3.4mm;color:var(--live);stroke-width:2.4}
-.tiers{display:grid;grid-template-columns:1fr 1.08fr 1fr;gap:4mm;margin-top:5mm;align-items:stretch}
-.tier{border:1px solid var(--line);border-radius:4mm;padding:6mm 6mm 6.4mm;display:flex;flex-direction:column;background:linear-gradient(170deg,rgba(18,24,46,.95),rgba(10,14,25,.95) 60%)}
-.tier.main{border-color:rgba(123,151,255,.55);background:linear-gradient(170deg,rgba(44,85,240,.42),rgba(14,20,44,.96) 62%);box-shadow:0 0 0 1px rgba(44,85,240,.3),0 18px 40px -18px rgba(1,63,253,.9)}
-.tier .th{display:flex;justify-content:space-between;align-items:center}
-.tier .name{font-family:var(--f-mono);font-size:8pt;letter-spacing:.18em;text-transform:uppercase;color:var(--blue-hi)}
-.rec{font-family:var(--f-mono);font-size:6.2pt;letter-spacing:.14em;text-transform:uppercase;padding:1.6px 7px 1px;border-radius:999px;background:#fff;color:#0A33D6;font-weight:500}
-.nodes{display:flex;gap:1.2mm;align-items:center}
-.nodes i{width:2.4mm;height:2.4mm;border-radius:.7mm;background:var(--blue-hi);box-shadow:0 0 6px rgba(123,151,255,.8)}
-.nodes i.o{background:transparent;box-shadow:inset 0 0 0 1px rgba(123,151,255,.5)}
-.tier .amt{font-family:var(--f-display);font-size:30pt;font-weight:600;letter-spacing:-0.03em;margin-top:3mm;line-height:1;white-space:nowrap}
-.tier .amt small{font-family:var(--f-body);font-size:8.4pt;font-weight:400;color:var(--muted);letter-spacing:0;margin-left:1.5mm}
-.tier .amt .from{font-family:var(--f-body);font-size:9pt;font-weight:400;color:var(--muted);letter-spacing:0;margin-right:1mm}
-.tier .for{font-size:9.6pt;color:var(--muted);margin-top:2.2mm}
-.tier ul{list-style:none;margin-top:4mm;padding-top:4mm;border-top:1px solid var(--line);display:grid;grid-template-columns:1fr 1fr;gap:2.6mm 3mm}
-.tier li{font-size:9.4pt;color:#D6DCEC;line-height:1.3;display:flex;gap:1.6mm;align-items:flex-start}
-.tier li svg{width:3.4mm;height:3.4mm;color:var(--blue-hi);flex:0 0 auto;margin-top:.3mm;stroke-width:2.2}
-.start{display:grid;grid-template-columns:1fr 78mm;gap:4mm;margin-top:5mm}
-.path{border:1px solid var(--line);background:rgba(10,14,25,.7);border-radius:4mm;padding:4.6mm 5.6mm 5mm}
-.timeline{display:grid;grid-template-columns:repeat(3,1fr);gap:5mm;margin-top:3mm;position:relative}
-.timeline::before{content:"";position:absolute;left:4mm;right:16%;top:4mm;height:1px;background:linear-gradient(90deg,var(--blue),rgba(123,151,255,.15))}
-.ts{position:relative}
-.ts .dot{width:8mm;height:8mm;border-radius:50%;display:flex;align-items:center;justify-content:center;background:var(--ink);border:1px solid var(--line-strong);color:var(--blue-hi)}
-.ts .dot svg{width:4.2mm;height:4.2mm;stroke-width:1.9}
-.ts.go .dot{background:var(--blue);border-color:var(--blue);color:#fff;box-shadow:0 0 0 4px rgba(44,85,240,.18)}
-.ts b{display:block;font-family:var(--f-display);font-size:11pt;font-weight:600;letter-spacing:-0.01em;margin-top:2.4mm}
-.ts b em{font-style:normal;color:var(--blue-hi)}
-.ts p{font-size:8.9pt;color:var(--muted);line-height:1.38;margin-top:.8mm}
-.contact{display:flex;gap:4mm;align-items:center;text-decoration:none;color:var(--fg);border:1px solid rgba(123,151,255,.55);border-radius:4mm;padding:3.6mm 4.4mm;background:linear-gradient(140deg,rgba(44,85,240,.55),rgba(1,63,253,.18) 70%);box-shadow:0 18px 40px -18px rgba(1,63,253,.9)}
-.contact img{width:22mm;height:22mm;border-radius:2mm;background:#fff;display:block}
-.contact span{display:block;font-family:var(--f-mono);font-size:7pt;letter-spacing:.16em;text-transform:uppercase;color:#C9D5FF}
-.contact b{display:block;font-family:var(--f-display);font-size:13.5pt;font-weight:600;letter-spacing:-0.01em;margin-top:1.4mm}
+.plans{display:grid;grid-template-columns:1fr 1.55fr 1fr;gap:4mm;margin-top:6mm;align-items:stretch}
+.plan{border:1px solid var(--line);border-radius:4mm;padding:5.5mm 6mm;display:flex;flex-direction:column;background:linear-gradient(170deg,rgba(18,24,46,.95),rgba(10,14,25,.95) 60%)}
+.plan.main{border-color:rgba(123,151,255,.55);background:linear-gradient(170deg,rgba(44,85,240,.40),rgba(14,20,44,.96) 62%);box-shadow:0 0 0 1px rgba(44,85,240,.3),0 18px 40px -18px rgba(1,63,253,.9)}
+.plan .th{display:flex;justify-content:space-between;align-items:center}
+.plan .name{font-family:var(--f-mono);font-size:8.4pt;letter-spacing:.18em;text-transform:uppercase;color:var(--blue-hi)}
+.rec{font-family:var(--f-mono);font-size:6.4pt;letter-spacing:.14em;text-transform:uppercase;padding:1.6px 7px 1px;border-radius:999px;background:#fff;color:#0A33D6;font-weight:500}
+.plan .amt{font-family:var(--f-display);font-size:30pt;font-weight:600;letter-spacing:-0.03em;margin-top:3mm;line-height:1;white-space:nowrap}
+.plan .amt small{font-family:var(--f-body);font-size:9pt;font-weight:400;color:var(--muted);letter-spacing:0;margin-left:1.5mm}
+.plan .amt .from{font-family:var(--f-body);font-size:10pt;font-weight:400;color:var(--muted);letter-spacing:0;margin-right:1mm}
+.plan .who{font-size:9.6pt;color:var(--muted);margin-top:2.2mm;line-height:1.4}
+.plan ul{list-style:none;margin-top:3.5mm;padding-top:3.5mm;border-top:1px solid var(--line);display:flex;flex-direction:column;gap:2.2mm}
+.plan li{font-size:9.4pt;color:#D6DCEC;line-height:1.3;display:flex;gap:2mm;align-items:flex-start}
+.plan li svg{width:3.6mm;height:3.6mm;color:var(--blue-hi);flex:0 0 auto;margin-top:.2mm;stroke-width:2.2}
+.split{display:grid;grid-template-columns:1fr 52mm;gap:6mm;margin-top:3.5mm;padding-top:3.5mm;border-top:1px solid var(--line)}
+.split ul{margin-top:0;padding-top:0;border-top:0}
+.bands{width:100%;border-collapse:collapse}
+.bands td{font-size:9.4pt;padding:1.25mm 0;border-bottom:1px solid var(--line)}
+.bands tr:last-child td{border-bottom:0}
+.bands td:last-child{text-align:right;font-family:var(--f-display);font-weight:600;font-size:10.5pt}
+.bands td:first-child{color:var(--muted)}
+.bands .h td{font-family:var(--f-mono);font-size:6.8pt;letter-spacing:.14em;text-transform:uppercase;color:var(--dim);font-weight:400;padding-top:0}
+.promise{display:grid;grid-template-columns:1.25fr 1fr 1fr 76mm;gap:4mm;margin-top:4mm}
+.promise>div{border:1px solid var(--line);border-radius:4mm;padding:4mm 4.6mm;background:rgba(10,14,25,.7)}
+.promise .pi{color:var(--blue-hi)}
+.promise .pi svg{width:5.4mm;height:5.4mm;stroke-width:1.7}
+.promise b{display:block;font-family:var(--f-display);font-size:11pt;font-weight:600;letter-spacing:-0.01em;margin-top:2mm;line-height:1.25}
+.promise span{display:block;font-size:8.6pt;color:var(--muted);line-height:1.4;margin-top:1mm}
+.contact{display:flex;gap:4mm;align-items:center;text-decoration:none;color:var(--fg);border:1px solid rgba(123,151,255,.55);border-radius:4mm;padding:3.4mm 4mm;background:linear-gradient(140deg,rgba(44,85,240,.55),rgba(1,63,253,.18) 70%)}
+.contact img{width:21mm;height:21mm;border-radius:2mm;background:#fff;display:block}
+.contact span{display:block;font-family:var(--f-mono);font-size:6.8pt;letter-spacing:.16em;text-transform:uppercase;color:#C9D5FF}
+.contact b{display:block;font-family:var(--f-display);font-size:12.5pt;font-weight:600;letter-spacing:-0.01em;margin-top:1.4mm}
 .contact em{display:block;font-style:normal;font-size:9pt;color:#C9D5FF;margin-top:.6mm}
 </style>
 </head>
@@ -181,13 +173,13 @@ h1 .dim{color:var(--muted)}
         <span class="k" style="color:var(--dim)">Encrypted on your devices</span>
       </div>
       <div class="apps">
-        <div class="app ai"><span class="ico">{{bot}}</span><div class="nm">Office<em>AI</em></div><p>AI departments that research, prepare and execute. People approve what matters.</p><div class="inst"><div class="k">Instead of</div><div>Copilot, outsourced routine</div></div></div>
-        <div class="app ai"><span class="ico">{{sparkles}}</span><div class="nm">Ghost<em>AI</em></div><p>A private AI that knows your files. Ask, remember, hand off tasks.</p><div class="inst"><div class="k">Instead of</div><div>ChatGPT, Gemini</div></div></div>
+        <div class="app ai"><span class="ico">{{bot}}</span><div class="nm">Wise Office<em>AI</em></div><p>AI departments that research, prepare and execute. People approve what matters.</p><div class="inst"><div class="k">Instead of</div><div>Copilot, outsourced routine</div></div></div>
+        <div class="app ai"><span class="ico">{{sparkles}}</span><div class="nm">OnWise<em>AI</em></div><p>A private AI that knows your files. Ask, remember, hand off tasks.</p><div class="inst"><div class="k">Instead of</div><div>ChatGPT, Gemini</div></div></div>
         <div class="app"><span class="ico">{{folder-lock}}</span><div class="nm">Drive</div><p>Files sealed on your device. Servers only ever hold ciphertext.</p><div class="inst"><div class="k">Instead of</div><div>Google Drive, OneDrive, Dropbox</div></div></div>
-        <div class="app"><span class="ico">{{file-text}}</span><div class="nm">Notes</div><p>Pages, Word and Excel files edited in place. PDFs redacted for real.</p><div class="inst"><div class="k">Instead of</div><div>Notion, Microsoft Office, Acrobat</div></div></div>
+        <div class="app"><span class="ico">{{file-text}}</span><div class="nm">Docs</div><p>Pages, Word and Excel files edited in place. PDFs redacted for real.</p><div class="inst"><div class="k">Instead of</div><div>Notion, Microsoft Office, Acrobat</div></div></div>
         <div class="app"><span class="ico">{{signature}}</span><div class="nm">Sign</div><p>Send PDFs for signature, with a record nobody can rewrite.</p><div class="inst"><div class="k">Instead of</div><div>DocuSign</div></div></div>
-        <div class="app"><span class="ico">{{video}}</span><div class="nm">Calls</div><p>Video meetings for up to 12, encrypted frame by frame.</p><div class="inst"><div class="k">Instead of</div><div>Zoom, Google Meet</div></div></div>
-        <div class="app"><span class="ico">{{messages-square}}</span><div class="nm">Messages</div><p>Encrypted chats and groups, post-quantum between people.</p><div class="inst"><div class="k">Instead of</div><div>WhatsApp, Slack</div></div></div>
+        <div class="app"><span class="ico">{{video}}</span><div class="nm">Meet</div><p>Video meetings for up to 12, encrypted frame by frame.</p><div class="inst"><div class="k">Instead of</div><div>Zoom, Google Meet</div></div></div>
+        <div class="app"><span class="ico">{{messages-square}}</span><div class="nm">Messenger</div><p>Encrypted chats and groups, post-quantum between people.</p><div class="inst"><div class="k">Instead of</div><div>WhatsApp, Slack</div></div></div>
         <div class="app"><span class="ico">{{key-round}}</span><div class="nm">Pass</div><p>Passwords, passkeys and secrets, with breach alerts.</p><div class="inst"><div class="k">Instead of</div><div>1Password, LastPass</div></div></div>
       </div>
     </div>
@@ -241,55 +233,53 @@ h1 .dim{color:var(--muted)}
 
 <!-- ======================= 03 · THE OFFER ======================= -->
 <section class="slide">
-  <div class="top"><span class="eyebrow"><i class="bar"></i>Wise Office <span class="d">/ 03 The offer</span></span><img src="assets/wisedata-logo.png" alt="Wise Data"></div>
-  <div class="s3head">
-    <h1>One subscription.<br><span class="grad">Your own private AI infrastructure.</span></h1>
-    <div class="every">
-      <span class="chip">{{check}}Unlimited users</span>
-      <span class="chip">{{check}}The full suite</span>
-      <span class="chip">{{check}}No AI credits</span>
-      <span class="chip">{{check}}No per-task fees</span>
-          </div>
-  </div>
+  <div class="top"><span class="eyebrow"><i class="bar"></i>Wise Office <span class="d">/ 03 Pricing</span></span><img src="assets/wisedata-logo.png" alt="Wise Data"></div>
+  <h1 style="margin-top:6mm">One price. <span class="grad">Your whole company.</span></h1>
 
-  <div class="tiers">
-    <div class="tier">
-      <div class="th"><span class="name">Professional</span><span class="nodes"><i></i><i class="o"></i><i class="o"></i></span></div>
-      <div class="amt">$1,500<small>per month</small></div>
-      <div class="for">For teams and growing companies.</div>
-      <ul><li>{{server}}1 AI node</li><li>{{bot}}Up to 3 AI departments</li><li>{{rocket}}Standard onboarding</li><li>{{users}}Business-hours support</li></ul>
+  <div class="plans">
+    <div class="plan">
+      <div class="th"><span class="name">Free</span></div>
+      <div class="amt">$0<small>forever</small></div>
+      <div class="who">For one person. See how AI works on your own files.</div>
+      <ul><li>{{check}}Wise Office on your device</li><li>{{check}}Files, search and passwords</li><li>{{check}}A first taste of AI agents</li></ul>
     </div>
-    <div class="tier main">
-      <div class="th"><span class="name">Business</span><span class="rec">Recommended</span></div>
-      <div class="amt">$3,500<small>per month</small></div>
-      <div class="for">For AI across your departments.</div>
-      <ul><li>{{server}}Up to 3 AI nodes</li><li>{{bot}}Up to 10 AI departments</li><li>{{workflow}}Integration with your systems</li><li>{{users}}Priority support, quarterly review</li></ul>
-    </div>
-    <div class="tier">
-      <div class="th"><span class="name">Enterprise</span><span class="nodes"><i></i><i></i><i></i></span></div>
-      <div class="amt"><span class="from">from</span>$10,000<small>per month</small></div>
-      <div class="for">For large and regulated organisations.</div>
-      <ul><li>{{server}}Unlimited nodes and departments</li><li>{{building-2}}Your data centres, multiple sites</li><li>{{landmark}}Governance, audit, PDPA mapping</li><li>{{shield-check}}Dedicated team and SLA</li></ul>
-    </div>
-  </div>
-
-  <div class="start">
-    <div class="path">
-      <div class="k">How to become a client</div>
-      <div class="timeline">
-        <div class="ts"><span class="dot">{{calendar-check}}</span><b>Assessment <em>· free</em></b><p>45 minutes. We map your first use case and size your hardware.</p></div>
-        <div class="ts"><span class="dot">{{bot}}</span><b>30-day pilot <em>· $5,000</em></b><p>One department, on our node. Credited to your first year; refunded if the agreed results aren’t met.</p></div>
-        <div class="ts go"><span class="dot">{{rocket}}</span><b>Go live <em>· 2–4 weeks</em></b><p>Sign the order form, pay the annual invoice. Live on your own hardware.</p></div>
+    <div class="plan main">
+      <div class="th"><span class="name">Enterprise</span><span class="rec">Most companies</span></div>
+      <div class="amt"><span class="from">from</span>$990<small>per month</small></div>
+      <div class="who">For companies of 10 to 1,000 people. Unlimited users.</div>
+      <div class="split">
+        <ul><li>{{check}}Unlimited users across your company</li><li>{{check}}Wise Office, OnWise AI and every app</li><li>{{check}}AI agents for every department</li><li>{{check}}Your node or a dedicated environment</li><li>{{check}}Onboarding and support included</li></ul>
+        <table class="bands">
+          <tr class="h"><td>Company size</td><td>Per month</td></tr>
+          <tr><td>10–25</td><td>$990</td></tr>
+          <tr><td>26–50</td><td>$1,900</td></tr>
+          <tr><td>51–100</td><td>$2,900</td></tr>
+          <tr><td>101–250</td><td>$5,900</td></tr>
+          <tr><td>251–500</td><td>$9,900</td></tr>
+          <tr><td>501–1,000</td><td>$14,900</td></tr>
+        </table>
       </div>
     </div>
+    <div class="plan">
+      <div class="th"><span class="name">Sovereign</span></div>
+      <div class="amt"><span class="from">from</span>$40,000<small>per month</small></div>
+      <div class="who">For enterprises, government and regulated industries.</div>
+      <ul><li>{{check}}Your data centre or a dedicated environment under NDA</li><li>{{check}}PDPA compliance mapping</li><li>{{check}}Audit logs and SLA</li><li>{{check}}One point of contact in Singapore</li></ul>
+    </div>
+  </div>
+
+  <div class="promise">
+    <div><span class="pi">{{shield-check}}</span><b>Results in 30 days, or your money back.</b><span>If your team doesn’t gain an average of 3 hours a week per active user in the first month, we refund it in full.</span></div>
+    <div><span class="pi">{{calendar-check}}</span><b>12 months for the price of 10.</b><span>When you pay annually.</span></div>
+    <div><span class="pi">{{sparkles}}</span><b>Founding customers save 30%.</b><span>The first 20 companies, for 24 months.</span></div>
     <a class="contact" href="mailto:be@wisedata.sg?subject=Wise%20Office%20assessment">
       <img src="assets/qr-contact.svg" alt="">
-      <div><span>Book your assessment</span><b>be@wisedata.sg</b><em>wiseoffice.ai</em></div>
+      <div><span>Start today</span><b>be@wisedata.sg</b><em>wiseoffice.ai</em></div>
     </a>
   </div>
 
   <div class="foot">
-    <span class="notes">Prices in US$, billed annually in advance, excluding taxes. Founding terms: the first 20 organisations keep today’s price for 36 months. Hardware is owned by you, quoted separately, and can be sourced and installed by Wise Data. AI capacity depends on the hardware, the models chosen and concurrent workloads.</span>
+    <span class="notes">Prices in US$ per month, billed annually, excluding taxes. Hardware not included.</span>
     <span>03 / 03</span>
   </div>
 </section>
