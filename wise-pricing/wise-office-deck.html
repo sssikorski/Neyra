@@ -1,0 +1,235 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Wise Office — The secure operating environment for enterprise AI</title>
+<style>
+@font-face{font-family:'Inter Tight';font-weight:400 700;src:url(assets/inter-tight.woff2) format('woff2')}
+@font-face{font-family:'IBM Plex Sans';font-weight:400 600;src:url(assets/plex-sans.woff2) format('woff2')}
+@font-face{font-family:'Plex Mono';font-weight:400;src:url(assets/plex-mono-400.woff2) format('woff2')}
+@font-face{font-family:'Plex Mono';font-weight:500;src:url(assets/plex-mono-500.woff2) format('woff2')}
+@page{size:338.67mm 190.5mm;margin:0}
+:root{
+  --ink:#05070D; --panel:#0A0E19; --panel-2:#0E1324;
+  --line:rgba(132,156,255,.15); --line-strong:rgba(132,156,255,.34);
+  --fg:#EEF1FA; --muted:#8C94AB; --dim:#5B6378;
+  --blue:#2C55F0; --blue-hi:#7B97FF; --live:#2BD576; --amber:#E9B65C;
+  --f-display:"Inter Tight","Inter",Arial,sans-serif;
+  --f-body:"IBM Plex Sans","Inter",Arial,sans-serif;
+  --f-mono:"Plex Mono",ui-monospace,monospace;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{background:var(--ink)}
+body{font-family:var(--f-body);color:var(--fg);-webkit-print-color-adjust:exact;print-color-adjust:exact;font-feature-settings:"tnum" 1}
+.slide{width:338.67mm;height:190.5mm;padding:12mm 18mm 9mm;background:var(--ink);position:relative;overflow:hidden;display:flex;flex-direction:column;page-break-after:always;break-after:page}
+.slide:last-child{page-break-after:auto;break-after:auto}
+.slide::before{content:"";position:absolute;inset:0;background:radial-gradient(65% 75% at 100% 0%,rgba(44,85,240,.20),transparent 60%),radial-gradient(45% 55% at 0% 100%,rgba(1,63,253,.08),transparent 60%);pointer-events:none}
+.slide>*{position:relative}
+.top{display:flex;justify-content:space-between;align-items:center}
+.top img{height:7.5mm}
+.eyebrow{font-family:var(--f-mono);font-size:8.5pt;letter-spacing:.18em;text-transform:uppercase;color:var(--blue-hi)}
+.eyebrow .d{color:var(--dim)}
+h1{font-family:var(--f-display);font-weight:600;letter-spacing:-0.025em;line-height:1.03;font-size:32pt;margin-top:5mm}
+h1 .dim{color:var(--muted)}
+.tag{font-family:var(--f-display);font-size:12pt;color:var(--muted);margin-top:2.5mm;letter-spacing:-0.005em}
+.tag b{color:var(--fg);font-weight:500}
+.k{font-family:var(--f-mono);font-size:7.8pt;letter-spacing:.18em;text-transform:uppercase;color:var(--blue-hi)}
+.foot{margin-top:auto;display:flex;justify-content:space-between;align-items:flex-end;gap:10mm;font-family:var(--f-mono);font-size:7.2pt;letter-spacing:.12em;text-transform:uppercase;color:var(--dim);padding-top:4mm}
+.notes{font-family:var(--f-body);text-transform:none;letter-spacing:0;font-size:7.2pt;line-height:1.5;color:var(--dim);max-width:78em}
+.pill{display:inline-block;font-family:var(--f-mono);font-size:6.8pt;letter-spacing:.12em;text-transform:uppercase;padding:2px 7px 1px;border-radius:999px;border:1px solid rgba(233,182,92,.45);color:var(--amber);background:rgba(233,182,92,.08);vertical-align:middle;margin-left:6px}
+
+/* ---------- slide 1: stack ---------- */
+.stack{margin-top:4.5mm;display:flex;flex-direction:column;gap:1.8mm}
+.layer{display:grid;grid-template-columns:44mm 1fr;border:1px solid var(--line);background:var(--panel);border-radius:12px;overflow:hidden}
+.layer .who{padding:2.6mm 5mm;border-right:1px solid var(--line);background:var(--panel-2)}
+.layer .who b{display:block;font-family:var(--f-display);font-size:14.5pt;font-weight:600;letter-spacing:-0.015em;line-height:1.1}
+.layer .who span{display:block;font-family:var(--f-mono);font-size:7.2pt;letter-spacing:.14em;text-transform:uppercase;color:var(--blue-hi);margin-top:1.2mm}
+.layer .what{padding:2.4mm 5.5mm;display:flex;flex-direction:column;justify-content:center}
+.layer .what p{font-size:10pt;color:var(--muted);line-height:1.35}
+.layer .what p b{color:var(--fg);font-weight:500}
+.chips{display:flex;flex-wrap:wrap;gap:1.6mm;margin-top:1.4mm}
+.chips i{font-style:normal;font-size:8.6pt;color:#d6dcec;border:1px solid var(--line);background:rgba(255,255,255,.02);border-radius:6px;padding:.8mm 2.4mm}
+.layer.core{border-color:var(--line-strong);box-shadow:0 0 0 1px rgba(44,85,240,.25)}
+.layer.core .who{background:linear-gradient(180deg,rgba(44,85,240,.32),rgba(44,85,240,.12))}
+.layer.ext{border-style:dashed;background:rgba(10,14,25,.55)}
+.layer.hw .who{background:rgba(255,255,255,.02)}
+.motto{font-family:var(--f-display);font-size:14pt;font-weight:600;letter-spacing:-0.015em;text-transform:none;color:var(--fg)}
+.motto span{color:var(--muted)}
+
+/* ---------- slide 2: why now ---------- */
+.forces{display:grid;grid-template-columns:repeat(3,1fr);gap:4mm;margin-top:6mm}
+.force{border:1px solid var(--line);background:var(--panel);border-radius:14px;overflow:hidden;display:flex;flex-direction:column}
+.force .prob{padding:4.5mm 5.5mm 4mm}
+.force .prob h3{font-family:var(--f-display);font-size:13pt;font-weight:600;letter-spacing:-0.01em;line-height:1.22;margin-top:2mm}
+.force .ans{padding:4mm 5.5mm 4.5mm;border-top:1px solid var(--line-strong);background:linear-gradient(180deg,rgba(44,85,240,.16),rgba(44,85,240,.03));flex:1}
+.force .ans .k{color:var(--live)}
+.force .ans h4{font-family:var(--f-display);font-size:13pt;font-weight:600;letter-spacing:-0.01em;margin-top:1.6mm}
+.force .ans p{font-size:9.4pt;color:#c6cde0;line-height:1.45;margin-top:1.6mm}
+.force .ans p b{color:var(--fg);font-weight:500}
+.signals{margin-top:4mm;display:grid;grid-template-columns:repeat(4,1fr) 1.35fr;border:1px solid var(--line);border-radius:12px;background:rgba(10,14,25,.6)}
+.signals>div{padding:3.4mm 4.5mm;border-right:1px solid var(--line)}
+.signals>div:last-child{border-right:0}
+.signals .n{font-family:var(--f-display);font-size:20pt;font-weight:600;letter-spacing:-0.02em;line-height:1}
+.signals .n sup{font-size:8pt;color:var(--blue-hi);font-weight:500;vertical-align:top;position:relative;top:2px;margin-left:1px}
+.signals .t{font-size:8.4pt;color:var(--muted);line-height:1.35;margin-top:1.4mm}
+.signals .say{display:flex;flex-direction:column;justify-content:center;background:linear-gradient(90deg,rgba(44,85,240,.14),transparent)}
+.signals .say b{font-family:var(--f-display);font-size:12pt;font-weight:600;letter-spacing:-0.01em;line-height:1.25}
+.signals .say span{font-size:8.8pt;color:var(--muted);margin-top:1.2mm;line-height:1.35}
+
+/* ---------- slide 3: offer ---------- */
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:4mm;margin-top:5.5mm}
+.step{border:1px solid var(--line);background:var(--panel);border-radius:12px;padding:4mm 5mm}
+.step .k{display:flex;justify-content:space-between}
+.step h3{font-family:var(--f-display);font-size:13pt;font-weight:600;letter-spacing:-0.01em;margin-top:1.6mm}
+.step p{font-size:9pt;color:var(--muted);line-height:1.4;margin-top:1.4mm}
+.step p b{color:var(--fg);font-weight:500}
+.hwrow{display:flex;flex-direction:column;gap:1.2mm;margin-top:2mm}
+.hwrow div{font-size:8.6pt;color:#c6cde0;line-height:1.3;padding-left:3.5mm;position:relative}
+.hwrow div::before{content:"";position:absolute;left:0;top:.45em;width:4px;height:4px;border-radius:50%;background:var(--blue)}
+.hwrow b{color:var(--fg);font-weight:500}
+.plans{display:grid;grid-template-columns:1fr 1fr 1fr;gap:4mm;margin-top:3.5mm}
+.plan{border:1px solid var(--line);background:var(--panel);border-radius:14px;padding:4.5mm 5.5mm;display:flex;flex-direction:column}
+.plan.main{border-color:var(--line-strong);background:linear-gradient(180deg,rgba(44,85,240,.22),var(--panel) 75%);box-shadow:0 0 0 1px rgba(44,85,240,.28)}
+.plan .row{display:flex;justify-content:space-between;align-items:baseline;gap:4mm}
+.plan .name{font-family:var(--f-mono);font-size:8.2pt;letter-spacing:.16em;text-transform:uppercase;color:var(--blue-hi)}
+.plan .price{font-family:var(--f-display);font-size:21pt;font-weight:600;letter-spacing:-0.02em;line-height:1;white-space:nowrap}
+.plan .price small{font-family:var(--f-body);font-size:8.6pt;font-weight:400;color:var(--muted);letter-spacing:0;margin-left:1.2mm}
+.plan .from{font-size:8pt;color:var(--muted);font-family:var(--f-body)}
+.plan p{font-size:9pt;color:var(--muted);line-height:1.4;margin-top:2mm}
+.plan p b{color:var(--fg);font-weight:500}
+.incl{margin-top:3.5mm;display:flex;gap:6mm;align-items:center;flex-wrap:wrap;font-size:9.2pt;color:var(--muted)}
+.incl b{color:var(--fg);font-weight:500}
+.incl .dot{width:5px;height:5px;border-radius:50%;background:var(--live);display:inline-block;margin-right:2mm;vertical-align:middle}
+.cta{display:flex;justify-content:space-between;align-items:center;margin-top:3.5mm;padding:3.6mm 5.5mm;border-radius:12px;border:1px solid var(--line-strong);background:linear-gradient(90deg,rgba(44,85,240,.28),rgba(44,85,240,.06))}
+.cta b{font-family:var(--f-display);font-size:13.5pt;font-weight:600;letter-spacing:-0.01em}
+.cta span{font-family:var(--f-display);font-size:11.5pt;color:var(--blue-hi)}
+</style>
+</head>
+<body>
+
+<!-- ============ 01 · WHAT IT IS ============ -->
+<section class="slide">
+  <div class="top"><span class="eyebrow">Wise Office <span class="d">/ 01 What it is</span></span><img src="assets/wisedata-logo.png" alt="Wise Data"></div>
+  <h1>The secure operating environment<br><span class="dim">for enterprise AI.</span></h1>
+  <p class="tag"><b>Private by architecture. Governed by design. Built for the post-quantum era.</b> One environment where your people, your data and your AI workforce work together, on hardware your company controls.</p>
+
+  <div class="stack">
+    <div class="layer ext">
+      <div class="who"><b>OnWise</b><span>Beyond your walls</span></div>
+      <div class="what"><p>Secure communication with partners and counterparties. <b>Deal rooms that connect conversations to execution.</b><span class="pill">In development</span></p></div>
+    </div>
+    <div class="layer">
+      <div class="who"><b>AI Workforce</b><span>Execution</span></div>
+      <div class="what"><p>AI departments that research, analyse, prepare and execute. <b>People approve what matters.</b></p>
+        <div class="chips"><i>Finance</i><i>Legal &amp; compliance</i><i>Sales</i><i>Research</i><i>People</i><i>Operations</i><i>Custom departments</i></div></div>
+    </div>
+    <div class="layer core">
+      <div class="who"><b>Wise Office</b><span>The environment</span></div>
+      <div class="what"><p>One workspace for your company’s knowledge, documents, meetings and decisions. <b>With permissions and approvals built in.</b></p>
+        <div class="chips"><i>Ghost · private AI terminal</i><i>Drive</i><i>Notes · docs, sheets, PDFs</i><i>Sign</i><i>Calls</i><i>Pass</i></div></div>
+    </div>
+    <div class="layer">
+      <div class="who"><b>Ghostdrive</b><span>The foundation</span></div>
+      <div class="what"><p>Encryption on the device, keys that never leave your company, private nodes and a signed record of every AI action. <b>Open source.</b></p></div>
+    </div>
+    <div class="layer hw">
+      <div class="who"><b>Your hardware</b><span>Owned by you</span></div>
+      <div class="what"><p>From a compact node to a multi-node AI cluster, <b>sized to your workloads, not your headcount.</b></p>
+        <div class="chips"><i>Mac mini</i><i>NVIDIA DGX Spark</i><i>Multi-node and enterprise GPU</i></div></div>
+    </div>
+  </div>
+
+  <div class="foot" style="align-items:center"><span class="motto">Your intelligence. Your infrastructure. <span>Your rules.</span></span><span>01 / 03</span></div>
+</section>
+
+<!-- ============ 02 · WHY NOW ============ -->
+<section class="slide">
+  <div class="top"><span class="eyebrow">Wise Office <span class="d">/ 02 Why now</span></span><img src="assets/wisedata-logo.png" alt="Wise Data"></div>
+  <h1>Your company needs AI.<br><span class="dim">Your company must control it.</span></h1>
+
+  <div class="forces">
+    <div class="force">
+      <div class="prob"><div class="k">01 · Agentic risk</div><h3>AI no longer only answers. It acts: on documents, payments and other systems.</h3></div>
+      <div class="ans"><div class="k">Governed by design</div>
+        <p><b>Agents work within the rules you set.</b> Payments, new recipients, secrets and deletions always wait for a person. One switch stops every agent. Every action leaves a signed record of who allowed it.</p></div>
+    </div>
+    <div class="force">
+      <div class="prob"><div class="k">02 · Data sovereignty</div><h3>Your most valuable knowledge is processed on platforms you don’t control.</h3></div>
+      <div class="ans"><div class="k">Private by architecture</div>
+        <p><b>Files are encrypted on your devices before they go anywhere.</b> Models run on your hardware or under your own key. Nothing reaches an outside model without your explicit consent.</p></div>
+    </div>
+    <div class="force">
+      <div class="prob"><div class="k">03 · Quantum risk</div><h3>Data stolen today can be decrypted tomorrow. Harvest now, decrypt later.</h3></div>
+      <div class="ans"><div class="k">Built for the post-quantum era</div>
+        <p><b>Messages and shared items use hybrid post-quantum key exchange</b> (ML-KEM-768, NIST FIPS 203). Files are sealed with AES-256, which NIST does not plan to replace.</p></div>
+    </div>
+  </div>
+
+  <div class="signals">
+    <div><div class="n">2030<sup>1</sup></div><div class="t">NIST deprecates quantum-vulnerable public-key algorithms; disallowed after 2035</div></div>
+    <div><div class="n">59%<sup>2</sup></div><div class="t">of enterprises plan to increase GenAI security spending in 2026</div></div>
+    <div><div class="n">41%<sup>3</sup></div><div class="t">name cryptographic visibility as the top barrier to post-quantum readiness</div></div>
+    <div><div class="n">95%<sup>4</sup></div><div class="t">of security professionals report at least one skills need in their organisation</div></div>
+    <div class="say"><b>You don’t need to build an AI security team.</b><span>We deploy and run the environment with you.</span></div>
+  </div>
+
+  <div class="foot">
+    <span class="notes">1. NIST IR 8547, Transition to Post-Quantum Cryptography Standards, October 2026. 2. Enterprise Technology Research, State of Security 2026, 517 security leaders. 3. Entrust / Ponemon Institute, 2026 Global Study on Post-Quantum and Cryptographic Security Trends, 4,149 respondents incl. Singapore and Indonesia. 4. ISC2 Cybersecurity Workforce Study 2025. Digital signatures in Wise Office use Ed25519 today.</span>
+    <span>02 / 03</span>
+  </div>
+</section>
+
+<!-- ============ 03 · THE OFFER ============ -->
+<section class="slide">
+  <div class="top"><span class="eyebrow">Wise Office <span class="d">/ 03 The offer</span></span><img src="assets/wisedata-logo.png" alt="Wise Data"></div>
+  <h1>One subscription.<br><span class="dim">Your own private AI infrastructure.</span></h1>
+
+  <div class="steps">
+    <div class="step">
+      <div class="k"><span>01 · Your hardware</span></div>
+      <h3>Sized to your workloads</h3>
+      <div class="hwrow">
+        <div><b>Mac mini.</b> An entry node for platform services and lighter models.</div>
+        <div><b>NVIDIA DGX Spark.</b> 128 GB unified memory, models up to 200B parameters.</div>
+        <div><b>Multi-node and enterprise GPU.</b> For larger models and higher concurrent load.</div>
+      </div>
+      <p>Owned by you. We can source and install it, or use yours.</p>
+    </div>
+    <div class="step">
+      <div class="k"><span>02 · We deploy</span></div>
+      <h3>Configured around your company</h3>
+      <p>Your knowledge connected. <b>Users, permissions and approval rules set.</b> Your first AI departments and workflows live. Security policies in place.</p>
+    </div>
+    <div class="step">
+      <div class="k"><span>03 · You operate</span></div>
+      <h3>One subscription covers it</h3>
+      <p>The platform, AI departments and agents, updates, maintenance and support. <b>No per-seat fees. No AI credits. No per-task charges.</b></p>
+      <p>Start with one department. Grow to the whole company.</p>
+    </div>
+  </div>
+
+  <div class="plans">
+    <div class="plan">
+      <div class="row"><span class="name">Professional</span><span class="price"><span class="from">from </span>$1,500<small>/ month</small></span></div>
+      <p><b>For organisations introducing private AI.</b> A single node, your first AI departments, standard support.</p>
+    </div>
+    <div class="plan main">
+      <div class="row"><span class="name">Business</span><span class="price"><span class="from">from </span>$3,500<small>/ month</small></span></div>
+      <p><b>For AI across departments.</b> Multi-node deployment, more AI departments and integrations, priority support.</p>
+    </div>
+    <div class="plan">
+      <div class="row"><span class="name">Enterprise</span><span class="price">Custom</span></div>
+      <p><b>For large and regulated organisations.</b> Custom deployment and integrations, governance, a dedicated team and SLA.</p>
+    </div>
+  </div>
+
+  <div class="cta"><b>Request a Private AI Architecture Assessment.</b><span>be@wisedata.sg · wiseoffice.ai</span></div>
+
+  <div class="foot">
+    <span class="notes">Prices in US$ per month, billed annually, excluding taxes. Hardware, hosting and third-party services are quoted separately. AI capacity depends on the installed hardware, the models chosen and concurrent workloads. DGX Spark figures per NVIDIA. Pilot deployments are available now.</span>
+    <span>03 / 03</span>
+  </div>
+</section>
+
+</body>
+</html>
