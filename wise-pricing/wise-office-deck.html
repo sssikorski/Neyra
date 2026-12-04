@@ -103,6 +103,36 @@ h1 .dim{color:var(--muted)}
 .cta{display:flex;justify-content:space-between;align-items:center;margin-top:3.5mm;padding:3.6mm 5.5mm;border-radius:12px;border:1px solid var(--line-strong);background:linear-gradient(90deg,rgba(44,85,240,.28),rgba(44,85,240,.06))}
 .cta b{font-family:var(--f-display);font-size:13.5pt;font-weight:600;letter-spacing:-0.01em}
 .cta span{font-family:var(--f-display);font-size:11.5pt;color:var(--blue-hi)}
+
+/* slide 3 v2 */
+.tiers{display:grid;grid-template-columns:1fr 1fr 1fr 1.05fr;gap:4mm;margin-top:7.5mm}
+.tier,.every{border:1px solid var(--line);background:var(--panel);border-radius:14px;padding:4.2mm 5mm}
+.tier.main{border-color:var(--line-strong);background:linear-gradient(180deg,rgba(44,85,240,.24),var(--panel) 75%);box-shadow:0 0 0 1px rgba(44,85,240,.3)}
+.tier .name{font-family:var(--f-mono);font-size:8.2pt;letter-spacing:.16em;text-transform:uppercase;color:var(--blue-hi);display:flex;justify-content:space-between;align-items:center}
+.rec{font-size:6.6pt;letter-spacing:.12em;padding:1.5px 6px 1px;border-radius:999px;background:var(--blue);color:#fff}
+.tier .amt{font-family:var(--f-display);font-size:22pt;font-weight:600;letter-spacing:-0.02em;margin-top:2.2mm;line-height:1;white-space:nowrap}
+.tier .amt small{font-family:var(--f-body);font-size:8.4pt;font-weight:400;color:var(--muted);letter-spacing:0;margin-left:1.5mm}
+.tier .amt .from{font-family:var(--f-body);font-size:9pt;font-weight:400;color:var(--muted);letter-spacing:0}
+.tier .for{font-size:9pt;color:var(--muted);margin-top:1.6mm}
+.tier ul,.every ul{list-style:none;margin-top:2.6mm;padding-top:2.4mm;border-top:1px solid var(--line)}
+.every ul{border-top:0;padding-top:0;margin-top:2mm}
+.tier li,.every li{font-size:9.4pt;color:#d3d8e8;line-height:1.3;margin-bottom:1.8mm;padding-left:4mm;position:relative}
+.tier li::before{content:"";position:absolute;left:0;top:.45em;width:4px;height:4px;border-radius:50%;background:var(--blue)}
+.every{background:rgba(43,213,118,.05);border-color:rgba(43,213,118,.25)}
+.every .k{color:var(--live)}
+.every li::before{content:"✓";position:absolute;left:0;top:0;color:var(--live);font-size:8.5pt}
+.start{display:grid;grid-template-columns:1fr auto;gap:4mm;margin-top:5mm}
+.path{border:1px solid var(--line);background:rgba(10,14,25,.6);border-radius:14px;padding:3.6mm 5mm}
+.stepsrow{display:grid;grid-template-columns:repeat(3,1fr);gap:5mm;margin-top:2.2mm}
+.st{display:flex;gap:3mm;align-items:flex-start}
+.st .no{flex:0 0 auto;width:6.5mm;height:6.5mm;border-radius:50%;background:var(--blue);color:#fff;font-family:var(--f-display);font-weight:600;font-size:10pt;display:flex;align-items:center;justify-content:center}
+.st b{font-family:var(--f-display);font-size:11pt;font-weight:600;letter-spacing:-0.01em}
+.st p{font-size:8.6pt;color:var(--muted);line-height:1.38;margin-top:.8mm}
+.contact{display:flex;gap:4mm;align-items:center;text-decoration:none;color:var(--fg);border:1px solid var(--line-strong);border-radius:14px;padding:3.6mm 5mm;background:linear-gradient(135deg,rgba(44,85,240,.32),rgba(44,85,240,.08))}
+.contact img{width:21mm;height:21mm;border-radius:6px;background:#fff;display:block}
+.contact span{display:block;font-family:var(--f-mono);font-size:7.5pt;letter-spacing:.16em;text-transform:uppercase;color:var(--blue-hi)}
+.contact b{display:block;font-family:var(--f-display);font-size:14pt;font-weight:600;letter-spacing:-0.01em;margin-top:1.2mm}
+.contact em{display:block;font-style:normal;font-size:9.5pt;color:var(--muted);margin-top:.6mm}
 </style>
 </head>
 <body>
@@ -184,49 +214,48 @@ h1 .dim{color:var(--muted)}
   <div class="top"><span class="eyebrow">Wise Office <span class="d">/ 03 The offer</span></span><img src="assets/wisedata-logo.png" alt="Wise Data"></div>
   <h1>One subscription.<br><span class="dim">Your own private AI infrastructure.</span></h1>
 
-  <div class="steps">
-    <div class="step">
-      <div class="k"><span>01 · Your hardware</span></div>
-      <h3>Sized to your workloads</h3>
-      <div class="hwrow">
-        <div><b>Mac mini.</b> An entry node for platform services and lighter models.</div>
-        <div><b>NVIDIA DGX Spark.</b> 128 GB unified memory, models up to 200B parameters.</div>
-        <div><b>Multi-node and enterprise GPU.</b> For larger models and higher concurrent load.</div>
+  <div class="tiers">
+    <div class="tier">
+      <div class="name">Professional</div>
+      <div class="amt">$1,500<small>per month</small></div>
+      <div class="for">For teams and growing companies.</div>
+      <ul><li>1 AI node</li><li>Up to 3 AI departments</li><li>Standard onboarding</li><li>Support in business hours</li></ul>
+    </div>
+    <div class="tier main">
+      <div class="name">Business <span class="rec">Recommended</span></div>
+      <div class="amt">$3,500<small>per month</small></div>
+      <div class="for">For AI across your departments.</div>
+      <ul><li>Up to 3 AI nodes</li><li>Up to 10 AI departments</li><li>Integration with your systems</li><li>Priority support, quarterly review</li></ul>
+    </div>
+    <div class="tier">
+      <div class="name">Enterprise</div>
+      <div class="amt"><span class="from">from </span>$10,000<small>per month</small></div>
+      <div class="for">For large and regulated organisations.</div>
+      <ul><li>Unlimited nodes and departments</li><li>Your data centres, multiple sites</li><li>Governance, audit, PDPA mapping</li><li>Dedicated team and SLA</li></ul>
+    </div>
+    <div class="every">
+      <div class="k">Every plan</div>
+      <ul><li>Unlimited users</li><li>The full stack: Ghostdrive, Wise Office, AI Workforce</li><li>Updates and maintenance</li><li>No AI credits, no per-task fees</li></ul>
+    </div>
+  </div>
+
+  <div class="start">
+    <div class="path">
+      <div class="k">How to become a client</div>
+      <div class="stepsrow">
+        <div class="st"><span class="no">1</span><div><b>Assessment</b><p>45 minutes, free. We map your first use case and size your hardware.</p></div></div>
+        <div class="st"><span class="no">2</span><div><b>30-day pilot · $5,000</b><p>One department, on our node. Credited to your first year; refunded if the agreed results aren’t met.</p></div></div>
+        <div class="st"><span class="no">3</span><div><b>Go live</b><p>Sign the order form, pay the annual invoice. Live on your hardware in 2–4 weeks.</p></div></div>
       </div>
-      <p>Owned by you. We can source and install it, or use yours.</p>
     </div>
-    <div class="step">
-      <div class="k"><span>02 · We deploy</span></div>
-      <h3>Configured around your company</h3>
-      <p>Your knowledge connected. <b>Users, permissions and approval rules set.</b> Your first AI departments and workflows live. Security policies in place.</p>
-    </div>
-    <div class="step">
-      <div class="k"><span>03 · You operate</span></div>
-      <h3>One subscription covers it</h3>
-      <p>The platform, AI departments and agents, updates, maintenance and support. <b>No per-seat fees. No AI credits. No per-task charges.</b></p>
-      <p>Start with one department. Grow to the whole company.</p>
-    </div>
+    <a class="contact" href="mailto:be@wisedata.sg?subject=Wise%20Office%20assessment">
+      <img src="assets/qr-contact.svg" alt="">
+      <div><span>Book your assessment</span><b>be@wisedata.sg</b><em>wiseoffice.ai</em></div>
+    </a>
   </div>
-
-  <div class="plans">
-    <div class="plan">
-      <div class="row"><span class="name">Professional</span><span class="price"><span class="from">from </span>$1,500<small>/ month</small></span></div>
-      <p><b>For organisations introducing private AI.</b> A single node, your first AI departments, standard support.</p>
-    </div>
-    <div class="plan main">
-      <div class="row"><span class="name">Business</span><span class="price"><span class="from">from </span>$3,500<small>/ month</small></span></div>
-      <p><b>For AI across departments.</b> Multi-node deployment, more AI departments and integrations, priority support.</p>
-    </div>
-    <div class="plan">
-      <div class="row"><span class="name">Enterprise</span><span class="price">Custom</span></div>
-      <p><b>For large and regulated organisations.</b> Custom deployment and integrations, governance, a dedicated team and SLA.</p>
-    </div>
-  </div>
-
-  <div class="cta"><b>Request a Private AI Architecture Assessment.</b><span>be@wisedata.sg · wiseoffice.ai</span></div>
 
   <div class="foot">
-    <span class="notes">Prices in US$ per month, billed annually, excluding taxes. Hardware, hosting and third-party services are quoted separately. AI capacity depends on the installed hardware, the models chosen and concurrent workloads. DGX Spark figures per NVIDIA. Pilot deployments are available now.</span>
+    <span class="notes">Prices in US$, billed annually in advance, excluding taxes. Founding terms: the first 20 organisations keep today’s price for 36 months. Hardware is owned by you, quoted separately, and can be sourced and installed by Wise Data. AI capacity depends on the hardware, the models chosen and concurrent workloads.</span>
     <span>03 / 03</span>
   </div>
 </section>
