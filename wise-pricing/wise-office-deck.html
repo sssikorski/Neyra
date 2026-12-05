@@ -82,6 +82,8 @@ h1 .dim{color:var(--muted)}
 .cli .in svg{width:4.6mm;height:4.6mm;stroke-width:1.8}
 .cli .in b{font-family:var(--f-display);font-size:11pt;font-weight:600;color:var(--fg)}
 .cli p{font-size:8.3pt;color:var(--muted);line-height:1.38;margin-top:1.4mm}
+.pv{font-style:normal;font-family:var(--f-mono);font-size:6pt;letter-spacing:.12em;text-transform:uppercase;color:var(--amber);border:1px solid rgba(233,182,92,.45);border-radius:999px;padding:.2mm 1.8mm;margin-left:1.6mm;vertical-align:middle;display:inline-block}
+.cli .in .pv{margin-left:auto}
 .replaces{display:flex;gap:1.8mm;align-items:center;margin-top:2.8mm;flex-wrap:wrap}
 .replaces .k{color:var(--dim);margin-right:1mm}
 .replaces span:not(.k){font-size:7.8pt;color:#C9D0E3;border:1px solid var(--line);border-radius:999px;padding:.4mm 2.6mm}
@@ -102,7 +104,7 @@ h1 .dim{color:var(--muted)}
 .app .inst div{font-size:8.4pt;color:#DCE2F2;margin-top:.8mm;font-weight:500;line-height:1.3}
 
 /* ================= SLIDE 2 ================= */
-.s2head{margin-top:6mm;display:flex;justify-content:space-between;align-items:flex-end;gap:10mm}
+.s2head{margin-top:4mm;display:flex;justify-content:space-between;align-items:flex-end;gap:10mm}
 .s2head p{font-size:10.5pt;color:var(--muted);max-width:30em;line-height:1.45;text-align:right}
 .s2head p b{color:var(--fg);font-weight:500}
 .forces{display:grid;grid-template-columns:repeat(3,1fr);gap:4mm;margin-top:4.5mm}
@@ -218,42 +220,43 @@ h1 .dim{color:var(--muted)}
 
   <div class="s1">
     <div class="lead" style="display:flex;flex-direction:column">
-      <h1>Your Private <span class="grad"><span class="aiw">AI</span> Company.</span></h1>
-      <p class="tag"><b>Deploy your own <span class="aiw">AI</span> workforce. Keep custody of your data.</b> <span class="aiw">AI</span> departments for Legal, Finance and Ops, working across your workspace on hardware you control, under keys only you hold.</p>
+      <h1>Your Private <span class="grad"><span class="aiw">AI</span> Office.</span></h1>
+      <p class="tag"><b>A private <span class="aiw">AI</span> environment for your people, operations and company knowledge.</b> <span class="aiw">AI</span> departments for Legal, Finance and Ops, on hardware you control, under keys only you hold.</p>
 
       <div class="archk"><span class="k">The architecture</span></div>
       <div class="arch">
-        <div class="plate"><span class="ico sm ghost"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" > <rect x="16" y="16" width="6" height="6" rx="1" /> <rect x="2" y="16" width="6" height="6" rx="1" /> <rect x="9" y="2" width="6" height="6" rx="1" /> <path d="M5 16v-3a1 1 0 0 1 1-1h12a1 1 0 0 1 1 1v3" /> <path d="M12 12V8" /> </svg></span><div><b>OnWise</b><span>Do business with partners and clients, privately</span></div><span class="r">Network</span></div>
+        <div class="plate"><span class="ico sm ghost"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" > <rect x="16" y="16" width="6" height="6" rx="1" /> <rect x="2" y="16" width="6" height="6" rx="1" /> <rect x="9" y="2" width="6" height="6" rx="1" /> <path d="M5 16v-3a1 1 0 0 1 1-1h12a1 1 0 0 1 1 1v3" /> <path d="M12 12V8" /> </svg></span><div><b>Wise City</b><span>A distributed knowledge network <em class="pv">Preview</em></span></div><span class="r">Knowledge</span></div>
         <div class="plate"><span class="ico sm"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" > <path d="M12 8V4H8" /> <rect width="16" height="12" x="4" y="8" rx="2" /> <path d="M2 14h2" /> <path d="M20 14h2" /> <path d="M15 13v2" /> <path d="M9 13v2" /> </svg></span><div><b><span class="aiw">AI</span> Business Departments</b><span>Review NDAs, reconcile invoices, draft board memos</span></div><span class="r">Execution</span></div>
         <div class="plate hi"><span class="ico sm"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" > <path d="m12.83 2.18a2 2 0 0 0-1.66 0L2.6 6.08a1 1 0 0 0 0 1.83l8.58 3.91a2 2 0 0 0 1.66 0l8.58-3.9a1 1 0 0 0 0-1.83Z" /> <path d="m22 17.65-9.17 4.16a2 2 0 0 1-1.66 0L2 17.65" /> <path d="m22 12.65-9.17 4.16a2 2 0 0 1-1.66 0L2 12.65" /> </svg></span><div><b>Wise Office</b><span>Every tool your company runs on</span></div><span class="r">Workspace</span></div>
-        <div class="plate"><span class="ico sm ghost"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" > <path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z" /> <path d="m9 12 2 2 4-4" /> </svg></span><div><b>Wise Data</b><span class="tags"><i>Client-side encryption</i><i>Your keys</i><i>Signed audit log</i></span></div><span class="r">Security</span></div>
+        <div class="plate"><span class="ico sm ghost"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" > <path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z" /> <path d="m9 12 2 2 4-4" /> </svg></span><div><b>Wise Data</b><span class="tags"><i>Client-side encryption</i><i>Your keys</i><i>Audit trail</i></span></div><span class="r">Security</span></div>
         <div class="plate"><span class="ico sm ghost"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" > <rect width="20" height="8" x="2" y="2" rx="2" ry="2" /> <rect width="20" height="8" x="2" y="14" rx="2" ry="2" /> <line x1="6" x2="6.01" y1="6" y2="6" /> <line x1="6" x2="6.01" y1="18" y2="18" /> </svg></span><div><b>Your hardware</b><span class="tags"><i>Mac mini</i><i>NVIDIA DGX Spark</i><i>GPU servers</i></span></div><span class="r">Owned by you</span></div>
       </div>
-      <div class="motto">From Mac mini to DGX. Your keys. Your policy. <span>Your infrastructure.</span></div>
+      <div class="motto">Private intelligence. Shared knowledge. <span>Autonomous execution.</span></div>
     </div>
 
     <div class="suite">
       <div class="suitehead">
-        <div><h2>One encrypted environment. <span>Eight apps, three clusters.</span></h2><p class="sub">One encrypted environment across your workspace and <span class="aiw">AI</span> agents, giving agents full company context while your keys and data never leave your control.</p></div>
+        <div><h2>One encrypted environment. <span>Nine products, three clusters.</span></h2><p class="sub">One environment across your workspace and <span class="aiw">AI</span> agents, giving agents the company context you authorise. Your keys stay yours. Your data moves only under your policies.</p></div>
       </div>
       <div class="clusters">
         <div class="cl">
-          <div class="clh"><span class="ico"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" > <path d="M12 8V4H8" /> <rect width="16" height="12" x="4" y="8" rx="2" /> <path d="M2 14h2" /> <path d="M20 14h2" /> <path d="M15 13v2" /> <path d="M9 13v2" /> </svg></span><div><span class="k">01</span><b><span class="aiw">AI</span> Workforce</b><i>Departments that do the work</i></div></div>
-          <div class="cli">
-            <div><div class="in"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" > <path d="M12 8V4H8" /> <rect width="16" height="12" x="4" y="8" rx="2" /> <path d="M2 14h2" /> <path d="M20 14h2" /> <path d="M15 13v2" /> <path d="M9 13v2" /> </svg><b><span class="aiw">AI</span> Departments</b></div><p>Legal, Finance and Ops teams that draft, analyse and execute. Every high-impact action needs human approval and writes to a signed audit log.</p></div>
-            <div><div class="in"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" > <path d="M9.937 15.5A2 2 0 0 0 8.5 14.063l-6.135-1.582a.5.5 0 0 1 0-.962L8.5 9.936A2 2 0 0 0 9.937 8.5l1.582-6.135a.5.5 0 0 1 .963 0L14.063 8.5A2 2 0 0 0 15.5 9.937l6.135 1.581a.5.5 0 0 1 0 .964L15.5 14.063a2 2 0 0 0-1.437 1.437l-1.582 6.135a.5.5 0 0 1-.963 0z" /> <path d="M20 3v4" /> <path d="M22 5h-4" /> <path d="M4 17v2" /> <path d="M5 18H3" /> </svg><b>OnWise <span class="aiw">AI</span></b></div><p>Private enterprise AI grounded in your files, chats and deals, inside your controlled environment. Never trains public models.</p></div>
-          </div>
-        </div>
-        <div class="cl">
-          <div class="clh"><span class="ico"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" > <rect width="8" height="5" x="14" y="17" rx="1" /> <path d="M10 20H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h3.9a2 2 0 0 1 1.69.9l.81 1.2a2 2 0 0 0 1.67.9H20a2 2 0 0 1 2 2v2.5" /> <path d="M20 17v-2a2 2 0 1 0-4 0v2" /> </svg></span><div><span class="k">02</span><b>Zero-knowledge docs and deals</b><i>Encrypted before it leaves your device</i></div></div>
+          <div class="clh"><span class="ico"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" > <path d="M12 8V4H8" /> <rect width="16" height="12" x="4" y="8" rx="2" /> <path d="M2 14h2" /> <path d="M20 14h2" /> <path d="M15 13v2" /> <path d="M9 13v2" /> </svg></span><div><span class="k">01</span><b>Intelligence and execution</b><i>AI workforce, private intelligence, shared knowledge</i></div></div>
           <div class="cli c3">
-            <div><div class="in"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" > <rect width="8" height="5" x="14" y="17" rx="1" /> <path d="M10 20H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h3.9a2 2 0 0 1 1.69.9l.81 1.2a2 2 0 0 0 1.67.9H20a2 2 0 0 1 2 2v2.5" /> <path d="M20 17v-2a2 2 0 1 0-4 0v2" /> </svg><b>Drive</b></div><p>AES-256 on your device, with keys you hold. Servers store only ciphertext.</p></div>
-            <div><div class="in"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" > <path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z" /> <path d="M14 2v4a2 2 0 0 0 2 2h4" /> <path d="M10 9H8" /> <path d="M16 13H8" /> <path d="M16 17H8" /> </svg><b>Docs</b></div><p>Edit Word, Excel and PDFs in place. Redactions strip content permanently.</p></div>
-            <div><div class="in"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" > <path d="m21 17-2.156-1.868A.5.5 0 0 0 18 15.5v.5a1 1 0 0 1-1 1h-2a1 1 0 0 1-1-1c0-2.545-3.991-3.97-8.5-4a1 1 0 0 0 0 5c4.153 0 4.745-11.295 5.708-13.5a2.5 2.5 0 1 1 3.31 3.284" /> <path d="M3 21h18" /> </svg><b>Sign</b></div><p>Verifiable cryptographic signatures and tamper-evident records.</p></div>
+            <div><div class="in"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" > <path d="M12 8V4H8" /> <rect width="16" height="12" x="4" y="8" rx="2" /> <path d="M2 14h2" /> <path d="M20 14h2" /> <path d="M15 13v2" /> <path d="M9 13v2" /> </svg><b><span class="aiw">AI</span> Departments</b></div><p>Legal, Finance and Ops teams that draft, analyse and execute under human approval.</p></div>
+            <div><div class="in"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" > <path d="M9.937 15.5A2 2 0 0 0 8.5 14.063l-6.135-1.582a.5.5 0 0 1 0-.962L8.5 9.936A2 2 0 0 0 9.937 8.5l1.582-6.135a.5.5 0 0 1 .963 0L14.063 8.5A2 2 0 0 0 15.5 9.937l6.135 1.581a.5.5 0 0 1 0 .964L15.5 14.063a2 2 0 0 0-1.437 1.437l-1.582 6.135a.5.5 0 0 1-.963 0z" /> <path d="M20 3v4" /> <path d="M22 5h-4" /> <path d="M4 17v2" /> <path d="M5 18H3" /> </svg><b>OnWise <span class="aiw">AI</span></b></div><p>Private enterprise <span class="aiw">AI</span> grounded in the files, chats and deals you authorise.</p></div>
+            <div><div class="in"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" > <rect x="16" y="16" width="6" height="6" rx="1" /> <rect x="2" y="16" width="6" height="6" rx="1" /> <rect x="9" y="2" width="6" height="6" rx="1" /> <path d="M5 16v-3a1 1 0 0 1 1-1h12a1 1 0 0 1 1 1v3" /> <path d="M12 12V8" /> </svg><b>Wise City</b><em class="pv">Preview</em></div><p>A distributed knowledge network. Discover signed knowledge across participants; each source stays under its owner’s access rules.</p></div>
           </div>
         </div>
         <div class="cl">
-          <div class="clh"><span class="ico"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" > <path d="M14 9a2 2 0 0 1-2 2H6l-4 4V4a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2z" /> <path d="M18 9h2a2 2 0 0 1 2 2v11l-4-4h-6a2 2 0 0 1-2-2v-1" /> </svg></span><div><span class="k">03</span><b>Post-quantum comms and secrets</b><i>Private by default</i></div></div>
+          <div class="clh"><span class="ico"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" > <rect width="8" height="5" x="14" y="17" rx="1" /> <path d="M10 20H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h3.9a2 2 0 0 1 1.69.9l.81 1.2a2 2 0 0 0 1.67.9H20a2 2 0 0 1 2 2v2.5" /> <path d="M20 17v-2a2 2 0 1 0-4 0v2" /> </svg></span><div><span class="k">02</span><b>Encrypted work and verifiable records</b><i>Sealed on your device</i></div></div>
+          <div class="cli c3">
+            <div><div class="in"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" > <rect width="8" height="5" x="14" y="17" rx="1" /> <path d="M10 20H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h3.9a2 2 0 0 1 1.69.9l.81 1.2a2 2 0 0 0 1.67.9H20a2 2 0 0 1 2 2v2.5" /> <path d="M20 17v-2a2 2 0 1 0-4 0v2" /> </svg><b>Drive</b></div><p>Client-side encrypted files (AES-256). Servers store only ciphertext.</p></div>
+            <div><div class="in"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" > <path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z" /> <path d="M14 2v4a2 2 0 0 0 2 2h4" /> <path d="M10 9H8" /> <path d="M16 13H8" /> <path d="M16 17H8" /> </svg><b>Docs</b></div><p>Edit Word, Excel and PDFs in place. Redactions strip content permanently.</p></div>
+            <div><div class="in"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" > <path d="m21 17-2.156-1.868A.5.5 0 0 0 18 15.5v.5a1 1 0 0 1-1 1h-2a1 1 0 0 1-1-1c0-2.545-3.991-3.97-8.5-4a1 1 0 0 0 0 5c4.153 0 4.745-11.295 5.708-13.5a2.5 2.5 0 1 1 3.31 3.284" /> <path d="M3 21h18" /> </svg><b>Sign</b></div><p>Verifiable signatures and tamper-evident records.</p></div>
+          </div>
+        </div>
+        <div class="cl">
+          <div class="clh"><span class="ico"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" > <path d="M14 9a2 2 0 0 1-2 2H6l-4 4V4a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2z" /> <path d="M18 9h2a2 2 0 0 1 2 2v11l-4-4h-6a2 2 0 0 1-2-2v-1" /> </svg></span><div><span class="k">03</span><b>Private communications and access</b><i>Private by default</i></div></div>
           <div class="cli c3">
             <div><div class="in"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" > <path d="M14 9a2 2 0 0 1-2 2H6l-4 4V4a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2z" /> <path d="M18 9h2a2 2 0 0 1 2 2v11l-4-4h-6a2 2 0 0 1-2-2v-1" /> </svg><b>Messenger</b></div><p>Chats and groups with hybrid post-quantum key exchange (ML-KEM-768).</p></div>
             <div><div class="in"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" > <path d="m16 13 5.223 3.482a.5.5 0 0 0 .777-.416V7.87a.5.5 0 0 0-.752-.432L16 10.5" /> <rect x="2" y="6" width="14" height="12" rx="2" /> </svg><b>Meet</b></div><p>Encrypted team rooms with browser-level media encryption; relays carry only encrypted packets.</p></div>
@@ -265,22 +268,22 @@ h1 .dim{color:var(--muted)}
     </div>
   </div>
 
-  <div class="foot"><span class="notes">Meet supports up to 12 participants per call. Product names are trademarks of their respective owners and are used for comparison only.</span><span>01 / 03</span></div>
+  <div class="foot"><span class="notes">Meet supports up to 12 participants per call. Wise City is a preview. Product names are trademarks of their respective owners and are used for comparison only.</span><span>01 / 03</span></div>
 </section>
 
 <!-- ======================= 02 · WHY NOW ======================= -->
 <section class="slide">
   <div class="top"><span class="eyebrow"><i class="bar"></i>02 <span class="d">/ The stakes</span></span><span class="eyebrow"><span class="d">Wise Office by Wise Data</span></span></div>
   <div class="s2head">
-    <h1 style="font-size:29pt">Control Before<br><span class="grad">Scale.</span></h1>
-    <p><b>AI without governance is a liability.</b> Public AI exposes your IP, autonomous agents create operational risk, and legacy cryptography faces post-quantum deprecation.</p>
+    <h1 style="font-size:26pt">AI at Scale Requires<br><span class="grad">Control by Design.</span></h1>
+    <p><b>AI without governance creates operational, data and cryptographic risk.</b> Public AI exposes your IP, autonomous agents act without limits, and legacy cryptography faces post-quantum deprecation.</p>
   </div>
 
   <div class="forces">
     <div class="force">
       <div class="prob"><div class="ph"><span class="ico ghost"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" > <path d="M12 8V4H8" /> <rect width="16" height="12" x="4" y="8" rx="2" /> <path d="M2 14h2" /> <path d="M20 14h2" /> <path d="M15 13v2" /> <path d="M9 13v2" /> </svg></span><span class="k"><span class="num">01</span>Agentic risk</span></div><h3>Rogue execution</h3><p class="rt">Agents don’t just answer. They move funds, send external messages and modify files. One wrong step can become a financial, legal or reputational incident.</p></div>
       <div class="ans"><div class="ah"><span class="ico sm green"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" > <path d="M20 6 9 17l-5-5" /> </svg></span><h4>Tiered agent autonomy</h4></div>
-        <p>Reversible tasks run on their own. Payments, new recipients, external sends and deletions pause for human sign-off. Agents act under delegated identities, one kill switch halts them all, and every action is signed and logged.</p></div>
+        <p>Reversible tasks run on their own. Payments, new recipients, external sends and deletions pause for human sign-off. Agents act under delegated identities, one kill switch halts them all, and every action is recorded for audit.</p></div>
     </div>
     <div class="force">
       <div class="prob"><div class="ph"><span class="ico ghost"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" > <path d="M15.686 15A14.5 14.5 0 0 1 12 22a14.5 14.5 0 0 1 0-20 10 10 0 1 0 9.542 13" /> <path d="M2 12h8.5" /> <path d="M20 6V4a2 2 0 1 0-4 0v2" /> <rect width="8" height="5" x="14" y="6" rx="1" /> </svg></span><span class="k"><span class="num">02</span>Data sovereignty</span></div><h3>Silent IP leakage</h3><p class="rt">Prompts sent to third-party AI can expose pricing, M&A plans and client records across borders.</p></div>
@@ -289,13 +292,13 @@ h1 .dim{color:var(--muted)}
     </div>
     <div class="force">
       <div class="prob"><div class="ph"><span class="ico ghost"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" > <circle cx="12" cy="12" r="1" /> <path d="M20.2 20.2c2.04-2.03.02-7.36-4.5-11.9-4.54-4.52-9.87-6.54-11.9-4.5-2.04 2.03-.02 7.36 4.5 11.9 4.54 4.52 9.87 6.54 11.9 4.5Z" /> <path d="M15.7 15.7c4.52-4.54 6.54-9.87 4.5-11.9-2.03-2.04-7.36-.02-11.9 4.5-4.52 4.54-6.54 9.87-4.5 11.9 2.03 2.04 7.36.02 11.9-4.5Z" /> </svg></span><span class="k"><span class="num">03</span>Quantum risk</span></div><h3>Harvest now, decrypt later</h3><p class="rt">Adversaries harvest encrypted traffic today to decrypt it once quantum computers mature, putting long-term secrets, deals and IP at risk.</p></div>
-      <div class="ans"><div class="ah"><span class="ico sm green"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" > <path d="M20 6 9 17l-5-5" /> </svg></span><h4>Crypto-agile, post-quantum ready</h4></div>
-        <p>Hybrid key exchange (ML-KEM-768, NIST FIPS 203) and AES-256 are live now. Signatures use Ed25519 today, with migration to ML-DSA (FIPS 204) planned ahead of NIST’s 2030 and 2035 milestones.</p></div>
+      <div class="ans"><div class="ah"><span class="ico sm green"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" > <path d="M20 6 9 17l-5-5" /> </svg></span><h4>Hybrid post-quantum key exchange</h4></div>
+        <p>Hybrid key exchange (X25519 + ML-KEM-768, NIST FIPS 203) and AES-256 are live today. Signatures use Ed25519, with migration to ML-DSA (FIPS 204) planned ahead of NIST’s 2030 and 2035 milestones.</p></div>
     </div>
   </div>
 
   <div class="signals">
-    <div><div class="n">2030<sup style="margin-left:3px">1</sup></div><div class="t">NIST deprecates RSA, ECC and EdDSA after 2030 and disallows them after 2035</div></div>
+    <div><div class="n">2030<sup style="margin-left:3px">1</sup></div><div class="t">NIST deprecates RSA, ECDSA and EdDSA after 2030 and disallows them after 2035</div></div>
     <div><div class="n">59%<sup>2</sup></div><div class="t">raise GenAI security budgets, yet only 3% have broad agent controls in production</div></div>
     <div><div class="n">41%<sup>3</sup></div><div class="t">cite limited cryptographic visibility as the top barrier; only 43% have full visibility</div></div>
     <div><div class="n">95%<sup>4</sup></div><div class="t">of organisations report a cybersecurity skills gap</div></div>
@@ -320,7 +323,7 @@ h1 .dim{color:var(--muted)}
 <!-- ======================= 03 · THE OFFER ======================= -->
 <section class="slide">
   <div class="top"><span class="eyebrow"><i class="bar"></i>03 <span class="d">/ The deal</span></span><img src="assets/wisedata-logo.png" alt="Wise Data"></div>
-  <div class="s2head" style="margin-top:3mm"><h1 style="font-size:24pt">Pay for Outcomes,<br><span class="grad">Not Headcount Friction.</span></h1><p><b>Predictable company-wide tiers. Zero per-seat <span class="aiw">AI</span> tax.</b> Scale your team and <span class="aiw">AI</span> agents without per-seat surcharges or unpredictable token and credit spikes.</p></div>
+  <div class="s2head" style="margin-top:3mm"><h1 style="font-size:24pt">One Predictable Price.<br><span class="grad">Your Whole Team Included.</span></h1><p><b>Company-wide tiers.</b> No per-seat <span class="aiw">AI</span> add-ons or unpredictable token charges.</p></div>
 
   <div class="plans">
     <div class="plan">
