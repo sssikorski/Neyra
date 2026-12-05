@@ -11,7 +11,7 @@ VIEWS = {
     'ghostdrive': ('gd', 'Ghostdrive Enterprise · Wise Data',
                    'Encrypted company files and private AI on your own nodes. Ghostdrive Enterprise, deployed by Wise Data.'),
     'onwise': ('wee', 'OnWise · Wise Data',
-            'OnWise: one messenger for your team, your AI workforce and the companies you work with. In development; join the waitlist. By Wise Data.'),
+            'OnWise: one messenger for your team, your AI workforce and the companies you work with. Join the waitlist. By Wise Data.'),
 }
 
 def sub1(pattern, repl, text):

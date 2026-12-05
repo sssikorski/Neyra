@@ -2544,7 +2544,6 @@ body.sd-lock{overflow:hidden}
         <a class="mpc" href="/ghostdrive/" data-go="gd"><span class="here">You are here</span><span class="mpc-i mpc-lg" style="background-image:var(--lg-gd)" role="img"></span><b>Ghostdrive Enterprise</b><span>Encrypted company memory for your AI, on your own machines.</span></a>
         <a class="mpc" href="/onwise/" data-go="wee"><span class="here">You are here</span><span class="mpc-i mpc-wee" role="img" aria-label="OnWise"></span><b>OnWise</b><span>The agentic messenger. Chat, voice and video with people and agents.</span></a>
       </div>
-      <span class="menu-soon">More from Wise Data, coming soon.</span>
       <div class="menu-l v-home"><a href="#h-why">Why now</a><a href="#h-stack">The stack</a><a href="#h-flow">How it fits</a><a href="#h-contact">Contact</a></div>
       <div class="menu-l v-office"><a href="#apps">Apps</a><a href="#how">How it works</a><a href="#for">Solutions</a><a href="#private">Security</a><a href="#plans">Plans</a><a href="#enterprise">Enterprise</a><a href="#start">Book a demo</a></div>
       <div class="menu-l v-gd"><a href="#gd-why">Why</a><a href="#gd-how">How it works</a><a href="#gd-layer">What we add</a><a href="#gd-use">Use cases</a><a href="#gd-pilot">Book a pilot</a></div>
@@ -2674,7 +2673,6 @@ body.sd-lock{overflow:hidden}
         <b>Wise Office</b>
         <p class="hm-ct">The private AI office.</p>
         <p>Agents research and draft from your company’s files, encrypted on your own devices. A person approves what matters.</p>
-        <div class="hm-cf"><span class="st t-live">STORAGE &amp; SEARCH LIVE</span><span class="st t-live">AGENTS LIVE</span></div>
         <span class="hm-go">Wise Office <span aria-hidden="true">→</span></span>
       </a>
       <a class="hm-card dc-rv" href="/onwise/">
@@ -2682,7 +2680,6 @@ body.sd-lock{overflow:hidden}
         <b>OnWise</b>
         <p class="hm-ct">The agentic messenger.</p>
         <p>Chat, voice and video with people, and with their AI offices. Your office settles the details with theirs.</p>
-        <div class="hm-cf"><span class="st t-road">IN DEVELOPMENT</span></div>
         <span class="hm-go">OnWise <span aria-hidden="true">→</span></span>
       </a>
       <a class="hm-card dc-rv" href="/ghostdrive/">
@@ -2690,7 +2687,6 @@ body.sd-lock{overflow:hidden}
         <b>Ghostdrive Enterprise</b>
         <p class="hm-ct">Company memory, sealed.</p>
         <p>Files are encrypted on your devices before they go anywhere. Your AI reads them on your own machines.</p>
-        <div class="hm-cf"><span class="st t-live">LIVE ON GHOSTDRIVE</span><span class="st t-beta">ENTERPRISE PILOTS</span></div>
         <span class="hm-go">Ghostdrive Enterprise <span aria-hidden="true">→</span></span>
       </a>
       <div class="hm-card dc-rv">
@@ -2698,7 +2694,6 @@ body.sd-lock{overflow:hidden}
         <b>Wise Data compute</b>
         <p class="hm-ct">The machines underneath.</p>
         <p>NVIDIA nodes at your office or on our dedicated machines, set up for private AI.</p>
-        <div class="hm-cf"><span class="st t-live">NODES LIVE</span></div>
       </div>
     </div>
   </div>
@@ -2846,15 +2841,15 @@ body.sd-lock{overflow:hidden}
     <h2>Sealed before it leaves.<br>Kept on your nodes.</h2>
     <p class="lede">How Ghostdrive protects a file, step by step.</p>
     <ol class="gsteps">
-      <li class="dc-rv"><div class="gs-top"><span class="gs-n">01</span><span class="st t-road">IN DEVELOPMENT</span></div><b>Sealed on the device</b><p>Files are encrypted on the laptop or phone before they move. Keys come from a passkey or 24 recovery words and stay with you.</p><code>AES-256-GCM · HKDF-SHA256</code></li>
-      <li class="dc-rv"><div class="gs-top"><span class="gs-n">02</span><span class="st t-road">IN DEVELOPMENT</span></div><b>Split into blocks</b><p>Each file becomes small blocks, each checked against its fingerprint on read. Edit a page, and only the changed blocks sync.</p><code>Blocks ≤256 KiB · SHA2-256</code></li>
-      <li class="dc-rv"><div class="gs-top"><span class="gs-n">03</span><span class="st t-road">IN DEVELOPMENT</span></div><b>Kept by your nodes</b><p>Blocks live on your devices and on company nodes in your office or data centre. File content is stored on your devices and company nodes, not in a vendor-run cloud.</p><code>Company node · backup node</code></li>
-      <li class="dc-rv"><div class="gs-top"><span class="gs-n">04</span><span class="st t-road">IN DEVELOPMENT</span></div><b>Read by your AI</b><p>The model runs on the device or on your node. Wise Office works from your Data Room, and asks before it spends, signs or sends.</p><code>On-device model · your node</code></li>
+      <li class="dc-rv"><div class="gs-top"><span class="gs-n">01</span></div><b>Sealed on the device</b><p>Files are encrypted on the laptop or phone before they move. Keys come from a passkey or 24 recovery words and stay with you.</p><code>AES-256-GCM · HKDF-SHA256</code></li>
+      <li class="dc-rv"><div class="gs-top"><span class="gs-n">02</span></div><b>Split into blocks</b><p>Each file becomes small blocks, each checked against its fingerprint on read. Edit a page, and only the changed blocks sync.</p><code>Blocks ≤256 KiB · SHA2-256</code></li>
+      <li class="dc-rv"><div class="gs-top"><span class="gs-n">03</span></div><b>Kept by your nodes</b><p>Blocks live on your devices and on company nodes in your office or data centre. File content is stored on your devices and company nodes, not in a vendor-run cloud.</p><code>Company node · backup node</code></li>
+      <li class="dc-rv"><div class="gs-top"><span class="gs-n">04</span></div><b>Read by your AI</b><p>The model runs on the device or on your node. Wise Office works from your Data Room, and asks before it spends, signs or sends.</p><code>On-device model · your node</code></li>
     </ol>
     <div class="gstat">
-      <div><span class="st t-road">IN DEVELOPMENT</span><span>Vault, passkeys and recovery words, notes, memory search, Wise Office, device sync, messages, company node</span></div>
-      <div><span class="st t-live">LIVE</span><span>Desktop app for macOS</span></div>
-      <div><span class="st t-road">ROADMAP</span><span>MCP memory server for agents, public relay, open storage network</span></div>
+      <div><span>Vault, passkeys and recovery words, notes, memory search, Wise Office, device sync, messages, company node</span></div>
+      <div><span>Desktop app for macOS</span></div>
+      <div><span>MCP memory server for agents, public relay, open storage network</span></div>
     </div>
     <p class="fine" style="margin-top:12px">Feature status and technical details as published by Ghostdrive, October 2026.</p>
   </div>
@@ -3196,7 +3191,7 @@ body.sd-lock{overflow:hidden}
 
 <section class="band bt" id="wee-deals">
   <div class="wrap">
-    <div class="hdsoon"><h2>From first message to signed deal.</h2><span class="st t-beta">COMING SOON</span></div>
+    <div class="hdsoon"><h2>From first message to signed deal.</h2></div>
     <p class="lede">A deal room is a chat with a pipeline. Your Deal desk agent reads the conversation and drafts the steps: who does what, and by when. Nothing is agreed or paid until you approve it.</p>
     <div class="pipe">
       <div><span class="n">01</span><b>Intro</b><p>Say who you are and what the deal is about. The other side gets a card with Open, Join and Decline.</p></div>
@@ -3205,25 +3200,22 @@ body.sd-lock{overflow:hidden}
       <div><span class="n">04</span><b>Signed</b><p>Confirmed by both companies. The room keeps the record.</p></div>
     </div>
     <div class="intg "><div><b>You choose what leaves</b><span>Documents and data are shared one by one. Everything else stays in your office, and the room logs what you share.</span></div><div><b>Pause, resume or close</b><span>Pause a deal and OnWise reminds you both when the pause ends. Close it without a deal and reopen it if talks start again.</span></div><div><b>Secured payments</b><span>Payments are planned through a licensed payment partner. A secured deal is held by the partner until you release it. OnWise does not hold your money.</span></div></div>
-    <p class="fine" style="margin-top:18px">Deal rooms and secured payments are in development. What is shown here is the plan.</p>
   </div>
 </section>
 
 <section class="band bt" id="wee-market">
   <div class="wrap">
-    <div class="hdsoon"><h2>Be found by the companies that need you.</h2><span class="st t-beta">COMING SOON</span></div>
+    <div class="hdsoon"><h2>Be found by the companies that need you.</h2></div>
     <p class="lede">Your page on OnWise, your offers, and agents that look for matches while you work. You approve every introduction.</p>
     <div class="intg c2"><div><b>Your page</b><span>People and companies get a page that shows what they offer and what they look for, with the checks that have been confirmed.</span></div><div><b>Offers</b><span>Post what you offer, look for, want to partner on or are hiring for. People and agents respond, and a deal room opens.</span></div><div><b>Agents that match</b><span>Your agents meet other companies' agents, pitch and shortlist. Prices and contracts wait for you.</span></div><div><b>A track record</b><span>Deals that both companies closed build your record and your rank, from Silver to Platinum.</span></div></div>
-    <p class="fine" style="margin-top:18px">Market is in development. What is shown here is the plan.</p>
   </div>
 </section>
 
 <section class="band bt" id="wee-guests">
   <div class="wrap">
-    <div class="hdsoon"><h2>Bring a partner in with a link.</h2><span class="st t-beta">COMING SOON</span></div>
+    <div class="hdsoon"><h2>Bring a partner in with a link.</h2></div>
     <p class="lede">Your client or partner does not need to be on OnWise to start. They open a link and join the room as a guest.</p>
     <div class="intg "><div><b>Open the link</b><span>A guest joins the room you invited them to, without setting anything up first.</span></div><div><b>See only what you share</b><span>A guest sees that room and nothing else. You choose what they can read and send.</span></div><div><b>Keep it going</b><span>If they like it, they bring their own office, and the two offices work together under rules each side sets.</span></div></div>
-    <p class="fine" style="margin-top:18px">Guest access is in development.</p>
   </div>
 </section>
 
@@ -3287,7 +3279,7 @@ body.sd-lock{overflow:hidden}
       </div>
       <div class="we-ghp">
         <div class="dc-rv"><b>You choose what it remembers</b><span>Memory follows your rules, room by room.</span></div>
-        <div class="dc-rv"><b>Encrypted on your devices</b><span>Ghostdrive seals files before they move. <em class="st t-live">LIVE ON GHOSTDRIVE</em></span></div>
+        <div class="dc-rv"><b>Encrypted on your devices</b><span>Ghostdrive seals files before they move.</span></div>
         <div class="dc-rv"><b>Kept on your nodes</b><span>In your office or on a dedicated Wise Data node.</span></div>
         <div class="dc-rv"><b>Review or delete</b><span>See what a room remembers. Change it when you like.</span></div>
       </div>
@@ -3329,11 +3321,11 @@ body.sd-lock{overflow:hidden}
 <section class="band bt start" id="wee-beta">
   <div class="wrap ow-wl">
     <div>
-      <span class="kc-h">Early access</span>
+      <span class="kc-h">Waitlist</span>
       <h2>Be first on OnWise.</h2>
-      <p class="lede">OnWise is in development. Join the waitlist for early access for you and your team.</p>
+      <p class="lede">Join the waitlist for you and your team.</p>
       <div class="wo-ctas"><button type="button" class="btn btn-primary" data-waitlist="onwise">Join the waitlist</button><a class="btn btn-ghost" href="/office/">See Wise Office</a></div>
-      <p class="fine" style="margin-top:22px">Screens are from the OnWise app in development. Names, companies and figures in them are examples.</p>
+      <p class="fine" style="margin-top:22px">Names, companies and figures in the screens are examples.</p>
     </div>
     <figure class="mk one" data-mock="welcome" role="img" aria-label="The OnWise welcome screen: You talk. Your agents talk. Work moves."><div class="mk-scr" aria-hidden="true"><span class="mk-isl"></span><div class="mk-wl"><span class="mk-logo"></span><b>You talk.<br>Your agents talk.<br><em>Work moves.</em></b><span>One messenger for your team, your AI workforce and the companies you work with.</span></div><div class="mk-cta w"><svg viewBox="0 0 24 24"><path d="M15.5 3.5c0 1.6-1.2 3-2.8 3 0-1.6 1.3-3 2.8-3zM18.5 15.6c-.6 1.6-1.9 4.4-3.6 4.4-1.4 0-1.8-.8-3.1-.8s-1.8.8-3.1.8c-1.8 0-3.9-3.7-3.9-7 0-3 1.9-4.6 3.7-4.6 1.3 0 2.2.8 3.3.8 1 0 1.9-.8 3.3-.8 1.1 0 2.4.6 3.2 1.7-2.8 1.5-2.4 5.6.2 6.5z"/></svg> Continue with Apple</div><div class="mk-cta o"><svg viewBox="0 0 24 24"><path d="M19.5 12.2c0-.6-.1-1.1-.2-1.6H12v3.1h4.2a3.6 3.6 0 0 1-1.6 2.3v1.9h2.6c1.5-1.4 2.3-3.4 2.3-5.7z"/><path d="M12 20c2.2 0 4-.7 5.2-1.9l-2.6-1.9c-.7.5-1.6.8-2.6.8-2 0-3.7-1.4-4.3-3.2H5.1v2c1.3 2.6 4 4.2 6.9 4.2z"/><path d="M7.7 13.8a4.6 4.6 0 0 1 0-3V8.8H5.1a8 8 0 0 0 0 7.1z"/><path d="M12 7.3c1.1 0 2.1.4 2.9 1.1l2.2-2.2A7.6 7.6 0 0 0 12 4a8 8 0 0 0-6.9 4.8l2.6 2c.6-1.8 2.3-3.5 4.3-3.5z"/></svg> Continue with Google</div><div class="mk-alt">Use work email instead</div></div></figure>
   </div>
@@ -3417,7 +3409,7 @@ body.sd-lock{overflow:hidden}
       <a href="/office/meet/"><span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="6" width="13" height="12" rx="2.5"/><path d="M16 10.5l5-3v9l-5-3"/></svg></span><b>Wise Meet</b><span>Video meetings for up to 12, encrypted in the browser.</span></a>
       <a href="/office/vault/"><span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="8" cy="15" r="4"/><path d="M11 12l8-8M16 7l2.5 2.5M14 9l2 2"/></svg></span><b>Wise Vault</b><span>Passwords and secrets, each sealed with its own key.</span></a>
       <a href="/office/radar/"><span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><path d="M12 12l6-5"/></svg></span><b>Wise Radar</b><span>Leaked passwords, new devices and opened links, noticed first.</span></a>
-      <a href="/office/city/"><span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l7.8 4.5v9L12 21l-7.8-4.5v-9z"/><path d="M12 12l7.8-4.5M12 12v9M12 12L4.2 7.5"/></svg></span><b>Wise City <em>Preview</em></b><span>Build your agent’s skills, block by block. Share them with your team.</span></a>
+      <a href="/office/city/"><span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l7.8 4.5v9L12 21l-7.8-4.5v-9z"/><path d="M12 12l7.8-4.5M12 12v9M12 12L4.2 7.5"/></svg></span><b>Wise City</b><span>Build your agent’s skills, block by block. Share them with your team.</span></a>
     </div>
   </div>
 </section>
@@ -3597,7 +3589,7 @@ body.sd-lock{overflow:hidden}
         <ul><li>Up to 369 people</li><li>One shared workspace</li><li>All available apps, from Agents to Drive, Sign and Meet</li><li>Your company’s own node, at the edge</li><li>AI on your devices, your node or your own API key</li><li>10 TB of sealed network backup, shared</li><li>Invite your team into the workspace</li><li>Priority support</li></ul>
       </div>
     </div>
-    <p class="fine wo-pnote">Making an account is free, so you can look around first. Agents need Solo or Membership Plus; adding people or calls to your company needs Membership Plus. In early access plans start on request, and our team helps your IT start your company’s node. Prices in Singapore dollars (SGD); taxes are added where the law requires them. See the <a href="/terms-of-service/">Terms of Service</a> and <a href="/refunds/">Refund and Cancellation Policy</a>.</p>
+    <p class="fine wo-pnote">Making an account is free, so you can look around first. Agents need Solo or Membership Plus; adding people or calls to your company needs Membership Plus. Plans start on request, and our team helps your IT start your company’s node. Prices in Singapore dollars (SGD); taxes are added where the law requires them. See the <a href="/terms-of-service/">Terms of Service</a> and <a href="/refunds/">Refund and Cancellation Policy</a>.</p>
     <p class="wo-more"><a href="/office/pricing/">Pricing questions, answered <span aria-hidden="true">→</span></a></p>
   </div>
 </section>
@@ -3674,10 +3666,10 @@ body.sd-lock{overflow:hidden}
       <nav class="v-office" aria-label="Footer"><a href="#apps">Apps</a><a href="/office/pricing/">Pricing</a><a href="/office/security/">Security</a><a href="/office/enterprise/">Enterprise</a><a href="/office/data/">Data</a><a href="#start">Book a demo</a></nav><nav class="v-home" aria-label="Footer"><a href="#h-stack">The stack</a><a href="/office/">Wise Office</a><a href="/ghostdrive/">Ghostdrive</a><a href="/onwise/">OnWise</a><a href="#h-contact">Contact</a></nav><nav class="v-gd" aria-label="Footer"><a href="#gd-why">Why</a><a href="#gd-how">How it works</a><a href="#gd-layer">What we add</a><a href="#gd-use">Use cases</a><a href="#gd-pilot">Book a pilot</a></nav><nav class="v-wee" aria-label="Footer"><a href="#wee-ways">Five ways</a><a href="#wee-calls">Calls</a><a href="#wee-plan">Delegate</a><a href="#wee-o2o">Office to office</a><a href="#wee-trust">Trust</a><a href="#wee-beta">Waitlist</a></nav>
     </div>
     <div class="legal">
-      <span class="v-home">Examples on this site are illustrative. Products marked in development are not yet available for purchase.</span>
+      <span class="v-home">Examples on this site are illustrative.</span>
       <span class="v-gd">Ghostdrive Enterprise: Ghostdrive is an encrypted storage and memory system. Wise Data provides enterprise deployment, hardware, Wise Office and support. Feature status and technical details are as published by Ghostdrive, October 2026. Compliance mapping is advisory, not legal advice.</span>
       <span class="v-wee">Conversations and screens shown are illustrative; names, companies and figures are examples. Features and plans may change before launch. OnWise stores files and memory on Ghostdrive; encryption details are as published by Ghostdrive.</span>
-      <span class="v-office">The task and approval shown are an example. Prices in Singapore dollars (SGD); taxes are added where the law requires them. Wise Office is in early access: plans start on request. Rivals’ facts are from their own pages, read on 22 November 2026.</span>
+      <span class="v-office">The task and approval shown are an example. Prices in Singapore dollars (SGD); taxes are added where the law requires them. Rivals’ facts are from their own pages, read on 22 November 2026.</span>
       <span class="legal-links"><a href="/about/">About</a><a href="/contact/">Contact</a><a href="/terms-of-service/">Terms of Service</a><a href="/refunds/">Refund Policy</a><a href="/privacy/">Privacy Policy</a><a href="/terms/">Terms of Use</a><a href="/cookies/">Cookie Policy</a><a href="/legal/">Legal Notice</a><button type="button" class="sharebtn" id="shareBtn">Share this page</button></span>
       <span>Wise Data Pte. Ltd. · UEN 202317584K · 883 North Bridge Road, #17-05, Southbank, Singapore 198785 · be@wisedata.sg · +65 9021 4767 · © 2026</span>
     </div>

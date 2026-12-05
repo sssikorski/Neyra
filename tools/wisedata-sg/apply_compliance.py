@@ -39,7 +39,7 @@ s = re.sub(r'<a class="hm-card dc-rv" href="/datacentre/">(.*?)\s*<span class="h
            lambda m: '<div class="hm-card dc-rv">' + m.group(1) + '\n      </div>', s, count=1, flags=re.S)
 rep('<p>NVIDIA nodes at your office or on our dedicated machines. Modular AI data centres in Johor, Malaysia and Indonesia, built with investors.</p>',
     '<p>NVIDIA nodes at your office or on our dedicated machines, set up for private AI.</p>')
-rep('<span class="st t-road">DATA CENTRES IN DEVELOPMENT</span>', '')
+rep('', '')
 # home: "Two ways in" (companies and investors) goes; the contact section follows directly
 drop(r'<section class="band bt" id="h-doors">.*?</section>\s*')
 rep('<option>Wise Data Centre (investor)</option>', '')
@@ -48,7 +48,7 @@ rep('<option>Wise Data Centre (investor)</option>', '')
 drop(r'<nav class="v-dc" aria-label="Footer">.*?</nav>')
 drop(r'\s*<span class="v-dc">.*?</span>')
 s = re.sub(r'<span class="v-home">[^<]*</span>',
-           '<span class="v-home">Examples on this site are illustrative. Products marked in development are not yet available for purchase.</span>', s, count=1)
+           '<span class="v-home">Examples on this site are illustrative.</span>', s, count=1)
 s = re.sub(r'(<nav class="v-home" aria-label="Footer">.*?)<a href="/datacentre/">Wise Data Centre</a>', r'\1', s, count=1, flags=re.S)
 
 # router: Wise Data Centre addresses open the home page
@@ -57,7 +57,7 @@ rep("function pathView(){const p=location.pathname.replace(/index\\.html$/,'');f
     "function pathView(){const p=location.pathname.replace(/index\\.html$/,'');for(const k in PATHS){if(k!=='home'&&k!=='dc'&&p===PATHS[k])return k}return null}")
 
 # OnWise is in development: the home card must not say LIVE
-s = re.sub(r'(<a class="hm-card dc-rv" href="/onwise/">.*?)<span class="st t-live">LIVE</span>', r'\1<span class="st t-road">IN DEVELOPMENT</span>', s, count=1, flags=re.S)
+s = re.sub(r'(<a class="hm-card dc-rv" href="/onwise/">.*?)', r'\1', s, count=1, flags=re.S)
 
 # Wise Data Centre in the home animation and the "why" stats: hidden, not deleted.
 # To show it again, delete the block between DC-HIDE-START and DC-HIDE-END in the stylesheet.
