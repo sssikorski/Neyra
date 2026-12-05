@@ -225,7 +225,7 @@ h1 .dim{color:var(--muted)}
 
       <div class="archk"><span class="k">The architecture</span></div>
       <div class="arch">
-        <div class="plate"><span class="ico sm ghost">{{network}}</span><div><b>Wise City</b><span>A distributed knowledge network <em class="pv">Preview</em></span></div><span class="r">Knowledge</span></div>
+        <div class="plate"><span class="ico sm ghost">{{network}}</span><div><b>Wise City</b><span>A distributed knowledge network</span></div><span class="r">Knowledge</span></div>
         <div class="plate"><span class="ico sm">{{bot}}</span><div><b><span class="aiw">AI</span> Business Departments</b><span>Review NDAs, reconcile invoices, draft board memos</span></div><span class="r">Execution</span></div>
         <div class="plate hi"><span class="ico sm">{{layers}}</span><div><b>Wise Office</b><span>Every tool your company runs on</span></div><span class="r">Workspace</span></div>
         <div class="plate"><span class="ico sm ghost">{{shield-check}}</span><div><b>Wise Data</b><span class="tags"><i>Client-side encryption</i><i>Your keys</i><i>Audit trail</i></span></div><span class="r">Security</span></div>
@@ -242,25 +242,25 @@ h1 .dim{color:var(--muted)}
         <div class="cl">
           <div class="clh"><span class="ico">{{bot}}</span><div><span class="k">01</span><b>Intelligence and execution</b><i>AI workforce, private intelligence, shared knowledge</i></div></div>
           <div class="cli c3">
-            <div><div class="in">{{bot}}<b><span class="aiw">AI</span> Departments</b></div><p>Legal, Finance and Ops teams that draft, analyse and execute under human approval.</p></div>
-            <div><div class="in">{{sparkles}}<b>OnWise <span class="aiw">AI</span></b></div><p>Private enterprise <span class="aiw">AI</span> grounded in the files, chats and deals you authorise.</p></div>
-            <div><div class="in">{{network}}<b>Wise City</b><em class="pv">Preview</em></div><p>A distributed knowledge network. Discover signed knowledge across participants; each source stays under its owner’s access rules.</p></div>
+            <div><div class="in">{{bot}}<b><span class="aiw">AI</span> Departments</b></div><p>Legal, Finance and Ops teams that draft and reconcile. Payments and deletions need human approval; one kill switch halts all.</p></div>
+            <div><div class="in">{{sparkles}}<b>OnWise <span class="aiw">AI</span></b></div><p>Private enterprise <span class="aiw">AI</span> grounded in the files, chats and deals you authorise. Runs on your hardware or a dedicated node.</p></div>
+            <div><div class="in">{{network}}<b>Wise City</b></div><p>A distributed knowledge network. Discover signed knowledge across participants; each source stays under its owner’s access rules, so you decide what is shared.</p></div>
           </div>
         </div>
         <div class="cl">
           <div class="clh"><span class="ico">{{folder-lock}}</span><div><span class="k">02</span><b>Encrypted work and verifiable records</b><i>Sealed on your device</i></div></div>
           <div class="cli c3">
-            <div><div class="in">{{folder-lock}}<b>Drive</b></div><p>Client-side encrypted files (AES-256). Servers store only ciphertext.</p></div>
-            <div><div class="in">{{file-text}}<b>Docs</b></div><p>Edit Word, Excel and PDFs in place. Redactions strip content permanently.</p></div>
-            <div><div class="in">{{signature}}<b>Sign</b></div><p>Verifiable signatures and tamper-evident records.</p></div>
+            <div><div class="in">{{folder-lock}}<b>Drive</b></div><p>Client-side encrypted files (AES-256-GCM) with keys from your passkey. Servers store only ciphertext.</p></div>
+            <div><div class="in">{{file-text}}<b>Docs</b></div><p>Edit Word, Excel and PDFs in place. Redactions strip content permanently, not just hide it.</p></div>
+            <div><div class="in">{{signature}}<b>Sign</b></div><p>Verifiable signatures on hash-linked, tamper-evident steps. Each signer signs with their own Ed25519 key.</p></div>
           </div>
         </div>
         <div class="cl">
           <div class="clh"><span class="ico">{{messages-square}}</span><div><span class="k">03</span><b>Private communications and access</b><i>Private by default</i></div></div>
           <div class="cli c3">
-            <div><div class="in">{{messages-square}}<b>Messenger</b></div><p>Chats and groups with hybrid post-quantum key exchange (ML-KEM-768).</p></div>
-            <div><div class="in">{{video}}<b>Meet</b></div><p>Encrypted team rooms with browser-level media encryption; relays carry only encrypted packets.</p></div>
-            <div><div class="in">{{key-round}}<b>Pass</b></div><p>Passwords and passkeys, each under its own key, with weekly breach checks.</p></div>
+            <div><div class="in">{{messages-square}}<b>Messenger</b></div><p>Chats and groups with hybrid post-quantum key exchange (X25519 + ML-KEM-768). Messages are encrypted before they leave the device.</p></div>
+            <div><div class="in">{{video}}<b>Meet</b></div><p>Encrypted team rooms for up to 12 participants. Every frame is encrypted in the browser; relays carry only encrypted packets.</p></div>
+            <div><div class="in">{{key-round}}<b>Pass</b></div><p>Passwords and passkeys, each under its own key, with a private weekly breach check (k-anonymity).</p></div>
           </div>
         </div>
       </div>
@@ -268,7 +268,7 @@ h1 .dim{color:var(--muted)}
     </div>
   </div>
 
-  <div class="foot"><span class="notes">Meet supports up to 12 participants per call. Wise City is a preview. Product names are trademarks of their respective owners and are used for comparison only.</span><span>01 / 03</span></div>
+  <div class="foot"><span class="notes">Meet supports up to 12 participants per call. Product names are trademarks of their respective owners and are used for comparison only.</span><span>01 / 03</span></div>
 </section>
 
 <!-- ======================= 02 · WHY NOW ======================= -->
@@ -323,23 +323,23 @@ h1 .dim{color:var(--muted)}
 <!-- ======================= 03 · THE OFFER ======================= -->
 <section class="slide">
   <div class="top"><span class="eyebrow"><i class="bar"></i>03 <span class="d">/ The deal</span></span><img src="assets/wisedata-logo.png" alt="Wise Data"></div>
-  <div class="s2head" style="margin-top:3mm"><h1 style="font-size:24pt">One Predictable Price.<br><span class="grad">Your Whole Team Included.</span></h1><p><b>Company-wide tiers.</b> No per-seat <span class="aiw">AI</span> add-ons or unpredictable token charges.</p></div>
+  <div class="s2head" style="margin-top:3mm"><h1 style="font-size:24pt">One Predictable Price.<br><span class="grad">Your Whole Team Included.</span></h1><p style="white-space:nowrap;max-width:none"><b>Company-wide tiers.</b> No per-seat <span class="aiw">AI</span> add-ons or unpredictable token charges.</p></div>
 
   <div class="plans">
     <div class="plan">
-      <div class="th"><span class="name">Team + pilot</span><span class="rec">10–50 people</span></div>
+      <div class="th"><span class="name">Team + pilot</span></div>
       <div class="amt"><span class="from">from</span>$990<small>per month</small></div>
       <div class="split">
         <ul><li>{{check}}<span>Flat company-wide tier: zero per-seat or token surcharges</span></li><li>{{check}}<span>Every app, plus OnWise <span class="aiw">AI</span></span></li><li>{{check}}<span><span class="aiw">AI</span> departments, your hardware or a managed node</span></li></ul>
-        <table class="bands"><tr><td>10–25</td><td>$990</td></tr><tr><td>26–50</td><td>$1,900</td></tr></table>
+        <table class="bands"><tr><td>10–25 people</td><td>$990</td></tr><tr><td>26–50 people</td><td>$1,900</td></tr></table>
       </div>
     </div>
     <div class="plan main">
-      <div class="th"><span class="name">Enterprise</span><span class="rec">Recommended · 51–1,000+</span></div>
+      <div class="th"><span class="name">Enterprise</span><span class="rec">Recommended</span></div>
       <div class="amt"><span class="from">from</span>$2,900<small>per month</small></div>
       <div class="split">
         <ul><li>{{check}}<span>Flat company-wide tier: zero per-seat or token surcharges</span></li><li>{{check}}<span>Every app, plus OnWise <span class="aiw">AI</span></span></li><li>{{check}}<span><span class="aiw">AI</span> departments for every team</span></li><li>{{check}}<span>15% mid-year growth buffer</span></li></ul>
-        <table class="bands"><tr><td>51–100</td><td>$2,900</td></tr><tr><td>101–250</td><td>$5,900</td></tr><tr><td>251–500</td><td>$9,900</td></tr><tr><td>501–1,000</td><td>$14,900</td></tr><tr><td>1,001+</td><td>Custom</td></tr></table>
+        <table class="bands"><tr><td>51–100 people</td><td>$2,900</td></tr><tr><td>101–250 people</td><td>$5,900</td></tr><tr><td>251–500 people</td><td>$9,900</td></tr><tr><td>501–1,000 people</td><td>$14,900</td></tr><tr><td>1,001+ people</td><td>Custom</td></tr></table>
       </div>
     </div>
     <div class="plan">
@@ -350,26 +350,26 @@ h1 .dim{color:var(--muted)}
   </div>
 
   <div class="offers">
-    <div class="guar">{{shield-check}}<div><b>30-day ROI guarantee</b><span>Save at least 3 hours per active user every week in month one, or get a 100% refund.</span></div></div>
-    <div>{{sparkles}}<div><b>Founding partner allocation</b><span>30% off for 24 months. Reserved for the first 20 organisations.</span></div></div>
-    <div>{{rocket}}<div><b>Personal sandbox · $0</b><span>Evaluate private <span class="aiw">AI</span> agents on local files before team rollout.</span></div></div>
+    <div class="guar">{{rocket}}<div><b>Core workspace live in one day</b><span>We provision your node and move your data from SaaS tools, with personal support.</span></div></div>
+    <div>{{server}}<div><b>Your hardware or ours</b><span>Mac mini, DGX Spark, GPU servers, or a Wise-managed node.</span></div></div>
+    <div>{{flask-conical}}<div><b>Personal sandbox · $0</b><span>Evaluate private <span class="aiw">AI</span> agents on local files before team rollout.</span></div></div>
   </div>
 
   <div class="bottom">
     <div class="cmp">
       <div>
-        <span class="k">50-person benchmark: software cost per month</span>
+        <span class="k">What a 50-person company pays per month for software</span>
         <div class="bars bars3">
-          <div class="bar"><div class="l"><span>Full stack, 8 tools · $133 per person</span><b>$6,628</b></div><div class="t" style="width:100%"></div></div>
-          <div class="bar"><div class="l"><span>Typical stack · about $82 per person (industry estimate)</span><b>$4,100</b></div><div class="t" style="width:62%"></div></div>
-          <div class="bar us"><div class="l"><span>Wise Office, every employee included</span><b>$1,900</b></div><div class="t" style="width:28.7%"></div></div>
+          <div class="bar"><div class="l"><span>Eight separate tools at public list prices, $133 per person</span><b>$6,628</b></div><div class="t" style="width:100%"></div></div>
+          <div class="bar"><div class="l"><span>A typical mix of tools, about $82 per person (industry estimate)</span><b>$4,100</b></div><div class="t" style="width:62%"></div></div>
+          <div class="bar us"><div class="l"><span>Wise Office: every app, every employee included</span><b>$1,900</b></div><div class="t" style="width:28.7%"></div></div>
         </div>
       </div>
-      <div class="sum"><b>54–71% lower software cost.</b><br>Hardware is optional: a one-time node (DGX Spark lists at $4,999 to $6,950) pays back in about 2–3 months against a typical stack, or use a Wise-managed isolated node. The guarantee is measured on about 650 hours a month for 50 people.</div>
+      <div class="sum"><b>54–71% lower software cost.</b><br>Hardware is optional: a one-time node (DGX Spark lists at $4,999 to $6,950) pays back in about 2–3 months against a typical stack, or use a Wise-managed isolated node.</div>
     </div>
     <a class="contact" href="mailto:be@wisedata.sg?subject=Wise%20Office%20assessment">
       <img src="assets/qr-contact.svg" alt="">
-      <div><span>Start your 30-day department pilot</span><b>be@wisedata.sg</b><em>or book a CISO and TCO review</em></div>
+      <div><span>Start with one department</span><b>be@wisedata.sg</b><em>or book a CISO and TCO review</em></div>
     </a>
   </div>
 
