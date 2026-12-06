@@ -1,0 +1,99 @@
+"""SEO layer for wisedata.sg: unique title, description, canonical, Open Graph, Twitter card and JSON-LD per indexable page.
+Safe to run again. Run last, after apply_currency.py. Source of truth for the keyword-to-URL map: compliance/seo-keyword-map.md"""
+import glob, json, os, re
+HERE = os.path.dirname(os.path.abspath(__file__))
+OUT = os.environ.get('WD_OUT', os.path.join(HERE, '..', '..', 'wisedata-sg'))
+BASE = 'https://wisedata.sg'
+SITE = 'Wise Data'
+M = {
+ '/': ('Wise Data | Private AI and cryptographic infrastructure for the post-quantum era',
+       'Private AI environments and cryptographic foundations set up on hardware you own. Protect information, govern AI agents and prepare for post-quantum migration.'),
+ '/office/': ('Wise Office | Private AI workspace with governed agents on your own hardware',
+       'A private AI office: agents research and draft from your encrypted company files, and a person approves what matters. Set up inside your walls by Wise Data.'),
+ '/office/agents/': ('Wise Agents | AI agents with defined permissions and human approval',
+       'Brief an agent like a colleague. It plans the work from your encrypted files, a reviewer checks it, and payments or deletions wait for a person.'),
+ '/office/terminal/': ('Wise Terminal | Ask your company files in plain language',
+       'One private command line for your office: ask questions across your own files, set tasks and reminders, answered by the model you choose.'),
+ '/office/drive/': ('Wise Drive | Client-side encrypted file storage for teams',
+       'Contracts, statements and board papers are encrypted on the device that adds them. Wise Data stores sealed blocks, never the key.'),
+ '/office/docs/': ('Wise Docs | Edit Word, Excel and PDF with true redaction',
+       'Open .docx and .xlsx files and edit them in place with version history, mark up PDFs and redact them. Every page is sealed on your device.'),
+ '/office/sign/': ('Wise Sign | Electronic signature records with a verifiable trail',
+       'Send a PDF for signature and get it back stamped, with a certificate and a signed record of every step. A signature record, not a qualified e-signature.'),
+ '/office/meet/': ('Wise Meet | Encrypted video meetings for boards and clients',
+       'Board calls, client calls and interviews encrypted frame by frame in the browser, so relay servers carry only what they cannot open.'),
+ '/office/vault/': ('Wise Vault | Password and secrets manager with per-item encryption',
+       'Logins, passkeys, cards, SSH keys and API secrets, each encrypted on its own. Share one with a colleague or send a link that opens once.'),
+ '/office/radar/': ('Wise Radar | Leaked-password and device alerts in one queue',
+       'Radar watches for leaked passwords, new devices on your vault, opened links and agents waiting for approval, and lists what needs you.'),
+ '/office/city/': ('Wise City | Build and share reusable skills for your AI agents',
+       'Give an agent a role and instructions, then build what it knows block by block, from your own procedures or a library of office skills.'),
+ '/office/data/': ('Wise Office data handling | What is stored, where, and who can read it',
+       'A plain account of what Wise Office stores, where AI runs, which parts are readable by whom, and how files, keys and metadata are treated.'),
+ '/office/security/': ('Wise Office security | Encryption, key custody and AI agent controls',
+       'Algorithms, key custody, approvals and limits, with the boundaries stated: what is protected, what servers can still see, and what is not claimed.'),
+ '/office/enterprise/': ('Wise Office for enterprise IT | Deploy on nodes you own and control',
+       'Run the private AI office on your own nodes and servers. Your IT starts them, Wise Data helps. Answers to the questions a security team asks first.'),
+ '/office/pricing/': ('Wise Office pricing | Membership Plus and Solo plans',
+       'Wise Office plans in Singapore dollars: Solo for one person, Membership Plus for the whole company. Node hardware and deployment are scoped separately.'),
+ '/ghostdrive/': ('Ghostdrive Enterprise | Company memory sealed on your devices for private AI',
+       'Files are encrypted on your devices before they leave them, and your AI reads them on your own nodes. Enterprise deployment and support from Wise Data.'),
+ '/onwise/': ('OnWise | One messenger for people, AI agents and partner companies',
+       'Chat, call and delegate with your team and your AI office, and let your office settle details with a partner’s. Join the waitlist.'),
+ '/about/': ('About Wise Data | Singapore company building private AI infrastructure',
+       'Wise Data Pte. Ltd. builds private AI and cryptographic infrastructure that organisations set up on hardware they own. Company details and contacts.'),
+ '/contact/': ('Contact Wise Data | Business and government enquiries',
+       'Request an enterprise architecture briefing, or government technical and legal documentation. Singapore office, email and phone.'),
+}
+FOR = {'law-firms':('law firms','privilege, matter files and clause review'),'healthcare':('healthcare clinics','records, scheduling and billing admin'),
+ 'finance':('finance and family offices','reconciliations, mandates and approvals'),'accounting':('accounting firms','client workbooks and year-end checks'),
+ 'consulting':('consulting and agencies','research, decks and client files'),'agriculture':('agriculture and agribusiness','contracts, compliance records and field reports'),
+ 'executives':('founders and executives','board papers, briefs and follow-ups')}
+for k,(n,w) in FOR.items():
+    M['/office/for/%s/'%k] = ('Private AI for %s | Wise Office'%n,'Agents prepare %s from files kept encrypted on your own devices. A person approves what matters.'%w)
+CRUMB = {'office':'Wise Office','agents':'Wise Agents','terminal':'Wise Terminal','drive':'Wise Drive','docs':'Wise Docs','sign':'Wise Sign','meet':'Wise Meet','vault':'Wise Vault','radar':'Wise Radar','city':'Wise City','data':'Data handling','security':'Security','enterprise':'Enterprise','pricing':'Pricing','for':'Solutions','ghostdrive':'Ghostdrive Enterprise','onwise':'OnWise','about':'About','contact':'Contact'}
+APPS = {'/office/agents/':'Wise Agents','/office/terminal/':'Wise Terminal','/office/drive/':'Wise Drive','/office/docs/':'Wise Docs','/office/sign/':'Wise Sign','/office/meet/':'Wise Meet','/office/vault/':'Wise Vault','/office/radar/':'Wise Radar','/office/city/':'Wise City','/office/':'Wise Office','/ghostdrive/':'Ghostdrive Enterprise','/onwise/':'OnWise'}
+esc = lambda t: t.replace('&','&amp;').replace('"','&quot;')
+def put(s, pat, new):
+    s2, n = re.subn(pat, lambda m: new, s, count=1, flags=re.S)
+    return s2 if n else s.replace('</head>', new + '\n</head>', 1)
+def ld(path):
+    org = {'@type':'Organization','@id':BASE+'/#org','name':'Wise Data Pte. Ltd.','url':BASE+'/','logo':BASE+'/logo.png','email':'be@wisedata.sg','telephone':'+65 9021 4767',
+           'address':{'@type':'PostalAddress','streetAddress':'883 North Bridge Road, #17-05, Southbank','addressLocality':'Singapore','postalCode':'198785','addressCountry':'SG'},'identifier':'UEN 202317584K'}
+    g = []
+    if path == '/':
+        g += [org, {'@type':'WebSite','@id':BASE+'/#site','url':BASE+'/','name':SITE,'publisher':{'@id':BASE+'/#org'}}]
+    if path in APPS:
+        g.append({'@type':'SoftwareApplication','name':APPS[path],'applicationCategory':'BusinessApplication','operatingSystem':'Web, macOS','url':BASE+path,'publisher':{'@id':BASE+'/#org'}})
+        if path != '/':
+            g.insert(0, {'@type':'Organization','@id':BASE+'/#org','name':'Wise Data Pte. Ltd.','url':BASE+'/'})
+    parts = [p for p in path.strip('/').split('/') if p]
+    if parts:
+        items, acc = [{'@type':'ListItem','position':1,'name':SITE,'item':BASE+'/'}], ''
+        for i, p in enumerate(parts):
+            acc += '/' + p
+            items.append({'@type':'ListItem','position':i+2,'name':CRUMB.get(p, p.replace('-',' ').title()),'item':BASE+acc+'/'})
+        g.append({'@type':'BreadcrumbList','itemListElement':items})
+    return '<script type="application/ld+json" id="wd-ld">%s</script>' % json.dumps({'@context':'https://schema.org','@graph':g}, ensure_ascii=False)
+n = 0
+for f in glob.glob(os.path.join(OUT, '**', 'index.html'), recursive=True):
+    path = '/' + os.path.relpath(f, OUT).replace(os.sep, '/').replace('index.html', '')
+    if path not in M:
+        continue
+    t, d = M[path]; url = BASE + path
+    s = open(f, encoding='utf8').read(); o = s
+    s = put(s, r'<title>.*?</title>', '<title>%s</title>' % esc(t))
+    s = put(s, r'<meta name="description" content="[^"]*">', '<meta name="description" content="%s">' % esc(d))
+    s = put(s, r'<link rel="canonical" href="[^"]*">', '<link rel="canonical" href="%s">' % url)
+    for prop, val in (('og:title', t), ('og:description', d), ('og:url', url)):
+        s = put(s, r'<meta property="%s" content="[^"]*">' % prop, '<meta property="%s" content="%s">' % (prop, esc(val)))
+    s = put(s, r'<meta property="og:type" content="[^"]*">', '<meta property="og:type" content="website">')
+    s = put(s, r'<meta property="og:image" content="[^"]*">', '<meta property="og:image" content="%s/logo.png">' % BASE)
+    s = put(s, r'<meta property="og:site_name" content="[^"]*">', '<meta property="og:site_name" content="Wise Data">')
+    s = put(s, r'<meta name="twitter:card" content="[^"]*">', '<meta name="twitter:card" content="summary">')
+    s = put(s, r'<meta name="twitter:title" content="[^"]*">', '<meta name="twitter:title" content="%s">' % esc(t))
+    s = put(s, r'<meta name="twitter:description" content="[^"]*">', '<meta name="twitter:description" content="%s">' % esc(d))
+    s = put(s, r'<script type="application/ld\+json" id="wd-ld">.*?</script>', ld(path))
+    if s != o:
+        open(f, 'w', encoding='utf8').write(s); n += 1
+print('seo: metadata on', n, 'pages')
