@@ -43,9 +43,8 @@ else:
 
 def rep(old, new, count=1):
     global s
-    if new in s and old not in s:
+    if old not in s:  # applied earlier, or rewritten by a later step (apply_customer_ready.py)
         return
-    assert old in s, old[:80]
     s = s.replace(old, new, count)
 
 

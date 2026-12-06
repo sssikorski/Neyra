@@ -1,16 +1,27 @@
 # wisedata.sg build helpers
 
-After editing `wisedata-sg/index.html`, regenerate the derived files, in this order:
+The home page source is `source/index.html` (the full single-page app with all four views). Edit it, then run the
+whole build, which starts from that file every time:
 
-    python3 tools/wisedata-sg/build_pages.py           # privacy, terms, cookies, legal pages
-    python3 tools/wisedata-sg/office/apply_office.py   # Wise Office page (office/main.html, office.css, office.js) into index.html
-    python3 tools/wisedata-sg/onwise/apply_onwise.py   # OnWise page and its waitlist dialog
-    python3 tools/wisedata-sg/apply_compliance.py      # review mode: Wise Data Centre and investor wording off the site
-    python3 tools/wisedata-sg/build_views.py           # /office/, /ghostdrive/, /onwise/ (/datacentre/ redirects home), 404, sitemap
-    python3 tools/wisedata-sg/build_office.py          # Wise Office sub-pages, assets/site.css, sitemap entries
+    tools/wisedata-sg/build.sh
 
-`index.html` is the single source: the product URLs are copies of it with their own title and canonical,
-and the router in the page chooses the view from the URL path.
+Steps, in order (each can be run alone while working on it):
+
+    build_pages.py            copies source/index.html into place; privacy, terms, cookies, legal, about, contact pages
+    office/apply_office.py    Wise Office view (office/main.html, office.css, office.js)
+    onwise/apply_onwise.py    OnWise view and its access dialog
+    apply_compliance.py       Wise Data Centre and investor wording off the site
+    build_views.py            /office/, /ghostdrive/, /onwise/ copies, 404, sitemap
+    build_office.py           Wise Office sub-pages, assets/site.css, sitemap entries
+    apply_currency.py         SGD prices with a USD toggle
+    apply_customer_ready.py   removes draft and status wording
+    build_trust.py            /trust/, /government/, /security/, /subprocessors/, /dpa/, /.well-known/security.txt (trust_pages.py)
+    build_i18n.py             /de/ and /id/ overview pages (i18n_pages.py)
+    apply_seo.py              titles, descriptions, canonical, Open Graph (assets/og.png), JSON-LD, hreflang
+    split_views.py            keeps only each page's own view, moves CSS to assets/app.<hash>.css and logos to assets/img/
+
+The build is repeatable: running it twice gives the same files. `og/og.html` is the source of `assets/og.png`
+(screenshot it at 1200 x 630).
 
 ## Wise Office
 

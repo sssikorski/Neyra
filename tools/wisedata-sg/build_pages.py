@@ -1,6 +1,8 @@
 import os, html
 
 OUT = os.environ.get('WD_OUT', os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..', 'wisedata-sg'))
+# split_views.py (the last build step) keeps the full single-page source here; start every build from it
+_SRC = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'source', 'index.html')
 EFFECTIVE = '3 November 2026'
 CO = 'Wise Data Pte. Ltd.'
 UEN = '202317584K'
@@ -18,10 +20,15 @@ PAGES = [
     ('refunds', 'Refund Policy'),
     ('contact', 'Contact'),
     ('about', 'About'),
+    ('trust', 'Trust Center'),
+    ('government', 'Government'),
+    ('security', 'Security'),
+    ('subprocessors', 'Subprocessors'),
+    ('dpa', 'DPA'),
 ]
 
 CSS = """
-:root{--ink:#05070D;--panel:#0A0E19;--line:rgba(132,156,255,.15);--line-strong:rgba(132,156,255,.32);--fg:#EEF1FA;--muted:#9AA2B8;--dim:#5B6378;--blue:#2C55F0;--blue-hi:#7B97FF;
+:root{--ink:#05070D;--panel:#0A0E19;--line:rgba(132,156,255,.15);--line-strong:rgba(132,156,255,.32);--fg:#EEF1FA;--muted:#9AA2B8;--dim:#808AA2;--blue:#2C55F0;--blue-hi:#7B97FF;
 --f-display:"Inter Tight","Helvetica Neue",Arial,sans-serif;--f-body:"IBM Plex Sans","Helvetica Neue",Arial,sans-serif;--f-mono:"IBM Plex Mono",ui-monospace,Menlo,monospace}
 *{box-sizing:border-box}
 html{background:var(--ink);scroll-behavior:smooth}
@@ -67,6 +74,7 @@ footer address{font-style:normal;line-height:1.7;margin-top:8px}
 @media(max-width:760px){.ft{grid-template-columns:1fr}}
 footer nav a{color:var(--muted);text-decoration:none}
 footer nav a:hover,footer nav a[aria-current]{color:#fff}
+.flow{margin:22px 0}.flow svg{display:block;height:auto}.flow figcaption{color:var(--muted);font-size:14px;margin-top:10px}
 footer nav a[aria-current]{text-decoration:underline;text-underline-offset:4px}
 """
 
@@ -214,7 +222,7 @@ privacy = [
 <p>We may update this policy from time to time, for example when our practices or the law change. The latest version is always at <b>wisedata.sg/privacy/</b>, with its effective date at the top. If we make a material change, we will take reasonable steps to bring it to your attention.</p>"""),
 
  ('contact', 'Contact us and complaints', f"""
-<div class="box"><p><b>Data Protection Officer</b><br>{CO}<br>{ADDR}<br>Email: <a href="mailto:{MAIL}">{MAIL}</a><br>Phone: <a href="tel:{TEL}">{PHONE}</a></p></div>
+<div class="box"><p><b>Data Protection Officer</b><br>{CO}<br>{ADDR}<br>Email: <a href="mailto:privacy@wisedata.sg">privacy@wisedata.sg</a><br>Phone: <a href="tel:{TEL}">{PHONE}</a></p></div>
 <p>If you have a question, request or complaint about how we handle personal data, please contact our Data Protection Officer first so we can address it. If you are not satisfied with our response, you may contact the Personal Data Protection Commission of Singapore at <a href="https://www.pdpc.gov.sg" rel="noopener">pdpc.gov.sg</a>.</p>"""),
 ]
 
@@ -295,7 +303,7 @@ cookies = [
 <p>If we later add analytics or other technologies that use cookies or similar identifiers, we will update this policy first and, where required, ask for your consent before they are used.</p>"""),
 
  ('contact', 'Questions', f"""
-<p>Please contact our Data Protection Officer at <a href="mailto:{MAIL}">{MAIL}</a>.</p>"""),
+<p>Please contact our Data Protection Officer at <a href="mailto:privacy@wisedata.sg">privacy@wisedata.sg</a>.</p>"""),
 ]
 
 # ------------------------------------------------------------------ LEGAL
@@ -309,11 +317,11 @@ legal = [
 
 
  ('forward', 'Forward-looking statements', """
-<p>Some statements on the Site look to the future, such as plans, expectations, targets and market opportunities. They reflect our current views and are subject to risks and uncertainties, including regulatory, power availability, construction, supply chain, market and financing risks, which could cause actual outcomes to differ materially. We undertake no obligation to update them except as required by law.</p>"""),
+<p>Some statements on the Site look to the future, such as plans, expectations, targets and market opportunities. They reflect our current views and are subject to risks and uncertainties, including regulatory, technology, supply chain, market and financing risks, which could cause actual outcomes to differ materially. We undertake no obligation to update them except as required by law.</p>"""),
 
  ('product', 'Products, pricing and examples', """
 <p>Descriptions of Wise Office, Ghostdrive Enterprise, OnWise and related services are summaries. Prices, calculators, savings and timeline figures are indicative, shown in US dollars unless stated otherwise, and are confirmed only in a proposal or written agreement. Example conversations, interface screens and company names shown on the Site are illustrative, and any company names in them are fictional. Specifications, features and availability may change, and we may update products and the Site without notice.</p>
-<p>Ghostdrive is an encrypted storage and memory system. Feature status and technical details of Ghostdrive are as published by Ghostdrive. Wise Data provides enterprise deployment, hardware, Wise Office and support.</p>"""),
+<p>Ghostdrive is an encrypted storage and memory system. Feature status and technical details of Ghostdrive are as published by Ghostdrive. Wise Data provides enterprise deployment, Wise Office and support. Hardware is bought and owned by the customer; Wise Data does not host customer data or rent compute.</p>"""),
 
  ('marks', 'Trade marks and third-party names', """
 <p>Third-party names and marks, such as Ghostdrive and NVIDIA, belong to their respective owners. Their use on this Site is for identification and does not imply endorsement or affiliation unless we say so.</p>"""),
@@ -337,6 +345,9 @@ SPECS = {
 }
 
 def main():
+    if os.path.exists(_SRC):  # only when run as the first build step, never on import
+        import shutil
+        shutil.copyfile(_SRC, os.path.join(OUT, 'index.html'))
     for slug, (title, intro, items) in SPECS.items():
         toc, body = sections(items)
         d = os.path.join(OUT, slug)

@@ -1,0 +1,139 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Wise Data | Private KI und kryptografische Infrastruktur für die Post-Quanten-Ära</title>
+<meta name="description" content="Private KI-Umgebungen und kryptografische Grundlagen auf Hardware, die Ihnen gehört. Informationen schützen, KI-Agenten steuern, die Post-Quanten-Migration vorbereiten.">
+<meta name="theme-color" content="#05070D">
+<link rel="canonical" href="https://wisedata.sg/de/">
+<link rel="alternate" hreflang="en" href="https://wisedata.sg/">
+<link rel="alternate" hreflang="de" href="https://wisedata.sg/de/">
+<link rel="alternate" hreflang="id" href="https://wisedata.sg/id/">
+<link rel="alternate" hreflang="x-default" href="https://wisedata.sg/">
+<link rel="icon" type="image/png" href="/favicon.png">
+<link rel="apple-touch-icon" href="/favicon.png">
+<meta property="og:title" content="Wise Data | Private KI und kryptografische Infrastruktur für die Post-Quanten-Ära">
+<meta property="og:description" content="Private KI-Umgebungen und kryptografische Grundlagen auf Hardware, die Ihnen gehört. Informationen schützen, KI-Agenten steuern, die Post-Quanten-Migration vorbereiten.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://wisedata.sg/de/">
+<link rel="preload" href="/fonts/inter-tight-1bf6b3.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/fonts/fonts.css">
+<style>
+:root{--ink:#05070D;--panel:#0A0E19;--line:rgba(132,156,255,.15);--line-strong:rgba(132,156,255,.32);--fg:#EEF1FA;--muted:#9AA2B8;--dim:#808AA2;--blue:#2C55F0;--blue-hi:#7B97FF;
+--f-display:"Inter Tight","Helvetica Neue",Arial,sans-serif;--f-body:"IBM Plex Sans","Helvetica Neue",Arial,sans-serif;--f-mono:"IBM Plex Mono",ui-monospace,Menlo,monospace}
+*{box-sizing:border-box}
+html{background:var(--ink);scroll-behavior:smooth}
+body{margin:0;background:var(--ink);color:var(--fg);font-family:var(--f-body);font-size:16.5px;line-height:1.7;-webkit-font-smoothing:antialiased}
+a{color:var(--blue-hi);text-underline-offset:3px}
+a:hover{color:#fff}
+:focus-visible{outline:2px solid var(--blue-hi);outline-offset:3px;border-radius:4px}
+.wrap{max-width:820px;margin:0 auto;padding:0 max(18px,env(safe-area-inset-left,0px))}
+.top{border-bottom:1px solid var(--line);background:rgba(5,7,13,.8)}
+.top .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px;padding-top:18px;padding-bottom:18px}
+.top img{display:block;height:28px;width:auto}
+.top a.back{font-family:var(--f-mono);font-size:12px;letter-spacing:.08em;text-transform:uppercase;text-decoration:none;color:var(--muted)}
+.top a.back:hover{color:#fff}
+main{padding:56px 0 40px}
+.eyebrow{font-family:var(--f-mono);font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:var(--blue-hi)}
+h1{font-family:var(--f-display);font-size:clamp(34px,6vw,52px);line-height:1.06;letter-spacing:-.012em;margin:10px 0 14px;font-weight:600}
+h2{font-family:var(--f-display);font-size:clamp(21px,3vw,26px);letter-spacing:-.01em;margin:44px 0 10px;font-weight:600;line-height:1.2}
+h3{font-family:var(--f-display);font-size:17px;margin:24px 0 6px;font-weight:600}
+p,li{color:#C9CFDF}
+p{margin:0 0 14px}
+ul{padding-left:22px;margin:0 0 16px}
+li{margin:6px 0}
+.meta{color:var(--dim);font-size:14px;margin-bottom:28px}
+.toc{border:1px solid var(--line);background:var(--panel);border-radius:14px;padding:18px 22px;margin:8px 0 8px}
+.toc b{font-family:var(--f-mono);font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--dim);font-weight:500}
+.toc ol{list-style:none;margin:10px 0 0;padding-left:0;columns:2;column-gap:32px}
+.toc li{margin:3px 0;break-inside:avoid}
+@media(max-width:620px){.toc ol{columns:1}}
+.box{border:1px solid var(--line-strong);border-left:3px solid var(--blue);background:var(--panel);border-radius:10px;padding:16px 20px;margin:18px 0}
+.box p:last-child{margin:0}
+table{width:100%;border-collapse:collapse;margin:12px 0 20px;font-size:15px}
+th,td{text-align:left;vertical-align:top;padding:10px 12px;border-bottom:1px solid var(--line)}
+th{font-family:var(--f-mono);font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--dim);font-weight:500}
+td{color:#C9CFDF}
+.tw{overflow-x:auto}
+footer{border-top:1px solid var(--line);padding:28px 0 48px;font-size:13.5px;color:var(--dim)}
+footer nav{display:flex;flex-direction:column;gap:9px}
+.ft{display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:32px;padding-bottom:24px;border-bottom:1px solid var(--line)}
+.ft-n{color:#fff;font-weight:600}
+footer address{font-style:normal;line-height:1.7;margin-top:8px}
+.ft-ct{display:flex;flex-direction:column;gap:9px}.ft-ct a{color:#fff;text-decoration:none;font-weight:600}
+.ft-copy{padding-top:16px}
+@media(max-width:760px){.ft{grid-template-columns:1fr}}
+footer nav a{color:var(--muted);text-decoration:none}
+footer nav a:hover,footer nav a[aria-current]{color:#fff}
+.flow{margin:22px 0}.flow svg{display:block;height:auto}.flow figcaption{color:var(--muted);font-size:14px;margin-top:10px}
+footer nav a[aria-current]{text-decoration:underline;text-underline-offset:4px}
+</style>
+<meta property="og:image" content="https://wisedata.sg/assets/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Wise Data: private AI and cryptographic infrastructure for the post-quantum era">
+<meta property="og:site_name" content="Wise Data">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Wise Data | Private KI und kryptografische Infrastruktur für die Post-Quanten-Ära">
+<meta name="twitter:description" content="Private KI-Umgebungen und kryptografische Grundlagen auf Hardware, die Ihnen gehört. Informationen schützen, KI-Agenten steuern, die Post-Quanten-Migration vorbereiten.">
+<script type="application/ld+json" id="wd-ld">{"@context": "https://schema.org", "@graph": [{"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Wise Data", "item": "https://wisedata.sg/"}, {"@type": "ListItem", "position": 2, "name": "De", "item": "https://wisedata.sg/de/"}]}]}</script>
+</head>
+<body>
+<header class="top"><div class="wrap">
+  <a href="/" aria-label="Wise Data home"><img src="/logo.png" alt="Wise Data" width="158" height="28"></a>
+  <a class="back" href="/">← wisedata.sg</a>
+</div></header>
+<main><div class="wrap">
+  <div class="eyebrow">Wise Data · Deutsch</div>
+  <h1>Sichere Intelligenz. Unter Ihrer Kontrolle.</h1>
+  <div class="meta">Wise Data Pte. Ltd. · Singapur · Übersicht auf Deutsch. Maßgeblich ist die englische Fassung.</div>
+  <div class="toc"><b>Inhalt</b><ol><li><a href="#ansatz">1. Worum es geht</a></li><li><a href="#betrieb">2. Ihre Infrastruktur</a></li><li><a href="#krypto">3. Kryptografie, ehrlich beschrieben</a></li><li><a href="#verwaltung">4. Für Verwaltung und öffentlichen Sektor</a></li><li><a href="#stand">5. Stand der Prüfungen</a></li><li><a href="#kontakt">6. Kontakt</a></li></ol></div>
+  <section id="ansatz"><h2>1. Worum es geht</h2>
+<p>Wise Data richtet private KI-Umgebungen und kryptografische Grundlagen für den Übergang in die Post-Quanten-Ära ein.
+Wir helfen Organisationen, sensible Informationen zu schützen, KI innerhalb ihrer eigenen Infrastruktur zu betreiben und
+kritische Systeme auf die nächste Generation kryptografischer Sicherheit vorzubereiten.</p>
+<ul>
+<li><b>Informationen schützen.</b> Verschlüsselung auf dem Gerät, bevor Daten es verlassen, Schlüsselverwaltung und kontrollierter Zugriff.</li>
+<li><b>KI steuern.</b> Private KI, Agenten mit festgelegten Berechtigungen und menschliche Freigabe für sensible Aktionen.</li>
+<li><b>Kryptografie vorbereiten.</b> Hybrider Post-Quanten-Schutz, wo implementiert, und kryptografische Agilität für die Migration nach Standards.</li>
+</ul></section><section id="betrieb"><h2>2. Ihre Infrastruktur</h2>
+<p>Die Software läuft auf Hardware, die der Kunde auswählt, finanziert und besitzt: ein Apple Mac mini für den Einstieg,
+eine NVIDIA DGX Spark für leistungsfähigere lokale Modelle oder mehrere GPU-Server. Wise Data liefert Software und
+Einrichtung, hostet keine Kundendaten und vermietet keine Rechenleistung.</p></section><section id="krypto"><h2>3. Kryptografie, ehrlich beschrieben</h2>
+<ul>
+<li>Inhalte werden mit AES-256-GCM auf dem Gerät verschlüsselt; die Schlüssel entstehen dort und erreichen Wise Data nie.</li>
+<li>Hybride Schlüsselvereinbarung X25519 mit ML-KEM-768 (NIST FIPS 203) in unterstützten Freigabe-Abläufen.</li>
+<li>Signaturen sind Ed25519 und damit klassisch. Post-Quanten-Signaturen (ML-DSA) sind geplant, nicht umgesetzt.</li>
+<li>Unser Relay sieht Verbindungsmetadaten, keine Inhalte.</li>
+</ul>
+<p>Wir beschreiben das System als für den Post-Quanten-Übergang ausgelegt. Kein Teil davon wird als „quantensicher“ bezeichnet.</p></section><section id="verwaltung"><h2>4. Für Verwaltung und öffentlichen Sektor</h2>
+<ul>
+<li><b>Behördenübergreifender Austausch:</b> Dokumente werden auf dem Gerät des Absenders versiegelt, bevor sie übertragen werden.</li>
+<li><b>KI auf geschlossenen Archiven:</b> Ein lokales Modell auf der Hardware der Institution liest Akten. Nichts geht an einen externen KI-Dienst, sofern die Institution keinen anbindet.</li>
+<li><b>Entwürfe, keine Entscheidungen:</b> Agenten bereiten vor; Entscheidungen und Unterschriften bleiben bei einer verantwortlichen Person.</li>
+<li><b>Betrieb im Inland:</b> Alles läuft in den Räumen oder im Rechenzentrum der Institution.</li>
+</ul></section><section id="stand"><h2>5. Stand der Prüfungen</h2>
+<div class="box"><p>Wise Data hat derzeit keine unabhängige Sicherheitszertifizierung, und kein unabhängiges Audit ist abgeschlossen.
+Das Programm hat begonnen: Ein Penetrationstest wird vorbereitet, ebenso ISO/IEC 27001.</p></div>
+<p>Für die EU und Österreich prüfen wir als Nächstes: DSGVO einschließlich Übermittlungsgarantien, die Anforderungen,
+die Kunden nach dem NISG 2026 an Lieferanten weitergeben, und die Einordnung nach dem EU AI Act. Erst die Bewertung,
+dann lokale Rechtsberatung. Rahmenwerke sind Ziele der Prüfung, keine Konformitätsaussagen.</p>
+<p>Unser Ziel ist, Ihnen genug Belege zu geben, um uns zu einer vollständigen technischen und rechtlichen Due Diligence einzuladen.
+Details im <a href="/trust/">Trust Center</a> (Englisch).</p></section><section id="kontakt"><h2>6. Kontakt</h2>
+<p>Unternehmen: <a href="/#h-contact">Anfrageformular</a> · Behörden und öffentlicher Sektor: <a href="/#gov">Formular für Behörden</a>
+· Unterlagen und Fragebögen: <a href="mailto:procurement@wisedata.sg">procurement@wisedata.sg</a>.
+Unsere Arbeitssprache ist Englisch.</p>
+<p>Wise Data Pte. Ltd., UEN 202317584K, 883 North Bridge Road, #17-05, Southbank, Singapur 198785.
+<a href="/legal/">Impressum und rechtliche Hinweise</a> (Englisch).</p></section>
+</div></main>
+<footer><div class="wrap">
+  <div class="ft">
+    <div><b class="ft-n">Wise Data Pte. Ltd.</b><address>UEN 202317584K<br>883 North Bridge Road, #17-05, Southbank, Singapore 198785</address></div>
+    <nav aria-label="Legal"><a href="/privacy/">Privacy Policy</a><a href="/terms/">Terms of Use</a><a href="/cookies/">Cookie Policy</a><a href="/legal/">Legal Notice</a><a href="/terms-of-service/">Terms of Service</a><a href="/refunds/">Refund Policy</a><a href="/contact/">Contact</a><a href="/about/">About</a><a href="/trust/">Trust Center</a><a href="/government/">Government</a><a href="/security/">Security</a><a href="/subprocessors/">Subprocessors</a><a href="/dpa/">DPA</a></nav>
+    <div class="ft-ct"><a href="mailto:be@wisedata.sg">be@wisedata.sg</a><a href="tel:+6590214767">+65 9021 4767</a></div>
+  </div>
+  <div class="ft-copy">© 2026 Wise Data Pte. Ltd.</div>
+</div></footer>
+</body>
+</html>

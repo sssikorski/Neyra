@@ -185,8 +185,7 @@ def hero(crumbs, label, h1, lede, ctas, chip=None):
   <div class="hx-bg" aria-hidden="true"><div class="hx-aur a1"></div><div class="hx-aur a2"></div><div class="hx-vign"></div></div>
   <div class="wrap">
     <nav class="crumb" aria-label="Breadcrumb">{cr}</nav>
-    <span class="kc-h" style="margin-top:34px">{e(label)}{ch}</span>
-    <h1>{e(h1)}</h1>
+    <h1><span class="kc-h" style="margin-top:34px;font-weight:500">{e(label)}<span class="sr">: </span>{ch}</span>{e(h1)}</h1>
     <p class="lede">{e(lede)}</p>
     <div class="hx-cta">{btns}</div>
   </div>

@@ -212,7 +212,7 @@
    "kind": "product",
    "label": "Wise Drive",
    "h1": "Files no server can read.",
-   "lede": "Contracts, statements and board papers are encrypted on the device that adds them. We store sealed blocks and never the key, so a breach of our storage exposes nothing readable.",
+   "lede": "Contracts, statements and board papers are encrypted on the device that adds them. Your node stores only sealed blocks and the key never leaves your devices, so a breach of storage exposes nothing readable.",
    "fig": "Cube in the hexagon · a block sealed inside a block",
    "points": [
     {

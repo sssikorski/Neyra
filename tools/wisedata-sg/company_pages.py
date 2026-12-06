@@ -21,7 +21,7 @@ terms_service = [
 <div class="tw"><table>
 <tr><th>Service</th><th>What it is</th><th>Status</th></tr>
 <tr><td>Wise Office</td><td>Software as a service: a private AI office with agents, encrypted Drive, Docs, Sign, Meet, Vault, Radar and related apps, used on your own devices and your company's node</td><td>Early access, paid plans available on request</td></tr>
-<tr><td>Ghostdrive Enterprise</td><td>Deployment, hardware sourcing and support for encrypted company storage and private AI on your own machines</td><td>Pilots under a written proposal</td></tr>
+<tr><td>Ghostdrive Enterprise</td><td>Deployment and support for encrypted company storage and private AI on machines the customer buys and owns</td><td>Pilots under a written proposal</td></tr>
 <tr><td>OnWise</td><td>A messenger for people, AI agents and companies</td><td>In development. Nothing is sold yet; the waitlist is free</td></tr>
 </table></div>
 <p>We do not sell physical goods through the website.</p>
@@ -121,8 +121,9 @@ contact = [
 <tr><td>Cancellation or a refund</td><td>Email <a href="mailto:{MAIL}">{MAIL}</a> with your invoice number. See the <a href="/refunds/">Refund and Cancellation Policy</a></td></tr>
 <tr><td>A Ghostdrive Enterprise pilot</td><td><a href="/ghostdrive/#gd-pilot">Book a pilot</a></td></tr>
 <tr><td>Early access to OnWise</td><td><a href="/onwise/#wee-beta">Join the waitlist</a></td></tr>
-<tr><td>Personal data and privacy requests</td><td>Our Data Protection Officer, at <a href="mailto:{MAIL}">{MAIL}</a>. See the <a href="/privacy/">Privacy Policy</a></td></tr>
-<tr><td>A security issue</td><td>Email <a href="mailto:{MAIL}">{MAIL}</a> with "Security" in the subject</td></tr>
+<tr><td>Personal data and privacy requests</td><td>Our Data Protection Officer, at <a href="mailto:privacy@wisedata.sg">privacy@wisedata.sg</a>. See the <a href="/privacy/">Privacy Policy</a></td></tr>
+<tr><td>A security issue</td><td>Email <a href="mailto:security@wisedata.sg">security@wisedata.sg</a>. See our <a href="/security/">disclosure policy</a></td></tr>
+<tr><td>Procurement, security questionnaires and documents under NDA</td><td><a href="mailto:procurement@wisedata.sg">procurement@wisedata.sg</a>. Start with the <a href="/trust/">Trust Center</a></td></tr>
 </table></div>"""),
 ]
 
@@ -140,7 +141,7 @@ about = [
 </table></div>"""),
 
  ('money', 'How we earn', """
-<p>We earn from subscriptions to Wise Office, from deployment, hardware and support fees for Ghostdrive Enterprise, and, once it launches, from OnWise plans. Prices for Wise Office are published on our <a href="/office/pricing/">pricing page</a>; other services are quoted in a written proposal.</p>"""),
+<p>We earn from subscriptions to Wise Office, from deployment and support fees for Ghostdrive Enterprise (the customer buys and owns the hardware), and, once it launches, from OnWise plans. Prices for Wise Office are published on our <a href="/office/pricing/">pricing page</a>; other services are quoted in a written proposal.</p>"""),
 
  ('policies', 'Policies', """
 <ul>

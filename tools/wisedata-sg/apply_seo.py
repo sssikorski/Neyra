@@ -1,6 +1,7 @@
 """SEO layer for wisedata.sg: unique title, description, canonical, Open Graph, Twitter card and JSON-LD per indexable page.
 Safe to run again. Run last, after apply_currency.py. Source of truth for the keyword-to-URL map: compliance/seo-keyword-map.md"""
-import glob, json, os, re
+import glob, json, os, re, sys
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 HERE = os.path.dirname(os.path.abspath(__file__))
 OUT = os.environ.get('WD_OUT', os.path.join(HERE, '..', '..', 'wisedata-sg'))
 BASE = 'https://wisedata.sg'
@@ -15,7 +16,7 @@ M = {
  '/office/terminal/': ('Wise Terminal | Ask your company files in plain language',
        'One private command line for your office: ask questions across your own files, set tasks and reminders, answered by the model you choose.'),
  '/office/drive/': ('Wise Drive | Client-side encrypted file storage for teams',
-       'Contracts, statements and board papers are encrypted on the device that adds them. Wise Data stores sealed blocks, never the key.'),
+       'Contracts, statements and board papers are encrypted on the device that adds them. Your node stores sealed blocks; the key never leaves your devices.'),
  '/office/docs/': ('Wise Docs | Edit Word, Excel and PDF with true redaction',
        'Open .docx and .xlsx files and edit them in place with version history, mark up PDFs and redact them. Every page is sealed on your device.'),
  '/office/sign/': ('Wise Sign | Electronic signature records with a verifiable trail',
@@ -43,15 +44,28 @@ M = {
  '/about/': ('About Wise Data | Singapore company building private AI infrastructure',
        'Wise Data Pte. Ltd. builds private AI and cryptographic infrastructure that organisations set up on hardware they own. Company details and contacts.'),
  '/contact/': ('Contact Wise Data | Business and government enquiries',
-       'Request an enterprise architecture briefing, or government technical and legal documentation. Singapore office, email and phone.'),
+       'Request an enterprise architecture briefing, or government technical and legal documentation. Singapore office, email and phone.'), '/trust/': ('Trust Center | Wise Data architecture, cryptography and assurance status',
+       'Where Wise Data components run, what each can read, the cryptography and key handling, AI agent controls, known limits and the status of independent assurance.'),
+ '/government/': ('Government and public sector | Private AI on infrastructure the institution owns',
+       'Device-side encryption and private AI for public institutions, designed for the post-quantum transition. Use cases, due-diligence documents and assessments by jurisdiction.'),
+ '/security/': ('Security and vulnerability disclosure | Wise Data',
+       'Report a security vulnerability to Wise Data: what to include, response times, good-faith research and scope.'),
+ '/subprocessors/': ('Subprocessors | Wise Data',
+       'The third parties that may process personal data on behalf of Wise Data, with purpose, data and location.'),
+ '/dpa/': ('Data Processing Agreement | Wise Data',
+       'What the Wise Data Processing Agreement covers under Singapore’s PDPA and the EU GDPR, and how to request the full template.'),
 }
+import i18n_pages as _ip
+for _c, _L in _ip.LANGS.items():
+    M['/%s/' % _c] = (_L['seo_title'], _L['desc'])
+HREFLANG = {'/': 'en', **{'/%s/' % c: L['hreflang'] for c, L in _ip.LANGS.items()}}
 FOR = {'law-firms':('law firms','privilege, matter files and clause review'),'healthcare':('healthcare clinics','records, scheduling and billing admin'),
  'finance':('finance and family offices','reconciliations, mandates and approvals'),'accounting':('accounting firms','client workbooks and year-end checks'),
  'consulting':('consulting and agencies','research, decks and client files'),'agriculture':('agriculture and agribusiness','contracts, compliance records and field reports'),
  'executives':('founders and executives','board papers, briefs and follow-ups')}
 for k,(n,w) in FOR.items():
     M['/office/for/%s/'%k] = ('Private AI for %s | Wise Office'%n,'Agents prepare %s from files kept encrypted on your own devices. A person approves what matters.'%w)
-CRUMB = {'office':'Wise Office','agents':'Wise Agents','terminal':'Wise Terminal','drive':'Wise Drive','docs':'Wise Docs','sign':'Wise Sign','meet':'Wise Meet','vault':'Wise Vault','radar':'Wise Radar','city':'Wise City','data':'Data handling','security':'Security','enterprise':'Enterprise','pricing':'Pricing','for':'Solutions','ghostdrive':'Ghostdrive Enterprise','onwise':'OnWise','about':'About','contact':'Contact'}
+CRUMB = {'office':'Wise Office','agents':'Wise Agents','terminal':'Wise Terminal','drive':'Wise Drive','docs':'Wise Docs','sign':'Wise Sign','meet':'Wise Meet','vault':'Wise Vault','radar':'Wise Radar','city':'Wise City','data':'Data handling','security':'Security','enterprise':'Enterprise','pricing':'Pricing','for':'Solutions','ghostdrive':'Ghostdrive Enterprise','onwise':'OnWise','about':'About','contact':'Contact','trust':'Trust Center','government':'Government','security':'Security','subprocessors':'Subprocessors','dpa':'DPA'}
 APPS = {'/office/agents/':'Wise Agents','/office/terminal/':'Wise Terminal','/office/drive/':'Wise Drive','/office/docs/':'Wise Docs','/office/sign/':'Wise Sign','/office/meet/':'Wise Meet','/office/vault/':'Wise Vault','/office/radar/':'Wise Radar','/office/city/':'Wise City','/office/':'Wise Office','/ghostdrive/':'Ghostdrive Enterprise','/onwise/':'OnWise'}
 esc = lambda t: t.replace('&','&amp;').replace('"','&quot;')
 def put(s, pat, new):
@@ -88,12 +102,18 @@ for f in glob.glob(os.path.join(OUT, '**', 'index.html'), recursive=True):
     for prop, val in (('og:title', t), ('og:description', d), ('og:url', url)):
         s = put(s, r'<meta property="%s" content="[^"]*">' % prop, '<meta property="%s" content="%s">' % (prop, esc(val)))
     s = put(s, r'<meta property="og:type" content="[^"]*">', '<meta property="og:type" content="website">')
-    s = put(s, r'<meta property="og:image" content="[^"]*">', '<meta property="og:image" content="%s/logo.png">' % BASE)
+    s = re.sub(r'\n?<meta property="og:image:(?:width|height|alt)" content="[^"]*">', '', s)
+    s = put(s, r'<meta property="og:image" content="[^"]*">', '<meta property="og:image" content="%s/assets/og.png">\n<meta property="og:image:width" content="1200">\n<meta property="og:image:height" content="630">\n<meta property="og:image:alt" content="Wise Data: private AI and cryptographic infrastructure for the post-quantum era">' % BASE)
     s = put(s, r'<meta property="og:site_name" content="[^"]*">', '<meta property="og:site_name" content="Wise Data">')
-    s = put(s, r'<meta name="twitter:card" content="[^"]*">', '<meta name="twitter:card" content="summary">')
+    s = put(s, r'<meta name="twitter:card" content="[^"]*">', '<meta name="twitter:card" content="summary_large_image">')
     s = put(s, r'<meta name="twitter:title" content="[^"]*">', '<meta name="twitter:title" content="%s">' % esc(t))
     s = put(s, r'<meta name="twitter:description" content="[^"]*">', '<meta name="twitter:description" content="%s">' % esc(d))
     s = put(s, r'<script type="application/ld\+json" id="wd-ld">.*?</script>', ld(path))
+    s = re.sub(r'\n?<link rel="alternate" hreflang="[^"]*" href="[^"]*">', '', s)
+    if path in HREFLANG:
+        alts = ''.join('\n<link rel="alternate" hreflang="%s" href="%s%s">' % (h, BASE, p) for p, h in HREFLANG.items())
+        alts += '\n<link rel="alternate" hreflang="x-default" href="%s/">' % BASE
+        s = s.replace('<link rel="canonical" href="%s">' % url, '<link rel="canonical" href="%s">' % url + alts, 1)
     if s != o:
         open(f, 'w', encoding='utf8').write(s); n += 1
 print('seo: metadata on', n, 'pages')
