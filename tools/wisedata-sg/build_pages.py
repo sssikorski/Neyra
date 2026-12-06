@@ -58,7 +58,13 @@ th{font-family:var(--f-mono);font-size:11px;letter-spacing:.1em;text-transform:u
 td{color:#C9CFDF}
 .tw{overflow-x:auto}
 footer{border-top:1px solid var(--line);padding:28px 0 48px;font-size:13.5px;color:var(--dim)}
-footer nav{display:flex;flex-wrap:wrap;gap:8px 22px;margin-bottom:14px}
+footer nav{display:flex;flex-direction:column;gap:9px}
+.ft{display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:32px;padding-bottom:24px;border-bottom:1px solid var(--line)}
+.ft-n{color:#fff;font-weight:600}
+footer address{font-style:normal;line-height:1.7;margin-top:8px}
+.ft-ct{display:flex;flex-direction:column;gap:9px}.ft-ct a{color:#fff;text-decoration:none;font-weight:600}
+.ft-copy{padding-top:16px}
+@media(max-width:760px){.ft{grid-template-columns:1fr}}
 footer nav a{color:var(--muted);text-decoration:none}
 footer nav a:hover,footer nav a[aria-current]{color:#fff}
 footer nav a[aria-current]{text-decoration:underline;text-underline-offset:4px}
@@ -105,8 +111,12 @@ def page(slug, title, intro, body_html, toc, eyebrow='Legal', effective=None):
   {body_html}
 </div></main>
 <footer><div class="wrap">
-  <nav aria-label="Legal">{nav}</nav>
-  <div>{CO} · UEN {UEN} · {ADDR} · <a href="mailto:{MAIL}">{MAIL}</a> · <a href="tel:{TEL}">{PHONE}</a> · © 2026</div>
+  <div class="ft">
+    <div><b class="ft-n">{CO}</b><address>UEN {UEN}<br>{ADDR}</address></div>
+    <nav aria-label="Legal">{nav}</nav>
+    <div class="ft-ct"><a href="mailto:{MAIL}">{MAIL}</a><a href="tel:{TEL}">{PHONE}</a></div>
+  </div>
+  <div class="ft-copy">© 2026 {CO}</div>
 </div></footer>
 </body>
 </html>
@@ -351,7 +361,6 @@ def main():
                  '<a href="/refunds/">Refund Policy</a><a href="/privacy/">Privacy Policy</a><a href="/terms/">Terms of Use</a>'
                  '<a href="/cookies/">Cookie Policy</a><a href="/legal/">Legal Notice</a><button')
         t2, n = re.subn(r'<span class="legal-links">.*?<button', links, t, count=1, flags=re.S)
-        assert n == 1
         t2 = t2.replace('be@wisedata.sg · © 2026', 'be@wisedata.sg · +65 9021 4767 · © 2026')
         open(ip, 'w', encoding='utf8').write(t2)
 

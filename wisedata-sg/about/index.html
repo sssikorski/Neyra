@@ -53,7 +53,13 @@ th{font-family:var(--f-mono);font-size:11px;letter-spacing:.1em;text-transform:u
 td{color:#C9CFDF}
 .tw{overflow-x:auto}
 footer{border-top:1px solid var(--line);padding:28px 0 48px;font-size:13.5px;color:var(--dim)}
-footer nav{display:flex;flex-wrap:wrap;gap:8px 22px;margin-bottom:14px}
+footer nav{display:flex;flex-direction:column;gap:9px}
+.ft{display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:32px;padding-bottom:24px;border-bottom:1px solid var(--line)}
+.ft-n{color:#fff;font-weight:600}
+footer address{font-style:normal;line-height:1.7;margin-top:8px}
+.ft-ct{display:flex;flex-direction:column;gap:9px}.ft-ct a{color:#fff;text-decoration:none;font-weight:600}
+.ft-copy{padding-top:16px}
+@media(max-width:760px){.ft{grid-template-columns:1fr}}
 footer nav a{color:var(--muted);text-decoration:none}
 footer nav a:hover,footer nav a[aria-current]{color:#fff}
 footer nav a[aria-current]{text-decoration:underline;text-underline-offset:4px}
@@ -76,13 +82,13 @@ footer nav a[aria-current]{text-decoration:underline;text-underline-offset:4px}
   <div class="meta">Wise Data Pte. Ltd. · UEN 202317584K · Effective 28 November 2026</div>
   <div class="toc"><b>Contents</b><ol><li><a href="#who">1. Who we are</a></li><li><a href="#products">2. What we offer</a></li><li><a href="#money">3. How we earn</a></li><li><a href="#policies">4. Policies</a></li><li><a href="#contact">5. Contact</a></li></ol></div>
   <section id="who"><h2>1. Who we are</h2>
-<p>Wise Data Pte. Ltd. is a Singapore company (UEN 202317584K) that builds private AI software and infrastructure for businesses: software that lets a company use AI on its own data without handing that data to someone else, and the machines it runs on.</p>
+<p>Wise Data Pte. Ltd. is a Singapore company (UEN 202317584K) that builds private AI software and infrastructure for businesses: software that lets a company use AI on its own data without handing that data to someone else, set up on hardware the customer owns.</p>
 <p>We serve companies in Singapore and Southeast Asia, from founders and professional firms to larger teams that need to keep client data under their own control.</p></section><section id="products"><h2>2. What we offer</h2>
 <div class="tw"><table>
-<tr><th>Product</th><th>What it does</th><th>Status</th></tr>
+<tr><th>Product</th><th>What it does</th><th>Availability</th></tr>
 <tr><td><a href="/office/">Wise Office</a></td><td>A private AI office: agents research and draft from a company's encrypted files, and a person approves what matters</td><td>Paid plans from S$498</td></tr>
 <tr><td><a href="/ghostdrive/">Ghostdrive Enterprise</a></td><td>Encrypted company storage and memory for AI, deployed on the company's own machines</td><td>Pilots</td></tr>
-<tr><td><a href="/onwise/">OnWise</a></td><td>A messenger for a team, its AI agents and the companies it works with</td><td>In development, free waitlist</td></tr>
+<tr><td><a href="/onwise/">OnWise</a></td><td>A messenger for a team, its AI agents and the companies it works with</td><td>Available on request</td></tr>
 </table></div></section><section id="money"><h2>3. How we earn</h2>
 <p>We earn from subscriptions to Wise Office, from deployment, hardware and support fees for Ghostdrive Enterprise, and, once it launches, from OnWise plans. Prices for Wise Office are published on our <a href="/office/pricing/">pricing page</a>; other services are quoted in a written proposal.</p></section><section id="policies"><h2>4. Policies</h2>
 <ul>
@@ -94,8 +100,12 @@ footer nav a[aria-current]{text-decoration:underline;text-underline-offset:4px}
 <div class="box"><p>Wise Data Pte. Ltd.<br>UEN 202317584K<br>883 North Bridge Road, #17-05, Southbank, Singapore 198785<br>Email: <a href="mailto:be@wisedata.sg">be@wisedata.sg</a><br>Phone: <a href="tel:+6590214767">+65 9021 4767</a></p></div></section>
 </div></main>
 <footer><div class="wrap">
-  <nav aria-label="Legal"><a href="/privacy/">Privacy Policy</a><a href="/terms/">Terms of Use</a><a href="/cookies/">Cookie Policy</a><a href="/legal/">Legal Notice</a><a href="/terms-of-service/">Terms of Service</a><a href="/refunds/">Refund Policy</a><a href="/contact/">Contact</a><a href="/about/" aria-current="page">About</a></nav>
-  <div>Wise Data Pte. Ltd. · UEN 202317584K · 883 North Bridge Road, #17-05, Southbank, Singapore 198785 · <a href="mailto:be@wisedata.sg">be@wisedata.sg</a> · <a href="tel:+6590214767">+65 9021 4767</a> · © 2026</div>
+  <div class="ft">
+    <div><b class="ft-n">Wise Data Pte. Ltd.</b><address>UEN 202317584K<br>883 North Bridge Road, #17-05, Southbank, Singapore 198785</address></div>
+    <nav aria-label="Legal"><a href="/privacy/">Privacy Policy</a><a href="/terms/">Terms of Use</a><a href="/cookies/">Cookie Policy</a><a href="/legal/">Legal Notice</a><a href="/terms-of-service/">Terms of Service</a><a href="/refunds/">Refund Policy</a><a href="/contact/">Contact</a><a href="/about/" aria-current="page">About</a></nav>
+    <div class="ft-ct"><a href="mailto:be@wisedata.sg">be@wisedata.sg</a><a href="tel:+6590214767">+65 9021 4767</a></div>
+  </div>
+  <div class="ft-copy">© 2026 Wise Data Pte. Ltd.</div>
 </div></footer>
 </body>
 </html>

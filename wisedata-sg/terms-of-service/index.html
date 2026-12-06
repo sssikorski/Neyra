@@ -53,7 +53,13 @@ th{font-family:var(--f-mono);font-size:11px;letter-spacing:.1em;text-transform:u
 td{color:#C9CFDF}
 .tw{overflow-x:auto}
 footer{border-top:1px solid var(--line);padding:28px 0 48px;font-size:13.5px;color:var(--dim)}
-footer nav{display:flex;flex-wrap:wrap;gap:8px 22px;margin-bottom:14px}
+footer nav{display:flex;flex-direction:column;gap:9px}
+.ft{display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:32px;padding-bottom:24px;border-bottom:1px solid var(--line)}
+.ft-n{color:#fff;font-weight:600}
+footer address{font-style:normal;line-height:1.7;margin-top:8px}
+.ft-ct{display:flex;flex-direction:column;gap:9px}.ft-ct a{color:#fff;text-decoration:none;font-weight:600}
+.ft-copy{padding-top:16px}
+@media(max-width:760px){.ft{grid-template-columns:1fr}}
 footer nav a{color:var(--muted);text-decoration:none}
 footer nav a:hover,footer nav a[aria-current]{color:#fff}
 footer nav a[aria-current]{text-decoration:underline;text-underline-offset:4px}
@@ -74,10 +80,10 @@ footer nav a[aria-current]{text-decoration:underline;text-underline-offset:4px}
 <p>They cover <b>Wise Office</b> plans bought from us, online or by invoice. Other services, such as Ghostdrive Enterprise deployments, Enterprise plans and support, are supplied under a written proposal or order form; where an order form signed by both parties says something different, the order form applies.</p>
 <p>Use of the website itself is covered by our <a href="/terms/">Terms of Use</a>. How we handle personal data is covered by our <a href="/privacy/">Privacy Policy</a>.</p></section><section id="services"><h2>2. What we sell</h2>
 <div class="tw"><table>
-<tr><th>Service</th><th>What it is</th><th>Status</th></tr>
-<tr><td>Wise Office</td><td>Software as a service: a private AI office with agents, encrypted Drive, Docs, Sign, Meet, Vault, Radar and related apps, used on your own devices and your company's node</td><td>Early access, paid plans available on request</td></tr>
+<tr><th>Service</th><th>What it is</th><th>Availability</th></tr>
+<tr><td>Wise Office</td><td>Software as a service: a private AI office with agents, encrypted Drive, Docs, Sign, Meet, Vault, Radar and related apps, used on your own devices and your company's node</td><td>Paid plans available on request</td></tr>
 <tr><td>Ghostdrive Enterprise</td><td>Deployment, hardware sourcing and support for encrypted company storage and private AI on your own machines</td><td>Pilots under a written proposal</td></tr>
-<tr><td>OnWise</td><td>A messenger for people, AI agents and companies</td><td>In development. Nothing is sold yet; the waitlist is free</td></tr>
+<tr><td>OnWise</td><td>A messenger for people, AI agents and companies</td><td>Available on request</td></tr>
 </table></div>
 <p>We do not sell physical goods through the website.</p>
 <p>Wise Data sells software and services only. We do not hold money for customers, take deposits or transfer money on anyone's behalf.</p></section><section id="prices"><h2>3. Plans and prices</h2>
@@ -90,7 +96,7 @@ footer nav a[aria-current]{text-decoration:underline;text-underline-offset:4px}
 </table></div>
 <p>Prices are in Singapore dollars (SGD), at US$1 = S$1.35 where a US dollar amount is shown. Taxes, including Singapore Goods and Services Tax where it applies, are added where the law requires them and shown on the invoice. Current prices are published on <a href="/office/pricing/">wisedata.sg/office/pricing</a>; a change in price applies only from your next billing period, and we tell you at least 30 days before.</p>
 <p>AI model costs are not included when you use your own API key with another provider: that provider bills you directly under its own terms.</p></section><section id="payment"><h2>4. Payment</h2>
-<p>You can pay by card through our payment processor, or by bank transfer against our invoice. Card payments are handled by the processor; we do not see or store your full card number. In early access, plans start on request and are paid by invoice.</p>
+<p>You can pay by card through our payment processor, or by bank transfer against our invoice. Card payments are handled by the processor; we do not see or store your full card number. Plans start on request and are paid by invoice.</p>
 <p>Invoices are due within 14 days unless the invoice or order form says otherwise. If a payment is late, we may pause paid features after giving you notice; your encrypted data stays on your own devices and node.</p></section><section id="delivery"><h2>5. How the service is delivered</h2>
 <p>Wise Office is a digital service. Nothing is shipped. After we receive payment, we activate your plan, usually within 2 business days, and email you the steps to sign in and, for Membership Plus, to start your company's node with your IT team.</p>
 <p>The service runs on your devices, on your company's node and through our relay. Files are encrypted on your devices and we never hold the keys: if you lose your 24 recovery words and every signed-in device, no one, including us, can open your vault. Keeping your recovery words safe, and keeping a second copy of anything you cannot lose, is your responsibility.</p></section><section id="renewal"><h2>6. Renewal and cancellation</h2>
@@ -102,15 +108,19 @@ footer nav a[aria-current]{text-decoration:underline;text-underline-offset:4px}
 <p>Refunds are covered by our <a href="/refunds/">Refund and Cancellation Policy</a>.</p></section><section id="use"><h2>7. Your use of the service</h2>
 <p>You must use the service lawfully and must not use it to send spam, to break the law or others' rights, to attack or probe systems without permission, or to process data you have no right to process. You are responsible for the people you invite into your workspace and for the rules you set for your agents.</p>
 <p>Agents prepare work; a person approves what matters. Payments, sending to new recipients, signing in and deleting outside the vault always wait for a person. AI output can be wrong: review it before you rely on it, and do not use it as your only basis for legal, medical, financial or safety-critical decisions.</p></section><section id="availability"><h2>8. Availability and changes</h2>
-<p>Wise Office is in early access. We work to keep it available but do not commit to an uptime level unless an order form says so. We may improve or change features; if we remove a feature that is central to a plan you have paid for, you may cancel and receive a refund of the unused part of your current period.</p></section><section id="liability"><h2>9. Liability</h2>
+<p>We work to keep it available but do not commit to an uptime level unless an order form says so. We may improve or change features; if we remove a feature that is central to a plan you have paid for, you may cancel and receive a refund of the unused part of your current period.</p></section><section id="liability"><h2>9. Liability</h2>
 <p>To the fullest extent permitted by law, we are not liable for indirect or consequential loss, or loss of profit, revenue or data, and our total liability in connection with the service in any 12 months is limited to the fees you paid us for it in those 12 months. Nothing in these Terms limits liability that cannot be limited under Singapore law, including for fraud, or for death or personal injury caused by negligence.</p></section><section id="ending"><h2>10. Suspension and ending</h2>
 <p>We may suspend or end the service if you seriously or repeatedly breach these Terms, or if the law requires it, after giving notice where we reasonably can. You may stop using the service at any time. When the service ends, your encrypted data stays on your devices and node; we keep invoices and billing records as the law requires.</p></section><section id="law"><h2>11. Governing law</h2>
 <p>These Terms are governed by the laws of Singapore, and the courts of Singapore have jurisdiction over any dispute. A person who is not a party to these Terms has no right under the Contracts (Rights of Third Parties) Act 2001 to enforce them.</p></section><section id="contact"><h2>12. Contact</h2>
 <div class="box"><p>Wise Data Pte. Ltd.<br>UEN 202317584K<br>883 North Bridge Road, #17-05, Southbank, Singapore 198785<br>Email: <a href="mailto:be@wisedata.sg">be@wisedata.sg</a><br>Phone: <a href="tel:+6590214767">+65 9021 4767</a></p></div></section>
 </div></main>
 <footer><div class="wrap">
-  <nav aria-label="Legal"><a href="/privacy/">Privacy Policy</a><a href="/terms/">Terms of Use</a><a href="/cookies/">Cookie Policy</a><a href="/legal/">Legal Notice</a><a href="/terms-of-service/" aria-current="page">Terms of Service</a><a href="/refunds/">Refund Policy</a><a href="/contact/">Contact</a><a href="/about/">About</a></nav>
-  <div>Wise Data Pte. Ltd. · UEN 202317584K · 883 North Bridge Road, #17-05, Southbank, Singapore 198785 · <a href="mailto:be@wisedata.sg">be@wisedata.sg</a> · <a href="tel:+6590214767">+65 9021 4767</a> · © 2026</div>
+  <div class="ft">
+    <div><b class="ft-n">Wise Data Pte. Ltd.</b><address>UEN 202317584K<br>883 North Bridge Road, #17-05, Southbank, Singapore 198785</address></div>
+    <nav aria-label="Legal"><a href="/privacy/">Privacy Policy</a><a href="/terms/">Terms of Use</a><a href="/cookies/">Cookie Policy</a><a href="/legal/">Legal Notice</a><a href="/terms-of-service/" aria-current="page">Terms of Service</a><a href="/refunds/">Refund Policy</a><a href="/contact/">Contact</a><a href="/about/">About</a></nav>
+    <div class="ft-ct"><a href="mailto:be@wisedata.sg">be@wisedata.sg</a><a href="tel:+6590214767">+65 9021 4767</a></div>
+  </div>
+  <div class="ft-copy">© 2026 Wise Data Pte. Ltd.</div>
 </div></footer>
 </body>
 </html>
