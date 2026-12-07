@@ -324,9 +324,16 @@ def switcher(h, code, rel, paths):
 
 # Translations run longer than English (German compounds especially): let long words wrap instead of widening the page
 L10N_CSS = ('<style id="l10n-css">h1,h2,h3,h4,p,li,b,em,span,a,label,button{overflow-wrap:break-word}p,li{hyphens:auto}'
-            '.hm-stat,.hm-stats>*{min-width:0}[class*="we-"]{min-width:0}.we-cc,.we-pass-h{max-width:100%}</style>')
+            '.hm-stat,.hm-stats>*{min-width:0}[class*="we-"]{min-width:0}.we-cc,.we-pass-h{max-width:100%}.we-pane-h{flex-wrap:wrap}.we-live{white-space:normal}.we-pane-h,.we-pane-h b{min-width:0;white-space:normal;overflow-wrap:anywhere}</style>')
 LONG_WORD_CSS = '<style id="l10n-long">.hm-big{font-size:clamp(32px,3.6vw,60px);hyphens:auto;overflow-wrap:anywhere}</style>'
 CJK = {'zh', 'ja', 'ko'}
+# The logo must never be squeezed: it keeps its size, and the nav buttons give way on narrow screens instead.
+NAV_CSS = ('<style id="l10n-nav">.brand{flex:0 0 auto}.logo{flex:0 0 auto;object-fit:contain}'
+           '@media (max-width:520px){.logo{height:21px}.nav-r{gap:5px}.nav-r .burger{height:38px;padding:0 9px 0 11px;gap:5px;font-size:12.5px}'
+           '.nav-r .btn{height:38px;padding:0 11px;font-size:12.5px;white-space:nowrap}.nav-r .lsw-b{height:38px;padding:0 9px}}'
+           '@media (max-width:420px){.nav-r .burger{font-size:12px;padding:0 7px 0 9px}'
+           '.nav-r .btn{font-size:12px;padding:0 8px}.nav-r .lsw-b{padding:0 7px}.nav-r{gap:3px}}'
+           '@media (max-width:370px){.nav-r .btn-primary{display:none}}</style>')
 KO_CSS = '<style id="l10n-ko">body{word-break:keep-all}</style>'
 
 # Hero headlines are revealed line by line inside clipped, non-wrapping lines. A longer translation must not be cut:
@@ -337,6 +344,10 @@ FIT_JS = ('<script id="l10n-fit">(function(){function fit(){document.querySelect
           'while(over()&&n++<40){fs*=.96;h.style.fontSize=fs+"px"}})}'
           'fit();if(document.fonts&&document.fonts.ready)document.fonts.ready.then(fit);'
           'var t;addEventListener("resize",function(){clearTimeout(t);t=setTimeout(fit,100)})})();</script>')
+
+NAV_JS = ('<script id="l10n-navfit">(function(){function f(){var n=document.querySelector(".nav-r"),c=n&&n.querySelector(".btn-primary");'
+          'if(!c)return;c.style.display="";if(innerWidth<=520&&n.getBoundingClientRect().right>document.documentElement.clientWidth-8)c.style.display="none"}'
+          'f();addEventListener("resize",f);if(document.fonts&&document.fonts.ready)document.fonts.ready.then(f)})();</script>')
 
 RTL_CSS = ('<style id="l10n-rtl">[dir=rtl] body{direction:rtl}[dir=rtl] svg,[dir=rtl] canvas,[dir=rtl] .iso,[dir=rtl] .flow'
            '{direction:ltr}</style>')
@@ -350,6 +361,8 @@ def build():
     # English pages: language switcher points at the same page in each language; hreflang for every language
     for rel, h in sources.items():
         nh = switcher(hreflang(h, rel), 'en', rel, paths) if rel != '/404.html' else switcher(h, 'en', rel, paths)
+        if 'id="l10n-nav"' not in nh:
+            nh = nh.replace('</head>', NAV_CSS + '\n</head>', 1).replace('</body>', NAV_JS + '\n</body>', 1)
         if nh != h:
             open(os.path.join(OUT, rel.lstrip('/'), 'index.html') if rel.endswith('/') else os.path.join(OUT, rel.lstrip('/')), 'w', encoding='utf8').write(nh)
     total_missing = {}
@@ -363,8 +376,9 @@ def build():
             if rel != '/404.html':
                 t = hreflang(t, rel)
             t = switcher(t, code, rel, paths)
-            css = L10N_CSS + ('' if code in CJK else LONG_WORD_CSS) + (RTL_CSS if code in ip.RTL else '') + (KO_CSS if code == 'ko' else '')
+            css = NAV_CSS + L10N_CSS + ('' if code in CJK else LONG_WORD_CSS) + (RTL_CSS if code in ip.RTL else '') + (KO_CSS if code == 'ko' else '')
             t = t.replace('</head>', css + '\n</head>', 1)
+            t = t.replace('</body>', NAV_JS + '\n</body>', 1)
             if 'class="hx-h"' in t:
                 t = t.replace('</body>', FIT_JS + '\n</body>', 1)
             dest = os.path.join(OUT, code, rel.lstrip('/'))
