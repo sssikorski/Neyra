@@ -1,5 +1,5 @@
 """Language switcher in the header of every page: a globe button, the last (rightmost) control, that opens the list of
-the ten languages. Added by build step, not by hand, so every page type gets the same control:
+every language version. Added by build step, not by hand, so every page type gets the same control:
 
   - pages with the main header (<div class="nav-r">: home, product views, Wise Office sub-pages): last child of nav-r;
   - pages with the legal-page header (<header class="top">: legal, trust, government, language pages, 404): right end of the bar.
@@ -16,15 +16,18 @@ import i18n_pages as ip  # noqa: E402
 HERE = os.path.dirname(os.path.abspath(__file__))
 OUT = os.environ.get('WD_OUT', os.path.join(HERE, '..', '..', 'wisedata-sg'))
 
-SHORT = {'en': 'EN', 'de': 'DE', 'id': 'ID', 'zh': 'ZH', 'ja': 'JA', 'ko': 'KO', 'fr': 'FR', 'es': 'ES', 'pt-br': 'PT',
-         'ar': 'AR', 'de-at': 'DE'}
+SHORT = {'en': 'EN', 'de': 'DE', 'de-at': 'AT', 'id': 'ID', 'zh': 'ZH', 'ja': 'JA', 'ko': 'KO', 'fr': 'FR', 'es': 'ES',
+         'pt-br': 'PT', 'uk': 'UA', 'ar': 'AR'}
 GLOBE = ('<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.7" '
          'stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.8 3 2.8 15 0 18M12 3c-2.8 3-2.8 15 0 18"/></svg>')
 
 CSS = """/* LSW-CSS */
 .lsw{position:relative;display:inline-flex;margin-inline-start:8px;flex:none}
-.lsw-b{display:inline-flex;align-items:center;justify-content:center;gap:6px;height:40px;min-width:40px;padding:0 10px;border-radius:999px;border:1px solid rgba(132,156,255,.32);background:rgba(10,14,25,.6);color:#EEF1FA;font:600 13px/1 "IBM Plex Sans",Arial,sans-serif;letter-spacing:.04em;cursor:pointer}
-.lsw-b:hover,.lsw-b[aria-expanded="true"]{border-color:#7B97FF;color:#fff}
+.lsw-b{display:inline-flex;align-items:center;justify-content:center;gap:6px;height:40px;min-width:40px;padding:0 10px;border-radius:999px;border:1px solid rgba(132,156,255,.32);background:rgba(10,14,25,.6);color:#EEF1FA;font:600 13px/1 "IBM Plex Sans",Arial,sans-serif;letter-spacing:.04em;cursor:pointer;-webkit-tap-highlight-color:transparent;transition:background .2s,border-color .2s,transform .12s}
+.lsw-b:hover{border-color:#7B97FF;color:#fff}
+.lsw-b:focus-visible{outline:2px solid #7B97FF;outline-offset:2px}
+.lsw-b:active{transform:scale(.96)}
+.lsw-b[aria-expanded="true"]{background:#2C55F0;border-color:#2C55F0;color:#fff}
 .lsw-b span{display:none}
 @media(min-width:720px){.lsw-b span{display:inline}.lsw-b{padding:0 14px}}
 .lsw-m{position:absolute;inset-inline-end:0;top:calc(100% + 10px);z-index:200;width:230px;max-height:min(70vh,480px);overflow:auto;background:#0A0E19;border:1px solid rgba(132,156,255,.32);border-radius:16px;padding:6px;box-shadow:0 18px 50px rgba(0,0,0,.55)}
@@ -61,6 +64,13 @@ def widget(code):
         dict((c, n) for _, n, _, c in items)[code], GLOBE, SHORT[code], links)
 
 
+def footer(code):
+    """The language list in the site footer, in the same order as the switcher."""
+    items = [('/', 'English', 'en', 'en')] + [('/%s/' % c, ip.LANGS[c]['native'], ip.LANGS[c]['html_lang'], c) for c in ip.ORDER]
+    return '<nav class="ft-lang" aria-label="Language">%s</nav>' % ''.join(
+        '<a href="%s" lang="%s"%s>%s</a>' % (h, hl, ' aria-current="true"' if c == code else '', n) for h, n, hl, c in items)
+
+
 def strip(t):
     t = re.sub(r'<div class="lsw" id="lsw">.*?</div></div>', '', t, flags=re.S)
     t = re.sub(r'<style id="lsw-css">.*?</style>\n?', '', t, flags=re.S)
@@ -69,6 +79,7 @@ def strip(t):
 
 def apply(t, code):
     t = strip(t)
+    t = re.sub(r'<nav class="ft-lang"[^>]*>.*?</nav>', lambda _: footer(code), t, flags=re.S)
     if '<div class="nav-r">' in t:
         # the main header: last child of nav-r
         i = t.index('<div class="nav-r">')

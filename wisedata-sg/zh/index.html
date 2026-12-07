@@ -18,6 +18,7 @@
 <link rel="alternate" hreflang="de-DE" href="https://wisedata.sg/de/">
 <link rel="alternate" hreflang="de-AT" href="https://wisedata.sg/de-at/">
 <link rel="alternate" hreflang="ar" href="https://wisedata.sg/ar/">
+<link rel="alternate" hreflang="uk-UA" href="https://wisedata.sg/uk/">
 <link rel="alternate" hreflang="x-default" href="https://wisedata.sg/">
 <link rel="icon" type="image/png" href="/favicon.png">
 <link rel="apple-touch-icon" href="/favicon.png">
@@ -82,8 +83,11 @@ footer nav a[aria-current]{text-decoration:underline;text-underline-offset:4px}
 <style id="lsw-css">
 /* LSW-CSS */
 .lsw{position:relative;display:inline-flex;margin-inline-start:8px;flex:none}
-.lsw-b{display:inline-flex;align-items:center;justify-content:center;gap:6px;height:40px;min-width:40px;padding:0 10px;border-radius:999px;border:1px solid rgba(132,156,255,.32);background:rgba(10,14,25,.6);color:#EEF1FA;font:600 13px/1 "IBM Plex Sans",Arial,sans-serif;letter-spacing:.04em;cursor:pointer}
-.lsw-b:hover,.lsw-b[aria-expanded="true"]{border-color:#7B97FF;color:#fff}
+.lsw-b{display:inline-flex;align-items:center;justify-content:center;gap:6px;height:40px;min-width:40px;padding:0 10px;border-radius:999px;border:1px solid rgba(132,156,255,.32);background:rgba(10,14,25,.6);color:#EEF1FA;font:600 13px/1 "IBM Plex Sans",Arial,sans-serif;letter-spacing:.04em;cursor:pointer;-webkit-tap-highlight-color:transparent;transition:background .2s,border-color .2s,transform .12s}
+.lsw-b:hover{border-color:#7B97FF;color:#fff}
+.lsw-b:focus-visible{outline:2px solid #7B97FF;outline-offset:2px}
+.lsw-b:active{transform:scale(.96)}
+.lsw-b[aria-expanded="true"]{background:#2C55F0;border-color:#2C55F0;color:#fff}
 .lsw-b span{display:none}
 @media(min-width:720px){.lsw-b span{display:inline}.lsw-b{padding:0 14px}}
 .lsw-m{position:absolute;inset-inline-end:0;top:calc(100% + 10px);z-index:200;width:230px;max-height:min(70vh,480px);overflow:auto;background:#0A0E19;border:1px solid rgba(132,156,255,.32);border-radius:16px;padding:6px;box-shadow:0 18px 50px rgba(0,0,0,.55)}
@@ -111,12 +115,12 @@ footer nav a[aria-current]{text-decoration:underline;text-underline-offset:4px}
 <header class="top"><div class="wrap">
   <a href="/" aria-label="Wise Data home"><img src="/logo.png" alt="Wise Data" width="158" height="28"></a>
   <a class="back" href="/">← wisedata.sg</a>
-<div class="lsw" id="lsw"><button type="button" class="lsw-b" aria-haspopup="true" aria-expanded="false" aria-controls="lswm" aria-label="Language: 简体中文"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.8 3 2.8 15 0 18M12 3c-2.8 3-2.8 15 0 18"/></svg><span>ZH</span></button><div class="lsw-m" id="lswm" hidden><a href="/" hreflang="en" lang="en">English</a><a href="/de/" hreflang="de-DE" lang="de-DE">Deutsch (Deutschland)</a><a href="/id/" hreflang="id-ID" lang="id-ID">Bahasa Indonesia</a><a href="/zh/" hreflang="zh-CN" lang="zh-CN" aria-current="true">简体中文</a><a href="/ja/" hreflang="ja" lang="ja">日本語</a><a href="/ko/" hreflang="ko" lang="ko">한국어</a><a href="/fr/" hreflang="fr-FR" lang="fr-FR">Français</a><a href="/es/" hreflang="es-ES" lang="es-ES">Español</a><a href="/pt-br/" hreflang="pt-BR" lang="pt-BR">Português (Brasil)</a><a href="/ar/" hreflang="ar" lang="ar">العربية</a><a href="/de-at/" hreflang="de-AT" lang="de-AT">Deutsch (Österreich)</a></div></div></div></header>
+<div class="lsw" id="lsw"><button type="button" class="lsw-b" aria-haspopup="true" aria-expanded="false" aria-controls="lswm" aria-label="Language: 简体中文"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.8 3 2.8 15 0 18M12 3c-2.8 3-2.8 15 0 18"/></svg><span>ZH</span></button><div class="lsw-m" id="lswm" hidden><a href="/" hreflang="en" lang="en">English</a><a href="/de/" hreflang="de-DE" lang="de-DE">Deutsch (Deutschland)</a><a href="/de-at/" hreflang="de-AT" lang="de-AT">Deutsch (Österreich)</a><a href="/id/" hreflang="id-ID" lang="id-ID">Bahasa Indonesia</a><a href="/zh/" hreflang="zh-CN" lang="zh-CN" aria-current="true">简体中文</a><a href="/ja/" hreflang="ja" lang="ja">日本語</a><a href="/ko/" hreflang="ko" lang="ko">한국어</a><a href="/fr/" hreflang="fr-FR" lang="fr-FR">Français</a><a href="/es/" hreflang="es-ES" lang="es-ES">Español</a><a href="/pt-br/" hreflang="pt-BR" lang="pt-BR">Português (Brasil)</a><a href="/uk/" hreflang="uk" lang="uk">Українська</a><a href="/ar/" hreflang="ar" lang="ar">العربية</a></div></div></div></header>
 <main><div class="wrap">
   <div class="eyebrow">Wise Data · 简体中文</div>
   <h1>安全的智能，由您掌控。</h1>
   <div class="meta">Wise Data Pte. Ltd. · 新加坡 · 中文概览。以英文版本为准。</div>
-  <nav class="langs" aria-label="Language"><a href="/" hreflang="en" lang="en">English</a><a href="/de/" hreflang="de-DE" lang="de-DE">Deutsch (Deutschland)</a><a href="/id/" hreflang="id-ID" lang="id-ID">Bahasa Indonesia</a><a href="/zh/" hreflang="zh-CN" lang="zh-CN" aria-current="true">简体中文</a><a href="/ja/" hreflang="ja" lang="ja">日本語</a><a href="/ko/" hreflang="ko" lang="ko">한국어</a><a href="/fr/" hreflang="fr-FR" lang="fr-FR">Français</a><a href="/es/" hreflang="es-ES" lang="es-ES">Español</a><a href="/pt-br/" hreflang="pt-BR" lang="pt-BR">Português (Brasil)</a><a href="/ar/" hreflang="ar" lang="ar">العربية</a><a href="/de-at/" hreflang="de-AT" lang="de-AT">Deutsch (Österreich)</a></nav>
+  <nav class="langs" aria-label="Language"><a href="/" hreflang="en" lang="en">English</a><a href="/de/" hreflang="de-DE" lang="de-DE">Deutsch (Deutschland)</a><a href="/de-at/" hreflang="de-AT" lang="de-AT">Deutsch (Österreich)</a><a href="/id/" hreflang="id-ID" lang="id-ID">Bahasa Indonesia</a><a href="/zh/" hreflang="zh-CN" lang="zh-CN" aria-current="true">简体中文</a><a href="/ja/" hreflang="ja" lang="ja">日本語</a><a href="/ko/" hreflang="ko" lang="ko">한국어</a><a href="/fr/" hreflang="fr-FR" lang="fr-FR">Français</a><a href="/es/" hreflang="es-ES" lang="es-ES">Español</a><a href="/pt-br/" hreflang="pt-BR" lang="pt-BR">Português (Brasil)</a><a href="/uk/" hreflang="uk" lang="uk">Українська</a><a href="/ar/" hreflang="ar" lang="ar">العربية</a></nav>
   <div class="toc"><b>目录</b><ol><li><a href="#about">1. 我们做什么</a></li><li><a href="#infra">2. 您的基础设施</a></li><li><a href="#crypto">3. 如实说明的密码技术</a></li><li><a href="#gov">4. 面向政府与公共部门</a></li><li><a href="#status">5. 认证与审计现状</a></li><li><a href="#contact">6. 联系我们</a></li></ol></div>
   <section id="about"><h2>1. 我们做什么</h2><p>Wise Data 为向后量子时代的过渡部署私有 AI 环境与密码基础。我们帮助组织保护敏感信息，在自己掌控的基础设施内运行 AI，并让关键系统为下一代密码安全做好准备。</p>
 <ul>

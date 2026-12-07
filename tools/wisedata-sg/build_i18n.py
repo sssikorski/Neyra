@@ -1,4 +1,4 @@
-"""Write the localised overview pages (/ko/, /zh/, /ja/, /es/, /fr/, /pt-br/, /id/, /de/, /de-at/) from i18n_pages.py,
+"""Write the localised overview pages (one per code in i18n_pages.ORDER) from i18n_pages.py,
 with a language switcher, and add them to the sitemap. hreflang links are set by apply_seo.py. Run after build_trust.py."""
 import os
 import build_pages as bp
