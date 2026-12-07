@@ -169,6 +169,7 @@
       <div class="hm-stat dc-rv"><span class="hm-big hm-word">02</span><p><b>حوكمة الذكاء.</b> ذكاء اصطناعي خاص، ووكلاء بصلاحيات وحدود محددة، وتنفيذ خاضع للرقابة، وموافقة بشرية على الإجراءات الحساسة المحددة.</p></div>
       <div class="hm-stat dc-rv"><span class="hm-big hm-word">03</span><p><b>إعداد التشفير.</b> حماية هجينة لما بعد الكم حيثما طُبِّقت، ومرونة تشفيرية، وجاهزية لانتقال قائم على المعايير.</p></div>
     </div>
+    <p class="lede" style="margin-top:36px;max-width:760px">الذكاء وحده لا يكفي. فهو يحتاج إلى معلومات محمية وصلاحيات محددة واتصالات آمنة، تُصمَّم كنظام واحد لا كمنتجات منفصلة. ينبغي للذكاء الاصطناعي أن يتمكن من العمل، ولكن دون سلطة غير محدودة.</p>
   </div>
 </section>
 
@@ -1134,5 +1135,6 @@ function set(o){b.setAttribute('aria-expanded',String(o));m.hidden=!o;if(o){var 
 b.addEventListener('click',function(e){e.stopPropagation();set(m.hidden)});
 document.addEventListener('click',function(e){if(!m.hidden&&!w.contains(e.target))set(false)});
 document.addEventListener('keydown',function(e){if(e.key==='Escape'&&!m.hidden){set(false);b.focus()}});})();</script>
+<script id="l10n-fit">(function(){function fit(){document.querySelectorAll(".hx-h").forEach(function(h){h.style.fontSize="";var ls=h.querySelectorAll(".l"),fs=parseFloat(getComputedStyle(h).fontSize),n=0;function over(){for(var i=0;i<ls.length;i++){if(ls[i].scrollWidth>ls[i].clientWidth+1)return true}return false}while(over()&&n++<40){fs*=.96;h.style.fontSize=fs+"px"}})}fit();if(document.fonts&&document.fonts.ready)document.fonts.ready.then(fit);var t;addEventListener("resize",function(){clearTimeout(t);t=setTimeout(fit,100)})})();</script>
 </body>
 </html>

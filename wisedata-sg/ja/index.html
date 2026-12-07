@@ -169,6 +169,7 @@
       <div class="hm-stat dc-rv"><span class="hm-big hm-word">02</span><p><b>インテリジェンスを統制する。</b> プライベートAI、権限と境界を定めたエージェント、制御された実行、指定された機微な操作への人による承認。</p></div>
       <div class="hm-stat dc-rv"><span class="hm-big hm-word">03</span><p><b>暗号に備える。</b> 実装済みの範囲でのハイブリッドなポスト量子保護、暗号アジリティ、そして標準に基づく移行への準備。</p></div>
     </div>
+    <p class="lede" style="margin-top:36px;max-width:760px">インテリジェンスだけでは十分ではありません。保護された情報、明確な権限、安全な接続が必要であり、それらを別々の製品ではなく一つのシステムとして設計します。AIは行動できるべきですが、無制限の権限を持つべきではありません。</p>
   </div>
 </section>
 
@@ -1134,5 +1135,6 @@ function set(o){b.setAttribute('aria-expanded',String(o));m.hidden=!o;if(o){var 
 b.addEventListener('click',function(e){e.stopPropagation();set(m.hidden)});
 document.addEventListener('click',function(e){if(!m.hidden&&!w.contains(e.target))set(false)});
 document.addEventListener('keydown',function(e){if(e.key==='Escape'&&!m.hidden){set(false);b.focus()}});})();</script>
+<script id="l10n-fit">(function(){function fit(){document.querySelectorAll(".hx-h").forEach(function(h){h.style.fontSize="";var ls=h.querySelectorAll(".l"),fs=parseFloat(getComputedStyle(h).fontSize),n=0;function over(){for(var i=0;i<ls.length;i++){if(ls[i].scrollWidth>ls[i].clientWidth+1)return true}return false}while(over()&&n++<40){fs*=.96;h.style.fontSize=fs+"px"}})}fit();if(document.fonts&&document.fonts.ready)document.fonts.ready.then(fit);var t;addEventListener("resize",function(){clearTimeout(t);t=setTimeout(fit,100)})})();</script>
 </body>
 </html>

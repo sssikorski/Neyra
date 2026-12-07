@@ -169,6 +169,7 @@
       <div class="hm-stat dc-rv"><span class="hm-big hm-word">02</span><p><b>Контролювати інтелект.</b> Приватний ШІ, агенти з визначеними правами та межами, контрольоване виконання і затвердження людиною визначених чутливих дій.</p></div>
       <div class="hm-stat dc-rv"><span class="hm-big hm-word">03</span><p><b>Готувати криптографію.</b> Гібридний постквантовий захист там, де його реалізовано, криптографічна гнучкість і готовність до міграції на основі стандартів.</p></div>
     </div>
+    <p class="lede" style="margin-top:36px;max-width:760px">Самого інтелекту недостатньо. Йому потрібні захищена інформація, визначені дозволи та безпечні з’єднання, задумані як єдина система, а не окремі продукти. ШІ має вміти діяти, але ніколи з необмеженими повноваженнями.</p>
   </div>
 </section>
 
@@ -1134,5 +1135,6 @@ function set(o){b.setAttribute('aria-expanded',String(o));m.hidden=!o;if(o){var 
 b.addEventListener('click',function(e){e.stopPropagation();set(m.hidden)});
 document.addEventListener('click',function(e){if(!m.hidden&&!w.contains(e.target))set(false)});
 document.addEventListener('keydown',function(e){if(e.key==='Escape'&&!m.hidden){set(false);b.focus()}});})();</script>
+<script id="l10n-fit">(function(){function fit(){document.querySelectorAll(".hx-h").forEach(function(h){h.style.fontSize="";var ls=h.querySelectorAll(".l"),fs=parseFloat(getComputedStyle(h).fontSize),n=0;function over(){for(var i=0;i<ls.length;i++){if(ls[i].scrollWidth>ls[i].clientWidth+1)return true}return false}while(over()&&n++<40){fs*=.96;h.style.fontSize=fs+"px"}})}fit();if(document.fonts&&document.fonts.ready)document.fonts.ready.then(fit);var t;addEventListener("resize",function(){clearTimeout(t);t=setTimeout(fit,100)})})();</script>
 </body>
 </html>

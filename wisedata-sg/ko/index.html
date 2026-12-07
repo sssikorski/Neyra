@@ -169,6 +169,7 @@
       <div class="hm-stat dc-rv"><span class="hm-big hm-word">02</span><p><b>인텔리전스 통제.</b> 프라이빗 AI, 권한과 경계가 정해진 에이전트, 통제된 실행, 지정된 민감 작업에 대한 사람의 승인.</p></div>
       <div class="hm-stat dc-rv"><span class="hm-big hm-word">03</span><p><b>암호 체계 준비.</b> 구현된 범위의 하이브리드 포스트 퀀텀 보호, 암호 민첩성, 표준 기반 전환에 대한 준비.</p></div>
     </div>
+    <p class="lede" style="margin-top:36px;max-width:760px">인텔리전스만으로는 충분하지 않습니다. 보호된 정보, 명확한 권한, 안전한 연결이 필요하며, 이를 별개의 제품이 아닌 하나의 시스템으로 설계해야 합니다. AI는 행동할 수 있어야 하지만, 결코 무제한의 권한을 가져서는 안 됩니다.</p>
   </div>
 </section>
 
@@ -1134,5 +1135,6 @@ function set(o){b.setAttribute('aria-expanded',String(o));m.hidden=!o;if(o){var 
 b.addEventListener('click',function(e){e.stopPropagation();set(m.hidden)});
 document.addEventListener('click',function(e){if(!m.hidden&&!w.contains(e.target))set(false)});
 document.addEventListener('keydown',function(e){if(e.key==='Escape'&&!m.hidden){set(false);b.focus()}});})();</script>
+<script id="l10n-fit">(function(){function fit(){document.querySelectorAll(".hx-h").forEach(function(h){h.style.fontSize="";var ls=h.querySelectorAll(".l"),fs=parseFloat(getComputedStyle(h).fontSize),n=0;function over(){for(var i=0;i<ls.length;i++){if(ls[i].scrollWidth>ls[i].clientWidth+1)return true}return false}while(over()&&n++<40){fs*=.96;h.style.fontSize=fs+"px"}})}fit();if(document.fonts&&document.fonts.ready)document.fonts.ready.then(fit);var t;addEventListener("resize",function(){clearTimeout(t);t=setTimeout(fit,100)})})();</script>
 </body>
 </html>

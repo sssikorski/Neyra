@@ -324,6 +324,15 @@ L10N_CSS = ('<style id="l10n-css">h1,h2,h3,h4,p,li,b,em,span,a,label,button{over
 LONG_WORD_CSS = '<style id="l10n-long">.hm-big{font-size:clamp(32px,3.6vw,60px);hyphens:auto;overflow-wrap:anywhere}</style>'
 CJK = {'zh', 'ja', 'ko'}
 
+# Hero headlines are revealed line by line inside clipped, non-wrapping lines. A longer translation must not be cut:
+# shrink the headline font until every line fits its column (same look as English, only smaller when needed).
+FIT_JS = ('<script id="l10n-fit">(function(){function fit(){document.querySelectorAll(".hx-h").forEach(function(h){'
+          'h.style.fontSize="";var ls=h.querySelectorAll(".l"),fs=parseFloat(getComputedStyle(h).fontSize),n=0;'
+          'function over(){for(var i=0;i<ls.length;i++){if(ls[i].scrollWidth>ls[i].clientWidth+1)return true}return false}'
+          'while(over()&&n++<40){fs*=.96;h.style.fontSize=fs+"px"}})}'
+          'fit();if(document.fonts&&document.fonts.ready)document.fonts.ready.then(fit);'
+          'var t;addEventListener("resize",function(){clearTimeout(t);t=setTimeout(fit,100)})})();</script>')
+
 RTL_CSS = ('<style id="l10n-rtl">[dir=rtl] body{direction:rtl}[dir=rtl] svg,[dir=rtl] canvas,[dir=rtl] .iso,[dir=rtl] .flow'
            '{direction:ltr}</style>')
 
@@ -351,6 +360,8 @@ def build():
             t = switcher(t, code, rel, paths)
             css = L10N_CSS + ('' if code in CJK else LONG_WORD_CSS) + (RTL_CSS if code in ip.RTL else '')
             t = t.replace('</head>', css + '\n</head>', 1)
+            if 'class="hx-h"' in t:
+                t = t.replace('</body>', FIT_JS + '\n</body>', 1)
             dest = os.path.join(OUT, code, rel.lstrip('/'))
             if rel.endswith('/'):
                 dest = os.path.join(dest, 'index.html')

@@ -169,6 +169,7 @@
       <div class="hm-stat dc-rv"><span class="hm-big hm-word">02</span><p><b>管控智能。</b> 私有 AI、具有明确权限和边界的智能体、受控执行，以及对指定敏感操作的人工批准。</p></div>
       <div class="hm-stat dc-rv"><span class="hm-big hm-word">03</span><p><b>准备密码体系。</b> 在已实现的范围内提供混合后量子保护，具备密码敏捷性，并为基于标准的迁移做好准备。</p></div>
     </div>
+    <p class="lede" style="margin-top:36px;max-width:760px">仅有智能是不够的。它还需要受保护的信息、明确的权限和安全的连接，并作为一个整体系统来设计，而不是彼此分离的产品。AI 应当能够行动，但绝不拥有无限的权限。</p>
   </div>
 </section>
 
@@ -1134,5 +1135,6 @@ function set(o){b.setAttribute('aria-expanded',String(o));m.hidden=!o;if(o){var 
 b.addEventListener('click',function(e){e.stopPropagation();set(m.hidden)});
 document.addEventListener('click',function(e){if(!m.hidden&&!w.contains(e.target))set(false)});
 document.addEventListener('keydown',function(e){if(e.key==='Escape'&&!m.hidden){set(false);b.focus()}});})();</script>
+<script id="l10n-fit">(function(){function fit(){document.querySelectorAll(".hx-h").forEach(function(h){h.style.fontSize="";var ls=h.querySelectorAll(".l"),fs=parseFloat(getComputedStyle(h).fontSize),n=0;function over(){for(var i=0;i<ls.length;i++){if(ls[i].scrollWidth>ls[i].clientWidth+1)return true}return false}while(over()&&n++<40){fs*=.96;h.style.fontSize=fs+"px"}})}fit();if(document.fonts&&document.fonts.ready)document.fonts.ready.then(fit);var t;addEventListener("resize",function(){clearTimeout(t);t=setTimeout(fit,100)})})();</script>
 </body>
 </html>
