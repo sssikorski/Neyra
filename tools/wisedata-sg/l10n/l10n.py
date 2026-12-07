@@ -298,6 +298,10 @@ SHORT = {'en': 'EN', 'de': 'DE', 'de-at': 'AT', 'id': 'ID', 'zh': 'ZH', 'ja': 'J
          'pt-br': 'PT', 'uk': 'UA', 'ar': 'AR'}
 
 
+BY_LANG = {'en': 'en'}
+BY_LANG.update({ip.LANGS[c]['html_lang']: c for c in LANG_CODES})
+
+
 def switcher(h, code, rel, paths):
     """Point every language link at the same page in that language, and mark the current one."""
     target = rel if rel in paths else '/'
@@ -307,9 +311,9 @@ def switcher(h, code, rel, paths):
 
     def fix_links(block):
         def a(m):
-            c = m.group(2) if m.group(2) in LANG_CODES else 'en'
-            return '<a href="%s"%s%s>' % (url(c), m.group(3), ' aria-current="true"' if c == code else '')
-        return re.sub(r'<a href="(/|/([a-z-]+)/[^"]*)"((?: hreflang="[^"]*")? lang="[^"]*")(?: aria-current="true")?>', a, block)
+            c = BY_LANG.get(m.group(3), 'en')
+            return '<a href="%s"%s%s>' % (url(c), m.group(2), ' aria-current="true"' if c == code else '')
+        return re.sub(r'<a href="([^"]*)"((?: hreflang="[^"]*")? lang="([^"]*)")(?: aria-current="true")?>', a, block)
     h = re.sub(r'<div class="lsw-m" id="lswm" hidden>.*?</div>', lambda m: fix_links(m.group(0)), h, flags=re.S)
     h = re.sub(r'<nav class="ft-lang"[^>]*>.*?</nav>', lambda m: fix_links(m.group(0)), h, flags=re.S)
     h = re.sub(r'(<button type="button" class="lsw-b"[^>]*aria-label=")[^"]*("[^>]*>.*?<span>)[^<]*(</span>)',
