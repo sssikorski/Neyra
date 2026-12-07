@@ -1,4 +1,5 @@
-html,body{margin:0}body{font-size:14px}img{max-width:100%}[hidden]{display:none!important}
+html,body{margin:0}body{font-size:14px}img{max-width:100%}[hidden]{display:none!important}.ft-lang{display:flex;flex-wrap:wrap;gap:6px 14px;width:100%;font-size:13px}.ft-lang a{color:var(--muted);text-decoration:none}.ft-lang a:hover,.ft-lang a[aria-current]{color:#fff}
+
 
 /* Layout concept: zoom out. Start with one phone call to one department, then pull back layer by layer: the messenger, the department agents, the network between companies, the machine underneath, the money. */
 :root{

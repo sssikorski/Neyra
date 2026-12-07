@@ -16,7 +16,7 @@ Steps, in order (each can be run alone while working on it):
     apply_currency.py         SGD prices with a USD toggle
     apply_customer_ready.py   removes draft and status wording
     build_trust.py            /trust/, /government/, /security/, /subprocessors/, /dpa/, /.well-known/security.txt (trust_pages.py)
-    build_i18n.py             /de/ and /id/ overview pages (i18n_pages.py)
+    build_i18n.py             /ko/ /zh/ /ja/ /es/ /fr/ /pt-br/ /id/ /de/ /de-at/ overview pages and language switcher (i18n_pages.py)
     apply_seo.py              titles, descriptions, canonical, Open Graph (assets/og.png), JSON-LD, hreflang
     split_views.py            keeps only each page's own view, moves CSS to assets/app.<hash>.css and logos to assets/img/
 

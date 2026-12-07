@@ -44,7 +44,7 @@ a:hover{color:#fff}
 .top a.back:hover{color:#fff}
 main{padding:56px 0 40px}
 .eyebrow{font-family:var(--f-mono);font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:var(--blue-hi)}
-h1{font-family:var(--f-display);font-size:clamp(34px,6vw,52px);line-height:1.06;letter-spacing:-.012em;margin:10px 0 14px;font-weight:600}
+h1{text-wrap:balance;font-family:var(--f-display);font-size:clamp(34px,6vw,52px);line-height:1.06;letter-spacing:-.012em;margin:10px 0 14px;font-weight:600}
 h2{font-family:var(--f-display);font-size:clamp(21px,3vw,26px);letter-spacing:-.01em;margin:44px 0 10px;font-weight:600;line-height:1.2}
 h3{font-family:var(--f-display);font-size:17px;margin:24px 0 6px;font-weight:600}
 p,li{color:#C9CFDF}
@@ -74,6 +74,7 @@ footer address{font-style:normal;line-height:1.7;margin-top:8px}
 @media(max-width:760px){.ft{grid-template-columns:1fr}}
 footer nav a{color:var(--muted);text-decoration:none}
 footer nav a:hover,footer nav a[aria-current]{color:#fff}
+.langs{display:flex;flex-wrap:wrap;gap:6px 16px;margin:0 0 26px;font-size:14px}.langs a{color:var(--muted);text-decoration:none}.langs a:hover,.langs a[aria-current]{color:#fff}.langs a[aria-current]{text-decoration:underline;text-underline-offset:4px}
 .flow{margin:22px 0}.flow svg{display:block;height:auto}.flow figcaption{color:var(--muted);font-size:14px;margin-top:10px}
 footer nav a[aria-current]{text-decoration:underline;text-underline-offset:4px}
 """

@@ -59,6 +59,7 @@ import i18n_pages as _ip
 for _c, _L in _ip.LANGS.items():
     M['/%s/' % _c] = (_L['seo_title'], _L['desc'])
 HREFLANG = {'/': 'en', **{'/%s/' % c: L['hreflang'] for c, L in _ip.LANGS.items()}}
+HTML_LANG = {'/%s/' % c: L['native'] for c, L in _ip.LANGS.items()}
 FOR = {'law-firms':('law firms','privilege, matter files and clause review'),'healthcare':('healthcare clinics','records, scheduling and billing admin'),
  'finance':('finance and family offices','reconciliations, mandates and approvals'),'accounting':('accounting firms','client workbooks and year-end checks'),
  'consulting':('consulting and agencies','research, decks and client files'),'agriculture':('agriculture and agribusiness','contracts, compliance records and field reports'),
@@ -86,7 +87,7 @@ def ld(path):
         items, acc = [{'@type':'ListItem','position':1,'name':SITE,'item':BASE+'/'}], ''
         for i, p in enumerate(parts):
             acc += '/' + p
-            items.append({'@type':'ListItem','position':i+2,'name':CRUMB.get(p, p.replace('-',' ').title()),'item':BASE+acc+'/'})
+            items.append({'@type':'ListItem','position':i+2,'name':HTML_LANG.get('/%s/' % p) or CRUMB.get(p, p.replace('-',' ').title()),'item':BASE+acc+'/'})
         g.append({'@type':'BreadcrumbList','itemListElement':items})
     return '<script type="application/ld+json" id="wd-ld">%s</script>' % json.dumps({'@context':'https://schema.org','@graph':g}, ensure_ascii=False)
 n = 0
