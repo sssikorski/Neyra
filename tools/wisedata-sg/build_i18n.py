@@ -19,7 +19,7 @@ def switcher(current):
 def render(code, L):
     toc, body = bp.sections(L['sections'])
     t = bp.page(code, L['title'], L['desc'], body, toc, L['eyebrow'])
-    t = t.replace('<html lang="en">', '<html lang="%s">' % L['html_lang'], 1)
+    t = t.replace('<html lang="en">', '<html lang="%s"%s>' % (L['html_lang'], ' dir="rtl"' if code in ip.RTL else ''), 1)
     t = t.replace('<title>%s · Wise Data</title>' % L['title'], '<title>%s</title>' % L['seo_title'], 1)
     t = t.replace('<div class="toc"><b>Contents</b>', '<div class="toc"><b>%s</b>' % L['contents'], 1)
     start = t.index('<div class="meta">')
