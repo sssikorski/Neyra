@@ -4,7 +4,7 @@ set -euo pipefail
 cd "$(dirname "$0")/../.."
 T=tools/wisedata-sg
 for s in build_pages.py office/apply_office.py onwise/apply_onwise.py apply_compliance.py build_views.py \
-         build_office.py apply_currency.py apply_customer_ready.py build_trust.py build_i18n.py apply_seo.py split_views.py; do
+         build_office.py apply_currency.py apply_customer_ready.py build_trust.py build_i18n.py apply_langswitch.py apply_seo.py split_views.py; do
   [ -f "$T/$s" ] || continue
   echo "== $s"; python3 "$T/$s"
 done

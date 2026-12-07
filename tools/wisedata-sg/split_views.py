@@ -52,11 +52,25 @@ def fragment_rules(css):
         i = end
 
 
+LG_VAR = re.compile(r'(--lg-[\w]+):url\(data:image/(png|jpeg|webp);base64,([A-Za-z0-9+/=]+)\)')
+
+
+def externalize_logos(css):
+    """The --lg-* logo variables become files (/assets/img/lg-<name>.png): cached, and usable from SVG <image>."""
+    def repl(m):
+        name, ext = m.group(1)[2:], {'png': 'png', 'jpeg': 'jpg', 'webp': 'webp'}[m.group(2)]
+        path = os.path.join(OUT, 'assets', 'img', '%s.%s' % (name, ext))
+        os.makedirs(os.path.dirname(path), exist_ok=True)
+        open(path, 'wb').write(base64.b64decode(m.group(3)))
+        return '%s:url(/assets/img/%s.%s)' % (m.group(1), name, ext)
+    return LG_VAR.sub(repl, css)
+
+
 def split_css(text):
     """Return (page without <style> blocks, shared css, rules that must stay inline).
     Rules with url(#id) stay in the page: in an external file the id would resolve against the stylesheet."""
     blocks = re.findall(r'<style[^>]*>(.*?)</style>', text, re.S)
-    css = '\n'.join(blocks)
+    css = externalize_logos('\n'.join(blocks))
     spans = fragment_rules(css)
     inline = '\n'.join(css[a:b].strip() for a, b in spans)
     for a, b in reversed(spans):

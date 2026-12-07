@@ -1503,6 +1503,7 @@ body:not([data-view="gd"]) .v-gd{display:none!important}
 .iso .conn{stroke:rgba(123,151,255,.35);stroke-width:1.2;stroke-dasharray:3 5;animation:flow 1.2s linear infinite}
 .iso .slbl{font-family:var(--f-mono);font-size:11px;letter-spacing:.14em;fill:#6E7896;transition:fill .3s}
 .iso .slbl.on2{fill:#C9D6FF}
+.iso .slg{opacity:.7;transition:opacity .3s}.iso .slab.hl+.slg{opacity:1}
 .svc{margin-top:14px;display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
 .svc>div{border-top:1px solid var(--line-strong);padding-top:18px;display:grid;gap:6px}
 .svc b{font-family:var(--f-display);font-size:19px;font-weight:600}
@@ -2502,6 +2503,24 @@ body.sd-lock{overflow:hidden}
 .cur-tg+.wo-plans{margin-top:18px}
 .cur-tg+.wo-tw{margin-top:14px}
 .wo-plans .pp b .px,.px{font:inherit;color:inherit;letter-spacing:inherit}
+
+
+/* LSW-CSS */
+.lsw{position:relative;display:inline-flex;margin-inline-start:8px;flex:none}
+.lsw-b{display:inline-flex;align-items:center;justify-content:center;gap:6px;height:40px;min-width:40px;padding:0 10px;border-radius:999px;border:1px solid rgba(132,156,255,.32);background:rgba(10,14,25,.6);color:#EEF1FA;font:600 13px/1 "IBM Plex Sans",Arial,sans-serif;letter-spacing:.04em;cursor:pointer}
+.lsw-b:hover,.lsw-b[aria-expanded="true"]{border-color:#7B97FF;color:#fff}
+.lsw-b span{display:none}
+@media(min-width:720px){.lsw-b span{display:inline}.lsw-b{padding:0 14px}}
+.lsw-m{position:absolute;inset-inline-end:0;top:calc(100% + 10px);z-index:200;width:230px;max-height:min(70vh,480px);overflow:auto;background:#0A0E19;border:1px solid rgba(132,156,255,.32);border-radius:16px;padding:6px;box-shadow:0 18px 50px rgba(0,0,0,.55)}
+.lsw-m[hidden]{display:none}
+.lsw-m a{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px 12px;border-radius:10px;color:#C9CFDF;font:500 15px/1.2 "IBM Plex Sans",Arial,sans-serif;text-decoration:none}
+.lsw-m a:hover,.lsw-m a:focus-visible{background:rgba(44,85,240,.18);color:#fff;outline:none}
+.lsw-m a[aria-current="true"]{color:#fff;background:rgba(44,85,240,.28)}
+.lsw-m a[aria-current="true"]::after{content:"✓";color:#7B97FF}
+.top .lsw{margin-inline-start:14px}
+.top .wrap>.back{margin-inline-start:auto}
+.top .wrap{justify-content:flex-start!important}
+/* LSW-CSS-END */
 
 
 /* sub-pages */
