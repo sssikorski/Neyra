@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>Trust Center | Wise Data architecture, cryptography, assurance</title>
-<meta name="description" content="Where Wise Data components run, what each can read, the cryptography and key handling, AI agent controls, known limits and the status of independent assurance.">
+<title>Trust Center | Wise Data のアーキテクチャ、暗号、保証</title>
+<meta name="description" content="Wise Data の各コンポーネントがどこで動き、何を読み取れるか。暗号と鍵の扱い、AIエージェントの制御、既知の限界、第三者による保証の状況。">
 <meta name="theme-color" content="#05070D">
 <link rel="canonical" href="https://wisedata.sg/ja/trust/">
 <link rel="alternate" hreflang="en" href="https://wisedata.sg/trust/">
@@ -22,8 +22,8 @@
 <link rel="alternate" hreflang="x-default" href="https://wisedata.sg/trust/">
 <link rel="icon" type="image/png" href="/favicon.png">
 <link rel="apple-touch-icon" href="/favicon.png">
-<meta property="og:title" content="Trust Center | Wise Data architecture, cryptography, assurance">
-<meta property="og:description" content="Where Wise Data components run, what each can read, the cryptography and key handling, AI agent controls, known limits and the status of independent assurance.">
+<meta property="og:title" content="Trust Center | Wise Data のアーキテクチャ、暗号、保証">
+<meta property="og:description" content="Wise Data の各コンポーネントがどこで動き、何を読み取れるか。暗号と鍵の扱い、AIエージェントの制御、既知の限界、第三者による保証の状況。">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://wisedata.sg/ja/trust/">
 <link rel="preload" href="/fonts/inter-tight-1bf6b3.woff2" as="font" type="font/woff2" crossorigin>
@@ -107,10 +107,10 @@ footer nav a[aria-current]{text-decoration:underline;text-underline-offset:4px}
 <meta property="og:image:alt" content="Wise Data：ポスト量子時代のためのプライベートAIと暗号基盤">
 <meta property="og:site_name" content="Wise Data">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="Trust Center | Wise Data architecture, cryptography, assurance">
-<meta name="twitter:description" content="Where Wise Data components run, what each can read, the cryptography and key handling, AI agent controls, known limits and the status of independent assurance.">
+<meta name="twitter:title" content="Trust Center | Wise Data のアーキテクチャ、暗号、保証">
+<meta name="twitter:description" content="Wise Data の各コンポーネントがどこで動き、何を読み取れるか。暗号と鍵の扱い、AIエージェントの制御、既知の限界、第三者による保証の状況。">
 <script type="application/ld+json" id="wd-ld">{"@context": "https://schema.org", "@graph": [{"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Wise Data", "item": "https://wisedata.sg/"}, {"@type": "ListItem", "position": 2, "name": "Trust Center", "item": "https://wisedata.sg/trust/"}]}]}</script>
-<style id="l10n-css">h1,h2,h3,h4,p,li,b,em,span,a,label,button{overflow-wrap:break-word}p,li{hyphens:auto}.hm-stat,.hm-stats>*{min-width:0}</style>
+<style id="l10n-css">h1,h2,h3,h4,p,li,b,em,span,a,label,button{overflow-wrap:break-word}p,li{hyphens:auto}.hm-stat,.hm-stats>*{min-width:0}[class*="we-"]{min-width:0}.we-cc,.we-pass-h{max-width:100%}</style>
 </head>
 <body>
 <header class="top"><div class="wrap">
@@ -120,115 +120,106 @@ footer nav a[aria-current]{text-decoration:underline;text-underline-offset:4px}
 <main><div class="wrap">
   <div class="eyebrow">トラスト</div>
   <h1>Trust Center</h1>
-  <div class="meta">Wise Data Pte. Ltd. · UEN 202317584K · Effective 6 December 2026</div>
-  <div class="toc"><b>Contents</b><ol><li><a href="#status">1. Where we stand</a></li><li><a href="#architecture">2. Where things run</a></li><li><a href="#cryptography">3. Cryptography</a></li><li><a href="#keys">4. Keys and recovery</a></li><li><a href="#ai">5. AI agents and human control</a></li><li><a href="#limits">6. Known limits</a></li><li><a href="#contacts">7. Contact</a></li></ol></div>
-  <section id="status"><h2>1. Where we stand</h2><div class="box"><p><b>Assurance status, December 2026.</b> Wise Data holds no independent security certification,
-and no independent audit has been completed. The programme has started: a penetration test is being scoped and ISO/IEC 27001
-preparation is under way. This page describes what is implemented today, including its limits, so that your team can decide
-whether to take us into a full technical and legal due diligence.</p></div>
-<p>This Trust Center is the starting point for a security, privacy or procurement review. It links to the documents a
-reviewer usually asks for first, and says which ones are available now and which are still being written.</p>
+  <div class="meta">Wise Data Pte. Ltd. · UEN 202317584K · 2026年12月6日施行</div>
+  <div class="toc"><b>目次</b><ol><li><a href="#status">1. 現在の位置づけ</a></li><li><a href="#architecture">2. 稼働場所</a></li><li><a href="#cryptography">3. 暗号</a></li><li><a href="#keys">4. 鍵と復旧</a></li><li><a href="#ai">5. AIエージェントと人による制御</a></li><li><a href="#limits">6. 既知の限界</a></li><li><a href="#contacts">7. お問い合わせ</a></li></ol></div>
+  <section id="status"><h2>1. 現在の位置づけ</h2><div class="box"><p><b>保証の状況（2026年12月時点）。</b> Wise Data は、第三者によるセキュリティ認証を取得しておらず、第三者による監査も完了していません。取り組みは開始しており、ペネトレーションテストの範囲を検討中で、ISO/IEC 27001 の準備を進めています。本ページでは、現時点で実装されている内容を限界も含めて説明しますので、技術・法務の詳細なデューデリジェンスに進むかどうかをご判断いただけます。</p></div>
+<p>この Trust Center は、セキュリティ、プライバシー、調達のレビューの出発点です。レビュー担当者が最初に求めることの多い文書へのリンクを掲載し、現在提供できるものと作成中のものを示しています。</p>
 <div class="tw"><table>
-<tr><th>Document</th><th>Availability</th></tr>
-<tr><td>Architecture and data-flow description (this page)</td><td>Public</td></tr>
-<tr><td><a href="/ja/security/">Vulnerability disclosure policy</a> および <a href="/.well-known/security.txt">security.txt</a></td><td>Public</td></tr>
-<tr><td><a href="/ja/subprocessors/">Subprocessor list</a></td><td>Public</td></tr>
-<tr><td><a href="/dpa/">Data Processing Agreement</a>: summary of terms</td><td>Public. Full template on request</td></tr>
-<tr><td>Security overview with key management and metadata exposure, per deployment</td><td>Under NDA</td></tr>
-<tr><td>Completed security questionnaire (for example CAIQ or your own)</td><td>On request</td></tr>
-<tr><td>Penetration test summary</td><td>After the first independent test. Not available yet</td></tr>
-<tr><td>Certificates (ISO/IEC 27001 and others)</td><td>None held. See the <a href="/ja/#h-road">assurance roadmap</a></td></tr>
+<tr><th>文書</th><th>提供状況</th></tr>
+<tr><td>アーキテクチャとデータフローの説明（本ページ）</td><td>公開</td></tr>
+<tr><td><a href="/ja/security/">脆弱性開示ポリシー</a> および <a href="/.well-known/security.txt">security.txt</a></td><td>公開</td></tr>
+<tr><td><a href="/ja/subprocessors/">サブプロセッサー一覧</a></td><td>公開</td></tr>
+<tr><td><a href="/dpa/">データ処理契約（DPA）</a>：条件の概要</td><td>公開。完全なテンプレートはご要望に応じて提供</td></tr>
+<tr><td>導入ごとのセキュリティ概要（鍵管理とメタデータの露出を含む）</td><td>NDAに基づく</td></tr>
+<tr><td>記入済みのセキュリティ質問票（CAIQ、または貴社の様式など）</td><td>ご要望に応じて</td></tr>
+<tr><td>ペネトレーションテストの概要</td><td>最初の第三者テストの後。現時点では提供できません</td></tr>
+<tr><td>認証（ISO/IEC 27001 ほか）</td><td>取得していません。次をご覧ください： <a href="/ja/#h-road">保証ロードマップ</a></td></tr>
 </table></div>
-<p>Write to <a href="mailto:be@wisedata.sg">be@wisedata.sg</a> for documents under NDA or a due-diligence call.</p></section><section id="architecture"><h2>2. Where things run</h2>
-<p>Wise Data supplies software and sets it up. The hardware belongs to the customer: an Apple Mac mini for entry
-workloads, an NVIDIA DGX Spark for larger local models, or multi-node GPU servers. Wise Data does not host customer data,
-operate customer infrastructure or rent compute.</p>
+<p>ご連絡先： <a href="mailto:be@wisedata.sg">be@wisedata.sg</a> （NDAに基づく文書、またはデューデリジェンスのための面談）</p></section><section id="architecture"><h2>2. 稼働場所</h2>
+<p>Wise Data はソフトウェアを提供し、導入を行います。ハードウェアはお客様の所有です。入門的なワークロードには Apple Mac mini、より大きなローカルモデルには NVIDIA DGX Spark、または複数ノードのGPUサーバーを使用します。Wise Data はお客様のデータをホスティングせず、お客様のインフラを運用せず、計算資源も貸し出しません。</p>
 <figure class="flow" role="img" aria-labelledby="flow-cap">
 <svg viewBox="0 0 760 400" width="100%" xmlns="http://www.w3.org/2000/svg" font-family="IBM Plex Sans, Arial, sans-serif">
 <defs><marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#7B97FF"/></marker></defs>
 <rect x="10" y="10" width="470" height="380" rx="16" fill="#0A0E19" stroke="#2C55F0" stroke-dasharray="6 5"/>
-<text x="30" y="40" fill="#7B97FF" font-size="13" letter-spacing="1.5">INSIDE THE CUSTOMER’S BOUNDARY</text>
+<text x="30" y="40" fill="#7B97FF" font-size="13" letter-spacing="1.5">お客様の境界の内側</text>
 <rect x="30" y="64" width="190" height="112" rx="12" fill="#12205A" stroke="#7B97FF"/>
-<text x="46" y="92" fill="#fff" font-size="16" font-weight="600">User devices</text>
-<text x="46" y="116" fill="#C9CFDF" font-size="13">Keys generated here</text>
-<text x="46" y="136" fill="#C9CFDF" font-size="13">Sealed with AES-256-GCM</text>
-<text x="46" y="154" fill="#C9CFDF" font-size="13">before anything moves</text>
+<text x="46" y="92" fill="#fff" font-size="16" font-weight="600">ユーザー端末</text>
+<text x="46" y="116" fill="#C9CFDF" font-size="13">鍵はここで生成</text>
+<text x="46" y="136" fill="#C9CFDF" font-size="13">AES-256-GCM で封印</text>
+<text x="46" y="154" fill="#C9CFDF" font-size="13">何かが移動する前に</text>
 <rect x="270" y="64" width="190" height="112" rx="12" fill="#12205A" stroke="#7B97FF"/>
-<text x="286" y="92" fill="#fff" font-size="16" font-weight="600">Customer node</text>
-<text x="286" y="116" fill="#C9CFDF" font-size="13">Hardware the customer</text>
-<text x="286" y="136" fill="#C9CFDF" font-size="13">owns and funds. Stores</text>
-<text x="286" y="154" fill="#C9CFDF" font-size="13">sealed blocks</text>
+<text x="286" y="92" fill="#fff" font-size="16" font-weight="600">お客様のノード</text>
+<text x="286" y="116" fill="#C9CFDF" font-size="13">お客様が所有し</text>
+<text x="286" y="136" fill="#C9CFDF" font-size="13">費用を負担するハードウェア。</text>
+<text x="286" y="154" fill="#C9CFDF" font-size="13">封印済みブロックを保存</text>
 <rect x="270" y="228" width="190" height="112" rx="12" fill="#12205A" stroke="#7B97FF"/>
-<text x="286" y="256" fill="#fff" font-size="16" font-weight="600">Local AI model</text>
-<text x="286" y="280" fill="#C9CFDF" font-size="13">Runs on the node. Reads</text>
-<text x="286" y="300" fill="#C9CFDF" font-size="13">content only for tasks</text>
-<text x="286" y="320" fill="#C9CFDF" font-size="13">a user or policy allows</text>
+<text x="286" y="256" fill="#fff" font-size="16" font-weight="600">ローカルAIモデル</text>
+<text x="286" y="280" fill="#C9CFDF" font-size="13">ノード上で稼働。</text>
+<text x="286" y="300" fill="#C9CFDF" font-size="13">ユーザーまたはポリシーが</text>
+<text x="286" y="320" fill="#C9CFDF" font-size="13">許可したタスクでのみ内容を読む</text>
 <rect x="30" y="228" width="190" height="112" rx="12" fill="#0A0E19" stroke="#5B6378"/>
-<text x="46" y="256" fill="#fff" font-size="16" font-weight="600">Approval</text>
-<text x="46" y="280" fill="#C9CFDF" font-size="13">Payments, new recipients,</text>
-<text x="46" y="300" fill="#C9CFDF" font-size="13">access changes, deletions</text>
-<text x="46" y="320" fill="#C9CFDF" font-size="13">wait for a person</text>
+<text x="46" y="256" fill="#fff" font-size="16" font-weight="600">承認</text>
+<text x="46" y="280" fill="#C9CFDF" font-size="13">支払い、新しい宛先、</text>
+<text x="46" y="300" fill="#C9CFDF" font-size="13">アクセス変更、削除は</text>
+<text x="46" y="320" fill="#C9CFDF" font-size="13">人の承認を待つ</text>
 <path d="M220 120H262" stroke="#7B97FF" stroke-width="2" marker-end="url(#ar)" marker-start="url(#ar)"/>
 <path d="M365 176V220" stroke="#7B97FF" stroke-width="2" marker-end="url(#ar)" marker-start="url(#ar)"/>
 <path d="M125 176V220" stroke="#5B6378" stroke-width="2" stroke-dasharray="4 4" marker-end="url(#ar)"/>
 <rect x="540" y="64" width="200" height="112" rx="12" fill="#0A0E19" stroke="#5B6378"/>
-<text x="556" y="92" fill="#fff" font-size="16" font-weight="600">Wise Data relay</text>
-<text x="556" y="116" fill="#C9CFDF" font-size="13">Discovery and sealed</text>
-<text x="556" y="136" fill="#C9CFDF" font-size="13">message forwarding. Sees</text>
-<text x="556" y="154" fill="#C9CFDF" font-size="13">metadata, not content</text>
+<text x="556" y="92" fill="#fff" font-size="16" font-weight="600">Wise Data リレー</text>
+<text x="556" y="116" fill="#C9CFDF" font-size="13">探索と封印済み</text>
+<text x="556" y="136" fill="#C9CFDF" font-size="13">メッセージの転送。</text>
+<text x="556" y="154" fill="#C9CFDF" font-size="13">メタデータは見えるが内容は見えない</text>
 <rect x="540" y="228" width="200" height="126" rx="12" fill="#0A0E19" stroke="#5B6378" stroke-dasharray="4 4"/>
-<text x="556" y="256" fill="#fff" font-size="16" font-weight="600">Optional outside</text>
-<text x="556" y="276" fill="#fff" font-size="16" font-weight="600">services</text>
-<text x="556" y="300" fill="#C9CFDF" font-size="13">Only if the customer turns</text>
-<text x="556" y="320" fill="#C9CFDF" font-size="13">them on. They read what</text>
-<text x="556" y="338" fill="#C9CFDF" font-size="13">they are sent</text>
+<text x="556" y="256" fill="#fff" font-size="16" font-weight="600">任意の外部</text>
+<text x="556" y="276" fill="#fff" font-size="16" font-weight="600">サービス</text>
+<text x="556" y="300" fill="#C9CFDF" font-size="13">お客様が有効にした</text>
+<text x="556" y="320" fill="#C9CFDF" font-size="13">場合のみ。送信された</text>
+<text x="556" y="338" fill="#C9CFDF" font-size="13">内容を読み取る</text>
 <path d="M460 110H532" stroke="#7B97FF" stroke-width="2" marker-end="url(#ar)" marker-start="url(#ar)"/>
 <text x="470" y="100" fill="#9AA2B8" font-size="11">封印済み</text>
 <path d="M460 290H532" stroke="#5B6378" stroke-width="2" stroke-dasharray="4 4" marker-end="url(#ar)"/>
-<text x="470" y="280" fill="#9AA2B8" font-size="11">readable</text>
+<text x="470" y="280" fill="#9AA2B8" font-size="11">読み取り可能</text>
 </svg>
-<figcaption id="flow-cap">Where content can be read. Solid lines carry sealed data; dashed lines carry data the receiver can read.
-Inside the dashed boundary, everything runs on hardware the customer owns.</figcaption>
+<figcaption id="flow-cap">内容を読み取れる場所。実線は封印されたデータ、破線は受信側が読み取れるデータを示します。破線の境界の内側は、すべてお客様が所有するハードウェア上で稼働します。</figcaption>
 </figure>
 <div class="tw"><table>
-<tr><th>Component</th><th>Who runs it</th><th>What it can read</th></tr>
-<tr><td>User devices</td><td>Customer</td><td>Everything the signed-in user is allowed to open. Keys are created and kept here</td></tr>
-<tr><td>Customer node</td><td>Customer, on hardware it owns</td><td>Stores sealed blocks. Its local model reads content only while carrying out a task that a user or a policy allows</td></tr>
-<tr><td>Wise Data relay</td><td>Wise Data</td><td>Sealed traffic only. Sees connection metadata: account identifiers of sender and recipient, IP addresses, times and sizes. Does not store message or file content</td></tr>
-<tr><td>Web search for agents (optional)</td><td>Brave Search, through the relay</td><td>The search words. Not the user’s identity or files</td></tr>
-<tr><td>Outside AI models (optional)</td><td>A provider the customer chooses and contracts with</td><td>The prompts and context sent to it. Off unless the customer connects one</td></tr>
-</table></div></section><section id="cryptography"><h2>3. Cryptography</h2>
+<tr><th>コンポーネント</th><th>運用者</th><th>読み取れる内容</th></tr>
+<tr><td>ユーザー端末</td><td>お客様</td><td>ログイン中のユーザーが開くことを許可されているすべて。鍵はここで作成・保管されます</td></tr>
+<tr><td>お客様のノード</td><td>お客様（所有するハードウェア上）</td><td>封印済みブロックを保存します。ローカルモデルは、ユーザーまたはポリシーが許可したタスクの実行中に限り、内容を読み取ります</td></tr>
+<tr><td>Wise Data リレー</td><td>Wise Data</td><td>封印されたトラフィックのみ。送信者と受信者のアカウント識別子、IPアドレス、時刻、サイズといった接続メタデータは見えます。メッセージやファイルの内容は保存しません</td></tr>
+<tr><td>エージェント向けウェブ検索（任意）</td><td>Brave Search（リレー経由）</td><td>検索語。ユーザーの身元やファイルは含まれません</td></tr>
+<tr><td>外部のAIモデル（任意）</td><td>お客様が選択し、契約するプロバイダー</td><td>送信されるプロンプトとコンテキスト。お客様が接続しない限り無効です</td></tr>
+</table></div></section><section id="cryptography"><h2>3. 暗号</h2>
 <ul>
-<li><b>Content:</b> AES-256-GCM, applied on the user’s device before a file or message moves.</li>
-<li><b>Key establishment:</b> hybrid X25519 with ML-KEM-768 (NIST FIPS 203) in supported sealed-sharing flows. Other flows use classical key establishment; the scope is listed per deployment.</li>
-<li><b>Signatures:</b> Ed25519. These are classical, not post-quantum. Post-quantum signatures (ML-DSA, FIPS 204) are planned, not implemented.</li>
-<li><b>Transport:</b> TLS on every connection, in addition to the content encryption above.</li>
-<li><b>Open review:</b> the underlying cryptographic core is published under the Apache-2.0 or MIT licence. The applications are not open source.</li>
+<li><b>コンテンツ：</b> AES-256-GCM。ファイルやメッセージが移動する前に、ユーザーの端末上で適用されます。</li>
+<li><b>鍵確立：</b> 対応する封印済み共有フローでは、X25519 と ML-KEM-768（NIST FIPS 203）のハイブリッド。それ以外のフローは従来方式の鍵確立を用います。対象範囲は導入ごとに明記します。</li>
+<li><b>署名：</b> Ed25519。従来方式であり、ポスト量子ではありません。ポスト量子署名（ML-DSA、FIPS 204）は計画中で、実装はされていません。</li>
+<li><b>通信：</b> 上記のコンテンツ暗号化に加えて、すべての接続でTLSを使用します。</li>
+<li><b>公開レビュー：</b> 基盤となる暗号コアは Apache-2.0 または MIT ライセンスで公開しています。アプリケーションはオープンソースではありません。</li>
 </ul>
-<p>We describe the system as designed for the post-quantum transition. We do not describe any part of it as quantum-proof,
-and installing it does not make a customer’s other systems post-quantum.</p></section><section id="keys"><h2>4. Keys and recovery</h2>
+<p>当社は、このシステムをポスト量子への移行を見据えて設計したものと説明しています。いかなる部分も量子コンピューターに耐えるものとは説明しておらず、導入しても、お客様の他のシステムがポスト量子になるわけではありません。</p></section><section id="keys"><h2>4. 鍵と復旧</h2>
 <ul>
-<li>Keys are generated on the user’s device. Wise Data never receives them and cannot decrypt customer content.</li>
-<li>A user recovers access with 24 recovery words. If the words and every signed-in device are lost, nobody, including Wise Data, can open that user’s data.</li>
-<li>If an organisation needs a recovery path that does not depend on one person, raise it when the deployment is scoped. What is agreed is written into that deployment’s security overview.</li>
-</ul></section><section id="ai"><h2>5. AI agents and human control</h2>
+<li>鍵はユーザーの端末で生成されます。Wise Data が鍵を受け取ることはなく、お客様のコンテンツを復号することもできません。</li>
+<li>ユーザーは24語の復旧ワードでアクセスを回復します。復旧ワードとログイン済みのすべての端末を失った場合、Wise Data を含め、誰もそのユーザーのデータを開けません。</li>
+<li>特定の個人に依存しない復旧手段が組織に必要な場合は、導入の範囲を決める際にお申し出ください。合意した内容は、その導入のセキュリティ概要に記載されます。</li>
+</ul></section><section id="ai"><h2>5. AIエージェントと人による制御</h2>
 <ul>
-<li>Each agent has defined permissions, tools and data scope. It works from the files it has been given access to.</li>
-<li>Payments, messages to new recipients, access changes and deletions wait for a person to approve them.</li>
-<li>One control stops every agent in the workspace.</li>
-<li>Agent steps and approvals are recorded in an activity trail the customer can review.</li>
-<li>AI output can be wrong. Agents prepare work; an accountable person decides.</li>
-</ul></section><section id="limits"><h2>6. Known limits</h2>
-<p>A reviewer should know these before anything else:</p>
+<li>各エージェントには、権限、ツール、データの範囲が定められています。アクセスを与えられたファイルをもとに作業します。</li>
+<li>支払い、新しい宛先へのメッセージ、アクセス変更、削除は、人が承認するまで待機します。</li>
+<li>ひとつの操作で、ワークスペース内のすべてのエージェントを停止できます。</li>
+<li>エージェントのステップと承認は、お客様が確認できる活動履歴に記録されます。</li>
+<li>AIの出力は誤っていることがあります。エージェントは作業を準備し、責任ある担当者が判断します。</li>
+</ul></section><section id="limits"><h2>6. 既知の限界</h2>
+<p>レビュー担当者は、まず次の点をご確認ください。</p>
 <ul>
-<li>The relay sees connection metadata, as described above. Content stays sealed.</li>
-<li>Signatures are classical. Hybrid post-quantum protection covers key establishment in supported flows only.</li>
-<li>Wise Sign produces a signature record with a verifiable trail. It is not a qualified electronic signature under eIDAS or a secure electronic signature under Singapore’s Electronic Transactions Act.</li>
-<li>Some components of the underlying storage network are at pilot stage. Which of them a deployment uses is stated in its security overview.</li>
-<li>When a customer connects an outside AI model, that provider can read the prompts and context it receives.</li>
-</ul></section><section id="contacts"><h2>7. Contact</h2>
-<p>One address for everything: <a href="mailto:be@wisedata.sg">be@wisedata.sg</a>. For a security issue, put “Security” in the subject;
-for personal data, “Privacy”; for documents under NDA or a questionnaire, “Due diligence”.</p></section>
+<li>リレーは、上記のとおり接続メタデータを確認できます。内容は封印されたままです。</li>
+<li>署名は従来方式です。ハイブリッドのポスト量子保護が対象とするのは、対応するフローでの鍵確立のみです。</li>
+<li>Wise Sign は、検証可能な履歴を伴う署名記録を作成します。eIDAS の適格電子署名にも、シンガポールの電子取引法の安全な電子署名にも該当しません。</li>
+<li>基盤となるストレージネットワークの一部のコンポーネントは、パイロット段階です。導入でどれを使うかは、そのセキュリティ概要に記載します。</li>
+<li>お客様が外部のAIモデルを接続した場合、そのプロバイダーは受け取ったプロンプトとコンテキストを読み取れます。</li>
+</ul></section><section id="contacts"><h2>7. お問い合わせ</h2>
+<p>すべての窓口はひとつです： <a href="mailto:be@wisedata.sg">be@wisedata.sg</a>。セキュリティ上の問題は件名に「Security」、個人データは「Privacy」、NDAに基づく文書や質問票は「Due diligence」と記載してください。</p></section>
 </div></main>
 <footer><div class="wrap">
   <div class="ft">

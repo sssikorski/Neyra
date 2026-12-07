@@ -54,7 +54,7 @@
 <meta name="twitter:title" content="Wise Data | AI privat dan infrastruktur kriptografi untuk era pasca-kuantum">
 <meta name="twitter:description" content="Lingkungan AI privat dan fondasi kriptografi yang dipasang di perangkat keras milik Anda. Lindungi informasi, atur agen AI, dan siapkan migrasi pasca-kuantum.">
 <script type="application/ld+json" id="wd-ld">{"@context": "https://schema.org", "@graph": [{"@type": "Organization", "@id": "https://wisedata.sg/#org", "name": "Wise Data Pte. Ltd.", "url": "https://wisedata.sg/", "logo": "https://wisedata.sg/logo.png", "email": "be@wisedata.sg", "telephone": "+65 9021 4767", "address": {"@type": "PostalAddress", "streetAddress": "883 North Bridge Road, #17-05, Southbank", "addressLocality": "Singapore", "postalCode": "198785", "addressCountry": "SG"}, "identifier": "UEN 202317584K"}, {"@type": "WebSite", "@id": "https://wisedata.sg/#site", "url": "https://wisedata.sg/", "name": "Wise Data", "publisher": {"@id": "https://wisedata.sg/#org"}}]}</script>
-<style id="l10n-css">h1,h2,h3,h4,p,li,b,em,span,a,label,button{overflow-wrap:break-word}p,li{hyphens:auto}.hm-stat,.hm-stats>*{min-width:0}</style><style id="l10n-long">.hm-big{font-size:clamp(32px,3.6vw,60px);hyphens:auto;overflow-wrap:anywhere}</style>
+<style id="l10n-css">h1,h2,h3,h4,p,li,b,em,span,a,label,button{overflow-wrap:break-word}p,li{hyphens:auto}.hm-stat,.hm-stats>*{min-width:0}[class*="we-"]{min-width:0}.we-cc,.we-pass-h{max-width:100%}</style><style id="l10n-long">.hm-big{font-size:clamp(32px,3.6vw,60px);hyphens:auto;overflow-wrap:anywhere}</style>
 </head>
 <body>
 <header class="nav">
@@ -1104,7 +1104,7 @@ form.addEventListener('submit',async function(e){
   [n,m].forEach(function(i){var b=!i.value.trim()||(i.type==='email'&&!/^\S+@\S+\.\S+$/.test(i.value.trim()));i.style.borderColor=b?'#E5484D':'';if(b&&!bad)bad=i});
   if(bad){bad.focus();say('Masukkan nama Anda dan email yang valid.');return}
   var sel=form.elements.interest;
-  var data={access_key:KEY,subject:'Wise Data waitlist: '+sel.options[sel.selectedIndex].text,from_name:'Wise Data website',
+  var data={access_key:KEY,subject:'Daftar tunggu Wise Data: '+sel.options[sel.selectedIndex].text,from_name:'Wise Data website',
     name:n.value.trim(),email:m.value.trim(),replyto:m.value.trim(),'Interested in':sel.options[sel.selectedIndex].text,
     Company:form.elements.company.value.trim(),Message:form.elements.message.value.trim(),page:location.href};
   if(form.elements.botcheck.checked)data.botcheck=true;

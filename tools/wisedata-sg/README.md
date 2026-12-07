@@ -41,3 +41,14 @@ The Wise Office page follows the positioning of wiseoffice.ai, in the wisedata.s
   Screens in `wisedata-sg/assets/onwise/` are captured from the prototype at 390 x 844.
 - `seed/seed.html`, `seed.css`, `seed.js`: the OnWise waitlist dialog, opened by any element with `data-waitlist`
   (the seed-round toast is switched off). Submissions go through Web3Forms to the site's inbox.
+
+## Localisation (l10n)
+
+Every language is a word-for-word copy of the built English page: `l10n/l10n.py` (last build step) replaces only text, so layout, CSS, JS and animations are identical.
+
+- Dictionaries: `l10n/dict/<lang>/<part>.json`, `{id: translation}`, id = first 7 hex of SHA-1 of the English string. Missing = stays English. `de-at` falls back to `de`.
+- Parts: home, office, office-pages, ghostdrive, onwise, company.
+- `python3 l10n/l10n.py todo <lang> [part]` lists missing strings; `python3 l10n/l10n.py` rebuilds all languages.
+- Hero headlines use `HERO:<aria-label>` entries: lines split by `|`, words by spaces, `*` marks highlighted words.
+- Legal pages (`/legal/ /privacy/ /terms/ /terms-of-service/ /cookies/ /refunds/ /dpa/`) stay English.
+- Translations need native-speaker review before relying on them.

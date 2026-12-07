@@ -54,7 +54,7 @@
 <meta name="twitter:title" content="Wise Data | IA privada e infraestrutura criptográfica para a era pós-quântica">
 <meta name="twitter:description" content="Ambientes de IA privada e bases criptográficas instalados em hardware de sua propriedade. Proteja informações, governe agentes de IA e prepare a migração pós-quântica.">
 <script type="application/ld+json" id="wd-ld">{"@context": "https://schema.org", "@graph": [{"@type": "Organization", "@id": "https://wisedata.sg/#org", "name": "Wise Data Pte. Ltd.", "url": "https://wisedata.sg/", "logo": "https://wisedata.sg/logo.png", "email": "be@wisedata.sg", "telephone": "+65 9021 4767", "address": {"@type": "PostalAddress", "streetAddress": "883 North Bridge Road, #17-05, Southbank", "addressLocality": "Singapore", "postalCode": "198785", "addressCountry": "SG"}, "identifier": "UEN 202317584K"}, {"@type": "WebSite", "@id": "https://wisedata.sg/#site", "url": "https://wisedata.sg/", "name": "Wise Data", "publisher": {"@id": "https://wisedata.sg/#org"}}]}</script>
-<style id="l10n-css">h1,h2,h3,h4,p,li,b,em,span,a,label,button{overflow-wrap:break-word}p,li{hyphens:auto}.hm-stat,.hm-stats>*{min-width:0}</style><style id="l10n-long">.hm-big{font-size:clamp(32px,3.6vw,60px);hyphens:auto;overflow-wrap:anywhere}</style>
+<style id="l10n-css">h1,h2,h3,h4,p,li,b,em,span,a,label,button{overflow-wrap:break-word}p,li{hyphens:auto}.hm-stat,.hm-stats>*{min-width:0}[class*="we-"]{min-width:0}.we-cc,.we-pass-h{max-width:100%}</style><style id="l10n-long">.hm-big{font-size:clamp(32px,3.6vw,60px);hyphens:auto;overflow-wrap:anywhere}</style>
 </head>
 <body>
 <header class="nav">
@@ -71,7 +71,7 @@
     
     
     <div class="nav-r">
-      <button type="button" class="burger" id="burger" aria-expanded="false" aria-controls="menu">Todos os produtos<svg viewBox="0 0 12 12" width="12" height="12" aria-hidden="true"><path d="M2.5 4.5 6 8l3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+      <button type="button" class="burger" id="burger" aria-expanded="false" aria-controls="menu">Produtos<svg viewBox="0 0 12 12" width="12" height="12" aria-hidden="true"><path d="M2.5 4.5 6 8l3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
       <a class="btn btn-primary v-home" href="#h-contact">Fale conosco</a>
       
       
@@ -753,7 +753,7 @@ if(stage){
       for(const [b,t] of [['Decisão','Desconto limitado a 4%'],['Tarefa','Enviar a v4 ao Daniel hoje']]){if(g!==gen)return;const d=document.createElement('div');d.className='wnote';d.innerHTML=`<b>${b}</b><span>${t}</span>`;notes.appendChild(d);fitBox(notes);await sleep(RM?0:600)}}},
     {dur:8600,run:async g=>{oo.innerHTML='';setCards({yo:['Falando com o parceiro','spk'],mo:['Falando com o seu escritório','spk']});
       await add(oo,{n:"Seu escritório",ag:1,x:'A Anna precisa de uma assinatura na v4 até sexta.'},g);if(g!==gen)return;
-      await add(oo,{n:"Escritório do parceiro",ag:1,o:1,i:'N',x:'O Daniel assina depois de uma revisão jurídica. Quinta?'},g);if(g!==gen)return;
+      await add(oo,{n:"Parceiro",ag:1,o:1,i:'N',x:'O Daniel assina depois de uma revisão jurídica. Quinta?'},g);if(g!==gen)return;
       setCards({yo:['Falando com o parceiro','spk'],mo:['Falando com o seu escritório','spk'],tm:['Um agente envia a versão com alterações','on']});
       await add(oo,{n:"Seu escritório",ag:1,x:'Quinta funciona. Enviando a versão com alterações agora.'},g);if(g!==gen)return;
       oo.appendChild(wm({ok:'Combinado · Anna e Daniel avisados'}));fitBox(oo);setCards({mi:['Avisado','on'],yo:['Feito','on'],mo:['Feito','on']})}}
@@ -780,8 +780,8 @@ if(G2){
   const T=[
     {t:'Você · Parceiro',m:'Chamada de vídeo',k:'video',e:[['you','mi']],L:[['mi','Parceiro','Tudo pronto para terça?'],['al','Você','Sim. A proposta v4 está na sala.'],['mi','Parceiro','Perfeito. Vou levar a Maya, do jurídico.']]},
     {t:"Você · Seu escritório",m:'Chamada de voz',k:'voice',e:[['you','yo'],['yo','yc'],['yo','yl'],['yo','yf']],L:[[0,'Você','Prepare para amanhã um resumo de uma página sobre a empresa parceira.'],[1,"Seu escritório",'Pode deixar. Três dos seus agentes estão nisso. Pronto em uns dez minutos.'],[0,'Você','Inclua duas perguntas que eu deveria fazer.'],[1,"Seu escritório",'Feito. Vou publicar na sala.']]},
-    {t:"Você · Escritório do parceiro",m:'Chat',k:'chat',e:[['you','mo']],L:[{n:'Você',i:'Y',me:1,t:'14:05',x:'O Daniel consegue aprovar os termos revisados hoje?'},{n:"Escritório do parceiro",ag:1,o:1,i:'N',t:'14:05',x:'O Daniel está em reuniões até as 17:00. Posso reservar 17:30 por dez minutos.'},{n:'Você',i:'Y',me:1,t:'14:06',x:'Pode reservar.'},{n:"Escritório do parceiro",ag:1,o:1,i:'N',t:'14:06',x:'Reservado. Convites enviados para vocês dois.'}]},
-    {t:"Seu escritório · Escritório do parceiro",m:'Agentes conversando',k:'chat',e:[['yo','mo']],L:[{n:"Seu escritório",ag:1,i:'A',t:'02:14',x:'Solicitamos uma reunião de 45 minutos na semana que vem para repassar a proposta.'},{n:"Escritório do parceiro",ag:1,o:1,i:'N',t:'02:14',x:'Terça 15:00 ou quarta 10:00 funcionam para nós.'},{n:"Seu escritório",ag:1,i:'A',t:'02:15',x:'Terça 15:00 confirmada. Pauta anexa.'},{act:'Reunião agendada · Anna e Daniel avisados',btn:'Feito',done:1}]},
+    {t:"Você · Escritório do parceiro",m:'Chat',k:'chat',e:[['you','mo']],L:[{n:'Você',i:'Y',me:1,t:'14:05',x:'O Daniel consegue aprovar os termos revisados hoje?'},{n:"Parceiro",ag:1,o:1,i:'N',t:'14:05',x:'O Daniel está em reuniões até as 17:00. Posso reservar 17:30 por dez minutos.'},{n:'Você',i:'Y',me:1,t:'14:06',x:'Pode reservar.'},{n:"Parceiro",ag:1,o:1,i:'N',t:'14:06',x:'Reservado. Convites enviados para vocês dois.'}]},
+    {t:"Seu escritório · Escritório do parceiro",m:'Agentes conversando',k:'chat',e:[['yo','mo']],L:[{n:"Seu escritório",ag:1,i:'A',t:'02:14',x:'Solicitamos uma reunião de 45 minutos na semana que vem para repassar a proposta.'},{n:"Parceiro",ag:1,o:1,i:'N',t:'02:14',x:'Terça 15:00 ou quarta 10:00 funcionam para nós.'},{n:"Seu escritório",ag:1,i:'A',t:'02:15',x:'Terça 15:00 confirmada. Pauta anexa.'},{act:'Reunião agendada · Anna e Daniel avisados',btn:'Feito',done:1}]},
     {t:"Seu agente · Agente do parceiro",m:'Agentes conversando',k:'chat',e:[['yf','mf']],L:[{n:"Seu agente",ag:1,i:'F',t:'11:20',x:'Preços revisados em anexo. Compartilhados nos termos do NDA aprovado pela Anna.'},{n:"Agente do parceiro",ag:1,o:1,i:'F',t:'11:21',x:'Recebido. Nosso limite de compras é de US$ 250 mil. Acima disso, precisa do Daniel.'},{n:"Seu agente",ag:1,i:'F',t:'11:22',x:'Entendido. Vou dividir em duas fases abaixo do limite.'},{act:'Orçamento revisado pronto · aguardando a Anna',btn:'Revisar'}]}
   ];
   let cur=0,gen=0,auto=true,vis=false,pt,wv2=null;
@@ -853,9 +853,9 @@ if(obox){
   const L=[
     {k:[0,1],m:{n:'Você',i:'Y',me:1,t:'16:02',x:'Marque uma reunião com o Daniel na semana que vem sobre a proposta.'}},
     {k:[1,2],m:{n:"Seu escritório",ag:1,i:'A',t:'16:02',x:'A Anna gostaria de uma reunião de 45 minutos sobre a proposta na semana que vem.'}},
-    {k:[1,2],m:{n:"Escritório do parceiro",ag:1,o:1,i:'N',t:'16:03',x:'O Daniel tem terça 15:00 ou quarta 10:00. Só compartilho livre/ocupado.'}},
+    {k:[1,2],m:{n:"Parceiro",ag:1,o:1,i:'N',t:'16:03',x:'O Daniel tem terça 15:00 ou quarta 10:00. Só compartilho livre/ocupado.'}},
     {k:[1,2],m:{n:"Seu escritório",ag:1,i:'A',t:'16:03',x:'Terça 15:00. Subindo a pauta e o NDA assinado para a pasta do negócio.'}},
-    {k:[1,2,3],m:{n:"Escritório do parceiro",ag:1,o:1,i:'N',t:'16:04',x:'Recebido e arquivado. Convites enviados.'}}
+    {k:[1,2,3],m:{n:"Parceiro",ag:1,o:1,i:'N',t:'16:04',x:'Recebido e arquivado. Convites enviados.'}}
   ];
   let gen=0,vis=false;
   async function run(){const g=++gen;obox.innerHTML='';out.innerHTML='<p class="we-wait">Aguardando os escritórios…</p>';hot([]);

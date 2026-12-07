@@ -320,9 +320,10 @@ def switcher(h, code, rel, paths):
 
 # Translations run longer than English (German compounds especially): let long words wrap instead of widening the page
 L10N_CSS = ('<style id="l10n-css">h1,h2,h3,h4,p,li,b,em,span,a,label,button{overflow-wrap:break-word}p,li{hyphens:auto}'
-            '.hm-stat,.hm-stats>*{min-width:0}</style>')
+            '.hm-stat,.hm-stats>*{min-width:0}[class*="we-"]{min-width:0}.we-cc,.we-pass-h{max-width:100%}</style>')
 LONG_WORD_CSS = '<style id="l10n-long">.hm-big{font-size:clamp(32px,3.6vw,60px);hyphens:auto;overflow-wrap:anywhere}</style>'
 CJK = {'zh', 'ja', 'ko'}
+KO_CSS = '<style id="l10n-ko">body{word-break:keep-all}</style>'
 
 # Hero headlines are revealed line by line inside clipped, non-wrapping lines. A longer translation must not be cut:
 # shrink the headline font until every line fits its column (same look as English, only smaller when needed).
@@ -358,7 +359,7 @@ def build():
             if rel != '/404.html':
                 t = hreflang(t, rel)
             t = switcher(t, code, rel, paths)
-            css = L10N_CSS + ('' if code in CJK else LONG_WORD_CSS) + (RTL_CSS if code in ip.RTL else '')
+            css = L10N_CSS + ('' if code in CJK else LONG_WORD_CSS) + (RTL_CSS if code in ip.RTL else '') + (KO_CSS if code == 'ko' else '')
             t = t.replace('</head>', css + '\n</head>', 1)
             if 'class="hx-h"' in t:
                 t = t.replace('</body>', FIT_JS + '\n</body>', 1)

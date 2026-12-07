@@ -3,13 +3,13 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Wise Office data handling | What is stored, where, and who can read it</title>
-<meta name="description" content="A plain account of what Wise Office stores, where AI runs, which parts are readable by whom, and how files, keys and metadata are treated.">
+<title>Wise Office 데이터 처리 | 무엇이 어디에 저장되고 누가 읽을 수 있는가</title>
+<meta name="description" content="Wise Office가 무엇을 어디에 저장하는지, AI가 어디서 실행되는지, 누가 무엇을 읽을 수 있는지, 파일, 키, 메타데이터를 어떻게 다루는지에 대한 쉬운 설명.">
 <meta name="theme-color" content="#05070D">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Wise Data">
-<meta property="og:title" content="Wise Office data handling | What is stored, where, and who can read it">
-<meta property="og:description" content="A plain account of what Wise Office stores, where AI runs, which parts are readable by whom, and how files, keys and metadata are treated.">
+<meta property="og:title" content="Wise Office 데이터 처리 | 무엇이 어디에 저장되고 누가 읽을 수 있는가">
+<meta property="og:description" content="Wise Office가 무엇을 어디에 저장하는지, AI가 어디서 실행되는지, 누가 무엇을 읽을 수 있는지, 파일, 키, 메타데이터를 어떻게 다루는지에 대한 쉬운 설명.">
 <meta property="og:url" content="https://wisedata.sg/ko/office/data/">
 <link rel="canonical" href="https://wisedata.sg/ko/office/data/">
 <link rel="alternate" hreflang="en" href="https://wisedata.sg/office/data/">
@@ -56,10 +56,10 @@
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="Wise Data: 포스트 퀀텀 시대를 위한 프라이빗 AI 및 암호 인프라">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="Wise Office data handling | What is stored, where, and who can read it">
-<meta name="twitter:description" content="A plain account of what Wise Office stores, where AI runs, which parts are readable by whom, and how files, keys and metadata are treated.">
+<meta name="twitter:title" content="Wise Office 데이터 처리 | 무엇이 어디에 저장되고 누가 읽을 수 있는가">
+<meta name="twitter:description" content="Wise Office가 무엇을 어디에 저장하는지, AI가 어디서 실행되는지, 누가 무엇을 읽을 수 있는지, 파일, 키, 메타데이터를 어떻게 다루는지에 대한 쉬운 설명.">
 <script type="application/ld+json" id="wd-ld">{"@context": "https://schema.org", "@graph": [{"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Wise Data", "item": "https://wisedata.sg/"}, {"@type": "ListItem", "position": 2, "name": "Wise Office", "item": "https://wisedata.sg/office/"}, {"@type": "ListItem", "position": 3, "name": "Data handling", "item": "https://wisedata.sg/office/data/"}]}]}</script>
-<style id="l10n-css">h1,h2,h3,h4,p,li,b,em,span,a,label,button{overflow-wrap:break-word}p,li{hyphens:auto}.hm-stat,.hm-stats>*{min-width:0}</style>
+<style id="l10n-css">h1,h2,h3,h4,p,li,b,em,span,a,label,button{overflow-wrap:break-word}p,li{hyphens:auto}.hm-stat,.hm-stats>*{min-width:0}[class*="we-"]{min-width:0}.we-cc,.we-pass-h{max-width:100%}</style><style id="l10n-ko">body{word-break:keep-all}</style>
 </head>
 <body data-view="office" class="sub">
 <header class="nav">
@@ -80,10 +80,10 @@
       <a href="/ko/office/#enterprise">엔터프라이즈</a>
     </nav>
     <nav class="links v-gd" aria-label="섹션">
-      <a href="/ko/ghostdrive/#gd-why">Why</a>
+      <a href="/ko/ghostdrive/#gd-why">왜 필요한가</a>
       <a href="/ko/ghostdrive/#gd-how">작동 방식</a>
-      <a href="/ko/ghostdrive/#gd-layer">What we add</a>
-      <a href="/ko/ghostdrive/#gd-use">Use cases</a>
+      <a href="/ko/ghostdrive/#gd-layer">Wise Data의 역할</a>
+      <a href="/ko/ghostdrive/#gd-use">활용 사례</a>
     </nav>
     <nav class="links v-wee" aria-label="섹션">
       <a href="/ko/onwise/#wee-ways">다섯 가지 방식</a>
@@ -97,7 +97,7 @@
       <button type="button" class="burger" id="burger" aria-expanded="false" aria-controls="menu">전체 제품<svg viewBox="0 0 12 12" width="12" height="12" aria-hidden="true"><path d="M2.5 4.5 6 8l3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
       <a class="btn btn-primary v-home" href="/ko/#h-contact">문의하기</a>
       <a class="btn btn-primary v-office" href="/ko/office/#start">데모 예약</a>
-      <a class="btn btn-primary v-gd" href="/ko/ghostdrive/#gd-pilot">Book a pilot</a>
+      <a class="btn btn-primary v-gd" href="/ko/ghostdrive/#gd-pilot">파일럿 신청</a>
       <button type="button" class="btn btn-primary v-wee" data-waitlist="onwise">이용 신청</button>
     <div class="lsw" id="lsw"><button type="button" class="lsw-b" aria-haspopup="true" aria-expanded="false" aria-controls="lswm" aria-label="Language: 한국어"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.8 3 2.8 15 0 18M12 3c-2.8 3-2.8 15 0 18"/></svg><span>KO</span></button><div class="lsw-m" id="lswm" hidden><a href="/ko/office/data/" hreflang="en" lang="en" aria-current="true">English</a><a href="/de/office/data/" hreflang="de-DE" lang="de-DE">Deutsch (Deutschland)</a><a href="/de-at/office/data/" hreflang="de-AT" lang="de-AT">Deutsch (Österreich)</a><a href="/id/office/data/" hreflang="id-ID" lang="id-ID">Bahasa Indonesia</a><a href="/zh/office/data/" hreflang="zh-CN" lang="zh-CN">简体中文</a><a href="/ja/office/data/" hreflang="ja" lang="ja">日本語</a><a href="/ko/office/data/" hreflang="ko" lang="ko" aria-current="true">한국어</a><a href="/fr/office/data/" hreflang="fr-FR" lang="fr-FR">Français</a><a href="/es/office/data/" hreflang="es-ES" lang="es-ES">Español</a><a href="/pt-br/office/data/" hreflang="pt-BR" lang="pt-BR">Português (Brasil)</a><a href="/uk/office/data/" hreflang="uk" lang="uk">Українська</a><a href="/ar/office/data/" hreflang="ar" lang="ar">العربية</a></div></div></div>
   </div>
@@ -112,7 +112,7 @@
       </div>
       <div class="menu-l v-home"><a href="/ko/#h-why">왜 지금인가</a><a href="/ko/#h-ctrl">접근 방식</a><a href="/ko/#h-deploy">배포</a><a href="/ko/#h-pqc">포스트 퀀텀</a><a href="/ko/#h-stack">제품</a><a href="/ko/#h-gov">공공 부문</a><a href="/ko/#h-road">보증 로드맵</a><a href="/ko/trust/">Trust Center</a><a href="/ko/#h-contact">문의</a></div>
       <div class="menu-l v-office"><a href="/ko/office/#apps">앱</a><a href="/ko/office/#how">작동 방식</a><a href="/ko/office/#for">솔루션</a><a href="/ko/office/#private">보안</a><a href="/ko/office/#plans">요금제</a><a href="/ko/office/#enterprise">엔터프라이즈</a><a href="/ko/office/#start">데모 예약</a></div>
-      <div class="menu-l v-gd"><a href="/ko/ghostdrive/#gd-why">Why</a><a href="/ko/ghostdrive/#gd-how">작동 방식</a><a href="/ko/ghostdrive/#gd-layer">What we add</a><a href="/ko/ghostdrive/#gd-use">Use cases</a><a href="/ko/ghostdrive/#gd-pilot">Book a pilot</a></div>
+      <div class="menu-l v-gd"><a href="/ko/ghostdrive/#gd-why">왜 필요한가</a><a href="/ko/ghostdrive/#gd-how">작동 방식</a><a href="/ko/ghostdrive/#gd-layer">Wise Data의 역할</a><a href="/ko/ghostdrive/#gd-use">활용 사례</a><a href="/ko/ghostdrive/#gd-pilot">파일럿 신청</a></div>
       <div class="menu-l v-wee"><a href="/ko/onwise/#wee-ways">다섯 가지 대화 방식</a><a href="/ko/onwise/#wee-calls">통화</a><a href="/ko/onwise/#wee-plan">위임</a><a href="/ko/onwise/#wee-office">AI 인력</a><a href="/ko/onwise/#wee-decide">결정</a><a href="/ko/onwise/#wee-o2o">오피스 간</a><a href="/ko/onwise/#wee-room">룸</a><a href="/ko/onwise/#wee-trust">신뢰</a><a href="/ko/onwise/#wee-beta">이용 신청</a></div>
     </div>
   </div>
@@ -121,13 +121,13 @@
 <section class="sub-hero">
   <div class="hx-bg" aria-hidden="true"><div class="hx-aur a1"></div><div class="hx-aur a2"></div><div class="hx-vign"></div></div>
   <div class="wrap">
-    <nav class="crumb" aria-label="Breadcrumb"><a href="/ko/office/">Wise Office</a> <i>/</i> <span>데이터</span></nav>
+    <nav class="crumb" aria-label="탐색 경로"><a href="/ko/office/">Wise Office</a> <i>/</i> <span>데이터</span></nav>
     <h1><span class="kc-h" style="margin-top:34px;font-weight:500">Wise Data<span class="sr">: </span></span>데이터가 귀사의 경쟁력입니다.</h1>
     <p class="lede">계약서, 스프레드시트, 서신, 회의록에는 회사가 아는 모든 것이 담겨 있습니다. Wise Office는 이를 답변, 보고서, 결정으로 바꾸며, 누구에게도 넘기지 않습니다.</p>
-    <div class="hx-cta"><a class="btn btn-primary" href="/ko/office/#start">데모 예약</a><a class="btn btn-ghost" href="/ko/office/security/">How it stays private</a></div>
+    <div class="hx-cta"><a class="btn btn-primary" href="/ko/office/#start">데모 예약</a><a class="btn btn-ghost" href="/ko/office/security/">프라이버시를 지키는 방법</a></div>
   </div>
-</section><section class="band bt"><div class="wrap"><span class="kc-h">From records to intelligence</span><h2>Data mining, the way an office does it.</h2><div class="caps wo-c4" style="margin-top:34px"><div><span class="n">01</span><b>Gather.</b><span>파일, 시트, 메모는 암호화된 Drive와 데이터 룸에 들어갑니다. 각각 기기를 떠나기 전에 기기에서 봉인됩니다.</span></div><div><span class="n">02</span><b>Understand.</b><span>Agents read only what you allow. They summarise, compare, pull out figures and dates, and research the web around them.</span></div><div><span class="n">03</span><b>Remember.</b><span>What the office learns becomes company knowledge you can read and correct, so the next task starts from it.</span></div><div><span class="n">04</span><b>Decide.</b><span>Reports, tables and drafts land in your Drive for a person to check. Sending anything to someone new waits for your yes.</span></div></div></div></section><section class="band bt"><div class="wrap"><span class="kc-h">Ask</span><h2>Ask your data in plain words.</h2><p class="lede">A few of the questions a company can put to its own files.</p><div class="wo-qs"><span>계약서 폴더 전체에서 갱신일과 통지 기한을 모두 찾아 줘.</span><span>이번 달 청구서로 이사회용 차이 분석 메모를 만들어 줘.</span><span>이번 분기 고객 문의를 지난 분기와 비교해 줘.</span><span>서신을 바탕으로 사건 연대기를 만들어 줘.</span><span>지급액이 가장 큰 공급업체와 각 계약이 허용하는 범위를 정리해 줘.</span><span>Draft the investor update from the numbers in the data room.</span></div></div></section><section class="band bt"><div class="wrap"><span class="kc-h">Digital gold, kept yours</span><h2>Data is only an asset while it is yours.</h2><div class="intg"><div><b>Private by default</b><span>Files are encrypted on each person’s device with keys made there, from a passkey or 24 recovery words. Your files are sealed before they leave your devices; the network keeps only what it cannot open.</span><span class="fine" style="font-family:var(--f-mono);font-size:12px">AES-256-GCM file blocks · keys never leave the device</span></div><div><b>A new kind of encryption</b><span>Sharing between people uses a hybrid post-quantum key exchange, so what you share today stays sealed against tomorrow’s computers.</span><span class="fine" style="font-family:var(--f-mono);font-size:12px">X-Wing: X25519 with ML-KEM-768</span></div><div><b>A ledger of record</b><span>Signatures and credit entries are sealed on a permissioned ledger, so a later change to a record shows. It carries fingerprints, never content.</span><span class="fine" style="font-family:var(--f-mono);font-size:12px">Hyperledger Besu · QBFT consensus</span></div></div><p class="note">Files are encrypted on your devices, so nothing we or any cloud hold can be read, mined or sold. When you turn on network AI, its operator reads each request to answer it; on your device or your own server, no one else does.</p><p class="wo-more"><a href="/ko/office/security/">Read the technical overview <span aria-hidden="true">→</span></a></p></div></section><section class="band bt start-cta"><div class="wrap"><span class="kc-h">귀사의 오피스. 귀사의 키.</span><h2>Make your data work.</h2><p class="lede">Tell us the first piece of work worth handing to agents. We start small and on your terms.</p>
-<div class="wo-ctas"><a class="btn btn-primary" href="/ko/office/#start">데모 예약</a><a class="btn btn-ghost" href="/ko/office/pricing/">See pricing</a></div></div></section>
+</section><section class="band bt"><div class="wrap"><span class="kc-h">기록에서 인텔리전스로</span><h2>오피스 방식의 데이터 마이닝.</h2><div class="caps wo-c4" style="margin-top:34px"><div><span class="n">01</span><b>수집.</b><span>파일, 시트, 메모는 암호화된 Drive와 데이터 룸에 들어갑니다. 각각 기기를 떠나기 전에 기기에서 봉인됩니다.</span></div><div><span class="n">02</span><b>이해.</b><span>에이전트는 허용된 것만 읽습니다. 요약하고, 비교하고, 수치와 날짜를 추출하며, 그 주변의 웹을 조사합니다.</span></div><div><span class="n">03</span><b>기억.</b><span>오피스가 배운 것은 귀하가 읽고 바로잡을 수 있는 회사 지식이 되어, 다음 업무가 그 위에서 시작됩니다.</span></div><div><span class="n">04</span><b>결정.</b><span>보고서, 표, 초안은 사람이 확인하도록 Drive에 놓입니다. 새로운 상대에게 무언가를 보내는 일은 귀하의 승인을 기다립니다.</span></div></div></div></section><section class="band bt"><div class="wrap"><span class="kc-h">질문</span><h2>데이터에 평범한 말로 질문하십시오.</h2><p class="lede">회사가 자사 파일에 던질 수 있는 질문의 예.</p><div class="wo-qs"><span>계약서 폴더 전체에서 갱신일과 통지 기한을 모두 찾아 줘.</span><span>이번 달 청구서로 이사회용 차이 분석 메모를 만들어 줘.</span><span>이번 분기 고객 문의를 지난 분기와 비교해 줘.</span><span>서신을 바탕으로 사건 연대기를 만들어 줘.</span><span>지급액이 가장 큰 공급업체와 각 계약이 허용하는 범위를 정리해 줘.</span><span>데이터 룸의 수치로 투자자 업데이트 초안을 작성해 줘.</span></div></div></section><section class="band bt"><div class="wrap"><span class="kc-h">디지털 금, 귀하의 것으로</span><h2>데이터는 귀하의 것일 때만 자산입니다.</h2><div class="intg"><div><b>기본값이 비공개</b><span>파일은 각자의 기기에서, 그곳에서 만든 키(패스키 또는 24개의 복구 단어에서 파생)로 암호화됩니다. 파일은 기기를 떠나기 전에 봉인되며, 네트워크에는 열 수 없는 것만 남습니다.</span><span class="fine" style="font-family:var(--f-mono);font-size:12px">AES-256-GCM 파일 블록 · 키는 기기를 떠나지 않음</span></div><div><b>새로운 방식의 암호화</b><span>사람 간 공유에는 하이브리드 포스트 퀀텀 키 교환을 사용하므로, 오늘 공유한 내용은 미래의 컴퓨터에 대비해 봉인된 상태로 유지됩니다.</span><span class="fine" style="font-family:var(--f-mono);font-size:12px">X-Wing: X25519와 ML-KEM-768</span></div><div><b>기록의 원장</b><span>서명과 크레딧 항목은 허가형 원장에 봉인되어, 나중에 기록이 바뀌면 드러납니다. 원장에는 지문만 담기고 콘텐츠는 담기지 않습니다.</span><span class="fine" style="font-family:var(--f-mono);font-size:12px">Hyperledger Besu · QBFT 합의</span></div></div><p class="note">파일은 귀하의 기기에서 암호화되므로, 저희나 어떤 클라우드가 보관하는 것도 읽거나 마이닝하거나 판매할 수 없습니다. 네트워크 AI를 켜면 그 운영자가 답변을 위해 각 요청을 읽으며, 귀하의 기기나 자체 서버에서는 다른 누구도 읽지 않습니다.</p><p class="wo-more"><a href="/ko/office/security/">기술 개요 읽기 <span aria-hidden="true">→</span></a></p></div></section><section class="band bt start-cta"><div class="wrap"><span class="kc-h">귀사의 오피스. 귀사의 키.</span><h2>데이터가 일하게 하십시오.</h2><p class="lede">에이전트에게 맡길 첫 업무가 무엇인지 알려 주십시오. 작게, 귀사의 방식으로 시작합니다.</p>
+<div class="wo-ctas"><a class="btn btn-primary" href="/ko/office/#start">데모 예약</a><a class="btn btn-ghost" href="/ko/office/pricing/">가격 보기</a></div></div></section>
 </main>
 <footer>
   <div class="wrap">
@@ -136,7 +136,7 @@
         <p>고객 소유 하드웨어에 구축하는 프라이빗 AI와 암호 인프라.</p>
         <address>Wise Data Pte. Ltd.<br>UEN 202317584K<br>883 North Bridge Road, #17-05<br>Southbank, Singapore 198785</address>
       </div>
-      <div class="ft-col"><span class="ft-h">둘러보기</span><nav class="v-office" aria-label="푸터"><a href="/ko/office/#apps">앱</a><a href="/ko/office/pricing/">요금</a><a href="/ko/office/security/">보안</a><a href="/ko/office/enterprise/">엔터프라이즈</a><a href="/ko/office/data/">데이터</a><a href="/ko/office/#start">데모 예약</a></nav><nav class="v-home" aria-label="푸터"><a href="/ko/#h-stack">스택</a><a href="/ko/office/">Wise Office</a><a href="/ko/ghostdrive/">Ghostdrive</a><a href="/ko/onwise/">OnWise</a><a href="/ko/#h-contact">문의</a></nav><nav class="v-gd" aria-label="푸터"><a href="/ko/ghostdrive/#gd-why">Why</a><a href="/ko/ghostdrive/#gd-how">작동 방식</a><a href="/ko/ghostdrive/#gd-layer">What we add</a><a href="/ko/ghostdrive/#gd-use">Use cases</a><a href="/ko/ghostdrive/#gd-pilot">Book a pilot</a></nav><nav class="v-wee" aria-label="푸터"><a href="/ko/onwise/#wee-ways">다섯 가지 방식</a><a href="/ko/onwise/#wee-calls">통화</a><a href="/ko/onwise/#wee-plan">위임</a><a href="/ko/onwise/#wee-o2o">오피스 간</a><a href="/ko/onwise/#wee-trust">신뢰</a><a href="/ko/onwise/#wee-beta">이용 신청</a></nav></div>
+      <div class="ft-col"><span class="ft-h">둘러보기</span><nav class="v-office" aria-label="푸터"><a href="/ko/office/#apps">앱</a><a href="/ko/office/pricing/">요금</a><a href="/ko/office/security/">보안</a><a href="/ko/office/enterprise/">엔터프라이즈</a><a href="/ko/office/data/">데이터</a><a href="/ko/office/#start">데모 예약</a></nav><nav class="v-home" aria-label="푸터"><a href="/ko/#h-stack">스택</a><a href="/ko/office/">Wise Office</a><a href="/ko/ghostdrive/">Ghostdrive</a><a href="/ko/onwise/">OnWise</a><a href="/ko/#h-contact">문의</a></nav><nav class="v-gd" aria-label="푸터"><a href="/ko/ghostdrive/#gd-why">왜 필요한가</a><a href="/ko/ghostdrive/#gd-how">작동 방식</a><a href="/ko/ghostdrive/#gd-layer">Wise Data의 역할</a><a href="/ko/ghostdrive/#gd-use">활용 사례</a><a href="/ko/ghostdrive/#gd-pilot">파일럿 신청</a></nav><nav class="v-wee" aria-label="푸터"><a href="/ko/onwise/#wee-ways">다섯 가지 방식</a><a href="/ko/onwise/#wee-calls">통화</a><a href="/ko/onwise/#wee-plan">위임</a><a href="/ko/onwise/#wee-o2o">오피스 간</a><a href="/ko/onwise/#wee-trust">신뢰</a><a href="/ko/onwise/#wee-beta">이용 신청</a></nav></div>
       <div class="ft-col"><span class="ft-h">회사</span><a href="/ko/about/">회사 소개</a><a href="/ko/contact/">문의</a><a href="/ko/trust/">Trust Center</a><a href="/ko/government/">정부 &amp; 공공 부문</a><a href="/ko/security/">취약점 신고</a><a href="/ko/subprocessors/">수탁사</a></div>
       <div class="ft-col"><span class="ft-h">법적 고지</span><a href="/terms-of-service/">서비스 약관</a><a href="/privacy/">개인정보처리방침</a><a href="/cookies/">쿠키 정책</a><a href="/refunds/">환불 정책</a><a href="/terms/">이용 약관</a><a href="/legal/">법적 고지</a></div>
       <div class="ft-col ft-ct"><span class="ft-h">문의하기</span>
@@ -146,7 +146,7 @@
       </div>
     </div>
     <div class="ft-base">
-      <span class="legal-notes"><span class="v-gd">Ghostdrive Enterprise: Ghostdrive is an encrypted storage and memory system. Wise Data provides enterprise deployment, Wise Office and support. Hardware is bought and owned by the customer. Compliance mapping is advisory, not legal advice.</span><span class="v-wee">OnWise는 파일과 메모리를 Ghostdrive에 저장합니다. 암호화 세부 사항은 Ghostdrive가 공개한 내용을 따릅니다.</span><span class="v-office">가격은 싱가포르 달러(SGD) 기준이며, 법이 요구하는 경우 세금이 추가됩니다. 경쟁사 정보는 2026년 11월 22일에 확인한 각사 페이지 기준입니다.</span></span>
+      <span class="legal-notes"><span class="v-gd">Ghostdrive Enterprise: Ghostdrive는 암호화 스토리지 및 메모리 시스템입니다. Wise Data는 기업 배포, Wise Office, 지원을 제공합니다. 하드웨어는 고객이 구매하고 소유합니다. 규정 준수 매핑은 자문이며 법률 자문이 아닙니다.</span><span class="v-wee">OnWise는 파일과 메모리를 Ghostdrive에 저장합니다. 암호화 세부 사항은 Ghostdrive가 공개한 내용을 따릅니다.</span><span class="v-office">가격은 싱가포르 달러(SGD) 기준이며, 법이 요구하는 경우 세금이 추가됩니다. 경쟁사 정보는 2026년 11월 22일에 확인한 각사 페이지 기준입니다.</span></span>
       <nav class="ft-lang" aria-label="언어"><a href="/ko/office/data/" lang="en" aria-current="true">English</a><a href="/de/office/data/" lang="de-DE">Deutsch (Deutschland)</a><a href="/de-at/office/data/" lang="de-AT">Deutsch (Österreich)</a><a href="/id/office/data/" lang="id-ID">Bahasa Indonesia</a><a href="/zh/office/data/" lang="zh-CN">简体中文</a><a href="/ja/office/data/" lang="ja">日本語</a><a href="/ko/office/data/" lang="ko" aria-current="true">한국어</a><a href="/fr/office/data/" lang="fr-FR">Français</a><a href="/es/office/data/" lang="es-ES">Español</a><a href="/pt-br/office/data/" lang="pt-BR">Português (Brasil)</a><a href="/uk/office/data/" lang="uk">Українська</a><a href="/ar/office/data/" lang="ar">العربية</a></nav>
       <span class="ft-copy">© 2026 Wise Data Pte. Ltd.</span>
       <button type="button" class="sharebtn" id="shareBtn">이 페이지 공유</button>

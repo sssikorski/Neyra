@@ -54,7 +54,7 @@
 <meta name="twitter:title" content="OnWise | Satu messenger untuk manusia, agen AI, dan perusahaan mitra">
 <meta name="twitter:description" content="Chat, telepon, dan delegasikan bersama tim dan kantor AI Anda, dan biarkan kantor Anda menyelesaikan detail dengan kantor mitra. Bergabunglah dengan daftar tunggu.">
 <script type="application/ld+json" id="wd-ld">{"@context": "https://schema.org", "@graph": [{"@type": "Organization", "@id": "https://wisedata.sg/#org", "name": "Wise Data Pte. Ltd.", "url": "https://wisedata.sg/"}, {"@type": "SoftwareApplication", "name": "OnWise", "applicationCategory": "BusinessApplication", "operatingSystem": "Web, macOS", "url": "https://wisedata.sg/onwise/", "publisher": {"@id": "https://wisedata.sg/#org"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Wise Data", "item": "https://wisedata.sg/"}, {"@type": "ListItem", "position": 2, "name": "OnWise", "item": "https://wisedata.sg/onwise/"}]}]}</script>
-<style id="l10n-css">h1,h2,h3,h4,p,li,b,em,span,a,label,button{overflow-wrap:break-word}p,li{hyphens:auto}.hm-stat,.hm-stats>*{min-width:0}</style><style id="l10n-long">.hm-big{font-size:clamp(32px,3.6vw,60px);hyphens:auto;overflow-wrap:anywhere}</style>
+<style id="l10n-css">h1,h2,h3,h4,p,li,b,em,span,a,label,button{overflow-wrap:break-word}p,li{hyphens:auto}.hm-stat,.hm-stats>*{min-width:0}[class*="we-"]{min-width:0}.we-cc,.we-pass-h{max-width:100%}</style><style id="l10n-long">.hm-big{font-size:clamp(32px,3.6vw,60px);hyphens:auto;overflow-wrap:anywhere}</style>
 </head>
 <body data-view="wee">
 <header class="nav">
@@ -1228,7 +1228,7 @@ form.addEventListener('submit',async function(e){
   [n,m].forEach(function(i){var b=!i.value.trim()||(i.type==='email'&&!/^\S+@\S+\.\S+$/.test(i.value.trim()));i.style.borderColor=b?'#E5484D':'';if(b&&!bad)bad=i});
   if(bad){bad.focus();say('Masukkan nama Anda dan email yang valid.');return}
   var sel=form.elements.interest;
-  var data={access_key:KEY,subject:'Wise Data waitlist: '+sel.options[sel.selectedIndex].text,from_name:'Wise Data website',
+  var data={access_key:KEY,subject:'Daftar tunggu Wise Data: '+sel.options[sel.selectedIndex].text,from_name:'Wise Data website',
     name:n.value.trim(),email:m.value.trim(),replyto:m.value.trim(),'Interested in':sel.options[sel.selectedIndex].text,
     Company:form.elements.company.value.trim(),Message:form.elements.message.value.trim(),page:location.href};
   if(form.elements.botcheck.checked)data.botcheck=true;
