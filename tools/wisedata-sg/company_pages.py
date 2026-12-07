@@ -121,9 +121,9 @@ contact = [
 <tr><td>Cancellation or a refund</td><td>Email <a href="mailto:{MAIL}">{MAIL}</a> with your invoice number. See the <a href="/refunds/">Refund and Cancellation Policy</a></td></tr>
 <tr><td>A Ghostdrive Enterprise pilot</td><td><a href="/ghostdrive/#gd-pilot">Book a pilot</a></td></tr>
 <tr><td>Early access to OnWise</td><td><a href="/onwise/#wee-beta">Join the waitlist</a></td></tr>
-<tr><td>Personal data and privacy requests</td><td>Our Data Protection Officer, at <a href="mailto:privacy@wisedata.sg">privacy@wisedata.sg</a>. See the <a href="/privacy/">Privacy Policy</a></td></tr>
-<tr><td>A security issue</td><td>Email <a href="mailto:security@wisedata.sg">security@wisedata.sg</a>. See our <a href="/security/">disclosure policy</a></td></tr>
-<tr><td>Procurement, security questionnaires and documents under NDA</td><td><a href="mailto:procurement@wisedata.sg">procurement@wisedata.sg</a>. Start with the <a href="/trust/">Trust Center</a></td></tr>
+<tr><td>Personal data and privacy requests</td><td>Our Data Protection Officer, at <a href="mailto:be@wisedata.sg">be@wisedata.sg</a>. See the <a href="/privacy/">Privacy Policy</a></td></tr>
+<tr><td>A security issue</td><td>Email <a href="mailto:be@wisedata.sg">be@wisedata.sg</a> with “Security” in the subject. See our <a href="/security/">disclosure policy</a></td></tr>
+<tr><td>Procurement, security questionnaires and documents under NDA</td><td>Email <a href="mailto:be@wisedata.sg">be@wisedata.sg</a> with “Due diligence” in the subject. Start with the <a href="/trust/">Trust Center</a></td></tr>
 </table></div>"""),
 ]
 

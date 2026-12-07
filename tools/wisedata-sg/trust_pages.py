@@ -6,9 +6,7 @@ Claim discipline (see compliance/claims-register.md): no certification, complete
 Every statement here must match what is implemented; limits are stated next to the capability they limit."""
 
 EFFECTIVE = '6 December 2026'
-SECURITY_MAIL = 'security@wisedata.sg'
-PRIVACY_MAIL = 'privacy@wisedata.sg'
-PROCUREMENT_MAIL = 'procurement@wisedata.sg'
+MAIL = 'be@wisedata.sg'  # the one company address, used for every topic
 
 
 def mail(addr):
@@ -84,7 +82,7 @@ reviewer usually asks for first, and says which ones are available now and which
 <tr><td>Penetration test summary</td><td>After the first independent test. Not available yet</td></tr>
 <tr><td>Certificates (ISO/IEC 27001 and others)</td><td>None held. See the <a href="/#h-road">assurance roadmap</a></td></tr>
 </table></div>
-<p>Write to """ + mail(PROCUREMENT_MAIL) + """ for documents under NDA or a due-diligence call.</p>"""),
+<p>Write to """ + mail(MAIL) + """ for documents under NDA or a due-diligence call.</p>"""),
 
  ('architecture', 'Where things run', """
 <p>Wise Data supplies software and sets it up. The hardware belongs to the customer: an Apple Mac mini for entry
@@ -137,14 +135,9 @@ and installing it does not make a customer’s other systems post-quantum.</p>""
 <li>When a customer connects an outside AI model, that provider can read the prompts and context it receives.</li>
 </ul>"""),
 
- ('contacts', 'Contacts', """
-<div class="tw"><table>
-<tr><th>Topic</th><th>Contact</th></tr>
-<tr><td>Security issues and vulnerability reports</td><td>""" + mail(SECURITY_MAIL) + """</td></tr>
-<tr><td>Personal data and the Data Protection Officer</td><td>""" + mail(PRIVACY_MAIL) + """</td></tr>
-<tr><td>Procurement, questionnaires and documents under NDA</td><td>""" + mail(PROCUREMENT_MAIL) + """</td></tr>
-<tr><td>Everything else</td><td><a href="mailto:be@wisedata.sg">be@wisedata.sg</a></td></tr>
-</table></div>"""),
+ ('contacts', 'Contact', """
+<p>One address for everything: """ + mail(MAIL) + """. For a security issue, put “Security” in the subject;
+for personal data, “Privacy”; for documents under NDA or a questionnaire, “Due diligence”.</p>"""),
 ]
 
 government = [
@@ -173,7 +166,7 @@ designs each layer for the post-quantum transition. We do not host government da
 <li>Answers to your security questionnaire, and a technical session with your security team.</li>
 <li>A pilot on your own hardware, scoped so that no production data is needed to evaluate it.</li>
 </ul>
-<p>Documents beyond this site are shared under NDA. Write to """ + mail(PROCUREMENT_MAIL) + """, or use the
+<p>Documents beyond this site are shared under NDA. Write to """ + mail(MAIL) + """, or use the
 <a href="/#gov">government enquiry form</a>.</p>"""),
 
  ('jurisdictions', 'Assessments by jurisdiction', STATUS_BOX + """
@@ -191,7 +184,7 @@ certify a customer’s deployment. We do not give legal advice.</p>"""),
 security = [
  ('report', 'How to report a vulnerability', """
 <p>If you believe you have found a security vulnerability in a Wise Data website, application or service, please write to
-""" + mail(SECURITY_MAIL) + """. Include:</p>
+""" + mail(MAIL) + """ with “Security” in the subject. Include:</p>
 <ul>
 <li>what is affected (URL, application and version, or component);</li>
 <li>the steps to reproduce it, and what an attacker could achieve;</li>
@@ -236,7 +229,7 @@ subprocessors = [
 <p>This list names the third parties that may process personal data on behalf of Wise Data, what they process and where.
 Customer content in Wise Office and OnWise is encrypted on the customer’s devices; none of the providers below can read it.</p>
 <p>We give customers with a Data Processing Agreement at least 30 days’ notice before adding or replacing a subprocessor that
-processes their personal data. Write to """ + mail(PRIVACY_MAIL) + """ to receive notices.</p>"""),
+processes their personal data. Write to """ + mail(MAIL) + """ to receive notices.</p>"""),
 
  ('company', 'Website and company operations', """
 <div class="tw"><table>
@@ -280,7 +273,7 @@ the GDPR, and the Data Processing Agreement applies.</p>"""),
 </ul>"""),
 
  ('request', 'How to get it', """
-<p>Write to """ + mail(PRIVACY_MAIL) + """ for the full template. We sign it with the order form, and we will review a
+<p>Write to """ + mail(MAIL) + """ for the full template. We sign it with the order form, and we will review a
 customer’s own data processing terms instead where a public body or regulated firm requires its own.</p>"""),
 ]
 
@@ -297,4 +290,4 @@ Expires: 2027-12-01T00:00:00.000Z
 Preferred-Languages: en
 Policy: https://wisedata.sg/security/
 Canonical: https://wisedata.sg/.well-known/security.txt
-""" % SECURITY_MAIL
+""" % MAIL

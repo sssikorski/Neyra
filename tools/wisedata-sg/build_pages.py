@@ -222,7 +222,7 @@ privacy = [
 <p>We may update this policy from time to time, for example when our practices or the law change. The latest version is always at <b>wisedata.sg/privacy/</b>, with its effective date at the top. If we make a material change, we will take reasonable steps to bring it to your attention.</p>"""),
 
  ('contact', 'Contact us and complaints', f"""
-<div class="box"><p><b>Data Protection Officer</b><br>{CO}<br>{ADDR}<br>Email: <a href="mailto:privacy@wisedata.sg">privacy@wisedata.sg</a><br>Phone: <a href="tel:{TEL}">{PHONE}</a></p></div>
+<div class="box"><p><b>Data Protection Officer</b><br>{CO}<br>{ADDR}<br>Email: <a href="mailto:be@wisedata.sg">be@wisedata.sg</a><br>Phone: <a href="tel:{TEL}">{PHONE}</a></p></div>
 <p>If you have a question, request or complaint about how we handle personal data, please contact our Data Protection Officer first so we can address it. If you are not satisfied with our response, you may contact the Personal Data Protection Commission of Singapore at <a href="https://www.pdpc.gov.sg" rel="noopener">pdpc.gov.sg</a>.</p>"""),
 ]
 
@@ -303,7 +303,7 @@ cookies = [
 <p>If we later add analytics or other technologies that use cookies or similar identifiers, we will update this policy first and, where required, ask for your consent before they are used.</p>"""),
 
  ('contact', 'Questions', f"""
-<p>Please contact our Data Protection Officer at <a href="mailto:privacy@wisedata.sg">privacy@wisedata.sg</a>.</p>"""),
+<p>Please contact our Data Protection Officer at <a href="mailto:be@wisedata.sg">be@wisedata.sg</a>.</p>"""),
 ]
 
 # ------------------------------------------------------------------ LEGAL

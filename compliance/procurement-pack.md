@@ -1,6 +1,6 @@
 # Procurement and due-diligence pack: contents and status (6 December 2026)
 
-What a security, legal or procurement team receives, and in what order. Public items are on wisedata.sg; others go under NDA via procurement@wisedata.sg.
+What a security, legal or procurement team receives, and in what order. Public items are on wisedata.sg; others go under NDA via be@wisedata.sg.
 
 | # | Document | Audience | Status | Source |
 |---|---|---|---|---|

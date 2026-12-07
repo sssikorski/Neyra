@@ -51,7 +51,7 @@ dann lokale Rechtsberatung. Rahmenwerke sind Ziele der Prüfung, keine Konformit
 Details im <a href="/trust/">Trust Center</a> (Englisch).</p>"""),
    ('kontakt', 'Kontakt', """
 <p>Unternehmen: <a href="/#h-contact">Anfrageformular</a> · Behörden und öffentlicher Sektor: <a href="/#gov">Formular für Behörden</a>
-· Unterlagen und Fragebögen: <a href="mailto:procurement@wisedata.sg">procurement@wisedata.sg</a>.
+· Unterlagen und Fragebögen: <a href="mailto:be@wisedata.sg">be@wisedata.sg</a>.
 Unsere Arbeitssprache ist Englisch.</p>
 <p>Wise Data Pte. Ltd., UEN 202317584K, 883 North Bridge Road, #17-05, Southbank, Singapur 198785.
 <a href="/legal/">Impressum und rechtliche Hinweise</a> (Englisch).</p>"""),
@@ -105,7 +105,7 @@ setempat. Kerangka yang disebut adalah sasaran penilaian, bukan klaim kepatuhan.
 Rincian ada di <a href="/trust/">Trust Center</a> (bahasa Inggris).</p>"""),
    ('kontak', 'Kontak', """
 <p>Perusahaan: <a href="/#h-contact">formulir permintaan</a> · Pemerintah dan sektor publik: <a href="/#gov">formulir pemerintah</a>
-· Dokumen dan kuesioner: <a href="mailto:procurement@wisedata.sg">procurement@wisedata.sg</a>.
+· Dokumen dan kuesioner: <a href="mailto:be@wisedata.sg">be@wisedata.sg</a>.
 Bahasa kerja kami adalah bahasa Inggris.</p>
 <p>Wise Data Pte. Ltd., UEN 202317584K, 883 North Bridge Road, #17-05, Southbank, Singapura 198785.
 <a href="/legal/">Informasi hukum</a> (bahasa Inggris).</p>"""),
