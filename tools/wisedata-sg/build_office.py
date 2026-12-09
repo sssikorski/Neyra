@@ -394,6 +394,22 @@ S = [
   'Consent is per source and per provider, every use beyond the device is logged in your vault, and a locked vault means no.',
   'Office agents always stop for a person before paying, sending to a new recipient, signing in or deleting outside the vault. “Always allow” cannot be set for payments, sign-ins, tool calls or file sharing, and a device signs each approval.',
   'Outside AI tools connect through MCP with OAuth 2.1 (PKCE, access tokens of one hour, rotating refresh tokens of 30 days); this passes through our relay and needs a node that holds the vault.'])),
+ ('attacks', 'Under attack', 'Five ways someone tries to get in, what they come away with, and why.', table([
+  ['', 'What they get', 'Why it holds'],
+  ['Someone takes over a relay or storage server', 'Sealed blocks and envelopes, with their sizes, times and IP addresses. No content and no keys.', 'Keys are made on devices and never sent. Each file has its own random key. A changed block no longer matches its address and is refused.'],
+  ['Someone records traffic now to decrypt it with a future quantum computer', 'Shared keys stay sealed: X25519 and ML-KEM-768 would both have to be broken. Stored content is symmetric AES-256.', 'Not yet covered: signatures, calls and links use classical algorithms. See the table below.'],
+  ['An insider at Wise Data, or a legal order sent to us', 'No accounts to search, no keys to hand over and no reset to perform. What our servers see is listed above.', 'A person is a key pair made on their own device. A node that keeps a backup holds a root key, so it belongs on your hardware.'],
+  ['A laptop is stolen', 'A sealed vault on its disk.', 'The root key is wrapped by the passkey or opened by the 24 words, and the vault locks after 15 minutes. An unlocked device can read what its user can.'],
+  ['Someone impersonates a colleague or our login page', 'A passkey prompt that does not work on a fake site.', 'Passkeys are bound to the real domain. Linking a new device needs a six-digit code shown on both screens, valid for ten minutes.'],
+ ])),
+ ('quantum', 'Quantum readiness', 'Which parts already resist a quantum computer, and which are still classical.', table([
+  ['', 'Protects', 'Against a quantum computer', 'Status'],
+  ['AES-256-GCM · HKDF-SHA-256 · SHA-256', 'File, note and password content, call frames', 'About 128 bits of security remain', 'Resists today'],
+  ['X-Wing: X25519 with ML-KEM-768', 'Keys shared between people', 'Both halves would have to be broken', 'Resists today'],
+  ['Passkey PRF · 24-word root', 'Unlocking and recovery', 'Symmetric 256-bit secrets', 'Resists today'],
+  ['Ed25519 signatures', 'Wise IDs, records and approvals', 'Could forge future signatures; sealed data stays sealed', 'Classical. ML-DSA planned, not yet built'],
+  ['X25519 device linking · TLS for calls and links', 'Adding a device, call and link keys in transit', 'Classical key exchange', 'Classical. Hybrid upgrade planned'],
+ ])),
  ('limits', 'Limits, stated plainly', 'What this design does not do, so that nobody finds out later.', ul([
   'The app is the trusted base. An unlocked device, or a modified app, can read what its user can.',
   'Metadata is visible to servers: sizes, times, IP addresses and the Wise IDs a sealed message is from and for.',
@@ -419,7 +435,7 @@ m = hero([('Wise Office', '/office/'), ('Security', None)], 'Technical overview'
          'Keys are made on your devices, content is encrypted there, and servers carry what they cannot open. This page says how, with the algorithms, and where the limits are.',
          [('Book a security briefing', '/office/#start', 'btn-primary'), ('Enterprise', '/office/enterprise/', 'btn-ghost')])
 nav = '<nav class="tech-nav" aria-label="On this page">%s</nav>' % ''.join('<a href="#%s">%s</a>' % (k, e(t)) for k, t, _, _ in S)
-m += '<section class="band bt"><div class="wrap"><span class="kc-h">In five lines</span><h2>The short version.</h2>%s<p class="fine" style="margin-top:18px">Version 1.1 · 25 November 2026 · Wise Data Pte. Ltd.</p>%s<div class="tech">%s</div></div></section>' % (
+m += '<section class="band bt"><div class="wrap"><span class="kc-h">In five lines</span><h2>The short version.</h2>%s<p class="fine" style="margin-top:18px">Version 1.2 · 9 December 2026 · Wise Data Pte. Ltd.</p>%s<div class="tech">%s</div></div></section>' % (
     '<div class="tech" style="margin-top:0"><section style="border:0;padding-top:10px">' + five.replace('<ol class="five">', '<ul class="five">').replace('</ol>', '</ul>') + '</section></div>',
     nav, ''.join('<section id="%s"><h2>%s</h2><p class="lede">%s</p>%s</section>' % (k, e(t), e(l), b) for k, t, l, b in S))
 m += cta(title='Questions from your security team?', lede='We brief your IT on the architecture, the cryptography and the list of what our servers can see.')
