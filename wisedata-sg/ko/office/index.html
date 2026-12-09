@@ -54,7 +54,6 @@
 <meta name="twitter:title" content="Wise Office | 귀사 하드웨어 위에서 통제된 에이전트와 일하는 프라이빗 AI 업무 공간">
 <meta name="twitter:description" content="프라이빗 AI 오피스: 에이전트가 암호화된 회사 파일을 바탕으로 조사하고 초안을 작성하며, 중요한 일은 사람이 승인합니다. Wise Data가 귀사 내부에 구축합니다.">
 <script type="application/ld+json" id="wd-ld">{"@context": "https://schema.org", "@graph": [{"@type": "Organization", "@id": "https://wisedata.sg/#org", "name": "Wise Data Pte. Ltd.", "url": "https://wisedata.sg/"}, {"@type": "SoftwareApplication", "name": "Wise Office", "applicationCategory": "BusinessApplication", "operatingSystem": "Web, macOS", "url": "https://wisedata.sg/office/", "publisher": {"@id": "https://wisedata.sg/#org"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Wise Data", "item": "https://wisedata.sg/"}, {"@type": "ListItem", "position": 2, "name": "Wise Office", "item": "https://wisedata.sg/office/"}]}]}</script>
-<style id="l10n-nav">.brand{flex:0 0 auto}.logo{flex:0 0 auto;object-fit:contain}@media (max-width:520px){.logo{height:21px}.nav-r{gap:5px}.nav-r .burger{height:38px;padding:0 9px 0 11px;gap:5px;font-size:12.5px}.nav-r .btn{height:38px;padding:0 11px;font-size:12.5px;white-space:nowrap}.nav-r .lsw-b{height:38px;padding:0 9px}}@media (max-width:420px){.nav-r .burger{font-size:12px;padding:0 7px 0 9px}.nav-r .btn{font-size:12px;padding:0 8px}.nav-r .lsw-b{padding:0 7px}.nav-r{gap:3px}}@media (max-width:370px){.nav-r .btn-primary{display:none}}</style>
 <style id="l10n-nav">.brand{flex:0 0 auto}.logo{flex:0 0 auto;object-fit:contain}@media (max-width:520px){.logo{height:21px}.nav-r{gap:5px}.nav-r .burger{height:38px;padding:0 9px 0 11px;gap:5px;font-size:12.5px}.nav-r .btn{height:38px;padding:0 11px;font-size:12.5px;white-space:nowrap}.nav-r .lsw-b{height:38px;padding:0 9px}}@media (max-width:420px){.nav-r .burger{font-size:12px;padding:0 7px 0 9px}.nav-r .btn{font-size:12px;padding:0 8px}.nav-r .lsw-b{padding:0 7px}.nav-r{gap:3px}}@media (max-width:370px){.nav-r .btn-primary{display:none}}</style><style id="l10n-css">h1,h2,h3,h4,p,li,b,em,span,a,label,button{overflow-wrap:break-word}p,li{hyphens:auto}.hm-stat,.hm-stats>*{min-width:0}[class*="we-"]{min-width:0}.we-cc,.we-pass-h{max-width:100%}.we-pane-h{flex-wrap:wrap}.we-live{white-space:normal}.we-pane-h,.we-pane-h b{min-width:0;white-space:normal;overflow-wrap:anywhere}</style><style id="l10n-ko">body{word-break:keep-all}</style>
 </head>
 <body data-view="office">
@@ -295,9 +294,9 @@
         <tr><td>회의</td><td><b class="no">아니요.</b> 프레임은 브라우저에서 암호화되며, 서버는 암호문만 중계합니다.</td></tr>
         <tr><td>에이전트가 작업하는 내용</td><td><b class="no">아니요</b> (귀하의 기기나 서버에서 실행 시). 네트워크 AI를 켜면 해당 운영자가 답변을 위해 각 요청을 읽습니다.</td></tr>
         <tr><td>에이전트의 웹 검색</td><td>검색어는 저장하지 않는 저희 릴레이를 거쳐 Brave Search에 전달됩니다.</td></tr>
-        <tr><td>봉인된 메시지나 공유의 수신자</td><td><b class="yes">예:</b> 저희 릴레이는 발신자와 수신자의 Wise ID를 볼 수 있지만, 내용은 볼 수 없습니다.</td></tr>
+        <tr><td>봉인된 메시지나 공유의 수신자</td><td><b class="yes">예:</b> our relay sees the Wise ID of the recipient, never the sender or the contents. The sender travels inside the seal.</td></tr>
         <tr><td>백업을 보관하는 회사 노드</td><td>볼트의 키를 보관하므로 노드 운영자는 볼트를 읽을 수 있습니다. 귀사 하드웨어라면 그 운영자는 귀사뿐입니다.</td></tr>
-        <tr><td>블록 크기, 시간, IP 주소</td><td><b class="yes">예:</b> 데이터 전달을 위해 어느 서버든 알아야 하는 정보입니다. 회의 참가자는 숨기지 않는 한 서로의 IP 주소를 볼 수 있습니다.</td></tr>
+        <tr><td>Size classes, times and IP addresses</td><td><b class="yes">예:</b> what any server needs to deliver data. Exact sizes are padded to a few classes. People in a meeting can see each other’s IP address unless they hide it.</td></tr>
         <tr><td>이름, 업무용 이메일, 결제 정보</td><td><b class="yes">예,</b> 이용을 신청하거나 요금제를 구매할 때.</td></tr>
       </tbody>
     </table></div>
@@ -1180,7 +1179,6 @@ function set(o){b.setAttribute('aria-expanded',String(o));m.hidden=!o;if(o){var 
 b.addEventListener('click',function(e){e.stopPropagation();set(m.hidden)});
 document.addEventListener('click',function(e){if(!m.hidden&&!w.contains(e.target))set(false)});
 document.addEventListener('keydown',function(e){if(e.key==='Escape'&&!m.hidden){set(false);b.focus()}});})();</script>
-<script id="l10n-navfit">(function(){function f(){var n=document.querySelector(".nav-r"),c=n&&n.querySelector(".btn-primary");if(!c)return;c.style.display="";if(innerWidth<=520&&n.getBoundingClientRect().right>document.documentElement.clientWidth-8)c.style.display="none"}f();addEventListener("resize",f);if(document.fonts&&document.fonts.ready)document.fonts.ready.then(f)})();</script>
 <script id="l10n-navfit">(function(){function f(){var n=document.querySelector(".nav-r"),c=n&&n.querySelector(".btn-primary");if(!c)return;c.style.display="";if(innerWidth<=520&&n.getBoundingClientRect().right>document.documentElement.clientWidth-8)c.style.display="none"}f();addEventListener("resize",f);if(document.fonts&&document.fonts.ready)document.fonts.ready.then(f)})();</script>
 <script id="l10n-fit">(function(){function fit(){document.querySelectorAll(".hx-h").forEach(function(h){h.style.fontSize="";var ls=h.querySelectorAll(".l"),fs=parseFloat(getComputedStyle(h).fontSize),n=0;function over(){for(var i=0;i<ls.length;i++){if(ls[i].scrollWidth>ls[i].clientWidth+1)return true}return false}while(over()&&n++<40){fs*=.96;h.style.fontSize=fs+"px"}})}fit();if(document.fonts&&document.fonts.ready)document.fonts.ready.then(fit);var t;addEventListener("resize",function(){clearTimeout(t);t=setTimeout(fit,100)})})();</script>
 </body>

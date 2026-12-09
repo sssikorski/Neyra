@@ -110,7 +110,6 @@ footer nav a[aria-current]{text-decoration:underline;text-underline-offset:4px}
 <meta name="twitter:title" content="Trust Center | Wise Data のアーキテクチャ、暗号、保証">
 <meta name="twitter:description" content="Wise Data の各コンポーネントがどこで動き、何を読み取れるか。暗号と鍵の扱い、AIエージェントの制御、既知の限界、第三者による保証の状況。">
 <script type="application/ld+json" id="wd-ld">{"@context": "https://schema.org", "@graph": [{"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Wise Data", "item": "https://wisedata.sg/"}, {"@type": "ListItem", "position": 2, "name": "Trust Center", "item": "https://wisedata.sg/trust/"}]}]}</script>
-<style id="l10n-nav">.brand{flex:0 0 auto}.logo{flex:0 0 auto;object-fit:contain}@media (max-width:520px){.logo{height:21px}.nav-r{gap:5px}.nav-r .burger{height:38px;padding:0 9px 0 11px;gap:5px;font-size:12.5px}.nav-r .btn{height:38px;padding:0 11px;font-size:12.5px;white-space:nowrap}.nav-r .lsw-b{height:38px;padding:0 9px}}@media (max-width:420px){.nav-r .burger{font-size:12px;padding:0 7px 0 9px}.nav-r .btn{font-size:12px;padding:0 8px}.nav-r .lsw-b{padding:0 7px}.nav-r{gap:3px}}@media (max-width:370px){.nav-r .btn-primary{display:none}}</style>
 <style id="l10n-nav">.brand{flex:0 0 auto}.logo{flex:0 0 auto;object-fit:contain}@media (max-width:520px){.logo{height:21px}.nav-r{gap:5px}.nav-r .burger{height:38px;padding:0 9px 0 11px;gap:5px;font-size:12.5px}.nav-r .btn{height:38px;padding:0 11px;font-size:12.5px;white-space:nowrap}.nav-r .lsw-b{height:38px;padding:0 9px}}@media (max-width:420px){.nav-r .burger{font-size:12px;padding:0 7px 0 9px}.nav-r .btn{font-size:12px;padding:0 8px}.nav-r .lsw-b{padding:0 7px}.nav-r{gap:3px}}@media (max-width:370px){.nav-r .btn-primary{display:none}}</style><style id="l10n-css">h1,h2,h3,h4,p,li,b,em,span,a,label,button{overflow-wrap:break-word}p,li{hyphens:auto}.hm-stat,.hm-stats>*{min-width:0}[class*="we-"]{min-width:0}.we-cc,.we-pass-h{max-width:100%}.we-pane-h{flex-wrap:wrap}.we-live{white-space:normal}.we-pane-h,.we-pane-h b{min-width:0;white-space:normal;overflow-wrap:anywhere}</style>
 </head>
 <body>
@@ -188,7 +187,7 @@ footer nav a[aria-current]{text-decoration:underline;text-underline-offset:4px}
 <tr><th>コンポーネント</th><th>運用者</th><th>読み取れる内容</th></tr>
 <tr><td>ユーザー端末</td><td>お客様</td><td>ログイン中のユーザーが開くことを許可されているすべて。鍵はここで作成・保管されます</td></tr>
 <tr><td>お客様のノード</td><td>お客様（所有するハードウェア上）</td><td>封印済みブロックを保存します。ローカルモデルは、ユーザーまたはポリシーが許可したタスクの実行中に限り、内容を読み取ります</td></tr>
-<tr><td>Wise Data リレー</td><td>Wise Data</td><td>封印されたトラフィックのみ。送信者と受信者のアカウント識別子、IPアドレス、時刻、サイズといった接続メタデータは見えます。メッセージやファイルの内容は保存しません</td></tr>
+<tr><td>Wise Data リレー</td><td>Wise Data</td><td>Sealed traffic only. Sees connection metadata: the recipient’s identifier, IP addresses, times and size classes. The sender travels inside the seal. Does not store message or file content</td></tr>
 <tr><td>エージェント向けウェブ検索（任意）</td><td>Brave Search（リレー経由）</td><td>検索語。ユーザーの身元やファイルは含まれません</td></tr>
 <tr><td>外部のAIモデル（任意）</td><td>お客様が選択し、契約するプロバイダー</td><td>送信されるプロンプトとコンテキスト。お客様が接続しない限り無効です</td></tr>
 </table></div></section><section id="cryptography"><h2>3. 暗号</h2>
@@ -235,7 +234,6 @@ function set(o){b.setAttribute('aria-expanded',String(o));m.hidden=!o;if(o){var 
 b.addEventListener('click',function(e){e.stopPropagation();set(m.hidden)});
 document.addEventListener('click',function(e){if(!m.hidden&&!w.contains(e.target))set(false)});
 document.addEventListener('keydown',function(e){if(e.key==='Escape'&&!m.hidden){set(false);b.focus()}});})();</script>
-<script id="l10n-navfit">(function(){function f(){var n=document.querySelector(".nav-r"),c=n&&n.querySelector(".btn-primary");if(!c)return;c.style.display="";if(innerWidth<=520&&n.getBoundingClientRect().right>document.documentElement.clientWidth-8)c.style.display="none"}f();addEventListener("resize",f);if(document.fonts&&document.fonts.ready)document.fonts.ready.then(f)})();</script>
 <script id="l10n-navfit">(function(){function f(){var n=document.querySelector(".nav-r"),c=n&&n.querySelector(".btn-primary");if(!c)return;c.style.display="";if(innerWidth<=520&&n.getBoundingClientRect().right>document.documentElement.clientWidth-8)c.style.display="none"}f();addEventListener("resize",f);if(document.fonts&&document.fonts.ready)document.fonts.ready.then(f)})();</script>
 </body>
 </html>

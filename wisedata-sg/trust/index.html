@@ -194,7 +194,7 @@ Inside the dashed boundary, everything runs on hardware the customer owns.</figc
 <tr><th>Component</th><th>Who runs it</th><th>What it can read</th></tr>
 <tr><td>User devices</td><td>Customer</td><td>Everything the signed-in user is allowed to open. Keys are created and kept here</td></tr>
 <tr><td>Customer node</td><td>Customer, on hardware it owns</td><td>Stores sealed blocks. Its local model reads content only while carrying out a task that a user or a policy allows</td></tr>
-<tr><td>Wise Data relay</td><td>Wise Data</td><td>Sealed traffic only. Sees connection metadata: account identifiers of sender and recipient, IP addresses, times and sizes. Does not store message or file content</td></tr>
+<tr><td>Wise Data relay</td><td>Wise Data</td><td>Sealed traffic only. Sees connection metadata: the recipient’s identifier, IP addresses, times and size classes. The sender travels inside the seal. Does not store message or file content</td></tr>
 <tr><td>Web search for agents (optional)</td><td>Brave Search, through the relay</td><td>The search words. Not the user’s identity or files</td></tr>
 <tr><td>Outside AI models (optional)</td><td>A provider the customer chooses and contracts with</td><td>The prompts and context sent to it. Off unless the customer connects one</td></tr>
 </table></div></section><section id="cryptography"><h2>3. Cryptography</h2>
