@@ -312,5 +312,8 @@
 "a0d9bba": "Precios",
 "e5e429b": "Datos",
 "d6dd4ad": "Precios en dólares de Singapur (SGD); se añaden impuestos cuando la ley lo exige. Los datos de la competencia proceden de sus propias páginas, consultadas el 22 de noviembre de 2026.",
-"feccd12": "La oficina que|*piensa *con *usted."
+"feccd12": "La oficina que|*piensa *con *usted.",
+"8f30732": "nuestro relay ve el Wise ID del destinatario, nunca el remitente ni el contenido. El remitente viaja dentro del sello.",
+"e7c5301": "Clases de tamaño, horas y direcciones IP",
+"bcbdf89": "lo que cualquier servidor necesita para entregar datos. Los tamaños exactos se rellenan hasta unas pocas clases. Los participantes de una reunión pueden ver la dirección IP de los demás, salvo que la oculten."
 }

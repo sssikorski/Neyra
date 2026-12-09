@@ -760,5 +760,15 @@
 "f7efaff": "Association d’appareil X25519 · TLS pour appels et liens",
 "6a78f07": "Ajout d’un appareil, clés d’appel et de lien en transit",
 "0d1d9ae": "Échange de clés classique",
-"2856982": "Classique. Mise à niveau hybride prévue"
+"2856982": "Classique. Mise à niveau hybride prévue",
+"b3a099f": "Classes de taille, heures, adresses IP, destinataire d’un message scellé",
+"f8b2ee6": "Ce que voit le stockage : des blocs opaques complétés à quelques classes de taille, leurs noms, et l’adresse IP et l’heure d’une requête.",
+"000f440": "Des blocs et enveloppes scellés, avec leurs classes de taille, horaires et adresses IP. Ni contenu, ni clés, ni expéditeur.",
+"42687d8": "Pas encore couvert : les signatures, l’association d’appareil et le transport entre pairs utilisent des algorithmes classiques. Voir le tableau ci-dessous.",
+"57e4404": "Messages, invitations et clés partagés entre personnes",
+"9d5332f": "Association d’appareil X25519 · transport Noise entre pairs",
+"5983cbe": "Ajout d’un appareil, connexions entre pairs",
+"946ce3a": "Classique ; le transport véhicule un contenu déjà scellé",
+"41564ac": "Les serveurs voient des métadonnées limitées : des classes de taille plutôt que les tailles exactes, les heures, les adresses IP et le Wise ID destinataire d’un message scellé. L’expéditeur voyage à l’intérieur du sceau.",
+"e076eea": "Post-quantique par défaut : l’échange de clés pour les messages, les invitations et les clés partagées. Encore classiques : les signatures, l’association d’appareil, le transport entre pairs et les écritures du registre. Des mises à niveau hybrides sont planifiées."
 }

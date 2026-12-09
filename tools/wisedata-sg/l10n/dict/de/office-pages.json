@@ -765,5 +765,15 @@
 "f7efaff": "X25519-Geräteverknüpfung · TLS für Anrufe und Links",
 "6a78f07": "Hinzufügen eines Geräts, Schlüssel für Anrufe und Links bei der Übertragung",
 "0d1d9ae": "Klassischer Schlüsselaustausch",
-"2856982": "Klassisch. Hybrid-Upgrade geplant"
+"2856982": "Klassisch. Hybrid-Upgrade geplant",
+"b3a099f": "Größenklassen, Zeiten, IP-Adressen, für wen eine versiegelte Nachricht bestimmt ist",
+"f8b2ee6": "Was der Speicher sieht: undurchsichtige Blöcke, aufgefüllt auf wenige Größenklassen, ihre Namen sowie die IP-Adresse und Zeit einer Anfrage.",
+"000f440": "Versiegelte Blöcke und Umschläge, mit Größenklassen, Zeiten und IP-Adressen. Keine Inhalte, keine Schlüssel und kein Absender.",
+"42687d8": "Noch nicht abgedeckt: Signaturen, Geräteverknüpfung und der Transport zwischen Peers nutzen klassische Algorithmen. Siehe die Tabelle unten.",
+"57e4404": "Nachrichten, Einladungen und Schlüssel, die zwischen Personen geteilt werden",
+"9d5332f": "X25519-Geräteverknüpfung · Noise-Transport zwischen Peers",
+"5983cbe": "Gerät hinzufügen, Verbindungen zwischen Peers",
+"946ce3a": "Klassisch; der Transport trägt Inhalte, die bereits versiegelt sind",
+"41564ac": "Server sehen begrenzte Metadaten: Größenklassen statt exakter Größen, Zeiten, IP-Adressen und die Wise ID, für die eine versiegelte Nachricht bestimmt ist. Der Absender reist innerhalb des Siegels.",
+"e076eea": "Standardmäßig post-quantum: Schlüsselaustausch für Nachrichten, Einladungen und geteilte Schlüssel. Weiterhin klassisch: Signaturen, Geräteverknüpfung, der Transport zwischen Peers und Ledger-Einträge. Hybride Upgrades sind geplant."
 }

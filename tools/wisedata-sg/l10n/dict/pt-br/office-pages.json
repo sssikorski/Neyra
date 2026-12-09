@@ -758,5 +758,15 @@
 "f7efaff": "Vinculação de dispositivo X25519 · TLS para chamadas e links",
 "6a78f07": "Adição de um dispositivo, chaves de chamada e de link em trânsito",
 "0d1d9ae": "Troca de chaves clássica",
-"2856982": "Clássico. Atualização híbrida planejada"
+"2856982": "Clássico. Atualização híbrida planejada",
+"b3a099f": "Classes de tamanho, horários, endereços IP, a quem se destina uma mensagem lacrada",
+"f8b2ee6": "O que o armazenamento vê: blocos opacos preenchidos até algumas classes de tamanho, seus nomes, e o endereço IP e a hora de uma requisição.",
+"000f440": "Blocos e envelopes selados, com suas classes de tamanho, horários e endereços IP. Sem conteúdo, sem chaves e sem remetente.",
+"42687d8": "Ainda não coberto: assinaturas, vinculação de dispositivos e o transporte entre pares usam algoritmos clássicos. Veja a tabela abaixo.",
+"57e4404": "Mensagens, convites e chaves compartilhados entre pessoas",
+"9d5332f": "Vinculação de dispositivo X25519 · transporte Noise entre pares",
+"5983cbe": "Adição de um dispositivo, conexões entre pares",
+"946ce3a": "Clássico; o transporte carrega conteúdo que já está selado",
+"41564ac": "Os servidores veem metadados limitados: classes de tamanho em vez de tamanhos exatos, horários, endereços IP e o Wise ID a quem se destina uma mensagem lacrada. O remetente viaja dentro do lacre.",
+"e076eea": "Pós-quântico por padrão: troca de chaves para mensagens, convites e chaves compartilhadas. Ainda clássicos: assinaturas, vinculação de dispositivos, o transporte entre pares e lançamentos no livro-razão. Atualizações híbridas estão planejadas."
 }

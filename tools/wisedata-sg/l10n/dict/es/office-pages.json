@@ -756,5 +756,15 @@
 "f7efaff": "Vinculación de dispositivos X25519 · TLS para llamadas y enlaces",
 "6a78f07": "Alta de un dispositivo, claves de llamada y de enlace en tránsito",
 "0d1d9ae": "Intercambio de claves clásico",
-"2856982": "Clásico. Actualización híbrida prevista"
+"2856982": "Clásico. Actualización híbrida prevista",
+"b3a099f": "Clases de tamaño, horas, direcciones IP, a quién va dirigido un mensaje sellado",
+"f8b2ee6": "Lo que ve el almacenamiento: bloques opacos rellenados hasta unas pocas clases de tamaño, sus nombres, y la dirección IP y la hora de una solicitud.",
+"000f440": "Bloques y sobres sellados, con sus clases de tamaño, horas y direcciones IP. Ni contenido, ni claves ni remitente.",
+"42687d8": "Aún no cubierto: las firmas, la vinculación de dispositivos y el transporte entre pares usan algoritmos clásicos. Véase la tabla de abajo.",
+"57e4404": "Mensajes, invitaciones y claves compartidos entre personas",
+"9d5332f": "Vinculación de dispositivos X25519 · transporte Noise entre pares",
+"5983cbe": "Añadir un dispositivo, conexiones entre pares",
+"946ce3a": "Clásico; el transporte lleva contenido que ya está sellado",
+"41564ac": "Los servidores ven metadatos limitados: clases de tamaño en lugar de tamaños exactos, horas, direcciones IP y el Wise ID al que va dirigido un mensaje sellado. El remitente viaja dentro del sello.",
+"e076eea": "Poscuántico por defecto: intercambio de claves para mensajes, invitaciones y claves compartidas. Aún clásicos: firmas, vinculación de dispositivos, el transporte entre pares y los asientos del libro mayor. Se planifican mejoras híbridas."
 }

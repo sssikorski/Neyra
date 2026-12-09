@@ -274,5 +274,6 @@
 "6d8dff6": "Page introuvable · Wise Data",
 "bc3023b": "Page introuvable",
 "92f5804": "La page que vous cherchez n’existe pas ou a été déplacée.",
-"5f8ccf1": "Aller à l’accueil de Wise Data"
+"5f8ccf1": "Aller à l’accueil de Wise Data",
+"af4fd5e": "Trafic scellé uniquement. Voit les métadonnées de connexion : l’identifiant du destinataire, les adresses IP, les heures et les classes de taille. L’expéditeur voyage à l’intérieur du sceau. Ne stocke pas le contenu des messages ni des fichiers"
 }

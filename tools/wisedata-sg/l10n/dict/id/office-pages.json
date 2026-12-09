@@ -760,5 +760,15 @@
 "f7efaff": "Penautan perangkat X25519 · TLS untuk panggilan dan tautan",
 "6a78f07": "Menambah perangkat, kunci panggilan dan tautan saat transit",
 "0d1d9ae": "Pertukaran kunci klasik",
-"2856982": "Klasik. Peningkatan hibrida direncanakan"
+"2856982": "Klasik. Peningkatan hibrida direncanakan",
+"b3a099f": "Kelas ukuran, waktu, alamat IP, untuk siapa pesan tersegel ditujukan",
+"f8b2ee6": "Apa yang dilihat penyimpanan: blok buram yang diisi hingga beberapa kelas ukuran, namanya, serta alamat IP dan waktu permintaan.",
+"000f440": "Blok dan amplop tersegel, beserta kelas ukuran, waktu, dan alamat IP-nya. Tanpa isi, tanpa kunci, dan tanpa pengirim.",
+"42687d8": "Belum tercakup: tanda tangan, penautan perangkat, dan transpor antar-peer memakai algoritma klasik. Lihat tabel di bawah.",
+"57e4404": "Pesan, undangan, dan kunci yang dibagikan antarorang",
+"9d5332f": "Penautan perangkat X25519 · transpor Noise antar-peer",
+"5983cbe": "Menambah perangkat, koneksi antar-peer",
+"946ce3a": "Klasik; transpor membawa konten yang sudah tersegel",
+"41564ac": "Server melihat metadata terbatas: kelas ukuran, bukan ukuran persis, waktu, alamat IP, dan Wise ID tujuan pesan tersegel. Pengirim dibawa di dalam segel.",
+"e076eea": "Pasca-kuantum secara bawaan: pertukaran kunci untuk pesan, undangan, dan kunci bersama. Masih klasik: tanda tangan, penautan perangkat, transpor antar-peer, dan entri buku besar. Peningkatan hibrida direncanakan."
 }
