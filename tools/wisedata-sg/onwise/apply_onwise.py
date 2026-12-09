@@ -92,8 +92,6 @@ rep_re(r'<div class="menu-l v-wee">.*?</div>',
        '<div class="menu-l v-wee"><a href="#wee-ways">Five ways to talk</a><a href="#wee-calls">Calls</a><a href="#wee-plan">Delegate</a><a href="#wee-office">Workforce</a><a href="#wee-decide">Decisions</a><a href="#wee-o2o">Office to office</a><a href="#wee-room">Rooms</a><a href="#wee-trust">Trust</a><a href="#wee-beta">Waitlist</a></div>')
 rep_re(r'<nav class="v-wee" aria-label="Footer">.*?</nav>',
        '<nav class="v-wee" aria-label="Footer"><a href="#wee-ways">Five ways</a><a href="#wee-calls">Calls</a><a href="#wee-plan">Delegate</a><a href="#wee-o2o">Office to office</a><a href="#wee-trust">Trust</a><a href="#wee-beta">Waitlist</a></nav>')
-rep_re(r'<span class="v-wee">.*?</span>',
-       '<span class="v-wee">Conversations and screens shown are illustrative; names, companies and figures are examples. Features and plans may change before launch. OnWise stores files and memory on Ghostdrive; encryption details are as published by Ghostdrive.</span>')
 
 open(P, 'w', encoding='utf8').write(s)
 print('applied OnWise landing and seed toast to', P)
