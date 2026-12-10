@@ -75,8 +75,8 @@ h3{font-family:var(--d);font-size:15pt;font-weight:600;letter-spacing:-0.02em;li
 .ly.base .items span{font-size:9.6pt;color:var(--soft)}
 /* tech */
 .tech{flex:1;display:grid;grid-template-columns:1fr 1fr;gap:16mm;margin-top:9mm;min-height:0}
-.tech h1{margin-top:0;font-size:40pt}
-.pts{margin-top:7mm;display:flex;flex-direction:column;gap:4.4mm}
+.tech h1{margin-top:0;font-size:34pt}
+.pts{margin-top:5mm;display:flex;flex-direction:column;gap:4.4mm}
 .pts>div{display:grid;grid-template-columns:9mm 1fr;border-top:1px solid var(--line);padding-top:3.4mm}
 .pts em{font-style:normal;font-family:var(--m);font-size:7pt;color:var(--accent);margin-top:1mm}
 .pts b{display:block;font-family:var(--d);font-size:12pt;font-weight:600}
@@ -183,7 +183,7 @@ h3{font-family:var(--d);font-size:15pt;font-weight:600;letter-spacing:-0.02em;li
 .chips{display:flex;gap:2mm;align-items:center;margin-top:7mm;flex-wrap:wrap}
 .chips i{font-style:normal;font-size:8.8pt;color:var(--soft);border:1px solid var(--line2);border-radius:999px;padding:.8mm 3.2mm}
 /* compliance */
-.cm{flex:1;display:grid;grid-template-columns:repeat(3,1fr);gap:9mm;margin-top:8mm;min-height:0}
+.cm{flex:1;display:grid;grid-template-columns:repeat(2,1fr);gap:14mm;margin-top:8mm;min-height:0}
 .cm>div{display:flex;flex-direction:column}
 .ph{border-top:2px solid var(--line2);padding-top:3.6mm}
 .cm>div:first-child .ph{border-top-color:var(--accent)}
@@ -214,6 +214,7 @@ h3{font-family:var(--d);font-size:15pt;font-weight:600;letter-spacing:-0.02em;li
 .uof .num{font-size:40pt}
 .uof b{display:block;font-family:var(--d);font-size:13.5pt;font-weight:600;margin-top:1mm}
 .uof span{display:block;font-size:9.4pt;color:var(--muted);line-height:1.5;margin-top:1.2mm}
+.uof b.mi{font-family:var(--b);font-size:9.2pt;font-weight:500;color:var(--soft);margin-top:1.6mm}
 .ms{margin-top:7mm}
 .ms>div{display:flex;gap:3mm;font-size:10pt;color:var(--soft);border-top:1px solid var(--line);padding:2.6mm 0}
 .ms em{font-style:normal;font-family:var(--m);font-size:7pt;color:var(--accent);margin-top:.8mm}
@@ -230,7 +231,7 @@ h3{font-family:var(--d);font-size:15pt;font-weight:600;letter-spacing:-0.02em;li
   <div class="cover">
     <span class="k a">Wise Office</span>
     <h1>The sovereign<br><span class="ai">AI</span> office.<br><em>Post-quantum secure.</em></h1>
-    <p class="lead"><b>One private environment where companies work, communicate and run <span class="ai">AI</span> departments that execute real tasks.</b> Encrypted on every device. <span class="ai">AI</span> on hardware the company controls. Built and ready to deploy.</p>
+    <p class="lead"><b>One private environment where companies work, communicate and run private <span class="ai">AI</span> with governed workflows.</b> Encrypted on every device. <span class="ai">AI</span> on hardware the company controls. Built and ready to deploy.</p>
   </div>
   <div class="facts">
     <div><b>Nine products</b><span>Built and ready today</span></div>
@@ -249,7 +250,7 @@ h3{font-family:var(--d);font-size:15pt;font-weight:600;letter-spacing:-0.02em;li
   <div class="brk"><span class="k a">One breach is enough</span><p>In 2026 alone: ransomware hit a cloud region serving 495 firms in Japan, 81.3M email addresses leaked from a mail provider’s clients, and two vendors lost their customers’ cloud keys. <b>Each provider held what the attacker needed.</b><sup style="font-size:6pt;color:var(--accent)">3</sup></p></div>
   <div class="cols prob">
     <div><span class="k a">01 / Data leaves</span><div class="num" style="margin-top:5mm;font-size:58pt">59%<sup>1</sup></div><h3>Sensitive work flows into public <span class="ai">AI</span>.</h3><p class="t">Of organisations plan to raise spending on GenAI protection in 2026. Prompts and files are processed outside company policy.</p></div>
-    <div><span class="k a">02 / Agents act</span><div class="num" style="margin-top:5mm;font-size:58pt">3%<sup>1</sup></div><h3>Agents move money without a gate.</h3><p class="t">Have agent-specific security controls broadly in production, while agents already send, pay and delete.</p></div>
+    <div><span class="k a">02 / Agents act</span><div class="num" style="margin-top:5mm;font-size:58pt">3%<sup>1</sup></div><h3>Agents arrive before controls do.</h3><p class="t">Agents are already being connected to workflows and company data, yet few organisations run agent-specific security controls in production.</p></div>
     <div><span class="k a">03 / Encryption expires</span><div class="num" style="margin-top:5mm;font-size:58pt">2030<sup>2</sup></div><h3>Harvest now, decrypt later.</h3><p class="t">NIST deprecates RSA and ECC after 2030 and disallows them after 2035. Data stolen today is exposed tomorrow.</p></div>
   </div>
   <div class="ft"><span class="src">1. ETR, State of Security 2026. 2. NIST IR 8547, October 2026. 3. IDC Frontier (Oct 2026), PayCloud (6 Nov 2026), Radware (24 Nov 2026) and easyDNS (27 Nov 2026) incident notices.</span><span class="pg">02 / 12</span></div>
@@ -261,15 +262,15 @@ h3{font-family:var(--d);font-size:15pt;font-weight:600;letter-spacing:-0.02em;li
   <div class="sol">
     <div style="display:flex;flex-direction:column">
       <h1 style="font-size:28pt">One private environment.<br><em>Everything a company runs on.</em></h1>
-      <p class="lead">Wise Office replaces a patchwork of SaaS and public <span class="ai">AI</span> with nine integrated products on one encrypted foundation. <b><span class="ai">AI</span> works only with the context the company authorises, and every sensitive action waits for a human.</b></p>
-      <div style="margin-top:auto" class="rule"><p class="t" style="margin-top:3.4mm"><b>Not a chatbot.</b> <span class="ai">AI</span> departments for Legal, Finance and Ops draft, reconcile and route work end to end, under human approval.</p></div>
+      <p class="lead">Wise Office replaces a patchwork of SaaS and public <span class="ai">AI</span> with one encrypted foundation: ready workspace modules, private <span class="ai">AI</span> on the client’s hardware and governed agent workflows. <b><span class="ai">AI</span> works only with the context the company authorises, and every sensitive action waits for a human.</b></p>
+      <div style="margin-top:auto" class="rule"><p class="t" style="margin-top:3.4mm"><b>Not a chatbot.</b> Agent workflows prepare contracts, reconciliations and reports. Payments, new recipients and deletions wait for a person to approve.</p></div>
     </div>
     <div class="layers">
-      <div class="ly hi"><div class="lb"><span class="k">Intelligence</span><b>Execution</b></div><div class="items"><div><b><span class="ai">AI</span> Departments</b><span>Legal, Finance, Ops</span></div><div><b>OnWise <span class="ai">AI</span></b><span>Private enterprise <span class="ai">AI</span></span></div><div><b>Wise City</b><span>Permissioned knowledge</span></div></div></div>
-      <div class="ly"><div class="lb"><span class="k">Work</span><b>Records</b></div><div class="items"><div><b>Drive</b><span>Encrypted files</span></div><div><b>Docs</b><span>Word, Excel, PDF</span></div><div><b>Sign</b><span>Verifiable signatures</span></div></div></div>
-      <div class="ly"><div class="lb"><span class="k">Communication</span><b>Access</b></div><div class="items"><div><b>Messenger</b><span>Post-quantum chat</span></div><div><b>Meet</b><span>Encrypted calls</span></div><div><b>Pass</b><span>Passwords, passkeys</span></div></div></div>
-      <div class="ly base"><div class="lb"><span class="k">Foundation</span><b>Wise Data</b></div><div class="items"><span>On-device encryption, keys only the client holds, hybrid post-quantum key exchange</span></div></div>
-      <div class="ly base"><div class="lb"><span class="k">Infrastructure</span><b>Client hardware</b></div><div class="items"><span>Mac mini, NVIDIA DGX Spark, GPU servers or a dedicated node</span></div></div>
+      <div class="ly hi"><div class="lb"><span class="k">Human-approved</span><b>Agent workflows</b></div><div class="items"><div><b>Legal</b><span>Review, redline, summarise</span></div><div><b>Finance</b><span>Reconcile, flag, report</span></div><div><b>Operations</b><span>Route, schedule, follow up</span></div></div></div>
+      <div class="ly"><div class="lb"><span class="k">Ready today</span><b>Private <span class="ai">AI</span></b></div><div class="items"><div><b>OnWise <span class="ai">AI</span></b><span>Assistant on local hardware</span></div><div><b>Wise City</b><span>Permissioned knowledge</span></div></div></div>
+      <div class="ly"><div class="lb"><span class="k">Ready today</span><b>Work</b></div><div class="items"><div><b>Drive</b><span>Encrypted files</span></div><div><b>Docs</b><span>Word, Excel, PDF</span></div><div><b>Sign</b><span>Verifiable signatures</span></div></div></div>
+      <div class="ly"><div class="lb"><span class="k">Ready today</span><b>Communication</b></div><div class="items"><div><b>Messenger</b><span>Post-quantum chat</span></div><div><b>Meet</b><span>Encrypted calls</span></div><div><b>Pass</b><span>Passwords, passkeys</span></div></div></div>
+      <div class="ly base"><div class="lb"><span class="k">Foundation</span><b>Wise Data</b></div><div class="items"><span>On-device encryption and hybrid post-quantum key exchange. Keys only the client holds, on Mac mini, NVIDIA DGX Spark or the client’s own servers.</span></div></div>
     </div>
   </div>
   <div class="ft"><span class="src">Product names are trademarks of their respective owners.</span><span class="pg">03 / 12</span></div>
@@ -280,7 +281,8 @@ h3{font-family:var(--d);font-size:15pt;font-weight:600;letter-spacing:-0.02em;li
   <div class="hd"><span><span class="n">04</span> &nbsp;Technology</span><span>Wise Office</span></div>
   <div class="tech">
     <div>
-      <h1>Breach the server.<br><em>Find nothing.</em></h1>
+      <h1>Breach the servers.<br><em>Get only ciphertext.</em></h1>
+      <p class="lead" style="font-size:10pt;margin-top:3mm">Even if servers are breached, attackers get ciphertext and minimal metadata. Keys stay on employee devices.</p>
       <div class="pts">
         <div><em>01</em><div><b>Encrypted before data moves</b><span>Files, mail and passwords are sealed on the user’s device. We hold no keys, no account database and no admin access.</span></div></div>
         <div><em>02</em><div><b>Post-quantum by design</b><span>Hybrid key exchange combines today’s proven cryptography with the new NIST standard, ahead of the 2030 deadline.</span></div></div>
@@ -293,7 +295,7 @@ h3{font-family:var(--d);font-size:15pt;font-weight:600;letter-spacing:-0.02em;li
       <div class="w"><span class="k">Wise Office</span><div class="big">Ciphertext</div><ul><li>Encrypted blobs only</li><li>No keys, not even ours</li><li><span class="ai">AI</span> context stays on site</li><li>Every action on record</li></ul></div>
     </div>
   </div>
-  <div class="ft"><span class="src">What an attacker obtains after a full server compromise. Published standards only: AES-256-GCM (FIPS 197) on device; X-Wing hybrid X25519 + ML-KEM-768 (FIPS 203) for mail and shared keys; Ed25519 + ML-DSA-65 (FIPS 204) signatures. Open protocol and test vectors.</span><span class="pg">04 / 12</span></div>
+  <div class="ft"><span class="src">What an attacker obtains after a full server compromise. Published standards only: AES-256-GCM (FIPS 197) on device; X-Wing hybrid X25519 + ML-KEM-768 (FIPS 203) for mail and shared keys; Ed25519 + ML-DSA-65 (FIPS 204) hybrid signatures on origin records. Open protocol and test vectors.</span><span class="pg">04 / 12</span></div>
 </section>
 
 <!-- 05 USE CASES -->
@@ -301,9 +303,9 @@ h3{font-family:var(--d);font-size:15pt;font-weight:600;letter-spacing:-0.02em;li
   <div class="hd"><span><span class="n">05</span> &nbsp;Use cases</span><span>Wise Office</span></div>
   <h1>Built for teams that handle<br><em>what cannot leak.</em></h1>
   <div class="cols uc" style="margin-top:9mm;flex:1">
-    <div><span class="k a">Law firms</span><h3>Privilege that survives <span class="ai">AI</span>.</h3><p class="job">The <span class="ai">AI</span> legal department reviews NDAs, redlines contracts and prepares case summaries.</p><p class="safe">Client files and privileged advice never reach a public model.</p><div class="deal"><div class="num">$2,900</div><span>a month, Business plan, 40-person firm</span></div></div>
+    <div><span class="k a">Law firms</span><h3>Privilege that survives <span class="ai">AI</span>.</h3><p class="job">Private <span class="ai">AI</span> reviews NDAs, redlines contracts and prepares case summaries for a lawyer to approve.</p><p class="safe">Client files and privileged advice never reach a public model.</p><div class="deal"><div class="num">$2,900</div><span>a month, Business plan, 40-person firm</span></div></div>
     <div><span class="k a">Family offices and wealth</span><h3>Discretion as a service.</h3><p class="job">Portfolio reports, investor letters and KYC packs drafted from the office’s own records.</p><p class="safe">Holdings, identities and deal flow stay under the office’s keys.</p><div class="deal"><div class="num">$990</div><span>a month, Team plan, 20-person office</span></div></div>
-    <div><span class="k a">Corporate finance</span><h3>Month-end close in days.</h3><p class="job">The <span class="ai">AI</span> finance department reconciles invoices, flags anomalies and drafts board memos.</p><p class="safe">Every payment waits for human approval. Numbers never leave the company.</p><div class="deal"><div class="num">$9,900</div><span>a month, Enterprise plan, 300 people</span></div></div>
+    <div><span class="k a">Corporate finance</span><h3>Month-end close in days.</h3><p class="job">A governed workflow reconciles invoices, flags anomalies and drafts board memos.</p><p class="safe">Every payment waits for human approval. Numbers never leave the company.</p><div class="deal"><div class="num">$9,900</div><span>a month, Enterprise plan, 300 people</span></div></div>
     <div><span class="k a">Healthcare groups</span><h3>Patient data, protected.</h3><p class="job">Clinical and admin teams search records, prepare referrals and coordinate in encrypted chat.</p><p class="safe">Patient data stays on the group’s own hardware under PDPA.</p><div class="deal"><div class="num">$2,900</div><span>a month, Business plan, 80-person group</span></div></div>
   </div>
   <div class="ft"><span class="src">Prices from Wise Office plans, billed annually. Use cases are illustrative.</span><span class="pg">05 / 12</span></div>
@@ -322,27 +324,27 @@ h3{font-family:var(--d);font-size:15pt;font-weight:600;letter-spacing:-0.02em;li
       </div>
     </div>
     <div class="chart">
-      <span class="k a">Revenue target, ARR</span>
+      <span class="k a">Revenue plan, ARR. A target, not a forecast</span>
       <div class="bars">
         <div><div class="num">$1.2M</div><div class="bar" style="height:6%"></div></div>
         <div><div class="num">$5.8M</div><div class="bar" style="height:28%"></div></div>
         <div><div class="num">$20.6M</div><div class="bar" style="height:100%"></div></div>
       </div>
       <div class="yrs">
-        <div><b>Year 1</b><span>25 clients</span></div>
-        <div><b>Year 2</b><span>120 clients, Singapore and Indonesia</span></div>
-        <div><b>Year 3</b><span>400 clients plus 3 Sovereign contracts</span></div>
+        <div><b>Month 18</b><span>25 clients, $100K MRR</span></div>
+        <div><b>Month 30</b><span>120 clients in Singapore, Indonesia and Malaysia</span></div>
+        <div><b>Month 42</b><span>400 clients plus 3 Sovereign contracts</span></div>
       </div>
     </div>
   </div>
-  <div class="ft"><span class="src">1. IDC, September 2026. 2. MarketsandMarkets, 2025–2030. 3. Singapore Department of Statistics, 2025. Revenue target assumes an average of $4,000 a month per client across Team, Business and Enterprise, plus Sovereign from $40,000 a month. A plan, not a forecast.</span><span class="pg">06 / 12</span></div>
+  <div class="ft"><span class="src">1. IDC, September 2026. 2. MarketsandMarkets, 2025–2030. 3. Singapore Department of Statistics, 2025. Revenue target assumes an average of $4,000 a month per client across Team, Business and Enterprise, plus Sovereign from $40,000 a month. Month 18 equals the go-to-market targets on slide 09. Planning targets, not a guaranteed forecast.</span><span class="pg">06 / 12</span></div>
 </section>
 
 <!-- 07 BUSINESS MODEL -->
 <section class="slide">
   <div class="hd"><span><span class="n">07</span> &nbsp;Business model</span><span>Wise Office</span></div>
   <h1>Simple plans.<br><em>The whole company included.</em></h1>
-  <p class="lead">One monthly price per company, not per user. Every product and every <span class="ai">AI</span> department included. No add-ons, no token bills.</p>
+  <p class="lead">One monthly price per company, not per user. Every product and every agent workflow included. No add-ons, no token bills.</p>
   <div class="plans">
     <div><span class="k a">Team</span><div class="num">$990</div><span class="per">per month</span><b>Up to 25 people</b><span class="d">Small firms and family offices</span></div>
     <div><span class="k a">Business</span><div class="num">$2,900</div><span class="per">per month</span><b>Up to 100 people</b><span class="d">Law firms, clinics, growing companies</span></div>
@@ -366,7 +368,7 @@ h3{font-family:var(--d);font-size:15pt;font-weight:600;letter-spacing:-0.02em;li
       <div class="chk">
         <div><em>01</em><span>A complete encrypted workspace</span></div>
         <div><em>02</em><span>Private <span class="ai">AI</span> on the client’s hardware</span></div>
-        <div><em>03</em><span><span class="ai">AI</span> departments that execute, under approval</span></div>
+        <div><em>03</em><span>Agent workflows that execute, under human approval</span></div>
         <div><em>04</em><span>Post-quantum protection built in</span></div>
       </div>
       <p class="t" style="margin-top:auto">No other platform we know of combines all four in one product for one company-wide price.</p>
@@ -404,7 +406,7 @@ h3{font-family:var(--d);font-size:15pt;font-weight:600;letter-spacing:-0.02em;li
       <div><div class="num">2</div><span>new markets: Indonesia and Malaysia</span></div>
     </div>
   </div>
-  <div class="ft"><span class="src">Targets for the 18 months after funding. Plans, not commitments.</span><span class="pg">09 / 12</span></div>
+  <div class="ft"><span class="src">Targets for month 18 after funding: $100K MRR equals $1.2M ARR, the first step of the revenue plan on slide 06. Planning targets, not a guaranteed forecast.</span><span class="pg">09 / 12</span></div>
 </section>
 
 <!-- 10 COMPLIANCE -->
@@ -413,25 +415,18 @@ h3{font-family:var(--d);font-size:15pt;font-weight:600;letter-spacing:-0.02em;li
   <h1>The technology is built.<br><em>Now we prove it, independently.</em></h1>
   <div class="cm">
     <div>
-      <div class="ph"><span class="k a">Months 0 to 6</span><b>Prove the security</b><span>What every buyer asks first</span></div>
-      <div class="it"><b>Independent cryptography audit</b><span>External review of encryption and key management</span></div>
-      <div class="it"><b>Penetration testing</b><span>CREST-accredited testers, repeated each release cycle</span></div>
-      <div class="it"><b>Public bug bounty</b><span>An open “break Wise Office” challenge with rewards</span></div>
-      <div class="it"><b>Export-control review</b><span>Encryption classification under Singapore strategic goods rules</span></div>
+      <div class="ph"><span class="k a">Months 0 to 9</span><b>Prove the security, get regulator-ready</b><span>What every buyer asks first, funded by this round</span></div>
+      <div class="it"><b>Independent cryptography audit</b><span>External review of encryption, key management and signed builds</span></div>
+      <div class="it"><b>Penetration testing and bug bounty</b><span>CREST-accredited testers and an open “break Wise Office” challenge</span></div>
+      <div class="it"><b>Regulatory baseline</b><span>PDPA programme, export-control classification and a MAS TRM due-diligence pack</span></div>
+      <div class="it"><b>CSA Cyber Trust mark</b><span>Singapore standard SS 712, the first certification Singapore buyers recognise</span></div>
     </div>
     <div>
-      <div class="ph"><span class="k a">Months 6 to 12</span><b>Certify for enterprise</b><span>What procurement requires</span></div>
-      <div class="it"><b>CSA Cyber Trust mark</b><span>Singapore standard SS 712, including cloud and <span class="ai">AI</span> security</span></div>
-      <div class="it"><b>ISO/IEC 27001</b><span>Information security management, recognised worldwide</span></div>
-      <div class="it"><b>SOC 2 Type II</b><span>The trust report US and global buyers expect</span></div>
-      <div class="it"><b>PDPA programme</b><span>Data protection officer and IMDA Data Protection Trust Mark</span></div>
-    </div>
-    <div>
-      <div class="ph"><span class="k a">Months 12 to 18</span><b>Unlock regulated sectors</b><span>Finance, government, region</span></div>
-      <div class="it"><b>MTCS SS 584</b><span>Multi-tier cloud security, used in government tenders</span></div>
-      <div class="it"><b>MAS TRM readiness pack</b><span>Due-diligence evidence for banks and wealth managers</span></div>
+      <div class="ph"><span class="k a">Months 9 to 18 and beyond</span><b>Certify and register as we scale</b><span>Triggered by client demand and new markets</span></div>
+      <div class="it"><b>ISO/IEC 27001 and SOC 2 Type II</b><span>The international reports enterprise procurement expects</span></div>
+      <div class="it"><b>MTCS SS 584</b><span>Multi-tier cloud security, required in some government tenders</span></div>
       <div class="it"><b>ISO/IEC 42001</b><span>Management system for responsible <span class="ai">AI</span></span></div>
-      <div class="it"><b>Indonesia PSE registration</b><span>Required to serve Indonesian clients, with UU PDP compliance</span></div>
+      <div class="it"><b>Local registrations</b><span>Indonesia PSE and UU PDP, then Malaysia PDPA as each market opens</span></div>
     </div>
   </div>
   <div class="ft"><span class="src">Plus legal opinions on electronic signatures (Singapore Electronic Transactions Act) and cyber and professional indemnity insurance for enterprise contracts.</span><span class="pg">10 / 12</span></div>
@@ -445,13 +440,13 @@ h3{font-family:var(--d);font-size:15pt;font-weight:600;letter-spacing:-0.02em;li
   <div class="cols tm">
     <div><div class="av">RT</div><h3>Roman Tykhovskyy</h3><div class="role">Co-founder, Chief Architect</div>
       <ul><li><b>25+ years</b> in cybersecurity, <span class="ai">AI</span> and distributed systems</li><li>Founder of <b>GhostDrive</b> and <b>DRIVE369</b></li><li>Founder and Head of R&amp;D, <b>Neyra Labs</b>: <span class="ai">AI</span> agents, privacy-first architecture</li></ul>
-      <p class="own"><span class="k a">At Wise Office</span>Architect of the encryption engine Wise Office is built on.</p></div>
+      <p class="own"><span class="k a">At Wise Office</span>Owns architecture, cryptography and the security roadmap. Leads audits, signed builds and integrations.</p></div>
     <div><div class="av">DS</div><h3>Dimitri Sikorski</h3><div class="role">Co-founder, Strategy and Growth</div>
       <ul><li>Co-founder of <b>Wise Data</b>, Singapore capital-intelligence infrastructure</li><li>Co-founder and COO, <b>NEYRA</b>, an <span class="ai">AI</span>-native film production platform</li><li>Co-founded <b>POOOL</b>: fractional real estate and RWA in Indonesia</li></ul>
-      <p class="own"><span class="k a">At Wise Office</span>Commercialisation, go-to-market, partnerships and international growth.</p></div>
+      <p class="own"><span class="k a">At Wise Office</span>Owns go-to-market, pilots and partnerships. Leads the launches in Indonesia and Malaysia and investor relations.</p></div>
     <div><div class="av">SN</div><h3>Ng Soo Yong</h3><div class="role">Co-founder, Corporate and Regulatory</div>
       <ul><li><b>15+ years</b> across deep tech, fintech and asset management in Asia</li><li>Appointed advisor to the <b>Monetary Authority of Singapore</b> (2021)</li><li>Founded an electricity retailer, <b>exited 2017</b>. Director and CEO, Fortson Asia Pacific</li></ul>
-      <p class="own"><span class="k a">At Wise Office</span>Enterprise and regulated clients, compliance and governance. MBA Chicago Booth, BEc NUS.</p></div>
+      <p class="own"><span class="k a">At Wise Office</span>Owns regulated and financial-sector clients, MAS engagement and the compliance programme. MBA Chicago Booth, BEc NUS.</p></div>
   </div>
   <div class="ft"><span class="src"></span><span class="pg">11 / 12</span></div>
 </section>
@@ -462,7 +457,7 @@ h3{font-family:var(--d);font-size:15pt;font-weight:600;letter-spacing:-0.02em;li
   <div class="as">
     <div style="display:flex;flex-direction:column">
       <h1 style="font-size:28pt">The product is built.<br><em>Capital goes to trust and growth.</em></h1>
-      <p class="lead">We are raising a pre-seed round. <b>None of it goes to building the core product.</b> It funds the certifications enterprises require and the sales engine that turns them into revenue.</p>
+      <p class="lead">We are raising a pre-seed round to take a working product <b>through independent audit and into paying companies</b> in Singapore, Indonesia and Malaysia.</p>
       <div class="ms">
         <div><em>01</em><span>10 pilots and 25 paying clients</span></div>
         <div><em>02</em><span>$100K in monthly recurring revenue</span></div>
@@ -471,9 +466,9 @@ h3{font-family:var(--d);font-size:15pt;font-weight:600;letter-spacing:-0.02em;li
       <div class="contact"><b>be@wisedata.sg</b><span>Wise Data, Singapore</span></div>
     </div>
     <div class="uof">
-      <div><div class="num">50%</div><div><b>Go-to-market</b><span>Founder-led enterprise sales, pilots, partner channel through IT integrators, events and regional launch in Indonesia and Malaysia.</span></div></div>
-      <div><div class="num">25%</div><div><b>Trust and compliance</b><span>Cryptography audit, penetration tests, bug bounty, Cyber Trust mark, ISO 27001, SOC 2 Type II, MTCS and regulatory registrations.</span></div></div>
-      <div><div class="num">25%</div><div><b>Team and operations</b><span>Core team, customer success, legal, finance and infrastructure for 18 months of runway.</span></div></div>
+      <div><div class="num">50%</div><div><b>Go-to-market</b><span>Pilots and commercial launch in Singapore, then Indonesia and Malaysia. <b class="mi">Milestone: 10 pilots, 25 paying clients, $100K MRR</b></span></div></div>
+      <div><div class="num">25%</div><div><b>Trust and compliance</b><span>Independent audit, penetration tests, signed builds and enterprise integrations. <b class="mi">Milestone: audit report and Cyber Trust mark by month 9</b></span></div></div>
+      <div><div class="num">25%</div><div><b>Team and operations</b><span>Customer success, integration engineers, legal and finance for 18 months of runway. <b class="mi">Milestone: delivery teams for three markets</b></span></div></div>
     </div>
   </div>
   <div class="ft"><span class="src">Allocation is planned and will be refined with investors.</span><span class="pg">12 / 12</span></div>
