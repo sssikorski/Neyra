@@ -2727,7 +2727,7 @@ body.sd-lock{overflow:hidden}
     <div class="hm-stats">
       <div class="hm-stat dc-rv"><span class="hm-big hm-word">Inventory</span><p><b>Know what you run.</b> Where public-key cryptography is used, which data must stay confidential for years, and which systems depend on vulnerable key establishment or signatures.</p></div>
       <div class="hm-stat dc-rv"><span class="hm-big hm-word">Hybrid</span><p><b>Combine, then replace.</b> Hybrid key establishment pairs a classical and a post-quantum component. Ghostdrive uses X25519 with ML-KEM-768 in supported sealed-sharing flows. File contents are protected with AES-256-GCM, which is symmetric encryption.</p></div>
-      <div class="hm-stat dc-rv"><span class="hm-big hm-word">Agility</span><p><b>Make change manageable.</b> Cryptographic agility means algorithms can be replaced without rebuilding systems. Signatures in current flows are classical; post-quantum signatures are part of the migration path, not a current claim.</p></div>
+      <div class="hm-stat dc-rv"><span class="hm-big hm-word">Agility</span><p><b>Make change manageable.</b> Cryptographic agility means algorithms can be replaced without rebuilding systems. Ghostdrive added hybrid post-quantum signatures (ML-DSA-65 with Ed25519) on its origin records on 10 December 2026, as a new format version rather than a rebuild. Identity signatures follow on the same path.</p></div>
     </div>
     <p class="fine">Wise Data is built for the post-quantum transition. It does not make a customer’s existing systems post-quantum by itself, and no part of the ecosystem is described as quantum-proof.</p>
   </div>

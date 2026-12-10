@@ -194,7 +194,7 @@ footer nav a[aria-current]{text-decoration:underline;text-underline-offset:4px}
 <ul>
 <li><b>Contenu :</b> AES-256-GCM, appliqué sur l’appareil de l’utilisateur avant le transfert d’un fichier ou d’un message.</li>
 <li><b>Établissement de clés :</b> X25519 hybride avec ML-KEM-768 (NIST FIPS 203) dans les flux de partage scellé pris en charge. Les autres flux utilisent un établissement de clés classique ; le périmètre est indiqué par déploiement.</li>
-<li><b>Signatures :</b> hybrides post-quantiques depuis décembre 2026 : ML-DSA-65 (FIPS 204) associé à Ed25519, vérifiées avec les vecteurs de test officiels.</li>
+<li><b>Signatures :</b> hybrides post-quantiques ML-DSA-65 (NIST FIPS 204) associé à Ed25519 sur les enregistrements d’origine ancrés dans le registre, actives depuis le 10 décembre 2026 et vérifiées avec les vecteurs de test officiels. Les signatures d’identité utilisent Ed25519 et passeront ensuite au même hybride.</li>
 <li><b>Transport :</b> TLS sur chaque connexion, en plus du chiffrement du contenu décrit ci-dessus.</li>
 <li><b>Examen ouvert :</b> le noyau cryptographique sous-jacent est publié sous licence Apache-2.0 ou MIT. Les applications ne sont pas open source.</li>
 </ul>
@@ -206,7 +206,7 @@ footer nav a[aria-current]{text-decoration:underline;text-underline-offset:4px}
 </ul></section><section id="ai"><h2>5. Agents d’IA et contrôle humain</h2>
 <ul>
 <li>Chaque agent a des autorisations, des outils et un périmètre de données définis. Il travaille à partir des fichiers auxquels il a eu accès.</li>
-<li>Les paiements, les messages à de nouveaux destinataires, les changements d’accès et les suppressions attendent l’approbation d’une personne.</li>
+<li>L’envoi, le partage, la suppression, les paiements, la connexion et l’exécution d’outils attendent l’approbation d’une personne, à chaque fois.</li>
 <li>Une seule commande arrête tous les agents de l’espace de travail.</li>
 <li>Les étapes et approbations des agents sont consignées dans un journal d’activité que le client peut consulter.</li>
 <li>Les résultats de l’IA peuvent être erronés. Les agents préparent le travail ; une personne responsable décide.</li>
@@ -214,7 +214,7 @@ footer nav a[aria-current]{text-decoration:underline;text-underline-offset:4px}
 <p>Un évaluateur devrait connaître ces points avant tout :</p>
 <ul>
 <li>Le relais voit les métadonnées de connexion, comme décrit plus haut. Le contenu reste scellé.</li>
-<li>L’établissement de clés post-quantique hybride ne couvre que les flux pris en charge.</li>
+<li>La protection post-quantique hybride couvre l’échange de clés dans les flux pris en charge et les signatures des enregistrements d’origine. Les signatures d’identité, l’association d’appareils et l’échange de clés des appels restent classiques.</li>
 <li>Wise Sign produit un enregistrement de signature avec une piste vérifiable. Ce n’est pas une signature électronique qualifiée au sens d’eIDAS ni une signature électronique sécurisée au sens de l’Electronic Transactions Act de Singapour.</li>
 <li>Certains composants du réseau de stockage sous-jacent en sont au stade pilote. Ceux qu’un déploiement utilise sont indiqués dans sa synthèse de sécurité.</li>
 <li>Lorsqu’un client connecte un modèle d’IA externe, ce fournisseur peut lire les instructions et le contexte qu’il reçoit.</li>

@@ -194,7 +194,7 @@ footer nav a[aria-current]{text-decoration:underline;text-underline-offset:4px}
 <ul>
 <li><b>Contenido:</b> AES-256-GCM, aplicado en el dispositivo del usuario antes de que un archivo o mensaje se mueva.</li>
 <li><b>Establecimiento de claves:</b> X25519 híbrido con ML-KEM-768 (NIST FIPS 203) en los flujos de uso compartido sellado compatibles. Los demás flujos usan establecimiento de claves clásico; el alcance se indica por implantación.</li>
-<li><b>Firmas:</b> híbridas poscuánticas desde diciembre de 2026: ML-DSA-65 (FIPS 204) junto con Ed25519, verificadas con los vectores de prueba oficiales.</li>
+<li><b>Firmas:</b> híbridas poscuánticas ML-DSA-65 (NIST FIPS 204) junto con Ed25519 en los registros de origen anclados en el libro de registro, activas desde el 10 de diciembre de 2026 y verificadas con los vectores de prueba oficiales. Las firmas de identidad usan Ed25519 y pasarán después al mismo híbrido.</li>
 <li><b>Transporte:</b> TLS en todas las conexiones, además del cifrado de contenido descrito arriba.</li>
 <li><b>Revisión abierta:</b> el núcleo criptográfico subyacente se publica bajo licencia Apache-2.0 o MIT. Las aplicaciones no son de código abierto.</li>
 </ul>
@@ -206,7 +206,7 @@ footer nav a[aria-current]{text-decoration:underline;text-underline-offset:4px}
 </ul></section><section id="ai"><h2>5. Agentes de IA y control humano</h2>
 <ul>
 <li>Cada agente tiene permisos, herramientas y alcance de datos definidos. Trabaja a partir de los archivos a los que se le ha dado acceso.</li>
-<li>Los pagos, los mensajes a nuevos destinatarios, los cambios de acceso y las eliminaciones esperan la aprobación de una persona.</li>
+<li>Enviar, compartir, borrar, pagar, iniciar sesión y ejecutar herramientas esperan la aprobación de una persona, cada vez.</li>
 <li>Un único control detiene a todos los agentes del espacio de trabajo.</li>
 <li>Los pasos y aprobaciones de los agentes se registran en un historial de actividad que el cliente puede revisar.</li>
 <li>La salida de la IA puede ser errónea. Los agentes preparan el trabajo; decide una persona responsable.</li>
@@ -214,7 +214,7 @@ footer nav a[aria-current]{text-decoration:underline;text-underline-offset:4px}
 <p>Un revisor debería conocer esto antes que nada:</p>
 <ul>
 <li>El relay ve metadatos de conexión, como se describe arriba. El contenido permanece sellado.</li>
-<li>El establecimiento de claves poscuántico híbrido solo cubre los flujos compatibles.</li>
+<li>La protección poscuántica híbrida cubre el intercambio de claves en los flujos compatibles y las firmas de los registros de origen. Las firmas de identidad, la vinculación de dispositivos y el intercambio de claves de las llamadas siguen siendo clásicos.</li>
 <li>Wise Sign genera un registro de firma con un rastro verificable. No es una firma electrónica cualificada conforme a eIDAS ni una firma electrónica segura conforme a la Ley de Transacciones Electrónicas de Singapur.</li>
 <li>Algunos componentes de la red de almacenamiento subyacente están en fase piloto. Cuáles utiliza una implantación se indica en su descripción de seguridad.</li>
 <li>Cuando un cliente conecta un modelo de IA externo, ese proveedor puede leer las instrucciones y el contexto que recibe.</li>

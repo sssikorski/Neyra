@@ -304,5 +304,20 @@
 "42b1430": "Pasca-kuantum secara bawaan: pertukaran kunci untuk pesan, undangan, dan kunci bersama. Mulai Desember 2026, tanda tangan juga hibrida: ML-DSA-65 dengan Ed25519, diperiksa terhadap vektor uji resmi. Masih klasik: penautan perangkat, transport antar-peer, dan entri buku besar.",
 "65c762b": "hibrida pasca-kuantum mulai Desember 2026: ML-DSA-65 (FIPS 204) bersama Ed25519, diperiksa terhadap vektor uji resmi.",
 "a4d565b": "Pembentukan kunci pasca-kuantum hibrida hanya mencakup alur yang didukung.",
-"d27c0c9": "Tanda tangan bersifat hibrida mulai Desember 2026. Belum tercakup: penautan perangkat dan transport antar-peer menggunakan algoritma klasik. Lihat tabel di bawah."
+"d27c0c9": "Tanda tangan bersifat hibrida mulai Desember 2026. Belum tercakup: penautan perangkat dan transport antar-peer menggunakan algoritma klasik. Lihat tabel di bawah.",
+"b28a357": "Sejak 10 Desember 2026, catatan asal yang ditambatkan di buku besar juga membawa tanda tangan pasca-kuantum hibrida: ML-DSA-65 (FIPS 204) bersama Ed25519, diperiksa terhadap vektor uji resmi. Setelah penanda tangan mengikat kunci pasca-kuantum, relay menolak catatan yang hanya klasik dari penanda tangan tersebut.",
+"dc48925": "Agen Office selalu meminta persetujuan seseorang setiap kali sebelum mengirim pesan, membagikan atau menghapus file, membayar, masuk ke layanan, menjalankan alat, atau melakukan apa pun yang melibatkan penerima, dan “ya” tersebut ditandatangani di salah satu perangkat orang itu. “Selalu izinkan” hanya dapat diatur untuk menyimpan file atau halaman dan menambahkan acara ke kalender orang itu sendiri.",
+"949e37c": "Tanda tangan pada catatan asal bersifat pasca-kuantum hibrida sejak 10 Desember 2026. Belum tercakup: tanda tangan identitas, penautan perangkat, pertukaran kunci panggilan, dan transport antar-peer masih klasik. Lihat tabel di bawah.",
+"1adc525": "ML-DSA-65 dengan Ed25519 (tanda tangan hibrida)",
+"5495291": "Tahan saat ini. Aktif sejak 10 Desember 2026",
+"a66beb3": "Klasik. Berikutnya beralih ke hibrida yang sama",
+"ef2b563": "Pasca-kuantum secara bawaan: pertukaran kunci untuk pesan, undangan, dan kunci bersama, serta sejak 10 Desember 2026 tanda tangan pada catatan asal (ML-DSA-65 dengan Ed25519). Masih klasik: tanda tangan identitas, penautan perangkat, pertukaran kunci panggilan, transport antar-peer, dan transaksi buku besar.",
+"7da4dab": "ML-DSA-65 dengan Ed25519 untuk catatan asal; Ed25519 untuk identitas",
+"34d7ee6": "pasca-kuantum hibrida ML-DSA-65 (NIST FIPS 204) bersama Ed25519 pada catatan asal yang ditambatkan di buku besar, aktif sejak 10 Desember 2026 dan diperiksa terhadap vektor uji resmi. Tanda tangan identitas menggunakan Ed25519 dan berikutnya beralih ke hibrida yang sama.",
+"0efdb08": "Mengirim, membagikan, menghapus, pembayaran, masuk ke layanan, dan menjalankan alat menunggu persetujuan seseorang, setiap kali.",
+"cd267ba": "Perlindungan pasca-kuantum hibrida mencakup pertukaran kunci pada alur yang didukung dan tanda tangan pada catatan asal. Tanda tangan identitas, penautan perangkat, dan pertukaran kunci panggilan masih klasik.",
+"24b7c23": "Catatan asal yang ditambatkan di buku besar",
+"52b5090": "Wise ID dan persetujuan",
+"801322b": "Kelincahan kriptografi berarti algoritma dapat diganti tanpa membangun ulang sistem. Ghostdrive menambahkan tanda tangan pasca-kuantum hibrida (ML-DSA-65 dengan Ed25519) pada catatan asalnya pada 10 Desember 2026, sebagai versi format baru, bukan pembangunan ulang. Tanda tangan identitas menyusul di jalur yang sama.",
+"ae8f862": "Versi 1.4 · 10 Desember 2026 · Wise Data Pte. Ltd."
 }

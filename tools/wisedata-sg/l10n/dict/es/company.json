@@ -296,5 +296,20 @@
 "42b1430": "Poscuántico por defecto: intercambio de claves para mensajes, invitaciones y claves compartidas. Desde diciembre de 2026, las firmas también son híbridas: ML-DSA-65 con Ed25519, verificadas con los vectores de prueba oficiales. Aún clásico: vinculación de dispositivos, el transporte entre pares y las entradas del registro.",
 "65c762b": "híbridas poscuánticas desde diciembre de 2026: ML-DSA-65 (FIPS 204) junto con Ed25519, verificadas con los vectores de prueba oficiales.",
 "a4d565b": "El establecimiento de claves poscuántico híbrido solo cubre los flujos compatibles.",
-"d27c0c9": "Las firmas son híbridas desde diciembre de 2026. Aún no cubiertos: la vinculación de dispositivos y el transporte entre pares usan algoritmos clásicos. Consulte la tabla siguiente."
+"d27c0c9": "Las firmas son híbridas desde diciembre de 2026. Aún no cubiertos: la vinculación de dispositivos y el transporte entre pares usan algoritmos clásicos. Consulte la tabla siguiente.",
+"b28a357": "Desde el 10 de diciembre de 2026, los registros de origen anclados en el libro de registro llevan también una firma poscuántica híbrida: ML-DSA-65 (FIPS 204) junto con Ed25519, verificada con los vectores de prueba oficiales. Cuando un firmante vincula una clave poscuántica, el relé rechaza sus registros solo clásicos.",
+"dc48925": "Los agentes de Office preguntan a una persona, cada vez, antes de enviar un mensaje, compartir o borrar un archivo, pagar, iniciar sesión, ejecutar una herramienta o hacer cualquier cosa con un destinatario, y ese «sí» se firma en uno de los dispositivos de esa persona. «Permitir siempre» solo puede configurarse para guardar un archivo o una página y añadir un evento al propio calendario.",
+"949e37c": "Las firmas de los registros de origen son híbridas poscuánticas desde el 10 de diciembre de 2026. Aún no cubiertos: las firmas de identidad, la vinculación de dispositivos, el intercambio de claves de las llamadas y el transporte entre pares son clásicos. Consulte la tabla siguiente.",
+"1adc525": "ML-DSA-65 con Ed25519 (firmas híbridas)",
+"5495291": "Resiste hoy. Activo desde el 10 de diciembre de 2026",
+"a66beb3": "Clásico. Pasa después al mismo híbrido",
+"ef2b563": "Poscuántico por defecto: intercambio de claves para mensajes, invitaciones y claves compartidas y, desde el 10 de diciembre de 2026, firmas de los registros de origen (ML-DSA-65 con Ed25519). Aún clásico: firmas de identidad, vinculación de dispositivos, intercambio de claves de las llamadas, transporte entre pares y transacciones del registro.",
+"7da4dab": "ML-DSA-65 con Ed25519 en los registros de origen; Ed25519 para identidades",
+"34d7ee6": "híbridas poscuánticas ML-DSA-65 (NIST FIPS 204) junto con Ed25519 en los registros de origen anclados en el libro de registro, activas desde el 10 de diciembre de 2026 y verificadas con los vectores de prueba oficiales. Las firmas de identidad usan Ed25519 y pasarán después al mismo híbrido.",
+"0efdb08": "Enviar, compartir, borrar, pagar, iniciar sesión y ejecutar herramientas esperan la aprobación de una persona, cada vez.",
+"cd267ba": "La protección poscuántica híbrida cubre el intercambio de claves en los flujos compatibles y las firmas de los registros de origen. Las firmas de identidad, la vinculación de dispositivos y el intercambio de claves de las llamadas siguen siendo clásicos.",
+"24b7c23": "Registros de origen anclados en el libro de registro",
+"52b5090": "Wise ID y aprobaciones",
+"801322b": "La agilidad criptográfica significa que los algoritmos pueden sustituirse sin reconstruir los sistemas. Ghostdrive añadió el 10 de diciembre de 2026 firmas poscuánticas híbridas (ML-DSA-65 con Ed25519) a sus registros de origen, como una nueva versión de formato y no como una reconstrucción. Las firmas de identidad seguirán el mismo camino.",
+"ae8f862": "Versión 1.4 · 10 de diciembre de 2026 · Wise Data Pte. Ltd."
 }

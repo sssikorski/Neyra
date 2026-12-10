@@ -297,5 +297,20 @@
 "42b1430": "Standardmäßig post-quantensicher: Schlüsselaustausch für Nachrichten, Einladungen und geteilte Schlüssel. Ab Dezember 2026 sind auch Signaturen hybrid: ML-DSA-65 mit Ed25519, geprüft gegen die offiziellen Testvektoren. Noch klassisch: Geräteverknüpfung, der Transport zwischen Peers und Registereinträge.",
 "65c762b": "ab Dezember 2026 hybrid post-quantensicher: ML-DSA-65 (FIPS 204) zusammen mit Ed25519, geprüft gegen die offiziellen Testvektoren.",
 "a4d565b": "Hybrider Post-Quanten-Schlüsselaustausch deckt nur unterstützte Abläufe ab.",
-"d27c0c9": "Signaturen sind ab Dezember 2026 hybrid. Noch nicht abgedeckt: Geräteverknüpfung und der Transport zwischen Peers nutzen klassische Algorithmen. Siehe Tabelle unten."
+"d27c0c9": "Signaturen sind ab Dezember 2026 hybrid. Noch nicht abgedeckt: Geräteverknüpfung und der Transport zwischen Peers nutzen klassische Algorithmen. Siehe Tabelle unten.",
+"b28a357": "Seit dem 10. Dezember 2026 tragen im Register verankerte Herkunftseinträge zusätzlich eine hybride Post-Quanten-Signatur: ML-DSA-65 (FIPS 204) zusammen mit Ed25519, geprüft gegen die offiziellen Testvektoren. Sobald ein Unterzeichner einen Post-Quanten-Schlüssel gebunden hat, weist das Relay rein klassische Einträge dieses Unterzeichners zurück.",
+"dc48925": "Office-Agenten fragen jedes Mal eine Person, bevor sie eine Nachricht senden, eine Datei teilen oder löschen, zahlen, sich anmelden, ein Werkzeug ausführen oder irgendetwas mit einem Empfänger tun, und das „Ja“ wird auf einem Gerät dieser Person signiert. „Immer erlauben“ lässt sich nur für das Speichern einer Datei oder Seite und das Eintragen eines Termins in den eigenen Kalender festlegen.",
+"949e37c": "Signaturen auf Herkunftseinträgen sind seit dem 10. Dezember 2026 hybrid post-quantensicher. Noch nicht abgedeckt: Identitätssignaturen, Geräteverknüpfung, Schlüsselaustausch für Anrufe und der Transport zwischen Peers sind klassisch. Siehe Tabelle unten.",
+"1adc525": "ML-DSA-65 mit Ed25519 (hybride Signaturen)",
+"5495291": "Hält heute stand. Aktiv seit dem 10. Dezember 2026",
+"a66beb3": "Klassisch. Wechselt als Nächstes auf dasselbe Hybridverfahren",
+"ef2b563": "Standardmäßig post-quantensicher: Schlüsselaustausch für Nachrichten, Einladungen und geteilte Schlüssel sowie seit dem 10. Dezember 2026 Signaturen auf Herkunftseinträgen (ML-DSA-65 mit Ed25519). Noch klassisch: Identitätssignaturen, Geräteverknüpfung, Schlüsselaustausch für Anrufe, der Transport zwischen Peers und Registertransaktionen.",
+"7da4dab": "ML-DSA-65 mit Ed25519 für Herkunftseinträge; Ed25519 für Identitäten",
+"34d7ee6": "hybrid post-quantensicher mit ML-DSA-65 (NIST FIPS 204) zusammen mit Ed25519 für im Register verankerte Herkunftseinträge, aktiv seit dem 10. Dezember 2026 und geprüft gegen die offiziellen Testvektoren. Identitätssignaturen nutzen Ed25519 und wechseln als Nächstes auf dasselbe Hybridverfahren.",
+"0efdb08": "Senden, Teilen, Löschen, Zahlungen, Anmeldungen und das Ausführen von Werkzeugen warten jedes Mal auf die Freigabe durch eine Person.",
+"cd267ba": "Hybrider Post-Quanten-Schutz umfasst den Schlüsselaustausch in unterstützten Abläufen und Signaturen auf Herkunftseinträgen. Identitätssignaturen, Geräteverknüpfung und der Schlüsselaustausch für Anrufe sind noch klassisch.",
+"24b7c23": "Im Register verankerte Herkunftseinträge",
+"52b5090": "Wise IDs und Freigaben",
+"801322b": "Kryptografische Agilität bedeutet, dass Algorithmen ersetzt werden können, ohne Systeme neu zu bauen. Ghostdrive hat am 10. Dezember 2026 hybride Post-Quanten-Signaturen (ML-DSA-65 mit Ed25519) für seine Herkunftseinträge eingeführt, als neue Formatversion statt eines Neubaus. Identitätssignaturen folgen auf demselben Weg.",
+"ae8f862": "Version 1.4 · 10. Dezember 2026 · Wise Data Pte. Ltd."
 }

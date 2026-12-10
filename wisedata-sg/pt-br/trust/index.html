@@ -194,7 +194,7 @@ footer nav a[aria-current]{text-decoration:underline;text-underline-offset:4px}
 <ul>
 <li><b>Conteúdo:</b> AES-256-GCM, aplicado no dispositivo do usuário antes de um arquivo ou mensagem se mover.</li>
 <li><b>Estabelecimento de chaves:</b> X25519 híbrido com ML-KEM-768 (NIST FIPS 203) em fluxos de compartilhamento lacrado compatíveis. Os demais fluxos usam estabelecimento de chaves clássico; o escopo é listado por implantação.</li>
-<li><b>Assinaturas:</b> híbridas pós-quânticas desde dezembro de 2026: ML-DSA-65 (FIPS 204) junto com Ed25519, verificadas com os vetores de teste oficiais.</li>
+<li><b>Assinaturas:</b> híbridas pós-quânticas ML-DSA-65 (NIST FIPS 204) junto com Ed25519 nos registros de origem ancorados no livro de registro, ativas desde 10 de dezembro de 2026 e verificadas com os vetores de teste oficiais. As assinaturas de identidade usam Ed25519 e passam em seguida ao mesmo híbrido.</li>
 <li><b>Transporte:</b> TLS em todas as conexões, além da criptografia de conteúdo acima.</li>
 <li><b>Revisão aberta:</b> o núcleo criptográfico subjacente é publicado sob a licença Apache-2.0 ou MIT. Os aplicativos não são de código aberto.</li>
 </ul>
@@ -206,7 +206,7 @@ footer nav a[aria-current]{text-decoration:underline;text-underline-offset:4px}
 </ul></section><section id="ai"><h2>5. Agentes de IA e controle humano</h2>
 <ul>
 <li>Cada agente tem permissões, ferramentas e escopo de dados definidos. Ele trabalha com os arquivos aos quais recebeu acesso.</li>
-<li>Pagamentos, mensagens a novos destinatários, mudanças de acesso e exclusões aguardam a aprovação de uma pessoa.</li>
+<li>Enviar, compartilhar, excluir, pagar, fazer login e executar ferramentas aguardam a aprovação de uma pessoa, toda vez.</li>
 <li>Um único controle para todos os agentes do workspace.</li>
 <li>As etapas e aprovações dos agentes são registradas em uma trilha de atividades que o cliente pode revisar.</li>
 <li>A saída da IA pode estar errada. Os agentes preparam o trabalho; uma pessoa responsável decide.</li>
@@ -214,7 +214,7 @@ footer nav a[aria-current]{text-decoration:underline;text-underline-offset:4px}
 <p>Um revisor deve saber estes pontos antes de qualquer outro:</p>
 <ul>
 <li>O relay vê metadados de conexão, como descrito acima. O conteúdo permanece lacrado.</li>
-<li>O estabelecimento de chaves pós-quântico híbrido cobre apenas os fluxos compatíveis.</li>
+<li>A proteção pós-quântica híbrida cobre a troca de chaves nos fluxos compatíveis e as assinaturas dos registros de origem. Assinaturas de identidade, vinculação de dispositivos e troca de chaves das chamadas ainda são clássicas.</li>
 <li>O Wise Sign gera um registro de assinatura com trilha verificável. Não é uma assinatura eletrônica qualificada nos termos do eIDAS nem uma assinatura eletrônica segura nos termos da Lei de Transações Eletrônicas de Singapura.</li>
 <li>Alguns componentes da rede de armazenamento subjacente estão em estágio piloto. Quais deles uma implantação usa consta na sua visão geral de segurança.</li>
 <li>Quando um cliente conecta um modelo de IA externo, esse provedor pode ler os prompts e o contexto que recebe.</li>

@@ -197,7 +197,7 @@
     <div class="hm-stats">
       <div class="hm-stat dc-rv"><span class="hm-big hm-word">盘点</span><p><b>清楚自己在运行什么。</b> 公钥密码用在哪里，哪些数据必须保密多年，哪些系统依赖易受攻击的密钥建立或签名。</p></div>
       <div class="hm-stat dc-rv"><span class="hm-big hm-word">混合</span><p><b>先组合，再替换。</b> 混合密钥建立将一个经典组件与一个后量子组件结合。Ghostdrive 在受支持的密封共享流程中使用 X25519 与 ML-KEM-768。文件内容由 AES-256-GCM 保护，这是对称加密。</p></div>
-      <div class="hm-stat dc-rv"><span class="hm-big hm-word">敏捷</span><p><b>让变化可控。</b> 密码敏捷性意味着无需重建系统即可替换算法。当前流程中的签名是经典签名；后量子签名是迁移路径的一部分，而不是当前的声明。</p></div>
+      <div class="hm-stat dc-rv"><span class="hm-big hm-word">敏捷</span><p><b>让变化可控。</b> 密码敏捷性意味着无需重建系统即可替换算法。Ghostdrive 于 2026 年 12 月 10 日为其来源记录加入了混合后量子签名（ML-DSA-65 与 Ed25519），以新的格式版本实现，而非重建系统。身份签名将沿同一路径跟进。</p></div>
     </div>
     <p class="fine">Wise Data 为后量子过渡而构建。它本身并不能让客户现有的系统具备后量子能力，生态中也没有任何部分被描述为“绝对量子安全”。</p>
   </div>

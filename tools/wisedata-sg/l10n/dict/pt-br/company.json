@@ -300,5 +300,20 @@
 "42b1430": "Pós-quântico por padrão: troca de chaves para mensagens, convites e chaves compartilhadas. Desde dezembro de 2026, as assinaturas também são híbridas: ML-DSA-65 com Ed25519, verificadas com os vetores de teste oficiais. Ainda clássico: vinculação de dispositivos, o transporte entre pares e as entradas do registro.",
 "65c762b": "híbridas pós-quânticas desde dezembro de 2026: ML-DSA-65 (FIPS 204) junto com Ed25519, verificadas com os vetores de teste oficiais.",
 "a4d565b": "O estabelecimento de chaves pós-quântico híbrido cobre apenas os fluxos compatíveis.",
-"d27c0c9": "As assinaturas são híbridas desde dezembro de 2026. Ainda não cobertos: a vinculação de dispositivos e o transporte entre pares usam algoritmos clássicos. Veja a tabela abaixo."
+"d27c0c9": "As assinaturas são híbridas desde dezembro de 2026. Ainda não cobertos: a vinculação de dispositivos e o transporte entre pares usam algoritmos clássicos. Veja a tabela abaixo.",
+"b28a357": "Desde 10 de dezembro de 2026, os registros de origem ancorados no livro de registro também levam uma assinatura pós-quântica híbrida: ML-DSA-65 (FIPS 204) junto com Ed25519, verificada com os vetores de teste oficiais. Depois que um signatário vincula uma chave pós-quântica, o relay recusa registros apenas clássicos desse signatário.",
+"dc48925": "Os agentes do Office perguntam a uma pessoa, toda vez, antes de enviar uma mensagem, compartilhar ou excluir um arquivo, pagar, fazer login, executar uma ferramenta ou fazer qualquer coisa com um destinatário, e esse “sim” é assinado em um dos dispositivos dessa pessoa. “Sempre permitir” só pode ser definido para salvar um arquivo ou uma página e adicionar um evento à própria agenda.",
+"949e37c": "As assinaturas dos registros de origem são híbridas pós-quânticas desde 10 de dezembro de 2026. Ainda não cobertos: assinaturas de identidade, vinculação de dispositivos, troca de chaves das chamadas e o transporte entre pares são clássicos. Veja a tabela abaixo.",
+"1adc525": "ML-DSA-65 com Ed25519 (assinaturas híbridas)",
+"5495291": "Resiste hoje. Ativo desde 10 de dezembro de 2026",
+"a66beb3": "Clássico. Passa em seguida ao mesmo híbrido",
+"ef2b563": "Pós-quântico por padrão: troca de chaves para mensagens, convites e chaves compartilhadas e, desde 10 de dezembro de 2026, assinaturas dos registros de origem (ML-DSA-65 com Ed25519). Ainda clássico: assinaturas de identidade, vinculação de dispositivos, troca de chaves das chamadas, o transporte entre pares e as transações do registro.",
+"7da4dab": "ML-DSA-65 com Ed25519 nos registros de origem; Ed25519 para identidades",
+"34d7ee6": "híbridas pós-quânticas ML-DSA-65 (NIST FIPS 204) junto com Ed25519 nos registros de origem ancorados no livro de registro, ativas desde 10 de dezembro de 2026 e verificadas com os vetores de teste oficiais. As assinaturas de identidade usam Ed25519 e passam em seguida ao mesmo híbrido.",
+"0efdb08": "Enviar, compartilhar, excluir, pagar, fazer login e executar ferramentas aguardam a aprovação de uma pessoa, toda vez.",
+"cd267ba": "A proteção pós-quântica híbrida cobre a troca de chaves nos fluxos compatíveis e as assinaturas dos registros de origem. Assinaturas de identidade, vinculação de dispositivos e troca de chaves das chamadas ainda são clássicas.",
+"24b7c23": "Registros de origem ancorados no livro de registro",
+"52b5090": "Wise ID e aprovações",
+"801322b": "Agilidade criptográfica significa que os algoritmos podem ser substituídos sem reconstruir os sistemas. O Ghostdrive adicionou em 10 de dezembro de 2026 assinaturas pós-quânticas híbridas (ML-DSA-65 com Ed25519) aos seus registros de origem, como uma nova versão de formato e não como uma reconstrução. As assinaturas de identidade seguem o mesmo caminho.",
+"ae8f862": "Versão 1.4 · 10 de dezembro de 2026 · Wise Data Pte. Ltd."
 }

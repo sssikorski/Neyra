@@ -376,6 +376,7 @@ S = [
   'Limits: the host’s device holds every epoch’s secret, and the call ends when the host leaves. Tested on Chromium browsers.'])),
  ('records', 'Signatures and records', 'Everything that must be provable later is signed by the person who did it.', ul([
   'Every record is an Ed25519 signature over a fixed domain string, a kind and canonical JSON.',
+  'Since 10 December 2026, origin records anchored in the ledger also carry a hybrid post-quantum signature: ML-DSA-65 (FIPS 204) together with Ed25519, checked against the official test vectors. Once a signer binds a post-quantum key, the relay refuses classical-only records from that signer.',
   'Sign: each step of an envelope (sent, opened, signed, declined) is a signed event that carries the hash of the one before. A finished PDF carries its stamp, a certificate page and the signed record.',
   'A signed PDF is checked on your device against its record. The file is not uploaded; the times of its seals are read from the ledger.',
   'These are simple electronic signatures: not certificate-based (PAdES) signatures, and without a third-party timestamp.'])),
@@ -393,12 +394,12 @@ S = [
   '<b>With your own API key:</b> the request goes to that provider under its terms.',
   '<b>Network AI:</b> an operator’s server answers and reads the request to do so. Requests are signed, valid for two minutes and refused if replayed.',
   'Consent is per source and per provider, every use beyond the device is logged in your vault, and a locked vault means no.',
-  'Office agents always stop for a person before paying, sending to a new recipient, signing in or deleting outside the vault. “Always allow” cannot be set for payments, sign-ins, tool calls or file sharing, and a device signs each approval.',
+  'Office agents ask a person every time before sending a message, sharing or deleting a file, paying, signing in, running a tool or doing anything with a recipient, and the “yes” is signed on one of that person’s devices. “Always allow” can be set only for saving a file or a page and adding an event to the person’s own calendar.',
   'Outside AI tools connect through MCP with OAuth 2.1 (PKCE, access tokens of one hour, rotating refresh tokens of 30 days); this passes through our relay and needs a node that holds the vault.'])),
  ('attacks', 'Under attack', 'Five ways someone tries to get in, what they come away with, and why.', table([
   ['', 'What they get', 'Why it holds'],
   ['Someone takes over a relay or storage server', 'Sealed blocks and envelopes, with their size classes, times and IP addresses. No content, no keys and no sender.', 'Keys are made on devices and never sent. Each file has its own random key. A changed block no longer matches its address and is refused.'],
-  ['Someone records traffic now to decrypt it with a future quantum computer', 'Shared keys stay sealed: X25519 and ML-KEM-768 would both have to be broken. Stored content is symmetric AES-256.', 'Signatures are hybrid from December 2026. Not yet covered: device linking and the transport between peers use classical algorithms. See the table below.'],
+  ['Someone records traffic now to decrypt it with a future quantum computer', 'Shared keys stay sealed: X25519 and ML-KEM-768 would both have to be broken. Stored content is symmetric AES-256.', 'Signatures on origin records are hybrid post-quantum since 10 December 2026. Not yet covered: identity signatures, device linking, call key exchange and the transport between peers are classical. See the table below.'],
   ['An insider at Wise Data, or a legal order sent to us', 'No accounts to search, no keys to hand over and no reset to perform. What our servers see is listed above.', 'A person is a key pair made on their own device. A node that keeps a backup holds a root key, so it belongs on your hardware.'],
   ['A laptop is stolen', 'A sealed vault on its disk.', 'The root key is wrapped by the passkey or opened by the 24 words, and the vault locks after 15 minutes. An unlocked device can read what its user can.'],
   ['Someone impersonates a colleague or our login page', 'A passkey prompt that does not work on a fake site.', 'Passkeys are bound to the real domain. Linking a new device needs a six-digit code shown on both screens, valid for ten minutes.'],
@@ -408,20 +409,21 @@ S = [
   ['AES-256-GCM · HKDF-SHA-256 · SHA-256', 'File, note and password content, call frames', 'About 128 bits of security remain', 'Resists today'],
   ['X-Wing: X25519 with ML-KEM-768', 'Messages, invitations and keys shared between people', 'Both halves would have to be broken', 'Resists today'],
   ['Passkey PRF · 24-word root', 'Unlocking and recovery', 'Symmetric 256-bit secrets', 'Resists today'],
-  ['Ed25519 signatures', 'Wise IDs, records and approvals', 'Could forge future signatures; sealed data stays sealed', 'Hybrid with ML-DSA-65 (FIPS 204) from December 2026'],
+  ['ML-DSA-65 with Ed25519 (hybrid signatures)', 'Origin records anchored in the ledger', 'Both halves would have to be broken', 'Resists today. Live since 10 December 2026'],
+  ['Ed25519 signatures', 'Wise IDs and approvals', 'Could forge future signatures; sealed data stays sealed', 'Classical. Moving to the same hybrid next'],
   ['X25519 device linking · Noise transport between peers', 'Adding a device, connections between peers', 'Classical; the transport carries content that is already sealed', 'Classical. Hybrid upgrade planned'],
  ])),
  ('limits', 'Limits, stated plainly', 'What this design does not do, so that nobody finds out later.', ul([
   'The app is the trusted base. An unlocked device, or a modified app, can read what its user can.',
   'Servers see limited metadata: size classes rather than exact sizes, times, IP addresses and the Wise ID a sealed message is for. The sender travels inside the seal.',
   'Your network log will show hosts that are not ours: on first use the app fetches its on-device models from Hugging Face, which sees your IP address, and the relay answers from our technology provider’s domain.',
-  'Post-quantum by default: key exchange for messages, invitations and shared keys. From December 2026, signatures are hybrid as well: ML-DSA-65 with Ed25519, checked against the official test vectors. Still classical: device linking, the transport between peers and ledger entries.',
+  'Post-quantum by default: key exchange for messages, invitations and shared keys, and, since 10 December 2026, signatures on origin records (ML-DSA-65 with Ed25519). Still classical: identity signatures, device linking, call key exchange, the transport between peers and ledger transactions.',
   'Access already given cannot be recalled: a removed member or a link’s reader keeps what they opened.',
   'No recovery by us: without the 24 words or a signed-in device, a vault cannot be opened by anyone.',
   'No single sign-on, admin console or uptime commitment yet.'])),
  ('algorithms', 'Algorithms', 'Standard, published primitives. Nothing home-made.',
   '<div class="wo-tw"><table class="wo-t"><thead><tr><th scope="col">Purpose</th><th scope="col">Algorithm</th></tr></thead><tbody>' + ''.join('<tr><th scope="row">%s</th><td>%s</td></tr>' % (e(a), e(b)) for a, b in [
-      ('Content encryption', 'AES-256-GCM'), ('Key derivation', 'HKDF-SHA-256'), ('Hashing and addressing', 'SHA-256 (CIDv1)'), ('Signatures', 'Ed25519'),
+      ('Content encryption', 'AES-256-GCM'), ('Key derivation', 'HKDF-SHA-256'), ('Hashing and addressing', 'SHA-256 (CIDv1)'), ('Signatures', 'ML-DSA-65 with Ed25519 on origin records; Ed25519 for identities'),
       ('Key exchange for sharing', 'X-Wing: X25519 with ML-KEM-768'), ('Device linking', 'X25519, XChaCha20-Poly1305'), ('Recovery words', 'BIP-39 word list, 24 words'),
       ('Passkeys', 'WebAuthn with the PRF extension'), ('Ledger', 'Hyperledger Besu, QBFT consensus')]) + '</tbody></table></div>'
   + '<p class="note">Built on the open-source <a href="/ghostdrive/">Ghostdrive</a> protocol, whose code can be read and checked. Questions from your security team: <a href="mailto:be@wisedata.sg">be@wisedata.sg</a>.</p>'),
@@ -436,7 +438,7 @@ m = hero([('Wise Office', '/office/'), ('Security', None)], 'Technical overview'
          'Keys are made on your devices, content is encrypted there, and servers carry what they cannot open. This page says how, with the algorithms, and where the limits are.',
          [('Book a security briefing', '/office/#start', 'btn-primary'), ('Enterprise', '/office/enterprise/', 'btn-ghost')])
 nav = '<nav class="tech-nav" aria-label="On this page">%s</nav>' % ''.join('<a href="#%s">%s</a>' % (k, e(t)) for k, t, _, _ in S)
-m += '<section class="band bt"><div class="wrap"><span class="kc-h">In five lines</span><h2>The short version.</h2>%s<p class="fine" style="margin-top:18px">Version 1.3 · 10 December 2026 · Wise Data Pte. Ltd.</p>%s<div class="tech">%s</div></div></section>' % (
+m += '<section class="band bt"><div class="wrap"><span class="kc-h">In five lines</span><h2>The short version.</h2>%s<p class="fine" style="margin-top:18px">Version 1.4 · 10 December 2026 · Wise Data Pte. Ltd.</p>%s<div class="tech">%s</div></div></section>' % (
     '<div class="tech" style="margin-top:0"><section style="border:0;padding-top:10px">' + five.replace('<ol class="five">', '<ul class="five">').replace('</ol>', '</ul>') + '</section></div>',
     nav, ''.join('<section id="%s"><h2>%s</h2><p class="lede">%s</p>%s</section>' % (k, e(t), e(l), b) for k, t, l, b in S))
 m += cta(title='Questions from your security team?', lede='We brief your IT on the architecture, the cryptography and the list of what our servers can see.')

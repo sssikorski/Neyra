@@ -298,5 +298,20 @@
 "42b1430": "Post-quantique par défaut : échange de clés pour les messages, les invitations et les clés partagées. Depuis décembre 2026, les signatures sont aussi hybrides : ML-DSA-65 avec Ed25519, vérifiées avec les vecteurs de test officiels. Encore classique : association d’appareils, transport entre pairs et entrées du registre.",
 "65c762b": "hybrides post-quantiques depuis décembre 2026 : ML-DSA-65 (FIPS 204) associé à Ed25519, vérifiées avec les vecteurs de test officiels.",
 "a4d565b": "L’établissement de clés post-quantique hybride ne couvre que les flux pris en charge.",
-"d27c0c9": "Les signatures sont hybrides depuis décembre 2026. Pas encore couverts : l’association d’appareils et le transport entre pairs utilisent des algorithmes classiques. Voir le tableau ci-dessous."
+"d27c0c9": "Les signatures sont hybrides depuis décembre 2026. Pas encore couverts : l’association d’appareils et le transport entre pairs utilisent des algorithmes classiques. Voir le tableau ci-dessous.",
+"b28a357": "Depuis le 10 décembre 2026, les enregistrements d’origine ancrés dans le registre portent aussi une signature post-quantique hybride : ML-DSA-65 (FIPS 204) associé à Ed25519, vérifiée avec les vecteurs de test officiels. Dès qu’un signataire a lié une clé post-quantique, le relais refuse ses enregistrements uniquement classiques.",
+"dc48925": "Les agents Office demandent à une personne, à chaque fois, avant d’envoyer un message, de partager ou supprimer un fichier, de payer, de se connecter, d’exécuter un outil ou de faire quoi que ce soit impliquant un destinataire, et ce « oui » est signé sur l’un des appareils de cette personne. « Toujours autoriser » ne peut être défini que pour enregistrer un fichier ou une page et ajouter un événement à son propre agenda.",
+"949e37c": "Les signatures des enregistrements d’origine sont hybrides post-quantiques depuis le 10 décembre 2026. Pas encore couverts : les signatures d’identité, l’association d’appareils, l’échange de clés des appels et le transport entre pairs sont classiques. Voir le tableau ci-dessous.",
+"1adc525": "ML-DSA-65 avec Ed25519 (signatures hybrides)",
+"5495291": "Résiste aujourd’hui. Actif depuis le 10 décembre 2026",
+"a66beb3": "Classique. Passe ensuite au même hybride",
+"ef2b563": "Post-quantique par défaut : échange de clés pour les messages, les invitations et les clés partagées, et, depuis le 10 décembre 2026, signatures des enregistrements d’origine (ML-DSA-65 avec Ed25519). Encore classique : signatures d’identité, association d’appareils, échange de clés des appels, transport entre pairs et transactions du registre.",
+"7da4dab": "ML-DSA-65 avec Ed25519 pour les enregistrements d’origine ; Ed25519 pour les identités",
+"34d7ee6": "hybrides post-quantiques ML-DSA-65 (NIST FIPS 204) associé à Ed25519 sur les enregistrements d’origine ancrés dans le registre, actives depuis le 10 décembre 2026 et vérifiées avec les vecteurs de test officiels. Les signatures d’identité utilisent Ed25519 et passeront ensuite au même hybride.",
+"0efdb08": "L’envoi, le partage, la suppression, les paiements, la connexion et l’exécution d’outils attendent l’approbation d’une personne, à chaque fois.",
+"cd267ba": "La protection post-quantique hybride couvre l’échange de clés dans les flux pris en charge et les signatures des enregistrements d’origine. Les signatures d’identité, l’association d’appareils et l’échange de clés des appels restent classiques.",
+"24b7c23": "Enregistrements d’origine ancrés dans le registre",
+"52b5090": "Wise ID et approbations",
+"801322b": "L’agilité cryptographique signifie que les algorithmes peuvent être remplacés sans reconstruire les systèmes. Ghostdrive a ajouté le 10 décembre 2026 des signatures post-quantiques hybrides (ML-DSA-65 avec Ed25519) à ses registres d’origine, sous la forme d’une nouvelle version de format et non d’une refonte. Les signatures d’identité suivront le même chemin.",
+"ae8f862": "Version 1.4 · 10 décembre 2026 · Wise Data Pte. Ltd."
 }

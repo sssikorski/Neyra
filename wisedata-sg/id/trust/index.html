@@ -194,7 +194,7 @@ footer nav a[aria-current]{text-decoration:underline;text-underline-offset:4px}
 <ul>
 <li><b>Konten:</b> AES-256-GCM, diterapkan di perangkat pengguna sebelum file atau pesan berpindah.</li>
 <li><b>Penetapan kunci:</b> X25519 hibrida dengan ML-KEM-768 (NIST FIPS 203) pada alur berbagi tersegel yang didukung. Alur lain memakai penetapan kunci klasik; cakupannya dicantumkan per penerapan.</li>
-<li><b>Tanda tangan:</b> hibrida pasca-kuantum mulai Desember 2026: ML-DSA-65 (FIPS 204) bersama Ed25519, diperiksa terhadap vektor uji resmi.</li>
+<li><b>Tanda tangan:</b> pasca-kuantum hibrida ML-DSA-65 (NIST FIPS 204) bersama Ed25519 pada catatan asal yang ditambatkan di buku besar, aktif sejak 10 Desember 2026 dan diperiksa terhadap vektor uji resmi. Tanda tangan identitas menggunakan Ed25519 dan berikutnya beralih ke hibrida yang sama.</li>
 <li><b>Transpor:</b> TLS pada setiap koneksi, selain enkripsi konten di atas.</li>
 <li><b>Tinjauan terbuka:</b> inti kriptografi yang mendasarinya dipublikasikan di bawah lisensi Apache-2.0 atau MIT. Aplikasinya bukan sumber terbuka.</li>
 </ul>
@@ -206,7 +206,7 @@ footer nav a[aria-current]{text-decoration:underline;text-underline-offset:4px}
 </ul></section><section id="ai"><h2>5. Agen AI dan kendali manusia</h2>
 <ul>
 <li>Setiap agen memiliki izin, alat, dan cakupan data yang ditetapkan. Ia bekerja dari file yang diberi akses kepadanya.</li>
-<li>Pembayaran, pesan ke penerima baru, perubahan akses, dan penghapusan menunggu persetujuan seseorang.</li>
+<li>Mengirim, membagikan, menghapus, pembayaran, masuk ke layanan, dan menjalankan alat menunggu persetujuan seseorang, setiap kali.</li>
 <li>Satu kendali menghentikan semua agen di ruang kerja.</li>
 <li>Langkah agen dan persetujuan dicatat dalam jejak aktivitas yang dapat ditinjau pelanggan.</li>
 <li>Keluaran AI bisa salah. Agen menyiapkan pekerjaan; orang yang bertanggung jawab yang memutuskan.</li>
@@ -214,7 +214,7 @@ footer nav a[aria-current]{text-decoration:underline;text-underline-offset:4px}
 <p>Peninjau sebaiknya mengetahui hal-hal ini sebelum yang lain:</p>
 <ul>
 <li>Relay melihat metadata koneksi, sebagaimana dijelaskan di atas. Konten tetap tersegel.</li>
-<li>Pembentukan kunci pasca-kuantum hibrida hanya mencakup alur yang didukung.</li>
+<li>Perlindungan pasca-kuantum hibrida mencakup pertukaran kunci pada alur yang didukung dan tanda tangan pada catatan asal. Tanda tangan identitas, penautan perangkat, dan pertukaran kunci panggilan masih klasik.</li>
 <li>Wise Sign menghasilkan catatan tanda tangan dengan jejak yang dapat diverifikasi. Ini bukan tanda tangan elektronik tersertifikasi (qualified) menurut eIDAS atau tanda tangan elektronik yang aman menurut Electronic Transactions Act Singapura.</li>
 <li>Beberapa komponen jaringan penyimpanan yang mendasarinya masih pada tahap pilot. Komponen mana yang dipakai suatu penerapan dinyatakan dalam ringkasan keamanannya.</li>
 <li>Saat pelanggan menghubungkan model AI luar, penyedia itu dapat membaca prompt dan konteks yang diterimanya.</li>
