@@ -15,7 +15,7 @@ def mail(addr):
 
 STATUS_BOX = """<div class="box"><p><b>Assurance status, December 2026.</b> Wise Data holds no independent security certification,
 and no independent audit has been completed. The programme has started: a penetration test is being scoped and ISO/IEC 27001
-preparation is under way. This page describes what is implemented today, including its limits, so that your team can decide
+preparation is under way. We aim to complete independent audits by March 2027. This page describes what is implemented today, including its limits, so that your team can decide
 whether to take us into a full technical and legal due diligence.</p></div>"""
 
 # Data-flow diagram: where content is readable, and what crosses each boundary.
@@ -102,7 +102,7 @@ operate customer infrastructure or rent compute.</p>
 <ul>
 <li><b>Content:</b> AES-256-GCM, applied on the user’s device before a file or message moves.</li>
 <li><b>Key establishment:</b> hybrid X25519 with ML-KEM-768 (NIST FIPS 203) in supported sealed-sharing flows. Other flows use classical key establishment; the scope is listed per deployment.</li>
-<li><b>Signatures:</b> Ed25519. These are classical, not post-quantum. Post-quantum signatures (ML-DSA, FIPS 204) are planned, not implemented.</li>
+<li><b>Signatures:</b> Ed25519, which is classical. Hybrid post-quantum signatures (ML-DSA-65, FIPS 204, together with Ed25519) are built and pass the official test vectors; switching them on is planned for 17 December 2026.</li>
 <li><b>Transport:</b> TLS on every connection, in addition to the content encryption above.</li>
 <li><b>Open review:</b> the underlying cryptographic core is published under the Apache-2.0 or MIT licence. The applications are not open source.</li>
 </ul>
@@ -129,7 +129,7 @@ and installing it does not make a customer’s other systems post-quantum.</p>""
 <p>A reviewer should know these before anything else:</p>
 <ul>
 <li>The relay sees connection metadata, as described above. Content stays sealed.</li>
-<li>Signatures are classical. Hybrid post-quantum protection covers key establishment in supported flows only.</li>
+<li>Signatures stay classical until hybrid signatures are switched on, planned for 17 December 2026. Hybrid post-quantum key establishment covers supported flows only.</li>
 <li>Wise Sign produces a signature record with a verifiable trail. It is not a qualified electronic signature under eIDAS or a secure electronic signature under Singapore’s Electronic Transactions Act.</li>
 <li>Some components of the underlying storage network are at pilot stage. Which of them a deployment uses is stated in its security overview.</li>
 <li>When a customer connects an outside AI model, that provider can read the prompts and context it receives.</li>
@@ -168,6 +168,26 @@ designs each layer for the post-quantum transition. We do not host government da
 </ul>
 <p>Documents beyond this site are shared under NDA. Write to """ + mail(MAIL) + """, or use the
 <a href="/#gov">government enquiry form</a>.</p>"""),
+
+ ('pilot', 'How a pilot works', """
+<p>We supply the technology; it runs in your network, under your control. You deploy it on your own servers and run the
+tests, penetration test and state assessment you need. We support that work as the developer.</p>
+<div class="tw"><table>
+<tr><th>We provide</th><th>You do</th></tr>
+<tr><td>The technology: device-side encryption, post-quantum protection, storage with proofs of storage, and a ledger of record set up for your network</td><td>Deploy it on your own servers, in your own network</td></tr>
+<tr><td>Help building the infrastructure: storage nodes, relays, ledger nodes and validators</td><td>Run the test environment and manage your staff’s access</td></tr>
+<tr><td>Test tools: more than 2,500 automated tests in the core packages, a speed test for your hardware and a health check for every node</td><td>Run your own tests, an independent penetration test and any state assessment you need</td></tr>
+<tr><td>Documentation and source code for an accredited assessment, under NDA</td><td>Choose the laboratory and the certification body</td></tr>
+</table></div>
+<p>The success criteria we propose to test against: every critical access, revocation and logging scenario passes; no
+unresolved critical or high vulnerabilities; data loss of no more than four hours and recovery within eight hours; and no
+outside connection you have not agreed. Load, recovery times and speed on your hardware have not been measured yet. We
+measure them in the pilot rather than promise them in advance.</p>
+<p>What is still to be built is staged openly. Before a pilot starts: an isolated build in which every connection goes only
+to addresses you set. During the pilot: organisational key recovery that needs several administrators, an admin console,
+event export to your SIEM, full export and verified deletion. Before rollout: signed builds, directory integration
+(AD/LDAP), qualified electronic signatures and an independent audit. We acknowledge a vulnerability report within three
+business days and aim to fix a critical one within 14 days.</p>"""),
 
  ('jurisdictions', 'Assessments by jurisdiction', STATUS_BOX + """
 <div class="tw"><table>

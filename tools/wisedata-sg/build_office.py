@@ -385,7 +385,8 @@ S = [
   'What is written: the root of a batch of signing-step fingerprints (a SHA-256 Merkle tree), short anchors of record logs, and the issue and use of AI credits.',
   'What is never written: files, document text, names or email addresses. A credit entry carries a payment reference, which only we can link to a customer.',
   'Credits are entries in a contract with no transfer out of a company: they are issued to it, moved among its members, used, revoked or refunded.',
-  'Who runs it: the ledger is operated by Wise Data’s technology provider, and one team runs all five validators today. It is a pilot network, not an independent public chain: it proves a record was not changed after sealing to anyone who trusts those validators.'])),
+  'Who runs it: the ledger is operated by Wise Data’s technology provider, and one team runs all five validators today. It is a pilot network, not an independent public chain: it proves a record was not changed after sealing to anyone who trusts those validators.',
+  'On your own premises, the ledger can run as your own Besu network: we install and configure the validators with your team, with no tokens and no payments.'])),
  ('ai', 'AI and agents', 'You choose where a model runs, and each answer records which one it was.', ul([
   '<b>On the device:</b> a 560 MB model (Qwen, WebGPU) runs in the browser. Its files are pinned by SHA-256. Nothing leaves.',
   '<b>On your server:</b> any endpoint that speaks the OpenAI or Ollama interface.',
@@ -407,14 +408,14 @@ S = [
   ['AES-256-GCM · HKDF-SHA-256 · SHA-256', 'File, note and password content, call frames', 'About 128 bits of security remain', 'Resists today'],
   ['X-Wing: X25519 with ML-KEM-768', 'Messages, invitations and keys shared between people', 'Both halves would have to be broken', 'Resists today'],
   ['Passkey PRF · 24-word root', 'Unlocking and recovery', 'Symmetric 256-bit secrets', 'Resists today'],
-  ['Ed25519 signatures', 'Wise IDs, records and approvals', 'Could forge future signatures; sealed data stays sealed', 'Classical. ML-DSA planned, not yet built'],
+  ['Ed25519 signatures', 'Wise IDs, records and approvals', 'Could forge future signatures; sealed data stays sealed', 'Hybrid with ML-DSA-65 built and tested; switch-on planned for 17 December 2026'],
   ['X25519 device linking · Noise transport between peers', 'Adding a device, connections between peers', 'Classical; the transport carries content that is already sealed', 'Classical. Hybrid upgrade planned'],
  ])),
  ('limits', 'Limits, stated plainly', 'What this design does not do, so that nobody finds out later.', ul([
   'The app is the trusted base. An unlocked device, or a modified app, can read what its user can.',
   'Servers see limited metadata: size classes rather than exact sizes, times, IP addresses and the Wise ID a sealed message is for. The sender travels inside the seal.',
   'Your network log will show hosts that are not ours: on first use the app fetches its on-device models from Hugging Face, which sees your IP address, and the relay answers from our technology provider’s domain.',
-  'Post-quantum by default: key exchange for messages, invitations and shared keys. Still classical: signatures, device linking, the transport between peers and ledger entries. Hybrid upgrades are planned.',
+  'Post-quantum by default: key exchange for messages, invitations and shared keys. Still classical: signatures, device linking, the transport between peers and ledger entries. Hybrid signatures (ML-DSA-65 with Ed25519) are built and pass the official test vectors; switching them on is planned for 17 December 2026.',
   'Access already given cannot be recalled: a removed member or a link’s reader keeps what they opened.',
   'No recovery by us: without the 24 words or a signed-in device, a vault cannot be opened by anyone.',
   'No single sign-on, admin console or uptime commitment yet.'])),
@@ -435,7 +436,7 @@ m = hero([('Wise Office', '/office/'), ('Security', None)], 'Technical overview'
          'Keys are made on your devices, content is encrypted there, and servers carry what they cannot open. This page says how, with the algorithms, and where the limits are.',
          [('Book a security briefing', '/office/#start', 'btn-primary'), ('Enterprise', '/office/enterprise/', 'btn-ghost')])
 nav = '<nav class="tech-nav" aria-label="On this page">%s</nav>' % ''.join('<a href="#%s">%s</a>' % (k, e(t)) for k, t, _, _ in S)
-m += '<section class="band bt"><div class="wrap"><span class="kc-h">In five lines</span><h2>The short version.</h2>%s<p class="fine" style="margin-top:18px">Version 1.2 · 9 December 2026 · Wise Data Pte. Ltd.</p>%s<div class="tech">%s</div></div></section>' % (
+m += '<section class="band bt"><div class="wrap"><span class="kc-h">In five lines</span><h2>The short version.</h2>%s<p class="fine" style="margin-top:18px">Version 1.3 · 10 December 2026 · Wise Data Pte. Ltd.</p>%s<div class="tech">%s</div></div></section>' % (
     '<div class="tech" style="margin-top:0"><section style="border:0;padding-top:10px">' + five.replace('<ol class="five">', '<ul class="five">').replace('</ol>', '</ul>') + '</section></div>',
     nav, ''.join('<section id="%s"><h2>%s</h2><p class="lede">%s</p>%s</section>' % (k, e(t), e(l), b) for k, t, l, b in S))
 m += cta(title='Questions from your security team?', lede='We brief your IT on the architecture, the cryptography and the list of what our servers can see.')

@@ -121,7 +121,7 @@ footer nav a[aria-current]{text-decoration:underline;text-underline-offset:4px}
   <div class="eyebrow">公共部门</div>
   <h1>政府与公共部门</h1>
   <div class="meta">Wise Data Pte. Ltd. · UEN 202317584K · 自 2026 年 12 月 6 日起生效</div>
-  <div class="toc"><b>目录</b><ol><li><a href="#why">1. 公共机构为何关注此事</a></li><li><a href="#uses">2. 应用场景</a></li><li><a href="#dd">3. 我们为尽职调查提供什么</a></li><li><a href="#jurisdictions">4. 按司法辖区的评估</a></li></ol></div>
+  <div class="toc"><b>目录</b><ol><li><a href="#why">1. 公共机构为何关注此事</a></li><li><a href="#uses">2. 应用场景</a></li><li><a href="#dd">3. 我们为尽职调查提供什么</a></li><li><a href="#pilot">4. 试点如何进行</a></li><li><a href="#jurisdictions">5. 按司法辖区的评估</a></li></ol></div>
   <section id="why"><h2>1. 公共机构为何关注此事</h2>
 <p>政府记录往往需要保密数十年。今天被截获的加密数据可以被存储起来，待具备能力的量子计算机出现后再行攻击。与此同时，AI 正进入案件处理、档案和公文往来，机构需要决定模型在哪里运行，以及谁能读取模型所读取的内容。</p>
 <p>Wise Data 在机构自有的硬件上、在其自己的围墙之内部署私有 AI 和设备端加密，并按后量子过渡来设计每一层。我们不托管政府数据，也不出租算力。</p></section><section id="uses"><h2>2. 应用场景</h2>
@@ -141,7 +141,17 @@ footer nav a[aria-current]{text-decoration:underline;text-underline-offset:4px}
 <li>在您自己的硬件上进行试点，范围设定为无需生产数据即可完成评估。</li>
 </ul>
 <p>本网站之外的文件在保密协议（NDA）下提供。请写信至 <a href="mailto:be@wisedata.sg">be@wisedata.sg</a>，或使用
-<a href="/zh/#gov">政府咨询表单</a>.</p></section><section id="jurisdictions"><h2>4. 按司法辖区的评估</h2><div class="box"><p><b>保证状态，2026 年 12 月。</b> Wise Data 未持有任何独立的安全认证，也未完成任何独立审计。相关工作已经启动：渗透测试正在确定范围，ISO/IEC 27001 的筹备工作正在进行。本页说明目前已实现的内容及其局限，以便您的团队决定是否将我们纳入完整的技术与法律尽职调查。</p></div>
+<a href="/zh/#gov">政府咨询表单</a>.</p></section><section id="pilot"><h2>4. 试点如何进行</h2>
+<p>我们提供技术；它在您的网络中运行，由您掌控。您将其部署在自己的服务器上，并开展所需的测试、渗透测试和政府评估。我们以开发方的身份支持这些工作。</p>
+<div class="tw"><table>
+<tr><th>我们提供</th><th>您负责</th></tr>
+<tr><td>技术本身：设备端加密、后量子保护、带存储证明的存储，以及为您的网络配置的记录账本</td><td>部署在您自己的服务器上、您自己的网络中</td></tr>
+<tr><td>协助搭建基础设施：存储节点、中继、账本节点和验证节点</td><td>运行测试环境，管理员工的访问权限</td></tr>
+<tr><td>测试工具：核心软件包中 2,500 多项自动化测试、针对您硬件的速度测试，以及每个节点的健康检查</td><td>开展您自己的测试、独立渗透测试以及所需的任何政府评估</td></tr>
+<tr><td>在保密协议下提供用于认可评估的文档和源代码</td><td>选择实验室和认证机构</td></tr>
+</table></div>
+<p>我们建议的测试成功标准：所有关于访问、撤销权限和日志记录的关键场景全部通过；没有未修复的严重或高危漏洞；数据丢失不超过四小时，恢复在八小时内完成；且不存在任何未经您同意的对外连接。负载、恢复时间以及在您硬件上的速度尚未测量。我们在试点中测量这些指标，而不是事先承诺。</p>
+<p>尚待开发的内容我们公开分阶段说明。试点开始前：隔离版本，所有连接只通向您设定的地址。试点期间：需要多名管理员共同完成的组织级密钥恢复、管理控制台、向您的 SIEM 导出事件、完整导出以及可验证的删除。正式上线前：签名版本、目录集成（AD/LDAP）、合格电子签名和独立审计。我们在三个工作日内确认漏洞报告，并力争在 14 天内修复严重漏洞。</p></section><section id="jurisdictions"><h2>5. 按司法辖区的评估</h2><div class="box"><p><b>保证状态，2026 年 12 月。</b> Wise Data 未持有任何独立的安全认证，也未完成任何独立审计。相关工作已经启动：渗透测试正在确定范围，ISO/IEC 27001 的筹备工作正在进行。我们的目标是在 2027 年 3 月前完成独立审计。本页说明目前已实现的内容及其局限，以便您的团队决定是否将我们纳入完整的技术与法律尽职调查。</p></div>
 <div class="tw"><table>
 <tr><th>司法辖区</th><th>我们对照评估的框架</th><th>状态</th></tr>
 <tr><td>新加坡</td><td>PDPA；IMDA 数据保护信任标志（SS 714:2025）；CSA Cyber Essentials 和 Cyber Trust（SS 712:2025）；对照政府 IM8 手册下的机构要求进行映射；AI Verify 测试框架</td><td>PDPA 审查已启动。其余为计划中</td></tr>

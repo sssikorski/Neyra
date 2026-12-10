@@ -121,7 +121,7 @@ footer nav a[aria-current]{text-decoration:underline;text-underline-offset:4px}
   <div class="eyebrow">Public sector</div>
   <h1>Government and public sector</h1>
   <div class="meta">Wise Data Pte. Ltd. · UEN 202317584K · Effective 6 December 2026</div>
-  <div class="toc"><b>Contents</b><ol><li><a href="#why">1. Why public institutions look at this</a></li><li><a href="#uses">2. Use cases</a></li><li><a href="#dd">3. What we provide for due diligence</a></li><li><a href="#jurisdictions">4. Assessments by jurisdiction</a></li></ol></div>
+  <div class="toc"><b>Contents</b><ol><li><a href="#why">1. Why public institutions look at this</a></li><li><a href="#uses">2. Use cases</a></li><li><a href="#dd">3. What we provide for due diligence</a></li><li><a href="#pilot">4. How a pilot works</a></li><li><a href="#jurisdictions">5. Assessments by jurisdiction</a></li></ol></div>
   <section id="why"><h2>1. Why public institutions look at this</h2>
 <p>Government records often have to stay confidential for decades. Encrypted data intercepted today can be stored and
 attacked later, once capable quantum computers exist. At the same time, AI is moving into casework, archives and
@@ -144,9 +144,27 @@ designs each layer for the post-quantum transition. We do not host government da
 <li>A pilot on your own hardware, scoped so that no production data is needed to evaluate it.</li>
 </ul>
 <p>Documents beyond this site are shared under NDA. Write to <a href="mailto:be@wisedata.sg">be@wisedata.sg</a>, or use the
-<a href="/#gov">government enquiry form</a>.</p></section><section id="jurisdictions"><h2>4. Assessments by jurisdiction</h2><div class="box"><p><b>Assurance status, December 2026.</b> Wise Data holds no independent security certification,
+<a href="/#gov">government enquiry form</a>.</p></section><section id="pilot"><h2>4. How a pilot works</h2>
+<p>We supply the technology; it runs in your network, under your control. You deploy it on your own servers and run the
+tests, penetration test and state assessment you need. We support that work as the developer.</p>
+<div class="tw"><table>
+<tr><th>We provide</th><th>You do</th></tr>
+<tr><td>The technology: device-side encryption, post-quantum protection, storage with proofs of storage, and a ledger of record set up for your network</td><td>Deploy it on your own servers, in your own network</td></tr>
+<tr><td>Help building the infrastructure: storage nodes, relays, ledger nodes and validators</td><td>Run the test environment and manage your staff’s access</td></tr>
+<tr><td>Test tools: more than 2,500 automated tests in the core packages, a speed test for your hardware and a health check for every node</td><td>Run your own tests, an independent penetration test and any state assessment you need</td></tr>
+<tr><td>Documentation and source code for an accredited assessment, under NDA</td><td>Choose the laboratory and the certification body</td></tr>
+</table></div>
+<p>The success criteria we propose to test against: every critical access, revocation and logging scenario passes; no
+unresolved critical or high vulnerabilities; data loss of no more than four hours and recovery within eight hours; and no
+outside connection you have not agreed. Load, recovery times and speed on your hardware have not been measured yet. We
+measure them in the pilot rather than promise them in advance.</p>
+<p>What is still to be built is staged openly. Before a pilot starts: an isolated build in which every connection goes only
+to addresses you set. During the pilot: organisational key recovery that needs several administrators, an admin console,
+event export to your SIEM, full export and verified deletion. Before rollout: signed builds, directory integration
+(AD/LDAP), qualified electronic signatures and an independent audit. We acknowledge a vulnerability report within three
+business days and aim to fix a critical one within 14 days.</p></section><section id="jurisdictions"><h2>5. Assessments by jurisdiction</h2><div class="box"><p><b>Assurance status, December 2026.</b> Wise Data holds no independent security certification,
 and no independent audit has been completed. The programme has started: a penetration test is being scoped and ISO/IEC 27001
-preparation is under way. This page describes what is implemented today, including its limits, so that your team can decide
+preparation is under way. We aim to complete independent audits by March 2027. This page describes what is implemented today, including its limits, so that your team can decide
 whether to take us into a full technical and legal due diligence.</p></div>
 <div class="tw"><table>
 <tr><th>Jurisdiction</th><th>Frameworks we are assessing against</th><th>Status</th></tr>

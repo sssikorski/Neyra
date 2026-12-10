@@ -122,7 +122,7 @@ footer nav a[aria-current]{text-decoration:underline;text-underline-offset:4px}
   <h1>Trust Center</h1>
   <div class="meta">Wise Data Pte. Ltd. · UEN 202317584K · Berlaku 6 Desember 2026</div>
   <div class="toc"><b>Daftar isi</b><ol><li><a href="#status">1. Posisi kami saat ini</a></li><li><a href="#architecture">2. Tempat sistem berjalan</a></li><li><a href="#cryptography">3. Kriptografi</a></li><li><a href="#keys">4. Kunci dan pemulihan</a></li><li><a href="#ai">5. Agen AI dan kendali manusia</a></li><li><a href="#limits">6. Batasan yang diketahui</a></li><li><a href="#contacts">7. Kontak</a></li></ol></div>
-  <section id="status"><h2>1. Posisi kami saat ini</h2><div class="box"><p><b>Status jaminan, Desember 2026.</b> Wise Data tidak memegang sertifikasi keamanan independen apa pun, dan belum ada audit independen yang selesai. Programnya sudah dimulai: uji penetrasi sedang dirancang cakupannya dan persiapan ISO/IEC 27001 sedang berjalan. Halaman ini menjelaskan apa yang sudah diterapkan saat ini, termasuk batasannya, agar tim Anda dapat memutuskan apakah akan melanjutkan kami ke uji tuntas teknis dan hukum yang penuh.</p></div>
+  <section id="status"><h2>1. Posisi kami saat ini</h2><div class="box"><p><b>Status jaminan, Desember 2026.</b> Wise Data tidak memegang sertifikasi keamanan independen apa pun, dan belum ada audit independen yang selesai. Programnya sudah dimulai: uji penetrasi sedang dirancang cakupannya dan persiapan ISO/IEC 27001 sedang berjalan. Kami menargetkan audit independen selesai paling lambat Maret 2027. Halaman ini menjelaskan apa yang sudah diterapkan saat ini, termasuk batasannya, agar tim Anda dapat memutuskan apakah akan melanjutkan kami ke uji tuntas teknis dan hukum yang penuh.</p></div>
 <p>Trust Center ini adalah titik awal untuk tinjauan keamanan, privasi, atau pengadaan. Isinya menautkan dokumen yang biasanya diminta pertama kali oleh peninjau, dan menyebutkan mana yang sudah tersedia dan mana yang masih disusun.</p>
 <div class="tw"><table>
 <tr><th>Dokumen</th><th>Ketersediaan</th></tr>
@@ -194,7 +194,7 @@ footer nav a[aria-current]{text-decoration:underline;text-underline-offset:4px}
 <ul>
 <li><b>Konten:</b> AES-256-GCM, diterapkan di perangkat pengguna sebelum file atau pesan berpindah.</li>
 <li><b>Penetapan kunci:</b> X25519 hibrida dengan ML-KEM-768 (NIST FIPS 203) pada alur berbagi tersegel yang didukung. Alur lain memakai penetapan kunci klasik; cakupannya dicantumkan per penerapan.</li>
-<li><b>Tanda tangan:</b> Ed25519. Ini klasik, bukan pasca-kuantum. Tanda tangan pasca-kuantum (ML-DSA, FIPS 204) direncanakan, belum diterapkan.</li>
+<li><b>Tanda tangan:</b> Ed25519, yang bersifat klasik. Tanda tangan pasca-kuantum hibrida (ML-DSA-65, FIPS 204, bersama Ed25519) sudah dibangun dan lolos vektor uji resmi; pengaktifannya direncanakan pada 17 Desember 2026.</li>
 <li><b>Transpor:</b> TLS pada setiap koneksi, selain enkripsi konten di atas.</li>
 <li><b>Tinjauan terbuka:</b> inti kriptografi yang mendasarinya dipublikasikan di bawah lisensi Apache-2.0 atau MIT. Aplikasinya bukan sumber terbuka.</li>
 </ul>
@@ -214,7 +214,7 @@ footer nav a[aria-current]{text-decoration:underline;text-underline-offset:4px}
 <p>Peninjau sebaiknya mengetahui hal-hal ini sebelum yang lain:</p>
 <ul>
 <li>Relay melihat metadata koneksi, sebagaimana dijelaskan di atas. Konten tetap tersegel.</li>
-<li>Tanda tangan bersifat klasik. Perlindungan pasca-kuantum hibrida hanya mencakup penetapan kunci pada alur yang didukung.</li>
+<li>Tanda tangan tetap klasik sampai tanda tangan hibrida diaktifkan, yang direncanakan pada 17 Desember 2026. Pembentukan kunci pasca-kuantum hibrida hanya mencakup alur yang didukung.</li>
 <li>Wise Sign menghasilkan catatan tanda tangan dengan jejak yang dapat diverifikasi. Ini bukan tanda tangan elektronik tersertifikasi (qualified) menurut eIDAS atau tanda tangan elektronik yang aman menurut Electronic Transactions Act Singapura.</li>
 <li>Beberapa komponen jaringan penyimpanan yang mendasarinya masih pada tahap pilot. Komponen mana yang dipakai suatu penerapan dinyatakan dalam ringkasan keamanannya.</li>
 <li>Saat pelanggan menghubungkan model AI luar, penyedia itu dapat membaca prompt dan konteks yang diterimanya.</li>

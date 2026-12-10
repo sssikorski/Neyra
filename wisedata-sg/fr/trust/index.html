@@ -122,7 +122,7 @@ footer nav a[aria-current]{text-decoration:underline;text-underline-offset:4px}
   <h1>Trust Center</h1>
   <div class="meta">Wise Data Pte. Ltd. · UEN 202317584K · En vigueur le 6 décembre 2026</div>
   <div class="toc"><b>Sommaire</b><ol><li><a href="#status">1. Où nous en sommes</a></li><li><a href="#architecture">2. Où s’exécutent les composants</a></li><li><a href="#cryptography">3. Cryptographie</a></li><li><a href="#keys">4. Clés et récupération</a></li><li><a href="#ai">5. Agents d’IA et contrôle humain</a></li><li><a href="#limits">6. Limites connues</a></li><li><a href="#contacts">7. Contact</a></li></ol></div>
-  <section id="status"><h2>1. Où nous en sommes</h2><div class="box"><p><b>État de l’assurance, décembre 2026.</b> Wise Data ne détient aucune certification de sécurité indépendante, et aucun audit indépendant n’a été réalisé. Le programme est lancé : un test d’intrusion est en cours de cadrage et la préparation à la norme ISO/IEC 27001 est en cours. Cette page décrit ce qui est mis en œuvre aujourd’hui, y compris ses limites, afin que votre équipe puisse décider de nous soumettre à une due diligence technique et juridique complète.</p></div>
+  <section id="status"><h2>1. Où nous en sommes</h2><div class="box"><p><b>État de l’assurance, décembre 2026.</b> Wise Data ne détient aucune certification de sécurité indépendante, et aucun audit indépendant n’a été réalisé. Le programme est lancé : un test d’intrusion est en cours de cadrage et la préparation à la norme ISO/IEC 27001 est en cours. Nous visons à achever des audits indépendants d’ici mars 2027. Cette page décrit ce qui est mis en œuvre aujourd’hui, y compris ses limites, afin que votre équipe puisse décider de nous soumettre à une due diligence technique et juridique complète.</p></div>
 <p>Ce Trust Center est le point de départ d’une revue de sécurité, de confidentialité ou d’achat. Il renvoie aux documents que demande généralement un évaluateur en premier, et indique lesquels sont disponibles maintenant et lesquels sont encore en cours de rédaction.</p>
 <div class="tw"><table>
 <tr><th>Document</th><th>Disponibilité</th></tr>
@@ -194,7 +194,7 @@ footer nav a[aria-current]{text-decoration:underline;text-underline-offset:4px}
 <ul>
 <li><b>Contenu :</b> AES-256-GCM, appliqué sur l’appareil de l’utilisateur avant le transfert d’un fichier ou d’un message.</li>
 <li><b>Établissement de clés :</b> X25519 hybride avec ML-KEM-768 (NIST FIPS 203) dans les flux de partage scellé pris en charge. Les autres flux utilisent un établissement de clés classique ; le périmètre est indiqué par déploiement.</li>
-<li><b>Signatures :</b> Ed25519. Elles sont classiques, non post-quantiques. Les signatures post-quantiques (ML-DSA, FIPS 204) sont planifiées, non mises en œuvre.</li>
+<li><b>Signatures :</b> Ed25519, qui est classique. Des signatures post-quantiques hybrides (ML-DSA-65, FIPS 204, associé à Ed25519) sont développées et passent les vecteurs de test officiels ; leur activation est prévue le 17 décembre 2026.</li>
 <li><b>Transport :</b> TLS sur chaque connexion, en plus du chiffrement du contenu décrit ci-dessus.</li>
 <li><b>Examen ouvert :</b> le noyau cryptographique sous-jacent est publié sous licence Apache-2.0 ou MIT. Les applications ne sont pas open source.</li>
 </ul>
@@ -214,7 +214,7 @@ footer nav a[aria-current]{text-decoration:underline;text-underline-offset:4px}
 <p>Un évaluateur devrait connaître ces points avant tout :</p>
 <ul>
 <li>Le relais voit les métadonnées de connexion, comme décrit plus haut. Le contenu reste scellé.</li>
-<li>Les signatures sont classiques. La protection post-quantique hybride ne couvre que l’établissement de clés dans les flux pris en charge.</li>
+<li>Les signatures restent classiques jusqu’à l’activation des signatures hybrides, prévue le 17 décembre 2026. L’établissement de clés post-quantique hybride ne couvre que les flux pris en charge.</li>
 <li>Wise Sign produit un enregistrement de signature avec une piste vérifiable. Ce n’est pas une signature électronique qualifiée au sens d’eIDAS ni une signature électronique sécurisée au sens de l’Electronic Transactions Act de Singapour.</li>
 <li>Certains composants du réseau de stockage sous-jacent en sont au stade pilote. Ceux qu’un déploiement utilise sont indiqués dans sa synthèse de sécurité.</li>
 <li>Lorsqu’un client connecte un modèle d’IA externe, ce fournisseur peut lire les instructions et le contexte qu’il reçoit.</li>
