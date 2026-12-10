@@ -216,7 +216,7 @@ h3{font-family:var(--d);font-size:15pt;font-weight:600;letter-spacing:-0.02em;li
 .it span{display:block;font-size:9.2pt;color:var(--muted);line-height:1.45;margin-top:.6mm}
 /* team */
 .tm{grid-template-columns:repeat(3,1fr);margin-top:auto}
-.tm ul{list-style:none;margin-top:5mm;border-top:1px solid var(--line)}
+.tm ul{list-style:none;margin-top:4.6mm;border-top:1px solid var(--line)}
 .tm li{font-size:9.4pt;color:var(--muted);line-height:1.45;padding:2.2mm 0;border-bottom:1px solid var(--line)}
 .tm li b{color:var(--soft);font-weight:500}
 .tm .own{margin-top:3.6mm;font-size:9.6pt;color:var(--soft);line-height:1.5}
@@ -224,8 +224,10 @@ h3{font-family:var(--d);font-size:15pt;font-weight:600;letter-spacing:-0.02em;li
 .brk{margin-top:5mm;display:grid;grid-template-columns:auto 1fr;gap:6mm;align-items:baseline;border-top:1px solid var(--line);padding-top:3.4mm;max-width:100%}
 .brk p{font-size:9.6pt;color:var(--muted);line-height:1.5}
 .brk p b{color:var(--soft);font-weight:500}
-.tm .av{font-family:var(--d);font-size:34pt;font-weight:500;letter-spacing:-0.04em;color:var(--dim)}
-.tm h3{margin-top:4mm;font-size:17pt}
+.tm .nm{display:flex;gap:4.6mm;align-items:center}
+.tm .av{font-family:var(--d);font-size:20pt;font-weight:500;letter-spacing:-0.04em;color:var(--dim);width:13mm;height:13mm;border:1px solid var(--line2);border-radius:50%;display:flex;align-items:center;justify-content:center;flex:none}
+.tm .story{margin-top:5mm;font-size:10pt;color:var(--soft);line-height:1.6}
+.tm h3{font-size:16pt}
 .tm .role{font-family:var(--m);font-size:7pt;letter-spacing:.2em;text-transform:uppercase;color:var(--accent);margin-top:2mm}
 /* ask */
 .as{flex:1;display:grid;grid-template-columns:1fr 1.25fr;gap:16mm;margin-top:8mm;min-height:0}
@@ -481,18 +483,19 @@ h3{font-family:var(--d);font-size:15pt;font-weight:600;letter-spacing:-0.02em;li
 <!-- 11 TEAM -->
 <section class="slide">
   <div class="hd"><span><span class="n">11</span> &nbsp;Team</span><span>Wise Office</span></div>
-  <h1>Builders of trust.<br><em>Security, company building and regulated markets.</em></h1>
-  <p class="lead">A deep-tech architect, a company builder and a corporate director from Singapore’s regulated sectors. <b>The engine took years to build. The team is here to take it to market.</b></p>
+  <h1>Three co-founders of Wise Data.<br><em>Security, growth and regulated markets.</em></h1>
   <div class="cols tm">
-    <div><div class="av">RT</div><h3>Roman Tykhovskyy</h3><div class="role">Co-founder, Chief Architect</div>
-      <ul><li><b>25+ years</b> in cybersecurity, <span class="ai">AI</span> and distributed systems</li><li>Founder of <b>GhostDrive</b> and <b>DRIVE369</b></li><li>Founder and Head of R&amp;D, <b>Neyra Labs</b>: <span class="ai">AI</span> agents, privacy-first architecture</li></ul>
-      <p class="own"><span class="k a">At Wise Office</span>Owns architecture, cryptography and the security roadmap. Leads audits, signed builds and integrations.</p></div>
-    <div><div class="av">DS</div><h3>Dimitri Sikorski</h3><div class="role">Co-founder, Strategy and Growth</div>
-      <ul><li>Co-founder of <b>Wise Data</b>, Singapore capital-intelligence infrastructure</li><li>Co-founder and COO, <b>NEYRA</b>, an <span class="ai">AI</span>-native film production platform</li><li>Co-founded <b>POOOL</b>: fractional real estate and RWA in Indonesia</li></ul>
-      <p class="own"><span class="k a">At Wise Office</span>Owns go-to-market, pilots and partnerships. Leads the launches in Indonesia and Malaysia and investor relations.</p></div>
-    <div><div class="av">SN</div><h3>Ng Soo Yong</h3><div class="role">Co-founder, Corporate and Regulatory</div>
-      <ul><li><b>15+ years</b> across deep tech, fintech and asset management in Asia</li><li>Appointed advisor to the <b>Monetary Authority of Singapore</b> (2021)</li><li>Founded an electricity retailer, <b>exited 2017</b>. Director and CEO, Fortson Asia Pacific</li></ul>
-      <p class="own"><span class="k a">At Wise Office</span>Owns regulated and financial-sector clients, MAS engagement and the compliance programme. MBA Chicago Booth, BEc NUS.</p></div>
+    <div><div class="nm"><span class="av">RT</span><div><h3>Roman Tykhovskyy</h3><div class="role">Co-founder, technology and R&amp;D</div></div></div>
+      <p class="story">Roman has spent more than 25 years building systems that must stay secure under attack, from cybersecurity and cloud to distributed networks and <span class="ai">AI</span> agents. He designed the architecture of Wise Office from first principles: keys never leave the user and no server has to be trusted. A background in UX is why it stays simple to use.</p>
+      <ul><li><b>25+ years</b> in cybersecurity, <span class="ai">AI</span> and distributed systems</li><li><b>Founded and built</b> encrypted storage and privacy-first infrastructure</li><li><b>Architect</b> of the Wise Office encryption engine</li></ul></div>
+
+    <div><div class="nm"><span class="av">DS</span><div><h3>Dimitri Sikorski</h3><div class="role">Co-founder, strategy and growth</div></div></div>
+      <p class="story">Dimitri turns emerging technology into working businesses. He has built companies across <span class="ai">AI</span>, data, fintech and investment infrastructure, taking products from idea to market and bringing in partners and capital. He has already launched a venture in Indonesia, the market Wise Office enters next.</p>
+      <ul><li><b>Company building</b> and product commercialisation</li><li><b>Go-to-market</b> and strategic partnerships across Asia</li><li><b>Hands-on launch</b> experience in Indonesia</li></ul></div>
+
+    <div><div class="nm"><span class="av">SN</span><div><h3>Ng Soo Yong</h3><div class="role">Co-founder, corporate and regulatory</div></div></div>
+      <p class="story">Soo Yong has spent more than 15 years in strategic management, regulation, risk and business development across energy, infrastructure, fintech and asset management in Asia. He founded an electricity retail company and sold it in 2017, and was appointed advisor to the Monetary Authority of Singapore in 2021.</p>
+      <ul><li><b>Advisor</b> to the Monetary Authority of Singapore (2021)</li><li><b>Founder with an exit</b> in electricity retail (2017)</li><li><b>MBA</b>, Chicago Booth. <b>BEc</b>, National University of Singapore</li></ul></div>
   </div>
   <div class="ft"><span class="src"></span><span class="pg">11 / 12</span></div>
 </section>
