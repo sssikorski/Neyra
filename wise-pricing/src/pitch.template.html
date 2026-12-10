@@ -137,6 +137,17 @@ h3{font-family:var(--d);font-size:15pt;font-weight:600;letter-spacing:-0.02em;li
 .exp i{font-style:normal;font-family:var(--d);font-size:14pt;font-weight:600;color:var(--soft)}
 .note{margin-top:5mm;font-size:9.6pt;color:var(--soft);line-height:1.5}
 .note b{color:var(--accent);font-weight:500}
+.plans{display:grid;grid-template-columns:repeat(4,1fr);margin-top:9mm}
+.plans>div{border-top:2px solid var(--line2);padding:4.6mm 7mm 0 0}
+.plans>div.hi{border-top-color:var(--accent)}
+.plans .num{font-size:46pt;margin-top:4mm}
+.plans .num small{font-size:24pt;color:var(--muted);margin-left:.6mm}
+.plans .per{display:block;font-size:9pt;color:var(--muted);margin-top:1.6mm}
+.plans b{display:block;font-family:var(--d);font-size:13pt;font-weight:600;margin-top:5mm}
+.plans .d{display:block;font-size:9.6pt;color:var(--muted);margin-top:1mm}
+.mfoot{grid-template-columns:repeat(3,1fr);border-top:1px solid var(--line);padding-top:4.6mm}
+.mfoot b{display:block;font-family:var(--d);font-size:12pt;font-weight:600}
+.mfoot span{display:block;font-size:9.4pt;color:var(--muted);line-height:1.5;margin-top:1.2mm}
 /* competition */
 .cp{flex:1;display:grid;grid-template-columns:104mm 1fr;gap:14mm;margin-top:8mm;min-height:0}
 .cp h1{margin-top:0}
@@ -282,12 +293,12 @@ h3{font-family:var(--d);font-size:15pt;font-weight:600;letter-spacing:-0.02em;li
   <div class="hd"><span><span class="n">05</span> &nbsp;Use cases</span><span>Wise Office</span></div>
   <h1>Built for teams that handle<br><em>what cannot leak.</em></h1>
   <div class="cols uc" style="margin-top:9mm;flex:1">
-    <div><span class="k a">Law firms</span><h3>Privilege that survives <span class="ai">AI</span>.</h3><p class="job">The <span class="ai">AI</span> legal department reviews NDAs, redlines contracts and prepares case summaries.</p><p class="safe">Client files and privileged advice never reach a public model.</p><div class="deal"><div class="num">$1,650</div><span>per month for a 40-person firm</span></div></div>
-    <div><span class="k a">Family offices and wealth</span><h3>Discretion as a service.</h3><p class="job">Portfolio reports, investor letters and KYC packs drafted from the office’s own records.</p><p class="safe">Holdings, identities and deal flow stay under the office’s keys.</p><div class="deal"><div class="num">$1,275</div><span>per month for a 25-person office</span></div></div>
-    <div><span class="k a">Corporate finance</span><h3>Month-end close in days.</h3><p class="job">The <span class="ai">AI</span> finance department reconciles invoices, flags anomalies and drafts board memos.</p><p class="safe">Every payment waits for human approval. Numbers never leave the company.</p><div class="deal"><div class="num">$8,150</div><span>per month for a 300-person company</span></div></div>
-    <div><span class="k a">Healthcare groups</span><h3>Patient data, protected.</h3><p class="job">Clinical and admin teams search records, prepare referrals and coordinate in encrypted chat.</p><p class="safe">Patient data stays on the group’s own hardware under PDPA.</p><div class="deal"><div class="num">$3,650</div><span>per month for a 120-person group</span></div></div>
+    <div><span class="k a">Law firms</span><h3>Privilege that survives <span class="ai">AI</span>.</h3><p class="job">The <span class="ai">AI</span> legal department reviews NDAs, redlines contracts and prepares case summaries.</p><p class="safe">Client files and privileged advice never reach a public model.</p><div class="deal"><div class="num">$2,900</div><span>a month, Business plan, 40-person firm</span></div></div>
+    <div><span class="k a">Family offices and wealth</span><h3>Discretion as a service.</h3><p class="job">Portfolio reports, investor letters and KYC packs drafted from the office’s own records.</p><p class="safe">Holdings, identities and deal flow stay under the office’s keys.</p><div class="deal"><div class="num">$990</div><span>a month, Team plan, 20-person office</span></div></div>
+    <div><span class="k a">Corporate finance</span><h3>Month-end close in days.</h3><p class="job">The <span class="ai">AI</span> finance department reconciles invoices, flags anomalies and drafts board memos.</p><p class="safe">Every payment waits for human approval. Numbers never leave the company.</p><div class="deal"><div class="num">$9,900</div><span>a month, Enterprise plan, 300 people</span></div></div>
+    <div><span class="k a">Healthcare groups</span><h3>Patient data, protected.</h3><p class="job">Clinical and admin teams search records, prepare referrals and coordinate in encrypted chat.</p><p class="safe">Patient data stays on the group’s own hardware under PDPA.</p><div class="deal"><div class="num">$2,900</div><span>a month, Business plan, 80-person group</span></div></div>
   </div>
-  <div class="ft"><span class="src">Monthly prices from Wise Office pricing: $650 platform + $25 per employee. Use cases are illustrative.</span><span class="pg">05 / 12</span></div>
+  <div class="ft"><span class="src">Prices from Wise Office plans, billed annually. Use cases are illustrative.</span><span class="pg">05 / 12</span></div>
 </section>
 
 <!-- 06 MARKET AND REVENUE -->
@@ -305,44 +316,37 @@ h3{font-family:var(--d);font-size:15pt;font-weight:600;letter-spacing:-0.02em;li
     <div class="chart">
       <span class="k a">Revenue target, ARR</span>
       <div class="bars">
-        <div><div class="num">$1.3M</div><div class="bar" style="height:6%"></div></div>
-        <div><div class="num">$6.3M</div><div class="bar" style="height:28%"></div></div>
-        <div><div class="num">$22.6M</div><div class="bar" style="height:100%"></div></div>
+        <div><div class="num">$1.2M</div><div class="bar" style="height:6%"></div></div>
+        <div><div class="num">$5.8M</div><div class="bar" style="height:28%"></div></div>
+        <div><div class="num">$20.6M</div><div class="bar" style="height:100%"></div></div>
       </div>
       <div class="yrs">
-        <div><b>Year 1</b><span>25 clients of 150 people</span></div>
+        <div><b>Year 1</b><span>25 clients</span></div>
         <div><b>Year 2</b><span>120 clients, Singapore and Indonesia</span></div>
         <div><b>Year 3</b><span>400 clients plus 3 Sovereign contracts</span></div>
       </div>
     </div>
   </div>
-  <div class="ft"><span class="src">1. IDC, September 2026. 2. MarketsandMarkets, 2025–2030. 3. Singapore Department of Statistics, 2025. Revenue target assumes an average client of 150 people ($4,400 a month) and Sovereign from $40,000 a month; it is a plan, not a forecast.</span><span class="pg">06 / 12</span></div>
+  <div class="ft"><span class="src">1. IDC, September 2026. 2. MarketsandMarkets, 2025–2030. 3. Singapore Department of Statistics, 2025. Revenue target assumes an average of $4,000 a month per client across Team, Business and Enterprise, plus Sovereign from $40,000 a month. A plan, not a forecast.</span><span class="pg">06 / 12</span></div>
 </section>
 
 <!-- 07 BUSINESS MODEL -->
 <section class="slide">
   <div class="hd"><span><span class="n">07</span> &nbsp;Business model</span><span>Wise Office</span></div>
-  <div class="md">
-    <div>
-      <h1>One subscription.<br><em>Revenue that compounds.</em></h1>
-      <div class="formula">$650 <span>+</span> $25</div>
-      <p class="fcap">Platform fee plus $25 per employee, per month. Every app and <span class="ai">AI</span> included.</p>
-      <div class="tbl">
-        <div><span>50 people</span><b>$1,900</b></div>
-        <div><span>500 people</span><b>$13,150</b></div>
-        <div><span>Sovereign, isolated deployment</span><b>from $40,000</b></div>
-      </div>
-      <p class="note"><b>Clients own the hardware,</b> so model compute stays off our cost base. Clients save up to 71% against eight separate subscriptions.</p>
-    </div>
-    <div class="exp">
-      <span class="k a" style="margin-bottom:4mm">Land and expand, 150-person client</span>
-      <div><em>01</em><div><b>Personal sandbox</b><span>An executive tries private <span class="ai">AI</span> on local files</span></div><i>$0</i></div>
-      <div><em>02</em><div><b>One department</b><span>Legal, Finance or Ops goes live</span></div><i>$990</i></div>
-      <div><em>03</em><div><b>Company-wide</b><span>Every employee, redundant tools retired</span></div><i>$4,400</i></div>
-      <div><em>04</em><div><b>Sovereign</b><span>Isolated deployment and SLA</span></div><i>$40,000+</i></div>
-    </div>
+  <h1>Simple plans.<br><em>The whole company included.</em></h1>
+  <p class="lead">One monthly price per company, not per user. Every product and every <span class="ai">AI</span> department included. No add-ons, no token bills.</p>
+  <div class="plans">
+    <div><span class="k a">Team</span><div class="num">$990</div><span class="per">per month</span><b>Up to 25 people</b><span class="d">Small firms and family offices</span></div>
+    <div><span class="k a">Business</span><div class="num">$2,900</div><span class="per">per month</span><b>Up to 100 people</b><span class="d">Law firms, clinics, growing companies</span></div>
+    <div class="hi"><span class="k a">Enterprise</span><div class="num">$9,900</div><span class="per">per month</span><b>Up to 500 people</b><span class="d">Corporates and regulated mid-market</span></div>
+    <div><span class="k a">Sovereign</span><div class="num">$40K<small>+</small></div><span class="per">per month</span><b>Isolated deployment</b><span class="d">Banks, government, large groups</span></div>
   </div>
-  <div class="ft"><span class="src">US$ per month, billed annually. Savings: eight selected services at public US list prices for a 50-person company ($6,628 vs $1,900), December 2026.</span><span class="pg">07 / 12</span></div>
+  <div class="cols mfoot">
+    <div><b>Land and expand</b><span>Start with a free sandbox, upgrade one department, then the whole company.</span></div>
+    <div><b>No compute on our books</b><span>Clients run <span class="ai">AI</span> on their own hardware, so revenue is subscription, not cloud cost.</span></div>
+    <div><b>Easy to justify</b><span>A 50-person company pays up to 56% less than for eight separate subscriptions.</span></div>
+  </div>
+  <div class="ft"><span class="src">US$ per month, billed annually. Savings: eight selected services at public US list prices for 50 people ($6,628 a month) vs the Business plan ($2,900), December 2026.</span><span class="pg">07 / 12</span></div>
 </section>
 
 <!-- 08 COMPETITION -->
