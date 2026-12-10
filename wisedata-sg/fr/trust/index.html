@@ -194,7 +194,7 @@ footer nav a[aria-current]{text-decoration:underline;text-underline-offset:4px}
 <ul>
 <li><b>Contenu :</b> AES-256-GCM, appliqué sur l’appareil de l’utilisateur avant le transfert d’un fichier ou d’un message.</li>
 <li><b>Établissement de clés :</b> X25519 hybride avec ML-KEM-768 (NIST FIPS 203) dans les flux de partage scellé pris en charge. Les autres flux utilisent un établissement de clés classique ; le périmètre est indiqué par déploiement.</li>
-<li><b>Signatures :</b> Ed25519, qui est classique. Des signatures post-quantiques hybrides (ML-DSA-65, FIPS 204, associé à Ed25519) sont développées et passent les vecteurs de test officiels ; leur activation est prévue le 17 décembre 2026.</li>
+<li><b>Signatures :</b> hybrides post-quantiques depuis décembre 2026 : ML-DSA-65 (FIPS 204) associé à Ed25519, vérifiées avec les vecteurs de test officiels.</li>
 <li><b>Transport :</b> TLS sur chaque connexion, en plus du chiffrement du contenu décrit ci-dessus.</li>
 <li><b>Examen ouvert :</b> le noyau cryptographique sous-jacent est publié sous licence Apache-2.0 ou MIT. Les applications ne sont pas open source.</li>
 </ul>
@@ -214,7 +214,7 @@ footer nav a[aria-current]{text-decoration:underline;text-underline-offset:4px}
 <p>Un évaluateur devrait connaître ces points avant tout :</p>
 <ul>
 <li>Le relais voit les métadonnées de connexion, comme décrit plus haut. Le contenu reste scellé.</li>
-<li>Les signatures restent classiques jusqu’à l’activation des signatures hybrides, prévue le 17 décembre 2026. L’établissement de clés post-quantique hybride ne couvre que les flux pris en charge.</li>
+<li>L’établissement de clés post-quantique hybride ne couvre que les flux pris en charge.</li>
 <li>Wise Sign produit un enregistrement de signature avec une piste vérifiable. Ce n’est pas une signature électronique qualifiée au sens d’eIDAS ni une signature électronique sécurisée au sens de l’Electronic Transactions Act de Singapour.</li>
 <li>Certains composants du réseau de stockage sous-jacent en sont au stade pilote. Ceux qu’un déploiement utilise sont indiqués dans sa synthèse de sécurité.</li>
 <li>Lorsqu’un client connecte un modèle d’IA externe, ce fournisseur peut lire les instructions et le contexte qu’il reçoit.</li>

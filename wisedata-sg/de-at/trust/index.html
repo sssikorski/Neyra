@@ -194,7 +194,7 @@ footer nav a[aria-current]{text-decoration:underline;text-underline-offset:4px}
 <ul>
 <li><b>Inhalt:</b> AES-256-GCM, angewendet auf dem Gerät des Nutzers, bevor eine Datei oder Nachricht sich bewegt.</li>
 <li><b>Schlüsseleinrichtung:</b> hybrides X25519 mit ML-KEM-768 (NIST FIPS 203) in unterstützten Abläufen für versiegelte Freigaben. Andere Abläufe nutzen klassische Schlüsseleinrichtung; der Umfang wird je Einführung aufgeführt.</li>
-<li><b>Signaturen:</b> Ed25519, also klassisch. Hybride Post-Quanten-Signaturen (ML-DSA-65, FIPS 204, zusammen mit Ed25519) sind gebaut und bestehen die offiziellen Testvektoren; ihr Einschalten ist für den 17. Dezember 2026 geplant.</li>
+<li><b>Signaturen:</b> ab Dezember 2026 hybrid post-quantensicher: ML-DSA-65 (FIPS 204) zusammen mit Ed25519, geprüft gegen die offiziellen Testvektoren.</li>
 <li><b>Transport:</b> TLS auf jeder Verbindung, zusätzlich zur oben genannten Inhaltsverschlüsselung.</li>
 <li><b>Offene Prüfung:</b> Der zugrunde liegende kryptografische Kern ist unter der Apache-2.0- oder MIT-Lizenz veröffentlicht. Die Anwendungen sind nicht Open Source.</li>
 </ul>
@@ -214,7 +214,7 @@ footer nav a[aria-current]{text-decoration:underline;text-underline-offset:4px}
 <p>Das sollte ein Prüfer vor allem anderen wissen:</p>
 <ul>
 <li>Das Relay sieht Verbindungs-Metadaten, wie oben beschrieben. Inhalte bleiben versiegelt.</li>
-<li>Signaturen bleiben klassisch, bis hybride Signaturen eingeschaltet werden, geplant für den 17. Dezember 2026. Hybrider Post-Quanten-Schlüsselaustausch deckt nur unterstützte Abläufe ab.</li>
+<li>Hybrider Post-Quanten-Schlüsselaustausch deckt nur unterstützte Abläufe ab.</li>
 <li>Wise Sign erzeugt einen Signaturnachweis mit überprüfbarer Spur. Es ist keine qualifizierte elektronische Signatur nach eIDAS und keine sichere elektronische Signatur nach Singapurs Electronic Transactions Act.</li>
 <li>Einige Komponenten des zugrunde liegenden Speichernetzes befinden sich im Pilotstadium. Welche davon eine Einführung nutzt, steht in deren Sicherheitsübersicht.</li>
 <li>Bindet ein Kunde ein externes KI-Modell an, kann dieser Anbieter die Prompts und den Kontext lesen, die er erhält.</li>

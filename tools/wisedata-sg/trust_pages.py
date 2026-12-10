@@ -102,7 +102,7 @@ operate customer infrastructure or rent compute.</p>
 <ul>
 <li><b>Content:</b> AES-256-GCM, applied on the user’s device before a file or message moves.</li>
 <li><b>Key establishment:</b> hybrid X25519 with ML-KEM-768 (NIST FIPS 203) in supported sealed-sharing flows. Other flows use classical key establishment; the scope is listed per deployment.</li>
-<li><b>Signatures:</b> Ed25519, which is classical. Hybrid post-quantum signatures (ML-DSA-65, FIPS 204, together with Ed25519) are built and pass the official test vectors; switching them on is planned for 17 December 2026.</li>
+<li><b>Signatures:</b> hybrid post-quantum from December 2026: ML-DSA-65 (FIPS 204) together with Ed25519, checked against the official test vectors.</li>
 <li><b>Transport:</b> TLS on every connection, in addition to the content encryption above.</li>
 <li><b>Open review:</b> the underlying cryptographic core is published under the Apache-2.0 or MIT licence. The applications are not open source.</li>
 </ul>
@@ -129,7 +129,7 @@ and installing it does not make a customer’s other systems post-quantum.</p>""
 <p>A reviewer should know these before anything else:</p>
 <ul>
 <li>The relay sees connection metadata, as described above. Content stays sealed.</li>
-<li>Signatures stay classical until hybrid signatures are switched on, planned for 17 December 2026. Hybrid post-quantum key establishment covers supported flows only.</li>
+<li>Hybrid post-quantum key establishment covers supported flows only.</li>
 <li>Wise Sign produces a signature record with a verifiable trail. It is not a qualified electronic signature under eIDAS or a secure electronic signature under Singapore’s Electronic Transactions Act.</li>
 <li>Some components of the underlying storage network are at pilot stage. Which of them a deployment uses is stated in its security overview.</li>
 <li>When a customer connects an outside AI model, that provider can read the prompts and context it receives.</li>

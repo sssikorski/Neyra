@@ -297,11 +297,12 @@
 "3325c21": "Kriteria keberhasilan yang kami usulkan untuk diuji: setiap skenario kritis untuk akses, pencabutan hak, dan pencatatan lolos; tidak ada kerentanan kritis atau tinggi yang belum diperbaiki; kehilangan data paling lama empat jam dan pemulihan dalam delapan jam; serta tidak ada koneksi keluar yang tidak Anda setujui. Beban, waktu pemulihan, dan kecepatan di perangkat keras Anda belum diukur. Kami mengukurnya dalam pilot, bukan menjanjikannya di muka.",
 "0740726": "Apa yang masih harus dibangun kami tahapkan secara terbuka. Sebelum pilot dimulai: build terisolasi yang setiap koneksinya hanya menuju alamat yang Anda tetapkan. Selama pilot: pemulihan kunci organisasi yang memerlukan beberapa administrator, konsol admin, ekspor peristiwa ke SIEM Anda, ekspor penuh, dan penghapusan yang terverifikasi. Sebelum peluncuran: build yang ditandatangani, integrasi direktori (AD/LDAP), tanda tangan elektronik tersertifikasi, dan audit independen. Kami mengonfirmasi laporan kerentanan dalam tiga hari kerja dan menargetkan perbaikan kerentanan kritis dalam 14 hari.",
 "36f8f6e": "Di lokasi Anda sendiri, buku besar dapat berjalan sebagai jaringan Besu milik Anda: kami memasang dan mengonfigurasi validator bersama tim Anda, tanpa token dan tanpa pembayaran.",
-"6ed6b18": "Hibrida dengan ML-DSA-65 sudah dibangun dan diuji; pengaktifan direncanakan 17 Desember 2026",
-"8c6842b": "Pasca-kuantum secara bawaan: pertukaran kunci untuk pesan, undangan, dan kunci bersama. Masih klasik: tanda tangan, penautan perangkat, transport antar-peer, dan entri buku besar. Tanda tangan hibrida (ML-DSA-65 dengan Ed25519) sudah dibangun dan lolos vektor uji resmi; pengaktifannya direncanakan pada 17 Desember 2026.",
-"f9dd0c7": "Ed25519, yang bersifat klasik. Tanda tangan pasca-kuantum hibrida (ML-DSA-65, FIPS 204, bersama Ed25519) sudah dibangun dan lolos vektor uji resmi; pengaktifannya direncanakan pada 17 Desember 2026.",
-"d12e9b8": "Tanda tangan tetap klasik sampai tanda tangan hibrida diaktifkan, yang direncanakan pada 17 Desember 2026. Pembentukan kunci pasca-kuantum hibrida hanya mencakup alur yang didukung.",
 "81efb44": "5. Penilaian menurut yurisdiksi",
 "7275dd7": "Wise Data tidak memegang sertifikasi keamanan independen apa pun, dan belum ada audit independen yang selesai. Programnya sudah dimulai: uji penetrasi sedang dirancang cakupannya dan persiapan ISO/IEC 27001 sedang berjalan. Kami menargetkan audit independen selesai paling lambat Maret 2027. Halaman ini menjelaskan apa yang sudah diterapkan saat ini, termasuk batasannya, agar tim Anda dapat memutuskan apakah akan melanjutkan kami ke uji tuntas teknis dan hukum yang penuh.",
-"474db99": "Versi 1.3 · 10 Desember 2026 · Wise Data Pte. Ltd."
+"474db99": "Versi 1.3 · 10 Desember 2026 · Wise Data Pte. Ltd.",
+"f1cd9be": "Hibrida dengan ML-DSA-65 (FIPS 204) mulai Desember 2026",
+"42b1430": "Pasca-kuantum secara bawaan: pertukaran kunci untuk pesan, undangan, dan kunci bersama. Mulai Desember 2026, tanda tangan juga hibrida: ML-DSA-65 dengan Ed25519, diperiksa terhadap vektor uji resmi. Masih klasik: penautan perangkat, transport antar-peer, dan entri buku besar.",
+"65c762b": "hibrida pasca-kuantum mulai Desember 2026: ML-DSA-65 (FIPS 204) bersama Ed25519, diperiksa terhadap vektor uji resmi.",
+"a4d565b": "Pembentukan kunci pasca-kuantum hibrida hanya mencakup alur yang didukung.",
+"d27c0c9": "Tanda tangan bersifat hibrida mulai Desember 2026. Belum tercakup: penautan perangkat dan transport antar-peer menggunakan algoritma klasik. Lihat tabel di bawah."
 }

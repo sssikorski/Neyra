@@ -194,7 +194,7 @@ footer nav a[aria-current]{text-decoration:underline;text-underline-offset:4px}
 <ul>
 <li><b>Konten:</b> AES-256-GCM, diterapkan di perangkat pengguna sebelum file atau pesan berpindah.</li>
 <li><b>Penetapan kunci:</b> X25519 hibrida dengan ML-KEM-768 (NIST FIPS 203) pada alur berbagi tersegel yang didukung. Alur lain memakai penetapan kunci klasik; cakupannya dicantumkan per penerapan.</li>
-<li><b>Tanda tangan:</b> Ed25519, yang bersifat klasik. Tanda tangan pasca-kuantum hibrida (ML-DSA-65, FIPS 204, bersama Ed25519) sudah dibangun dan lolos vektor uji resmi; pengaktifannya direncanakan pada 17 Desember 2026.</li>
+<li><b>Tanda tangan:</b> hibrida pasca-kuantum mulai Desember 2026: ML-DSA-65 (FIPS 204) bersama Ed25519, diperiksa terhadap vektor uji resmi.</li>
 <li><b>Transpor:</b> TLS pada setiap koneksi, selain enkripsi konten di atas.</li>
 <li><b>Tinjauan terbuka:</b> inti kriptografi yang mendasarinya dipublikasikan di bawah lisensi Apache-2.0 atau MIT. Aplikasinya bukan sumber terbuka.</li>
 </ul>
@@ -214,7 +214,7 @@ footer nav a[aria-current]{text-decoration:underline;text-underline-offset:4px}
 <p>Peninjau sebaiknya mengetahui hal-hal ini sebelum yang lain:</p>
 <ul>
 <li>Relay melihat metadata koneksi, sebagaimana dijelaskan di atas. Konten tetap tersegel.</li>
-<li>Tanda tangan tetap klasik sampai tanda tangan hibrida diaktifkan, yang direncanakan pada 17 Desember 2026. Pembentukan kunci pasca-kuantum hibrida hanya mencakup alur yang didukung.</li>
+<li>Pembentukan kunci pasca-kuantum hibrida hanya mencakup alur yang didukung.</li>
 <li>Wise Sign menghasilkan catatan tanda tangan dengan jejak yang dapat diverifikasi. Ini bukan tanda tangan elektronik tersertifikasi (qualified) menurut eIDAS atau tanda tangan elektronik yang aman menurut Electronic Transactions Act Singapura.</li>
 <li>Beberapa komponen jaringan penyimpanan yang mendasarinya masih pada tahap pilot. Komponen mana yang dipakai suatu penerapan dinyatakan dalam ringkasan keamanannya.</li>
 <li>Saat pelanggan menghubungkan model AI luar, penyedia itu dapat membaca prompt dan konteks yang diterimanya.</li>

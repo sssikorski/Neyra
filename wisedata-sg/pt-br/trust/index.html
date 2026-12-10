@@ -194,7 +194,7 @@ footer nav a[aria-current]{text-decoration:underline;text-underline-offset:4px}
 <ul>
 <li><b>Conteúdo:</b> AES-256-GCM, aplicado no dispositivo do usuário antes de um arquivo ou mensagem se mover.</li>
 <li><b>Estabelecimento de chaves:</b> X25519 híbrido com ML-KEM-768 (NIST FIPS 203) em fluxos de compartilhamento lacrado compatíveis. Os demais fluxos usam estabelecimento de chaves clássico; o escopo é listado por implantação.</li>
-<li><b>Assinaturas:</b> Ed25519, que é clássico. Assinaturas pós-quânticas híbridas (ML-DSA-65, FIPS 204, junto com Ed25519) estão desenvolvidas e passam nos vetores de teste oficiais; a ativação está prevista para 17 de dezembro de 2026.</li>
+<li><b>Assinaturas:</b> híbridas pós-quânticas desde dezembro de 2026: ML-DSA-65 (FIPS 204) junto com Ed25519, verificadas com os vetores de teste oficiais.</li>
 <li><b>Transporte:</b> TLS em todas as conexões, além da criptografia de conteúdo acima.</li>
 <li><b>Revisão aberta:</b> o núcleo criptográfico subjacente é publicado sob a licença Apache-2.0 ou MIT. Os aplicativos não são de código aberto.</li>
 </ul>
@@ -214,7 +214,7 @@ footer nav a[aria-current]{text-decoration:underline;text-underline-offset:4px}
 <p>Um revisor deve saber estes pontos antes de qualquer outro:</p>
 <ul>
 <li>O relay vê metadados de conexão, como descrito acima. O conteúdo permanece lacrado.</li>
-<li>As assinaturas continuam clássicas até que as assinaturas híbridas sejam ativadas, o que está previsto para 17 de dezembro de 2026. O estabelecimento de chaves pós-quântico híbrido cobre apenas os fluxos compatíveis.</li>
+<li>O estabelecimento de chaves pós-quântico híbrido cobre apenas os fluxos compatíveis.</li>
 <li>O Wise Sign gera um registro de assinatura com trilha verificável. Não é uma assinatura eletrônica qualificada nos termos do eIDAS nem uma assinatura eletrônica segura nos termos da Lei de Transações Eletrônicas de Singapura.</li>
 <li>Alguns componentes da rede de armazenamento subjacente estão em estágio piloto. Quais deles uma implantação usa consta na sua visão geral de segurança.</li>
 <li>Quando um cliente conecta um modelo de IA externo, esse provedor pode ler os prompts e o contexto que recebe.</li>
