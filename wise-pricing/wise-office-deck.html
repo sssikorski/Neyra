@@ -210,6 +210,39 @@ h1 .dim{color:var(--muted)}
 .contact span{display:block;font-family:var(--f-mono);font-size:6.8pt;letter-spacing:.16em;text-transform:uppercase;color:#C9D5FF}
 .contact b{display:block;font-family:var(--f-display);font-size:12.5pt;font-weight:600;letter-spacing:-0.01em;margin-top:1.4mm}
 .contact em{display:block;font-style:normal;font-size:9pt;color:#C9D5FF;margin-top:.6mm}
+
+/* ================= CONCEPT ================= */
+.eq{display:grid;grid-template-columns:1fr 8mm 1.08fr 8mm 1.12fr;margin-top:5mm;flex:1;min-height:0}
+.op{display:flex;align-items:center;justify-content:center;color:var(--dim)}
+.op svg{width:5mm;height:5mm;stroke-width:2}
+.cc{border:1px solid var(--line);border-radius:4mm;background:var(--panel);padding:4.2mm 5mm;display:flex;flex-direction:column}
+.cc.res{border-color:rgba(123,151,255,.55)}
+.cc h3{font-family:var(--f-display);font-size:14.5pt;font-weight:600;letter-spacing:-0.015em;line-height:1.15;margin-top:2.2mm}
+.cc h3 span{color:var(--muted)}
+.pt{display:flex;gap:3mm;margin-top:4.2mm;padding-top:4mm;border-top:1px solid var(--line)}
+.pt svg{width:5mm;height:5mm;stroke-width:1.7;color:var(--blue-hi);flex:0 0 auto;margin-top:.4mm}
+.pt b{display:block;font-family:var(--f-display);font-size:10.6pt;font-weight:600;letter-spacing:-0.005em}
+.pt p{font-size:8.9pt;color:var(--muted);line-height:1.45;margin-top:1mm}
+.chat{margin-top:3.4mm;border:1px solid var(--line);border-radius:3mm;padding:3mm 3.4mm;display:flex;flex-direction:column;gap:2.2mm}
+.chat .k{font-size:6.2pt;color:var(--dim)}
+.chat .q{align-self:flex-end;max-width:86%;font-size:8.9pt;line-height:1.38;color:var(--fg);border:1px solid var(--line-strong);border-radius:3mm 3mm 1mm 3mm;padding:1.8mm 2.8mm}
+.chat .a{display:flex;gap:2.2mm;font-size:8.9pt;line-height:1.4;color:#C9D0E3}
+.chat .a svg{width:4.4mm;height:4.4mm;stroke-width:1.8;color:var(--blue-hi);flex:0 0 auto;margin-top:.3mm}
+.chat .chips{display:flex;gap:1.4mm;margin-top:1.4mm}
+.chat .chips i{font-style:normal;font-size:7.2pt;color:#C9D0E3;border:1px solid var(--line);border-radius:999px;padding:.2mm 2.2mm}
+.cc .note{font-size:9.2pt;color:var(--muted);line-height:1.5;margin-top:4mm}
+.cc .note b{color:var(--fg);font-weight:500}
+.wise{font-family:var(--f-display);font-size:11.5pt;font-weight:600;letter-spacing:-0.01em;margin-top:auto;padding-top:3mm;color:#9FB3FF}
+.lvl{display:grid;grid-template-columns:5mm 22mm 1fr;gap:2.4mm;align-items:start;padding:2.8mm 0;border-top:1px solid var(--line)}
+.lvl svg{width:4.6mm;height:4.6mm;stroke-width:1.8;color:var(--blue-hi);margin-top:.2mm}
+.lvl b{font-family:var(--f-display);font-size:10pt;font-weight:600}
+.lvl span{font-size:8.7pt;color:var(--muted);line-height:1.4}
+.sub2{margin-top:3mm;font-size:6.6pt}
+.biz{margin-top:auto;border:1px solid var(--line);border-radius:3mm;padding:2.6mm 3.4mm;display:flex;gap:3mm;align-items:flex-start}
+.biz svg{width:5mm;height:5mm;stroke-width:1.7;color:var(--live);flex:0 0 auto;margin-top:.4mm}
+.biz b{display:block;font-family:var(--f-display);font-size:10.6pt;font-weight:600}
+.biz span{display:block;font-size:8.2pt;color:var(--muted);line-height:1.4;margin-top:.6mm}
+.signals.s3{grid-template-columns:repeat(3,1fr)}
 </style>
 </head>
 <body>
@@ -268,12 +301,61 @@ h1 .dim{color:var(--muted)}
     </div>
   </div>
 
-  <div class="foot"><span class="notes">Meet supports up to 12 participants per call. Product names are trademarks of their respective owners and are used for comparison only.</span><span>01 / 03</span></div>
+  <div class="foot"><span class="notes">Meet supports up to 12 participants per call. Product names are trademarks of their respective owners and are used for comparison only.</span><span>01 / 04</span></div>
 </section>
 
 <!-- ======================= 02 · WHY NOW ======================= -->
 <section class="slide">
-  <div class="top"><span class="eyebrow"><i class="bar"></i>02 <span class="d">/ The stakes</span></span><span class="eyebrow"><span class="d">Wise Office by Wise Data</span></span></div>
+  <div class="top"><span class="eyebrow"><i class="bar"></i>02 <span class="d">/ The concept</span></span><span class="eyebrow"><span class="d">Wise Office by Wise Data</span></span></div>
+  <div class="s2head"><h1 style="font-size:27pt">Your Company,<br><span class="grad">Made Wise.</span></h1><p><b>A private executive intelligence of your company.</b> Secure by design, run from one conversation, measured in the output of every person and the whole business.</p></div>
+
+  <div class="eq">
+    <div class="cc">
+      <span class="k">01 / Foundation</span>
+      <h3>Security, speed and <span>private intelligence.</span></h3>
+      <div class="pt"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" > <circle cx="12" cy="16" r="1" /> <rect x="3" y="10" width="18" height="12" rx="2" /> <path d="M7 10V7a5 5 0 0 1 10 0v3" /> </svg><div><b>Secure by design</b><p>Encrypted on the device with keys only you hold, plus hybrid post-quantum key exchange.</p></div></div>
+      <div class="pt"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" > <path d="M4 14a1 1 0 0 1-.78-1.63l9.9-10.2a.5.5 0 0 1 .86.46l-1.92 6.02A1 1 0 0 0 13 10h7a1 1 0 0 1 .78 1.63l-9.9 10.2a.5.5 0 0 1-.86-.46l1.92-6.02A1 1 0 0 0 11 14z" /> </svg><div><b>Fast by proximity</b><p>Models run on your hardware or a dedicated node, next to your data, with no queue for a public <span class="aiw">AI</span>.</p></div></div>
+      <div class="pt"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" > <path d="M12 5a3 3 0 1 0-5.997.125 4 4 0 0 0-2.526 5.77 4 4 0 0 0 .556 6.588A4 4 0 1 0 12 18Z" /> <path d="M12 5a3 3 0 1 1 5.997.125 4 4 0 0 1 2.526 5.77 4 4 0 0 1-.556 6.588A4 4 0 1 1 12 18Z" /> <path d="M15 13a4.5 4.5 0 0 1-3-4 4.5 4.5 0 0 1-3 4" /> <path d="M17.599 6.5a3 3 0 0 0 .399-1.375" /> <path d="M6.003 5.125A3 3 0 0 0 6.401 6.5" /> <path d="M3.477 10.896a4 4 0 0 1 .585-.396" /> <path d="M19.938 10.5a4 4 0 0 1 .585.396" /> <path d="M6 18a4 4 0 0 1-1.967-.516" /> <path d="M19.967 17.484A4 4 0 0 1 18 18" /> </svg><div><b>Private intelligence</b><p><span class="aiw">AI</span> works only with the context you authorise. Nothing reaches an outside <span class="aiw">AI</span> without explicit approval.</p></div></div>
+      <div class="wise">Your data. Your keys. Your models.</div>
+    </div>
+    <div class="op"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" > <path d="M5 12h14" /> <path d="M12 5v14" /> </svg></div>
+    <div class="cc">
+      <span class="k">02 / Interface</span>
+      <h3>All in one chat. <span>Your whole office, as a conversation.</span></h3>
+      <div class="chat">
+        <span class="k">Example in OnWise <span class="aiw">AI</span></span>
+        <div class="q">Summarise Q3 supplier risk and prepare the board memo.</div>
+        <div class="a"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" > <path d="M9.937 15.5A2 2 0 0 0 8.5 14.063l-6.135-1.582a.5.5 0 0 1 0-.962L8.5 9.936A2 2 0 0 0 9.937 8.5l1.582-6.135a.5.5 0 0 1 .963 0L14.063 8.5A2 2 0 0 0 15.5 9.937l6.135 1.581a.5.5 0 0 1 0 .964L15.5 14.063a2 2 0 0 0-1.437 1.437l-1.582 6.135a.5.5 0 0 1-.963 0z" /> <path d="M20 3v4" /> <path d="M22 5h-4" /> <path d="M4 17v2" /> <path d="M5 18H3" /> </svg><div>14 contracts reviewed, 3 flagged for renewal terms. The memo is drafted and a signing route is ready for your approval.<div class="chips"><i>Drive</i><i>Docs</i><i>Sign</i></div></div></div>
+      </div>
+      <p class="note"><b>OnWise <span class="aiw">AI</span> builds an executive intelligence of your company:</b> documents, deals, decisions and people, connected and answerable in plain language.</p>
+      <div class="wise">Information, made Wise.</div>
+    </div>
+    <div class="op"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" > <line x1="5" x2="19" y1="9" y2="9" /> <line x1="5" x2="19" y1="15" y2="15" /> </svg></div>
+    <div class="cc res">
+      <span class="k">01 + 02 = Result</span>
+      <h3>Efficiency for your people <span>and your business.</span></h3>
+      <span class="k sub2">Your people</span>
+      <div class="lvl" style="margin-top:1.4mm"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" > <circle cx="12" cy="8" r="5" /> <path d="M20 21a8 8 0 0 0-16 0" /> </svg><b>Employees</b><span>Ask instead of searching. One place instead of switching apps.</span></div>
+      <div class="lvl"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" > <path d="M16 20V4a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16" /> <rect width="20" height="14" x="2" y="6" rx="2" /> </svg><b>Managers</b><span>Drafts, reconciliations and reports arrive ready for review.</span></div>
+      <div class="lvl"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" > <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2" /> <circle cx="9" cy="7" r="4" /> <path d="M22 21v-2a4 4 0 0 0-3-3.87" /> <path d="M16 3.13a4 4 0 0 1 0 7.75" /> </svg><b>Departments</b><span><span class="aiw">AI</span> departments take routine Legal, Finance and Ops work end to end, under human approval.</span></div>
+      <div class="lvl"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" > <path d="M11.562 3.266a.5.5 0 0 1 .876 0L15.39 8.87a1 1 0 0 0 1.516.294L21.183 5.5a.5.5 0 0 1 .798.519l-2.834 10.246a1 1 0 0 1-.956.734H5.81a1 1 0 0 1-.957-.734L2.02 6.02a.5.5 0 0 1 .798-.519l4.276 3.664a1 1 0 0 0 1.516-.294z" /> <path d="M5 21h14" /> </svg><b>C-level</b><span>One question for the whole company, answered with sources.</span></div>
+      <div class="biz"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" > <path d="M6 22V4a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v18Z" /> <path d="M6 12H4a2 2 0 0 0-2 2v6a2 2 0 0 0 2 2h2" /> <path d="M18 9h2a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2h-2" /> <path d="M10 6h4" /> <path d="M10 10h4" /> <path d="M10 14h4" /> <path d="M10 18h4" /> </svg><div><b>Your business</b><span>Fewer tools to buy and secure, lower risk exposure and faster decisions. Software cost falls 54–71% in our 50-person benchmark.</span></div></div>
+    </div>
+  </div>
+
+  <div class="signals s3">
+    <div><span class="n">19%<sup>1</sup></span><span class="t">of the working week goes to searching for and gathering information</span></div>
+    <div><span class="n">1,200<sup>2</sup></span><span class="t">app switches a day, costing just under 4 hours a week to refocus</span></div>
+    <div><span class="n">9 in 1</span><span class="t">nine encrypted products, run from one conversation</span></div>
+  </div>
+
+  <div class="foot">
+    <span class="notes">1. McKinsey Global Institute, The social economy, 2012. 2. Murty, Dadlani and Das, Harvard Business Review, August 2022. The chat is an illustrative example.</span>
+    <span>02 / 04</span>
+  </div>
+</section>
+<section class="slide">
+  <div class="top"><span class="eyebrow"><i class="bar"></i>03 <span class="d">/ The stakes</span></span><span class="eyebrow"><span class="d">Wise Office by Wise Data</span></span></div>
   <div class="s2head">
     <h1 style="font-size:26pt">AI at Scale Requires<br><span class="grad">Control by Design.</span></h1>
     <p><b>AI without governance creates operational, data and cryptographic risk.</b> Public AI exposes your IP, autonomous agents act without limits, and legacy cryptography faces post-quantum deprecation.</p>
@@ -316,13 +398,13 @@ h1 .dim{color:var(--muted)}
 
   <div class="foot">
     <span class="notes">1. NIST IR 8547, Oct 2026. 2. ETR, State of Security 2026. 3. Entrust / Ponemon 2026, 4,149 respondents. 4. ISC2 Workforce Study 2025. One-day rollout: standard cloud tools with API access; large archives keep syncing in the background.</span>
-    <span>02 / 03</span>
+    <span>03 / 04</span>
   </div>
 </section>
 
 <!-- ======================= 03 · THE OFFER ======================= -->
 <section class="slide">
-  <div class="top"><span class="eyebrow"><i class="bar"></i>03 <span class="d">/ The deal</span></span><img src="assets/wisedata-logo.png" alt="Wise Data"></div>
+  <div class="top"><span class="eyebrow"><i class="bar"></i>04 <span class="d">/ The deal</span></span><img src="assets/wisedata-logo.png" alt="Wise Data"></div>
   <div class="s2head" style="margin-top:3mm"><h1 style="font-size:24pt">One Predictable Price.<br><span class="grad">Your Whole Team Included.</span></h1><p style="white-space:nowrap;max-width:none"><b>Company-wide tiers.</b> No per-seat <span class="aiw">AI</span> add-ons or unpredictable token charges.</p></div>
 
   <div class="plans">
@@ -375,7 +457,7 @@ h1 .dim{color:var(--muted)}
 
   <div class="foot">
     <span class="notes">US$ per month, billed annually, excl. taxes; hardware not included. Full stack: public US list prices per user (annual billing, Dec 2026); typical stack is an industry estimate.<br>Product names are trademarks of their respective owners and are used for comparison only.</span>
-    <span>03 / 03</span>
+    <span>04 / 04</span>
   </div>
 </section>
 
