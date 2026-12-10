@@ -195,10 +195,17 @@ h3{font-family:var(--d);font-size:15pt;font-weight:600;letter-spacing:-0.02em;li
 .it span{display:block;font-size:9.2pt;color:var(--muted);line-height:1.45;margin-top:.6mm}
 /* team */
 .tm{grid-template-columns:repeat(3,1fr);margin-top:auto}
+.tm ul{list-style:none;margin-top:5mm;border-top:1px solid var(--line)}
+.tm li{font-size:9.4pt;color:var(--muted);line-height:1.45;padding:2.2mm 0;border-bottom:1px solid var(--line)}
+.tm li b{color:var(--soft);font-weight:500}
+.tm .own{margin-top:3.6mm;font-size:9.6pt;color:var(--soft);line-height:1.5}
+.tm .own .k{display:block;margin-bottom:1.2mm}
+.brk{margin-top:5mm;display:grid;grid-template-columns:auto 1fr;gap:6mm;align-items:baseline;border-top:1px solid var(--line);padding-top:3.4mm;max-width:100%}
+.brk p{font-size:9.6pt;color:var(--muted);line-height:1.5}
+.brk p b{color:var(--soft);font-weight:500}
 .tm .av{font-family:var(--d);font-size:34pt;font-weight:500;letter-spacing:-0.04em;color:var(--dim)}
 .tm h3{margin-top:4mm;font-size:17pt}
 .tm .role{font-family:var(--m);font-size:7pt;letter-spacing:.2em;text-transform:uppercase;color:var(--accent);margin-top:2mm}
-.tm .fill{margin-top:6mm;font-size:9.4pt;color:#C9A35A;line-height:1.6;border-top:1px dashed rgba(201,163,90,.4);padding-top:3mm}
 /* ask */
 .as{flex:1;display:grid;grid-template-columns:1fr 1.25fr;gap:16mm;margin-top:8mm;min-height:0}
 .as h1{margin-top:0}
@@ -239,12 +246,13 @@ h3{font-family:var(--d);font-size:15pt;font-weight:600;letter-spacing:-0.02em;li
   <div class="hd"><span><span class="n">02</span> &nbsp;The problem</span><span>Wise Office</span></div>
   <h1>Every company wants <span class="ai">AI</span>.<br><em>None can afford the leak.</em></h1>
   <p class="lead">To use <span class="ai">AI</span> today, companies send contracts, financials and strategy to public models and a patchwork of SaaS tools. Security teams are left with three risks they cannot close.</p>
+  <div class="brk"><span class="k a">One breach is enough</span><p>In 2026 alone: ransomware hit a cloud region serving 495 firms in Japan, 81.3M email addresses leaked from a mail provider’s clients, and two vendors lost their customers’ cloud keys. <b>Each provider held what the attacker needed.</b><sup style="font-size:6pt;color:var(--accent)">3</sup></p></div>
   <div class="cols prob">
     <div><span class="k a">01 / Data leaves</span><div class="num" style="margin-top:5mm;font-size:58pt">59%<sup>1</sup></div><h3>Sensitive work flows into public <span class="ai">AI</span>.</h3><p class="t">Of organisations plan to raise spending on GenAI protection in 2026. Prompts and files are processed outside company policy.</p></div>
     <div><span class="k a">02 / Agents act</span><div class="num" style="margin-top:5mm;font-size:58pt">3%<sup>1</sup></div><h3>Agents move money without a gate.</h3><p class="t">Have agent-specific security controls broadly in production, while agents already send, pay and delete.</p></div>
     <div><span class="k a">03 / Encryption expires</span><div class="num" style="margin-top:5mm;font-size:58pt">2030<sup>2</sup></div><h3>Harvest now, decrypt later.</h3><p class="t">NIST deprecates RSA and ECC after 2030 and disallows them after 2035. Data stolen today is exposed tomorrow.</p></div>
   </div>
-  <div class="ft"><span class="src">1. ETR, State of Security 2026. 2. NIST IR 8547, October 2026.</span><span class="pg">02 / 12</span></div>
+  <div class="ft"><span class="src">1. ETR, State of Security 2026. 2. NIST IR 8547, October 2026. 3. IDC Frontier (Oct 2026), PayCloud (6 Nov 2026), Radware (24 Nov 2026) and easyDNS (27 Nov 2026) incident notices.</span><span class="pg">02 / 12</span></div>
 </section>
 
 <!-- 03 SOLUTION -->
@@ -274,7 +282,7 @@ h3{font-family:var(--d);font-size:15pt;font-weight:600;letter-spacing:-0.02em;li
     <div>
       <h1>Breach the server.<br><em>Find nothing.</em></h1>
       <div class="pts">
-        <div><em>01</em><div><b>Encrypted before data moves</b><span>Files, messages and secrets are sealed on the user’s device. Keys never leave the client.</span></div></div>
+        <div><em>01</em><div><b>Encrypted before data moves</b><span>Files, mail and passwords are sealed on the user’s device. We hold no keys, no account database and no admin access.</span></div></div>
         <div><em>02</em><div><b>Post-quantum by design</b><span>Hybrid key exchange combines today’s proven cryptography with the new NIST standard, ahead of the 2030 deadline.</span></div></div>
         <div><em>03</em><div><b>Private <span class="ai">AI</span> on site</b><span>Models run on the client’s hardware. Nothing reaches an outside <span class="ai">AI</span> without explicit approval.</span></div></div>
         <div><em>04</em><div><b>Governed agents</b><span>Payments, new recipients and deletions stop for a human. One kill switch halts every agent.</span></div></div>
@@ -282,10 +290,10 @@ h3{font-family:var(--d);font-size:15pt;font-weight:600;letter-spacing:-0.02em;li
     </div>
     <div class="vs">
       <div><span class="k">Typical cloud workspace</span><div class="big">Readable</div><ul><li>Files and contracts</li><li>Chat history</li><li>Prompts sent to <span class="ai">AI</span></li><li>Credentials</li></ul></div>
-      <div class="w"><span class="k">Wise Office</span><div class="big">Ciphertext</div><ul><li>Encrypted blobs only</li><li>No usable keys</li><li><span class="ai">AI</span> context stays on site</li><li>Every action on record</li></ul></div>
+      <div class="w"><span class="k">Wise Office</span><div class="big">Ciphertext</div><ul><li>Encrypted blobs only</li><li>No keys, not even ours</li><li><span class="ai">AI</span> context stays on site</li><li>Every action on record</li></ul></div>
     </div>
   </div>
-  <div class="ft"><span class="src">What an attacker obtains after a full server compromise. Cryptography: AES-256-GCM on device; X25519 + ML-KEM-768 (NIST FIPS 203) for messaging; Ed25519 signatures.</span><span class="pg">04 / 12</span></div>
+  <div class="ft"><span class="src">What an attacker obtains after a full server compromise. Published standards only: AES-256-GCM (FIPS 197) on device; X-Wing hybrid X25519 + ML-KEM-768 (FIPS 203) for mail and shared keys; Ed25519 + ML-DSA-65 (FIPS 204) signatures. Open protocol and test vectors.</span><span class="pg">04 / 12</span></div>
 </section>
 
 <!-- 05 USE CASES -->
@@ -432,12 +440,18 @@ h3{font-family:var(--d);font-size:15pt;font-weight:600;letter-spacing:-0.02em;li
 <!-- 11 TEAM -->
 <section class="slide">
   <div class="hd"><span><span class="n">11</span> &nbsp;Team</span><span>Wise Office</span></div>
-  <h1>Builders of trust.<br><em>Engineering, product and market.</em></h1>
-  <p class="lead">We chose the hardest path, security from the first line of code, because companies should never have to choose between <span class="ai">AI</span> and the safety of their data.</p>
+  <h1>Builders of trust.<br><em>Security, company building and regulated markets.</em></h1>
+  <p class="lead">A deep-tech architect, a company builder and a corporate director from Singapore’s regulated sectors. <b>The engine took years to build. The team is here to take it to market.</b></p>
   <div class="cols tm">
-    <div><div class="av">DS</div><h3>Dmitry Sikorski</h3><div class="role">Founder and CEO</div><p class="fill">Add previous companies and roles, one key achievement and what Dmitry owns at Wise Data.</p></div>
-    <div><div class="av">RT</div><h3>Roman Tykhovskyy</h3><div class="role">Co-founder</div><p class="fill">Add previous companies and roles, one key achievement and what Roman owns at Wise Data.</p></div>
-    <div><div class="av">SN</div><h3>Soo Yong Ng</h3><div class="role">Co-founder</div><p class="fill">Add previous companies and roles, one key achievement and what Soo Yong owns at Wise Data.</p></div>
+    <div><div class="av">RT</div><h3>Roman Tykhovskyy</h3><div class="role">Co-founder, Chief Architect</div>
+      <ul><li><b>25+ years</b> in cybersecurity, <span class="ai">AI</span> and distributed systems</li><li>Founder of <b>GhostDrive</b> and <b>DRIVE369</b></li><li>Founder and Head of R&amp;D, <b>Neyra Labs</b>: <span class="ai">AI</span> agents, privacy-first architecture</li></ul>
+      <p class="own"><span class="k a">At Wise Office</span>Architect of the encryption engine Wise Office is built on.</p></div>
+    <div><div class="av">DS</div><h3>Dimitri Sikorski</h3><div class="role">Co-founder, Strategy and Growth</div>
+      <ul><li>Co-founder of <b>Wise Data</b>, Singapore capital-intelligence infrastructure</li><li>Co-founder and COO, <b>NEYRA</b>, an <span class="ai">AI</span>-native film production platform</li><li>Co-founded <b>POOOL</b>: fractional real estate and RWA in Indonesia</li></ul>
+      <p class="own"><span class="k a">At Wise Office</span>Commercialisation, go-to-market, partnerships and international growth.</p></div>
+    <div><div class="av">SN</div><h3>Ng Soo Yong</h3><div class="role">Co-founder, Corporate and Regulatory</div>
+      <ul><li><b>15+ years</b> across deep tech, fintech and asset management in Asia</li><li>Appointed advisor to the <b>Monetary Authority of Singapore</b> (2021)</li><li>Founded an electricity retailer, <b>exited 2017</b>. Director and CEO, Fortson Asia Pacific</li></ul>
+      <p class="own"><span class="k a">At Wise Office</span>Enterprise and regulated clients, compliance and governance. MBA Chicago Booth, BEc NUS.</p></div>
   </div>
   <div class="ft"><span class="src"></span><span class="pg">11 / 12</span></div>
 </section>
