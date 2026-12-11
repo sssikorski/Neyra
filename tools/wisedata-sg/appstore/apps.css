@@ -1,4 +1,4 @@
-/* App Store page (/apps/). Site tokens: panels --panel, lines --line, blue --blue / --blue-hi. */
+/* Wise Store page (/apps/). Site tokens: panels --panel, lines --line, blue --blue / --blue-hi. */
 .aps-main{padding:clamp(28px,5vw,64px) 0 clamp(56px,8vw,110px)}
 .aps-wrap{max-width:var(--max);margin:0 auto;padding-inline:max(16px,env(safe-area-inset-left,0px)) max(16px,env(safe-area-inset-right,0px))}
 .aps-head h1{font-family:var(--f-display);font-size:clamp(36px,5vw,64px);line-height:1.02;font-weight:600;letter-spacing:-.018em;margin-top:16px}

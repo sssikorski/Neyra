@@ -55,7 +55,7 @@ def main() -> None:
         if new != t:
             open(f, 'w', encoding='utf8').write(new)
             n += 1
-    print('App Store button on', n, 'pages')
+    print('Wise Store button on', n, 'pages')
 
 
 if __name__ == '__main__':

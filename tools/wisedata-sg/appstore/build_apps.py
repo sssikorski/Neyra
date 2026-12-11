@@ -1,4 +1,4 @@
-"""App Store page of wisedata.sg (/apps/): Wise Store: a use-case advisor and the stack as three nested bundles (a matryoshka).
+"""Wise Store page of wisedata.sg (/apps/): a use-case advisor and the stack as three nested bundles (a matryoshka).
 
 L1 Ghostdrive Enterprise holds L2 Wise Office, which holds L3 OnWise. The nested layers are the filter;
 each bundle lists its own products, the products it inherits, its plans and one Buy button that opens

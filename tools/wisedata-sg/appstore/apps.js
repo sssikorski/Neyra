@@ -1,4 +1,4 @@
-/* App Store page: the nested bundles are the filter, one order dialog per bundle.
+/* Wise Store page: the nested bundles are the filter, one order dialog per bundle.
    The filter lives in the URL hash (#l1, #l2, #l3) so Back and shared links work. */
 (function () {
   var list = document.getElementById('aps-list');
@@ -95,7 +95,7 @@
     var plan = form.querySelector('.aps-fs[data-for="' + bundle + '"] input:checked');
     var label = title.textContent + (plan ? ', ' + plan.value : '');
     var data = {
-      access_key: modal.getAttribute('data-key'), subject: 'App Store order: ' + label, from_name: 'Wise Data App Store',
+      access_key: modal.getAttribute('data-key'), subject: 'Wise Store order: ' + label, from_name: 'Wise Store',
       name: n.value.trim(), email: m.value.trim(), replyto: m.value.trim(), Order: label,
       Company: form.elements.company.value.trim(), People: form.elements.people.value.trim(),
       'About the office': form.elements.usecase.value.trim(), 'Suggested setup': suggested, page: location.href
