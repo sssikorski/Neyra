@@ -1,0 +1,118 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><title>Wise Office Financials</title>
+<style>
+@font-face{font-family:'Inter Tight';font-weight:400 700;src:url(../assets/inter-tight.woff2) format('woff2')}
+@font-face{font-family:'IBM Plex Sans';font-weight:400 600;src:url(../assets/plex-sans.woff2) format('woff2')}
+@font-face{font-family:'Plex Mono';font-weight:400;src:url(../assets/plex-mono-400.woff2) format('woff2')}
+@page{size:297mm 210mm;margin:0}
+:root{--ink:#0A0D17;--soft:#3A4154;--muted:#6B7388;--line:#DDE1EB;--accent:#3E5BD8;--pos:#178A55;--neg:#B5483C;--bg:#FFFFFF;--tint:#F4F6FB;
+--d:"Inter Tight",Arial,sans-serif;--b:"IBM Plex Sans",Arial,sans-serif;--m:"Plex Mono",monospace}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:var(--b);color:var(--ink);background:var(--bg);-webkit-print-color-adjust:exact;print-color-adjust:exact;font-feature-settings:"tnum" 1}
+.pg{width:297mm;height:210mm;padding:13mm 16mm 10mm;display:flex;flex-direction:column;break-after:page;position:relative;overflow:hidden}
+.pg:last-child{break-after:auto}
+.hd{display:flex;justify-content:space-between;align-items:center;font-family:var(--m);font-size:6.8pt;letter-spacing:.2em;text-transform:uppercase;color:var(--muted)}
+.hd .n{color:var(--accent)}
+.hd img{height:6mm;filter:invert(1)}
+h1{font-family:var(--d);font-weight:600;font-size:26pt;letter-spacing:-0.03em;line-height:1.05;margin-top:7mm}
+h1 em{font-style:normal;color:var(--muted)}
+.lead{font-size:10pt;color:var(--soft);line-height:1.55;margin-top:3mm;max-width:60em}
+.k{font-family:var(--m);font-size:6.6pt;letter-spacing:.18em;text-transform:uppercase;color:var(--accent)}
+.num{font-family:var(--d);font-weight:500;letter-spacing:-0.04em;line-height:1}
+.ft{margin-top:auto;display:flex;justify-content:space-between;gap:10mm;font-size:6.6pt;color:var(--muted);line-height:1.5;padding-top:3mm}
+.ft .p{font-family:var(--m);letter-spacing:.18em;white-space:nowrap}
+.yrs{display:grid;grid-template-columns:repeat(4,1fr);margin-top:8mm;border-top:1px solid var(--ink)}
+.yrs>div{padding:4mm 6mm 0 0}
+.yrs>div+div{padding-left:6mm;border-left:1px solid var(--line)}
+.yrs .num{font-size:30pt;margin-top:3mm}
+.yrs span:not(.k){display:block;font-size:8.6pt;color:var(--muted);margin-top:1mm}
+.yrs b{display:block;font-size:9pt;font-weight:500;color:var(--soft);margin-top:1.6mm}
+.yrs b.pos{color:var(--pos)} .yrs b.neg{color:var(--neg)}
+.two{display:grid;grid-template-columns:1.25fr 1fr;gap:12mm;margin-top:auto}
+.chart{display:grid;grid-template-columns:repeat(8,1fr);gap:2.4mm;height:44mm;align-items:end;border-bottom:1px solid var(--ink);margin-top:3mm}
+.chart>div{height:100%;display:flex;flex-direction:column;justify-content:flex-end;align-items:stretch;text-align:center}
+.chart i{display:block;background:var(--accent);opacity:.85}
+.chart>div:nth-child(-n+3) i{background:var(--ink)}
+.chart b{order:-1;font-size:7pt;font-weight:500;margin-bottom:1mm}
+.cx{display:grid;grid-template-columns:repeat(8,1fr);gap:2.4mm;font-family:var(--m);font-size:5.8pt;color:var(--muted);text-align:center;margin-top:1.2mm}
+.facts div{display:grid;grid-template-columns:30mm 1fr;border-top:1px solid var(--line);padding:2.4mm 0;font-size:8.8pt;color:var(--soft);line-height:1.45}
+.facts div b{font-weight:500;color:var(--ink)}
+table{width:100%;border-collapse:collapse;margin-top:6mm;font-size:8.6pt}
+thead td,thead th{font-family:var(--m);font-size:6.4pt;letter-spacing:.12em;text-transform:uppercase;color:#fff;background:var(--ink);padding:2.2mm 2mm;text-align:right;font-weight:400}
+thead th{text-align:left}
+tbody th{text-align:left;font-weight:400;color:var(--soft);padding:1.9mm 2mm}
+tbody td{text-align:right;padding:1.9mm 2mm;color:var(--soft)}
+tbody tr{border-bottom:1px solid var(--line)}
+tr.b th,tr.b td{font-weight:600;color:var(--ink)}
+tr.b{background:var(--tint)}
+tr.sm th,tr.sm td{color:var(--muted);font-size:8pt}
+.ph{font-family:var(--m);font-size:6.4pt;letter-spacing:.12em;color:var(--muted);text-transform:uppercase}
+.cols3{display:grid;grid-template-columns:repeat(3,1fr);gap:9mm;margin-top:7mm}
+.cols3 h3{font-family:var(--d);font-size:13pt;font-weight:600;margin-top:1.6mm}
+.cols3 ul{list-style:none;margin-top:3mm}
+.cols3 li{font-size:8.8pt;color:var(--soft);line-height:1.5;padding:2mm 0;border-top:1px solid var(--line)}
+.cols3 li b{font-weight:500;color:var(--ink)}
+.hist{margin-top:6mm;border:1px solid var(--line);border-radius:2mm;padding:4mm 5mm;background:var(--tint)}
+.hist p{font-size:9pt;color:var(--soft);line-height:1.55;margin-top:1.6mm}
+.hist table{margin-top:3mm;font-size:8.4pt}
+.hist tbody td{color:var(--muted)}
+.pg.t tbody th,.pg.t tbody td{padding:1.35mm 2mm}
+.pg.t table{margin-top:4mm}
+</style></head><body>
+
+<section class="pg">
+  <div class="hd"><span><span class="n">01</span> &nbsp;Financial summary</span><img src="../assets/wisedata-logo.png" alt="Wise Data"></div>
+  <h1>Wise Office financials.<br><em>Historical position and four-year projection.</em></h1>
+  <p class="lead">Wise Data Pte. Ltd., Singapore. The product is built; projections start from the pre-seed round and follow the go-to-market plan in our pitch deck. US$, thousands unless stated.</p>
+  <div class="yrs"><div><span class="k">Year 1</span><div class="num">$192K</div><span>revenue</span><b>$480K ARR at year end</b><b>10 clients</b><b class="neg">EBITDA ($837K)</b></div><div><span class="k">Year 2</span><div class="num">$1.4M</div><span>revenue</span><b>$2.9M ARR at year end</b><b>60 clients</b><b class="neg">EBITDA ($526K)</b></div><div><span class="k">Year 3</span><div class="num">$6.5M</div><span>revenue</span><b>$11.5M ARR at year end</b><b>230 clients, 1 Sovereign</b><b class="pos">EBITDA $808K</b></div><div><span class="k">Year 4</span><div class="num">$20.4M</div><span>revenue</span><b>$28.8M ARR at year end</b><b>560 clients, 4 Sovereign</b><b class="pos">EBITDA $8.8M</b></div></div>
+  <div class="two">
+    <div><span class="k">ARR at the end of each half-year</span><div class="chart"><div><i style="height:1.2%"></i><b>$144K</b><span style="display:none">M1–6</span></div><div><i style="height:1.7%"></i><b>$480K</b><span style="display:none">M7–12</span></div><div><i style="height:4.2%"></i><b>$1.2M</b><span style="display:none">M13–18</span></div><div><i style="height:10.0%"></i><b>$2.9M</b><span style="display:none">M19–24</span></div><div><i style="height:20.0%"></i><b>$5.8M</b><span style="display:none">M25–30</span></div><div><i style="height:40.0%"></i><b>$11.5M</b><span style="display:none">M31–36</span></div><div><i style="height:71.7%"></i><b>$20.6M</b><span style="display:none">M37–42</span></div><div><i style="height:100.0%"></i><b>$28.8M</b><span style="display:none">M43–48</span></div></div><div class="cx"><span>M1–6</span><span>M7–12</span><span>M13–18</span><span>M19–24</span><span>M25–30</span><span>M31–36</span><span>M37–42</span><span>M43–48</span></div></div>
+    <div class="facts">
+      <div><b>Funding</b><span>Pre-seed $1.5M at start; seed $3M planned at month 19</span></div>
+      <div><b>Break-even</b><span>EBITDA positive from M31–36</span></div>
+      <div><b>Lowest cash</b><span>$520K, never below zero</span></div>
+      <div><b>Gross margin</b><span>85%: clients run <span>AI</span> on their own hardware, so no compute on our books</span></div>
+    </div>
+  </div>
+  <div class="ft"><span>Projections are planning targets, not a guaranteed forecast. Revenue assumes an average of $4,000 a month per client across Team, Business and Enterprise plans, plus Sovereign contracts from $40,000 a month.</span><span class="p">01 / 03</span></div>
+</section>
+
+<section class="pg t">
+  <div class="hd"><span><span class="n">02</span> &nbsp;Projected P&amp;L and cash</span><span>Wise Office</span></div>
+  <h1 style="font-size:22pt">Per half-year after funding.<br><em>US$ thousands.</em></h1>
+  <table><thead><tr><th>&nbsp;</th><td>H1 M1–6</td><td>H2 M7–12</td><td>H3 M13–18</td><td>H4 M19–24</td><td>H5 M25–30</td><td>H6 M31–36</td><td>H7 M37–42</td><td>H8 M43–48</td></tr></thead><tbody><tr class="sm"><th>Paying clients, end</th><td>3</td><td>10</td><td>25</td><td>60</td><td>120</td><td>230</td><td>400</td><td>560</td></tr><tr class="sm"><th>Sovereign contracts, end</th><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td><td>1</td><td>3</td><td>4</td></tr><tr class="sm"><th>ARR, end of period</th><td>144</td><td>480</td><td>1,200</td><td>2,880</td><td>5,760</td><td>11,520</td><td>20,640</td><td>28,800</td></tr><tr class="b"><th>Revenue</th><td>36</td><td>156</td><td>420</td><td>1,020</td><td>2,160</td><td>4,320</td><td>8,040</td><td>12,360</td></tr><tr class=""><th>Cost of revenue</th><td>(5)</td><td>(23)</td><td>(63)</td><td>(153)</td><td>(324)</td><td>(648)</td><td>(1,206)</td><td>(1,854)</td></tr><tr class="b"><th>Gross profit</th><td>31</td><td>133</td><td>357</td><td>867</td><td>1,836</td><td>3,672</td><td>6,834</td><td>10,506</td></tr><tr class=""><th>Team and operations</th><td>(125)</td><td>(125)</td><td>(125)</td><td>(400)</td><td>(700)</td><td>(1,000)</td><td>(1,500)</td><td>(2,000)</td></tr><tr class=""><th>Go-to-market</th><td>(250)</td><td>(250)</td><td>(250)</td><td>(700)</td><td>(1,100)</td><td>(1,500)</td><td>(2,000)</td><td>(2,500)</td></tr><tr class=""><th>Trust and compliance</th><td>(125)</td><td>(125)</td><td>(125)</td><td>(150)</td><td>(200)</td><td>(200)</td><td>(250)</td><td>(250)</td></tr><tr class="b"><th>EBITDA</th><td>(469)</td><td>(367)</td><td>(143)</td><td>(383)</td><td>(164)</td><td>972</td><td>3,084</td><td>5,756</td></tr><tr class=""><th>Equity raised</th><td>1,500</td><td>0</td><td>0</td><td>3,000</td><td>0</td><td>0</td><td>0</td><td>0</td></tr><tr class="b"><th>Cash, end of period</th><td>1,031</td><td>663</td><td>520</td><td>3,137</td><td>2,973</td><td>3,945</td><td>7,029</td><td>12,785</td></tr></tbody></table>
+  <table style="margin-top:6mm;width:62%"><thead><tr><th>Annual summary</th><td>Year 1</td><td>Year 2</td><td>Year 3</td><td>Year 4</td></tr></thead><tbody>
+  <tr class="b"><th>Revenue</th><td>192</td><td>1,440</td><td>6,480</td><td>20,400</td></tr>
+  <tr><th>Gross profit</th><td>163</td><td>1,224</td><td>5,508</td><td>17,340</td></tr>
+  <tr><th>Operating expenses</th><td>(1,000)</td><td>(1,750)</td><td>(4,700)</td><td>(8,500)</td></tr>
+  <tr class="b"><th>EBITDA</th><td>(837)</td><td>(526)</td><td>808</td><td>8,840</td></tr>
+  <tr><th>ARR at year end</th><td>480</td><td>2,880</td><td>11,520</td><td>28,800</td></tr>
+  <tr><th>Cash at year end</th><td>663</td><td>3,137</td><td>3,945</td><td>12,785</td></tr></tbody></table>
+  <div class="ft"><span>Revenue in each period uses the average of opening and closing clients. Cost of revenue at 15%: hosting of relays, support and onboarding. The full model with live formulas is in Wise-Office-Financials.xlsx.</span><span class="p">02 / 03</span></div>
+</section>
+
+<section class="pg">
+  <div class="hd"><span><span class="n">03</span> &nbsp;History and assumptions</span><span>Wise Office</span></div>
+  <h1 style="font-size:22pt">Where we start.<br><em>What the plan assumes.</em></h1>
+  <div class="hist">
+    <span class="k">Historical financials</span>
+    <p>[To be completed by the founders from company accounts: revenue to date, founder-funded R&amp;D, external funding and cash, by financial year.]</p>
+    <table><thead><tr><th>US$ thousands</th><td>FY2024</td><td>FY2025</td><td>FY2026 YTD</td></tr></thead>
+    <tbody><tr><th>Revenue</th><td>[ ]</td><td>[ ]</td><td>[ ]</td></tr><tr><th>Operating expenses, of which R&amp;D</th><td>[ ]</td><td>[ ]</td><td>[ ]</td></tr><tr><th>Net profit / (loss)</th><td>[ ]</td><td>[ ]</td><td>[ ]</td></tr><tr><th>Funding: founders / external</th><td>[ ]</td><td>[ ]</td><td>[ ]</td></tr><tr><th>Cash at year end</th><td>[ ]</td><td>[ ]</td><td>[ ]</td></tr></tbody></table>
+  </div>
+  <div class="cols3">
+    <div><span class="k">Revenue</span><h3>Clients and pricing</h3><ul>
+      <li><b>25 clients</b> by month 18 ($100K MRR), 120 by month 30, 400 by month 42</li>
+      <li><b>$4,000 a month</b> average across Team $990, Business $2,900 and Enterprise $9,900</li>
+      <li><b>Sovereign</b> from month 31: 1, then 3, then 4 contracts at $40,000 a month</li></ul></div>
+    <div><span class="k">Costs</span><h3>Use of funds</h3><ul>
+      <li><b>First 18 months, $1.5M:</b> 50% go-to-market, 25% trust and compliance, 25% team and operations</li>
+      <li><b>Trust and compliance:</b> cryptography audit, penetration tests, Cyber Trust, ISO 27001, SOC 2</li>
+      <li><b>No R&amp;D build cost</b> for the core product; engineering spend is integrations and support</li></ul></div>
+    <div><span class="k">Markets</span><h3>Expansion</h3><ul>
+      <li><b>Singapore</b> first, then Indonesia and Malaysia from month 19</li>
+      <li><b>Qatar and the GCC</b> for Sovereign deployments with a local entity and team</li>
+      <li><b>Seed round</b> at month 19 funds the regional build-out</li></ul></div>
+  </div>
+  <div class="ft"><span>Prepared December 2026. Contact: be@wisedata.sg</span><span class="p">03 / 03</span></div>
+</section>
+</body></html>
