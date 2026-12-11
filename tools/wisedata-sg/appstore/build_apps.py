@@ -1,4 +1,4 @@
-"""App Store page of wisedata.sg (/apps/): the stack as three nested bundles (a matryoshka).
+"""App Store page of wisedata.sg (/apps/): Wise Store: a use-case advisor and the stack as three nested bundles (a matryoshka).
 
 L1 Ghostdrive Enterprise holds L2 Wise Office, which holds L3 OnWise. The nested layers are the filter;
 each bundle lists its own products, the products it inherits, its plans and one Buy button that opens
@@ -221,6 +221,7 @@ def order_dialog() -> str:
         <label>Company<input name="company" autocomplete="organization"></label>
         <label><span>People <span class="aps-o">(optional)</span></span><input name="people" inputmode="numeric"></label>
       </div>
+      <label><span>About your office <span class="aps-o">(optional)</span></span><textarea name="usecase" rows="3"></textarea></label>
       <input type="checkbox" name="botcheck" tabindex="-1" autocomplete="off" aria-hidden="true" class="aps-hp">
       <button class="btn btn-primary" type="submit">Send order</button>
       <p class="aps-note" id="aps-note" role="status"></p>
@@ -230,13 +231,43 @@ def order_dialog() -> str:
 </div>"""
 
 
+def advisor() -> str:
+    a = DATA['advisor']
+    chips = ''.join('<button type="button" class="aps-chip" data-prompt="%s">%s</button>' % (e(t), e(l)) for l, t in a['prompts'])
+    cfg = {'rules': a['rules'], 'sovereign': a['sovereign_re'],
+           'bundles': {b['id']: {'name': b['name'], 'plans': [x['name'] for x in b['plans']]} for b in BUNDLES}}
+    cfg_json = json.dumps(cfg, ensure_ascii=False).replace('</', '<\\/')
+    return f"""<section class="aps-adv" aria-labelledby="aps-advt">
+    <h2 id="aps-advt">{e(a['title'])}</h2>
+    <div class="aps-cmp">
+      <label for="aps-uc" class="sr">Describe your office</label>
+      <textarea id="aps-uc" rows="4" placeholder="{e(a['placeholder'])}"></textarea>
+      <div class="aps-cmpf">
+        <div class="aps-chips" aria-label="Add a section">{chips}</div>
+        <div class="aps-cmpr">
+          <label class="aps-ppl"><span>People</span><input id="aps-ppl" inputmode="numeric" placeholder="40" maxlength="6"></label>
+          <button type="button" class="aps-go" id="aps-go" aria-label="Suggest my setup"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5M5 12l7-7 7 7"/></svg></button>
+        </div>
+      </div>
+    </div>
+    <p class="aps-hint" id="aps-hint">Tell us about your office, your routine, what costs the most, what hurts, and what makes money.</p>
+    <div class="aps-res" id="aps-res" hidden aria-live="polite"></div>
+    <p class="aps-advn" id="aps-advn" hidden>{e(a['note'])}</p>
+    <script type="application/json" id="aps-adv">{cfg_json}</script>
+  </section>"""
+
+
 def page() -> str:
     p = DATA['page']
     sections = '\n'.join(section(b) for b in BUNDLES)
     main = f"""<section class="aps-wrap">
   <div class="aps-head">
-    <div class="crumb"><a href="/">Wise Data</a><i>/</i><span>App Store</span></div>
+    <div class="crumb"><a href="/">Wise Data</a><i>/</i><span>{e(p['title'])}</span></div>
     <h1>{e(p['title'])}</h1>
+  </div>
+  {advisor()}
+  <div class="aps-bundles-h">
+    <h2>Bundles</h2>
     <p class="aps-lede">{e(p['lede'])}</p>
   </div>
   <div class="aps-ctl">

@@ -1,4 +1,4 @@
-"""App Store button in the header of every page, right before the language switcher (the globe).
+"""Wise Store button in the header of every page, right before the language switcher (the globe).
 
 Run after apply_langswitch.py (it places the switcher) and before split_views.py. Safe to run again."""
 import glob
@@ -28,7 +28,7 @@ CSS = """<style id="aps-nav-css">
 
 
 def button(current: bool) -> str:
-    return '<a class="aps-nb" href="/apps/" aria-label="App Store"%s>%s<span>App Store</span></a>' % (
+    return '<a class="aps-nb" href="/apps/" aria-label="Wise Store"%s>%s<span>Wise Store</span></a>' % (
         ' aria-current="page"' if current else '', GRID)
 
 

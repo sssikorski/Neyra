@@ -1,10 +1,10 @@
 {
   "page": {
-    "title": "WiseAlpha App Store",
+    "title": "Wise Store",
     "lede": "One stack, three bundles that nest like a matryoshka. Each bundle holds every product of the one inside it. Pick the size that fits, buy it once.",
     "foot": "One price per company, not per person. Keys stay with your company in every bundle.",
-    "seo_title": "WiseAlpha App Store | Ghostdrive Enterprise, Wise Office and OnWise",
-    "seo_desc": "The Wise Data stack as bundles: Ghostdrive Enterprise holds Wise Office, Wise Office holds OnWise. Every product, its price and one button to buy."
+    "seo_title": "Wise Store | Ghostdrive Enterprise, Wise Office and OnWise",
+    "seo_desc": "Describe your office and get a suggested Wise Data setup. Ghostdrive Enterprise holds Wise Office, Wise Office holds OnWise: every product, its price and one button to buy."
   },
   "order_note": "We reply from be@wisedata.sg with the order form. Nothing is charged here.",
   "bundles": [
@@ -18,18 +18,60 @@
       "includes": "l2",
       "buy": "Buy Ghostdrive Enterprise",
       "plans": [
-        {"name": "Enterprise", "price": "US$9,900", "per": "a month, billed yearly", "fit": "Up to 500 people. Your company's own nodes and models"},
-        {"name": "Sovereign", "price": "US$40,000", "per": "a month and up, by order form", "fit": "Isolated deployment for banks, government and large groups"}
+        {
+          "name": "Enterprise",
+          "price": "US$9,900",
+          "per": "a month, billed yearly",
+          "fit": "Up to 500 people. Your company's own nodes and models"
+        },
+        {
+          "name": "Sovereign",
+          "price": "US$40,000",
+          "per": "a month and up, by order form",
+          "fit": "Isolated deployment for banks, government and large groups"
+        }
       ],
       "products": [
-        {"icon": "node", "name": "Company node", "text": "Your files live on nodes in your office or data centre, not in a vendor cloud."},
-        {"icon": "room", "name": "Data Room", "text": "The encrypted company knowledge your AI works from."},
-        {"icon": "search", "name": "Memory search", "text": "Search vaults and notes without the content leaving the company."},
-        {"icon": "compute", "name": "Private compute", "text": "NVIDIA hardware running private models on your premises."},
-        {"icon": "notes", "name": "Notes", "text": "Encrypted notes, synced across your devices."},
-        {"icon": "desktop", "name": "Desktop app", "text": "Ghostdrive on macOS, with device sync to web and phone."},
-        {"icon": "ledger", "name": "Ledger records", "text": "Tamper-evident records on a permissioned ledger that keeps hashes only."},
-        {"icon": "deploy", "name": "Managed deployment", "text": "Installation, onboarding, compliance mapping and a support team in Singapore."}
+        {
+          "icon": "node",
+          "name": "Company node",
+          "text": "Your files live on nodes in your office or data centre, not in a vendor cloud."
+        },
+        {
+          "icon": "room",
+          "name": "Data Room",
+          "text": "The encrypted company knowledge your AI works from."
+        },
+        {
+          "icon": "search",
+          "name": "Memory search",
+          "text": "Search vaults and notes without the content leaving the company."
+        },
+        {
+          "icon": "compute",
+          "name": "Private compute",
+          "text": "NVIDIA hardware running private models on your premises."
+        },
+        {
+          "icon": "notes",
+          "name": "Notes",
+          "text": "Encrypted notes, synced across your devices."
+        },
+        {
+          "icon": "desktop",
+          "name": "Desktop app",
+          "text": "Ghostdrive on macOS, with device sync to web and phone."
+        },
+        {
+          "icon": "ledger",
+          "name": "Ledger records",
+          "text": "Tamper-evident records on a permissioned ledger that keeps hashes only."
+        },
+        {
+          "icon": "deploy",
+          "name": "Managed deployment",
+          "text": "Installation, onboarding, compliance mapping and a support team in Singapore."
+        }
       ]
     },
     {
@@ -42,19 +84,65 @@
       "includes": "l3",
       "buy": "Buy Wise Office",
       "plans": [
-        {"name": "Team", "price": "US$990", "per": "a month, billed yearly", "fit": "Up to 25 people. Small firms and family offices"},
-        {"name": "Business", "price": "US$2,900", "per": "a month, billed yearly", "fit": "Up to 100 people. Law firms, clinics, growing companies"}
+        {
+          "name": "Team",
+          "price": "US$990",
+          "per": "a month, billed yearly",
+          "fit": "Up to 25 people. Small firms and family offices"
+        },
+        {
+          "name": "Business",
+          "price": "US$2,900",
+          "per": "a month, billed yearly",
+          "fit": "Up to 100 people. Law firms, clinics, growing companies"
+        }
       ],
       "products": [
-        {"icon": "agents", "name": "Wise Agents", "text": "Agents do the routine work. You approve what matters."},
-        {"icon": "terminal", "name": "Wise Terminal", "text": "One private line to the whole office: ask, command, hand over."},
-        {"icon": "drive", "name": "Wise Drive", "text": "Company files, encrypted before they leave the device."},
-        {"icon": "docs", "name": "Wise Docs", "text": "Word, Excel and PDF, edited without leaving the vault."},
-        {"icon": "sign", "name": "Wise Sign", "text": "E-signatures with a record no one can quietly change."},
-        {"icon": "meet", "name": "Wise Meet", "text": "Video meetings for up to 12, encrypted in the browser."},
-        {"icon": "vault", "name": "Wise Vault", "text": "Passwords and secrets, each sealed with its own key."},
-        {"icon": "radar", "name": "Wise Radar", "text": "Leaked passwords, new devices and opened links, noticed first."},
-        {"icon": "city", "name": "Wise City", "text": "Build your agents' skills, block by block, and share them with your team."}
+        {
+          "icon": "agents",
+          "name": "Wise Agents",
+          "text": "Agents do the routine work. You approve what matters."
+        },
+        {
+          "icon": "terminal",
+          "name": "Wise Terminal",
+          "text": "One private line to the whole office: ask, command, hand over."
+        },
+        {
+          "icon": "drive",
+          "name": "Wise Drive",
+          "text": "Company files, encrypted before they leave the device."
+        },
+        {
+          "icon": "docs",
+          "name": "Wise Docs",
+          "text": "Word, Excel and PDF, edited without leaving the vault."
+        },
+        {
+          "icon": "sign",
+          "name": "Wise Sign",
+          "text": "E-signatures with a record no one can quietly change."
+        },
+        {
+          "icon": "meet",
+          "name": "Wise Meet",
+          "text": "Video meetings for up to 12, encrypted in the browser."
+        },
+        {
+          "icon": "vault",
+          "name": "Wise Vault",
+          "text": "Passwords and secrets, each sealed with its own key."
+        },
+        {
+          "icon": "radar",
+          "name": "Wise Radar",
+          "text": "Leaked passwords, new devices and opened links, noticed first."
+        },
+        {
+          "icon": "city",
+          "name": "Wise City",
+          "text": "Build your agents' skills, block by block, and share them with your team."
+        }
       ]
     },
     {
@@ -68,17 +156,204 @@
       "buy": "Get OnWise",
       "waitlist": true,
       "plans": [
-        {"name": "Free", "price": "US$0", "per": "with your company's Wise Office", "fit": "Rooms, calls, personal agents and a calendar they plan around"},
-        {"name": "Pro", "price": "US$9.99", "per": "a month, billed by Apple", "fit": "Everything in Free, plus Market and the network", "nocur": true}
+        {
+          "name": "Free",
+          "price": "US$0",
+          "per": "with your company's Wise Office",
+          "fit": "Rooms, calls, personal agents and a calendar they plan around"
+        },
+        {
+          "name": "Pro",
+          "price": "US$9.99",
+          "per": "a month, billed by Apple",
+          "fit": "Everything in Free, plus Market and the network",
+          "nocur": true
+        }
       ],
       "products": [
-        {"icon": "chat", "name": "Rooms", "text": "Private rooms with colleagues, partners and agents."},
-        {"icon": "call", "name": "Calls", "text": "Voice and video, one to one or in a group, with live translation."},
-        {"icon": "agentchat", "name": "Agents in the chat", "text": "Bring agents into the conversation. They answer, take notes and follow up."},
-        {"icon": "delegate", "name": "Delegate", "text": "Hand over research and documents straight from the conversation."},
-        {"icon": "person", "name": "Wise Person", "text": "Your own agents for life admin, kept apart from work."},
-        {"icon": "market", "name": "Market", "text": "See offers, answer them and start a deal with other companies.", "tag": "Pro"}
+        {
+          "icon": "chat",
+          "name": "Rooms",
+          "text": "Private rooms with colleagues, partners and agents."
+        },
+        {
+          "icon": "call",
+          "name": "Calls",
+          "text": "Voice and video, one to one or in a group, with live translation."
+        },
+        {
+          "icon": "agentchat",
+          "name": "Agents in the chat",
+          "text": "Bring agents into the conversation. They answer, take notes and follow up."
+        },
+        {
+          "icon": "delegate",
+          "name": "Delegate",
+          "text": "Hand over research and documents straight from the conversation."
+        },
+        {
+          "icon": "person",
+          "name": "Wise Person",
+          "text": "Your own agents for life admin, kept apart from work."
+        },
+        {
+          "icon": "market",
+          "name": "Market",
+          "text": "See offers, answer them and start a deal with other companies.",
+          "tag": "Pro"
+        }
       ]
     }
-  ]
+  ],
+  "advisor": {
+    "title": "Describe your use case. Wise Data suggests the best offer and setup.",
+    "placeholder": "Our office: 40 people, a law firm in Singapore. Routine: NDA reviews, client intake, time sheets. Most costly: contract review by senior lawyers. Pain in the neck: files scattered across email and shared drives. What makes money: cross-border M&A work.",
+    "prompts": [
+      [
+        "Our office",
+        "Our office: "
+      ],
+      [
+        "Routine work",
+        "Routine work: "
+      ],
+      [
+        "Most costly",
+        "Most costly: "
+      ],
+      [
+        "Pain in the neck",
+        "Pain in the neck: "
+      ],
+      [
+        "What makes money",
+        "What makes money: "
+      ]
+    ],
+    "note": "An instant suggestion from your description. Wise Data reviews it and replies with the final offer and setup.",
+    "rules": [
+      {
+        "id": "finance",
+        "label": "Finance and payments",
+        "re": "invoice|reconcil|payment|accounting|bookkeep|expense|payroll|treasury|statement|budget|cash|ledger|счет|счёт|сверк|платеж|платёж|бухгалт|финанс|казнач",
+        "products": [
+          "Wise Agents",
+          "Wise Docs",
+          "Wise Sign"
+        ],
+        "start": "Morning reconciliations: agents match statements and draft payments; a person approves every payment."
+      },
+      {
+        "id": "legal",
+        "label": "Contracts and legal",
+        "re": "contract|nda|legal|lawyer|clause|redline|compliance|counsel|due diligence|kyc|договор|юрист|юридич|комплаенс",
+        "products": [
+          "Wise Docs",
+          "Wise Sign",
+          "Wise Agents"
+        ],
+        "start": "Contract pre-screening: agents pull out clauses and flag risks; your lawyers decide."
+      },
+      {
+        "id": "reports",
+        "label": "Reports and documents",
+        "re": "report|board|memo|deck|proposal|document|excel|spreadsheet|summar|отчет|отчёт|документ|презентац|таблиц",
+        "products": [
+          "Wise Docs",
+          "Wise Terminal",
+          "Wise Agents"
+        ],
+        "start": "Reports and board papers drafted from your own files, ready for a person to check."
+      },
+      {
+        "id": "files",
+        "label": "Scattered files and knowledge",
+        "re": "file|shared drive|dropbox|google drive|sharepoint|scatter|search|knowledge|archive|find|файл|архив|поиск|знани|разбросан",
+        "products": [
+          "Wise Drive",
+          "Wise Terminal",
+          "Wise City"
+        ],
+        "start": "One encrypted drive your team and agents can search in plain language."
+      },
+      {
+        "id": "meetings",
+        "label": "Meetings and calls",
+        "re": "meeting|call|zoom|teams|minutes|notes|follow.?up|встреч|созвон|звонк|совещан|протокол",
+        "products": [
+          "Wise Meet",
+          "Calls",
+          "Agents in the chat"
+        ],
+        "start": "Meetings where agents take notes and turn decisions into tasks with owners."
+      },
+      {
+        "id": "clients",
+        "label": "Clients, partners and deals",
+        "re": "client|customer|partner|deal|investor|onboard|intake|crm|клиент|партнер|партнёр|сделк|инвестор",
+        "products": [
+          "Rooms",
+          "Agents in the chat",
+          "Market"
+        ],
+        "start": "Private rooms with each client or partner, with your agents in the conversation."
+      },
+      {
+        "id": "support",
+        "label": "Inbox and support",
+        "re": "email|inbox|support|ticket|question|reply|helpdesk|почт|письм|поддержк|тикет|вопрос",
+        "products": [
+          "Wise Agents",
+          "Wise Terminal",
+          "Rooms"
+        ],
+        "start": "First drafts of replies from your own knowledge base; staff release every reply."
+      },
+      {
+        "id": "security",
+        "label": "Passwords and security",
+        "re": "password|access|leak|security|phishing|device|breach|пароль|доступ|утечк|безопасн|фишинг",
+        "products": [
+          "Wise Vault",
+          "Wise Radar"
+        ],
+        "start": "Passwords sealed per item, with leaked passwords and new devices flagged first."
+      },
+      {
+        "id": "people",
+        "label": "Hiring and HR",
+        "re": "hiring|recruit|hr\\b|onboarding|cv|resume|leave|staff question|найм|кадр|резюме|онбординг",
+        "products": [
+          "Wise Agents",
+          "Wise City"
+        ],
+        "start": "CV screening and onboarding answers from your own handbook, reviewed by HR."
+      },
+      {
+        "id": "sales",
+        "label": "Sales and marketing",
+        "re": "sales|lead|marketing|pipeline|outreach|campaign|продаж|лид|маркетинг|воронк",
+        "products": [
+          "Wise Agents",
+          "Rooms",
+          "Market"
+        ],
+        "start": "Lead research and follow-ups prepared by agents; you send what goes out."
+      },
+      {
+        "id": "infra",
+        "label": "Own infrastructure and data residency",
+        "re": "server|data cent|on.?prem|own hardware|own model|gpu|nvidia|in.?country|residency|regulat|sovereign|government|ministry|\\bbanks?\\b(?!\\s*(statement|transfer|account|feed|fee|detail))|сервер|дата.?центр|своем железе|своём железе|регулятор|госу|министер|суверен",
+        "products": [
+          "Company node",
+          "Private compute",
+          "Managed deployment",
+          "Ledger records"
+        ],
+        "start": "Nodes and private models in your own office or data centre, installed by our team.",
+        "min": "l1"
+      }
+    ],
+    "sovereign_re": "government|ministry|central bank|\\bbanks?\\b(?!\\s*(statement|transfer|account|feed|fee|detail))|isolated|air.?gap|sovereign|military|госу|министер|изолир|суверен"
+  }
 }

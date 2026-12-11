@@ -3,13 +3,13 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>WiseAlpha App Store | Ghostdrive Enterprise, Wise Office and OnWise</title>
-<meta name="description" content="The Wise Data stack as apps: Ghostdrive Enterprise for encrypted storage, Wise Office for AI agents under human approval, OnWise for messaging with people and agents.">
+<title>Wise Store | Ghostdrive Enterprise, Wise Office and OnWise</title>
+<meta name="description" content="Describe your office and get a suggested Wise Data setup. Ghostdrive Enterprise holds Wise Office, Wise Office holds OnWise: every product, its price and one button to buy.">
 <meta name="theme-color" content="#05070D">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Wise Data">
-<meta property="og:title" content="WiseAlpha App Store | Ghostdrive Enterprise, Wise Office and OnWise">
-<meta property="og:description" content="The Wise Data stack as apps: Ghostdrive Enterprise for encrypted storage, Wise Office for AI agents under human approval, OnWise for messaging with people and agents.">
+<meta property="og:title" content="Wise Store | Ghostdrive Enterprise, Wise Office and OnWise">
+<meta property="og:description" content="Describe your office and get a suggested Wise Data setup. Ghostdrive Enterprise holds Wise Office, Wise Office holds OnWise: every product, its price and one button to buy.">
 <meta property="og:url" content="https://wisedata.sg/de/apps/">
 <link rel="canonical" href="https://wisedata.sg/de/apps/">
 <link rel="alternate" hreflang="en" href="https://wisedata.sg/apps/">
@@ -161,6 +161,51 @@ body.aps-lock{overflow:hidden}
 }
 @media (prefers-reduced-motion:reduce){.aps-dlg,.aps-fr{transition:none}}
 
+/* Wise Store advisor: a GPT-style composer at the top */
+.aps-adv{margin-top:26px}
+.aps-adv>h2{font:600 clamp(20px,2.2vw,28px)/1.2 var(--f-display);letter-spacing:-.01em;max-width:30ch}
+.aps-cmp{margin-top:16px;border:1px solid var(--line-strong);border-radius:24px;background:var(--panel);transition:border-color .2s,box-shadow .2s}
+.aps-cmp:focus-within{border-color:var(--blue-hi);box-shadow:0 0 0 4px rgba(44,85,240,.14)}
+.aps-cmp textarea{display:block;width:100%;min-height:128px;resize:vertical;padding:20px 22px 8px;border:0;outline:0;background:transparent;color:var(--fg);font:400 16px/1.55 var(--f-body);box-sizing:border-box}
+.aps-cmp textarea::placeholder{color:var(--dim)}
+.aps-cmpf{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;padding:8px 12px 12px 16px}
+.aps-chips{display:flex;flex-wrap:wrap;gap:6px}
+.aps-chip{height:32px;padding:0 12px;border-radius:999px;border:1px solid var(--line-strong);background:transparent;color:var(--muted);font:500 13px/1 var(--f-body);cursor:pointer;transition:color .2s,border-color .2s}
+.aps-chip::before{content:"+ ";color:var(--blue-hi)}
+.aps-chip:hover{color:var(--fg);border-color:var(--blue-hi)}
+.aps-cmpr{display:flex;align-items:center;gap:8px;margin-left:auto}
+.aps-ppl{display:flex;align-items:center;gap:8px;height:40px;padding:0 6px 0 14px;border-radius:999px;border:1px solid var(--line-strong);color:var(--dim);font-size:13px}
+.aps-ppl input{width:56px;height:30px;border:0;outline:0;background:transparent;color:var(--fg);font:500 14px/1 var(--f-body)}
+.aps-go{width:40px;height:40px;display:grid;place-items:center;border-radius:999px;border:0;background:var(--blue);color:#fff;cursor:pointer;transition:transform .12s,background .2s}
+.aps-go:hover{background:#3d63ff}
+.aps-go:active{transform:scale(.94)}
+.aps-hint{margin-top:10px;font-size:13.5px;color:var(--dim)}
+.aps-hint.warn{color:#E5A0A0}
+.aps-res{margin-top:18px;padding:22px;border-radius:22px;border:1px solid var(--blue-hi);background:linear-gradient(180deg,rgba(44,85,240,.10),var(--panel) 60%)}
+.aps-res[hidden],.aps-advn[hidden]{display:none}
+.aps-rh{display:flex;flex-wrap:wrap;align-items:flex-start;justify-content:space-between;gap:12px}
+.aps-rh h3{font:600 clamp(24px,2.6vw,32px)/1.1 var(--f-display);margin-top:8px}
+.aps-rwhy{margin-top:6px;font-size:14px;color:var(--muted)}
+.aps-rh .aps-pp b{font-size:26px}
+.aps-heard{margin-top:18px;display:grid;gap:10px}
+.aps-tags{display:flex;flex-wrap:wrap;gap:6px}
+.aps-tag{display:inline-flex;align-items:center;height:28px;padding:0 10px;border-radius:999px;background:rgba(44,85,240,.18);color:#fff;font-size:13px}
+.aps-rk{display:block;margin-top:20px}
+.aps-res .aps-ps{margin-top:10px}
+.aps-start{margin:10px 0 0;padding-left:20px;display:grid;gap:8px;color:var(--fg);font-size:15px}
+.aps-start li::marker{color:var(--blue-hi);font-family:var(--f-mono)}
+.aps-ract{display:flex;flex-wrap:wrap;gap:10px;margin-top:20px}
+.aps-advn{margin-top:10px;font-size:13px;color:var(--dim)}
+.aps-bundles-h{margin-top:56px;padding-top:34px;border-top:1px solid var(--line)}
+.aps-bundles-h h2{font:600 clamp(26px,3vw,38px)/1.1 var(--f-display);letter-spacing:-.015em}
+.aps-dlg textarea{width:100%;min-width:0;box-sizing:border-box;padding:10px 12px;border-radius:12px;border:1px solid var(--line-strong);background:#05070D;color:var(--fg);font:400 14.5px/1.45 var(--f-body);resize:vertical}
+.aps-dlg textarea:focus{outline:none;border-color:var(--blue-hi)}
+@media (max-width:680px){
+  .aps-cmpf{padding:8px 10px 10px}
+  .aps-cmpr{width:100%;justify-content:flex-end}
+  .aps-res{padding:18px}
+}
+
 </style>
 <style id="cur-css">
 .cur-tg{display:inline-flex;gap:4px;padding:4px;margin-top:26px;border-radius:999px;border:1px solid var(--line-strong);background:var(--panel)}
@@ -209,9 +254,9 @@ body.aps-lock{overflow:hidden}
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="Wise Data: private KI und kryptografische Infrastruktur für die Post-Quanten-Ära">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="WiseAlpha App Store | Ghostdrive Enterprise, Wise Office and OnWise">
-<meta name="twitter:description" content="The Wise Data stack as apps: Ghostdrive Enterprise for encrypted storage, Wise Office for AI agents under human approval, OnWise for messaging with people and agents.">
-<script type="application/ld+json" id="wd-ld">{"@context": "https://schema.org", "@graph": [{"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Wise Data", "item": "https://wisedata.sg/"}, {"@type": "ListItem", "position": 2, "name": "App Store", "item": "https://wisedata.sg/apps/"}]}]}</script>
+<meta name="twitter:title" content="Wise Store | Ghostdrive Enterprise, Wise Office and OnWise">
+<meta name="twitter:description" content="Describe your office and get a suggested Wise Data setup. Ghostdrive Enterprise holds Wise Office, Wise Office holds OnWise: every product, its price and one button to buy.">
+<script type="application/ld+json" id="wd-ld">{"@context": "https://schema.org", "@graph": [{"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Wise Data", "item": "https://wisedata.sg/"}, {"@type": "ListItem", "position": 2, "name": "Wise Store", "item": "https://wisedata.sg/apps/"}]}]}</script>
 <style id="l10n-nav">.brand{flex:0 0 auto}.logo{flex:0 0 auto;object-fit:contain}@media (max-width:520px){.logo{height:21px}.nav-r{gap:5px}.nav-r .burger{height:38px;padding:0 9px 0 11px;gap:5px;font-size:12.5px}.nav-r .btn{height:38px;padding:0 11px;font-size:12.5px;white-space:nowrap}.nav-r .lsw-b{height:38px;padding:0 9px}}@media (max-width:420px){.nav-r .burger{font-size:12px;padding:0 7px 0 9px}.nav-r .btn{font-size:12px;padding:0 8px}.nav-r .lsw-b{padding:0 7px}.nav-r{gap:3px}}@media (max-width:370px){.nav-r .btn-primary{display:none}}</style><style id="l10n-css">h1,h2,h3,h4,p,li,b,em,span,a,label,button{overflow-wrap:break-word}p,li{hyphens:auto}.hm-stat,.hm-stats>*{min-width:0}[class*="we-"]{min-width:0}.we-cc,.we-pass-h{max-width:100%}.we-pane-h{flex-wrap:wrap}.we-live{white-space:normal}.we-pane-h,.we-pane-h b{min-width:0;white-space:normal;overflow-wrap:anywhere}</style><style id="l10n-long">.hm-big{font-size:clamp(32px,3.6vw,60px);hyphens:auto;overflow-wrap:anywhere}</style>
 </head>
 <body data-view="apps" class="sub aps-page">
@@ -252,7 +297,7 @@ body.aps-lock{overflow:hidden}
       <a class="btn btn-primary v-office" href="/de/office/#start">Demo buchen</a>
       <a class="btn btn-primary v-gd" href="/de/ghostdrive/#gd-pilot">Pilot buchen</a>
       <button type="button" class="btn btn-primary v-wee" data-waitlist="onwise">Zugang anfragen</button>
-    <a class="aps-nb" href="/de/apps/" aria-label="App Store" aria-current="page"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="4" width="6.5" height="6.5" rx="1.5"/><rect x="13.5" y="4" width="6.5" height="6.5" rx="1.5"/><rect x="4" y="13.5" width="6.5" height="6.5" rx="1.5"/><rect x="13.5" y="13.5" width="6.5" height="6.5" rx="1.5"/></svg><span>App Store</span></a><div class="lsw" id="lsw"><button type="button" class="lsw-b" aria-haspopup="true" aria-expanded="false" aria-controls="lswm" aria-label="Language: Deutsch (Deutschland)"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.8 3 2.8 15 0 18M12 3c-2.8 3-2.8 15 0 18"/></svg><span>DE</span></button><div class="lsw-m" id="lswm" hidden><a href="/apps/" hreflang="en" lang="en">English</a><a href="/de/apps/" hreflang="de-DE" lang="de-DE" aria-current="true">Deutsch (Deutschland)</a><a href="/de-at/apps/" hreflang="de-AT" lang="de-AT">Deutsch (Österreich)</a><a href="/id/apps/" hreflang="id-ID" lang="id-ID">Bahasa Indonesia</a><a href="/zh/apps/" hreflang="zh-CN" lang="zh-CN">简体中文</a><a href="/ja/apps/" hreflang="ja" lang="ja">日本語</a><a href="/ko/apps/" hreflang="ko" lang="ko">한국어</a><a href="/fr/apps/" hreflang="fr-FR" lang="fr-FR">Français</a><a href="/es/apps/" hreflang="es-ES" lang="es-ES">Español</a><a href="/pt-br/apps/" hreflang="pt-BR" lang="pt-BR">Português (Brasil)</a><a href="/uk/apps/" hreflang="uk" lang="uk">Українська</a><a href="/ar/apps/" hreflang="ar" lang="ar">العربية</a></div></div></div>
+    <a class="aps-nb" href="/de/apps/" aria-label="Wise Store" aria-current="page"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="4" width="6.5" height="6.5" rx="1.5"/><rect x="13.5" y="4" width="6.5" height="6.5" rx="1.5"/><rect x="4" y="13.5" width="6.5" height="6.5" rx="1.5"/><rect x="13.5" y="13.5" width="6.5" height="6.5" rx="1.5"/></svg><span>Wise Store</span></a><div class="lsw" id="lsw"><button type="button" class="lsw-b" aria-haspopup="true" aria-expanded="false" aria-controls="lswm" aria-label="Language: Deutsch (Deutschland)"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.8 3 2.8 15 0 18M12 3c-2.8 3-2.8 15 0 18"/></svg><span>DE</span></button><div class="lsw-m" id="lswm" hidden><a href="/apps/" hreflang="en" lang="en">English</a><a href="/de/apps/" hreflang="de-DE" lang="de-DE" aria-current="true">Deutsch (Deutschland)</a><a href="/de-at/apps/" hreflang="de-AT" lang="de-AT">Deutsch (Österreich)</a><a href="/id/apps/" hreflang="id-ID" lang="id-ID">Bahasa Indonesia</a><a href="/zh/apps/" hreflang="zh-CN" lang="zh-CN">简体中文</a><a href="/ja/apps/" hreflang="ja" lang="ja">日本語</a><a href="/ko/apps/" hreflang="ko" lang="ko">한국어</a><a href="/fr/apps/" hreflang="fr-FR" lang="fr-FR">Français</a><a href="/es/apps/" hreflang="es-ES" lang="es-ES">Español</a><a href="/pt-br/apps/" hreflang="pt-BR" lang="pt-BR">Português (Brasil)</a><a href="/uk/apps/" hreflang="uk" lang="uk">Українська</a><a href="/ar/apps/" hreflang="ar" lang="ar">العربية</a></div></div></div>
   </div>
   <div class="menu" id="menu" hidden>
     <div class="wrap menu-in">
@@ -273,8 +318,29 @@ body.aps-lock{overflow:hidden}
 <main class="sub aps-main">
 <section class="aps-wrap">
   <div class="aps-head">
-    <div class="crumb"><a href="/de/">Wise Data</a><i>/</i><span>App Store</span></div>
-    <h1>WiseAlpha App Store</h1>
+    <div class="crumb"><a href="/de/">Wise Data</a><i>/</i><span>Wise Store</span></div>
+    <h1>Wise Store</h1>
+  </div>
+  <section class="aps-adv" aria-labelledby="aps-advt">
+    <h2 id="aps-advt">Describe your use case. Wise Data suggests the best offer and setup.</h2>
+    <div class="aps-cmp">
+      <label for="aps-uc" class="sr">Describe your office</label>
+      <textarea id="aps-uc" rows="4" placeholder="Our office: 40 people, a law firm in Singapore. Routine: NDA reviews, client intake, time sheets. Most costly: contract review by senior lawyers. Pain in the neck: files scattered across email and shared drives. What makes money: cross-border M&amp;A work."></textarea>
+      <div class="aps-cmpf">
+        <div class="aps-chips" aria-label="Add a section"><button type="button" class="aps-chip" data-prompt="Our office: ">Our office</button><button type="button" class="aps-chip" data-prompt="Routine work: ">Routine work</button><button type="button" class="aps-chip" data-prompt="Most costly: ">Most costly</button><button type="button" class="aps-chip" data-prompt="Pain in the neck: ">Pain in the neck</button><button type="button" class="aps-chip" data-prompt="What makes money: ">What makes money</button></div>
+        <div class="aps-cmpr">
+          <label class="aps-ppl"><span>Personen</span><input id="aps-ppl" inputmode="numeric" placeholder="40" maxlength="6"></label>
+          <button type="button" class="aps-go" id="aps-go" aria-label="Suggest my setup"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5M5 12l7-7 7 7"/></svg></button>
+        </div>
+      </div>
+    </div>
+    <p class="aps-hint" id="aps-hint">Tell us about your office, your routine, what costs the most, what hurts, and what makes money.</p>
+    <div class="aps-res" id="aps-res" hidden aria-live="polite"></div>
+    <p class="aps-advn" id="aps-advn" hidden>An instant suggestion from your description. Wise Data reviews it and replies with the final offer and setup.</p>
+    <script type="application/json" id="aps-adv">{"rules": [{"id": "finance", "label": "Finance and payments", "re": "invoice|reconcil|payment|accounting|bookkeep|expense|payroll|treasury|statement|budget|cash|ledger|счет|счёт|сверк|платеж|платёж|бухгалт|финанс|казнач", "products": ["Wise Agents", "Wise Docs", "Wise Sign"], "start": "Morning reconciliations: agents match statements and draft payments; a person approves every payment."}, {"id": "legal", "label": "Contracts and legal", "re": "contract|nda|legal|lawyer|clause|redline|compliance|counsel|due diligence|kyc|договор|юрист|юридич|комплаенс", "products": ["Wise Docs", "Wise Sign", "Wise Agents"], "start": "Contract pre-screening: agents pull out clauses and flag risks; your lawyers decide."}, {"id": "reports", "label": "Reports and documents", "re": "report|board|memo|deck|proposal|document|excel|spreadsheet|summar|отчет|отчёт|документ|презентац|таблиц", "products": ["Wise Docs", "Wise Terminal", "Wise Agents"], "start": "Reports and board papers drafted from your own files, ready for a person to check."}, {"id": "files", "label": "Scattered files and knowledge", "re": "file|shared drive|dropbox|google drive|sharepoint|scatter|search|knowledge|archive|find|файл|архив|поиск|знани|разбросан", "products": ["Wise Drive", "Wise Terminal", "Wise City"], "start": "One encrypted drive your team and agents can search in plain language."}, {"id": "meetings", "label": "Meetings and calls", "re": "meeting|call|zoom|teams|minutes|notes|follow.?up|встреч|созвон|звонк|совещан|протокол", "products": ["Wise Meet", "Anrufe", "Agents in the chat"], "start": "Meetings where agents take notes and turn decisions into tasks with owners."}, {"id": "clients", "label": "Clients, partners and deals", "re": "client|customer|partner|deal|investor|onboard|intake|crm|клиент|партнер|партнёр|сделк|инвестор", "products": ["Räume", "Agents in the chat", "Market"], "start": "Private rooms with each client or partner, with your agents in the conversation."}, {"id": "support", "label": "Inbox and support", "re": "email|inbox|support|ticket|question|reply|helpdesk|почт|письм|поддержк|тикет|вопрос", "products": ["Wise Agents", "Wise Terminal", "Räume"], "start": "First drafts of replies from your own knowledge base; staff release every reply."}, {"id": "security", "label": "Passwords and security", "re": "password|access|leak|security|phishing|device|breach|пароль|доступ|утечк|безопасн|фишинг", "products": ["Wise Vault", "Wise Radar"], "start": "Passwords sealed per item, with leaked passwords and new devices flagged first."}, {"id": "people", "label": "Hiring and HR", "re": "hiring|recruit|hr\\b|onboarding|cv|resume|leave|staff question|найм|кадр|резюме|онбординг", "products": ["Wise Agents", "Wise City"], "start": "CV screening and onboarding answers from your own handbook, reviewed by HR."}, {"id": "sales", "label": "Sales and marketing", "re": "sales|lead|marketing|pipeline|outreach|campaign|продаж|лид|маркетинг|воронк", "products": ["Wise Agents", "Räume", "Market"], "start": "Lead research and follow-ups prepared by agents; you send what goes out."}, {"id": "infra", "label": "Own infrastructure and data residency", "re": "server|data cent|on.?prem|own hardware|own model|gpu|nvidia|in.?country|residency|regulat|sovereign|government|ministry|\\bbanks?\\b(?!\\s*(statement|transfer|account|feed|fee|detail))|сервер|дата.?центр|своем железе|своём железе|регулятор|госу|министер|суверен", "products": ["Company node", "Private Rechenleistung", "Betreute Einführung", "Ledger records"], "start": "Nodes and private models in your own office or data centre, installed by our team.", "min": "l1"}], "sovereign": "government|ministry|central bank|\\bbanks?\\b(?!\\s*(statement|transfer|account|feed|fee|detail))|isolated|air.?gap|sovereign|military|госу|министер|изолир|суверен", "bundles": {"l1": {"name": "Ghostdrive Enterprise", "plans": ["Enterprise", "Sovereign"]}, "l2": {"name": "Wise Office", "plans": ["Team", "Unternehmen"]}, "l3": {"name": "OnWise", "plans": ["Free", "Pro"]}}}</script>
+  </section>
+  <div class="aps-bundles-h">
+    <h2>Bundles</h2>
     <p class="aps-lede">One stack, three bundles that nest like a matryoshka. Each bundle holds every product of the one inside it. Pick the size that fits, buy it once.</p>
   </div>
   <div class="aps-ctl">
@@ -366,6 +432,7 @@ body.aps-lock{overflow:hidden}
         <label>Unternehmen<input name="company" autocomplete="organization"></label>
         <label><span>Personen <span class="aps-o">(optional)</span></span><input name="people" inputmode="numeric"></label>
       </div>
+      <label><span>About your office <span class="aps-o">(optional)</span></span><textarea name="usecase" rows="3"></textarea></label>
       <input type="checkbox" name="botcheck" tabindex="-1" autocomplete="off" aria-hidden="true" class="aps-hp">
       <button class="btn btn-primary" type="submit">Send order</button>
       <p class="aps-note" id="aps-note" role="status"></p>
@@ -437,13 +504,21 @@ document.addEventListener('click',ev=>{if(!m.hidden&&!ev.target.closest('.nav'))
   /* order dialog */
   var modal = document.getElementById('aps-m'), form = document.getElementById('aps-form');
   var note = document.getElementById('aps-note'), title = document.getElementById('aps-mt');
-  var bundle = null, lastFocus = null;
+  var bundle = null, lastFocus = null, suggested = '';
   var LIVE = location.protocol.indexOf('http') === 0 && !/claude\.ai|claudeusercontent|anthropic|localhost|127\.0\.0\.1/.test(location.hostname);
 
-  function openOrder(id, btn) {
+  function openOrder(id, btn, opts) {
+    opts = opts || {};
     bundle = id; lastFocus = btn;
-    title.textContent = btn.textContent;
+    title.textContent = opts.title || btn.textContent;
     [].forEach.call(form.querySelectorAll('.aps-fs'), function (fs) { fs.hidden = fs.dataset.for !== id; });
+    if (opts.plan) {
+      var r = form.querySelector('.aps-fs[data-for="' + id + '"] input[value="' + opts.plan + '"]');
+      if (r) r.checked = true;
+    }
+    form.elements.usecase.value = opts.usecase || form.elements.usecase.value;
+    form.elements.people.value = opts.people || form.elements.people.value;
+    suggested = opts.summary || '';
     note.textContent = ''; note.className = 'aps-note';
     modal.hidden = false; document.body.classList.add('aps-lock');
     if (!reduce) { modal.classList.add('aps-enter'); requestAnimationFrame(function () { requestAnimationFrame(function () { modal.classList.remove('aps-enter'); }); }); }
@@ -469,7 +544,7 @@ document.addEventListener('click',ev=>{if(!m.hidden&&!ev.target.closest('.nav'))
     if (modal.hidden) return;
     if (ev.key === 'Escape') { closeOrder(); return; }
     if (ev.key === 'Tab') {
-      var f = [].slice.call(modal.querySelectorAll('button,input:not(.aps-hp)')).filter(function (x) { return !x.disabled && x.offsetParent; });
+      var f = [].slice.call(modal.querySelectorAll('button,input:not(.aps-hp),textarea')).filter(function (x) { return !x.disabled && x.offsetParent; });
       if (!f.length) return;
       var a = f[0], z = f[f.length - 1];
       if (ev.shiftKey && document.activeElement === a) { ev.preventDefault(); z.focus(); }
@@ -493,7 +568,8 @@ document.addEventListener('click',ev=>{if(!m.hidden&&!ev.target.closest('.nav'))
     var data = {
       access_key: modal.getAttribute('data-key'), subject: 'App Store order: ' + label, from_name: 'Wise Data App Store',
       name: n.value.trim(), email: m.value.trim(), replyto: m.value.trim(), Order: label,
-      Company: form.elements.company.value.trim(), People: form.elements.people.value.trim(), page: location.href
+      Company: form.elements.company.value.trim(), People: form.elements.people.value.trim(),
+      'About the office': form.elements.usecase.value.trim(), 'Suggested setup': suggested, page: location.href
     };
     if (form.elements.botcheck.checked) data.botcheck = true;
     if (!LIVE) { say('Preview: on wisedata.sg this order goes to be@wisedata.sg.'); return; }
@@ -510,8 +586,126 @@ document.addEventListener('click',ev=>{if(!m.hidden&&!ev.target.closest('.nav'))
     }).then(function () { btn.disabled = false; btn.textContent = txt; });
   });
 
+  window.apsOrder = openOrder;
+  window.apsFilter = function (f) { apply(f, true); setHash(); };
   window.addEventListener('popstate', function () { apply(location.hash.slice(1), false); });
   apply(location.hash.slice(1), false);
+})();
+
+/* Use-case advisor: reads the description, matches it against the rules in #aps-adv and suggests a bundle,
+   a plan and the products to start with. Runs in the browser; nothing is sent until the visitor asks for the offer. */
+(function () {
+  var cfgEl = document.getElementById('aps-adv'), ta = document.getElementById('aps-uc');
+  if (!cfgEl || !ta) return;
+  var cfg = JSON.parse(cfgEl.textContent);
+  var res = document.getElementById('aps-res'), hint = document.getElementById('aps-hint');
+  var note = document.getElementById('aps-advn'), ppl = document.getElementById('aps-ppl');
+  var RANK = { l3: 0, l2: 1, l1: 2 };
+
+  document.addEventListener('click', function (ev) {
+    var c = ev.target.closest('[data-prompt]');
+    if (!c) return;
+    var add = c.getAttribute('data-prompt'), v = ta.value;
+    ta.value = v + (v && !/\n$/.test(v) ? '\n' : '') + add;
+    ta.focus(); ta.setSelectionRange(ta.value.length, ta.value.length);
+  });
+
+  function people(text) {
+    var n = parseInt((ppl.value || '').replace(/\D/g, ''), 10);
+    if (n) return n;
+    var m = /(\d{1,6})\s*(?:\+\s*)?(?:people|persons?|employees|staff|users|seats|lawyers|doctors|accountants|человек|сотрудник|людей|чел)/i.exec(text);
+    return m ? parseInt(m[1], 10) : 0;
+  }
+
+  function el(tag, cls, text) { var x = document.createElement(tag); if (cls) x.className = cls; if (text != null) x.textContent = text; return x; }
+
+  function productCard(name) {
+    var src = [].slice.call(document.querySelectorAll('.aps-grp:not(.aps-inh) .aps-p')).filter(function (p) { return p.querySelector('b').textContent === name; })[0];
+    return src ? src.cloneNode(true) : null;
+  }
+
+  function priceOf(bundle, plan) {
+    var li = [].slice.call(document.querySelectorAll('[data-b="' + bundle + '"] .aps-plans li')).filter(function (l) { return l.querySelector('.aps-pn').textContent === plan; })[0];
+    return li ? li.querySelector('.aps-pp').cloneNode(true) : null;
+  }
+
+  function suggest() {
+    var text = ta.value.trim();
+    if (text.length < 30) {
+      hint.textContent = 'Add a little more: what your office does, the routine work, what costs the most and what hurts.';
+      hint.classList.add('warn'); ta.focus(); return;
+    }
+    hint.classList.remove('warn');
+    var low = text.toLowerCase(), hits = [];
+    cfg.rules.forEach(function (r) {
+      var m = low.match(new RegExp(r.re, 'g'));
+      if (m) hits.push({ r: r, n: m.length });
+    });
+    hits.sort(function (a, b) { return b.n - a.n; });
+    var n = people(text), sov = new RegExp(cfg.sovereign).test(low);
+    var bundle = 'l2';
+    hits.forEach(function (h) { if (h.r.min && RANK[h.r.min] > RANK[bundle]) bundle = h.r.min; });
+    if (n > 100 || sov) bundle = 'l1';
+    var plan;
+    if (bundle === 'l1') plan = (sov || n > 500) ? 'Sovereign' : 'Enterprise';
+    else plan = n && n <= 25 ? 'Team' : 'Unternehmen';
+    if (bundle === 'l2' && !n) plan = 'Team';
+
+    var products = [];
+    hits.forEach(function (h) { h.r.products.forEach(function (p) { if (products.indexOf(p) < 0) products.push(p); }); });
+    if (!products.length) products = ['Wise Agents', 'Wise Drive', 'Wise Docs'];
+    products = products.slice(0, 6);
+
+    var B = cfg.bundles[bundle], label = B.name + ', ' + plan;
+    res.textContent = '';
+    var head = el('div', 'aps-rh');
+    var left = el('div');
+    left.appendChild(el('span', 'aps-k', 'Suggested setup'));
+    left.appendChild(el('h3', null, label));
+    var why = n ? n + ' people' : 'team size not given';
+    left.appendChild(el('p', 'aps-rwhy', 'Based on your description (' + why + (sov ? ', a regulated or public-sector setting' : '') + ').'));
+    head.appendChild(left);
+    var pr = priceOf(bundle, plan); if (pr) head.appendChild(pr);
+    res.appendChild(head);
+
+    if (hits.length) {
+      var heard = el('div', 'aps-heard');
+      heard.appendChild(el('span', 'aps-k', 'What we heard'));
+      var row = el('div', 'aps-tags');
+      hits.slice(0, 6).forEach(function (h) { row.appendChild(el('span', 'aps-tag', h.r.label)); });
+      heard.appendChild(row); res.appendChild(heard);
+    }
+
+    res.appendChild(el('span', 'aps-k aps-rk', 'Products for you'));
+    var ul = el('ul', 'aps-ps');
+    products.forEach(function (p) { var c = productCard(p); if (c) ul.appendChild(c); });
+    res.appendChild(ul);
+
+    var starts = hits.slice(0, 3).map(function (h) { return h.r.start; });
+    if (starts.length) {
+      res.appendChild(el('span', 'aps-k aps-rk', 'Where to start'));
+      var ol = el('ol', 'aps-start');
+      starts.forEach(function (s) { ol.appendChild(el('li', null, s)); });
+      res.appendChild(ol);
+    }
+
+    var act = el('div', 'aps-ract');
+    var get = el('button', 'btn btn-primary', 'Get this offer'); get.type = 'button';
+    var see = el('button', 'btn btn-ghost', 'See everything in ' + B.name); see.type = 'button';
+    var summary = label + '. Products: ' + products.join(', ') + '.';
+    get.addEventListener('click', function () {
+      window.apsOrder && window.apsOrder(bundle, get, { plan: plan, title: 'Your ' + B.name + ' offer', usecase: text, people: n ? String(n) : '', summary: summary });
+    });
+    see.addEventListener('click', function () { window.apsFilter && window.apsFilter(bundle); });
+    act.appendChild(get); act.appendChild(see);
+    res.appendChild(act);
+
+    res.hidden = false; note.hidden = false;
+    res.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+  }
+
+  document.getElementById('aps-go').addEventListener('click', suggest);
+  ta.addEventListener('keydown', function (ev) { if (ev.key === 'Enter' && (ev.metaKey || ev.ctrlKey)) { ev.preventDefault(); suggest(); } });
 })();
 
 </script>
