@@ -1,147 +1,206 @@
 {
   "page": {
     "title": "Wise Store",
-    "lede": "One stack, three bundles that nest like a matryoshka. Each bundle holds every product of the one inside it. Pick the size that fits, buy it once.",
-    "foot": "One price per company, not per person. Keys stay with your company in every bundle.",
-    "seo_title": "Wise Store | Ghostdrive Enterprise, Wise Office and OnWise",
-    "seo_desc": "Describe your office and get a suggested Wise Data setup. Ghostdrive Enterprise holds Wise Office, Wise Office holds OnWise: every product, its price and one button to buy."
+    "seo_title": "Wise Store | Wise Office and OnWise apps",
+    "seo_desc": "Describe your office and get a suggested Wise Office setup. Every app in Wise Office and OnWise, the plans from Team to Sovereign, and one button to buy.",
+    "foot": "One price per company, not per person. Every plan includes every app. Keys stay with your company."
   },
   "order_note": "We reply from be@wisedata.sg with the order form. Nothing is charged here.",
-  "bundles": [
-    {
-      "id": "l1",
-      "layer": "L1",
-      "name": "Ghostdrive Enterprise",
-      "icon": "l1",
-      "role": "Infrastructure and storage",
-      "positioning": "The whole stack on your own infrastructure. Your nodes, your models, your keys, with Wise Office and OnWise inside.",
-      "includes": "l2",
-      "buy": "Buy Ghostdrive Enterprise",
-      "plans": [
-        {
-          "name": "Enterprise",
-          "price": "US$9,900",
-          "per": "a month, billed yearly",
-          "fit": "Up to 500 people. Your company's own nodes and models"
-        },
-        {
-          "name": "Sovereign",
-          "price": "US$40,000",
-          "per": "a month and up, by order form",
-          "fit": "Isolated deployment for banks, government and large groups"
-        }
-      ],
-      "products": [
-        {
-          "icon": "node",
-          "name": "Company node",
-          "text": "Your files live on nodes in your office or data centre, not in a vendor cloud."
-        },
-        {
-          "icon": "room",
-          "name": "Data Room",
-          "text": "The encrypted company knowledge your AI works from."
-        },
-        {
-          "icon": "search",
-          "name": "Memory search",
-          "text": "Search vaults and notes without the content leaving the company."
-        },
-        {
-          "icon": "compute",
-          "name": "Private compute",
-          "text": "NVIDIA hardware running private models on your premises."
-        },
-        {
-          "icon": "notes",
-          "name": "Notes",
-          "text": "Encrypted notes, synced across your devices."
-        },
-        {
-          "icon": "desktop",
-          "name": "Desktop app",
-          "text": "Ghostdrive on macOS, with device sync to web and phone."
-        },
-        {
-          "icon": "ledger",
-          "name": "Ledger records",
-          "text": "Tamper-evident records on a permissioned ledger that keeps hashes only."
-        },
-        {
-          "icon": "deploy",
-          "name": "Managed deployment",
-          "text": "Installation, onboarding, compliance mapping and a support team in Singapore."
-        }
-      ]
-    },
+  "office": {
+    "name": "Wise Office",
+    "logo": "--lg-office",
+    "subtitle": "The private AI office, with OnWise on top",
+    "text": "Agents do the routine work on your encrypted files, and a person approves what matters. Every plan includes every app below.",
+    "buy": "Get Wise Office",
+    "plans": [
+      {
+        "name": "Team",
+        "price": "US$990",
+        "per": "a month, billed yearly",
+        "fit": "Up to 25 people. Small firms and family offices"
+      },
+      {
+        "name": "Business",
+        "price": "US$2,900",
+        "per": "a month, billed yearly",
+        "fit": "Up to 100 people. Law firms, clinics, growing companies"
+      },
+      {
+        "name": "Enterprise",
+        "price": "US$9,900",
+        "per": "a month, billed yearly",
+        "fit": "Up to 500 people. Your company's own node and private models"
+      },
+      {
+        "name": "Sovereign",
+        "price": "US$40,000",
+        "per": "a month and up, by order form",
+        "fit": "Isolated deployment for banks, government and large groups"
+      }
+    ]
+  },
+  "layers": [
     {
       "id": "l2",
       "layer": "L2",
       "name": "Wise Office",
-      "icon": "l2",
-      "role": "Workspace and autonomous agents",
-      "positioning": "The private AI office. Agents do the routine work on your encrypted files, and a person approves what matters. OnWise comes with it.",
-      "includes": "l3",
-      "buy": "Buy Wise Office",
-      "plans": [
+      "logo": "--lg-office",
+      "role": "Workspace and AI agents",
+      "note": "The apps every plan includes. Apps marked Enterprise come with the Enterprise and Sovereign plans.",
+      "apps": [
         {
-          "name": "Team",
-          "price": "US$990",
-          "per": "a month, billed yearly",
-          "fit": "Up to 25 people. Small firms and family offices"
-        },
-        {
-          "name": "Business",
-          "price": "US$2,900",
-          "per": "a month, billed yearly",
-          "fit": "Up to 100 people. Law firms, clinics, growing companies"
-        }
-      ],
-      "products": [
-        {
-          "icon": "agents",
+          "id": "agents",
           "name": "Wise Agents",
-          "text": "Agents do the routine work. You approve what matters."
+          "icon": "agents",
+          "color": "#2C55F0",
+          "from": "agents"
         },
         {
-          "icon": "terminal",
+          "id": "terminal",
           "name": "Wise Terminal",
-          "text": "One private line to the whole office: ask, command, hand over."
+          "icon": "terminal",
+          "color": "#1F2937",
+          "from": "terminal"
         },
         {
-          "icon": "drive",
+          "id": "drive",
           "name": "Wise Drive",
-          "text": "Company files, encrypted before they leave the device."
+          "icon": "drive",
+          "color": "#0EA5E9",
+          "from": "drive"
         },
         {
-          "icon": "docs",
+          "id": "docs",
           "name": "Wise Docs",
-          "text": "Word, Excel and PDF, edited without leaving the vault."
+          "icon": "docs",
+          "color": "#2563EB",
+          "from": "docs"
         },
         {
-          "icon": "sign",
+          "id": "sign",
           "name": "Wise Sign",
-          "text": "E-signatures with a record no one can quietly change."
+          "icon": "sign",
+          "color": "#F59E0B",
+          "from": "sign"
         },
         {
-          "icon": "meet",
+          "id": "meet",
           "name": "Wise Meet",
-          "text": "Video meetings for up to 12, encrypted in the browser."
+          "icon": "meet",
+          "color": "#10B981",
+          "from": "meet"
         },
         {
-          "icon": "vault",
+          "id": "vault",
           "name": "Wise Vault",
-          "text": "Passwords and secrets, each sealed with its own key."
+          "icon": "vault",
+          "color": "#EF4444",
+          "from": "vault"
         },
         {
-          "icon": "radar",
+          "id": "radar",
           "name": "Wise Radar",
-          "text": "Leaked passwords, new devices and opened links, noticed first."
+          "icon": "radar",
+          "color": "#F97316",
+          "from": "radar"
         },
         {
-          "icon": "city",
+          "id": "city",
           "name": "Wise City",
-          "text": "Build your agents' skills, block by block, and share them with your team."
+          "icon": "city",
+          "color": "#14B8A6",
+          "from": "city"
+        },
+        {
+          "id": "dataroom",
+          "name": "Data Room",
+          "icon": "room",
+          "color": "#475569",
+          "short": "The encrypted company knowledge your agents work from.",
+          "lede": "Policies, contracts and decisions your AI can search, kept encrypted on your own devices and nodes.",
+          "points": [
+            [
+              "One place for company knowledge",
+              "Files from shared drives move into one encrypted room your agents read from."
+            ],
+            [
+              "Read by people and AI you authorise",
+              "Access follows your rules; everyone else sees ciphertext."
+            ],
+            [
+              "Search without the content leaving",
+              "Agents search on your device or your node, not in a vendor cloud."
+            ]
+          ]
+        },
+        {
+          "id": "node",
+          "name": "Company node",
+          "icon": "node",
+          "color": "#0F766E",
+          "tag": "Enterprise",
+          "short": "Your files live on nodes in your office or data centre.",
+          "lede": "A node in your office or data centre keeps your encrypted blocks and runs agent routines while everyone is away.",
+          "points": [
+            [
+              "Your premises",
+              "Files are stored on your devices and company nodes, not in a vendor-run cloud."
+            ],
+            [
+              "Always-on routines",
+              "Scheduled agent work runs on the node, as often as hourly."
+            ],
+            [
+              "Backup node",
+              "A second node keeps a copy for recovery."
+            ]
+          ]
+        },
+        {
+          "id": "compute",
+          "name": "Private compute",
+          "icon": "compute",
+          "color": "#4338CA",
+          "tag": "Enterprise",
+          "short": "NVIDIA hardware running private models on your premises.",
+          "lede": "Private models run on hardware you control, so prompts and files never go to an outside AI provider.",
+          "points": [
+            [
+              "Your hardware",
+              "Mac mini, NVIDIA DGX Spark, GPU servers or a dedicated node."
+            ],
+            [
+              "Your models",
+              "Models are installed on the device or node and picked per task."
+            ],
+            [
+              "No token bills",
+              "Compute is yours, so the price stays flat."
+            ]
+          ]
+        },
+        {
+          "id": "deploy",
+          "name": "Managed deployment",
+          "icon": "deploy",
+          "color": "#334155",
+          "tag": "Enterprise",
+          "short": "Installation, onboarding and a support team in Singapore.",
+          "lede": "We install the nodes and hardware, move your files, set approval rules and train your teams.",
+          "points": [
+            [
+              "Deployment",
+              "Nodes, hardware and devices connected and tested."
+            ],
+            [
+              "Onboarding",
+              "Files moved from shared drives, approval rules set, teams trained."
+            ],
+            [
+              "Compliance mapping and local support",
+              "Help mapping your setup to PDPA in Singapore and Malaysia and Indonesia's PDP Law, and one point of contact."
+            ]
+          ]
         }
       ]
     },
@@ -149,58 +208,142 @@
       "id": "l3",
       "layer": "L3",
       "name": "OnWise",
-      "icon": "l3",
-      "role": "Agentic messenger",
-      "positioning": "Chat, voice and video with people and their agents. It opens to Wise Office users, free, with Pro for the network.",
-      "includes": null,
-      "buy": "Get OnWise",
-      "waitlist": true,
-      "plans": [
+      "logo": "--wlogo",
+      "role": "Agentic messenger on top of Wise Office",
+      "note": "Included free with every Wise Office plan. OnWise Pro, US$9.99 a month billed by Apple, adds Market and the network.",
+      "apps": [
         {
-          "name": "Free",
-          "price": "US$0",
-          "per": "with your company's Wise Office",
-          "fit": "Rooms, calls, personal agents and a calendar they plan around"
-        },
-        {
-          "name": "Pro",
-          "price": "US$9.99",
-          "per": "a month, billed by Apple",
-          "fit": "Everything in Free, plus Market and the network",
-          "nocur": true
-        }
-      ],
-      "products": [
-        {
-          "icon": "chat",
+          "id": "rooms",
           "name": "Rooms",
-          "text": "Private rooms with colleagues, partners and agents."
+          "icon": "chat",
+          "color": "#2C55F0",
+          "short": "Private rooms with colleagues, partners and agents.",
+          "lede": "Chat with colleagues, partners and their agents in private rooms. Only the people and agents in a room can read it.",
+          "points": [
+            [
+              "Five kinds of conversation",
+              "Person, your office, their office, office to office, team to team."
+            ],
+            [
+              "Two spaces",
+              "Your personal space and your company's space stay separate."
+            ],
+            [
+              "Files and voice notes",
+              "Share files and voice notes in any room."
+            ]
+          ]
         },
         {
-          "icon": "call",
+          "id": "calls",
           "name": "Calls",
-          "text": "Voice and video, one to one or in a group, with live translation."
+          "icon": "call",
+          "color": "#10B981",
+          "short": "Voice and video with live translation.",
+          "lede": "Voice and video calls, one to one or in a group, with live translation when people speak different languages.",
+          "points": [
+            [
+              "Agents on the line",
+              "Bring your office into the call to answer questions and take notes."
+            ],
+            [
+              "Notes become tasks",
+              "Decisions land in the room with owners before you hang up."
+            ],
+            [
+              "Private",
+              "Only the people and agents on the call can access it."
+            ]
+          ]
         },
         {
-          "icon": "agentchat",
+          "id": "agentchat",
           "name": "Agents in the chat",
-          "text": "Bring agents into the conversation. They answer, take notes and follow up."
+          "icon": "agentchat",
+          "color": "#0EA5E9",
+          "short": "Agents answer, take notes and follow up.",
+          "lede": "Bring specialised agents into team discussions. They answer, research and keep the conversation moving.",
+          "points": [
+            [
+              "Ask in the room",
+              "Ask a question and an agent answers with what your company knows."
+            ],
+            [
+              "Specialists on call",
+              "Bring in legal, finance or research agents when you need them."
+            ],
+            [
+              "Rules apply",
+              "Agents follow the same approval rules as in Wise Office."
+            ]
+          ]
         },
         {
-          "icon": "delegate",
+          "id": "delegate",
           "name": "Delegate",
-          "text": "Hand over research and documents straight from the conversation."
+          "icon": "delegate",
+          "color": "#F59E0B",
+          "short": "Hand over work straight from the conversation.",
+          "lede": "Assign research, documents and follow-ups to agents without leaving the conversation.",
+          "points": [
+            [
+              "Say the task",
+              "Agents plan it and get to work."
+            ],
+            [
+              "Owners and status",
+              "Every task has an owner and a status in the room."
+            ],
+            [
+              "You approve",
+              "Anything that spends, signs or sends waits for you."
+            ]
+          ]
         },
         {
-          "icon": "person",
+          "id": "person",
           "name": "Wise Person",
-          "text": "Your own agents for life admin, kept apart from work."
+          "icon": "person",
+          "color": "#64748B",
+          "short": "Your own agents for life admin.",
+          "lede": "Your own agents for travel, errands and personal admin, kept apart from work.",
+          "points": [
+            [
+              "Personal rooms",
+              "Rooms with family and friends."
+            ],
+            [
+              "A calendar they plan around",
+              "Your agents see your work calendar only as busy or free."
+            ],
+            [
+              "Kept apart",
+              "Work agents cannot read your personal space."
+            ]
+          ]
         },
         {
-          "icon": "market",
+          "id": "market",
           "name": "Market",
-          "text": "See offers, answer them and start a deal with other companies.",
-          "tag": "Pro"
+          "icon": "market",
+          "color": "#EF4444",
+          "tag": "Pro",
+          "short": "See offers and start a deal with other companies.",
+          "lede": "See offers on Market, answer them, and write to companies to start a deal.",
+          "points": [
+            [
+              "Offers",
+              "Browse and answer offers from other companies."
+            ],
+            [
+              "Your public page",
+              "Your profile, offers and deals in one place."
+            ],
+            [
+              "Radar on the network",
+              "Radar searches the network and brings matches."
+            ]
+          ]
         }
       ]
     }
@@ -348,10 +491,10 @@
           "Company node",
           "Private compute",
           "Managed deployment",
-          "Ledger records"
+          "Data Room"
         ],
-        "start": "Nodes and private models in your own office or data centre, installed by our team.",
-        "min": "l1"
+        "start": "Wise Office Enterprise on your own node and private models, installed by our team.",
+        "plan": "Enterprise"
       }
     ],
     "sovereign_re": "government|ministry|central bank|\\bbanks?\\b(?!\\s*(statement|transfer|account|feed|fee|detail))|isolated|air.?gap|sovereign|military|госу|министер|изолир|суверен"

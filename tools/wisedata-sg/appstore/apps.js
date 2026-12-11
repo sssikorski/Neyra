@@ -1,28 +1,19 @@
-/* Wise Store page: the nested bundles are the filter, one order dialog per bundle.
-   The filter lives in the URL hash (#l1, #l2, #l3) so Back and shared links work. */
+/* Wise Store page: layer tabs (#l2, #l3 in the URL hash), the Wise Office plan picker, the app sheet
+   (an App Store style card opened from a home-screen icon) and the order dialog. */
 (function () {
   var list = document.getElementById('aps-list');
   if (!list) return;
-  var sections = [].slice.call(list.querySelectorAll('.aps-b'));
-  var frames = [].slice.call(document.querySelectorAll('.aps-fr'));
-  var allBtn = document.querySelector('.aps-all');
+  var layers = [].slice.call(list.querySelectorAll('.aps-lay'));
+  var tabs = [].slice.call(document.querySelectorAll('.aps-tab'));
   var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  var current = 'all';
+  var current = 'all', plan = 'Business';
 
   function apply(f, scroll) {
-    current = /^l[123]$/.test(f) ? f : 'all';
+    current = /^l[23]$/.test(f) ? f : 'all';
     list.setAttribute('data-f', current);
-    sections.forEach(function (s) { s.hidden = current !== 'all' && s.dataset.b !== current; });
-    frames.forEach(function (fr) {
-      var on = fr.dataset.fr === current;
-      fr.classList.toggle('on', on);
-      fr.querySelector('.aps-frb').setAttribute('aria-pressed', String(on));
-    });
-    allBtn.setAttribute('aria-pressed', String(current === 'all'));
-    if (scroll && current !== 'all') {
-      var s = list.querySelector('[data-b="' + current + '"]');
-      s && s.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'start' });
-    }
+    layers.forEach(function (s) { s.hidden = current !== 'all' && s.dataset.layer !== current; });
+    tabs.forEach(function (t) { t.setAttribute('aria-pressed', String(t.dataset.filter === current)); });
+    if (scroll) document.querySelector('.aps-tabs').scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'start' });
   }
 
   function setHash() {
@@ -30,55 +21,89 @@
     if (location.hash !== h) history.pushState(null, '', h || location.pathname);
   }
 
+  function pickPlan(p) {
+    plan = p;
+    [].forEach.call(document.querySelectorAll('.aps-seg-b'), function (b) { b.setAttribute('aria-pressed', String(b.dataset.plan === p)); });
+    [].forEach.call(document.querySelectorAll('.aps-pr'), function (x) { x.hidden = x.dataset.plan !== p; });
+  }
+
+  function lock(on) { document.body.classList.toggle('aps-lock', on); }
+  function enter(m, box) {
+    if (reduce) return;
+    m.classList.add('aps-enter');
+    requestAnimationFrame(function () { requestAnimationFrame(function () { m.classList.remove('aps-enter'); }); });
+  }
+
+  /* app sheet */
+  var sheet = document.getElementById('aps-s'), sbody = document.getElementById('aps-sb'), sheetFrom = null;
+  function openSheet(id, btn) {
+    var src = document.querySelector('#aps-dets .aps-det[data-app="' + id + '"]');
+    if (!src) return;
+    sheetFrom = btn;
+    sbody.textContent = '';
+    var c = src.cloneNode(true), h = c.querySelector('.aps-st');
+    if (h) h.id = 'aps-st';
+    sbody.appendChild(c);
+    sheet.hidden = false; lock(true); enter(sheet);
+    sheet.querySelector('.aps-sheet').scrollTop = 0;
+    setTimeout(function () { var g = sheet.querySelector('.aps-get'); g && g.focus(); }, 60);
+  }
+  function closeSheet(keepLock) {
+    if (sheet.hidden) return;
+    sheet.hidden = true;
+    if (!keepLock) { lock(false); sheetFrom && sheetFrom.focus(); }
+  }
+
   /* order dialog */
   var modal = document.getElementById('aps-m'), form = document.getElementById('aps-form');
   var note = document.getElementById('aps-note'), title = document.getElementById('aps-mt');
-  var bundle = null, lastFocus = null, suggested = '';
+  var defTitle = title.textContent, lastFocus = null, suggested = '';
   var LIVE = location.protocol.indexOf('http') === 0 && !/claude\.ai|claudeusercontent|anthropic|localhost|127\.0\.0\.1/.test(location.hostname);
 
-  function openOrder(id, btn, opts) {
+  function openOrder(btn, opts) {
     opts = opts || {};
-    bundle = id; lastFocus = btn;
-    title.textContent = opts.title || btn.textContent;
-    [].forEach.call(form.querySelectorAll('.aps-fs'), function (fs) { fs.hidden = fs.dataset.for !== id; });
-    if (opts.plan) {
-      var r = form.querySelector('.aps-fs[data-for="' + id + '"] input[value="' + opts.plan + '"]');
-      if (r) r.checked = true;
-    }
-    form.elements.usecase.value = opts.usecase || form.elements.usecase.value;
-    form.elements.people.value = opts.people || form.elements.people.value;
+    lastFocus = sheet.hidden ? btn : sheetFrom;
+    closeSheet(true);
+    title.textContent = opts.title || defTitle;
+    var r = form.querySelector('input[name="plan"][value="' + (opts.plan || plan) + '"]');
+    if (r) r.checked = true;
+    if (opts.usecase) form.elements.usecase.value = opts.usecase;
+    if (opts.people) form.elements.people.value = opts.people;
     suggested = opts.summary || '';
     note.textContent = ''; note.className = 'aps-note';
-    modal.hidden = false; document.body.classList.add('aps-lock');
-    if (!reduce) { modal.classList.add('aps-enter'); requestAnimationFrame(function () { requestAnimationFrame(function () { modal.classList.remove('aps-enter'); }); }); }
+    modal.hidden = false; lock(true); enter(modal);
     setTimeout(function () { form.elements.name.focus(); }, 60);
   }
-
   function closeOrder() {
-    modal.hidden = true; document.body.classList.remove('aps-lock');
+    modal.hidden = true; lock(false);
     lastFocus && lastFocus.focus();
   }
 
   document.addEventListener('click', function (ev) {
-    var t = ev.target.closest('[data-filter],[data-buy],[data-close]');
+    var t = ev.target.closest('[data-filter],[data-buy],[data-close],[data-sclose],.aps-app,.aps-seg-b,[data-waitlist]');
     if (!t) return;
-    if (t.hasAttribute('data-buy')) { openOrder(t.getAttribute('data-buy'), t); return; }
+    if (t.hasAttribute('data-waitlist')) { closeSheet(true); lock(false); return; }
+    if (t.classList.contains('aps-seg-b')) { pickPlan(t.dataset.plan); return; }
+    if (t.hasAttribute('data-buy')) { openOrder(t, { plan: t.getAttribute('data-plan') || plan }); return; }
     if (t.hasAttribute('data-close')) { closeOrder(); return; }
-    var f = t.getAttribute('data-filter');
-    apply(f === current && t.classList.contains('aps-frb') ? 'all' : f, true);
+    if (t.hasAttribute('data-sclose')) { closeSheet(); return; }
+    if (t.classList.contains('aps-app')) { openSheet(t.getAttribute('data-app'), t); return; }
+    apply(t.getAttribute('data-filter'), false);
     setHash();
   });
 
+  function trap(ev, box) {
+    var f = [].slice.call(box.querySelectorAll('button,input:not(.aps-hp),textarea,a[href]')).filter(function (x) { return !x.disabled && x.offsetParent; });
+    if (!f.length) return;
+    var a = f[0], z = f[f.length - 1];
+    if (ev.shiftKey && document.activeElement === a) { ev.preventDefault(); z.focus(); }
+    else if (!ev.shiftKey && document.activeElement === z) { ev.preventDefault(); a.focus(); }
+  }
   document.addEventListener('keydown', function (ev) {
-    if (modal.hidden) return;
-    if (ev.key === 'Escape') { closeOrder(); return; }
-    if (ev.key === 'Tab') {
-      var f = [].slice.call(modal.querySelectorAll('button,input:not(.aps-hp),textarea')).filter(function (x) { return !x.disabled && x.offsetParent; });
-      if (!f.length) return;
-      var a = f[0], z = f[f.length - 1];
-      if (ev.shiftKey && document.activeElement === a) { ev.preventDefault(); z.focus(); }
-      else if (!ev.shiftKey && document.activeElement === z) { ev.preventDefault(); a.focus(); }
-    }
+    var box = !modal.hidden ? modal : !sheet.hidden ? sheet : null;
+    if (!box) return;
+    if (ev.key === 'Escape') { box === modal ? closeOrder() : closeSheet(); return; }
+    if (ev.key === 'Tab') trap(ev, box);
   });
 
   function say(t, ok) { note.textContent = t; note.className = 'aps-note' + (ok ? ' ok' : ''); }
@@ -92,8 +117,8 @@
       if (b && !bad) bad = i;
     });
     if (bad) { bad.focus(); say('Please add your name and a valid work email.'); return; }
-    var plan = form.querySelector('.aps-fs[data-for="' + bundle + '"] input:checked');
-    var label = title.textContent + (plan ? ', ' + plan.value : '');
+    var p = form.querySelector('input[name="plan"]:checked');
+    var label = 'Wise Office' + (p ? ' ' + p.value : '');
     var data = {
       access_key: modal.getAttribute('data-key'), subject: 'Wise Store order: ' + label, from_name: 'Wise Store',
       name: n.value.trim(), email: m.value.trim(), replyto: m.value.trim(), Order: label,
@@ -116,20 +141,19 @@
   });
 
   window.apsOrder = openOrder;
-  window.apsFilter = function (f) { apply(f, true); setHash(); };
+  window.apsPlan = pickPlan;
   window.addEventListener('popstate', function () { apply(location.hash.slice(1), false); });
   apply(location.hash.slice(1), false);
 })();
 
-/* Use-case advisor: reads the description, matches it against the rules in #aps-adv and suggests a bundle,
-   a plan and the products to start with. Runs in the browser; nothing is sent until the visitor asks for the offer. */
+/* Use-case advisor: reads the description, matches it against the rules in #aps-adv and suggests a Wise Office
+   plan and the apps to start with. Runs in the browser; nothing is sent until the visitor asks for the offer. */
 (function () {
   var cfgEl = document.getElementById('aps-adv'), ta = document.getElementById('aps-uc');
   if (!cfgEl || !ta) return;
   var cfg = JSON.parse(cfgEl.textContent);
   var res = document.getElementById('aps-res'), hint = document.getElementById('aps-hint');
   var note = document.getElementById('aps-advn'), ppl = document.getElementById('aps-ppl');
-  var RANK = { l3: 0, l2: 1, l1: 2 };
 
   document.addEventListener('click', function (ev) {
     var c = ev.target.closest('[data-prompt]');
@@ -148,14 +172,15 @@
 
   function el(tag, cls, text) { var x = document.createElement(tag); if (cls) x.className = cls; if (text != null) x.textContent = text; return x; }
 
-  function productCard(name) {
-    var src = [].slice.call(document.querySelectorAll('.aps-grp:not(.aps-inh) .aps-p')).filter(function (p) { return p.querySelector('b').textContent === name; })[0];
-    return src ? src.cloneNode(true) : null;
+  function appIcon(name) {
+    var id = cfg.apps[name], src = id && document.querySelector('.aps-grid .aps-app[data-app="' + id + '"]');
+    if (!src) return null;
+    var li = el('li'); li.appendChild(src.cloneNode(true)); return li;
   }
 
-  function priceOf(bundle, plan) {
-    var li = [].slice.call(document.querySelectorAll('[data-b="' + bundle + '"] .aps-plans li')).filter(function (l) { return l.querySelector('.aps-pn').textContent === plan; })[0];
-    return li ? li.querySelector('.aps-pp').cloneNode(true) : null;
+  function priceOf(p) {
+    var x = document.querySelector('.aps-pr[data-plan="' + p + '"] .aps-pp');
+    return x ? x.cloneNode(true) : null;
   }
 
   function suggest() {
@@ -172,29 +197,23 @@
     });
     hits.sort(function (a, b) { return b.n - a.n; });
     var n = people(text), sov = new RegExp(cfg.sovereign).test(low);
-    var bundle = 'l2';
-    hits.forEach(function (h) { if (h.r.min && RANK[h.r.min] > RANK[bundle]) bundle = h.r.min; });
-    if (n > 100 || sov) bundle = 'l1';
-    var plan;
-    if (bundle === 'l1') plan = (sov || n > 500) ? 'Sovereign' : 'Enterprise';
-    else plan = n && n <= 25 ? 'Team' : 'Business';
-    if (bundle === 'l2' && !n) plan = 'Team';
+    var infra = hits.some(function (h) { return h.r.plan === 'Enterprise'; });
+    var plan = sov || n > 500 ? 'Sovereign' : infra || n > 100 ? 'Enterprise' : !n || n <= 25 ? 'Team' : 'Business';
 
-    var products = [];
-    hits.forEach(function (h) { h.r.products.forEach(function (p) { if (products.indexOf(p) < 0) products.push(p); }); });
-    if (!products.length) products = ['Wise Agents', 'Wise Drive', 'Wise Docs'];
-    products = products.slice(0, 6);
+    var apps = [];
+    hits.forEach(function (h) { h.r.products.forEach(function (p) { if (apps.indexOf(p) < 0) apps.push(p); }); });
+    if (!apps.length) apps = ['Wise Agents', 'Wise Drive', 'Wise Docs'];
+    apps = apps.slice(0, 6);
 
-    var B = cfg.bundles[bundle], label = B.name + ', ' + plan;
+    var label = 'Wise Office ' + plan;
     res.textContent = '';
-    var head = el('div', 'aps-rh');
-    var left = el('div');
+    var head = el('div', 'aps-rh'), left = el('div');
     left.appendChild(el('span', 'aps-k', 'Suggested setup'));
     left.appendChild(el('h3', null, label));
     var why = n ? n + ' people' : 'team size not given';
     left.appendChild(el('p', 'aps-rwhy', 'Based on your description (' + why + (sov ? ', a regulated or public-sector setting' : '') + ').'));
     head.appendChild(left);
-    var pr = priceOf(bundle, plan); if (pr) head.appendChild(pr);
+    var pr = priceOf(plan); if (pr) head.appendChild(pr);
     res.appendChild(head);
 
     if (hits.length) {
@@ -205,9 +224,9 @@
       heard.appendChild(row); res.appendChild(heard);
     }
 
-    res.appendChild(el('span', 'aps-k aps-rk', 'Products for you'));
-    var ul = el('ul', 'aps-ps');
-    products.forEach(function (p) { var c = productCard(p); if (c) ul.appendChild(c); });
+    res.appendChild(el('span', 'aps-k aps-rk', 'Apps for you'));
+    var ul = el('ul', 'aps-rapps');
+    apps.forEach(function (p) { var c = appIcon(p); if (c) ul.appendChild(c); });
     res.appendChild(ul);
 
     var starts = hits.slice(0, 3).map(function (h) { return h.r.start; });
@@ -220,13 +239,12 @@
 
     var act = el('div', 'aps-ract');
     var get = el('button', 'btn btn-primary', 'Get this offer'); get.type = 'button';
-    var see = el('button', 'btn btn-ghost', 'See everything in ' + B.name); see.type = 'button';
-    var summary = label + '. Products: ' + products.join(', ') + '.';
+    var summary = label + '. Apps: ' + apps.join(', ') + '.';
     get.addEventListener('click', function () {
-      window.apsOrder && window.apsOrder(bundle, get, { plan: plan, title: 'Your ' + B.name + ' offer', usecase: text, people: n ? String(n) : '', summary: summary });
+      window.apsPlan && window.apsPlan(plan);
+      window.apsOrder && window.apsOrder(get, { plan: plan, title: 'Your Wise Office offer', usecase: text, people: n ? String(n) : '', summary: summary });
     });
-    see.addEventListener('click', function () { window.apsFilter && window.apsFilter(bundle); });
-    act.appendChild(get); act.appendChild(see);
+    act.appendChild(get);
     res.appendChild(act);
 
     res.hidden = false; note.hidden = false;
