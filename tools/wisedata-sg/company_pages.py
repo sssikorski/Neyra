@@ -30,9 +30,10 @@ terms_service = [
  ('prices', 'Plans and prices', """
 <div class="tw"><table>
 <tr><th>Plan</th><th>Price</th><th>Billing</th></tr>
-<tr><td>Wise Office Solo</td><td>US$369 for one person, for one year</td><td>Paid once a year in advance. Does not renew by itself</td></tr>
-<tr><td>Wise Office Membership Plus</td><td>US$369 a month for one company, up to 369 people</td><td>Paid monthly in advance. Renews each month until cancelled</td></tr>
-<tr><td>Wise Office Enterprise and larger companies</td><td>As agreed in an order form</td><td>Monthly in US dollars, under the order form</td></tr>
+<tr><td>Wise Office Team</td><td>US$990 a month for one company, up to 25 people</td><td>Billed yearly in advance (US$11,880 a year)</td></tr>
+<tr><td>Wise Office Business</td><td>US$2,900 a month for one company, up to 100 people</td><td>Billed yearly in advance (US$34,800 a year)</td></tr>
+<tr><td>Wise Office Enterprise</td><td>US$9,900 a month for one company, up to 500 people</td><td>Billed yearly in advance (US$118,800 a year)</td></tr>
+<tr><td>Wise Office Sovereign</td><td>From US$40,000 a month, as agreed in an order form</td><td>Yearly in US dollars, under the order form</td></tr>
 <tr><td>Ghostdrive Enterprise and support</td><td>As quoted in a written proposal</td><td>As set out in the proposal</td></tr>
 </table></div>
 <p>Prices are in US dollars. Taxes, including Singapore Goods and Services Tax where it applies, are added where the law requires them and shown on the invoice. Current prices are published on <a href="/office/pricing/">wisedata.sg/office/pricing</a>; a change in price applies only from your next billing period, and we tell you at least 30 days before.</p>
@@ -43,14 +44,13 @@ terms_service = [
 <p>Invoices are due within 14 days unless the invoice or order form says otherwise. If a payment is late, we may pause paid features after giving you notice; your encrypted data stays on your own devices and node.</p>"""),
 
  ('delivery', 'How the service is delivered', """
-<p>Wise Office is a digital service. Nothing is shipped. After we receive payment, we activate your plan, usually within 2 business days, and email you the steps to sign in and, for Membership Plus, to start your company's node with your IT team.</p>
+<p>Wise Office is a digital service. Nothing is shipped. After we receive payment, we activate your plan, usually within 2 business days, and email you the steps to sign in and to start your company's node with your IT team.</p>
 <p>The service runs on your devices, on your company's node and through our relay. Files are encrypted on your devices and we never hold the keys: if you lose your 24 recovery words and every signed-in device, no one, including us, can open your vault. Keeping your recovery words safe, and keeping a second copy of anything you cannot lose, is your responsibility.</p>"""),
 
  ('renewal', 'Renewal and cancellation', """
 <ul>
-<li><b>Solo</b> runs for the year you paid for and does not renew by itself. There is nothing to cancel.</li>
-<li><b>Membership Plus</b> renews each month. You can cancel at any time by emailing us at be@wisedata.sg; it stays active until the end of the month you have paid for, and nothing more is charged.</li>
-<li><b>Enterprise and proposals</b> renew and end as set out in the order form.</li>
+<li><b>Team, Business and Enterprise</b> run for the year you paid for. You can cancel at any time by emailing us at be@wisedata.sg; the plan stays active until the end of that year and does not renew, and nothing more is charged.</li>
+<li><b>Sovereign and proposals</b> renew and end as set out in the order form.</li>
 </ul>
 <p>Refunds are covered by our <a href="/refunds/">Refund and Cancellation Policy</a>.</p>"""),
 
@@ -78,7 +78,7 @@ refunds = [
  ('summary', 'In short', """
 <ul>
 <li>Changed your mind? Ask within <b>14 days</b> of your first payment for a plan and we refund it in full.</li>
-<li>Membership Plus can be cancelled at any time; it ends at the end of the month you paid for.</li>
+<li>Team, Business and Enterprise can be cancelled at any time; the plan ends at the end of the year you paid for.</li>
 <li>Charged twice or charged the wrong amount? We refund the difference in full, whenever you tell us.</li>
 <li>The OnWise waitlist is free. We take no payments for OnWise.</li>
 </ul>"""),
@@ -86,9 +86,8 @@ refunds = [
  ('plans', 'Refunds by plan', """
 <div class="tw"><table>
 <tr><th>Plan</th><th>Cancellation</th><th>Refund</th></tr>
-<tr><td>Wise Office Solo (yearly, paid once)</td><td>No renewal, so nothing to cancel</td><td>Full refund if you ask within 14 days of payment. After 14 days, no refund for the rest of the year, unless the law requires one or we fail to provide the service</td></tr>
-<tr><td>Wise Office Membership Plus (monthly)</td><td>Cancel at any time; the plan ends at the end of the paid month</td><td>Full refund of your first monthly payment if you ask within 14 days of it. Later months are not refunded for part of a month</td></tr>
-<tr><td>Enterprise, Ghostdrive Enterprise and proposals</td><td>As set out in the order form</td><td>As set out in the order form. Where the order form is silent, this policy applies</td></tr>
+<tr><td>Wise Office Team, Business and Enterprise (billed yearly)</td><td>Cancel at any time; the plan ends at the end of the paid year and does not renew</td><td>Full refund if you ask within 14 days of your first payment. After 14 days, no refund for the rest of the year, unless the law requires one or we fail to provide the service</td></tr>
+<tr><td>Wise Office Sovereign, Ghostdrive Enterprise and proposals</td><td>As set out in the order form</td><td>As set out in the order form. Where the order form is silent, this policy applies</td></tr>
 </table></div>"""),
 
  ('ours', 'When we are at fault', """
@@ -135,7 +134,7 @@ about = [
  ('products', 'What we offer', """
 <div class="tw"><table>
 <tr><th>Product</th><th>What it does</th><th>Status</th></tr>
-<tr><td><a href="/office/">Wise Office</a></td><td>A private AI office: agents research and draft from a company's encrypted files, and a person approves what matters</td><td>Early access, paid plans from US$369</td></tr>
+<tr><td><a href="/office/">Wise Office</a></td><td>A private AI office: agents research and draft from a company's encrypted files, and a person approves what matters</td><td>Early access, paid plans from US$990 a month</td></tr>
 <tr><td><a href="/ghostdrive/">Ghostdrive Enterprise</a></td><td>Encrypted company storage and memory for AI, deployed on the company's own machines</td><td>Pilots</td></tr>
 <tr><td><a href="/onwise/">OnWise</a></td><td>A messenger for a team, its AI agents and the companies it works with</td><td>In development, free waitlist</td></tr>
 </table></div>"""),

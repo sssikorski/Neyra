@@ -220,7 +220,7 @@ def table(rows, cmp=False):
     return '<div class="wo-tw"><table class="wo-t%s"><thead><tr>%s</tr></thead><tbody>%s</tbody></table></div>' % (' wo-cmp' if cmp else '', th, body)
 
 
-PLAN_LINE = """<section class="band bt"><div class="wrap"><div class="plan-line"><div><b>%s is in every plan.</b><p>Solo for one person, US$369 a year paid once. Membership Plus for the whole company, US$369 a month, up to 369 people.</p></div><a class="btn btn-ghost" href="/office/pricing/">See pricing <span aria-hidden="true">→</span></a></div></div></section>"""
+PLAN_LINE = """<section class="band bt"><div class="wrap"><div class="plan-line"><div><b>%s is in every plan.</b><p>One price per company, every app included: Team, Business, Enterprise or Sovereign.</p></div><a class="btn btn-ghost" href="/office/pricing/">See pricing <span aria-hidden="true">→</span></a></div></div></section>"""
 
 written = []
 
@@ -262,24 +262,24 @@ for slug, s in C['solutions'].items():
     written.append(page('office/for/%s/' % slug, s['label'], '%s. %s %s' % (s['label'], s['h1'], s['lede']), m))
 
 # ---------- pricing ----------
-plans = SRC[SRC.index('<div class="wo-plans">'):]
+plans = SRC[SRC.index('<div class="wo-plans p4">'):]
 plans = plans[:plans.index('<p class="wo-more">')]
-m = hero([('Wise Office', '/office/'), ('Pricing', None)], 'Pricing', 'Just you, or everyone.',
-         'Solo for one person, US$369 a year. Membership Plus for your whole company, US$369 a month.',
+m = hero([('Wise Office', '/office/'), ('Pricing', None)], 'Pricing', 'Simple plans. The whole company included.',
+         'One monthly price per company, not per person. Every app and every agent workflow included.',
          [('Book a demo', '/office/#start', 'btn-primary')])
-m += '<section class="band bt"><div class="wrap"><span class="kc-h">Plans</span><h2>Two plans. Every app.</h2>%s<p class="fine wo-pnote">Card billing through Stripe opens to early customers first; until then, plans start on request.</p></div></section>' % plans.strip()
+m += '<section class="band bt"><div class="wrap"><span class="kc-h">Plans</span><h2>Four plans. Every app.</h2>%s<p class="fine wo-pnote">Card billing through Stripe opens to early customers first; until then, plans start on request.</p></div></section>' % plans.strip()
 m += faq([
- {'q': 'What does Membership Plus include?', 'a': 'Every app in Wise Office for up to 369 people in one shared workspace, on your company’s own node, with 10 TB of sealed network backup shared across the company and priority support. One price for the company, not per person.'},
- {'q': 'What is Solo?', 'a': 'Wise Office for one person: every app and agents that work for you, with AI on your devices or your own API key. US$369 for a year, paid once, with no auto-renewal: you renew when you choose. To add people or team calls, choose Membership Plus.'},
- {'q': 'What can I do without a plan?', 'a': 'Make an account and look around, free. Agents need Solo or Membership Plus; inviting people into your company, calls with your team and connecting your company’s network need Membership Plus.'},
+ {'q': 'What does every plan include?', 'a': 'Every app in Wise Office and every agent workflow, for the whole company: Drive, Docs, Sign, Messenger, Meet, Pass, private AI and agents that work under human approval. One price for the company, not per person. No add-ons, and no token bills from us.'},
+ {'q': 'Which plan fits us?', 'a': 'Team for up to 25 people, Business for up to 100, Enterprise for up to 500. Sovereign is an isolated deployment for banks, government and large groups, agreed in an order form.'},
+ {'q': 'Can we try it first?', 'a': 'Yes. Start with a free sandbox, move one department, then the whole company. Making an account and looking around is free.'},
  {'q': 'Why does my company need its own node?', 'a': 'Because Wise Office works at the edge. The node, on hardware your company runs, keeps the workspace’s encrypted files and runs routines while everyone is away; your people’s devices reach it directly or through our relay, which cannot open your files. Your IT starts it; in early access our team helps.'},
- {'q': 'Which AI does the work?', 'a': 'The one you choose: a model on your devices, on your node, or a provider with your own API key.'},
- {'q': 'How do we pay?', 'a': 'By card through Stripe, in US dollars: Solo once a year, Membership Plus monthly. Card billing opens to early customers first; until then, plans start on request.'},
- {'q': 'Can we cancel?', 'a': 'Membership Plus: yes, at any time. It stays active until the end of the month you paid for, and nothing more is charged. Solo does not renew by itself, so there is nothing to cancel.'},
- {'q': 'More than 369 people?', 'a': 'Talk to us: a larger company is set up with us, on its own nodes.'},
+ {'q': 'Which AI does the work?', 'a': 'The one you choose: a model on your devices, on your node, or a provider with your own API key. A provider you connect bills you directly.'},
+ {'q': 'How do we pay?', 'a': 'By card through Stripe or by invoice, in US dollars, billed yearly. Card billing opens to early customers first; until then, plans start on request.'},
+ {'q': 'Can we cancel?', 'a': 'Yes. The plan stays active until the end of the year you paid for and does not renew after that. Within 14 days of your first payment, you can ask for a full refund.'},
+ {'q': 'More than 500 people?', 'a': 'Talk to us: a larger company is set up on Sovereign, on its own nodes.'},
  {'q': 'Who is the contract with?', 'a': 'Wise Data Pte. Ltd. (UEN 202317584K), a Singapore company.'}])
 m += cta()
-written.append(page('office/pricing/', 'Pricing', 'Wise Office pricing: Solo for one person, US$369 a year. Membership Plus for the whole company, US$369 a month, up to 369 people on your own node.', m))
+written.append(page('office/pricing/', 'Pricing', 'Wise Office pricing: Team US$990, Business US$2,900, Enterprise US$9,900 a month, billed yearly, for the whole company. Sovereign from US$40,000.', m))
 
 # ---------- enterprise ----------
 m = hero([('Wise Office', '/office/'), ('Enterprise', None)], 'Wise Office for Enterprise', 'Your nodes. Your models.',
@@ -304,13 +304,13 @@ m += '<section class="band bt"><div class="wrap"><span class="kc-h">Requirements
 steps = [('A first call', 'We find the first piece of work worth handing to agents, and who approves it.'),
          ('A pilot', 'A small team tries it on real work before you commit.'),
          ('A security briefing', 'Your IT gets the architecture, the cryptography and the list of what our servers can see.'),
-         ('One contract', 'An order form with Wise Data Pte. Ltd. under Singapore law, the membership billed monthly in US dollars.'),
+         ('One contract', 'An order form with Wise Data Pte. Ltd. under Singapore law, the plan billed yearly in US dollars.'),
          ('Your nodes, started', 'Your IT starts the company’s nodes with our help, and we help your team sign in and hire the first agents.')]
 m += '<section class="band bt"><div class="wrap"><span class="kc-h">Rollout</span><h2>From first call to live.</h2><div class="path" style="margin-top:30px;max-width:760px">%s</div></div></section>' % ''.join(
     '<div><span class="w">STEP %d</span><div><b>%s.</b><span class="s">%s</span></div></div>' % (i + 1, e(a), e(b)) for i, (a, b) in enumerate(steps))
 m += faq([{'q': 'Can we run it with no connection to Wise Data at all?', 'a': 'Not entirely, today. Files, models and agents can run on your own node and servers, but devices still find each other through our relay, and connecting outside AI tools passes through it. Your files cross it sealed; an agent’s web-search words pass through it to the search engine. Tell us what must stay inside your network.'},
           {'q': 'Do you support single sign-on?', 'a': 'Not yet. People sign in with passkeys, and a leaver is removed from each team space, which changes its key. SAML and SCIM are on our roadmap.'},
-          {'q': 'How is Enterprise priced?', 'a': 'The same Membership Plus: US$369 a month for the whole company, up to 369 people. A larger company, or terms of its own, we agree with you.'}])
+          {'q': 'How is Enterprise priced?', 'a': 'Enterprise covers up to 500 people for one price per company, billed yearly. An isolated deployment for a bank, a government body or a large group is Sovereign, agreed in an order form. All prices are on the pricing page.'}])
 m += cta()
 written.append(page('office/enterprise/', 'Enterprise', 'Wise Office for Enterprise: your company’s own nodes on your premises, models on your own servers, human approval for payments and new recipients.', m))
 

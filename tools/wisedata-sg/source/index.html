@@ -2273,6 +2273,18 @@ li.n{color:var(--dim)!important}
 .wo-c4+.wo-qs{margin-top:44px}
 #compare h2{max-width:24ch}
 .wo-plans+.wo-pnote{margin-top:28px}
+.hx-std{display:inline-flex;align-items:center;gap:10px;margin:22px 0 4px;padding:7px 14px 7px 10px;border-radius:999px;border:1px solid rgba(123,151,255,.42);background:linear-gradient(90deg,rgba(44,85,240,.22),rgba(44,85,240,.04));font:600 13.5px/1.25 var(--f-display);letter-spacing:.01em;color:#dfe6ff}
+.hx-std::before{content:"";width:7px;height:7px;border-radius:50%;background:#7B97FF;box-shadow:0 0 0 4px rgba(123,151,255,.18),0 0 14px rgba(123,151,255,.9);flex:0 0 auto}
+@media (max-width:520px){.hx-std{font-size:12.5px;margin-top:18px}}
+.wo-plans.p4{grid-template-columns:repeat(4,minmax(0,1fr));max-width:none}
+.wo-plans.p4 .pl{padding:24px}
+.wo-plans.p4 .pp b{font-size:clamp(32px,3vw,42px)}
+.wo-plans .pw{margin:-8px 0 0;color:var(--muted);font-size:14px}
+@media (max-width:1100px){.wo-plans.p4{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:640px){.wo-plans.p4{grid-template-columns:1fr}}
+.wo-plans .pl .btn{margin-top:4px}
+.ow-plans3{grid-template-columns:repeat(3,minmax(0,1fr));max-width:none}
+@media (max-width:980px){.ow-plans3{grid-template-columns:1fr}}
 /* WO-CSS-END */
 
 /* OW-CSS-START */
@@ -2635,6 +2647,7 @@ body.sd-lock{overflow:hidden}
   <div class="wrap hx-grid">
     <div class="hx-copy">
       <div class="plk"><span class="plk-i" style="background-image:var(--lg-wd)" role="img" aria-label="Wise Data logo"></span><div class="plk-t"><b>Wise Data</b><span>Private AI &amp; cryptographic infrastructure <em>· Singapore</em></span></div></div>
+     <p class="hx-std rise d1"><span>A New Standard for the Post-Quantum Era.</span></p>
       <h1 class="hx-h" aria-label="Secure intelligence. Under your control.">
         <span class="l" aria-hidden="true"><span class="w">Secure</span></span>
         <span class="l" aria-hidden="true"><span class="w">intelligence.</span></span>
@@ -3406,6 +3419,36 @@ body.sd-lock{overflow:hidden}
 </section>
 
 <!-- TRUST -->
+<section class="band bt" id="wee-plans">
+  <div class="wrap">
+    <span class="kc-h">Plans</span>
+    <h2>For you, and for your work.</h2>
+    <p class="lede">OnWise opens to Wise Office users. Join through your company’s Wise Office, then stay on OnWise Free or move to OnWise Pro.</p>
+    <div class="cur-tg" role="group" aria-label="Currency"><button type="button" data-cur="sgd" aria-pressed="true">S$ SGD</button><button type="button" data-cur="usd" aria-pressed="false">US$ USD</button></div><div class="wo-plans ow-plans3">
+      <div class="pl">
+        <span class="pn">OnWise Free</span>
+        <div class="pp"><b data-nocur>US$0</b><span>for everyone who joins through Wise Office</span></div>
+        <p class="pd">Your own agents for life admin. Rooms with family and friends.</p>
+        <ul><li>Personal agents for travel, home and errands</li><li>Rooms with family and friends</li><li>Calls, video, voice notes and files</li><li>Ask OnWise across your rooms</li><li>A calendar your agents can plan around</li><li>Your public profile and contacts</li></ul>
+      </div>
+      <div class="pl">
+        <span class="pn">OnWise Pro</span>
+        <div class="pp"><b data-nocur>US$9.99</b><span>a month, billed by Apple</span></div>
+        <p class="pd">Everything in Free, plus Market and the network.</p>
+        <ul><li>See offers on Market and answer them</li><li>Write to companies and start a deal</li><li>Your public page, offers and deals</li><li>Radar searches the network and brings matches</li><li>See who looked at your profile</li><li>Cancel in Settings before renewal</li></ul>
+      </div>
+      <div class="pl hl">
+        <span class="pn">Wise Office · For work</span>
+        <div class="pp"><b><span class="px" data-sgd="S$1,337" data-usd="US$990">S$1,337</span></b><span>a month and up, for the whole company</span></div>
+        <p class="pd">Only with a Wise Office plan: an AI workforce for your company or your own practice.</p>
+        <ul><li>CEO and core departments with C-level leads</li><li>More departments when you need them</li><li>A Decisions inbox with approvals and undo</li><li>Rooms with clients, partners and your team</li><li>Market to find clients, suppliers and partners</li><li>Deal rooms with agreed steps and documents</li><li>Company brain, analytics and Level</li></ul>
+        <a class="btn btn-primary" href="/office/pricing/">See Wise Office plans <span aria-hidden="true">→</span></a>
+      </div>
+    </div>
+    <p class="fine wo-pnote">OnWise is in development; prices apply from launch. OnWise Pro is billed by Apple and cancelled in Settings at least 24 hours before renewal.</p>
+  </div>
+</section>
+
 <section class="band bt" id="wee-trust">
   <div class="wrap">
     <h2>Each agent has a badge.<br>And a limit.</h2>
@@ -3462,6 +3505,7 @@ body.sd-lock{overflow:hidden}
   <div class="wrap hx-grid">
     <div class="hx-copy">
       <div class="plk"><span class="plk-i" style="background-image:var(--lg-office)" role="img" aria-label="Wise Office logo"></span><div class="plk-t"><b>Wise Office</b><span>The private AI office <em>by Wise Data</em></span></div></div>
+      <p class="hx-std rise d1"><span>A New Standard for the Post-Quantum Era.</span></p>
       <h1 class="hx-h" aria-label="The office that thinks with you.">
         <span class="l" aria-hidden="true"><span class="w">The</span> <span class="w">office</span> <span class="w">that</span></span>
         <span class="l" aria-hidden="true"><span class="w hx-done">thinks</span> <span class="w hx-done">with</span> <span class="w hx-done">you.</span></span>
@@ -3679,7 +3723,7 @@ body.sd-lock{overflow:hidden}
         <tr><th scope="row">Who holds the keys to your files</th><td class="us">You. Files are encrypted on your devices</td><td>Microsoft: service-side encryption at rest and in transit</td><td>OpenAI: AES-256 encryption at rest</td></tr>
         <tr><th scope="row">Trained on your data</th><td class="us">Not by us. With your own key, that provider’s terms apply</td><td>No</td><td>No, by default</td></tr>
         <tr><th scope="row">Payments, new recipients, deletions outside the vault</th><td class="us">Always wait for a person. No setting turns this off for money</td><td>Not stated on the page we read</td><td>Not stated on the page we read</td></tr>
-        <tr><th scope="row">Price</th><td class="us"><span class="px" data-sgd="S$498" data-usd="US$369">S$498</span> a year for one person (Solo); <span class="px" data-sgd="S$498" data-usd="US$369">S$498</span> a month for the whole company</td><td><span class="px" data-sgd="S$28.35" data-usd="US$21">S$28.35</span> list price, added to a Microsoft 365 plan</td><td><span class="px" data-sgd="S$27" data-usd="US$20">S$27</span></td></tr>
+        <tr><th scope="row">Price</th><td class="us"><span><span class="px" data-sgd="S$1,337" data-usd="US$990">S$1,337</span></span> a month for the whole company, from the Team plan</td><td><span class="px" data-sgd="S$28.35" data-usd="US$21">S$28.35</span> list price, added to a Microsoft 365 plan</td><td><span class="px" data-sgd="S$27" data-usd="US$20">S$27</span></td></tr>
       </tbody>
     </table></div>
     <p class="fine wo-src">Rivals’ facts are from their own pages, read on 22 November 2026; their prices are per person a month, as listed in US dollars for yearly billing and shown here at US$1 = S$1.35. Sources: <a href="https://learn.microsoft.com/en-us/copilot/plan/microsoft-365-copilot-privacy" rel="noopener" target="_blank">Microsoft 365 Copilot privacy</a>, <a href="https://www.microsoft.com/en-us/copilot/pricing/business" rel="noopener" target="_blank">Copilot Business pricing</a>, <a href="https://openai.com/business-data/" rel="noopener" target="_blank">OpenAI business data</a>, <a href="https://openai.com/business/pricing" rel="noopener" target="_blank">OpenAI business pricing</a>.</p>
@@ -3690,23 +3734,39 @@ body.sd-lock{overflow:hidden}
 <section class="band bt" id="plans">
   <div class="wrap">
     <span class="kc-h">Plans</span>
-    <h2>Just you, or everyone.</h2>
-    <p class="lede">Solo for one person, <span class="px" data-sgd="S$498" data-usd="US$369">S$498</span> a year. Membership Plus for the company, <span class="px" data-sgd="S$498" data-usd="US$369">S$498</span> a month: up to 369 people in one workspace, on your own node.</p>
-    <div class="cur-tg" role="group" aria-label="Currency"><button type="button" data-cur="sgd" aria-pressed="true">S$ SGD</button><button type="button" data-cur="usd" aria-pressed="false">US$ USD</button></div><div class="wo-plans">
+    <h2>Simple plans. The whole company included.</h2>
+    <p class="lede">One monthly price per company, not per person. Every app and every agent workflow included. No add-ons, no token bills from us.</p>
+    <div class="cur-tg" role="group" aria-label="Currency"><button type="button" data-cur="sgd" aria-pressed="true">S$ SGD</button><button type="button" data-cur="usd" aria-pressed="false">US$ USD</button></div><div class="wo-plans p4">
       <div class="pl">
-        <span class="pn">Solo</span>
-        <div class="pp"><b><span class="px" data-sgd="S$498" data-usd="US$369">S$498</span></b><span>for one person, a year, paid once</span></div>
-        <p class="pd">Your own private office, for a year.</p>
-        <ul><li>One person</li><li>All available apps, from Agents to Drive, Sign and Meet</li><li>Agents that work for you, with your approval</li><li>AI on your devices or your own API key</li><li>One payment a year, no auto-renewal</li><li>Email support</li></ul>
+        <span class="pn">Team</span>
+        <div class="pp"><b><span class="px" data-sgd="S$1,337" data-usd="US$990">S$1,337</span></b><span>a month, billed yearly</span></div>
+        <p class="pd">Up to 25 people</p>
+        <p class="pw">Small firms and family offices</p>
+        <ul><li>Every app and every agent workflow</li><li>AI on hardware your company controls</li><li>Encrypted on every device</li><li>Email support</li></ul>
       </div>
       <div class="pl hl">
-        <span class="pn">Wise Membership Plus</span>
-        <div class="pp"><b><span class="px" data-sgd="S$498" data-usd="US$369">S$498</span></b><span>per company, a month</span></div>
-        <p class="pd">Your whole company in one private office.</p>
-        <ul><li>Up to 369 people</li><li>One shared workspace</li><li>All available apps, from Agents to Drive, Sign and Meet</li><li>Your company’s own node, at the edge</li><li>AI on your devices, your node or your own API key</li><li>10 TB of sealed network backup, shared</li><li>Invite your team into the workspace</li><li>Priority support</li></ul>
+        <span class="pn">Business</span>
+        <div class="pp"><b><span class="px" data-sgd="S$3,915" data-usd="US$2,900">S$3,915</span></b><span>a month, billed yearly</span></div>
+        <p class="pd">Up to 100 people</p>
+        <p class="pw">Law firms, clinics, growing companies</p>
+        <ul><li>Every app and every agent workflow</li><li>AI on hardware your company controls</li><li>Encrypted on every device</li><li>Priority support</li></ul>
+      </div>
+      <div class="pl">
+        <span class="pn">Enterprise</span>
+        <div class="pp"><b><span class="px" data-sgd="S$13,365" data-usd="US$9,900">S$13,365</span></b><span>a month, billed yearly</span></div>
+        <p class="pd">Up to 500 people</p>
+        <p class="pw">Corporates and regulated mid-market</p>
+        <ul><li>Every app and every agent workflow</li><li>AI on hardware your company controls</li><li>Encrypted on every device</li><li>Your company’s own nodes and models</li><li>A security briefing for your IT</li></ul>
+      </div>
+      <div class="pl">
+        <span class="pn">Sovereign</span>
+        <div class="pp"><b><span class="px" data-sgd="S$54,000" data-usd="US$40,000">S$54,000</span></b><span>a month and up, by order form</span></div>
+        <p class="pd">Isolated deployment</p>
+        <p class="pw">Banks, government, large groups</p>
+        <ul><li>Everything in Enterprise</li><li>Deployed apart from any other customer</li><li>Terms and data processing agreement of your own</li></ul>
       </div>
     </div>
-    <p class="fine wo-pnote">Making an account is free, so you can look around first. Agents need Solo or Membership Plus; adding people or calls to your company needs Membership Plus. Plans start on request, and our team helps your IT start your company’s node. See the <a href="/terms-of-service/">Terms of Service</a> and <a href="/refunds/">Refund and Cancellation Policy</a>.</p>
+    <p class="fine wo-pnote">Start with a free sandbox, move one department, then the whole company. Plans start on request, and our team helps your IT start your company’s node. See the <a href="/terms-of-service/">Terms of Service</a> and <a href="/refunds/">Refund and Cancellation Policy</a>.</p>
     <p class="wo-more"><a href="/office/pricing/">Pricing questions, answered <span aria-hidden="true">→</span></a></p>
   </div>
 </section>
@@ -3721,8 +3781,8 @@ body.sd-lock{overflow:hidden}
       <div><dt>Nodes</dt><dd>Your own, on your premises</dd></div>
       <div><dt>Models</dt><dd>On your own servers</dd></div>
       <div><dt>Contract</dt><dd>Data processing agreement</dd></div>
-      <div><dt>Billing</dt><dd>Monthly, in Singapore dollars</dd></div>
-      <div><dt>Plan</dt><dd>Membership Plus</dd></div>
+      <div><dt>Billing</dt><dd>Yearly, in Singapore dollars</dd></div>
+      <div><dt>Plan</dt><dd>Enterprise or Sovereign</dd></div>
     </dl>
     <div class="wo-ctas"><a class="btn btn-primary" href="#start">Talk to sales</a><a class="btn btn-ghost" href="/office/enterprise/">See Enterprise <span aria-hidden="true">→</span></a></div>
   </div>
@@ -3754,7 +3814,7 @@ body.sd-lock{overflow:hidden}
         <div><span class="w">STEP 1</span><div><b>A first call.</b><span class="s">We find the first piece of work worth handing to agents, and who approves it.</span></div></div>
         <div><span class="w">STEP 2</span><div><b>A pilot.</b><span class="s">A small team tries it on real work before you commit.</span></div></div>
         <div><span class="w">STEP 3</span><div><b>A security briefing.</b><span class="s">Your IT gets the architecture, the cryptography and the list of what our servers can see.</span></div></div>
-        <div><span class="w">STEP 4</span><div><b>One contract.</b><span class="s">An order form with Wise Data Pte. Ltd. under Singapore law, billed monthly in Singapore dollars.</span></div></div>
+        <div><span class="w">STEP 4</span><div><b>One contract.</b><span class="s">An order form with Wise Data Pte. Ltd. under Singapore law, billed yearly in Singapore dollars.</span></div></div>
         <div><span class="w">STEP 5</span><div><b>Your nodes, started.</b><span class="s">Your IT starts the company’s nodes with our help, and we help your team sign in and hire the first agents.</span></div></div>
       </div>
     </div>
@@ -3766,7 +3826,7 @@ body.sd-lock{overflow:hidden}
       </div>
       <div class="fld"><label for="email">Work email</label><input id="email" type="email" autocomplete="email" required></div>
       <div class="fld"><label for="dept">Your field</label><select id="dept"><option>Law firm</option><option>Healthcare or clinic</option><option>Finance or family office</option><option>Accounting firm</option><option>Consulting or agency</option><option>Agriculture or agribusiness</option><option>Founder or executive</option><option>Another field</option></select></div>
-      <div class="fld"><label for="startMode">Plan you are looking at</label><select id="startMode"><option>Membership Plus (company)</option><option>Solo (one person)</option><option>Enterprise (own nodes and models)</option><option>Not sure yet</option></select></div>
+      <div class="fld"><label for="startMode">Plan you are looking at</label><select id="startMode"><option>Team (up to 25 people)</option><option>Business (up to 100 people)</option><option>Enterprise (up to 500 people)</option><option>Sovereign (isolated deployment)</option><option>Not sure yet</option></select></div>
       <p class="fine formwarn">Please do not submit confidential, sensitive or commercially restricted information through this form. We will arrange a secure channel where required.</p><div class="fld"><label for="task">The work you want to hand over</label><textarea id="task" placeholder="Our finance team spends a week each month on the board pack."></textarea></div>
       <button class="btn btn-primary" type="submit" style="justify-self:start">Book a demo</button>
       <p class="fine" id="fnote">Or write to <span id="mail">be@wisedata.sg</span> <button type="button" id="copy" style="font:inherit;font-size:12px;color:var(--muted);background:none;border:1px solid var(--line-strong);border-radius:999px;padding:2px 9px;cursor:pointer">Copy</button></p>

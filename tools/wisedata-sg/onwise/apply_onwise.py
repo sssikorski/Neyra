@@ -40,6 +40,9 @@ legacy = rd('onwise', 'legacy_main.html')
 cut = legacy.index('</section>', legacy.index('id="wee-plan"')) + len('</section>')
 legacy = legacy[:cut] + '\n' + section(new_main, 'wee-office') + '\n' + section(new_main, 'wee-decide') + legacy[cut:]
 legacy = legacy.replace(section(legacy, 'wee-beta'), section(new_main, 'wee-beta'))
+# plans (OnWise Free and Pro; work features only with a Wise Office plan), before the trust section
+t = legacy.rindex('<section', 0, legacy.index('id="wee-trust"'))
+legacy = legacy[:t] + section(new_main, 'wee-plans') + '\n\n' + legacy[t:]
 s = s[:a] + legacy + s[b:]
 
 # 2. the OnWise script, inside the shared script (between its own section and the home page section)

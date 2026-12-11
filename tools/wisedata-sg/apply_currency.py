@@ -5,13 +5,14 @@ Run last, after build_office.py: it rewrites the generated HTML in place and is 
   a currency switch is placed above the plans and above each comparison table.
 - Legal and company pages: amounts are written in S$ as plain text.
 - Wording about the billing currency moves from US dollars to Singapore dollars.
-Rate: US$1 = S$1.35. Wise Office plans: US$369 = S$498."""
+Rate: US$1 = S$1.35, rounded to whole dollars for Wise Office plans.
+An element with data-nocur keeps its US$ amount (OnWise Pro is billed by Apple in US dollars)."""
 import glob, os, re
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 OUT = os.environ.get('WD_OUT', os.path.join(HERE, '..', '..', 'wisedata-sg'))
 RATE = 1.35
-FIXED = {'369': 'S$498'}
+FIXED = {'990': 'S$1,337', '2,900': 'S$3,915', '9,900': 'S$13,365', '40,000': 'S$54,000'}
 NUM = re.compile(r'US\$(?!1 = )(\d+(?:,\d{3})*(?:\.\d+)?)')
 LEGAL = {'terms-of-service', 'refunds', 'about', 'contact', 'privacy', 'terms', 'cookies', 'legal'}
 
@@ -19,9 +20,9 @@ WORDS = [
     ('Prices in US dollars;', 'Prices in Singapore dollars (SGD);'),
     ('By card through Stripe, in US dollars:', 'By card through Stripe, in Singapore dollars:'),
     ('shown in US dollars unless stated otherwise', 'shown in Singapore dollars unless stated otherwise'),
-    ('billed monthly in US dollars', 'billed monthly in Singapore dollars'),
-    ('<dd>Monthly, in US dollars</dd>', '<dd>Monthly, in Singapore dollars</dd>'),
-    ('<td>Monthly in US dollars, under the order form</td>', '<td>Monthly in Singapore dollars, under the order form</td>'),
+    ('billed yearly in US dollars', 'billed yearly in Singapore dollars'),
+    ('<dd>Yearly, in US dollars</dd>', '<dd>Yearly, in Singapore dollars</dd>'),
+    ('<td>Yearly in US dollars, under the order form</td>', '<td>Yearly in Singapore dollars, under the order form</td>'),
     ('their prices are US dollars per person a month, as listed for yearly billing',
      'their prices are per person a month, as listed in US dollars for yearly billing and shown here at US$1 = S$1.35'),
     ('<p>Prices are in US dollars. Taxes,', '<p>Prices are in Singapore dollars (SGD), at US$1 = S$1.35 where a US dollar amount is shown. Taxes,'),
@@ -53,16 +54,17 @@ def convert(html, spans):
     head_end = html.find('<body')
     head, body = html[:head_end], html[head_end:]
     head = NUM.sub(lambda m: sgd(m.group(1)), head)           # titles and meta descriptions: plain text
-    out, skip = [], None
+    out, skip, nocur = [], None, False
     for tok in re.split(r'(<[^>]+>)', body):
         if tok.startswith('<'):
+            nocur = 'data-nocur' in tok
             low = tok[:8].lower()
             if skip is None and (low.startswith('<script') or low.startswith('<style')):
                 skip = '</script' if low.startswith('<script') else '</style'
             elif skip and tok.lower().startswith(skip):
                 skip = None
             out.append(tok)
-        elif skip:
+        elif skip or nocur:
             out.append(tok)
         else:
             out.append(convert_text(tok, spans))
@@ -91,7 +93,7 @@ var c='sgd';try{c=localStorage.getItem(K)||'sgd'}catch(_){}if(c!=='sgd')set(c);}
 
 
 def add_toggles(html):
-    for anchor in ['<div class="wo-plans">', '<div class="wo-tw"><table class="wo-t wo-cmp">']:
+    for anchor in ['<div class="wo-plans p4">', '<div class="wo-plans ow-plans3">', '<div class="wo-tw"><table class="wo-t wo-cmp">']:
         parts = html.split(anchor)
         for i in range(1, len(parts)):
             if not parts[i - 1].endswith(TOGGLE):

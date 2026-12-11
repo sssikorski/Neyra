@@ -2230,6 +2230,18 @@ li.n{color:var(--dim)!important}
 .wo-c4+.wo-qs{margin-top:44px}
 #compare h2{max-width:24ch}
 .wo-plans+.wo-pnote{margin-top:28px}
+.hx-std{display:inline-flex;align-items:center;gap:10px;margin:22px 0 4px;padding:7px 14px 7px 10px;border-radius:999px;border:1px solid rgba(123,151,255,.42);background:linear-gradient(90deg,rgba(44,85,240,.22),rgba(44,85,240,.04));font:600 13.5px/1.25 var(--f-display);letter-spacing:.01em;color:#dfe6ff}
+.hx-std::before{content:"";width:7px;height:7px;border-radius:50%;background:#7B97FF;box-shadow:0 0 0 4px rgba(123,151,255,.18),0 0 14px rgba(123,151,255,.9);flex:0 0 auto}
+@media (max-width:520px){.hx-std{font-size:12.5px;margin-top:18px}}
+.wo-plans.p4{grid-template-columns:repeat(4,minmax(0,1fr));max-width:none}
+.wo-plans.p4 .pl{padding:24px}
+.wo-plans.p4 .pp b{font-size:clamp(32px,3vw,42px)}
+.wo-plans .pw{margin:-8px 0 0;color:var(--muted);font-size:14px}
+@media (max-width:1100px){.wo-plans.p4{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:640px){.wo-plans.p4{grid-template-columns:1fr}}
+.wo-plans .pl .btn{margin-top:4px}
+.ow-plans3{grid-template-columns:repeat(3,minmax(0,1fr));max-width:none}
+@media (max-width:980px){.ow-plans3{grid-template-columns:1fr}}
 /* WO-CSS-END */
 
 /* OW-CSS-START */
