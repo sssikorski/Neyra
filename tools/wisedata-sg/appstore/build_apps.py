@@ -1,8 +1,9 @@
-"""App Store page of wisedata.sg (/apps/): the three layers of the stack as a catalogue of apps.
+"""App Store page of wisedata.sg (/apps/): the stack as three nested bundles (a matryoshka).
 
-L1 Ghostdrive Enterprise, L2 Wise Office, L3 OnWise. Cards in a storefront, a detail view per app with
-Back to Store and Prev / Next, filtering by layer and search. Content lives in apps.json, layout in
-apps.css and apps.js next to this file. The header, menu, footer and site.css are the site's own.
+L1 Ghostdrive Enterprise holds L2 Wise Office, which holds L3 OnWise. The nested layers are the filter;
+each bundle lists its own products, the products it inherits, its plans and one Buy button that opens
+an order dialog (sent to be@wisedata.sg through the site's Web3Forms key). Content lives in apps.json,
+layout in apps.css and apps.js next to this file. The header, menu, footer and site.css are the site's own.
 
 Run after build_office.py (it needs assets/site.css and the full index.html)."""
 import html
@@ -49,13 +50,42 @@ b.addEventListener('click',()=>o(m.hidden));m.addEventListener('click',ev=>{if(e
 document.addEventListener('keydown',ev=>{if(ev.key==='Escape'&&!m.hidden){o(false);b.focus()}});
 document.addEventListener('click',ev=>{if(!m.hidden&&!ev.target.closest('.nav'))o(false)})})();"""
 
+FORM_KEY = re.search(r"KEY='([0-9a-f-]+)'", open(os.path.join(ROOT, 'seed', 'seed.js'), encoding='utf8').read()).group(1)
+
 ICONS = {
+    # bundles
     'l1': '<path d="M5 7.5c0-1.7 3.1-3 7-3s7 1.3 7 3-3.1 3-7 3-7-1.3-7-3z"/><path d="M5 7.5v4.5c0 1.7 3.1 3 7 3s7-1.3 7-3V7.5"/>'
           '<path d="M5 12v4.5c0 1.7 3.1 3 7 3s7-1.3 7-3V12"/>',
     'l2': '<rect x="4" y="4" width="7" height="7" rx="1.6"/><rect x="13" y="4" width="7" height="7" rx="1.6"/>'
           '<rect x="4" y="13" width="7" height="7" rx="1.6"/><path d="M16.5 13.5v6M13.5 16.5h6"/>',
     'l3': '<path d="M4.5 6.5a2 2 0 0 1 2-2h11a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H11l-4.5 3.5v-3.5h0a2 2 0 0 1-2-2z"/>'
           '<circle cx="9" cy="10.5" r="1"/><circle cx="12" cy="10.5" r="1"/><circle cx="15" cy="10.5" r="1"/>',
+    # Ghostdrive Enterprise
+    'node': '<rect x="4" y="4" width="16" height="6" rx="1.5"/><rect x="4" y="14" width="16" height="6" rx="1.5"/><path d="M8 7h.01M8 17h.01M12 10v4"/>',
+    'room': '<path d="M4 8l8-4 8 4v8l-8 4-8-4z"/><path d="M12 12v8M4 8l8 4 8-4"/>',
+    'search': '<circle cx="11" cy="11" r="6"/><path d="M20 20l-4.2-4.2M8.5 11h5"/>',
+    'compute': '<rect x="6" y="6" width="12" height="12" rx="2"/><rect x="9.5" y="9.5" width="5" height="5" rx="1"/><path d="M9 3v3M15 3v3M9 18v3M15 18v3M3 9h3M3 15h3M18 9h3M18 15h3"/>',
+    'notes': '<path d="M6 3.5h9l3 3V20.5H6z"/><path d="M9 10h6M9 13.5h6M9 17h4"/>',
+    'desktop': '<rect x="3" y="4.5" width="18" height="12" rx="2"/><path d="M9 20.5h6M12 16.5v4"/>',
+    'ledger': '<rect x="3.5" y="9" width="5" height="6" rx="1"/><rect x="9.5" y="9" width="5" height="6" rx="1"/><rect x="15.5" y="9" width="5" height="6" rx="1"/><path d="M8.5 12h1M14.5 12h1"/>',
+    'deploy': '<path d="M12 3l7 4v5c0 4.4-3 7.6-7 9-4-1.4-7-4.6-7-9V7z"/><path d="M9 12l2 2 4-4"/>',
+    # Wise Office (same drawings as the Wise Office pages)
+    'agents': '<circle cx="12" cy="8" r="3.2"/><path d="M5.5 20c.8-3.6 3.4-5.5 6.5-5.5s5.7 1.9 6.5 5.5"/><path d="M18 4.5l1.5 1.5L22 3.5"/>',
+    'terminal': '<rect x="3" y="4.5" width="18" height="15" rx="2.5"/><path d="M7 10l3 2.5L7 15M12.5 15H17"/>',
+    'drive': '<path d="M3.5 7.5a2 2 0 0 1 2-2h4l2 2h7a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2h-13a2 2 0 0 1-2-2z"/><rect x="9.5" y="12" width="5" height="4" rx="1"/><path d="M10.5 12v-1a1.5 1.5 0 0 1 3 0v1"/>',
+    'docs': '<path d="M7 3h7l4 4v14H7z"/><path d="M14 3v4h4M10 12h5M10 15h5M10 18h3"/>',
+    'sign': '<path d="M4 17c2.5 0 3.5-6 5.5-6S11 16 13 16s2.2-3 3.5-3 1.5 2 3.5 2"/><path d="M4 21h16"/>',
+    'meet': '<rect x="3" y="6" width="13" height="12" rx="2.5"/><path d="M16 10.5l5-3v9l-5-3"/>',
+    'vault': '<circle cx="8" cy="15" r="4"/><path d="M11 12l8-8M16 7l2.5 2.5M14 9l2 2"/>',
+    'radar': '<circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><path d="M12 12l6-5"/>',
+    'city': '<path d="M12 3l7.8 4.5v9L12 21l-7.8-4.5v-9z"/><path d="M12 12l7.8-4.5M12 12v9M12 12L4.2 7.5"/>',
+    # OnWise
+    'chat': '<path d="M4.5 6.5a2 2 0 0 1 2-2h11a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H11l-4.5 3.5v-3.5a2 2 0 0 1-2-2z"/>',
+    'call': '<path d="M6.5 4h3l1.5 4-2 1.5a10 10 0 0 0 5.5 5.5L16 13l4 1.5v3a2 2 0 0 1-2.2 2A15.5 15.5 0 0 1 4.5 6.2 2 2 0 0 1 6.5 4z"/>',
+    'agentchat': '<path d="M4.5 6.5a2 2 0 0 1 2-2h11a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H11l-4.5 3.5v-3.5a2 2 0 0 1-2-2z"/><circle cx="12" cy="9.5" r="1.8"/><path d="M9 14c.6-1.3 1.7-2 3-2s2.4.7 3 2"/>',
+    'delegate': '<path d="M4 12h12M12 7l5 5-5 5"/><path d="M20 5v14"/>',
+    'person': '<circle cx="12" cy="8" r="3.5"/><path d="M5 20c1-3.8 3.7-5.5 7-5.5s6 1.7 7 5.5"/>',
+    'market': '<path d="M4 9l1.5-4.5h13L20 9"/><path d="M4 9h16v2a2.7 2.7 0 0 1-5.3 0 2.7 2.7 0 0 1-5.4 0A2.7 2.7 0 0 1 4 11z"/><path d="M5.5 13v6.5h13V13"/>',
 }
 
 
@@ -64,99 +94,160 @@ def icon(key: str, size: str) -> str:
             'stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">%s</svg></span>') % (size, ICONS[key])
 
 
-def layer_tag(app: dict) -> str:
-    return '<span class="aps-l">%s</span>' % e(app['layer'])
+BUNDLES = DATA['bundles']
+BY_ID = {b['id']: b for b in BUNDLES}
 
 
-def card(app: dict) -> str:
-    return ('<li class="aps-card" data-app="{id}" data-layer="{lk}" data-q="{q}">'
-            '<button type="button" class="aps-open" data-open="{id}" aria-label="Open {name}">'
-            '{icon}<span class="aps-cbody">{tag}<b>{name}</b><span class="aps-tl">{tagline}</span></span>'
-            '<span class="aps-get">Details</span></button></li>').format(
-        id=e(app['id']), lk=e(app['layer'].lower()), name=e(app['name']), tagline=e(app['tagline']),
-        q=e(' '.join([app['name'], app['layer'], app['role'], app['tagline']] + app.get('keywords', [])).lower()),
-        icon=icon(app['layer'].lower(), 'm'), tag=layer_tag(app) + '<span class="aps-role">%s</span>' % e(app['role']))
+def chain(b: dict) -> list:
+    """The bundle followed by every bundle nested inside it."""
+    out = [b]
+    while out[-1].get('includes'):
+        out.append(BY_ID[out[-1]['includes']])
+    return out
 
 
-def blocks(app: dict) -> str:
-    out = []
-    for b in app['blocks']:
-        items = ''.join('<li>%s</li>' % e(i) for i in b['items'])
-        out.append('<section class="aps-blk"><h3>%s</h3><ul>%s</ul></section>' % (e(b['title']), items))
-    return ''.join(out)
+def count(b: dict) -> int:
+    return sum(len(x['products']) for x in chain(b))
 
 
-def links(app: dict) -> str:
-    if not app.get('modules'):
-        return ''
-    chips = ''.join('<a href="%s">%s</a>' % (e(h), e(n)) for n, h in app['modules'])
-    return '<div class="aps-mods"><span class="aps-k">%s</span><div>%s</div></div>' % (e(app['modules_title']), chips)
+def price_html(p: dict) -> str:
+    return '<b%s>%s</b>' % (' data-nocur' if p.get('nocur') else '', e(p['price']))
 
 
-def cta(app: dict) -> str:
-    c = app['cta']
-    primary = ('<button type="button" class="btn btn-primary" data-waitlist="onwise">%s</button>' % e(c['label'])
-               if c.get('waitlist') else '<a class="btn btn-primary" href="%s">%s</a>' % (e(c['href']), e(c['label'])))
-    return primary + '<a class="btn btn-ghost" href="%s">%s</a>' % (e(app['page']), e('Open product page'))
+def product(p: dict) -> str:
+    tag = '<span class="aps-pt">%s</span>' % e(p['tag']) if p.get('tag') else ''
+    return ('<li class="aps-p">{ic}<div><b>{n}</b>{tag}<p>{t}</p></div></li>').format(
+        ic=icon(p['icon'], 's'), n=e(p['name']), t=e(p['text']), tag=tag)
 
 
-def detail(app: dict, i: int, apps: list) -> str:
-    prev_app, next_app = apps[i - 1], apps[(i + 1) % len(apps)]
-    return f"""<article class="aps-d" id="app-{e(app['id'])}" data-app="{e(app['id'])}" hidden aria-labelledby="apsh-{e(app['id'])}">
-  <div class="aps-dtop">
-    <button type="button" class="aps-back" data-back>&larr; Back to Store</button>
-    <nav class="aps-pn" aria-label="Other apps">
-      <button type="button" data-open="{e(prev_app['id'])}" aria-label="Previous: {e(prev_app['name'])}">&larr; <span>{e(prev_app['layer'])}</span></button>
-      <button type="button" data-open="{e(next_app['id'])}" aria-label="Next: {e(next_app['name'])}"><span>{e(next_app['layer'])}</span> &rarr;</button>
-    </nav>
-  </div>
-  <header class="aps-dh">
-    {icon(app['layer'].lower(), 'l')}
-    <div>
-      <div class="aps-dmeta">{layer_tag(app)}<span class="aps-role">{e(app['role'])}</span></div>
-      <h2 id="apsh-{e(app['id'])}">{e(app['name'])}</h2>
-      <p class="aps-pos">{e(app['positioning'])}</p>
-      <div class="aps-cta">{cta(app)}</div>
+def group(b: dict, inherited: bool) -> str:
+    cls = 'aps-grp aps-inh' if inherited else 'aps-grp'
+    title = ('<h3 class="aps-gh"><span class="aps-l">%s</span>From %s<span class="aps-n">%d</span></h3>'
+             % (e(b['layer']), e(b['name']), len(b['products']))) if inherited else ''
+    return '<div class="%s" data-from="%s">%s<ul class="aps-ps">%s</ul></div>' % (
+        cls, e(b['id']), title, ''.join(product(p) for p in b['products']))
+
+
+def plans(b: dict) -> str:
+    rows = ''.join('<li><span class="aps-pn">{n}</span><span class="aps-pp">{pr}<i>{per}</i></span><span class="aps-pf">{fit}</span></li>'
+                   .format(n=e(p['name']), pr=price_html(p), per=e(p['per']), fit=e(p['fit'])) for p in b['plans'])
+    return '<ul class="aps-plans">%s</ul>' % rows
+
+
+def buy_button(b: dict) -> str:
+    if b.get('waitlist'):
+        return '<button type="button" class="btn btn-primary aps-buyb" data-waitlist="onwise">%s</button>' % e(b['buy'])
+    return '<button type="button" class="btn btn-primary aps-buyb" data-buy="%s">%s</button>' % (e(b['id']), e(b['buy']))
+
+
+def includes(b: dict) -> str:
+    inner = chain(b)[1:]
+    if not inner:
+        return '<p class="aps-inc">The smallest bundle. It comes free inside every Wise Office plan.</p>'
+    names = ' and '.join(e(x['name']) for x in inner)
+    return ('<p class="aps-inc">Includes everything in {names}. '
+            '<button type="button" data-filter="{id}">See all {n} products</button></p>').format(names=names, id=e(b['id']), n=count(b))
+
+
+def counts(b: dict) -> str:
+    own, total = len(b['products']), count(b)
+    if own == total:
+        return '%d products' % total
+    return ('<span class="aps-c-all">%d own products, %d in total with what is inside</span>'
+            '<span class="aps-c-one">%d products</span>') % (own, total, total)
+
+
+def section(b: dict) -> str:
+    inherited = ''.join(group(x, True) for x in chain(b)[1:])
+    return f"""<section class="aps-b" data-b="{e(b['id'])}" aria-labelledby="apsh-{e(b['id'])}">
+  <div class="aps-bh">
+    <div class="aps-bid">
+      {icon(b['icon'], 'l')}
+      <div>
+        <div class="aps-meta"><span class="aps-l">{e(b['layer'])}</span><span class="aps-role">{e(b['role'])}</span></div>
+        <h2 id="apsh-{e(b['id'])}">{e(b['name'])}</h2>
+        <p class="aps-pos">{e(b['positioning'])}</p>
+        {includes(b)}
+      </div>
     </div>
-  </header>
-  <div class="aps-blks">{blocks(app)}</div>
-  {links(app)}
-</article>"""
+    <div class="aps-buy">
+      <span class="aps-k">Bundle price</span>
+      {plans(b)}
+      {buy_button(b)}
+    </div>
+  </div>
+  <div class="aps-gk"><span class="aps-k">In this bundle</span><span class="aps-n">{counts(b)}</span></div>
+  {group(b, False)}
+  {inherited}
+</section>"""
 
 
-def stack(apps: list) -> str:
-    steps = ''.join('<button type="button" class="aps-sx" data-filter="{lk}"><span class="aps-l">{l}</span><b>{n}</b><span>{r}</span></button>'
-                    .format(lk=e(a['layer'].lower()), l=e(a['layer']), n=e(a['name']), r=e(a['role'])) for a in apps)
-    return '<div class="aps-stack" aria-label="How the layers stack">%s</div>' % steps
+def nest() -> str:
+    """The filter: three nested frames, L1 around L2 around L3."""
+    def frame(b: dict, inner: str) -> str:
+        frm = b['plans'][0]
+        return ('<div class="aps-fr" data-fr="{id}"><button type="button" class="aps-frb" data-filter="{id}" aria-pressed="false">'
+                '<span class="aps-l">{l}</span><b>{n}</b><span class="aps-frm">{c} products, from {pr}</span></button>{inner}</div>').format(
+            id=e(b['id']), l=e(b['layer']), n=e(b['name']), c=count(b), inner=inner,
+            pr='<span%s>%s</span>' % (' data-nocur' if frm.get('nocur') else '', e(frm['price'])))
+    inner = ''
+    for b in reversed(BUNDLES):
+        inner = frame(b, inner)
+    return '<div class="aps-nest" role="group" aria-label="Bundles, nested">%s</div>' % inner
+
+
+def order_dialog() -> str:
+    fieldsets = ''.join(
+        '<fieldset class="aps-fs" data-for="{id}" hidden><legend>Plan</legend>{opts}</fieldset>'.format(
+            id=e(b['id']),
+            opts=''.join('<label class="aps-opt"><input type="radio" name="plan-{id}" value="{n}"{chk}>'
+                         '<span><b>{n}</b>{pr}<i>{per}</i><small>{fit}</small></span></label>'.format(
+                             id=e(b['id']), n=e(p['name']), pr=price_html(p), per=e(p['per']), fit=e(p['fit']),
+                             chk=' checked' if i == 0 else '') for i, p in enumerate(b['plans'])))
+        for b in BUNDLES if not b.get('waitlist'))
+    return f"""<div class="aps-m" id="aps-m" hidden data-key="{e(FORM_KEY)}">
+  <div class="aps-mb" data-close></div>
+  <div class="aps-dlg" role="dialog" aria-modal="true" aria-labelledby="aps-mt">
+    <button type="button" class="aps-x" data-close aria-label="Close"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+    <span class="aps-k">Order</span>
+    <h2 id="aps-mt">Buy</h2>
+    <form id="aps-form" novalidate>
+      {fieldsets}
+      <div class="aps-two">
+        <label>Name<input name="name" autocomplete="name" required></label>
+        <label>Work email<input name="email" type="email" autocomplete="email" required></label>
+      </div>
+      <div class="aps-two">
+        <label>Company<input name="company" autocomplete="organization"></label>
+        <label><span>People <span class="aps-o">(optional)</span></span><input name="people" inputmode="numeric"></label>
+      </div>
+      <input type="checkbox" name="botcheck" tabindex="-1" autocomplete="off" aria-hidden="true" class="aps-hp">
+      <button class="btn btn-primary" type="submit">Send order</button>
+      <p class="aps-note" id="aps-note" role="status"></p>
+      <p class="aps-fine">{e(DATA['order_note'])} See our <a href="/privacy/">Privacy Policy</a>.</p>
+    </form>
+  </div>
+</div>"""
 
 
 def page() -> str:
-    apps = DATA['apps']
-    filters = '<button type="button" class="aps-f" data-filter="all" aria-pressed="true">All</button>' + ''.join(
-        '<button type="button" class="aps-f" data-filter="{lk}" aria-pressed="false"><span class="aps-l">{l}</span>{n}</button>'
-        .format(lk=e(a['layer'].lower()), l=e(a['layer']), n=e(a['short'])) for a in apps)
-    grid = ''.join(card(a) for a in apps)
-    details = '\n'.join(detail(a, i, apps) for i, a in enumerate(apps))
     p = DATA['page']
+    sections = '\n'.join(section(b) for b in BUNDLES)
     main = f"""<section class="aps-wrap">
-  <div class="aps-store" id="aps-store">
-    <div class="aps-head">
-      <div class="crumb"><a href="/">Wise Data</a><i>/</i><span>App Store</span></div>
-      <h1>{e(p['title'])}</h1>
-      <p class="aps-lede">{e(p['lede'])}</p>
-    </div>
-    <div class="aps-bar" role="toolbar" aria-label="Filter apps">
-      <div class="aps-fs">{filters}</div>
-      <label class="aps-s"><span class="sr">Search apps</span><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4 4"/></svg><input type="search" id="aps-q" placeholder="Search apps" autocomplete="off"></label>
-    </div>
-    {stack(apps)}
-    <ul class="aps-grid" id="aps-grid">{grid}</ul>
-    <p class="aps-empty" id="aps-empty" hidden>No apps match. <button type="button" data-filter="all">Show all</button></p>
-    <p class="aps-foot">{e(p['foot'])}</p>
+  <div class="aps-head">
+    <div class="crumb"><a href="/">Wise Data</a><i>/</i><span>App Store</span></div>
+    <h1>{e(p['title'])}</h1>
+    <p class="aps-lede">{e(p['lede'])}</p>
   </div>
-  <div class="aps-dv" id="aps-dv">
-{details}
+  <div class="aps-ctl">
+    <button type="button" class="aps-all" data-filter="all" aria-pressed="true">All bundles</button>
+    <div class="cur-tg" role="group" aria-label="Currency"><button type="button" data-cur="sgd" aria-pressed="true">S$ SGD</button><button type="button" data-cur="usd" aria-pressed="false">US$ USD</button></div>
   </div>
+  {nest()}
+  <div class="aps-list" id="aps-list">
+{sections}
+  </div>
+  <p class="aps-foot">{e(p['foot'])}</p>
 </section>"""
     url = 'https://wisedata.sg/apps/'
     return f"""<!doctype html>
@@ -187,6 +278,7 @@ def page() -> str:
 <main class="sub aps-main">
 {main}
 </main>
+{order_dialog()}
 {FOOTER}
 <script>
 {MENU_JS}
@@ -203,7 +295,7 @@ def main() -> None:
     os.makedirs(d, exist_ok=True)
     with open(os.path.join(d, 'index.html'), 'w', encoding='utf8') as f:
         f.write(page())
-    print('wrote /apps/ with', len(DATA['apps']), 'apps')
+    print('wrote /apps/ with', len(BUNDLES), 'bundles and', sum(len(b['products']) for b in BUNDLES), 'products')
 
 
 if __name__ == '__main__':

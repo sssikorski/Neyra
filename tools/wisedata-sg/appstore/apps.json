@@ -1,123 +1,83 @@
 {
   "page": {
     "title": "WiseAlpha App Store",
-    "lede": "Three layers, one encrypted stack. Storage at the base, the AI office on top of it, the messenger that connects people and agents.",
-    "foot": "Each layer works on its own and gets stronger with the one below it. Keys stay with your company at every layer.",
+    "lede": "One stack, three bundles that nest like a matryoshka. Each bundle holds every product of the one inside it. Pick the size that fits, buy it once.",
+    "foot": "One price per company, not per person. Keys stay with your company in every bundle.",
     "seo_title": "WiseAlpha App Store | Ghostdrive Enterprise, Wise Office and OnWise",
-    "seo_desc": "The Wise Data stack as apps: Ghostdrive Enterprise for encrypted storage, Wise Office for AI agents under human approval, OnWise for messaging with people and agents."
+    "seo_desc": "The Wise Data stack as bundles: Ghostdrive Enterprise holds Wise Office, Wise Office holds OnWise. Every product, its price and one button to buy."
   },
-  "apps": [
+  "order_note": "We reply from be@wisedata.sg with the order form. Nothing is charged here.",
+  "bundles": [
     {
-      "id": "ghostdrive",
+      "id": "l1",
       "layer": "L1",
-      "short": "Ghostdrive",
       "name": "Ghostdrive Enterprise",
+      "icon": "l1",
       "role": "Infrastructure and storage",
-      "tagline": "Encrypted company memory on your own machines.",
-      "positioning": "The foundation of the stack. Files are sealed on the device, kept on your company's nodes and read only by people and AI you authorise.",
-      "keywords": ["storage", "drive", "encryption", "nodes", "sovereign", "data room", "memory"],
-      "page": "/ghostdrive/",
-      "cta": {"label": "Book a pilot", "href": "/ghostdrive/#gd-pilot"},
-      "blocks": [
-        {"title": "What it does", "items": [
-          "Seals every file on the laptop or phone before it moves",
-          "Splits files into blocks, each checked against its fingerprint on read",
-          "Keeps blocks on your devices and company nodes, not a vendor-run cloud",
-          "Gives a Data Room your AI can search without the content leaving the company"
-        ]},
-        {"title": "Role in the stack", "items": [
-          "L1: the layer every other app reads from and writes to",
-          "Wise Office (L2) works from its Data Room",
-          "OnWise (L3) agents get authorised access to the same knowledge",
-          "Tamper-evident records on a permissioned ledger that stores hashes only"
-        ]},
-        {"title": "Who it is for", "items": [
-          "Companies that cannot afford a leak",
-          "Regulated teams that must keep data in-country",
-          "Government and banks, as an isolated Sovereign deployment"
-        ]},
-        {"title": "Technical principles", "items": [
-          "AES-256-GCM with a separate key per file; HKDF-SHA256",
-          "Blocks of 256 KiB or less, addressed by SHA-256",
-          "Post-quantum key exchange for sharing: X25519 with ML-KEM-768",
-          "Keys from a passkey or 24 recovery words; they stay with you"
-        ]}
-      ]
-    },
-    {
-      "id": "office",
-      "layer": "L2",
-      "short": "Wise Office",
-      "name": "Wise Office",
-      "role": "Workspace and autonomous agents",
-      "tagline": "The private AI office. Agents work, a person approves.",
-      "positioning": "The operating environment for teams and family offices. AI departments prepare the work inside one encrypted perimeter, and a person approves what matters.",
-      "keywords": ["agents", "workspace", "docs", "sign", "meet", "vault", "family office", "finance", "legal"],
-      "page": "/office/",
-      "cta": {"label": "Book a demo", "href": "/office/#start"},
-      "blocks": [
-        {"title": "What it does", "items": [
-          "Agents for legal, finance and operations prepare contracts, reconciliations and reports",
-          "Files, documents, signatures, meetings and passwords in one workspace",
-          "AI models run on your own hardware by default",
-          "One price per company, not per seat"
-        ]},
-        {"title": "How it connects", "items": [
-          "Reads and writes through Ghostdrive Enterprise (L1); files stay encrypted",
-          "Brings your agent office into OnWise (L3) rooms and calls",
-          "Works alongside Microsoft 365 or Google Workspace while you move"
-        ]},
-        {"title": "Who it is for", "items": [
-          "Regulated companies with 20 to 500 people",
-          "Law firms, finance teams and family offices",
-          "Founders who want a chief of staff made of agents"
-        ]},
-        {"title": "How work is approved", "items": [
-          "Payments, new recipients, sign-in and deletion wait for a person",
-          "One switch stops every agent",
-          "Every action is logged in one approval record"
-        ]}
+      "positioning": "The whole stack on your own infrastructure. Your nodes, your models, your keys, with Wise Office and OnWise inside.",
+      "includes": "l2",
+      "buy": "Buy Ghostdrive Enterprise",
+      "plans": [
+        {"name": "Enterprise", "price": "US$9,900", "per": "a month, billed yearly", "fit": "Up to 500 people. Your company's own nodes and models"},
+        {"name": "Sovereign", "price": "US$40,000", "per": "a month and up, by order form", "fit": "Isolated deployment for banks, government and large groups"}
       ],
-      "modules_title": "Apps in this layer",
-      "modules": [
-        ["Wise Agents", "/office/agents/"], ["Wise Terminal", "/office/terminal/"], ["Wise Drive", "/office/drive/"],
-        ["Wise Docs", "/office/docs/"], ["Wise Sign", "/office/sign/"], ["Wise Meet", "/office/meet/"],
-        ["Wise Vault", "/office/vault/"], ["Wise Radar", "/office/radar/"], ["Wise City", "/office/city/"]
+      "products": [
+        {"icon": "node", "name": "Company node", "text": "Your files live on nodes in your office or data centre, not in a vendor cloud."},
+        {"icon": "room", "name": "Data Room", "text": "The encrypted company knowledge your AI works from."},
+        {"icon": "search", "name": "Memory search", "text": "Search vaults and notes without the content leaving the company."},
+        {"icon": "compute", "name": "Private compute", "text": "NVIDIA hardware running private models on your premises."},
+        {"icon": "notes", "name": "Notes", "text": "Encrypted notes, synced across your devices."},
+        {"icon": "desktop", "name": "Desktop app", "text": "Ghostdrive on macOS, with device sync to web and phone."},
+        {"icon": "ledger", "name": "Ledger records", "text": "Tamper-evident records on a permissioned ledger that keeps hashes only."},
+        {"icon": "deploy", "name": "Managed deployment", "text": "Installation, onboarding, compliance mapping and a support team in Singapore."}
       ]
     },
     {
-      "id": "onwise",
+      "id": "l2",
+      "layer": "L2",
+      "name": "Wise Office",
+      "icon": "l2",
+      "role": "Workspace and autonomous agents",
+      "positioning": "The private AI office. Agents do the routine work on your encrypted files, and a person approves what matters. OnWise comes with it.",
+      "includes": "l3",
+      "buy": "Buy Wise Office",
+      "plans": [
+        {"name": "Team", "price": "US$990", "per": "a month, billed yearly", "fit": "Up to 25 people. Small firms and family offices"},
+        {"name": "Business", "price": "US$2,900", "per": "a month, billed yearly", "fit": "Up to 100 people. Law firms, clinics, growing companies"}
+      ],
+      "products": [
+        {"icon": "agents", "name": "Wise Agents", "text": "Agents do the routine work. You approve what matters."},
+        {"icon": "terminal", "name": "Wise Terminal", "text": "One private line to the whole office: ask, command, hand over."},
+        {"icon": "drive", "name": "Wise Drive", "text": "Company files, encrypted before they leave the device."},
+        {"icon": "docs", "name": "Wise Docs", "text": "Word, Excel and PDF, edited without leaving the vault."},
+        {"icon": "sign", "name": "Wise Sign", "text": "E-signatures with a record no one can quietly change."},
+        {"icon": "meet", "name": "Wise Meet", "text": "Video meetings for up to 12, encrypted in the browser."},
+        {"icon": "vault", "name": "Wise Vault", "text": "Passwords and secrets, each sealed with its own key."},
+        {"icon": "radar", "name": "Wise Radar", "text": "Leaked passwords, new devices and opened links, noticed first."},
+        {"icon": "city", "name": "Wise City", "text": "Build your agents' skills, block by block, and share them with your team."}
+      ]
+    },
+    {
+      "id": "l3",
       "layer": "L3",
-      "short": "OnWise",
       "name": "OnWise",
-      "role": "Agentic messenger and orchestration",
-      "tagline": "Chat, voice and video with people and their agents.",
-      "positioning": "The communication layer. People, their AI offices and partner companies meet in private rooms, and decisions turn into tasks with an owner and a status.",
-      "keywords": ["messenger", "chat", "calls", "video", "rooms", "deal room", "partners", "tasks"],
-      "page": "/onwise/",
-      "cta": {"label": "Request access", "waitlist": true},
-      "blocks": [
-        {"title": "What it does", "items": [
-          "Rooms for chat, voice and video with colleagues, partners and agents",
-          "Five kinds of conversation: person, your office, their office, office to office, team to team",
-          "Agents join calls, answer questions and take notes",
-          "Only the people and agents in a conversation can read it"
-        ]},
-        {"title": "How it connects", "items": [
-          "Your Wise Office (L2) joins the conversation as a participant",
-          "Agents draw on protected knowledge in Ghostdrive Enterprise (L1)",
-          "Personal and company spaces stay separate"
-        ]},
-        {"title": "Who it is for", "items": [
-          "Teams that work with clients and partners every day",
-          "Companies running deal rooms across two or more offices",
-          "People who want their own agents for life admin"
-        ]},
-        {"title": "Status-driven workflow", "items": [
-          "Decisions land in the room as tasks with owners",
-          "Each deal or process keeps its status in one place",
-          "Notes from a call become tasks before you hang up"
-        ]}
+      "icon": "l3",
+      "role": "Agentic messenger",
+      "positioning": "Chat, voice and video with people and their agents. It opens to Wise Office users, free, with Pro for the network.",
+      "includes": null,
+      "buy": "Get OnWise",
+      "waitlist": true,
+      "plans": [
+        {"name": "Free", "price": "US$0", "per": "with your company's Wise Office", "fit": "Rooms, calls, personal agents and a calendar they plan around"},
+        {"name": "Pro", "price": "US$9.99", "per": "a month, billed by Apple", "fit": "Everything in Free, plus Market and the network", "nocur": true}
+      ],
+      "products": [
+        {"icon": "chat", "name": "Rooms", "text": "Private rooms with colleagues, partners and agents."},
+        {"icon": "call", "name": "Calls", "text": "Voice and video, one to one or in a group, with live translation."},
+        {"icon": "agentchat", "name": "Agents in the chat", "text": "Bring agents into the conversation. They answer, take notes and follow up."},
+        {"icon": "delegate", "name": "Delegate", "text": "Hand over research and documents straight from the conversation."},
+        {"icon": "person", "name": "Wise Person", "text": "Your own agents for life admin, kept apart from work."},
+        {"icon": "market", "name": "Market", "text": "See offers, answer them and start a deal with other companies.", "tag": "Pro"}
       ]
     }
   ]

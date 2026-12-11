@@ -32,7 +32,7 @@ RX = [
  (r'In development\. Nothing is sold yet; the waitlist is free', 'Available on request'), (r'In development, free waitlist', 'Available on request'),
  (r'Wise Office is in early access\. ', ''),
  (r'Payments are planned through a licensed payment partner\.', 'Payments are designed to go through a licensed payment partner, never through Wise Data.'),
- (r'Join the waitlist\.', 'Request access.'), (r'Join the waitlist', 'Request access'), (r'OnWise · Waitlist', 'OnWise · Access'),
+ (r'Join the waitlist\.', 'Request access.'), (r'Join the waitlist', 'Request access'), (r'OnWise · Waitlist', 'OnWise access'), (r'OnWise · Access', 'OnWise access'),
  (r'Early access to OnWise for you and your team\. We write when your place is ready\.', 'Access to OnWise for you and your team. We will be in touch to set it up.'),
  (r'Early access to OnWise, for me or my team', 'OnWise, for me or my team'), (r'Early access to OnWise', 'Access to OnWise'),
  (r'<span class="kc-h">Waitlist</span>', '<span class="kc-h">Get started</span>'), (r'Be first on OnWise\.', 'Start with OnWise.'),

@@ -31,108 +31,144 @@
 <link rel="stylesheet" href="/fonts/fonts.css">
 <link rel="stylesheet" href="/assets/site.css">
 <style id="aps-css">
-/* App Store page (/apps/). Uses the site tokens: --bg panels --panel, lines --line, blue --blue / --blue-hi. */
+/* App Store page (/apps/). Site tokens: panels --panel, lines --line, blue --blue / --blue-hi. */
 .aps-main{padding:clamp(28px,5vw,64px) 0 clamp(56px,8vw,110px)}
 .aps-wrap{max-width:var(--max);margin:0 auto;padding-inline:max(16px,env(safe-area-inset-left,0px)) max(16px,env(safe-area-inset-right,0px))}
 .aps-head h1{font-family:var(--f-display);font-size:clamp(36px,5vw,64px);line-height:1.02;font-weight:600;letter-spacing:-.018em;margin-top:16px}
 .aps-lede{margin-top:14px;max-width:62ch;color:var(--muted);font-size:17px}
-
-/* toolbar: layer filter and search */
-.aps-bar{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;margin-top:34px;padding-bottom:18px;border-bottom:1px solid var(--line)}
-.aps-fs{display:flex;flex-wrap:wrap;gap:8px}
-.aps-f{display:inline-flex;align-items:center;gap:8px;height:38px;padding:0 14px;border-radius:999px;border:1px solid var(--line-strong);background:transparent;color:var(--muted);font:500 14px/1 var(--f-body);cursor:pointer;transition:color .2s,border-color .2s,background .2s}
-.aps-f:hover{color:var(--fg);border-color:var(--blue-hi)}
-.aps-f[aria-pressed="true"]{background:var(--blue);border-color:var(--blue);color:#fff}
-.aps-f[aria-pressed="true"] .aps-l{color:#fff;border-color:rgba(255,255,255,.5)}
-.aps-f:focus-visible,.aps-open:focus-visible,.aps-sx:focus-visible,.aps-back:focus-visible,.aps-pn button:focus-visible{outline:2px solid var(--blue-hi);outline-offset:2px}
-.aps-s{display:flex;align-items:center;gap:8px;height:38px;padding:0 14px;border-radius:999px;border:1px solid var(--line-strong);color:var(--dim);min-width:220px}
-.aps-s:focus-within{border-color:var(--blue-hi);color:var(--fg)}
-.aps-s input{flex:1;min-width:0;background:none;border:0;outline:0;color:var(--fg);font:400 14px/1 var(--f-body)}
-.aps-s input::placeholder{color:var(--dim)}
-
-/* layer tag */
-.aps-l{display:inline-flex;align-items:center;height:20px;padding:0 7px;border-radius:6px;border:1px solid var(--line-strong);font:600 11px/1 var(--f-mono);letter-spacing:.06em;color:var(--blue-hi)}
+.aps-k{font:600 11.5px/1 var(--f-mono);letter-spacing:.12em;text-transform:uppercase;color:var(--dim)}
+.aps-n{font:500 12px/1 var(--f-mono);color:var(--dim)}
+.aps-l{display:inline-flex;align-items:center;height:20px;padding:0 7px;border-radius:6px;border:1px solid var(--line-strong);font:600 11px/1 var(--f-mono);letter-spacing:.06em;color:var(--blue-hi);flex:none}
 .aps-role{font:500 11.5px/1.3 var(--f-mono);letter-spacing:.1em;text-transform:uppercase;color:var(--dim)}
+.aps-page button:focus-visible{outline:2px solid var(--blue-hi);outline-offset:2px}
 
-/* stack strip L1 -> L2 -> L3 */
-.aps-stack{display:grid;grid-template-columns:repeat(3,1fr);margin-top:22px;border:1px solid var(--line);border-radius:16px;overflow:hidden}
-.aps-sx{position:relative;display:grid;gap:6px;align-content:start;justify-items:start;padding:16px 18px;background:transparent;border:0;border-left:1px solid var(--line);color:var(--fg);text-align:left;cursor:pointer;font:inherit;transition:background .2s}
-.aps-sx:first-child{border-left:0}
-.aps-sx:hover{background:var(--panel)}
-.aps-sx b{font:600 16px/1.2 var(--f-display)}
-.aps-sx>span:last-child{font-size:13px;color:var(--muted)}
-.aps-sx:not(:last-child)::after{content:"";position:absolute;right:-6px;top:50%;width:10px;height:10px;margin-top:-5px;border-top:1px solid var(--line-strong);border-right:1px solid var(--line-strong);background:var(--bg,#05070D);transform:rotate(45deg);z-index:1}
-.aps-sx.on{background:rgba(44,85,240,.12)}
+/* controls row */
+.aps-ctl{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;margin-top:34px}
+.aps-ctl .cur-tg{margin-top:0}
+.aps-all{height:38px;padding:0 16px;border-radius:999px;border:1px solid var(--line-strong);background:transparent;color:var(--muted);font:500 14px/1 var(--f-body);cursor:pointer;transition:color .2s,border-color .2s,background .2s}
+.aps-all:hover{color:var(--fg);border-color:var(--blue-hi)}
+.aps-all[aria-pressed="true"]{background:var(--blue);border-color:var(--blue);color:#fff}
 
-/* storefront grid */
-.aps-grid{list-style:none;margin:22px 0 0;padding:0;display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
-.aps-card[hidden]{display:none}
-.aps-open{width:100%;height:100%;display:grid;grid-template-columns:auto 1fr;grid-template-rows:1fr auto;gap:16px 16px;padding:20px;border-radius:20px;border:1px solid var(--line);background:var(--panel);color:var(--fg);text-align:left;font:inherit;cursor:pointer;transition:border-color .2s,transform .2s}
-.aps-open:hover{border-color:var(--line-strong);transform:translateY(-2px)}
-.aps-cbody{display:grid;gap:8px;align-content:start}
-.aps-cbody>.aps-l{justify-self:start}
-.aps-cbody b{font:600 21px/1.15 var(--f-display);letter-spacing:-.01em}
-.aps-tl{color:var(--muted);font-size:15px;line-height:1.45}
-.aps-get{grid-column:1/-1;justify-self:start;display:inline-flex;align-items:center;height:34px;padding:0 16px;border-radius:999px;background:rgba(44,85,240,.16);color:#fff;font:600 13.5px/1 var(--f-display);transition:background .2s}
-.aps-open:hover .aps-get{background:var(--blue)}
+/* the matryoshka filter: L1 frame around L2 frame around L3 frame */
+.aps-nest{margin-top:16px}
+.aps-fr{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:10px;padding:10px;border:1px solid var(--line-strong);border-radius:22px;background:var(--panel);transition:border-color .25s,background .25s}
+.aps-fr .aps-fr{border-radius:18px;background:#05070D}
+.aps-fr .aps-fr .aps-fr{border-radius:14px;background:var(--panel)}
+.aps-fr[data-fr="l2"]{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+.aps-fr[data-fr="l3"]{grid-template-columns:1fr}
+.aps-frb{display:grid;gap:8px;align-content:start;justify-items:start;padding:12px 12px 14px;border:0;border-radius:12px;background:transparent;color:var(--fg);text-align:left;font:inherit;cursor:pointer;transition:background .2s}
+.aps-frb:hover{background:rgba(44,85,240,.10)}
+.aps-frb b{font:600 clamp(17px,1.6vw,21px)/1.15 var(--f-display);letter-spacing:-.01em}
+.aps-frm{font-size:13.5px;color:var(--muted)}
+.aps-fr.on{border-color:var(--blue-hi);background:rgba(44,85,240,.12)}
+.aps-fr.on .aps-fr{border-color:rgba(123,151,255,.55);background:rgba(44,85,240,.08)}
+.aps-fr.on>.aps-frb .aps-l{background:var(--blue);border-color:var(--blue);color:#fff}
+
+/* bundles */
+.aps-b{padding:44px 0 8px;border-top:1px solid var(--line);margin-top:40px;scroll-margin-top:80px}
+.aps-b[hidden]{display:none}
+.aps-bh{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(300px,1fr);gap:clamp(20px,4vw,56px);align-items:start}
+.aps-bid{display:grid;grid-template-columns:auto 1fr;gap:22px;align-items:start}
+.aps-meta{display:flex;flex-wrap:wrap;align-items:center;gap:10px}
+.aps-bid h2{font:600 clamp(30px,3.6vw,46px)/1.04 var(--f-display);letter-spacing:-.018em;margin-top:10px}
+.aps-pos{margin-top:12px;max-width:56ch;color:var(--muted);font-size:16.5px}
+.aps-inc{margin-top:14px;color:var(--fg);font-size:15px}
+.aps-inc button{background:none;border:0;padding:0;color:var(--blue-hi);font:inherit;cursor:pointer;text-decoration:underline;text-underline-offset:3px}
+.aps-buy{display:grid;gap:14px;padding:20px;border-radius:20px;border:1px solid var(--line-strong);background:var(--panel)}
+.aps-plans{list-style:none;margin:0;padding:0;display:grid}
+.aps-plans li{display:grid;grid-template-columns:auto 1fr;gap:2px 14px;padding:12px 0;border-top:1px solid var(--line)}
+.aps-plans li:first-child{border-top:0;padding-top:4px}
+.aps-pn{font:600 15px/1.3 var(--f-display);grid-row:1/3;min-width:86px}
+.aps-pp{display:flex;flex-wrap:wrap;align-items:baseline;gap:6px}
+.aps-pp b{font:600 22px/1.1 var(--f-display);letter-spacing:-.01em}
+.aps-pp i{font-style:normal;font-size:13px;color:var(--muted)}
+.aps-pf{grid-column:2;font-size:13px;color:var(--dim);line-height:1.4}
+.aps-buyb{justify-content:center;width:100%}
+
+/* products */
+.aps-gk{display:flex;align-items:center;gap:12px;margin-top:34px}
+.aps-grp+.aps-grp{margin-top:26px}
+.aps-gh{display:flex;align-items:center;gap:10px;font:600 15px/1.2 var(--f-display);margin-bottom:12px}
+.aps-gh .aps-n{margin-left:2px}
+.aps-ps{list-style:none;margin:14px 0 0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.aps-gh+.aps-ps{margin-top:0}
+.aps-p{display:grid;grid-template-columns:auto 1fr;gap:14px;align-items:start;padding:16px;border-radius:16px;border:1px solid var(--line);background:var(--panel)}
+.aps-p b{font:600 16px/1.25 var(--f-display)}
+.aps-p p{margin-top:5px;font-size:14px;line-height:1.45;color:var(--muted)}
+.aps-pt{display:inline-flex;margin-left:8px;padding:2px 7px;border-radius:6px;background:rgba(44,85,240,.2);color:#fff;font:600 10.5px/1.3 var(--f-mono);letter-spacing:.06em;vertical-align:2px}
+.aps-inh{display:none}
+.aps-c-one{display:none}
+.aps-list[data-f]:not([data-f="all"]) .aps-c-one{display:inline}
+.aps-list[data-f]:not([data-f="all"]) .aps-c-all{display:none}
+.aps-list[data-f]:not([data-f="all"]) .aps-inh{display:block}
 
 /* flat icon tiles */
 .aps-ic{display:grid;place-items:center;flex:none;background:#05070D;border:1px solid var(--line-strong);color:#fff}
 .aps-ic svg{width:52%;height:52%}
-.aps-ic-m{width:64px;height:64px;border-radius:16px}
-.aps-ic-l{width:112px;height:112px;border-radius:26px}
-.aps-ic-l2 svg path:last-child,.aps-ic-l1 svg path:first-child,.aps-ic-l3 svg circle{stroke:var(--blue-hi)}
+.aps-ic-s{width:40px;height:40px;border-radius:11px}
+.aps-ic-l{width:88px;height:88px;border-radius:22px}
+.aps-ic-l svg *:first-child{stroke:var(--blue-hi)}
+.aps-foot{margin-top:40px;color:var(--dim);font-size:14px;max-width:70ch}
 
-.aps-empty{margin-top:22px;color:var(--muted)}
-.aps-empty button{background:none;border:0;color:var(--blue-hi);font:inherit;cursor:pointer;text-decoration:underline}
-.aps-foot{margin-top:22px;color:var(--dim);font-size:14px;max-width:70ch}
+/* order dialog */
+.aps-m{position:fixed;inset:0;z-index:300;display:grid;place-items:center;padding:16px}
+.aps-m[hidden]{display:none}
+.aps-mb{position:absolute;inset:0;background:rgba(3,5,10,.72)}
+.aps-dlg{position:relative;width:min(560px,100%);max-height:calc(100vh - 32px);overflow:auto;padding:28px;border-radius:22px;border:1px solid var(--line-strong);background:#0A0E19;box-shadow:0 30px 80px rgba(0,0,0,.6);transition:opacity .2s,transform .2s}
+.aps-m.aps-enter .aps-dlg{opacity:0;transform:translateY(10px)}
+.aps-x{position:absolute;top:16px;right:16px;width:36px;height:36px;display:grid;place-items:center;border-radius:999px;border:1px solid var(--line-strong);background:transparent;color:var(--fg);cursor:pointer}
+.aps-dlg h2{font:600 28px/1.1 var(--f-display);margin:10px 0 18px;padding-right:40px}
+.aps-dlg form{display:grid;gap:14px;margin:0;padding:0;border:0;border-radius:0;background:none;box-shadow:none;backdrop-filter:none;max-width:none;min-width:0;grid-template-columns:minmax(0,1fr)}
+.aps-dlg .aps-fs{border:0;min-width:0;margin:0;padding:0;display:grid;gap:8px}
+.aps-dlg .aps-fs[hidden]{display:none}
+.aps-fs legend{font:600 11.5px/1 var(--f-mono);letter-spacing:.12em;text-transform:uppercase;color:var(--dim);margin-bottom:8px}
+.aps-opt{position:relative;display:block;cursor:pointer}
+.aps-opt input{position:absolute;opacity:0}
+.aps-opt>span{display:grid;grid-template-columns:auto 1fr;gap:2px 12px;align-items:baseline;padding:12px 14px;border-radius:14px;border:1px solid var(--line-strong);transition:border-color .2s,background .2s}
+.aps-opt>span>b:first-child{grid-row:1/3;font:600 15px/1.3 var(--f-display);min-width:80px}
+.aps-opt>span>b:nth-of-type(2){font:600 18px/1.2 var(--f-display)}
+.aps-opt i{font-style:normal;font-size:12.5px;color:var(--muted)}
+.aps-opt small{grid-column:2;font-size:12.5px;color:var(--dim)}
+.aps-opt input:checked+span{border-color:var(--blue-hi);background:rgba(44,85,240,.14)}
+.aps-opt input:focus-visible+span{outline:2px solid var(--blue-hi);outline-offset:2px}
+.aps-two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px}
+.aps-dlg label{min-width:0}
+.aps-dlg input:not([type="radio"]):not(.aps-hp){width:100%;min-width:0;box-sizing:border-box}
+.aps-dlg label{display:grid;gap:6px;font-size:13.5px;color:var(--muted)}
+.aps-dlg input:not([type="radio"]):not(.aps-hp){height:42px;padding:0 12px;border-radius:12px;border:1px solid var(--line-strong);background:#05070D;color:var(--fg);font:400 15px/1 var(--f-body)}
+.aps-dlg input:focus{outline:none;border-color:var(--blue-hi)}
+.aps-o{color:var(--dim)}
+.aps-hp{position:absolute;left:-9999px}
+.aps-dlg button[type="submit"]{justify-content:center}
+.aps-note{min-height:1.2em;font-size:14px;color:#E5A0A0}
+.aps-note.ok{color:#9FE0B5}
+.aps-fine{font-size:12.5px;color:var(--dim)}
+.aps-fine a{color:var(--muted)}
+body.aps-lock{overflow:hidden}
 
-/* detail view: store and detail swap in place */
-.aps-store,.aps-d{transition:opacity .22s ease,transform .22s ease}
-.aps-page.aps-in .aps-store{display:none}
-.aps-d.aps-enter{opacity:0;transform:translateY(10px)}
-.aps-store.aps-enter{opacity:0;transform:translateY(-6px)}
-.aps-d[hidden]{display:none}
-.aps-dtop{display:flex;align-items:center;justify-content:space-between;gap:12px;padding-bottom:16px;border-bottom:1px solid var(--line)}
-.aps-back,.aps-pn button{display:inline-flex;align-items:center;gap:8px;height:38px;padding:0 14px;border-radius:999px;border:1px solid var(--line-strong);background:transparent;color:var(--fg);font:500 14px/1 var(--f-body);cursor:pointer;transition:border-color .2s,background .2s}
-.aps-back:hover,.aps-pn button:hover{border-color:var(--blue-hi);background:var(--panel)}
-.aps-pn{display:flex;gap:8px}
-.aps-pn span{font:600 12px/1 var(--f-mono);color:var(--blue-hi)}
-.aps-dh{display:grid;grid-template-columns:auto 1fr;gap:28px;align-items:start;padding:34px 0 30px}
-.aps-dmeta{display:flex;flex-wrap:wrap;align-items:center;gap:10px}
-.aps-dh h2{font:600 clamp(34px,4.4vw,56px)/1.02 var(--f-display);letter-spacing:-.018em;margin-top:12px}
-.aps-pos{margin-top:12px;max-width:64ch;color:var(--muted);font-size:17px}
-.aps-cta{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}
-.aps-blks{display:grid;grid-template-columns:repeat(2,1fr);gap:0;border-top:1px solid var(--line)}
-.aps-blk{padding:24px 24px 26px 0;border-bottom:1px solid var(--line)}
-.aps-blk:nth-child(even){padding-left:24px;padding-right:0;border-left:1px solid var(--line)}
-.aps-blk h3{font:600 12px/1 var(--f-mono);letter-spacing:.12em;text-transform:uppercase;color:var(--blue-hi)}
-.aps-blk ul{list-style:none;margin:14px 0 0;padding:0;display:grid;gap:10px}
-.aps-blk li{position:relative;padding-left:18px;color:var(--fg);font-size:15.5px;line-height:1.45}
-.aps-blk li::before{content:"";position:absolute;left:0;top:.62em;width:8px;height:1px;background:var(--blue-hi)}
-.aps-mods{display:grid;gap:12px;padding-top:24px}
-.aps-k{font:600 12px/1 var(--f-mono);letter-spacing:.12em;text-transform:uppercase;color:var(--dim)}
-.aps-mods div{display:flex;flex-wrap:wrap;gap:8px}
-.aps-mods a{display:inline-flex;align-items:center;height:34px;padding:0 14px;border-radius:999px;border:1px solid var(--line-strong);color:var(--muted);text-decoration:none;font-size:14px}
-.aps-mods a:hover{color:var(--fg);border-color:var(--blue-hi)}
-
-@media (max-width:900px){
-  .aps-grid{grid-template-columns:1fr 1fr}
+@media (max-width:980px){
+  .aps-bh{grid-template-columns:1fr}
+  .aps-ps{grid-template-columns:repeat(2,minmax(0,1fr))}
 }
 @media (max-width:680px){
-  .aps-grid,.aps-stack{grid-template-columns:1fr}
-  .aps-sx{border-left:0;border-top:1px solid var(--line)}
-  .aps-sx:first-child{border-top:0}
-  .aps-sx:not(:last-child)::after{right:auto;left:24px;top:auto;bottom:-6px;margin-top:0;transform:rotate(135deg)}
-  .aps-s{min-width:0;width:100%}
-  .aps-dh{grid-template-columns:1fr;gap:18px}
-  .aps-ic-l{width:80px;height:80px;border-radius:20px}
-  .aps-blks{grid-template-columns:1fr}
-  .aps-blk,.aps-blk:nth-child(even){padding:22px 0;border-left:0}
-  .aps-pn span{display:none}
+  .aps-fr,.aps-fr[data-fr="l2"]{grid-template-columns:1fr;gap:6px;padding:8px}
+  .aps-frb{padding:10px}
+  .aps-bid{grid-template-columns:1fr;gap:16px}
+  .aps-ic-l{width:68px;height:68px;border-radius:18px}
+  .aps-ps{grid-template-columns:1fr}
+  .aps-two{grid-template-columns:1fr}
+  .aps-dlg{padding:22px}
 }
-@media (prefers-reduced-motion:reduce){.aps-store,.aps-d,.aps-open{transition:none}}
+@media (prefers-reduced-motion:reduce){.aps-dlg,.aps-fr{transition:none}}
 
+</style>
+<style id="cur-css">
+.cur-tg{display:inline-flex;gap:4px;padding:4px;margin-top:26px;border-radius:999px;border:1px solid var(--line-strong);background:var(--panel)}
+.cur-tg button{font:600 13px/1 var(--f-display);color:var(--muted);background:none;border:0;border-radius:999px;padding:9px 14px;cursor:pointer}
+.cur-tg button[aria-pressed="true"]{background:var(--blue);color:#fff}
+.cur-tg+.wo-plans{margin-top:18px}
+.cur-tg+.wo-tw{margin-top:14px}
+.wo-plans .pp b .px,.px{font:inherit;color:inherit;letter-spacing:inherit}
 </style>
 <style id="lsw-css">
 /* LSW-CSS */
@@ -236,85 +272,107 @@
 </header>
 <main class="sub aps-main">
 <section class="aps-wrap">
-  <div class="aps-store" id="aps-store">
-    <div class="aps-head">
-      <div class="crumb"><a href="/pt-br/">Wise Data</a><i>/</i><span>App Store</span></div>
-      <h1>WiseAlpha App Store</h1>
-      <p class="aps-lede">Three layers, one encrypted stack. Storage at the base, the AI office on top of it, the messenger that connects people and agents.</p>
-    </div>
-    <div class="aps-bar" role="toolbar" aria-label="Filter apps">
-      <div class="aps-fs"><button type="button" class="aps-f" data-filter="all" aria-pressed="true">All</button><button type="button" class="aps-f" data-filter="l1" aria-pressed="false"><span class="aps-l">L1</span>Ghostdrive</button><button type="button" class="aps-f" data-filter="l2" aria-pressed="false"><span class="aps-l">L2</span>Wise Office</button><button type="button" class="aps-f" data-filter="l3" aria-pressed="false"><span class="aps-l">L3</span>OnWise</button></div>
-      <label class="aps-s"><span class="sr">Search apps</span><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4 4"/></svg><input type="search" id="aps-q" placeholder="Search apps" autocomplete="off"></label>
-    </div>
-    <div class="aps-stack" aria-label="How the layers stack"><button type="button" class="aps-sx" data-filter="l1"><span class="aps-l">L1</span><b>Ghostdrive Enterprise</b><span>Infrastructure and storage</span></button><button type="button" class="aps-sx" data-filter="l2"><span class="aps-l">L2</span><b>Wise Office</b><span>Workspace and autonomous agents</span></button><button type="button" class="aps-sx" data-filter="l3"><span class="aps-l">L3</span><b>OnWise</b><span>Agentic messenger and orchestration</span></button></div>
-    <ul class="aps-grid" id="aps-grid"><li class="aps-card" data-app="ghostdrive" data-layer="l1" data-q="ghostdrive enterprise l1 infrastructure and storage encrypted company memory on your own machines. storage drive encryption nodes sovereign data room memory"><button type="button" class="aps-open" data-open="ghostdrive" aria-label="Open Ghostdrive Enterprise"><span class="aps-ic aps-ic-m" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 7.5c0-1.7 3.1-3 7-3s7 1.3 7 3-3.1 3-7 3-7-1.3-7-3z"/><path d="M5 7.5v4.5c0 1.7 3.1 3 7 3s7-1.3 7-3V7.5"/><path d="M5 12v4.5c0 1.7 3.1 3 7 3s7-1.3 7-3V12"/></svg></span><span class="aps-cbody"><span class="aps-l">L1</span><span class="aps-role">Infrastructure and storage</span><b>Ghostdrive Enterprise</b><span class="aps-tl">Encrypted company memory on your own machines.</span></span><span class="aps-get">Detalhes</span></button></li><li class="aps-card" data-app="office" data-layer="l2" data-q="wise office l2 workspace and autonomous agents the private ai office. agents work, a person approves. agents workspace docs sign meet vault family office finance legal"><button type="button" class="aps-open" data-open="office" aria-label="Open Wise Office"><span class="aps-ic aps-ic-m" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4" width="7" height="7" rx="1.6"/><rect x="13" y="4" width="7" height="7" rx="1.6"/><rect x="4" y="13" width="7" height="7" rx="1.6"/><path d="M16.5 13.5v6M13.5 16.5h6"/></svg></span><span class="aps-cbody"><span class="aps-l">L2</span><span class="aps-role">Workspace and autonomous agents</span><b>Wise Office</b><span class="aps-tl">The private AI office. Agents work, a person approves.</span></span><span class="aps-get">Detalhes</span></button></li><li class="aps-card" data-app="onwise" data-layer="l3" data-q="onwise l3 agentic messenger and orchestration chat, voice and video with people and their agents. messenger chat calls video rooms deal room partners tasks"><button type="button" class="aps-open" data-open="onwise" aria-label="Open OnWise"><span class="aps-ic aps-ic-m" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4.5 6.5a2 2 0 0 1 2-2h11a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H11l-4.5 3.5v-3.5h0a2 2 0 0 1-2-2z"/><circle cx="9" cy="10.5" r="1"/><circle cx="12" cy="10.5" r="1"/><circle cx="15" cy="10.5" r="1"/></svg></span><span class="aps-cbody"><span class="aps-l">L3</span><span class="aps-role">Agentic messenger and orchestration</span><b>OnWise</b><span class="aps-tl">Chat, voice and video with people and their agents.</span></span><span class="aps-get">Detalhes</span></button></li></ul>
-    <p class="aps-empty" id="aps-empty" hidden>No apps match. <button type="button" data-filter="all">Show all</button></p>
-    <p class="aps-foot">Each layer works on its own and gets stronger with the one below it. Keys stay with your company at every layer.</p>
+  <div class="aps-head">
+    <div class="crumb"><a href="/pt-br/">Wise Data</a><i>/</i><span>App Store</span></div>
+    <h1>WiseAlpha App Store</h1>
+    <p class="aps-lede">One stack, three bundles that nest like a matryoshka. Each bundle holds every product of the one inside it. Pick the size that fits, buy it once.</p>
   </div>
-  <div class="aps-dv" id="aps-dv">
-<article class="aps-d" id="app-ghostdrive" data-app="ghostdrive" hidden aria-labelledby="apsh-ghostdrive">
-  <div class="aps-dtop">
-    <button type="button" class="aps-back" data-back>&larr; Back to Store</button>
-    <nav class="aps-pn" aria-label="Other apps">
-      <button type="button" data-open="onwise" aria-label="Previous: OnWise">&larr; <span>L3</span></button>
-      <button type="button" data-open="office" aria-label="Next: Wise Office"><span>L2</span> &rarr;</button>
-    </nav>
+  <div class="aps-ctl">
+    <button type="button" class="aps-all" data-filter="all" aria-pressed="true">All bundles</button>
+    <div class="cur-tg" role="group" aria-label="Moeda"><button type="button" data-cur="sgd" aria-pressed="true">S$ SGD</button><button type="button" data-cur="usd" aria-pressed="false">US$ USD</button></div>
   </div>
-  <header class="aps-dh">
-    <span class="aps-ic aps-ic-l" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 7.5c0-1.7 3.1-3 7-3s7 1.3 7 3-3.1 3-7 3-7-1.3-7-3z"/><path d="M5 7.5v4.5c0 1.7 3.1 3 7 3s7-1.3 7-3V7.5"/><path d="M5 12v4.5c0 1.7 3.1 3 7 3s7-1.3 7-3V12"/></svg></span>
-    <div>
-      <div class="aps-dmeta"><span class="aps-l">L1</span><span class="aps-role">Infrastructure and storage</span></div>
-      <h2 id="apsh-ghostdrive">Ghostdrive Enterprise</h2>
-      <p class="aps-pos">The foundation of the stack. Files are sealed on the device, kept on your company&#x27;s nodes and read only by people and AI you authorise.</p>
-      <div class="aps-cta"><a class="btn btn-primary" href="/pt-br/ghostdrive/#gd-pilot">Agendar um piloto</a><a class="btn btn-ghost" href="/pt-br/ghostdrive/">Open product page</a></div>
+  <div class="aps-nest" role="group" aria-label="Bundles, nested"><div class="aps-fr" data-fr="l1"><button type="button" class="aps-frb" data-filter="l1" aria-pressed="false"><span class="aps-l">L1</span><b>Ghostdrive Enterprise</b><span class="aps-frm">23 products, from <span><span class="px" data-sgd="S$13,365" data-usd="US$9,900">S$13,365</span></span></span></button><div class="aps-fr" data-fr="l2"><button type="button" class="aps-frb" data-filter="l2" aria-pressed="false"><span class="aps-l">L2</span><b>Wise Office</b><span class="aps-frm">15 products, from <span><span class="px" data-sgd="S$1,337" data-usd="US$990">S$1,337</span></span></span></button><div class="aps-fr" data-fr="l3"><button type="button" class="aps-frb" data-filter="l3" aria-pressed="false"><span class="aps-l">L3</span><b>OnWise</b><span class="aps-frm">6 products, from <span><span class="px" data-sgd="S$0" data-usd="US$0">S$0</span></span></span></button></div></div></div></div>
+  <div class="aps-list" id="aps-list">
+<section class="aps-b" data-b="l1" aria-labelledby="apsh-l1">
+  <div class="aps-bh">
+    <div class="aps-bid">
+      <span class="aps-ic aps-ic-l" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 7.5c0-1.7 3.1-3 7-3s7 1.3 7 3-3.1 3-7 3-7-1.3-7-3z"/><path d="M5 7.5v4.5c0 1.7 3.1 3 7 3s7-1.3 7-3V7.5"/><path d="M5 12v4.5c0 1.7 3.1 3 7 3s7-1.3 7-3V12"/></svg></span>
+      <div>
+        <div class="aps-meta"><span class="aps-l">L1</span><span class="aps-role">Infrastructure and storage</span></div>
+        <h2 id="apsh-l1">Ghostdrive Enterprise</h2>
+        <p class="aps-pos">The whole stack on your own infrastructure. Your nodes, your models, your keys, with Wise Office and OnWise inside.</p>
+        <p class="aps-inc">Includes everything in Wise Office and OnWise. <button type="button" data-filter="l1">See all 23 products</button></p>
+      </div>
     </div>
-  </header>
-  <div class="aps-blks"><section class="aps-blk"><h3>O que faz</h3><ul><li>Seals every file on the laptop or phone before it moves</li><li>Splits files into blocks, each checked against its fingerprint on read</li><li>Keeps blocks on your devices and company nodes, not a vendor-run cloud</li><li>Gives a Data Room your AI can search without the content leaving the company</li></ul></section><section class="aps-blk"><h3>Role in the stack</h3><ul><li>L1: the layer every other app reads from and writes to</li><li>Wise Office (L2) works from its Data Room</li><li>OnWise (L3) agents get authorised access to the same knowledge</li><li>Tamper-evident records on a permissioned ledger that stores hashes only</li></ul></section><section class="aps-blk"><h3>Who it is for</h3><ul><li>Companies that cannot afford a leak</li><li>Regulated teams that must keep data in-country</li><li>Government and banks, as an isolated Sovereign deployment</li></ul></section><section class="aps-blk"><h3>Technical principles</h3><ul><li>AES-256-GCM with a separate key per file; HKDF-SHA256</li><li>Blocks of 256 KiB or less, addressed by SHA-256</li><li>Post-quantum key exchange for sharing: X25519 with ML-KEM-768</li><li>Keys from a passkey or 24 recovery words; they stay with you</li></ul></section></div>
+    <div class="aps-buy">
+      <span class="aps-k">Bundle price</span>
+      <ul class="aps-plans"><li><span class="aps-pn">Enterprise</span><span class="aps-pp"><b><span class="px" data-sgd="S$13,365" data-usd="US$9,900">S$13,365</span></b><i>por mês, cobrado anualmente</i></span><span class="aps-pf">Up to 500 people. Your company&#x27;s own nodes and models</span></li><li><span class="aps-pn">Sovereign</span><span class="aps-pp"><b><span class="px" data-sgd="S$54,000" data-usd="US$40,000">S$54,000</span></b><i>por mês ou mais, conforme pedido</i></span><span class="aps-pf">Isolated deployment for banks, government and large groups</span></li></ul>
+      <button type="button" class="btn btn-primary aps-buyb" data-buy="l1">Buy Ghostdrive Enterprise</button>
+    </div>
+  </div>
+  <div class="aps-gk"><span class="aps-k">In this bundle</span><span class="aps-n"><span class="aps-c-all">8 own products, 23 in total with what is inside</span><span class="aps-c-one">23 products</span></span></div>
+  <div class="aps-grp" data-from="l1"><ul class="aps-ps"><li class="aps-p"><span class="aps-ic aps-ic-s" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4" width="16" height="6" rx="1.5"/><rect x="4" y="14" width="16" height="6" rx="1.5"/><path d="M8 7h.01M8 17h.01M12 10v4"/></svg></span><div><b>Company node</b><p>Your files live on nodes in your office or data centre, not in a vendor cloud.</p></div></li><li class="aps-p"><span class="aps-ic aps-ic-s" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8l8-4 8 4v8l-8 4-8-4z"/><path d="M12 12v8M4 8l8 4 8-4"/></svg></span><div><b>Data Room</b><p>The encrypted company knowledge your AI works from.</p></div></li><li class="aps-p"><span class="aps-ic aps-ic-s" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="6"/><path d="M20 20l-4.2-4.2M8.5 11h5"/></svg></span><div><b>Memory search</b><p>Search vaults and notes without the content leaving the company.</p></div></li><li class="aps-p"><span class="aps-ic aps-ic-s" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="6" width="12" height="12" rx="2"/><rect x="9.5" y="9.5" width="5" height="5" rx="1"/><path d="M9 3v3M15 3v3M9 18v3M15 18v3M3 9h3M3 15h3M18 9h3M18 15h3"/></svg></span><div><b>Computação privada</b><p>NVIDIA hardware running private models on your premises.</p></div></li><li class="aps-p"><span class="aps-ic aps-ic-s" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3.5h9l3 3V20.5H6z"/><path d="M9 10h6M9 13.5h6M9 17h4"/></svg></span><div><b>Notas</b><p>Encrypted notes, synced across your devices.</p></div></li><li class="aps-p"><span class="aps-ic aps-ic-s" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4.5" width="18" height="12" rx="2"/><path d="M9 20.5h6M12 16.5v4"/></svg></span><div><b>Desktop app</b><p>Ghostdrive on macOS, with device sync to web and phone.</p></div></li><li class="aps-p"><span class="aps-ic aps-ic-s" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="9" width="5" height="6" rx="1"/><rect x="9.5" y="9" width="5" height="6" rx="1"/><rect x="15.5" y="9" width="5" height="6" rx="1"/><path d="M8.5 12h1M14.5 12h1"/></svg></span><div><b>Ledger records</b><p>Tamper-evident records on a permissioned ledger that keeps hashes only.</p></div></li><li class="aps-p"><span class="aps-ic aps-ic-s" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l7 4v5c0 4.4-3 7.6-7 9-4-1.4-7-4.6-7-9V7z"/><path d="M9 12l2 2 4-4"/></svg></span><div><b>Implantação gerenciada</b><p>Installation, onboarding, compliance mapping and a support team in Singapore.</p></div></li></ul></div>
+  <div class="aps-grp aps-inh" data-from="l2"><h3 class="aps-gh"><span class="aps-l">L2</span>From Wise Office<span class="aps-n">9</span></h3><ul class="aps-ps"><li class="aps-p"><span class="aps-ic aps-ic-s" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="3.2"/><path d="M5.5 20c.8-3.6 3.4-5.5 6.5-5.5s5.7 1.9 6.5 5.5"/><path d="M18 4.5l1.5 1.5L22 3.5"/></svg></span><div><b>Wise Agents</b><p>Agentes fazem o trabalho rotineiro. Você aprova o que importa.</p></div></li><li class="aps-p"><span class="aps-ic aps-ic-s" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4.5" width="18" height="15" rx="2.5"/><path d="M7 10l3 2.5L7 15M12.5 15H17"/></svg></span><div><b>Wise Terminal</b><p>Uma linha privada para o escritório inteiro: pergunte, comande, delegue.</p></div></li><li class="aps-p"><span class="aps-ic aps-ic-s" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 7.5a2 2 0 0 1 2-2h4l2 2h7a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2h-13a2 2 0 0 1-2-2z"/><rect x="9.5" y="12" width="5" height="4" rx="1"/><path d="M10.5 12v-1a1.5 1.5 0 0 1 3 0v1"/></svg></span><div><b>Wise Drive</b><p>Arquivos da empresa, criptografados antes de saírem do dispositivo.</p></div></li><li class="aps-p"><span class="aps-ic aps-ic-s" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M7 3h7l4 4v14H7z"/><path d="M14 3v4h4M10 12h5M10 15h5M10 18h3"/></svg></span><div><b>Wise Docs</b><p>Word, Excel e PDF, editados sem sair do cofre.</p></div></li><li class="aps-p"><span class="aps-ic aps-ic-s" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 17c2.5 0 3.5-6 5.5-6S11 16 13 16s2.2-3 3.5-3 1.5 2 3.5 2"/><path d="M4 21h16"/></svg></span><div><b>Wise Sign</b><p>Assinaturas eletrônicas com um registro que ninguém altera às escondidas.</p></div></li><li class="aps-p"><span class="aps-ic aps-ic-s" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="6" width="13" height="12" rx="2.5"/><path d="M16 10.5l5-3v9l-5-3"/></svg></span><div><b>Wise Meet</b><p>Videochamadas para até 12 pessoas, criptografadas no navegador.</p></div></li><li class="aps-p"><span class="aps-ic aps-ic-s" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="8" cy="15" r="4"/><path d="M11 12l8-8M16 7l2.5 2.5M14 9l2 2"/></svg></span><div><b>Wise Vault</b><p>Senhas e segredos, cada um lacrado com a própria chave.</p></div></li><li class="aps-p"><span class="aps-ic aps-ic-s" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><path d="M12 12l6-5"/></svg></span><div><b>Wise Radar</b><p>Senhas vazadas, novos dispositivos e links abertos, detectados primeiro.</p></div></li><li class="aps-p"><span class="aps-ic aps-ic-s" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l7.8 4.5v9L12 21l-7.8-4.5v-9z"/><path d="M12 12l7.8-4.5M12 12v9M12 12L4.2 7.5"/></svg></span><div><b>Wise City</b><p>Build your agents&#x27; skills, block by block, and share them with your team.</p></div></li></ul></div><div class="aps-grp aps-inh" data-from="l3"><h3 class="aps-gh"><span class="aps-l">L3</span>From OnWise<span class="aps-n">6</span></h3><ul class="aps-ps"><li class="aps-p"><span class="aps-ic aps-ic-s" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4.5 6.5a2 2 0 0 1 2-2h11a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H11l-4.5 3.5v-3.5a2 2 0 0 1-2-2z"/></svg></span><div><b>Salas</b><p>Private rooms with colleagues, partners and agents.</p></div></li><li class="aps-p"><span class="aps-ic aps-ic-s" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M6.5 4h3l1.5 4-2 1.5a10 10 0 0 0 5.5 5.5L16 13l4 1.5v3a2 2 0 0 1-2.2 2A15.5 15.5 0 0 1 4.5 6.2 2 2 0 0 1 6.5 4z"/></svg></span><div><b>Chamadas</b><p>Voice and video, one to one or in a group, with live translation.</p></div></li><li class="aps-p"><span class="aps-ic aps-ic-s" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4.5 6.5a2 2 0 0 1 2-2h11a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H11l-4.5 3.5v-3.5a2 2 0 0 1-2-2z"/><circle cx="12" cy="9.5" r="1.8"/><path d="M9 14c.6-1.3 1.7-2 3-2s2.4.7 3 2"/></svg></span><div><b>Agents in the chat</b><p>Bring agents into the conversation. They answer, take notes and follow up.</p></div></li><li class="aps-p"><span class="aps-ic aps-ic-s" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h12M12 7l5 5-5 5"/><path d="M20 5v14"/></svg></span><div><b>Delegar</b><p>Hand over research and documents straight from the conversation.</p></div></li><li class="aps-p"><span class="aps-ic aps-ic-s" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="3.5"/><path d="M5 20c1-3.8 3.7-5.5 7-5.5s6 1.7 7 5.5"/></svg></span><div><b>Wise Person</b><p>Your own agents for life admin, kept apart from work.</p></div></li><li class="aps-p"><span class="aps-ic aps-ic-s" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9l1.5-4.5h13L20 9"/><path d="M4 9h16v2a2.7 2.7 0 0 1-5.3 0 2.7 2.7 0 0 1-5.4 0A2.7 2.7 0 0 1 4 11z"/><path d="M5.5 13v6.5h13V13"/></svg></span><div><b>Market</b><span class="aps-pt">Pro</span><p>See offers, answer them and start a deal with other companies.</p></div></li></ul></div>
+</section>
+<section class="aps-b" data-b="l2" aria-labelledby="apsh-l2">
+  <div class="aps-bh">
+    <div class="aps-bid">
+      <span class="aps-ic aps-ic-l" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4" width="7" height="7" rx="1.6"/><rect x="13" y="4" width="7" height="7" rx="1.6"/><rect x="4" y="13" width="7" height="7" rx="1.6"/><path d="M16.5 13.5v6M13.5 16.5h6"/></svg></span>
+      <div>
+        <div class="aps-meta"><span class="aps-l">L2</span><span class="aps-role">Workspace and autonomous agents</span></div>
+        <h2 id="apsh-l2">Wise Office</h2>
+        <p class="aps-pos">The private AI office. Agents do the routine work on your encrypted files, and a person approves what matters. OnWise comes with it.</p>
+        <p class="aps-inc">Includes everything in OnWise. <button type="button" data-filter="l2">See all 15 products</button></p>
+      </div>
+    </div>
+    <div class="aps-buy">
+      <span class="aps-k">Bundle price</span>
+      <ul class="aps-plans"><li><span class="aps-pn">Equipe</span><span class="aps-pp"><b><span class="px" data-sgd="S$1,337" data-usd="US$990">S$1,337</span></b><i>por mês, cobrado anualmente</i></span><span class="aps-pf">Up to 25 people. Small firms and family offices</span></li><li><span class="aps-pn">Empresa</span><span class="aps-pp"><b><span class="px" data-sgd="S$3,915" data-usd="US$2,900">S$3,915</span></b><i>por mês, cobrado anualmente</i></span><span class="aps-pf">Up to 100 people. Law firms, clinics, growing companies</span></li></ul>
+      <button type="button" class="btn btn-primary aps-buyb" data-buy="l2">Buy Wise Office</button>
+    </div>
+  </div>
+  <div class="aps-gk"><span class="aps-k">In this bundle</span><span class="aps-n"><span class="aps-c-all">9 own products, 15 in total with what is inside</span><span class="aps-c-one">15 products</span></span></div>
+  <div class="aps-grp" data-from="l2"><ul class="aps-ps"><li class="aps-p"><span class="aps-ic aps-ic-s" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="3.2"/><path d="M5.5 20c.8-3.6 3.4-5.5 6.5-5.5s5.7 1.9 6.5 5.5"/><path d="M18 4.5l1.5 1.5L22 3.5"/></svg></span><div><b>Wise Agents</b><p>Agentes fazem o trabalho rotineiro. Você aprova o que importa.</p></div></li><li class="aps-p"><span class="aps-ic aps-ic-s" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4.5" width="18" height="15" rx="2.5"/><path d="M7 10l3 2.5L7 15M12.5 15H17"/></svg></span><div><b>Wise Terminal</b><p>Uma linha privada para o escritório inteiro: pergunte, comande, delegue.</p></div></li><li class="aps-p"><span class="aps-ic aps-ic-s" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 7.5a2 2 0 0 1 2-2h4l2 2h7a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2h-13a2 2 0 0 1-2-2z"/><rect x="9.5" y="12" width="5" height="4" rx="1"/><path d="M10.5 12v-1a1.5 1.5 0 0 1 3 0v1"/></svg></span><div><b>Wise Drive</b><p>Arquivos da empresa, criptografados antes de saírem do dispositivo.</p></div></li><li class="aps-p"><span class="aps-ic aps-ic-s" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M7 3h7l4 4v14H7z"/><path d="M14 3v4h4M10 12h5M10 15h5M10 18h3"/></svg></span><div><b>Wise Docs</b><p>Word, Excel e PDF, editados sem sair do cofre.</p></div></li><li class="aps-p"><span class="aps-ic aps-ic-s" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 17c2.5 0 3.5-6 5.5-6S11 16 13 16s2.2-3 3.5-3 1.5 2 3.5 2"/><path d="M4 21h16"/></svg></span><div><b>Wise Sign</b><p>Assinaturas eletrônicas com um registro que ninguém altera às escondidas.</p></div></li><li class="aps-p"><span class="aps-ic aps-ic-s" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="6" width="13" height="12" rx="2.5"/><path d="M16 10.5l5-3v9l-5-3"/></svg></span><div><b>Wise Meet</b><p>Videochamadas para até 12 pessoas, criptografadas no navegador.</p></div></li><li class="aps-p"><span class="aps-ic aps-ic-s" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="8" cy="15" r="4"/><path d="M11 12l8-8M16 7l2.5 2.5M14 9l2 2"/></svg></span><div><b>Wise Vault</b><p>Senhas e segredos, cada um lacrado com a própria chave.</p></div></li><li class="aps-p"><span class="aps-ic aps-ic-s" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><path d="M12 12l6-5"/></svg></span><div><b>Wise Radar</b><p>Senhas vazadas, novos dispositivos e links abertos, detectados primeiro.</p></div></li><li class="aps-p"><span class="aps-ic aps-ic-s" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l7.8 4.5v9L12 21l-7.8-4.5v-9z"/><path d="M12 12l7.8-4.5M12 12v9M12 12L4.2 7.5"/></svg></span><div><b>Wise City</b><p>Build your agents&#x27; skills, block by block, and share them with your team.</p></div></li></ul></div>
+  <div class="aps-grp aps-inh" data-from="l3"><h3 class="aps-gh"><span class="aps-l">L3</span>From OnWise<span class="aps-n">6</span></h3><ul class="aps-ps"><li class="aps-p"><span class="aps-ic aps-ic-s" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4.5 6.5a2 2 0 0 1 2-2h11a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H11l-4.5 3.5v-3.5a2 2 0 0 1-2-2z"/></svg></span><div><b>Salas</b><p>Private rooms with colleagues, partners and agents.</p></div></li><li class="aps-p"><span class="aps-ic aps-ic-s" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M6.5 4h3l1.5 4-2 1.5a10 10 0 0 0 5.5 5.5L16 13l4 1.5v3a2 2 0 0 1-2.2 2A15.5 15.5 0 0 1 4.5 6.2 2 2 0 0 1 6.5 4z"/></svg></span><div><b>Chamadas</b><p>Voice and video, one to one or in a group, with live translation.</p></div></li><li class="aps-p"><span class="aps-ic aps-ic-s" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4.5 6.5a2 2 0 0 1 2-2h11a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H11l-4.5 3.5v-3.5a2 2 0 0 1-2-2z"/><circle cx="12" cy="9.5" r="1.8"/><path d="M9 14c.6-1.3 1.7-2 3-2s2.4.7 3 2"/></svg></span><div><b>Agents in the chat</b><p>Bring agents into the conversation. They answer, take notes and follow up.</p></div></li><li class="aps-p"><span class="aps-ic aps-ic-s" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h12M12 7l5 5-5 5"/><path d="M20 5v14"/></svg></span><div><b>Delegar</b><p>Hand over research and documents straight from the conversation.</p></div></li><li class="aps-p"><span class="aps-ic aps-ic-s" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="3.5"/><path d="M5 20c1-3.8 3.7-5.5 7-5.5s6 1.7 7 5.5"/></svg></span><div><b>Wise Person</b><p>Your own agents for life admin, kept apart from work.</p></div></li><li class="aps-p"><span class="aps-ic aps-ic-s" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9l1.5-4.5h13L20 9"/><path d="M4 9h16v2a2.7 2.7 0 0 1-5.3 0 2.7 2.7 0 0 1-5.4 0A2.7 2.7 0 0 1 4 11z"/><path d="M5.5 13v6.5h13V13"/></svg></span><div><b>Market</b><span class="aps-pt">Pro</span><p>See offers, answer them and start a deal with other companies.</p></div></li></ul></div>
+</section>
+<section class="aps-b" data-b="l3" aria-labelledby="apsh-l3">
+  <div class="aps-bh">
+    <div class="aps-bid">
+      <span class="aps-ic aps-ic-l" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4.5 6.5a2 2 0 0 1 2-2h11a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H11l-4.5 3.5v-3.5h0a2 2 0 0 1-2-2z"/><circle cx="9" cy="10.5" r="1"/><circle cx="12" cy="10.5" r="1"/><circle cx="15" cy="10.5" r="1"/></svg></span>
+      <div>
+        <div class="aps-meta"><span class="aps-l">L3</span><span class="aps-role">Agentic messenger</span></div>
+        <h2 id="apsh-l3">OnWise</h2>
+        <p class="aps-pos">Chat, voice and video with people and their agents. It opens to Wise Office users, free, with Pro for the network.</p>
+        <p class="aps-inc">The smallest bundle. It comes free inside every Wise Office plan.</p>
+      </div>
+    </div>
+    <div class="aps-buy">
+      <span class="aps-k">Bundle price</span>
+      <ul class="aps-plans"><li><span class="aps-pn">Free</span><span class="aps-pp"><b><span class="px" data-sgd="S$0" data-usd="US$0">S$0</span></b><i>with your company&#x27;s Wise Office</i></span><span class="aps-pf">Rooms, calls, personal agents and a calendar they plan around</span></li><li><span class="aps-pn">Pro</span><span class="aps-pp"><b data-nocur>US$9.99</b><i>por mês, cobrado pela Apple</i></span><span class="aps-pf">Everything in Free, plus Market and the network</span></li></ul>
+      <button type="button" class="btn btn-primary aps-buyb" data-waitlist="onwise">Get OnWise</button>
+    </div>
+  </div>
+  <div class="aps-gk"><span class="aps-k">In this bundle</span><span class="aps-n">6 products</span></div>
+  <div class="aps-grp" data-from="l3"><ul class="aps-ps"><li class="aps-p"><span class="aps-ic aps-ic-s" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4.5 6.5a2 2 0 0 1 2-2h11a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H11l-4.5 3.5v-3.5a2 2 0 0 1-2-2z"/></svg></span><div><b>Salas</b><p>Private rooms with colleagues, partners and agents.</p></div></li><li class="aps-p"><span class="aps-ic aps-ic-s" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M6.5 4h3l1.5 4-2 1.5a10 10 0 0 0 5.5 5.5L16 13l4 1.5v3a2 2 0 0 1-2.2 2A15.5 15.5 0 0 1 4.5 6.2 2 2 0 0 1 6.5 4z"/></svg></span><div><b>Chamadas</b><p>Voice and video, one to one or in a group, with live translation.</p></div></li><li class="aps-p"><span class="aps-ic aps-ic-s" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4.5 6.5a2 2 0 0 1 2-2h11a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H11l-4.5 3.5v-3.5a2 2 0 0 1-2-2z"/><circle cx="12" cy="9.5" r="1.8"/><path d="M9 14c.6-1.3 1.7-2 3-2s2.4.7 3 2"/></svg></span><div><b>Agents in the chat</b><p>Bring agents into the conversation. They answer, take notes and follow up.</p></div></li><li class="aps-p"><span class="aps-ic aps-ic-s" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h12M12 7l5 5-5 5"/><path d="M20 5v14"/></svg></span><div><b>Delegar</b><p>Hand over research and documents straight from the conversation.</p></div></li><li class="aps-p"><span class="aps-ic aps-ic-s" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="3.5"/><path d="M5 20c1-3.8 3.7-5.5 7-5.5s6 1.7 7 5.5"/></svg></span><div><b>Wise Person</b><p>Your own agents for life admin, kept apart from work.</p></div></li><li class="aps-p"><span class="aps-ic aps-ic-s" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9l1.5-4.5h13L20 9"/><path d="M4 9h16v2a2.7 2.7 0 0 1-5.3 0 2.7 2.7 0 0 1-5.4 0A2.7 2.7 0 0 1 4 11z"/><path d="M5.5 13v6.5h13V13"/></svg></span><div><b>Market</b><span class="aps-pt">Pro</span><p>See offers, answer them and start a deal with other companies.</p></div></li></ul></div>
   
-</article>
-<article class="aps-d" id="app-office" data-app="office" hidden aria-labelledby="apsh-office">
-  <div class="aps-dtop">
-    <button type="button" class="aps-back" data-back>&larr; Back to Store</button>
-    <nav class="aps-pn" aria-label="Other apps">
-      <button type="button" data-open="ghostdrive" aria-label="Previous: Ghostdrive Enterprise">&larr; <span>L1</span></button>
-      <button type="button" data-open="onwise" aria-label="Next: OnWise"><span>L3</span> &rarr;</button>
-    </nav>
+</section>
   </div>
-  <header class="aps-dh">
-    <span class="aps-ic aps-ic-l" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4" width="7" height="7" rx="1.6"/><rect x="13" y="4" width="7" height="7" rx="1.6"/><rect x="4" y="13" width="7" height="7" rx="1.6"/><path d="M16.5 13.5v6M13.5 16.5h6"/></svg></span>
-    <div>
-      <div class="aps-dmeta"><span class="aps-l">L2</span><span class="aps-role">Workspace and autonomous agents</span></div>
-      <h2 id="apsh-office">Wise Office</h2>
-      <p class="aps-pos">The operating environment for teams and family offices. AI departments prepare the work inside one encrypted perimeter, and a person approves what matters.</p>
-      <div class="aps-cta"><a class="btn btn-primary" href="/pt-br/office/#start">Agendar demo</a><a class="btn btn-ghost" href="/pt-br/office/">Open product page</a></div>
-    </div>
-  </header>
-  <div class="aps-blks"><section class="aps-blk"><h3>O que faz</h3><ul><li>Agents for legal, finance and operations prepare contracts, reconciliations and reports</li><li>Files, documents, signatures, meetings and passwords in one workspace</li><li>AI models run on your own hardware by default</li><li>One price per company, not per seat</li></ul></section><section class="aps-blk"><h3>How it connects</h3><ul><li>Reads and writes through Ghostdrive Enterprise (L1); files stay encrypted</li><li>Brings your agent office into OnWise (L3) rooms and calls</li><li>Works alongside Microsoft 365 or Google Workspace while you move</li></ul></section><section class="aps-blk"><h3>Who it is for</h3><ul><li>Regulated companies with 20 to 500 people</li><li>Law firms, finance teams and family offices</li><li>Founders who want a chief of staff made of agents</li></ul></section><section class="aps-blk"><h3>How work is approved</h3><ul><li>Payments, new recipients, sign-in and deletion wait for a person</li><li>One switch stops every agent</li><li>Every action is logged in one approval record</li></ul></section></div>
-  <div class="aps-mods"><span class="aps-k">Apps in this layer</span><div><a href="/pt-br/office/agents/">Wise Agents</a><a href="/pt-br/office/terminal/">Wise Terminal</a><a href="/pt-br/office/drive/">Wise Drive</a><a href="/pt-br/office/docs/">Wise Docs</a><a href="/pt-br/office/sign/">Wise Sign</a><a href="/pt-br/office/meet/">Wise Meet</a><a href="/pt-br/office/vault/">Wise Vault</a><a href="/pt-br/office/radar/">Wise Radar</a><a href="/pt-br/office/city/">Wise City</a></div></div>
-</article>
-<article class="aps-d" id="app-onwise" data-app="onwise" hidden aria-labelledby="apsh-onwise">
-  <div class="aps-dtop">
-    <button type="button" class="aps-back" data-back>&larr; Back to Store</button>
-    <nav class="aps-pn" aria-label="Other apps">
-      <button type="button" data-open="office" aria-label="Previous: Wise Office">&larr; <span>L2</span></button>
-      <button type="button" data-open="ghostdrive" aria-label="Next: Ghostdrive Enterprise"><span>L1</span> &rarr;</button>
-    </nav>
-  </div>
-  <header class="aps-dh">
-    <span class="aps-ic aps-ic-l" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4.5 6.5a2 2 0 0 1 2-2h11a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H11l-4.5 3.5v-3.5h0a2 2 0 0 1-2-2z"/><circle cx="9" cy="10.5" r="1"/><circle cx="12" cy="10.5" r="1"/><circle cx="15" cy="10.5" r="1"/></svg></span>
-    <div>
-      <div class="aps-dmeta"><span class="aps-l">L3</span><span class="aps-role">Agentic messenger and orchestration</span></div>
-      <h2 id="apsh-onwise">OnWise</h2>
-      <p class="aps-pos">The communication layer. People, their AI offices and partner companies meet in private rooms, and decisions turn into tasks with an owner and a status.</p>
-      <div class="aps-cta"><button type="button" class="btn btn-primary" data-waitlist="onwise">Solicitar acesso</button><a class="btn btn-ghost" href="/pt-br/onwise/">Open product page</a></div>
-    </div>
-  </header>
-  <div class="aps-blks"><section class="aps-blk"><h3>O que faz</h3><ul><li>Rooms for chat, voice and video with colleagues, partners and agents</li><li>Five kinds of conversation: person, your office, their office, office to office, team to team</li><li>Agents join calls, answer questions and take notes</li><li>Only the people and agents in a conversation can read it</li></ul></section><section class="aps-blk"><h3>How it connects</h3><ul><li>Your Wise Office (L2) joins the conversation as a participant</li><li>Agents draw on protected knowledge in Ghostdrive Enterprise (L1)</li><li>Personal and company spaces stay separate</li></ul></section><section class="aps-blk"><h3>Who it is for</h3><ul><li>Teams that work with clients and partners every day</li><li>Companies running deal rooms across two or more offices</li><li>People who want their own agents for life admin</li></ul></section><section class="aps-blk"><h3>Status-driven workflow</h3><ul><li>Decisions land in the room as tasks with owners</li><li>Each deal or process keeps its status in one place</li><li>Notes from a call become tasks before you hang up</li></ul></section></div>
-  
-</article>
-  </div>
+  <p class="aps-foot">One price per company, not per person. Keys stay with your company in every bundle.</p>
 </section>
 </main>
+<div class="aps-m" id="aps-m" hidden data-key="b84ed68e-46ee-4709-a0e0-4530f626387f">
+  <div class="aps-mb" data-close></div>
+  <div class="aps-dlg" role="dialog" aria-modal="true" aria-labelledby="aps-mt">
+    <button type="button" class="aps-x" data-close aria-label="Fechar"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+    <span class="aps-k">Order</span>
+    <h2 id="aps-mt">Buy</h2>
+    <form id="aps-form" novalidate>
+      <fieldset class="aps-fs" data-for="l1" hidden><legend>Plano</legend><label class="aps-opt"><input type="radio" name="plan-l1" value="Enterprise" checked><span><b>Enterprise</b><b><span class="px" data-sgd="S$13,365" data-usd="US$9,900">S$13,365</span></b><i>por mês, cobrado anualmente</i><small>Up to 500 people. Your company&#x27;s own nodes and models</small></span></label><label class="aps-opt"><input type="radio" name="plan-l1" value="Sovereign"><span><b>Sovereign</b><b><span class="px" data-sgd="S$54,000" data-usd="US$40,000">S$54,000</span></b><i>por mês ou mais, conforme pedido</i><small>Isolated deployment for banks, government and large groups</small></span></label></fieldset><fieldset class="aps-fs" data-for="l2" hidden><legend>Plano</legend><label class="aps-opt"><input type="radio" name="plan-l2" value="Team" checked><span><b>Equipe</b><b><span class="px" data-sgd="S$1,337" data-usd="US$990">S$1,337</span></b><i>por mês, cobrado anualmente</i><small>Up to 25 people. Small firms and family offices</small></span></label><label class="aps-opt"><input type="radio" name="plan-l2" value="Business"><span><b>Empresa</b><b><span class="px" data-sgd="S$3,915" data-usd="US$2,900">S$3,915</span></b><i>por mês, cobrado anualmente</i><small>Up to 100 people. Law firms, clinics, growing companies</small></span></label></fieldset>
+      <div class="aps-two">
+        <label>Nome<input name="name" autocomplete="name" required></label>
+        <label>E-mail corporativo<input name="email" type="email" autocomplete="email" required></label>
+      </div>
+      <div class="aps-two">
+        <label>Empresa<input name="company" autocomplete="organization"></label>
+        <label><span>Pessoas <span class="aps-o">(opcional)</span></span><input name="people" inputmode="numeric"></label>
+      </div>
+      <input type="checkbox" name="botcheck" tabindex="-1" autocomplete="off" aria-hidden="true" class="aps-hp">
+      <button class="btn btn-primary" type="submit">Send order</button>
+      <p class="aps-note" id="aps-note" role="status"></p>
+      <p class="aps-fine">We reply from be@wisedata.sg with the order form. Nothing is charged here. See our <a href="/privacy/">Política de Privacidade</a>.</p>
+    </form>
+  </div>
+</div>
 <footer>
   <div class="wrap">
     <div class="ft">
@@ -344,90 +402,116 @@ function o(x){b.setAttribute('aria-expanded',String(x));m.hidden=!x;b.closest('.
 b.addEventListener('click',()=>o(m.hidden));m.addEventListener('click',ev=>{if(ev.target.closest('a'))o(false)});
 document.addEventListener('keydown',ev=>{if(ev.key==='Escape'&&!m.hidden){o(false);b.focus()}});
 document.addEventListener('click',ev=>{if(!m.hidden&&!ev.target.closest('.nav'))o(false)})})();
-/* App Store page: layer filter, search, detail view. State lives in the URL hash:
-   #l2 (filter) or #app=office (open app), so Back and shared links work. */
+/* App Store page: the nested bundles are the filter, one order dialog per bundle.
+   The filter lives in the URL hash (#l1, #l2, #l3) so Back and shared links work. */
 (function () {
-  var body = document.body, store = document.getElementById('aps-store'), grid = document.getElementById('aps-grid');
-  if (!store || !grid) return;
-  var cards = [].slice.call(grid.querySelectorAll('.aps-card'));
-  var details = [].slice.call(document.querySelectorAll('.aps-d'));
-  var filters = [].slice.call(document.querySelectorAll('.aps-f'));
-  var steps = [].slice.call(document.querySelectorAll('.aps-sx'));
-  var q = document.getElementById('aps-q'), empty = document.getElementById('aps-empty');
+  var list = document.getElementById('aps-list');
+  if (!list) return;
+  var sections = [].slice.call(list.querySelectorAll('.aps-b'));
+  var frames = [].slice.call(document.querySelectorAll('.aps-fr'));
+  var allBtn = document.querySelector('.aps-all');
   var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  var state = { filter: 'all', query: '', app: null }, lastCard = null;
+  var current = 'all';
 
-  function render() {
-    var shown = 0, words = state.query.trim().toLowerCase().split(/\s+/).filter(Boolean);
-    cards.forEach(function (c) {
-      var okLayer = state.filter === 'all' || c.dataset.layer === state.filter;
-      var okQuery = words.every(function (w) { return c.dataset.q.indexOf(w) >= 0; });
-      c.hidden = !(okLayer && okQuery);
-      if (!c.hidden) shown++;
+  function apply(f, scroll) {
+    current = /^l[123]$/.test(f) ? f : 'all';
+    list.setAttribute('data-f', current);
+    sections.forEach(function (s) { s.hidden = current !== 'all' && s.dataset.b !== current; });
+    frames.forEach(function (fr) {
+      var on = fr.dataset.fr === current;
+      fr.classList.toggle('on', on);
+      fr.querySelector('.aps-frb').setAttribute('aria-pressed', String(on));
     });
-    empty.hidden = shown > 0;
-    filters.forEach(function (f) { f.setAttribute('aria-pressed', String(f.dataset.filter === state.filter)); });
-    steps.forEach(function (s) { s.classList.toggle('on', s.dataset.filter === state.filter); });
-  }
-
-  function animateIn(el) {
-    if (reduce) return;
-    el.classList.add('aps-enter');
-    requestAnimationFrame(function () { requestAnimationFrame(function () { el.classList.remove('aps-enter'); }); });
-  }
-
-  function show(app, focus) {
-    var target = app && details.filter(function (d) { return d.dataset.app === app; })[0];
-    state.app = target ? app : null;
-    details.forEach(function (d) { d.hidden = d !== target; });
-    body.classList.toggle('aps-in', !!target);
-    if (target) {
-      animateIn(target);
-      window.scrollTo({ top: 0, behavior: reduce ? 'auto' : 'smooth' });
-      if (focus) target.querySelector('h2').setAttribute('tabindex', '-1'), target.querySelector('h2').focus({ preventScroll: true });
-    } else {
-      animateIn(store);
-      if (focus && lastCard) lastCard.focus({ preventScroll: false });
+    allBtn.setAttribute('aria-pressed', String(current === 'all'));
+    if (scroll && current !== 'all') {
+      var s = list.querySelector('[data-b="' + current + '"]');
+      s && s.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'start' });
     }
   }
 
-  function writeHash() {
-    var h = state.app ? '#app=' + state.app : (state.filter !== 'all' ? '#' + state.filter : '');
+  function setHash() {
+    var h = current === 'all' ? '' : '#' + current;
     if (location.hash !== h) history.pushState(null, '', h || location.pathname);
   }
 
-  function readHash() {
-    var h = location.hash.slice(1), m = /^app=([\w-]+)$/.exec(h);
-    if (m) { show(m[1], false); return; }
-    state.filter = /^l[123]$/.test(h) ? h : 'all';
-    render();
-    show(null, false);
+  /* order dialog */
+  var modal = document.getElementById('aps-m'), form = document.getElementById('aps-form');
+  var note = document.getElementById('aps-note'), title = document.getElementById('aps-mt');
+  var bundle = null, lastFocus = null;
+  var LIVE = location.protocol.indexOf('http') === 0 && !/claude\.ai|claudeusercontent|anthropic|localhost|127\.0\.0\.1/.test(location.hostname);
+
+  function openOrder(id, btn) {
+    bundle = id; lastFocus = btn;
+    title.textContent = btn.textContent;
+    [].forEach.call(form.querySelectorAll('.aps-fs'), function (fs) { fs.hidden = fs.dataset.for !== id; });
+    note.textContent = ''; note.className = 'aps-note';
+    modal.hidden = false; document.body.classList.add('aps-lock');
+    if (!reduce) { modal.classList.add('aps-enter'); requestAnimationFrame(function () { requestAnimationFrame(function () { modal.classList.remove('aps-enter'); }); }); }
+    setTimeout(function () { form.elements.name.focus(); }, 60);
+  }
+
+  function closeOrder() {
+    modal.hidden = true; document.body.classList.remove('aps-lock');
+    lastFocus && lastFocus.focus();
   }
 
   document.addEventListener('click', function (ev) {
-    var t = ev.target.closest('[data-open],[data-back],[data-filter]');
+    var t = ev.target.closest('[data-filter],[data-buy],[data-close]');
     if (!t) return;
-    if (t.hasAttribute('data-open')) {
-      if (t.classList.contains('aps-open')) lastCard = t;
-      show(t.getAttribute('data-open'), true);
-    } else if (t.hasAttribute('data-back')) {
-      show(null, true);
-    } else {
-      state.filter = t.getAttribute('data-filter');
-      if (state.filter === 'all' && q) { q.value = ''; state.query = ''; }
-      render();
-    }
-    writeHash();
+    if (t.hasAttribute('data-buy')) { openOrder(t.getAttribute('data-buy'), t); return; }
+    if (t.hasAttribute('data-close')) { closeOrder(); return; }
+    var f = t.getAttribute('data-filter');
+    apply(f === current && t.classList.contains('aps-frb') ? 'all' : f, true);
+    setHash();
   });
-
-  if (q) q.addEventListener('input', function () { state.query = q.value; render(); });
 
   document.addEventListener('keydown', function (ev) {
-    if (ev.key === 'Escape' && state.app && !document.querySelector('.menu:not([hidden])')) { show(null, true); writeHash(); }
+    if (modal.hidden) return;
+    if (ev.key === 'Escape') { closeOrder(); return; }
+    if (ev.key === 'Tab') {
+      var f = [].slice.call(modal.querySelectorAll('button,input:not(.aps-hp)')).filter(function (x) { return !x.disabled && x.offsetParent; });
+      if (!f.length) return;
+      var a = f[0], z = f[f.length - 1];
+      if (ev.shiftKey && document.activeElement === a) { ev.preventDefault(); z.focus(); }
+      else if (!ev.shiftKey && document.activeElement === z) { ev.preventDefault(); a.focus(); }
+    }
   });
 
-  window.addEventListener('popstate', readHash);
-  readHash();
+  function say(t, ok) { note.textContent = t; note.className = 'aps-note' + (ok ? ' ok' : ''); }
+
+  form.addEventListener('submit', function (ev) {
+    ev.preventDefault();
+    var n = form.elements.name, m = form.elements.email, bad = null;
+    [n, m].forEach(function (i) {
+      var b = !i.value.trim() || (i.type === 'email' && !/^\S+@\S+\.\S+$/.test(i.value.trim()));
+      i.style.borderColor = b ? '#E5484D' : '';
+      if (b && !bad) bad = i;
+    });
+    if (bad) { bad.focus(); say('Please add your name and a valid work email.'); return; }
+    var plan = form.querySelector('.aps-fs[data-for="' + bundle + '"] input:checked');
+    var label = title.textContent + (plan ? ', ' + plan.value : '');
+    var data = {
+      access_key: modal.getAttribute('data-key'), subject: 'App Store order: ' + label, from_name: 'Wise Data App Store',
+      name: n.value.trim(), email: m.value.trim(), replyto: m.value.trim(), Order: label,
+      Company: form.elements.company.value.trim(), People: form.elements.people.value.trim(), page: location.href
+    };
+    if (form.elements.botcheck.checked) data.botcheck = true;
+    if (!LIVE) { say('Preview: on wisedata.sg this order goes to be@wisedata.sg.'); return; }
+    var btn = form.querySelector('button[type="submit"]'), txt = btn.textContent;
+    btn.disabled = true; btn.textContent = 'Enviando…';
+    fetch('https://api.web3forms.com/submit', {
+      method: 'POST', headers: { 'Content-Type': 'application/json', Accept: 'application/json' }, body: JSON.stringify(data)
+    }).then(function (r) {
+      return r.json().catch(function () { return {}; }).then(function (j) { if (!r.ok || j.success === false) throw new Error('send failed'); });
+    }).then(function () {
+      form.reset(); say('Thanks. We will reply from be@wisedata.sg with the order form.', true);
+    }).catch(function () {
+      say('Não conseguimos enviar agora. Escreva para be@wisedata.sg.');
+    }).then(function () { btn.disabled = false; btn.textContent = txt; });
+  });
+
+  window.addEventListener('popstate', function () { apply(location.hash.slice(1), false); });
+  apply(location.hash.slice(1), false);
 })();
 
 </script>
@@ -437,7 +521,7 @@ document.addEventListener('click',ev=>{if(!m.hidden&&!ev.target.closest('.nav'))
     <button type="button" class="sd-x" data-sd-close aria-label="Fechar">
       <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
     </button>
-    <span class="sd-k"><i></i>OnWise · Acesso</span>
+    <span class="sd-k"><i></i>OnWise access</span>
     <h2 id="sdTitle">Solicite acesso.</h2>
     <p class="sd-p">Acesso ao OnWise para você e sua equipe. Entraremos em contato para configurar.</p>
     <form id="wlForm" novalidate>
@@ -511,6 +595,14 @@ form.addEventListener('submit',async function(e){
   finally{btn.disabled=false;btn.textContent=txt}
 },true);
 })();
+</script>
+<script id="cur-js">
+(function(){var K='wdCurrency';
+function set(c){document.querySelectorAll('.px').forEach(function(e){e.textContent=e.getAttribute(c==='usd'?'data-usd':'data-sgd')});
+document.querySelectorAll('.cur-tg button').forEach(function(b){b.setAttribute('aria-pressed',String(b.getAttribute('data-cur')===c))});
+try{localStorage.setItem(K,c)}catch(_){}}
+document.addEventListener('click',function(e){var b=e.target.closest('.cur-tg button');if(b)set(b.getAttribute('data-cur'))});
+var c='sgd';try{c=localStorage.getItem(K)||'sgd'}catch(_){}if(c!=='sgd')set(c);})();
 </script>
 <script id="lsw-js">(function(){var w=document.getElementById('lsw');if(!w)return;var b=w.querySelector('.lsw-b'),m=w.querySelector('.lsw-m');
 function set(o){b.setAttribute('aria-expanded',String(o));m.hidden=!o;if(o){var c=m.querySelector('[aria-current]')||m.querySelector('a');c&&c.focus({preventScroll:true})}}
