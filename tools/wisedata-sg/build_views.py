@@ -55,7 +55,7 @@ nf = re.sub(r'<div class="eyebrow">Legal</div>', '<div class="eyebrow">404</div>
 nf = re.sub(r'<div class="meta">.*?</div>', '', nf, count=1)
 open(os.path.join(OUT, '404.html'), 'w', encoding='utf8').write(nf)
 
-urls = ['', 'office/', 'ghostdrive/', 'onwise/', 'about/', 'contact/', 'terms-of-service/', 'refunds/', 'privacy/', 'terms/', 'cookies/', 'legal/']
+urls = ['', 'office/', 'ghostdrive/', 'onwise/', 'apps/', 'about/', 'contact/', 'terms-of-service/', 'refunds/', 'privacy/', 'terms/', 'cookies/', 'legal/']
 sm = '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + ''.join(
     '  <url><loc>https://wisedata.sg/%s</loc></url>\n' % u for u in urls) + '</urlset>\n'
 open(os.path.join(OUT, 'sitemap.xml'), 'w').write(sm)

@@ -2523,3 +2523,16 @@ body.sd-lock{overflow:hidden}
 .top .wrap>.back{margin-inline-start:auto}
 .top .wrap{justify-content:flex-start!important}
 /* LSW-CSS-END */
+
+
+.aps-nb{display:inline-flex;align-items:center;justify-content:center;gap:7px;height:40px;min-width:40px;padding:0 10px;margin-inline-start:8px;flex:none;border-radius:999px;border:1px solid rgba(132,156,255,.32);background:rgba(10,14,25,.6);color:#EEF1FA;font:600 13px/1 "IBM Plex Sans",Arial,sans-serif;letter-spacing:.02em;text-decoration:none;transition:background .2s,border-color .2s,transform .12s;-webkit-tap-highlight-color:transparent}
+.aps-nb:hover{border-color:#7B97FF;color:#fff}
+.aps-nb:focus-visible{outline:2px solid #7B97FF;outline-offset:2px}
+.aps-nb:active{transform:scale(.96)}
+.aps-nb[aria-current="page"]{background:#2C55F0;border-color:#2C55F0;color:#fff}
+.aps-nb span{display:none}
+@media(min-width:720px){.aps-nb span{display:inline}.aps-nb{padding:0 14px}}
+.top .aps-nb{margin-inline-start:14px}
+.top .aps-nb+.lsw{margin-inline-start:8px}
+@media(max-width:400px){.nav-r .aps-nb,.nav-r .lsw-b{height:36px;min-width:36px;padding:0 8px}.nav-r .aps-nb,.nav-r .lsw{margin-inline-start:6px}}
+@media(max-width:520px){.top .aps-nb{display:none}}

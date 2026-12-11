@@ -41,6 +41,8 @@ M = {
        'Files are encrypted on your devices before they leave them, and your AI reads them on your own nodes. Enterprise deployment and support from Wise Data.'),
  '/onwise/': ('OnWise | One messenger for people, AI agents and partner companies',
        'Chat, call and delegate with your team and your AI office, and let your office settle details with a partner’s. Join the waitlist.'),
+ '/apps/': ('WiseAlpha App Store | Ghostdrive Enterprise, Wise Office and OnWise',
+       'The Wise Data stack as apps: Ghostdrive Enterprise for encrypted storage, Wise Office for AI agents under human approval, OnWise for messaging with people and agents.'),
  '/about/': ('About Wise Data | Singapore company building private AI infrastructure',
        'Wise Data Pte. Ltd. builds private AI and cryptographic infrastructure that organisations set up on hardware they own. Company details and contacts.'),
  '/contact/': ('Contact Wise Data | Business and government enquiries',
@@ -66,7 +68,7 @@ FOR = {'law-firms':('law firms','privilege, matter files and clause review'),'he
  'executives':('founders and executives','board papers, briefs and follow-ups')}
 for k,(n,w) in FOR.items():
     M['/office/for/%s/'%k] = ('Private AI for %s | Wise Office'%n,'Agents prepare %s from files kept encrypted on your own devices. A person approves what matters.'%w)
-CRUMB = {'office':'Wise Office','agents':'Wise Agents','terminal':'Wise Terminal','drive':'Wise Drive','docs':'Wise Docs','sign':'Wise Sign','meet':'Wise Meet','vault':'Wise Vault','radar':'Wise Radar','city':'Wise City','data':'Data handling','security':'Security','enterprise':'Enterprise','pricing':'Pricing','for':'Solutions','ghostdrive':'Ghostdrive Enterprise','onwise':'OnWise','about':'About','contact':'Contact','trust':'Trust Center','government':'Government','security':'Security','subprocessors':'Subprocessors','dpa':'DPA'}
+CRUMB = {'office':'Wise Office','agents':'Wise Agents','terminal':'Wise Terminal','drive':'Wise Drive','docs':'Wise Docs','sign':'Wise Sign','meet':'Wise Meet','vault':'Wise Vault','radar':'Wise Radar','city':'Wise City','data':'Data handling','security':'Security','enterprise':'Enterprise','pricing':'Pricing','for':'Solutions','ghostdrive':'Ghostdrive Enterprise','onwise':'OnWise','about':'About','contact':'Contact','apps':'App Store','trust':'Trust Center','government':'Government','security':'Security','subprocessors':'Subprocessors','dpa':'DPA'}
 APPS = {'/office/agents/':'Wise Agents','/office/terminal/':'Wise Terminal','/office/drive/':'Wise Drive','/office/docs/':'Wise Docs','/office/sign/':'Wise Sign','/office/meet/':'Wise Meet','/office/vault/':'Wise Vault','/office/radar/':'Wise Radar','/office/city/':'Wise City','/office/':'Wise Office','/ghostdrive/':'Ghostdrive Enterprise','/onwise/':'OnWise'}
 esc = lambda t: t.replace('&','&amp;').replace('"','&quot;')
 def put(s, pat, new):

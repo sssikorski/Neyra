@@ -4,6 +4,7 @@
   <url><loc>https://wisedata.sg/office/</loc></url>
   <url><loc>https://wisedata.sg/ghostdrive/</loc></url>
   <url><loc>https://wisedata.sg/onwise/</loc></url>
+  <url><loc>https://wisedata.sg/apps/</loc></url>
   <url><loc>https://wisedata.sg/about/</loc></url>
   <url><loc>https://wisedata.sg/contact/</loc></url>
   <url><loc>https://wisedata.sg/terms-of-service/</loc></url>
@@ -39,6 +40,7 @@
   <url><loc>https://wisedata.sg/dpa/</loc></url>
   <url><loc>https://wisedata.sg/de/</loc></url>
   <url><loc>https://wisedata.sg/de/about/</loc></url>
+  <url><loc>https://wisedata.sg/de/apps/</loc></url>
   <url><loc>https://wisedata.sg/de/contact/</loc></url>
   <url><loc>https://wisedata.sg/de/ghostdrive/</loc></url>
   <url><loc>https://wisedata.sg/de/government/</loc></url>
@@ -69,6 +71,7 @@
   <url><loc>https://wisedata.sg/de/trust/</loc></url>
   <url><loc>https://wisedata.sg/de-at/</loc></url>
   <url><loc>https://wisedata.sg/de-at/about/</loc></url>
+  <url><loc>https://wisedata.sg/de-at/apps/</loc></url>
   <url><loc>https://wisedata.sg/de-at/contact/</loc></url>
   <url><loc>https://wisedata.sg/de-at/ghostdrive/</loc></url>
   <url><loc>https://wisedata.sg/de-at/government/</loc></url>
@@ -99,6 +102,7 @@
   <url><loc>https://wisedata.sg/de-at/trust/</loc></url>
   <url><loc>https://wisedata.sg/id/</loc></url>
   <url><loc>https://wisedata.sg/id/about/</loc></url>
+  <url><loc>https://wisedata.sg/id/apps/</loc></url>
   <url><loc>https://wisedata.sg/id/contact/</loc></url>
   <url><loc>https://wisedata.sg/id/ghostdrive/</loc></url>
   <url><loc>https://wisedata.sg/id/government/</loc></url>
@@ -129,6 +133,7 @@
   <url><loc>https://wisedata.sg/id/trust/</loc></url>
   <url><loc>https://wisedata.sg/zh/</loc></url>
   <url><loc>https://wisedata.sg/zh/about/</loc></url>
+  <url><loc>https://wisedata.sg/zh/apps/</loc></url>
   <url><loc>https://wisedata.sg/zh/contact/</loc></url>
   <url><loc>https://wisedata.sg/zh/ghostdrive/</loc></url>
   <url><loc>https://wisedata.sg/zh/government/</loc></url>
@@ -159,6 +164,7 @@
   <url><loc>https://wisedata.sg/zh/trust/</loc></url>
   <url><loc>https://wisedata.sg/ja/</loc></url>
   <url><loc>https://wisedata.sg/ja/about/</loc></url>
+  <url><loc>https://wisedata.sg/ja/apps/</loc></url>
   <url><loc>https://wisedata.sg/ja/contact/</loc></url>
   <url><loc>https://wisedata.sg/ja/ghostdrive/</loc></url>
   <url><loc>https://wisedata.sg/ja/government/</loc></url>
@@ -189,6 +195,7 @@
   <url><loc>https://wisedata.sg/ja/trust/</loc></url>
   <url><loc>https://wisedata.sg/ko/</loc></url>
   <url><loc>https://wisedata.sg/ko/about/</loc></url>
+  <url><loc>https://wisedata.sg/ko/apps/</loc></url>
   <url><loc>https://wisedata.sg/ko/contact/</loc></url>
   <url><loc>https://wisedata.sg/ko/ghostdrive/</loc></url>
   <url><loc>https://wisedata.sg/ko/government/</loc></url>
@@ -219,6 +226,7 @@
   <url><loc>https://wisedata.sg/ko/trust/</loc></url>
   <url><loc>https://wisedata.sg/fr/</loc></url>
   <url><loc>https://wisedata.sg/fr/about/</loc></url>
+  <url><loc>https://wisedata.sg/fr/apps/</loc></url>
   <url><loc>https://wisedata.sg/fr/contact/</loc></url>
   <url><loc>https://wisedata.sg/fr/ghostdrive/</loc></url>
   <url><loc>https://wisedata.sg/fr/government/</loc></url>
@@ -249,6 +257,7 @@
   <url><loc>https://wisedata.sg/fr/trust/</loc></url>
   <url><loc>https://wisedata.sg/es/</loc></url>
   <url><loc>https://wisedata.sg/es/about/</loc></url>
+  <url><loc>https://wisedata.sg/es/apps/</loc></url>
   <url><loc>https://wisedata.sg/es/contact/</loc></url>
   <url><loc>https://wisedata.sg/es/ghostdrive/</loc></url>
   <url><loc>https://wisedata.sg/es/government/</loc></url>
@@ -279,6 +288,7 @@
   <url><loc>https://wisedata.sg/es/trust/</loc></url>
   <url><loc>https://wisedata.sg/pt-br/</loc></url>
   <url><loc>https://wisedata.sg/pt-br/about/</loc></url>
+  <url><loc>https://wisedata.sg/pt-br/apps/</loc></url>
   <url><loc>https://wisedata.sg/pt-br/contact/</loc></url>
   <url><loc>https://wisedata.sg/pt-br/ghostdrive/</loc></url>
   <url><loc>https://wisedata.sg/pt-br/government/</loc></url>
@@ -309,6 +319,7 @@
   <url><loc>https://wisedata.sg/pt-br/trust/</loc></url>
   <url><loc>https://wisedata.sg/uk/</loc></url>
   <url><loc>https://wisedata.sg/uk/about/</loc></url>
+  <url><loc>https://wisedata.sg/uk/apps/</loc></url>
   <url><loc>https://wisedata.sg/uk/contact/</loc></url>
   <url><loc>https://wisedata.sg/uk/ghostdrive/</loc></url>
   <url><loc>https://wisedata.sg/uk/government/</loc></url>
@@ -339,6 +350,7 @@
   <url><loc>https://wisedata.sg/uk/trust/</loc></url>
   <url><loc>https://wisedata.sg/ar/</loc></url>
   <url><loc>https://wisedata.sg/ar/about/</loc></url>
+  <url><loc>https://wisedata.sg/ar/apps/</loc></url>
   <url><loc>https://wisedata.sg/ar/contact/</loc></url>
   <url><loc>https://wisedata.sg/ar/ghostdrive/</loc></url>
   <url><loc>https://wisedata.sg/ar/government/</loc></url>
