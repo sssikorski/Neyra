@@ -28,16 +28,20 @@ This is the single source of truth for agents who write to funds, accelerators, 
 |---|---|
 | Legal name | WISE DATA PTE. LTD. |
 | Country of incorporation | Singapore |
-| UEN / registration number | **[CONFIRM]** |
-| Date of incorporation | **[CONFIRM]** |
-| Registered address | **[CONFIRM]** |
+| UEN / registration number | 202317584K |
+| Date of incorporation | 7 May 2023 |
+| Company type and status | Exempt private company limited by shares; live company |
+| Primary activity (SSIC) | 63119, data analytics, processing and related activities n.e.c. |
+| Paid-up capital | S$1,000 (1,000 ordinary shares), per the ACRA profile of 7 May 2023 **[CONFIRM current]** |
+| Singapore-resident director | Yes: a Singapore citizen director has been in place since incorporation |
+| Registered address | 883 North Bridge Road, #17-05, Southbank, Singapore 198785 |
 | Websites | wisedata.sg, wiseoffice.ai |
 | Contact | be@wisedata.sg |
 | Product | Wise Office |
 | Stage | Pre-revenue; product built; first pilots from December 2026 |
 | Business model | B2B SaaS, company-wide subscription; Sovereign deployments for B2G and regulated enterprises |
 | Founders | 3 (section 7) |
-| Shareholding | **[CONFIRM cap table]**. Important: several Singapore grants (Startup SG Tech, EDGE, Enterprise Singapore funding for Eurostars) need at least 30% held by Singapore citizens or PRs |
+| Shareholding | **Do not state shareholders, directors or ownership percentages in any outreach.** The only ACRA profile on file is dated 7 May 2023 and is out of date; the founders must supply the current register. Several Singapore grants (Startup SG Tech, EDGE, Enterprise Singapore funding for Eurostars) need at least 30% held by Singapore citizens or PRs |
 | Technical employees | **[CONFIRM number]** engineers, led by the technical co-founder |
 | External funding raised to date | None known; development funded internally **[CONFIRM]** |
 | Raising now | Pre-seed. Financial model assumes US$1.5M **[CONFIRM amount]** |
@@ -162,7 +166,7 @@ Soo Yong has spent more than 15 years in strategic management, regulation, risk 
 - Fluent in Mandarin
 - Owns regulated and financial-sector clients, MAS engagement and the compliance programme
 
-**Team facts for forms:** 3 co-founders; working together for **[CONFIRM years]**; all committed full-time for at least two years after funding **[CONFIRM for each founder]**; founder residency for relocation programmes (Qatar, UAE) **[CONFIRM who, if anyone, would relocate]**.
+**Team facts for forms:** 3 co-founders; working together for the company has existed since May 2023 and the founders' working history together is **[CONFIRM years]**; all committed full-time for at least two years after funding **[CONFIRM for each founder]**; founder residency for relocation programmes (Qatar, UAE) **[CONFIRM who, if anyone, would relocate]**.
 
 ---
 
@@ -246,7 +250,7 @@ Phrase it as: "No other platform we know of combines all four." Do not write "th
 Yes. Wise Office is a working product: encrypted Drive, Docs, Sign, Messenger, Meet and Pass, plus private AI on the client's own hardware. The core encryption engine has been in production releases since **[CONFIRM year]**; the latest release (10 December 2026) added hybrid post-quantum signatures. First enterprise pilots started in December 2026.
 
 **How long have you been working on the solution?**
-**[CONFIRM]** years on the core engine (public product traces since 2023; CB Insights lists 2018 as founding year of the underlying project, which the founders must confirm before use). Wise Office enterprise product: since **[CONFIRM year]**.
+Wise Data was incorporated in Singapore in May 2023 (more than three years). Core engine development: since **[CONFIRM year; third-party databases list 2018 for the underlying project, do not use unless the founders confirm]**. A public product from this team has been available since 2023; the iOS app listing shows WISE DATA PTE. LTD. as the seller. Wise Office enterprise product: since **[CONFIRM year]**.
 
 **How many technical employees?**
 **[CONFIRM N]** engineers, led by our technical co-founder (25+ years in cybersecurity, AI and distributed systems).
@@ -324,7 +328,8 @@ Applications in progress (founders): Antler, QDB / Startup Qatar (F6S), Invest Q
 | Financials (PDF + Excel model) | `wise-pricing/financials/` | Ready |
 | Security review (28 pages) | founders' copy | Ready; mentions Ghostdrive, share only with approval |
 | Founder profiles / one-pager | not yet made | To do |
-| Company registration (ACRA bizfile), constitution | founders | **[CONFIRM]** |
+| ACRA business profile | only the version dated 7 May 2023 is on file; a current bizfile (directors, shareholders, share capital) is needed | **Request current copy** |
+| Constitution | founders | **[CONFIRM]** |
 | Cap table | founders | **[CONFIRM]** |
 | IP ownership / licence documents | founders | **[CONFIRM]**, often asked by EIC, QDB and grant bodies |
 | Product demo video / live demo link | not yet made | To do; strongly recommended |
@@ -370,8 +375,8 @@ be@wisedata.sg
 
 ## 16. Open items for the founders (agents: do not fill these in)
 
-1. UEN, incorporation date, registered address
-2. Cap table and Singapore citizen/PR shareholding (30% rule)
+1. Current ACRA bizfile (the 2023 profile is out of date): directors, shareholders, paid-up capital
+2. Cap table and Singapore citizen/PR shareholding (30% rule): the 2023 profile shows no shares held by the Singapore-citizen director, so the 30% test would fail unless the register has changed since
 3. Pre-seed amount and terms
 4. Number of engineers and total headcount
 5. Number of pilots and pilot company sectors (names only with permission)
@@ -382,3 +387,6 @@ be@wisedata.sg
 10. Exact start year of the core engine development
 11. Any external funding or grants received in the past
 12. LOIs: collect 5–10 from network companies to support the 100-client plan
+
+13. Reconcile the co-founder list with the ACRA record: the 2023 profile does not list all three named co-founders as directors or shareholders. Agents must not describe ownership or directorships until the founders confirm the current position.
+14. Annual returns, AGM and financial statements for FY2023 to FY2025: confirm filed; grant bodies check this.
