@@ -10,12 +10,12 @@ out = root / "financials"; out.mkdir(exist_ok=True)
 
 P = ["H1","H2","H3","H4","H5","H6","H7","H8"]          # half-years after funding
 M = ["M1–6","M7–12","M13–18","M19–24","M25–30","M31–36","M37–42","M43–48"]
-CLIENTS_END = [3,10,25,60,120,230,400,560]               # paying companies at period end
-SOV_END     = [0,0,0,0,0,1,3,4]                          # Sovereign contracts at period end
+CLIENTS_END = [2,6,15,28,50,85,130,180]               # paying companies at period end
+SOV_END     = [0,0,0,0,0,1,1,2]                          # Sovereign contracts at period end
 ARPA = 4000; SOV = 40000; COGS = 0.15
-TEAM = [125,125,125,400,700,1000,1500,2000]              # $K per half-year
-GTM  = [250,250,250,700,1100,1500,2000,2500]
-TRUST= [125,125,125,150,200,200,250,250]
+TEAM = [125,125,125,250,350,450,600,750]              # $K per half-year
+GTM  = [250,250,250,400,500,650,800,950]
+TRUST= [125,125,125,125,150,150,150,150]
 PRESEED = 1500; SEED = 3000; SEED_AT = 3                 # $K; seed lands at start of H4
 
 # ---------- python mirror of the model (for the PDF) ----------
@@ -120,12 +120,12 @@ an.column_dimensions["A"].width = 30
 for y in range(4): an.column_dimensions[L(2 + y)].width = 14
 
 hi = wb.create_sheet("Historical")
-hi["A1"] = "Historical financials, $K (to be completed by the founders from company accounts)"; hi["A1"].font = Font(bold=True, size=14)
-for j, h in enumerate(["", "FY2024", "FY2025", "FY2026 YTD"]):
+hi["A1"] = "Historical financials: pre-revenue. No Wise Office revenue to date; first pilots started December 2026, commercial terms not yet agreed."; hi["A1"].font = Font(bold=True, size=14)
+for j, h in enumerate(["", "FY2024", "FY2025", "FY2026"]):
     c = hi.cell(3, 1 + j, h); c.font = H; c.fill = HF
-for i, n in enumerate(["Revenue", "Cost of revenue", "Operating expenses", "of which R&D", "Net profit / (loss)", "Founder capital contributed", "External funding raised", "Cash at year end"]):
+for i, n in enumerate(["Revenue from Wise Office"]):
     hi.cell(4 + i, 1, n)
-    for j in range(3): hi.cell(4 + i, 2 + j).fill = IN
+    for j in range(3): hi.cell(4 + i, 2 + j, 0)
 hi.column_dimensions["A"].width = 32
 wb.save(out / "Wise-Office-Financials.xlsx")
 
@@ -225,7 +225,7 @@ tr.sm th,tr.sm td{{color:var(--muted);font-size:8pt}}
 <section class="pg">
   <div class="hd"><span><span class="n">01</span> &nbsp;Financial summary</span><img src="../assets/wisedata-logo.png" alt="Wise Data"></div>
   <h1>Wise Office financials.<br><em>Historical position and four-year projection.</em></h1>
-  <p class="lead">Wise Data Pte. Ltd., Singapore. The product is built; projections start from the pre-seed round and follow the go-to-market plan in our pitch deck. US$, thousands unless stated.</p>
+  <p class="lead">Wise Data Pte. Ltd., Singapore. Pre-revenue: the product is built and the first pilots started in December 2026. Projections are a conservative base case that starts from the pre-seed round and follows the go-to-market plan in our pitch deck. US$, thousands unless stated.</p>
   <div class="yrs">{yrs}</div>
   <div class="two">
     <div><span class="k">ARR at the end of each half-year</span><div class="chart">{bars.replace('<span>','<span style="display:none">')}</div><div class="cx">{"".join(f"<span>{m}</span>" for m in M)}</div></div>
@@ -258,15 +258,15 @@ tr.sm th,tr.sm td{{color:var(--muted);font-size:8pt}}
   <h1 style="font-size:22pt">Where we start.<br><em>What the plan assumes.</em></h1>
   <div class="hist">
     <span class="k">Historical financials</span>
-    <p>[To be completed by the founders from company accounts: revenue to date, founder-funded R&amp;D, external funding and cash, by financial year.]</p>
-    <table><thead><tr><th>US$ thousands</th><td>FY2024</td><td>FY2025</td><td>FY2026 YTD</td></tr></thead>
-    <tbody><tr><th>Revenue</th><td>[ ]</td><td>[ ]</td><td>[ ]</td></tr><tr><th>Operating expenses, of which R&amp;D</th><td>[ ]</td><td>[ ]</td><td>[ ]</td></tr><tr><th>Net profit / (loss)</th><td>[ ]</td><td>[ ]</td><td>[ ]</td></tr><tr><th>Funding: founders / external</th><td>[ ]</td><td>[ ]</td><td>[ ]</td></tr><tr><th>Cash at year end</th><td>[ ]</td><td>[ ]</td><td>[ ]</td></tr></tbody></table>
+    <p><b>Pre-revenue.</b> Wise Office has not recognised revenue to date, so there are no historical revenue, margin or growth figures to report. Product development to date was funded internally. In December 2026 the first pilot projects started; their commercial terms are still being agreed and are not included in this plan.</p>
+    <table><thead><tr><th>US$ thousands</th><td>FY2024</td><td>FY2025</td><td>FY2026</td></tr></thead>
+    <tbody><tr><th>Revenue from Wise Office</th><td>0</td><td>0</td><td>0</td></tr><tr><th>Status</th><td>Development</td><td>Development</td><td>Product ready, pilots from December</td></tr></tbody></table>
   </div>
   <div class="cols3">
     <div><span class="k">Revenue</span><h3>Clients and pricing</h3><ul>
-      <li><b>{CLIENTS_END[2]} clients</b> by month 18 ($100K MRR), {CLIENTS_END[4]} by month 30, {CLIENTS_END[6]} by month 42</li>
+      <li><b>{CLIENTS_END[1]} clients</b> by month 12, {CLIENTS_END[2]} by month 18, {CLIENTS_END[4]} by month 30, {CLIENTS_END[7]} by month 48. Pilots convert from month 4</li>
       <li><b>${ARPA:,} a month</b> average across Team $990, Business $2,900 and Enterprise $9,900</li>
-      <li><b>Sovereign</b> from month 31: {SOV_END[5]}, then {SOV_END[6]}, then {SOV_END[7]} contracts at ${SOV:,} a month</li></ul></div>
+      <li><b>Sovereign:</b> first contract in months 31–36, a second by month 48, at ${SOV:,} a month</li></ul></div>
     <div><span class="k">Costs</span><h3>Use of funds</h3><ul>
       <li><b>First 18 months, ${pre18/1000:.1f}M:</b> 50% go-to-market, 25% trust and compliance, 25% team and operations</li>
       <li><b>Trust and compliance:</b> cryptography audit, penetration tests, Cyber Trust, ISO 27001, SOC 2</li>
