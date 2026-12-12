@@ -46,77 +46,76 @@
       "name": "Wise Office",
       "logo": "--lg-office",
       "role": "Workspace and AI agents",
-      "note": "Apps marked Enterprise come with the Enterprise and Sovereign plans. Apps marked Soon are being built.",
+      "note": "Apps marked Enterprise come with the Enterprise and Sovereign plans.",
       "apps": [
         {
           "id": "agents",
-          "name": "Wise Agents",
+          "name": "Agents",
           "icon": "agents",
           "color": "#2C55F0",
           "from": "agents"
         },
         {
           "id": "terminal",
-          "name": "Wise Terminal",
+          "name": "Terminal",
           "icon": "terminal",
           "color": "#1F2937",
           "from": "terminal"
         },
         {
           "id": "drive",
-          "name": "Wise Drive",
+          "name": "Drive",
           "icon": "drive",
           "color": "#0EA5E9",
           "from": "drive"
         },
         {
           "id": "docs",
-          "name": "Wise Docs",
+          "name": "Docs",
           "icon": "docs",
           "color": "#2563EB",
           "from": "docs"
         },
         {
           "id": "sign",
-          "name": "Wise Sign",
+          "name": "Sign",
           "icon": "sign",
           "color": "#F59E0B",
           "from": "sign"
         },
         {
           "id": "meet",
-          "name": "Wise Meet",
+          "name": "Meet",
           "icon": "meet",
           "color": "#10B981",
           "from": "meet"
         },
         {
           "id": "vault",
-          "name": "Wise Vault",
+          "name": "Vault",
           "icon": "vault",
           "color": "#EF4444",
           "from": "vault"
         },
         {
           "id": "radar",
-          "name": "Wise Radar",
+          "name": "Radar",
           "icon": "radar",
           "color": "#F97316",
           "from": "radar"
         },
         {
           "id": "city",
-          "name": "Wise City",
+          "name": "City",
           "icon": "city",
           "color": "#14B8A6",
           "from": "city"
         },
         {
           "id": "code",
-          "name": "Wise Code",
+          "name": "Code",
           "icon": "code",
           "color": "#7C3AED",
-          "tag": "Soon",
           "short": "Git hosting and CI on machines you own.",
           "lede": "Your code and your CI, on machines you own. Code is encrypted on your devices, history is signed by you, and CI runs on your own Mac instead of paid minutes.",
           "points": [
@@ -135,6 +134,32 @@
             [
               "Agents as a team",
               "Claude Code, Codex and local models work as one team, and you approve the plan and the merge. Planned, not built yet."
+            ]
+          ]
+        },
+        {
+          "id": "transfer",
+          "name": "Transfer",
+          "icon": "transfer",
+          "color": "#E11D74",
+          "short": "Send large files, encrypted.",
+          "lede": "Send video, design projects, datasets and archives straight from your machine to theirs, encrypted before they leave. Nothing is uploaded to us, so nothing is billed by the gigabyte.",
+          "points": [
+            [
+              "Any size, straight across",
+              "100 GB sent between two of our machines and checked byte for byte in 8 minutes 20 seconds, on a direct link. Your speed is that of the slower connection."
+            ],
+            [
+              "Encrypted where it starts",
+              "AES-256-GCM on your machine with a fresh key for every file. The key stays in the link and never reaches our servers."
+            ],
+            [
+              "Picks up where it stopped",
+              "Lose the connection at 80% and the transfer goes on from 80%. Every piece is checked as it arrives."
+            ],
+            [
+              "Desktop app",
+              "Transfer runs in the desktop app for Mac and Windows. The recipient needs the free app for large files."
             ]
           ]
         },
@@ -284,24 +309,25 @@
           ]
         },
         {
-          "id": "agentchat",
-          "name": "Executive Agents",
-          "icon": "agentchat",
+          "id": "network",
+          "name": "Network",
+          "icon": "network",
           "color": "#0EA5E9",
-          "short": "Agents that answer, take notes and follow up.",
-          "lede": "Bring executive agents into team discussions. They answer, research, take notes and keep the conversation moving.",
+          "tag": "Pro",
+          "short": "Your agents find the right companies.",
+          "lede": "Your agents search the network, rank the matches and bring back replies.",
           "points": [
             [
-              "Ask in the room",
-              "Ask a question and an agent answers with what your company knows."
+              "Agents search for you",
+              "They look across the network, rank the matches and bring back replies."
             ],
             [
-              "Specialists on call",
-              "Bring in legal, finance or research agents when you need them."
+              "Radar on the network",
+              "Radar searches the network and brings you matches."
             ],
             [
-              "Rules apply",
-              "Agents follow the same approval rules as in Wise Office."
+              "You approve",
+              "Anything that spends, signs or sends waits for you."
             ]
           ]
         },

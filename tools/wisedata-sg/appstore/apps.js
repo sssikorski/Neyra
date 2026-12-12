@@ -57,19 +57,14 @@
   /* order dialog */
   var modal = document.getElementById('aps-m'), form = document.getElementById('aps-form');
   var note = document.getElementById('aps-note'), title = document.getElementById('aps-mt');
-  var defTitle = title.textContent, lastFocus = null, suggested = '', notify = '';
-  var mark = document.getElementById('aps-mk'), send = document.getElementById('aps-send'), plans = form.querySelector('.aps-fs');
+  var defTitle = title.textContent, lastFocus = null, suggested = '';
   var LIVE = location.protocol.indexOf('http') === 0 && !/claude\.ai|claudeusercontent|anthropic|localhost|127\.0\.0\.1/.test(location.hostname);
 
   function openOrder(btn, opts) {
     opts = opts || {};
     lastFocus = sheet.hidden ? btn : sheetFrom;
     closeSheet(true);
-    notify = opts.notify || '';
-    title.textContent = notify ? notify + ': tell me when it opens' : (opts.title || defTitle);
-    mark.textContent = notify ? 'Waitlist' : 'Order';
-    send.textContent = notify ? 'Notify me' : 'Send order';
-    plans.hidden = !!notify;
+    title.textContent = opts.title || defTitle;
     var r = form.querySelector('input[name="plan"][value="' + (opts.plan || plan) + '"]');
     if (r) r.checked = true;
     if (opts.usecase) form.elements.usecase.value = opts.usecase;
@@ -89,7 +84,7 @@
     if (!t) return;
     if (t.hasAttribute('data-waitlist')) { closeSheet(true); lock(false); return; }
     if (t.classList.contains('aps-seg-b')) { pickPlan(t.dataset.plan); return; }
-    if (t.hasAttribute('data-buy')) { openOrder(t, { plan: t.getAttribute('data-plan') || plan, notify: t.getAttribute('data-notify') }); return; }
+    if (t.hasAttribute('data-buy')) { openOrder(t, { plan: t.getAttribute('data-plan') || plan }); return; }
     if (t.hasAttribute('data-close')) { closeOrder(); return; }
     if (t.hasAttribute('data-sclose')) { closeSheet(); return; }
     if (t.classList.contains('aps-app')) { openSheet(t.getAttribute('data-app'), t); return; }
@@ -123,23 +118,23 @@
     });
     if (bad) { bad.focus(); say('Please add your name and a valid work email.'); return; }
     var p = form.querySelector('input[name="plan"]:checked');
-    var label = notify ? notify + ' waitlist' : 'Wise Office' + (p ? ' ' + p.value : '');
+    var label = 'Wise Office' + (p ? ' ' + p.value : '');
     var data = {
-      access_key: modal.getAttribute('data-key'), subject: (notify ? 'Wise Store: ' : 'Wise Store order: ') + label, from_name: 'Wise Store',
+      access_key: modal.getAttribute('data-key'), subject: 'Wise Store order: ' + label, from_name: 'Wise Store',
       name: n.value.trim(), email: m.value.trim(), replyto: m.value.trim(), Order: label,
       Company: form.elements.company.value.trim(), People: form.elements.people.value.trim(),
       'About the office': form.elements.usecase.value.trim(), 'Suggested setup': suggested, page: location.href
     };
     if (form.elements.botcheck.checked) data.botcheck = true;
     if (!LIVE) { say('Preview: on wisedata.sg this order goes to be@wisedata.sg.'); return; }
-    var btn = send, txt = btn.textContent;
+    var btn = form.querySelector('button[type="submit"]'), txt = btn.textContent;
     btn.disabled = true; btn.textContent = 'Sending…';
     fetch('https://api.web3forms.com/submit', {
       method: 'POST', headers: { 'Content-Type': 'application/json', Accept: 'application/json' }, body: JSON.stringify(data)
     }).then(function (r) {
       return r.json().catch(function () { return {}; }).then(function (j) { if (!r.ok || j.success === false) throw new Error('send failed'); });
     }).then(function () {
-      form.reset(); say(notify ? 'Thanks. We will write once, when it opens.' : 'Thanks. We will reply from be@wisedata.sg with the order form.', true);
+      form.reset(); say('Thanks. We will reply from be@wisedata.sg with the order form.', true);
     }).catch(function () {
       say('We could not send this just now. Please write to be@wisedata.sg.');
     }).then(function () { btn.disabled = false; btn.textContent = txt; });

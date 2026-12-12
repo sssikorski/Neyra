@@ -74,6 +74,8 @@ ICONS = {
     'radar': '<circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><path d="M12 12l6-5"/>',
     'city': '<path d="M12 3l7.8 4.5v9L12 21l-7.8-4.5v-9z"/><path d="M12 12l7.8-4.5M12 12v9M12 12L4.2 7.5"/>',
     'code': '<path d="M8.5 7L3.5 12l5 5M15.5 7l5 5-5 5M13.5 5l-3 14"/>',
+    'transfer': '<path d="M4 12h13M13 7l5 5-5 5"/><path d="M4 6.5v11"/>',
+    'network': '<circle cx="12" cy="5.5" r="2.3"/><circle cx="5.5" cy="17.5" r="2.3"/><circle cx="18.5" cy="17.5" r="2.3"/><path d="M10.8 7.5L6.7 15.4M13.2 7.5l4.1 7.9M7.8 17.5h8.4"/>',
     # OnWise
     'chat': '<path d="M4.5 6.5a2 2 0 0 1 2-2h11a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H11l-4.5 3.5v-3.5a2 2 0 0 1-2-2z"/>',
     'call': '<path d="M6.5 4h3l1.5 4-2 1.5a10 10 0 0 0 5.5 5.5L16 13l4 1.5v3a2 2 0 0 1-2.2 2A15.5 15.5 0 0 1 4.5 6.2 2 2 0 0 1 6.5 4z"/>',
@@ -122,8 +124,6 @@ def app_icon(app: dict, lay: dict) -> str:
 def get_button(app: dict, lay: dict) -> str:
     if lay['id'] == 'l3':
         return '<button type="button" class="aps-get" data-waitlist="onwise">Get</button>'
-    if app.get('tag') == 'Soon':
-        return '<button type="button" class="aps-get" data-buy="office" data-notify="%s">Notify me</button>' % e(app['name'])
     plan = ' data-plan="Enterprise"' if app.get('tag') == 'Enterprise' else ''
     return '<button type="button" class="aps-get" data-buy="office"%s>Get</button>' % plan
 
@@ -133,8 +133,6 @@ def included(app: dict, lay: dict) -> str:
         if app.get('tag') == 'Pro':
             return 'Comes with OnWise Pro, <span class="px" data-nocur>US$9.99</span> a month billed by Apple.'
         return 'Included free in OnWise with every Wise Office plan.'
-    if app.get('tag') == 'Soon':
-        return 'Coming soon. Leave your address and we write once, when it opens.'
     if app.get('tag') == 'Enterprise':
         return 'Included in the Wise Office Enterprise and Sovereign plans.'
     return 'Included in every Wise Office plan, from Team to Sovereign.'
@@ -244,7 +242,7 @@ def order_dialog() -> str:
   <div class="aps-mb" data-close></div>
   <div class="aps-dlg" role="dialog" aria-modal="true" aria-labelledby="aps-mt">
     <button type="button" class="aps-x" data-close aria-label="Close">{CLOSE_SVG}</button>
-    <span class="aps-k" id="aps-mk">Order</span>
+    <span class="aps-k">Order</span>
     <h2 id="aps-mt">{e(OFFICE['buy'])}</h2>
     <form id="aps-form" novalidate>
       <fieldset class="aps-fs"><legend>Plan</legend>{opts}</fieldset>
@@ -258,7 +256,7 @@ def order_dialog() -> str:
       </div>
       <label><span>About your office <span class="aps-o">(optional)</span></span><textarea name="usecase" rows="3"></textarea></label>
       <input type="checkbox" name="botcheck" tabindex="-1" autocomplete="off" aria-hidden="true" class="aps-hp">
-      <button class="btn btn-primary" type="submit" id="aps-send">Send order</button>
+      <button class="btn btn-primary" type="submit">Send order</button>
       <p class="aps-note" id="aps-note" role="status"></p>
       <p class="aps-fine">{e(DATA['order_note'])} See our <a href="/privacy/">Privacy Policy</a>.</p>
     </form>
