@@ -77,6 +77,32 @@
           "from": "docs"
         },
         {
+          "id": "notes",
+          "name": "Notes",
+          "icon": "notes",
+          "color": "#F59E0B",
+          "short": "Private notes and pages.",
+          "lede": "Pages, projects and to-dos in a fast editor, sealed in your vault and synced only between your own devices.",
+          "points": [
+            [
+              "A proper editor",
+              "Type / for blocks, use Markdown shortcuts, start from a template, and import notes from Markdown or another app."
+            ],
+            [
+              "Talk instead of type",
+              "Hold Space to dictate. The desktop app turns speech into text on your Mac."
+            ],
+            [
+              "Only your devices",
+              "Pages are sealed in your vault and sync only between devices that hold your keys. There is no server copy to read."
+            ],
+            [
+              "Not yet",
+              "Sharing a page with other people, comments and page history are not in Notes yet."
+            ]
+          ]
+        },
+        {
           "id": "sign",
           "name": "Sign",
           "icon": "sign",
@@ -89,6 +115,32 @@
           "icon": "meet",
           "color": "#10B981",
           "from": "meet"
+        },
+        {
+          "id": "mail",
+          "name": "Mail",
+          "icon": "mail",
+          "color": "#0EA5E9",
+          "short": "Business mail on your own domain.",
+          "lede": "Mailboxes on your company's domain. Between Ghostdrive mailboxes, letters are sealed on your device before they leave it, subject included, with post-quantum encryption.",
+          "points": [
+            [
+              "Your domain, your mailboxes",
+              "Connect your company's domain with one DNS record, then give each person an address from one panel."
+            ],
+            [
+              "Sealed between colleagues",
+              "Letters between Ghostdrive mailboxes are sealed with X-Wing (X25519 with ML-KEM-768): the body and the subject."
+            ],
+            [
+              "Keys you can check",
+              "Every address is signed by your domain's admin, so the relay that keeps the address list cannot forge one."
+            ],
+            [
+              "Today",
+              "Mail works between Ghostdrive mailboxes. Mail with other providers comes later."
+            ]
+          ]
         },
         {
           "id": "vault",
@@ -182,29 +234,6 @@
             [
               "Search without the content leaving",
               "Agents search on your device or your node, not in a vendor cloud."
-            ]
-          ]
-        },
-        {
-          "id": "node",
-          "name": "Company node",
-          "icon": "node",
-          "color": "#0F766E",
-          "tag": "Enterprise",
-          "short": "Your files live on nodes in your office or data centre.",
-          "lede": "A node in your office or data centre keeps your encrypted blocks and runs agent routines while everyone is away.",
-          "points": [
-            [
-              "Your premises",
-              "Files are stored on your devices and company nodes, not in a vendor-run cloud."
-            ],
-            [
-              "Always-on routines",
-              "Scheduled agent work runs on the node, as often as hourly."
-            ],
-            [
-              "Backup node",
-              "A second node keeps a copy for recovery."
             ]
           ]
         },
