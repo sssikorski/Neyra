@@ -50,10 +50,13 @@
 .aps-lay[data-layer="l3"] .aps-home{background:radial-gradient(120% 90% at 100% 0%,rgba(14,165,233,.26),transparent 55%),radial-gradient(90% 90% at 0% 100%,rgba(16,185,129,.18),transparent 60%),#070A14}
 .aps-grid{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:26px 12px}
 .aps-app{position:relative;display:grid;justify-items:center;gap:8px;width:100%;padding:0;border:0;background:none;color:var(--fg);cursor:pointer;-webkit-tap-highlight-color:transparent}
-.aps-ico{display:grid;place-items:center;color:#fff;flex:none;
-  background:linear-gradient(160deg,color-mix(in srgb,var(--c) 62%,#fff) 0%,var(--c) 48%,color-mix(in srgb,var(--c) 78%,#000) 100%);
-  box-shadow:inset 0 1px 0 rgba(255,255,255,.35),inset 0 -2px 6px rgba(0,0,0,.18),0 8px 18px rgba(0,0,0,.35)}
-.aps-ico svg{width:54%;height:54%;filter:drop-shadow(0 1px 1px rgba(0,0,0,.25))}
+.aps-defs{position:absolute;width:0;height:0;overflow:hidden}
+.aps-ico{display:grid;place-items:center;flex:none;color:#DCE6FF;
+  background:linear-gradient(160deg,#2C3342 0%,#171C27 52%,#0F131B 100%);
+  border:1px solid rgba(255,255,255,.10);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.20),inset 0 -12px 20px rgba(0,0,0,.28),0 10px 22px rgba(0,0,0,.45)}
+.aps-ico svg{width:60%;height:60%;stroke:url(#aps-gs);filter:drop-shadow(0 2px 3px rgba(0,0,0,.45))}
+.aps-ico svg .f{fill:url(#aps-gf)}
 .aps-ico-m{width:76px;height:76px;border-radius:22.5%;transition:transform .18s cubic-bezier(.2,.8,.2,1)}
 .aps-ico-l{width:104px;height:104px;border-radius:23px}
 .aps-app:hover .aps-ico-m{transform:translateY(-3px) scale(1.04)}

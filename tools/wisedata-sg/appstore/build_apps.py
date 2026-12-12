@@ -87,10 +87,19 @@ ICONS = {
 
 
 def glyph(key: str) -> str:
-    return ('<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" '
-            'stroke-linejoin="round" aria-hidden="true">%s</svg>') % ICONS[key]
+    """Line drawing with a soft glass fill on closed shapes (the gradients live in GRADS)."""
+    body = re.sub(r'<(rect|circle)\b', r'<\1 class="f"', ICONS[key])
+    body = re.sub(r'<path d="([^"]*[zZ])"', r'<path class="f" d="\1"', body)
+    return ('<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" '
+            'stroke-linejoin="round" aria-hidden="true">%s</svg>') % body
 
 
+GRADS = ('<svg class="aps-defs" width="0" height="0" aria-hidden="true" focusable="false"><defs>'
+         '<linearGradient id="aps-gs" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="0" y2="24">'
+         '<stop offset="0" stop-color="#F1F5FF"/><stop offset="1" stop-color="#8CA2DC"/></linearGradient>'
+         '<linearGradient id="aps-gf" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="0" y2="24">'
+         '<stop offset="0" stop-color="#C9D6FF" stop-opacity=".5"/><stop offset="1" stop-color="#5F78C0" stop-opacity=".22"/></linearGradient>'
+         '</defs></svg>')
 
 
 OFFICE = DATA['office']
@@ -110,7 +119,7 @@ def details(app: dict) -> dict:
 
 
 def tile(app: dict, size: str) -> str:
-    return '<span class="aps-ico aps-ico-%s" style="--c:%s">%s</span>' % (size, e(app['color']), glyph(app['icon']))
+    return '<span class="aps-ico aps-ico-%s">%s</span>' % (size, glyph(app['icon']))
 
 
 def app_icon(app: dict, lay: dict) -> str:
@@ -207,7 +216,7 @@ def layer(lay: dict) -> str:
       </div>
     </div>
     <div class="aps-home"><ul class="aps-grid">{icons}</ul></div>
-    <p class="aps-lnote">{e(lay['note'])}</p>
+    <p class="aps-lnote">{e(lay['note']).replace('US$9.99', '<span class="px" data-nocur>US$9.99</span>')}</p>
   </section>"""
 
 
@@ -299,6 +308,7 @@ def page() -> str:
 </style>
 </head>
 <body data-view="apps" class="sub aps-page">
+{GRADS}
 {HEADER}
 <main class="sub aps-main">
 {main}
