@@ -4,12 +4,12 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Wise Store | Wise Office and OnWise apps</title>
-<meta name="description" content="Describe your office and get a suggested Wise Office setup. Every app in Wise Office and OnWise, the plans from Team to Sovereign, and one button to buy.">
+<meta name="description" content="Wise Office, the private AI office: pick a plan from Team to Sovereign, see every app, and add OnWise, the agentic messenger, on top.">
 <meta name="theme-color" content="#05070D">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Wise Data">
 <meta property="og:title" content="Wise Store | Wise Office and OnWise apps">
-<meta property="og:description" content="Describe your office and get a suggested Wise Office setup. Every app in Wise Office and OnWise, the plans from Team to Sovereign, and one button to buy.">
+<meta property="og:description" content="Wise Office, the private AI office: pick a plan from Team to Sovereign, see every app, and add OnWise, the agentic messenger, on top.">
 <meta property="og:url" content="https://wisedata.sg/es/apps/">
 <link rel="canonical" href="https://wisedata.sg/es/apps/">
 <link rel="alternate" hreflang="en" href="https://wisedata.sg/apps/">
@@ -34,7 +34,6 @@
 /* Wise Store page (/apps/). Site tokens: panels --panel, lines --line, blue --blue / --blue-hi. */
 .aps-main{padding:clamp(28px,5vw,64px) 0 clamp(56px,8vw,110px)}
 .aps-wrap{max-width:var(--max);margin:0 auto;padding-inline:max(16px,env(safe-area-inset-left,0px)) max(16px,env(safe-area-inset-right,0px))}
-.aps-head h1{font-family:var(--f-display);font-size:clamp(36px,5vw,64px);line-height:1.02;font-weight:600;letter-spacing:-.018em;margin-top:16px}
 .aps-k{font:600 11.5px/1 var(--f-mono);letter-spacing:.12em;text-transform:uppercase;color:var(--dim)}
 .aps-n{font:500 12px/1 var(--f-mono);color:var(--dim)}
 .aps-l{display:inline-flex;align-items:center;height:20px;padding:0 7px;border-radius:6px;border:1px solid var(--line-strong);font:600 11px/1 var(--f-mono);letter-spacing:.06em;color:var(--blue-hi);flex:none}
@@ -46,10 +45,9 @@
 .aps-pf{display:block;margin-top:6px;font-size:13.5px;color:var(--dim);line-height:1.4}
 
 /* Wise Office as one product, App Store style */
-.aps-prod{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(300px,1fr);grid-template-areas:"id plan" "facts plan";gap:22px clamp(20px,4vw,56px);margin-top:56px;padding-top:40px;border-top:1px solid var(--line)}
+.aps-prod{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(300px,1fr);grid-template-areas:"id plan" "facts plan";gap:22px clamp(20px,4vw,56px)}
 .aps-pid{grid-area:id;display:grid;grid-template-columns:auto 1fr;gap:22px;align-items:start}
 .aps-logo{display:block;width:112px;height:112px;border-radius:26px;background-size:cover;background-position:center;box-shadow:0 14px 40px rgba(44,85,240,.28),inset 0 0 0 1px rgba(255,255,255,.08)}
-.aps-pid h2{font:600 clamp(30px,3.6vw,46px)/1.04 var(--f-display);letter-spacing:-.018em}
 .aps-sub{margin-top:8px;color:var(--blue-hi);font-size:16px}
 .aps-ptx{margin-top:10px;max-width:54ch;color:var(--muted);font-size:15.5px}
 .aps-facts{grid-area:facts;list-style:none;margin:0;padding:14px 0 0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border-top:1px solid var(--line)}
@@ -118,12 +116,6 @@
 .aps-hl b{font:600 15px/1.3 var(--f-display)}
 .aps-hl span{font-size:14px;line-height:1.5;color:var(--muted)}
 
-/* advisor result: suggested apps as icons */
-.aps-rapps{list-style:none;margin:12px 0 0;padding:0;display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:18px 10px;max-width:640px}
-.aps-rapps .aps-ico-m{width:60px;height:60px}
-.aps-rapps .aps-bd{right:calc(50% - 36px)}
-.aps-rh .aps-pp{justify-content:flex-end}
-
 /* order dialog */
 .aps-m{position:fixed;inset:0;z-index:300;display:grid;place-items:center;padding:16px}
 .aps-m[hidden]{display:none}
@@ -173,8 +165,6 @@ body.aps-lock{overflow:hidden}
   .aps-ico-m{width:min(62px,100%);height:auto;aspect-ratio:1}
   .aps-bd{right:calc(50% - 36px);top:-8px;padding:2px 5px;font-size:8px;letter-spacing:.02em}
   .aps-lb{font-size:11.5px}
-  .aps-rapps{grid-template-columns:repeat(4,minmax(0,1fr))}
-  .aps-rapps .aps-ico-m{width:min(56px,100%)}
   .aps-tabs{width:100%;border-radius:16px}
   .aps-tab{flex:1 1 auto;padding:0 10px}
   .aps-two{grid-template-columns:1fr}
@@ -189,47 +179,9 @@ body.aps-lock{overflow:hidden}
 @media (max-width:380px){.aps-seg-b{font-size:12px}}
 @media (prefers-reduced-motion:reduce){.aps-dlg,.aps-sheet,.aps-ico-m{transition:none}}
 
-/* Wise Store advisor: a GPT-style composer at the top */
-.aps-adv{margin-top:26px}
-.aps-adv>h2{font:600 clamp(20px,2.2vw,28px)/1.2 var(--f-display);letter-spacing:-.01em;max-width:30ch}
-.aps-cmp{margin-top:16px;border:1px solid var(--line-strong);border-radius:24px;background:var(--panel);transition:border-color .2s,box-shadow .2s}
-.aps-cmp:focus-within{border-color:var(--blue-hi);box-shadow:0 0 0 4px rgba(44,85,240,.14)}
-.aps-cmp textarea{display:block;width:100%;min-height:128px;resize:vertical;padding:20px 22px 8px;border:0;outline:0;background:transparent;color:var(--fg);font:400 16px/1.55 var(--f-body);box-sizing:border-box}
-.aps-cmp textarea::placeholder{color:var(--dim)}
-.aps-cmpf{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;padding:8px 12px 12px 16px}
-.aps-chips{display:flex;flex-wrap:wrap;gap:6px}
-.aps-chip{height:32px;padding:0 12px;border-radius:999px;border:1px solid var(--line-strong);background:transparent;color:var(--muted);font:500 13px/1 var(--f-body);cursor:pointer;transition:color .2s,border-color .2s}
-.aps-chip::before{content:"+ ";color:var(--blue-hi)}
-.aps-chip:hover{color:var(--fg);border-color:var(--blue-hi)}
-.aps-cmpr{display:flex;align-items:center;gap:8px;margin-left:auto}
-.aps-ppl{display:flex;align-items:center;gap:8px;height:40px;padding:0 6px 0 14px;border-radius:999px;border:1px solid var(--line-strong);color:var(--dim);font-size:13px}
-.aps-ppl input{width:56px;height:30px;border:0;outline:0;background:transparent;color:var(--fg);font:500 14px/1 var(--f-body)}
-.aps-go{width:40px;height:40px;display:grid;place-items:center;border-radius:999px;border:0;background:var(--blue);color:#fff;cursor:pointer;transition:transform .12s,background .2s}
-.aps-go:hover{background:#3d63ff}
-.aps-go:active{transform:scale(.94)}
-.aps-hint{margin-top:10px;font-size:13.5px;color:var(--dim)}
-.aps-hint.warn{color:#E5A0A0}
-.aps-res{margin-top:18px;padding:22px;border-radius:22px;border:1px solid var(--blue-hi);background:linear-gradient(180deg,rgba(44,85,240,.10),var(--panel) 60%)}
-.aps-res[hidden],.aps-advn[hidden]{display:none}
-.aps-rh{display:flex;flex-wrap:wrap;align-items:flex-start;justify-content:space-between;gap:12px}
-.aps-rh h3{font:600 clamp(24px,2.6vw,32px)/1.1 var(--f-display);margin-top:8px}
-.aps-rwhy{margin-top:6px;font-size:14px;color:var(--muted)}
-.aps-rh .aps-pp b{font-size:26px}
-.aps-heard{margin-top:18px;display:grid;gap:10px}
-.aps-tags{display:flex;flex-wrap:wrap;gap:6px}
-.aps-tag{display:inline-flex;align-items:center;height:28px;padding:0 10px;border-radius:999px;background:rgba(44,85,240,.18);color:#fff;font-size:13px}
-.aps-rk{display:block;margin-top:20px}
-.aps-start{margin:10px 0 0;padding-left:20px;display:grid;gap:8px;color:var(--fg);font-size:15px}
-.aps-start li::marker{color:var(--blue-hi);font-family:var(--f-mono)}
-.aps-ract{display:flex;flex-wrap:wrap;gap:10px;margin-top:20px}
-.aps-advn{margin-top:10px;font-size:13px;color:var(--dim)}
 .aps-dlg textarea{width:100%;min-width:0;box-sizing:border-box;padding:10px 12px;border-radius:12px;border:1px solid var(--line-strong);background:#05070D;color:var(--fg);font:400 14.5px/1.45 var(--f-body);resize:vertical}
 .aps-dlg textarea:focus{outline:none;border-color:var(--blue-hi)}
-@media (max-width:680px){
-  .aps-cmpf{padding:8px 10px 10px}
-  .aps-cmpr{width:100%;justify-content:flex-end}
-  .aps-res{padding:18px}
-}
+.aps-pid h1{font:600 clamp(34px,4.4vw,56px)/1.04 var(--f-display);letter-spacing:-.018em}
 
 </style>
 <style id="cur-css">
@@ -280,7 +232,7 @@ body.aps-lock{overflow:hidden}
 <meta property="og:image:alt" content="Wise Data: IA privada e infraestructura criptográfica para la era poscuántica">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Wise Store | Wise Office and OnWise apps">
-<meta name="twitter:description" content="Describe your office and get a suggested Wise Office setup. Every app in Wise Office and OnWise, the plans from Team to Sovereign, and one button to buy.">
+<meta name="twitter:description" content="Wise Office, the private AI office: pick a plan from Team to Sovereign, see every app, and add OnWise, the agentic messenger, on top.">
 <script type="application/ld+json" id="wd-ld">{"@context": "https://schema.org", "@graph": [{"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Wise Data", "item": "https://wisedata.sg/"}, {"@type": "ListItem", "position": 2, "name": "Wise Store", "item": "https://wisedata.sg/apps/"}]}]}</script>
 <style id="l10n-nav">.brand{flex:0 0 auto}.logo{flex:0 0 auto;object-fit:contain}@media (max-width:520px){.logo{height:21px}.nav-r{gap:5px}.nav-r .burger{height:38px;padding:0 9px 0 11px;gap:5px;font-size:12.5px}.nav-r .btn{height:38px;padding:0 11px;font-size:12.5px;white-space:nowrap}.nav-r .lsw-b{height:38px;padding:0 9px}}@media (max-width:420px){.nav-r .burger{font-size:12px;padding:0 7px 0 9px}.nav-r .btn{font-size:12px;padding:0 8px}.nav-r .lsw-b{padding:0 7px}.nav-r{gap:3px}}@media (max-width:370px){.nav-r .btn-primary{display:none}}</style><style id="l10n-css">h1,h2,h3,h4,p,li,b,em,span,a,label,button{overflow-wrap:break-word}p,li{hyphens:auto}.hm-stat,.hm-stats>*{min-width:0}[class*="we-"]{min-width:0}.we-cc,.we-pass-h{max-width:100%}.we-pane-h{flex-wrap:wrap}.we-live{white-space:normal}.we-pane-h,.we-pane-h b{min-width:0;white-space:normal;overflow-wrap:anywhere}</style><style id="l10n-long">.hm-big{font-size:clamp(32px,3.6vw,60px);hyphens:auto;overflow-wrap:anywhere}</style>
 </head>
@@ -342,40 +294,18 @@ body.aps-lock{overflow:hidden}
 </header>
 <main class="sub aps-main">
 <section class="aps-wrap">
-  <div class="aps-head">
-    <div class="crumb"><a href="/es/">Wise Data</a><i>/</i><span>Wise Store</span></div>
-    <h1>Wise Store</h1>
-  </div>
-  <section class="aps-adv" aria-labelledby="aps-advt">
-    <h2 id="aps-advt">Describe your use case. Wise Data suggests the best offer and setup.</h2>
-    <div class="aps-cmp">
-      <label for="aps-uc" class="sr">Describe your office</label>
-      <textarea id="aps-uc" rows="4" placeholder="Our office: 40 people, a law firm in Singapore. Routine: NDA reviews, client intake, time sheets. Most costly: contract review by senior lawyers. Pain in the neck: files scattered across email and shared drives. What makes money: cross-border M&amp;A work."></textarea>
-      <div class="aps-cmpf">
-        <div class="aps-chips" aria-label="Add a section"><button type="button" class="aps-chip" data-prompt="Our office: ">Our office</button><button type="button" class="aps-chip" data-prompt="Routine work: ">Routine work</button><button type="button" class="aps-chip" data-prompt="Most costly: ">Most costly</button><button type="button" class="aps-chip" data-prompt="Pain in the neck: ">Pain in the neck</button><button type="button" class="aps-chip" data-prompt="What makes money: ">What makes money</button></div>
-        <div class="aps-cmpr">
-          <label class="aps-ppl"><span>Personas</span><input id="aps-ppl" inputmode="numeric" placeholder="40" maxlength="6"></label>
-          <button type="button" class="aps-go" id="aps-go" aria-label="Suggest my setup"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5M5 12l7-7 7 7"/></svg></button>
-        </div>
-      </div>
-    </div>
-    <p class="aps-hint" id="aps-hint">Tell us about your office, your routine, what costs the most, what hurts, and what makes money.</p>
-    <div class="aps-res" id="aps-res" hidden aria-live="polite"></div>
-    <p class="aps-advn" id="aps-advn" hidden>An instant suggestion from your description. Wise Data reviews it and replies with the final offer and setup.</p>
-    <script type="application/json" id="aps-adv">{"rules": [{"id": "finance", "label": "Finance and payments", "re": "invoice|reconcil|payment|accounting|bookkeep|expense|payroll|treasury|statement|budget|cash|ledger|счет|счёт|сверк|платеж|платёж|бухгалт|финанс|казнач", "products": ["Wise Agents", "Wise Docs", "Wise Sign"], "start": "Morning reconciliations: agents match statements and draft payments; a person approves every payment."}, {"id": "legal", "label": "Contracts and legal", "re": "contract|nda|legal|lawyer|clause|redline|compliance|counsel|due diligence|kyc|договор|юрист|юридич|комплаенс", "products": ["Wise Docs", "Wise Sign", "Wise Agents"], "start": "Contract pre-screening: agents pull out clauses and flag risks; your lawyers decide."}, {"id": "reports", "label": "Reports and documents", "re": "report|board|memo|deck|proposal|document|excel|spreadsheet|summar|отчет|отчёт|документ|презентац|таблиц", "products": ["Wise Docs", "Wise Terminal", "Wise Agents"], "start": "Reports and board papers drafted from your own files, ready for a person to check."}, {"id": "files", "label": "Scattered files and knowledge", "re": "file|shared drive|dropbox|google drive|sharepoint|scatter|search|knowledge|archive|find|файл|архив|поиск|знани|разбросан", "products": ["Wise Drive", "Wise Terminal", "Wise City"], "start": "One encrypted drive your team and agents can search in plain language."}, {"id": "meetings", "label": "Meetings and calls", "re": "meeting|call|zoom|teams|minutes|notes|follow.?up|встреч|созвон|звонк|совещан|протокол", "products": ["Wise Meet", "Llamadas", "Agents in the chat"], "start": "Meetings where agents take notes and turn decisions into tasks with owners."}, {"id": "clients", "label": "Clients, partners and deals", "re": "client|customer|partner|deal|investor|onboard|intake|crm|клиент|партнер|партнёр|сделк|инвестор", "products": ["Salas", "Agents in the chat", "Market"], "start": "Private rooms with each client or partner, with your agents in the conversation."}, {"id": "support", "label": "Inbox and support", "re": "email|inbox|support|ticket|question|reply|helpdesk|почт|письм|поддержк|тикет|вопрос", "products": ["Wise Agents", "Wise Terminal", "Salas"], "start": "First drafts of replies from your own knowledge base; staff release every reply."}, {"id": "security", "label": "Passwords and security", "re": "password|access|leak|security|phishing|device|breach|пароль|доступ|утечк|безопасн|фишинг", "products": ["Wise Vault", "Wise Radar"], "start": "Passwords sealed per item, with leaked passwords and new devices flagged first."}, {"id": "people", "label": "Hiring and HR", "re": "hiring|recruit|hr\\b|onboarding|cv|resume|leave|staff question|найм|кадр|резюме|онбординг", "products": ["Wise Agents", "Wise City"], "start": "CV screening and onboarding answers from your own handbook, reviewed by HR."}, {"id": "sales", "label": "Sales and marketing", "re": "sales|lead|marketing|pipeline|outreach|campaign|продаж|лид|маркетинг|воронк", "products": ["Wise Agents", "Salas", "Market"], "start": "Lead research and follow-ups prepared by agents; you send what goes out."}, {"id": "infra", "label": "Own infrastructure and data residency", "re": "server|data cent|on.?prem|own hardware|own model|gpu|nvidia|in.?country|residency|regulat|sovereign|government|ministry|\\bbanks?\\b(?!\\s*(statement|transfer|account|feed|fee|detail))|сервер|дата.?центр|своем железе|своём железе|регулятор|госу|министер|суверен", "products": ["Company node", "Cómputo privado", "Implantación gestionada", "Data Room"], "start": "Wise Office Enterprise on your own node and private models, installed by our team.", "plan": "Empresas"}], "sovereign": "government|ministry|central bank|\\bbanks?\\b(?!\\s*(statement|transfer|account|feed|fee|detail))|isolated|air.?gap|sovereign|military|госу|министер|изолир|суверен", "apps": {"Wise Agents": "agents", "Wise Terminal": "terminal", "Wise Drive": "drive", "Wise Docs": "docs", "Wise Sign": "sign", "Wise Meet": "meet", "Wise Vault": "vault", "Wise Radar": "radar", "Wise City": "city", "Data Room": "dataroom", "Company node": "node", "Cómputo privado": "compute", "Implantación gestionada": "deploy", "Salas": "rooms", "Llamadas": "calls", "Agents in the chat": "agentchat", "Delegar": "delegate", "Wise Person": "person", "Market": "market"}}</script>
-  </section>
   <section class="aps-prod" aria-labelledby="aps-on">
     <div class="aps-pid">
       <span class="aps-logo" style="background-image:var(--lg-office)" aria-hidden="true"></span>
       <div>
-        <h2 id="aps-on">Wise Office</h2>
+        <h1 id="aps-on">Wise Office</h1>
         <p class="aps-sub">The private AI office, with OnWise on top</p>
-        <p class="aps-ptx">Agents do the routine work on your encrypted files, and a person approves what matters. Every plan includes every app below.</p>
+        <p class="aps-ptx">Agents do the routine work on your encrypted files, and a person approves what matters. OnWise, the agentic messenger, comes on top.</p>
       </div>
     </div>
     <ul class="aps-facts">
-      <li><b>2</b><span>layers</span></li>
-      <li><b>19</b><span>apps</span></li>
+      <li><b>18</b><span>apps</span></li>
+      <li><b>Free</b><span>OnWise</span></li>
       <li><b>4</b><span>plans</span></li>
       <li><b>Yours</b><span>keys</span></li>
     </ul>
@@ -388,31 +318,31 @@ body.aps-lock{overflow:hidden}
       </div>
     </div>
   </section>
-  <div class="aps-tabs" role="group" aria-label="Show apps"><button type="button" class="aps-tab" data-filter="all" aria-pressed="true">All apps</button><button type="button" class="aps-tab" data-filter="l2" aria-pressed="false">L2 Wise Office</button><button type="button" class="aps-tab" data-filter="l3" aria-pressed="false">L3 OnWise</button></div>
+  <div class="aps-tabs" role="group" aria-label="Show apps"><button type="button" class="aps-tab" data-filter="all" aria-pressed="true">All apps</button><button type="button" class="aps-tab" data-filter="l2" aria-pressed="false">Wise Office</button><button type="button" class="aps-tab" data-filter="l3" aria-pressed="false">OnWise</button></div>
   <div class="aps-list" id="aps-list" data-f="all">
   <section class="aps-lay" data-layer="l2" id="l2" aria-labelledby="apsl-l2">
     <div class="aps-lh">
       <span class="aps-lgo" style="background-image:var(--lg-office)" aria-hidden="true"></span>
       <div>
-        <h2 id="apsl-l2"><span class="aps-l">L2</span>Wise Office<span class="aps-n">13 apps</span></h2>
+        <h2 id="apsl-l2">Wise Office<span class="aps-n">14 apps</span></h2>
         <p class="aps-role">Workspace and AI agents</p>
       </div>
     </div>
-    <div class="aps-home"><ul class="aps-grid"><li><button type="button" class="aps-app" data-app="agents" aria-label="Wise Agents" aria-haspopup="dialog"><span class="aps-ico aps-ico-m" style="--c:#2C55F0"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="3.2"/><path d="M5.5 20c.8-3.6 3.4-5.5 6.5-5.5s5.7 1.9 6.5 5.5"/><path d="M18 4.5l1.5 1.5L22 3.5"/></svg></span><span class="aps-lb">Wise Agents</span></button></li><li><button type="button" class="aps-app" data-app="terminal" aria-label="Wise Terminal" aria-haspopup="dialog"><span class="aps-ico aps-ico-m" style="--c:#1F2937"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4.5" width="18" height="15" rx="2.5"/><path d="M7 10l3 2.5L7 15M12.5 15H17"/></svg></span><span class="aps-lb">Wise Terminal</span></button></li><li><button type="button" class="aps-app" data-app="drive" aria-label="Wise Drive" aria-haspopup="dialog"><span class="aps-ico aps-ico-m" style="--c:#0EA5E9"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 7.5a2 2 0 0 1 2-2h4l2 2h7a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2h-13a2 2 0 0 1-2-2z"/><rect x="9.5" y="12" width="5" height="4" rx="1"/><path d="M10.5 12v-1a1.5 1.5 0 0 1 3 0v1"/></svg></span><span class="aps-lb">Wise Drive</span></button></li><li><button type="button" class="aps-app" data-app="docs" aria-label="Wise Docs" aria-haspopup="dialog"><span class="aps-ico aps-ico-m" style="--c:#2563EB"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 3h7l4 4v14H7z"/><path d="M14 3v4h4M10 12h5M10 15h5M10 18h3"/></svg></span><span class="aps-lb">Wise Docs</span></button></li><li><button type="button" class="aps-app" data-app="sign" aria-label="Wise Sign" aria-haspopup="dialog"><span class="aps-ico aps-ico-m" style="--c:#F59E0B"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 17c2.5 0 3.5-6 5.5-6S11 16 13 16s2.2-3 3.5-3 1.5 2 3.5 2"/><path d="M4 21h16"/></svg></span><span class="aps-lb">Wise Sign</span></button></li><li><button type="button" class="aps-app" data-app="meet" aria-label="Wise Meet" aria-haspopup="dialog"><span class="aps-ico aps-ico-m" style="--c:#10B981"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="6" width="13" height="12" rx="2.5"/><path d="M16 10.5l5-3v9l-5-3"/></svg></span><span class="aps-lb">Wise Meet</span></button></li><li><button type="button" class="aps-app" data-app="vault" aria-label="Wise Vault" aria-haspopup="dialog"><span class="aps-ico aps-ico-m" style="--c:#EF4444"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="8" cy="15" r="4"/><path d="M11 12l8-8M16 7l2.5 2.5M14 9l2 2"/></svg></span><span class="aps-lb">Wise Vault</span></button></li><li><button type="button" class="aps-app" data-app="radar" aria-label="Wise Radar" aria-haspopup="dialog"><span class="aps-ico aps-ico-m" style="--c:#F97316"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><path d="M12 12l6-5"/></svg></span><span class="aps-lb">Wise Radar</span></button></li><li><button type="button" class="aps-app" data-app="city" aria-label="Wise City" aria-haspopup="dialog"><span class="aps-ico aps-ico-m" style="--c:#14B8A6"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l7.8 4.5v9L12 21l-7.8-4.5v-9z"/><path d="M12 12l7.8-4.5M12 12v9M12 12L4.2 7.5"/></svg></span><span class="aps-lb">Wise City</span></button></li><li><button type="button" class="aps-app" data-app="dataroom" aria-label="Data Room" aria-haspopup="dialog"><span class="aps-ico aps-ico-m" style="--c:#475569"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="4" width="17" height="5" rx="1.2"/><path d="M5 9v9.5A1.5 1.5 0 0 0 6.5 20h11a1.5 1.5 0 0 0 1.5-1.5V9"/><path d="M10 13h4"/></svg></span><span class="aps-lb">Data Room</span></button></li><li><button type="button" class="aps-app" data-app="node" aria-label="Company node, Enterprise" aria-haspopup="dialog"><span class="aps-ico aps-ico-m" style="--c:#0F766E"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="4" width="16" height="6" rx="1.5"/><rect x="4" y="14" width="16" height="6" rx="1.5"/><path d="M8 7h.01M8 17h.01M12 10v4"/></svg></span><span class="aps-bd">Empresas</span><span class="aps-lb">Company node</span></button></li><li><button type="button" class="aps-app" data-app="compute" aria-label="Private compute, Enterprise" aria-haspopup="dialog"><span class="aps-ico aps-ico-m" style="--c:#4338CA"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="6" y="6" width="12" height="12" rx="2"/><rect x="9.5" y="9.5" width="5" height="5" rx="1"/><path d="M9 3v3M15 3v3M9 18v3M15 18v3M3 9h3M3 15h3M18 9h3M18 15h3"/></svg></span><span class="aps-bd">Empresas</span><span class="aps-lb">Cómputo privado</span></button></li><li><button type="button" class="aps-app" data-app="deploy" aria-label="Managed deployment, Enterprise" aria-haspopup="dialog"><span class="aps-ico aps-ico-m" style="--c:#334155"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l7 4v5c0 4.4-3 7.6-7 9-4-1.4-7-4.6-7-9V7z"/><path d="M9 12l2 2 4-4"/></svg></span><span class="aps-bd">Empresas</span><span class="aps-lb">Implantación gestionada</span></button></li></ul></div>
-    <p class="aps-lnote">The apps every plan includes. Apps marked Enterprise come with the Enterprise and Sovereign plans.</p>
+    <div class="aps-home"><ul class="aps-grid"><li><button type="button" class="aps-app" data-app="agents" aria-label="Wise Agents" aria-haspopup="dialog"><span class="aps-ico aps-ico-m" style="--c:#2C55F0"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="3.2"/><path d="M5.5 20c.8-3.6 3.4-5.5 6.5-5.5s5.7 1.9 6.5 5.5"/><path d="M18 4.5l1.5 1.5L22 3.5"/></svg></span><span class="aps-lb">Wise Agents</span></button></li><li><button type="button" class="aps-app" data-app="terminal" aria-label="Wise Terminal" aria-haspopup="dialog"><span class="aps-ico aps-ico-m" style="--c:#1F2937"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4.5" width="18" height="15" rx="2.5"/><path d="M7 10l3 2.5L7 15M12.5 15H17"/></svg></span><span class="aps-lb">Wise Terminal</span></button></li><li><button type="button" class="aps-app" data-app="drive" aria-label="Wise Drive" aria-haspopup="dialog"><span class="aps-ico aps-ico-m" style="--c:#0EA5E9"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 7.5a2 2 0 0 1 2-2h4l2 2h7a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2h-13a2 2 0 0 1-2-2z"/><rect x="9.5" y="12" width="5" height="4" rx="1"/><path d="M10.5 12v-1a1.5 1.5 0 0 1 3 0v1"/></svg></span><span class="aps-lb">Wise Drive</span></button></li><li><button type="button" class="aps-app" data-app="docs" aria-label="Wise Docs" aria-haspopup="dialog"><span class="aps-ico aps-ico-m" style="--c:#2563EB"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 3h7l4 4v14H7z"/><path d="M14 3v4h4M10 12h5M10 15h5M10 18h3"/></svg></span><span class="aps-lb">Wise Docs</span></button></li><li><button type="button" class="aps-app" data-app="sign" aria-label="Wise Sign" aria-haspopup="dialog"><span class="aps-ico aps-ico-m" style="--c:#F59E0B"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 17c2.5 0 3.5-6 5.5-6S11 16 13 16s2.2-3 3.5-3 1.5 2 3.5 2"/><path d="M4 21h16"/></svg></span><span class="aps-lb">Wise Sign</span></button></li><li><button type="button" class="aps-app" data-app="meet" aria-label="Wise Meet" aria-haspopup="dialog"><span class="aps-ico aps-ico-m" style="--c:#10B981"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="6" width="13" height="12" rx="2.5"/><path d="M16 10.5l5-3v9l-5-3"/></svg></span><span class="aps-lb">Wise Meet</span></button></li><li><button type="button" class="aps-app" data-app="vault" aria-label="Wise Vault" aria-haspopup="dialog"><span class="aps-ico aps-ico-m" style="--c:#EF4444"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="8" cy="15" r="4"/><path d="M11 12l8-8M16 7l2.5 2.5M14 9l2 2"/></svg></span><span class="aps-lb">Wise Vault</span></button></li><li><button type="button" class="aps-app" data-app="radar" aria-label="Wise Radar" aria-haspopup="dialog"><span class="aps-ico aps-ico-m" style="--c:#F97316"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><path d="M12 12l6-5"/></svg></span><span class="aps-lb">Wise Radar</span></button></li><li><button type="button" class="aps-app" data-app="city" aria-label="Wise City" aria-haspopup="dialog"><span class="aps-ico aps-ico-m" style="--c:#14B8A6"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l7.8 4.5v9L12 21l-7.8-4.5v-9z"/><path d="M12 12l7.8-4.5M12 12v9M12 12L4.2 7.5"/></svg></span><span class="aps-lb">Wise City</span></button></li><li><button type="button" class="aps-app" data-app="code" aria-label="Wise Code, Soon" aria-haspopup="dialog"><span class="aps-ico aps-ico-m" style="--c:#7C3AED"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8.5 7L3.5 12l5 5M15.5 7l5 5-5 5M13.5 5l-3 14"/></svg></span><span class="aps-bd">Soon</span><span class="aps-lb">Wise Code</span></button></li><li><button type="button" class="aps-app" data-app="dataroom" aria-label="Data Room" aria-haspopup="dialog"><span class="aps-ico aps-ico-m" style="--c:#475569"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="4" width="17" height="5" rx="1.2"/><path d="M5 9v9.5A1.5 1.5 0 0 0 6.5 20h11a1.5 1.5 0 0 0 1.5-1.5V9"/><path d="M10 13h4"/></svg></span><span class="aps-lb">Data Room</span></button></li><li><button type="button" class="aps-app" data-app="node" aria-label="Company node, Enterprise" aria-haspopup="dialog"><span class="aps-ico aps-ico-m" style="--c:#0F766E"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="4" width="16" height="6" rx="1.5"/><rect x="4" y="14" width="16" height="6" rx="1.5"/><path d="M8 7h.01M8 17h.01M12 10v4"/></svg></span><span class="aps-bd">Empresas</span><span class="aps-lb">Company node</span></button></li><li><button type="button" class="aps-app" data-app="compute" aria-label="Private compute, Enterprise" aria-haspopup="dialog"><span class="aps-ico aps-ico-m" style="--c:#4338CA"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="6" y="6" width="12" height="12" rx="2"/><rect x="9.5" y="9.5" width="5" height="5" rx="1"/><path d="M9 3v3M15 3v3M9 18v3M15 18v3M3 9h3M3 15h3M18 9h3M18 15h3"/></svg></span><span class="aps-bd">Empresas</span><span class="aps-lb">Cómputo privado</span></button></li><li><button type="button" class="aps-app" data-app="deploy" aria-label="Managed deployment, Enterprise" aria-haspopup="dialog"><span class="aps-ico aps-ico-m" style="--c:#334155"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l7 4v5c0 4.4-3 7.6-7 9-4-1.4-7-4.6-7-9V7z"/><path d="M9 12l2 2 4-4"/></svg></span><span class="aps-bd">Empresas</span><span class="aps-lb">Implantación gestionada</span></button></li></ul></div>
+    <p class="aps-lnote">Apps marked Enterprise come with the Enterprise and Sovereign plans. Apps marked Soon are being built.</p>
   </section><section class="aps-lay" data-layer="l3" id="l3" aria-labelledby="apsl-l3">
     <div class="aps-lh">
       <span class="aps-lgo" style="background-image:var(--wlogo)" aria-hidden="true"></span>
       <div>
-        <h2 id="apsl-l3"><span class="aps-l">L3</span>OnWise<span class="aps-n">6 apps</span></h2>
+        <h2 id="apsl-l3">OnWise<span class="aps-n">4 apps</span></h2>
         <p class="aps-role">Agentic messenger on top of Wise Office</p>
       </div>
     </div>
-    <div class="aps-home"><ul class="aps-grid"><li><button type="button" class="aps-app" data-app="rooms" aria-label="Salas" aria-haspopup="dialog"><span class="aps-ico aps-ico-m" style="--c:#2C55F0"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 6.5a2 2 0 0 1 2-2h11a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H11l-4.5 3.5v-3.5a2 2 0 0 1-2-2z"/></svg></span><span class="aps-lb">Salas</span></button></li><li><button type="button" class="aps-app" data-app="calls" aria-label="Llamadas" aria-haspopup="dialog"><span class="aps-ico aps-ico-m" style="--c:#10B981"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6.5 4h3l1.5 4-2 1.5a10 10 0 0 0 5.5 5.5L16 13l4 1.5v3a2 2 0 0 1-2.2 2A15.5 15.5 0 0 1 4.5 6.2 2 2 0 0 1 6.5 4z"/></svg></span><span class="aps-lb">Llamadas</span></button></li><li><button type="button" class="aps-app" data-app="agentchat" aria-label="Agents in the chat" aria-haspopup="dialog"><span class="aps-ico aps-ico-m" style="--c:#0EA5E9"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 6.5a2 2 0 0 1 2-2h11a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H11l-4.5 3.5v-3.5a2 2 0 0 1-2-2z"/><circle cx="12" cy="9.5" r="1.8"/><path d="M9 14c.6-1.3 1.7-2 3-2s2.4.7 3 2"/></svg></span><span class="aps-lb">Agents in the chat</span></button></li><li><button type="button" class="aps-app" data-app="delegate" aria-label="Delegar" aria-haspopup="dialog"><span class="aps-ico aps-ico-m" style="--c:#F59E0B"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h12M12 7l5 5-5 5"/><path d="M20 5v14"/></svg></span><span class="aps-lb">Delegar</span></button></li><li><button type="button" class="aps-app" data-app="person" aria-label="Wise Person" aria-haspopup="dialog"><span class="aps-ico aps-ico-m" style="--c:#64748B"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="3.5"/><path d="M5 20c1-3.8 3.7-5.5 7-5.5s6 1.7 7 5.5"/></svg></span><span class="aps-lb">Wise Person</span></button></li><li><button type="button" class="aps-app" data-app="market" aria-label="Market, Pro" aria-haspopup="dialog"><span class="aps-ico aps-ico-m" style="--c:#EF4444"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9l1.5-4.5h13L20 9"/><path d="M4 9h16v2a2.7 2.7 0 0 1-5.3 0 2.7 2.7 0 0 1-5.4 0A2.7 2.7 0 0 1 4 11z"/><path d="M5.5 13v6.5h13V13"/></svg></span><span class="aps-bd">Pro</span><span class="aps-lb">Market</span></button></li></ul></div>
+    <div class="aps-home"><ul class="aps-grid"><li><button type="button" class="aps-app" data-app="rooms" aria-label="Salas" aria-haspopup="dialog"><span class="aps-ico aps-ico-m" style="--c:#2C55F0"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 6.5a2 2 0 0 1 2-2h11a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H11l-4.5 3.5v-3.5a2 2 0 0 1-2-2z"/></svg></span><span class="aps-lb">Salas</span></button></li><li><button type="button" class="aps-app" data-app="calls" aria-label="Llamadas" aria-haspopup="dialog"><span class="aps-ico aps-ico-m" style="--c:#10B981"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6.5 4h3l1.5 4-2 1.5a10 10 0 0 0 5.5 5.5L16 13l4 1.5v3a2 2 0 0 1-2.2 2A15.5 15.5 0 0 1 4.5 6.2 2 2 0 0 1 6.5 4z"/></svg></span><span class="aps-lb">Llamadas</span></button></li><li><button type="button" class="aps-app" data-app="agentchat" aria-label="Executive Agents" aria-haspopup="dialog"><span class="aps-ico aps-ico-m" style="--c:#0EA5E9"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 6.5a2 2 0 0 1 2-2h11a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H11l-4.5 3.5v-3.5a2 2 0 0 1-2-2z"/><circle cx="12" cy="9.5" r="1.8"/><path d="M9 14c.6-1.3 1.7-2 3-2s2.4.7 3 2"/></svg></span><span class="aps-lb">Executive Agents</span></button></li><li><button type="button" class="aps-app" data-app="market" aria-label="Market, Pro" aria-haspopup="dialog"><span class="aps-ico aps-ico-m" style="--c:#EF4444"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9l1.5-4.5h13L20 9"/><path d="M4 9h16v2a2.7 2.7 0 0 1-5.3 0 2.7 2.7 0 0 1-5.4 0A2.7 2.7 0 0 1 4 11z"/><path d="M5.5 13v6.5h13V13"/></svg></span><span class="aps-bd">Pro</span><span class="aps-lb">Market</span></button></li></ul></div>
     <p class="aps-lnote">Included free with every Wise Office plan. OnWise Pro, <span class="px" data-sgd="S$13.49" data-usd="US$9.99">S$13.49</span> a month billed by Apple, adds Market and the network.</p>
   </section>
   </div>
-  <p class="aps-foot">One price per company, not per person. Every plan includes every app. Keys stay with your company.</p>
+  <p class="aps-foot">One price per company, not per person. Keys stay with your company.</p>
 </section>
 </main>
 <div class="aps-m aps-sm" id="aps-s" hidden>
@@ -430,7 +360,7 @@ body.aps-lock{overflow:hidden}
     <div class="aps-dn">
       <h2 class="aps-st">Wise Agents</h2>
       <p class="aps-ds">Agentes que preguntan primero.</p>
-      <p class="aps-dl"><span class="aps-l">L2</span>Wise Office</p>
+      <p class="aps-dl">Wise Office</p>
     </div>
   </div>
   <div class="aps-dg"><button type="button" class="aps-get" data-buy="office">Get</button><span class="aps-di">Included in every Wise Office plan, from Team to Sovereign.</span></div>
@@ -444,7 +374,7 @@ body.aps-lock{overflow:hidden}
     <div class="aps-dn">
       <h2 class="aps-st">Wise Terminal</h2>
       <p class="aps-ds">Su oficina, en una línea de comandos.</p>
-      <p class="aps-dl"><span class="aps-l">L2</span>Wise Office</p>
+      <p class="aps-dl">Wise Office</p>
     </div>
   </div>
   <div class="aps-dg"><button type="button" class="aps-get" data-buy="office">Get</button><span class="aps-di">Included in every Wise Office plan, from Team to Sovereign.</span></div>
@@ -458,7 +388,7 @@ body.aps-lock{overflow:hidden}
     <div class="aps-dn">
       <h2 class="aps-st">Wise Drive</h2>
       <p class="aps-ds">Archivos que ningún servidor puede leer.</p>
-      <p class="aps-dl"><span class="aps-l">L2</span>Wise Office</p>
+      <p class="aps-dl">Wise Office</p>
     </div>
   </div>
   <div class="aps-dg"><button type="button" class="aps-get" data-buy="office">Get</button><span class="aps-di">Included in every Wise Office plan, from Team to Sovereign.</span></div>
@@ -472,7 +402,7 @@ body.aps-lock{overflow:hidden}
     <div class="aps-dn">
       <h2 class="aps-st">Wise Docs</h2>
       <p class="aps-ds">Word. Excel. PDF. Sellados.</p>
-      <p class="aps-dl"><span class="aps-l">L2</span>Wise Office</p>
+      <p class="aps-dl">Wise Office</p>
     </div>
   </div>
   <div class="aps-dg"><button type="button" class="aps-get" data-buy="office">Get</button><span class="aps-di">Included in every Wise Office plan, from Team to Sovereign.</span></div>
@@ -486,7 +416,7 @@ body.aps-lock{overflow:hidden}
     <div class="aps-dn">
       <h2 class="aps-st">Wise Sign</h2>
       <p class="aps-ds">Firmado. Sellado. Demostrable.</p>
-      <p class="aps-dl"><span class="aps-l">L2</span>Wise Office</p>
+      <p class="aps-dl">Wise Office</p>
     </div>
   </div>
   <div class="aps-dg"><button type="button" class="aps-get" data-buy="office">Get</button><span class="aps-di">Included in every Wise Office plan, from Team to Sovereign.</span></div>
@@ -500,7 +430,7 @@ body.aps-lock{overflow:hidden}
     <div class="aps-dn">
       <h2 class="aps-st">Wise Meet</h2>
       <p class="aps-ds">Reúnase con confianza.</p>
-      <p class="aps-dl"><span class="aps-l">L2</span>Wise Office</p>
+      <p class="aps-dl">Wise Office</p>
     </div>
   </div>
   <div class="aps-dg"><button type="button" class="aps-get" data-buy="office">Get</button><span class="aps-di">Included in every Wise Office plan, from Team to Sovereign.</span></div>
@@ -514,7 +444,7 @@ body.aps-lock{overflow:hidden}
     <div class="aps-dn">
       <h2 class="aps-st">Wise Vault</h2>
       <p class="aps-ds">Cada secreto, sellado.</p>
-      <p class="aps-dl"><span class="aps-l">L2</span>Wise Office</p>
+      <p class="aps-dl">Wise Office</p>
     </div>
   </div>
   <div class="aps-dg"><button type="button" class="aps-get" data-buy="office">Get</button><span class="aps-di">Included in every Wise Office plan, from Team to Sovereign.</span></div>
@@ -528,7 +458,7 @@ body.aps-lock{overflow:hidden}
     <div class="aps-dn">
       <h2 class="aps-st">Wise Radar</h2>
       <p class="aps-ds">Sea el primero en saberlo.</p>
-      <p class="aps-dl"><span class="aps-l">L2</span>Wise Office</p>
+      <p class="aps-dl">Wise Office</p>
     </div>
   </div>
   <div class="aps-dg"><button type="button" class="aps-get" data-buy="office">Get</button><span class="aps-di">Included in every Wise Office plan, from Team to Sovereign.</span></div>
@@ -542,7 +472,7 @@ body.aps-lock{overflow:hidden}
     <div class="aps-dn">
       <h2 class="aps-st">Wise City</h2>
       <p class="aps-ds">Una ciudad para su agente.</p>
-      <p class="aps-dl"><span class="aps-l">L2</span>Wise Office</p>
+      <p class="aps-dl">Wise Office</p>
     </div>
   </div>
   <div class="aps-dg"><button type="button" class="aps-get" data-buy="office">Get</button><span class="aps-di">Included in every Wise Office plan, from Team to Sovereign.</span></div>
@@ -550,13 +480,27 @@ body.aps-lock{overflow:hidden}
   <span class="aps-k">Highlights</span>
   <ul class="aps-hl"><li><b>An agent with a desk</b><span>Póngale nombre, elija su rol (jurídico, finanzas, investigación, operaciones, personas, cumplimiento o uno propio) y escriba sus instrucciones: en qué ayuda y qué no hace nunca.</span></li><li><b>Blocks from a skills library</b><span>Parta de la clasificación de NDA, los controles de cierre de mes, un seguimiento de llamadas de capital o un resumen para el consejo, o escriba un bloque propio. Cada uno supera comprobaciones de seguridad, calidad, honestidad y privacidad y va firmado.</span></li><li><b>A city your team shares</b><span>Elija un espacio de equipo y marque los bloques que desea compartir. Sus colegas los ven en su mapa, firmados por usted, y los consultan en sus propios dispositivos. Nada se publica en un mapa público, y no se lee ningún mensaje de los agentes de otras personas.</span></li></ul>
 </article>
+<article class="aps-det" data-app="code">
+  <div class="aps-dh">
+    <span class="aps-ico aps-ico-l" style="--c:#7C3AED"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8.5 7L3.5 12l5 5M15.5 7l5 5-5 5M13.5 5l-3 14"/></svg></span>
+    <div class="aps-dn">
+      <h2 class="aps-st">Wise Code</h2>
+      <p class="aps-ds">Git hosting and CI on machines you own.</p>
+      <p class="aps-dl">Wise Office<span class="aps-dt">Soon</span></p>
+    </div>
+  </div>
+  <div class="aps-dg"><button type="button" class="aps-get" data-buy="office" data-notify="Wise Code">Notify me</button><span class="aps-di">Coming soon. Leave your address and we write once, when it opens.</span></div>
+  <p class="aps-dle">Your code and your CI, on machines you own. Code is encrypted on your devices, history is signed by you, and CI runs on your own Mac instead of paid minutes.</p>
+  <span class="aps-k">Highlights</span>
+  <ul class="aps-hl"><li><b>CI on your own Mac</b><span>Your GitHub Actions jobs run on a Mac you already own, each in a fresh Linux virtual machine that is deleted afterwards. In testing.</span></li><li><b>Move from GitHub or GitLab</b><span>Import a repository with its whole history into your encrypted vault. Issues, pull requests and LFS files do not move. In testing.</span></li><li><b>Sealed code hosting</b><span>Only your members&#x27; devices can read the code, and you choose where each repository lives. Planned, not built yet.</span></li><li><b>Agents as a team</b><span>Claude Code, Codex and local models work as one team, and you approve the plan and the merge. Planned, not built yet.</span></li></ul>
+</article>
 <article class="aps-det" data-app="dataroom">
   <div class="aps-dh">
     <span class="aps-ico aps-ico-l" style="--c:#475569"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="4" width="17" height="5" rx="1.2"/><path d="M5 9v9.5A1.5 1.5 0 0 0 6.5 20h11a1.5 1.5 0 0 0 1.5-1.5V9"/><path d="M10 13h4"/></svg></span>
     <div class="aps-dn">
       <h2 class="aps-st">Data Room</h2>
       <p class="aps-ds">The encrypted company knowledge your agents work from.</p>
-      <p class="aps-dl"><span class="aps-l">L2</span>Wise Office</p>
+      <p class="aps-dl">Wise Office</p>
     </div>
   </div>
   <div class="aps-dg"><button type="button" class="aps-get" data-buy="office">Get</button><span class="aps-di">Included in every Wise Office plan, from Team to Sovereign.</span></div>
@@ -570,7 +514,7 @@ body.aps-lock{overflow:hidden}
     <div class="aps-dn">
       <h2 class="aps-st">Company node</h2>
       <p class="aps-ds">Your files live on nodes in your office or data centre.</p>
-      <p class="aps-dl"><span class="aps-l">L2</span>Wise Office<span class="aps-dt">Empresas</span></p>
+      <p class="aps-dl">Wise Office<span class="aps-dt">Empresas</span></p>
     </div>
   </div>
   <div class="aps-dg"><button type="button" class="aps-get" data-buy="office" data-plan="Enterprise">Get</button><span class="aps-di">Included in the Wise Office Enterprise and Sovereign plans.</span></div>
@@ -584,7 +528,7 @@ body.aps-lock{overflow:hidden}
     <div class="aps-dn">
       <h2 class="aps-st">Cómputo privado</h2>
       <p class="aps-ds">NVIDIA hardware running private models on your premises.</p>
-      <p class="aps-dl"><span class="aps-l">L2</span>Wise Office<span class="aps-dt">Empresas</span></p>
+      <p class="aps-dl">Wise Office<span class="aps-dt">Empresas</span></p>
     </div>
   </div>
   <div class="aps-dg"><button type="button" class="aps-get" data-buy="office" data-plan="Enterprise">Get</button><span class="aps-di">Included in the Wise Office Enterprise and Sovereign plans.</span></div>
@@ -598,7 +542,7 @@ body.aps-lock{overflow:hidden}
     <div class="aps-dn">
       <h2 class="aps-st">Implantación gestionada</h2>
       <p class="aps-ds">Installation, onboarding and a support team in Singapore.</p>
-      <p class="aps-dl"><span class="aps-l">L2</span>Wise Office<span class="aps-dt">Empresas</span></p>
+      <p class="aps-dl">Wise Office<span class="aps-dt">Empresas</span></p>
     </div>
   </div>
   <div class="aps-dg"><button type="button" class="aps-get" data-buy="office" data-plan="Enterprise">Get</button><span class="aps-di">Included in the Wise Office Enterprise and Sovereign plans.</span></div>
@@ -612,7 +556,7 @@ body.aps-lock{overflow:hidden}
     <div class="aps-dn">
       <h2 class="aps-st">Salas</h2>
       <p class="aps-ds">Private rooms with colleagues, partners and agents.</p>
-      <p class="aps-dl"><span class="aps-l">L3</span>OnWise</p>
+      <p class="aps-dl">OnWise</p>
     </div>
   </div>
   <div class="aps-dg"><button type="button" class="aps-get" data-waitlist="onwise">Get</button><span class="aps-di">Included free in OnWise with every Wise Office plan.</span></div>
@@ -626,7 +570,7 @@ body.aps-lock{overflow:hidden}
     <div class="aps-dn">
       <h2 class="aps-st">Llamadas</h2>
       <p class="aps-ds">Voice and video with live translation.</p>
-      <p class="aps-dl"><span class="aps-l">L3</span>OnWise</p>
+      <p class="aps-dl">OnWise</p>
     </div>
   </div>
   <div class="aps-dg"><button type="button" class="aps-get" data-waitlist="onwise">Get</button><span class="aps-di">Included free in OnWise with every Wise Office plan.</span></div>
@@ -638,43 +582,15 @@ body.aps-lock{overflow:hidden}
   <div class="aps-dh">
     <span class="aps-ico aps-ico-l" style="--c:#0EA5E9"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 6.5a2 2 0 0 1 2-2h11a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H11l-4.5 3.5v-3.5a2 2 0 0 1-2-2z"/><circle cx="12" cy="9.5" r="1.8"/><path d="M9 14c.6-1.3 1.7-2 3-2s2.4.7 3 2"/></svg></span>
     <div class="aps-dn">
-      <h2 class="aps-st">Agents in the chat</h2>
-      <p class="aps-ds">Agents answer, take notes and follow up.</p>
-      <p class="aps-dl"><span class="aps-l">L3</span>OnWise</p>
+      <h2 class="aps-st">Executive Agents</h2>
+      <p class="aps-ds">Agents that answer, take notes and follow up.</p>
+      <p class="aps-dl">OnWise</p>
     </div>
   </div>
   <div class="aps-dg"><button type="button" class="aps-get" data-waitlist="onwise">Get</button><span class="aps-di">Included free in OnWise with every Wise Office plan.</span></div>
-  <p class="aps-dle">Bring specialised agents into team discussions. They answer, research and keep the conversation moving.</p>
+  <p class="aps-dle">Bring executive agents into team discussions. They answer, research, take notes and keep the conversation moving.</p>
   <span class="aps-k">Highlights</span>
   <ul class="aps-hl"><li><b>Ask in the room</b><span>Ask a question and an agent answers with what your company knows.</span></li><li><b>Specialists on call</b><span>Bring in legal, finance or research agents when you need them.</span></li><li><b>Rules apply</b><span>Agents follow the same approval rules as in Wise Office.</span></li></ul>
-</article>
-<article class="aps-det" data-app="delegate">
-  <div class="aps-dh">
-    <span class="aps-ico aps-ico-l" style="--c:#F59E0B"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h12M12 7l5 5-5 5"/><path d="M20 5v14"/></svg></span>
-    <div class="aps-dn">
-      <h2 class="aps-st">Delegar</h2>
-      <p class="aps-ds">Hand over work straight from the conversation.</p>
-      <p class="aps-dl"><span class="aps-l">L3</span>OnWise</p>
-    </div>
-  </div>
-  <div class="aps-dg"><button type="button" class="aps-get" data-waitlist="onwise">Get</button><span class="aps-di">Included free in OnWise with every Wise Office plan.</span></div>
-  <p class="aps-dle">Assign research, documents and follow-ups to agents without leaving the conversation.</p>
-  <span class="aps-k">Highlights</span>
-  <ul class="aps-hl"><li><b>Say the task</b><span>Agents plan it and get to work.</span></li><li><b>Owners and status</b><span>Every task has an owner and a status in the room.</span></li><li><b>Usted aprueba</b><span>Anything that spends, signs or sends waits for you.</span></li></ul>
-</article>
-<article class="aps-det" data-app="person">
-  <div class="aps-dh">
-    <span class="aps-ico aps-ico-l" style="--c:#64748B"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="3.5"/><path d="M5 20c1-3.8 3.7-5.5 7-5.5s6 1.7 7 5.5"/></svg></span>
-    <div class="aps-dn">
-      <h2 class="aps-st">Wise Person</h2>
-      <p class="aps-ds">Your own agents for life admin.</p>
-      <p class="aps-dl"><span class="aps-l">L3</span>OnWise</p>
-    </div>
-  </div>
-  <div class="aps-dg"><button type="button" class="aps-get" data-waitlist="onwise">Get</button><span class="aps-di">Included free in OnWise with every Wise Office plan.</span></div>
-  <p class="aps-dle">Your own agents for travel, errands and personal admin, kept apart from work.</p>
-  <span class="aps-k">Highlights</span>
-  <ul class="aps-hl"><li><b>Personal rooms</b><span>Rooms with family and friends.</span></li><li><b>A calendar they plan around</b><span>Your agents see your work calendar only as busy or free.</span></li><li><b>Kept apart</b><span>Work agents cannot read your personal space.</span></li></ul>
 </article>
 <article class="aps-det" data-app="market">
   <div class="aps-dh">
@@ -682,7 +598,7 @@ body.aps-lock{overflow:hidden}
     <div class="aps-dn">
       <h2 class="aps-st">Market</h2>
       <p class="aps-ds">See offers and start a deal with other companies.</p>
-      <p class="aps-dl"><span class="aps-l">L3</span>OnWise<span class="aps-dt">Pro</span></p>
+      <p class="aps-dl">OnWise<span class="aps-dt">Pro</span></p>
     </div>
   </div>
   <div class="aps-dg"><button type="button" class="aps-get" data-waitlist="onwise">Get</button><span class="aps-di">Comes with OnWise Pro, <span class="px" data-nocur>US$9.99</span> a month billed by Apple.</span></div>
@@ -695,7 +611,7 @@ body.aps-lock{overflow:hidden}
   <div class="aps-mb" data-close></div>
   <div class="aps-dlg" role="dialog" aria-modal="true" aria-labelledby="aps-mt">
     <button type="button" class="aps-x" data-close aria-label="Cerrar"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
-    <span class="aps-k">Order</span>
+    <span class="aps-k" id="aps-mk">Order</span>
     <h2 id="aps-mt">Get Wise Office</h2>
     <form id="aps-form" novalidate>
       <fieldset class="aps-fs"><legend>Plan</legend><label class="aps-opt"><input type="radio" name="plan" value="Team"><span><b>Equipo</b><b><span class="px" data-sgd="S$1,337" data-usd="US$990">S$1,337</span></b><i>al mes, facturado anualmente</i><small>Up to 25 people. Small firms and family offices</small></span></label><label class="aps-opt"><input type="radio" name="plan" value="Business" checked><span><b>Empresa</b><b><span class="px" data-sgd="S$3,915" data-usd="US$2,900">S$3,915</span></b><i>al mes, facturado anualmente</i><small>Up to 100 people. Law firms, clinics, growing companies</small></span></label><label class="aps-opt"><input type="radio" name="plan" value="Enterprise"><span><b>Empresas</b><b><span class="px" data-sgd="S$13,365" data-usd="US$9,900">S$13,365</span></b><i>al mes, facturado anualmente</i><small>Up to 500 people. Your company&#x27;s own node and private models</small></span></label><label class="aps-opt"><input type="radio" name="plan" value="Sovereign"><span><b>Sovereign</b><b><span class="px" data-sgd="S$54,000" data-usd="US$40,000">S$54,000</span></b><i>al mes o más, según orden de pedido</i><small>Isolated deployment for banks, government and large groups</small></span></label></fieldset>
@@ -709,7 +625,7 @@ body.aps-lock{overflow:hidden}
       </div>
       <label><span>About your office <span class="aps-o">(opcional)</span></span><textarea name="usecase" rows="3"></textarea></label>
       <input type="checkbox" name="botcheck" tabindex="-1" autocomplete="off" aria-hidden="true" class="aps-hp">
-      <button class="btn btn-primary" type="submit">Send order</button>
+      <button class="btn btn-primary" type="submit" id="aps-send">Send order</button>
       <p class="aps-note" id="aps-note" role="status"></p>
       <p class="aps-fine">We reply from be@wisedata.sg with the order form. Nothing is charged here. See our <a href="/privacy/">Política de privacidad</a>.</p>
     </form>
@@ -744,7 +660,7 @@ function o(x){b.setAttribute('aria-expanded',String(x));m.hidden=!x;b.closest('.
 b.addEventListener('click',()=>o(m.hidden));m.addEventListener('click',ev=>{if(ev.target.closest('a'))o(false)});
 document.addEventListener('keydown',ev=>{if(ev.key==='Escape'&&!m.hidden){o(false);b.focus()}});
 document.addEventListener('click',ev=>{if(!m.hidden&&!ev.target.closest('.nav'))o(false)})})();
-/* Wise Store page: layer tabs (#l2, #l3 in the URL hash), the Wise Office plan picker, the app sheet
+/* Wise Store page: tabs (#l2, #l3 in the URL hash), the Wise Office plan picker, the app sheet
    (an App Store style card opened from a home-screen icon) and the order dialog. */
 (function () {
   var list = document.getElementById('aps-list');
@@ -803,14 +719,19 @@ document.addEventListener('click',ev=>{if(!m.hidden&&!ev.target.closest('.nav'))
   /* order dialog */
   var modal = document.getElementById('aps-m'), form = document.getElementById('aps-form');
   var note = document.getElementById('aps-note'), title = document.getElementById('aps-mt');
-  var defTitle = title.textContent, lastFocus = null, suggested = '';
+  var defTitle = title.textContent, lastFocus = null, suggested = '', notify = '';
+  var mark = document.getElementById('aps-mk'), send = document.getElementById('aps-send'), plans = form.querySelector('.aps-fs');
   var LIVE = location.protocol.indexOf('http') === 0 && !/claude\.ai|claudeusercontent|anthropic|localhost|127\.0\.0\.1/.test(location.hostname);
 
   function openOrder(btn, opts) {
     opts = opts || {};
     lastFocus = sheet.hidden ? btn : sheetFrom;
     closeSheet(true);
-    title.textContent = opts.title || defTitle;
+    notify = opts.notify || '';
+    title.textContent = notify ? notify + ': tell me when it opens' : (opts.title || defTitle);
+    mark.textContent = notify ? 'Waitlist' : 'Order';
+    send.textContent = notify ? 'Notify me' : 'Send order';
+    plans.hidden = !!notify;
     var r = form.querySelector('input[name="plan"][value="' + (opts.plan || plan) + '"]');
     if (r) r.checked = true;
     if (opts.usecase) form.elements.usecase.value = opts.usecase;
@@ -830,7 +751,7 @@ document.addEventListener('click',ev=>{if(!m.hidden&&!ev.target.closest('.nav'))
     if (!t) return;
     if (t.hasAttribute('data-waitlist')) { closeSheet(true); lock(false); return; }
     if (t.classList.contains('aps-seg-b')) { pickPlan(t.dataset.plan); return; }
-    if (t.hasAttribute('data-buy')) { openOrder(t, { plan: t.getAttribute('data-plan') || plan }); return; }
+    if (t.hasAttribute('data-buy')) { openOrder(t, { plan: t.getAttribute('data-plan') || plan, notify: t.getAttribute('data-notify') }); return; }
     if (t.hasAttribute('data-close')) { closeOrder(); return; }
     if (t.hasAttribute('data-sclose')) { closeSheet(); return; }
     if (t.classList.contains('aps-app')) { openSheet(t.getAttribute('data-app'), t); return; }
@@ -864,141 +785,31 @@ document.addEventListener('click',ev=>{if(!m.hidden&&!ev.target.closest('.nav'))
     });
     if (bad) { bad.focus(); say('Please add your name and a valid work email.'); return; }
     var p = form.querySelector('input[name="plan"]:checked');
-    var label = 'Wise Office' + (p ? ' ' + p.value : '');
+    var label = notify ? notify + ' waitlist' : 'Wise Office' + (p ? ' ' + p.value : '');
     var data = {
-      access_key: modal.getAttribute('data-key'), subject: 'Wise Store order: ' + label, from_name: 'Wise Store',
+      access_key: modal.getAttribute('data-key'), subject: (notify ? 'Wise Store: ' : 'Wise Store order: ') + label, from_name: 'Wise Store',
       name: n.value.trim(), email: m.value.trim(), replyto: m.value.trim(), Order: label,
       Company: form.elements.company.value.trim(), People: form.elements.people.value.trim(),
       'About the office': form.elements.usecase.value.trim(), 'Suggested setup': suggested, page: location.href
     };
     if (form.elements.botcheck.checked) data.botcheck = true;
     if (!LIVE) { say('Preview: on wisedata.sg this order goes to be@wisedata.sg.'); return; }
-    var btn = form.querySelector('button[type="submit"]'), txt = btn.textContent;
+    var btn = send, txt = btn.textContent;
     btn.disabled = true; btn.textContent = 'Enviando…';
     fetch('https://api.web3forms.com/submit', {
       method: 'POST', headers: { 'Content-Type': 'application/json', Accept: 'application/json' }, body: JSON.stringify(data)
     }).then(function (r) {
       return r.json().catch(function () { return {}; }).then(function (j) { if (!r.ok || j.success === false) throw new Error('send failed'); });
     }).then(function () {
-      form.reset(); say('Thanks. We will reply from be@wisedata.sg with the order form.', true);
+      form.reset(); say(notify ? 'Thanks. We will write once, when it opens.' : 'Thanks. We will reply from be@wisedata.sg with the order form.', true);
     }).catch(function () {
       say('No hemos podido enviarlo ahora. Escriba a be@wisedata.sg.');
     }).then(function () { btn.disabled = false; btn.textContent = txt; });
   });
 
   window.apsOrder = openOrder;
-  window.apsPlan = pickPlan;
   window.addEventListener('popstate', function () { apply(location.hash.slice(1), false); });
   apply(location.hash.slice(1), false);
-})();
-
-/* Use-case advisor: reads the description, matches it against the rules in #aps-adv and suggests a Wise Office
-   plan and the apps to start with. Runs in the browser; nothing is sent until the visitor asks for the offer. */
-(function () {
-  var cfgEl = document.getElementById('aps-adv'), ta = document.getElementById('aps-uc');
-  if (!cfgEl || !ta) return;
-  var cfg = JSON.parse(cfgEl.textContent);
-  var res = document.getElementById('aps-res'), hint = document.getElementById('aps-hint');
-  var note = document.getElementById('aps-advn'), ppl = document.getElementById('aps-ppl');
-
-  document.addEventListener('click', function (ev) {
-    var c = ev.target.closest('[data-prompt]');
-    if (!c) return;
-    var add = c.getAttribute('data-prompt'), v = ta.value;
-    ta.value = v + (v && !/\n$/.test(v) ? '\n' : '') + add;
-    ta.focus(); ta.setSelectionRange(ta.value.length, ta.value.length);
-  });
-
-  function people(text) {
-    var n = parseInt((ppl.value || '').replace(/\D/g, ''), 10);
-    if (n) return n;
-    var m = /(\d{1,6})\s*(?:\+\s*)?(?:people|persons?|employees|staff|users|seats|lawyers|doctors|accountants|человек|сотрудник|людей|чел)/i.exec(text);
-    return m ? parseInt(m[1], 10) : 0;
-  }
-
-  function el(tag, cls, text) { var x = document.createElement(tag); if (cls) x.className = cls; if (text != null) x.textContent = text; return x; }
-
-  function appIcon(name) {
-    var id = cfg.apps[name], src = id && document.querySelector('.aps-grid .aps-app[data-app="' + id + '"]');
-    if (!src) return null;
-    var li = el('li'); li.appendChild(src.cloneNode(true)); return li;
-  }
-
-  function priceOf(p) {
-    var x = document.querySelector('.aps-pr[data-plan="' + p + '"] .aps-pp');
-    return x ? x.cloneNode(true) : null;
-  }
-
-  function suggest() {
-    var text = ta.value.trim();
-    if (text.length < 30) {
-      hint.textContent = 'Add a little more: what your office does, the routine work, what costs the most and what hurts.';
-      hint.classList.add('warn'); ta.focus(); return;
-    }
-    hint.classList.remove('warn');
-    var low = text.toLowerCase(), hits = [];
-    cfg.rules.forEach(function (r) {
-      var m = low.match(new RegExp(r.re, 'g'));
-      if (m) hits.push({ r: r, n: m.length });
-    });
-    hits.sort(function (a, b) { return b.n - a.n; });
-    var n = people(text), sov = new RegExp(cfg.sovereign).test(low);
-    var infra = hits.some(function (h) { return h.r.plan === 'Enterprise'; });
-    var plan = sov || n > 500 ? 'Sovereign' : infra || n > 100 ? 'Empresas' : !n || n <= 25 ? 'Equipo' : 'Empresa';
-
-    var apps = [];
-    hits.forEach(function (h) { h.r.products.forEach(function (p) { if (apps.indexOf(p) < 0) apps.push(p); }); });
-    if (!apps.length) apps = ['Wise Agents', 'Wise Drive', 'Wise Docs'];
-    apps = apps.slice(0, 6);
-
-    var label = 'Wise Office ' + plan;
-    res.textContent = '';
-    var head = el('div', 'aps-rh'), left = el('div');
-    left.appendChild(el('span', 'aps-k', 'Suggested setup'));
-    left.appendChild(el('h3', null, label));
-    var why = n ? n + ' people' : 'team size not given';
-    left.appendChild(el('p', 'aps-rwhy', 'Based on your description (' + why + (sov ? ', a regulated or public-sector setting' : '') + ').'));
-    head.appendChild(left);
-    var pr = priceOf(plan); if (pr) head.appendChild(pr);
-    res.appendChild(head);
-
-    if (hits.length) {
-      var heard = el('div', 'aps-heard');
-      heard.appendChild(el('span', 'aps-k', 'What we heard'));
-      var row = el('div', 'aps-tags');
-      hits.slice(0, 6).forEach(function (h) { row.appendChild(el('span', 'aps-tag', h.r.label)); });
-      heard.appendChild(row); res.appendChild(heard);
-    }
-
-    res.appendChild(el('span', 'aps-k aps-rk', 'Apps for you'));
-    var ul = el('ul', 'aps-rapps');
-    apps.forEach(function (p) { var c = appIcon(p); if (c) ul.appendChild(c); });
-    res.appendChild(ul);
-
-    var starts = hits.slice(0, 3).map(function (h) { return h.r.start; });
-    if (starts.length) {
-      res.appendChild(el('span', 'aps-k aps-rk', 'Where to start'));
-      var ol = el('ol', 'aps-start');
-      starts.forEach(function (s) { ol.appendChild(el('li', null, s)); });
-      res.appendChild(ol);
-    }
-
-    var act = el('div', 'aps-ract');
-    var get = el('button', 'btn btn-primary', 'Get this offer'); get.type = 'button';
-    var summary = label + '. Apps: ' + apps.join(', ') + '.';
-    get.addEventListener('click', function () {
-      window.apsPlan && window.apsPlan(plan);
-      window.apsOrder && window.apsOrder(get, { plan: plan, title: 'Your Wise Office offer', usecase: text, people: n ? String(n) : '', summary: summary });
-    });
-    act.appendChild(get);
-    res.appendChild(act);
-
-    res.hidden = false; note.hidden = false;
-    res.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
-  }
-
-  document.getElementById('aps-go').addEventListener('click', suggest);
-  ta.addEventListener('keydown', function (ev) { if (ev.key === 'Enter' && (ev.metaKey || ev.ctrlKey)) { ev.preventDefault(); suggest(); } });
 })();
 
 </script>

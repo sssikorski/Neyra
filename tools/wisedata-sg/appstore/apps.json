@@ -2,15 +2,15 @@
   "page": {
     "title": "Wise Store",
     "seo_title": "Wise Store | Wise Office and OnWise apps",
-    "seo_desc": "Describe your office and get a suggested Wise Office setup. Every app in Wise Office and OnWise, the plans from Team to Sovereign, and one button to buy.",
-    "foot": "One price per company, not per person. Every plan includes every app. Keys stay with your company."
+    "seo_desc": "Wise Office, the private AI office: pick a plan from Team to Sovereign, see every app, and add OnWise, the agentic messenger, on top.",
+    "foot": "One price per company, not per person. Keys stay with your company."
   },
   "order_note": "We reply from be@wisedata.sg with the order form. Nothing is charged here.",
   "office": {
     "name": "Wise Office",
     "logo": "--lg-office",
     "subtitle": "The private AI office, with OnWise on top",
-    "text": "Agents do the routine work on your encrypted files, and a person approves what matters. Every plan includes every app below.",
+    "text": "Agents do the routine work on your encrypted files, and a person approves what matters. OnWise, the agentic messenger, comes on top.",
     "buy": "Get Wise Office",
     "plans": [
       {
@@ -46,7 +46,7 @@
       "name": "Wise Office",
       "logo": "--lg-office",
       "role": "Workspace and AI agents",
-      "note": "The apps every plan includes. Apps marked Enterprise come with the Enterprise and Sovereign plans.",
+      "note": "Apps marked Enterprise come with the Enterprise and Sovereign plans. Apps marked Soon are being built.",
       "apps": [
         {
           "id": "agents",
@@ -110,6 +110,33 @@
           "icon": "city",
           "color": "#14B8A6",
           "from": "city"
+        },
+        {
+          "id": "code",
+          "name": "Wise Code",
+          "icon": "code",
+          "color": "#7C3AED",
+          "tag": "Soon",
+          "short": "Git hosting and CI on machines you own.",
+          "lede": "Your code and your CI, on machines you own. Code is encrypted on your devices, history is signed by you, and CI runs on your own Mac instead of paid minutes.",
+          "points": [
+            [
+              "CI on your own Mac",
+              "Your GitHub Actions jobs run on a Mac you already own, each in a fresh Linux virtual machine that is deleted afterwards. In testing."
+            ],
+            [
+              "Move from GitHub or GitLab",
+              "Import a repository with its whole history into your encrypted vault. Issues, pull requests and LFS files do not move. In testing."
+            ],
+            [
+              "Sealed code hosting",
+              "Only your members' devices can read the code, and you choose where each repository lives. Planned, not built yet."
+            ],
+            [
+              "Agents as a team",
+              "Claude Code, Codex and local models work as one team, and you approve the plan and the merge. Planned, not built yet."
+            ]
+          ]
         },
         {
           "id": "dataroom",
@@ -258,11 +285,11 @@
         },
         {
           "id": "agentchat",
-          "name": "Agents in the chat",
+          "name": "Executive Agents",
           "icon": "agentchat",
           "color": "#0EA5E9",
-          "short": "Agents answer, take notes and follow up.",
-          "lede": "Bring specialised agents into team discussions. They answer, research and keep the conversation moving.",
+          "short": "Agents that answer, take notes and follow up.",
+          "lede": "Bring executive agents into team discussions. They answer, research, take notes and keep the conversation moving.",
           "points": [
             [
               "Ask in the room",
@@ -275,50 +302,6 @@
             [
               "Rules apply",
               "Agents follow the same approval rules as in Wise Office."
-            ]
-          ]
-        },
-        {
-          "id": "delegate",
-          "name": "Delegate",
-          "icon": "delegate",
-          "color": "#F59E0B",
-          "short": "Hand over work straight from the conversation.",
-          "lede": "Assign research, documents and follow-ups to agents without leaving the conversation.",
-          "points": [
-            [
-              "Say the task",
-              "Agents plan it and get to work."
-            ],
-            [
-              "Owners and status",
-              "Every task has an owner and a status in the room."
-            ],
-            [
-              "You approve",
-              "Anything that spends, signs or sends waits for you."
-            ]
-          ]
-        },
-        {
-          "id": "person",
-          "name": "Wise Person",
-          "icon": "person",
-          "color": "#64748B",
-          "short": "Your own agents for life admin.",
-          "lede": "Your own agents for travel, errands and personal admin, kept apart from work.",
-          "points": [
-            [
-              "Personal rooms",
-              "Rooms with family and friends."
-            ],
-            [
-              "A calendar they plan around",
-              "Your agents see your work calendar only as busy or free."
-            ],
-            [
-              "Kept apart",
-              "Work agents cannot read your personal space."
             ]
           ]
         },
@@ -347,156 +330,5 @@
         }
       ]
     }
-  ],
-  "advisor": {
-    "title": "Describe your use case. Wise Data suggests the best offer and setup.",
-    "placeholder": "Our office: 40 people, a law firm in Singapore. Routine: NDA reviews, client intake, time sheets. Most costly: contract review by senior lawyers. Pain in the neck: files scattered across email and shared drives. What makes money: cross-border M&A work.",
-    "prompts": [
-      [
-        "Our office",
-        "Our office: "
-      ],
-      [
-        "Routine work",
-        "Routine work: "
-      ],
-      [
-        "Most costly",
-        "Most costly: "
-      ],
-      [
-        "Pain in the neck",
-        "Pain in the neck: "
-      ],
-      [
-        "What makes money",
-        "What makes money: "
-      ]
-    ],
-    "note": "An instant suggestion from your description. Wise Data reviews it and replies with the final offer and setup.",
-    "rules": [
-      {
-        "id": "finance",
-        "label": "Finance and payments",
-        "re": "invoice|reconcil|payment|accounting|bookkeep|expense|payroll|treasury|statement|budget|cash|ledger|счет|счёт|сверк|платеж|платёж|бухгалт|финанс|казнач",
-        "products": [
-          "Wise Agents",
-          "Wise Docs",
-          "Wise Sign"
-        ],
-        "start": "Morning reconciliations: agents match statements and draft payments; a person approves every payment."
-      },
-      {
-        "id": "legal",
-        "label": "Contracts and legal",
-        "re": "contract|nda|legal|lawyer|clause|redline|compliance|counsel|due diligence|kyc|договор|юрист|юридич|комплаенс",
-        "products": [
-          "Wise Docs",
-          "Wise Sign",
-          "Wise Agents"
-        ],
-        "start": "Contract pre-screening: agents pull out clauses and flag risks; your lawyers decide."
-      },
-      {
-        "id": "reports",
-        "label": "Reports and documents",
-        "re": "report|board|memo|deck|proposal|document|excel|spreadsheet|summar|отчет|отчёт|документ|презентац|таблиц",
-        "products": [
-          "Wise Docs",
-          "Wise Terminal",
-          "Wise Agents"
-        ],
-        "start": "Reports and board papers drafted from your own files, ready for a person to check."
-      },
-      {
-        "id": "files",
-        "label": "Scattered files and knowledge",
-        "re": "file|shared drive|dropbox|google drive|sharepoint|scatter|search|knowledge|archive|find|файл|архив|поиск|знани|разбросан",
-        "products": [
-          "Wise Drive",
-          "Wise Terminal",
-          "Wise City"
-        ],
-        "start": "One encrypted drive your team and agents can search in plain language."
-      },
-      {
-        "id": "meetings",
-        "label": "Meetings and calls",
-        "re": "meeting|call|zoom|teams|minutes|notes|follow.?up|встреч|созвон|звонк|совещан|протокол",
-        "products": [
-          "Wise Meet",
-          "Calls",
-          "Agents in the chat"
-        ],
-        "start": "Meetings where agents take notes and turn decisions into tasks with owners."
-      },
-      {
-        "id": "clients",
-        "label": "Clients, partners and deals",
-        "re": "client|customer|partner|deal|investor|onboard|intake|crm|клиент|партнер|партнёр|сделк|инвестор",
-        "products": [
-          "Rooms",
-          "Agents in the chat",
-          "Market"
-        ],
-        "start": "Private rooms with each client or partner, with your agents in the conversation."
-      },
-      {
-        "id": "support",
-        "label": "Inbox and support",
-        "re": "email|inbox|support|ticket|question|reply|helpdesk|почт|письм|поддержк|тикет|вопрос",
-        "products": [
-          "Wise Agents",
-          "Wise Terminal",
-          "Rooms"
-        ],
-        "start": "First drafts of replies from your own knowledge base; staff release every reply."
-      },
-      {
-        "id": "security",
-        "label": "Passwords and security",
-        "re": "password|access|leak|security|phishing|device|breach|пароль|доступ|утечк|безопасн|фишинг",
-        "products": [
-          "Wise Vault",
-          "Wise Radar"
-        ],
-        "start": "Passwords sealed per item, with leaked passwords and new devices flagged first."
-      },
-      {
-        "id": "people",
-        "label": "Hiring and HR",
-        "re": "hiring|recruit|hr\\b|onboarding|cv|resume|leave|staff question|найм|кадр|резюме|онбординг",
-        "products": [
-          "Wise Agents",
-          "Wise City"
-        ],
-        "start": "CV screening and onboarding answers from your own handbook, reviewed by HR."
-      },
-      {
-        "id": "sales",
-        "label": "Sales and marketing",
-        "re": "sales|lead|marketing|pipeline|outreach|campaign|продаж|лид|маркетинг|воронк",
-        "products": [
-          "Wise Agents",
-          "Rooms",
-          "Market"
-        ],
-        "start": "Lead research and follow-ups prepared by agents; you send what goes out."
-      },
-      {
-        "id": "infra",
-        "label": "Own infrastructure and data residency",
-        "re": "server|data cent|on.?prem|own hardware|own model|gpu|nvidia|in.?country|residency|regulat|sovereign|government|ministry|\\bbanks?\\b(?!\\s*(statement|transfer|account|feed|fee|detail))|сервер|дата.?центр|своем железе|своём железе|регулятор|госу|министер|суверен",
-        "products": [
-          "Company node",
-          "Private compute",
-          "Managed deployment",
-          "Data Room"
-        ],
-        "start": "Wise Office Enterprise on your own node and private models, installed by our team.",
-        "plan": "Enterprise"
-      }
-    ],
-    "sovereign_re": "government|ministry|central bank|\\bbanks?\\b(?!\\s*(statement|transfer|account|feed|fee|detail))|isolated|air.?gap|sovereign|military|госу|министер|изолир|суверен"
-  }
+  ]
 }

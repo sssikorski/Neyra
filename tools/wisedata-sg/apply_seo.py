@@ -42,7 +42,7 @@ M = {
  '/onwise/': ('OnWise | One messenger for people, AI agents and partner companies',
        'Chat, call and delegate with your team and your AI office, and let your office settle details with a partner’s. Join the waitlist.'),
  '/apps/': ('Wise Store | Wise Office and OnWise apps',
-       'Describe your office and get a suggested Wise Office setup. Every app in Wise Office and OnWise, the plans from Team to Sovereign, and one button to buy.'),
+       'Wise Office, the private AI office: pick a plan from Team to Sovereign, see every app, and add OnWise, the agentic messenger, on top.'),
  '/about/': ('About Wise Data | Singapore company building private AI infrastructure',
        'Wise Data Pte. Ltd. builds private AI and cryptographic infrastructure that organisations set up on hardware they own. Company details and contacts.'),
  '/contact/': ('Contact Wise Data | Business and government enquiries',

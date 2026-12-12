@@ -1,4 +1,4 @@
-"""Wise Store page of wisedata.sg (/apps/): a use-case advisor, then Wise Office as one product with its plans,
+"""Wise Store page of wisedata.sg (/apps/): Wise Office as one product with its plans,
 and its apps as a phone home screen in two layers: L2 Wise Office and L3 OnWise on top of it.
 
 Tapping an icon opens an App Store style sheet. One Buy button opens an order dialog (sent to be@wisedata.sg
@@ -73,6 +73,7 @@ ICONS = {
     'vault': '<circle cx="8" cy="15" r="4"/><path d="M11 12l8-8M16 7l2.5 2.5M14 9l2 2"/>',
     'radar': '<circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><path d="M12 12l6-5"/>',
     'city': '<path d="M12 3l7.8 4.5v9L12 21l-7.8-4.5v-9z"/><path d="M12 12l7.8-4.5M12 12v9M12 12L4.2 7.5"/>',
+    'code': '<path d="M8.5 7L3.5 12l5 5M15.5 7l5 5-5 5M13.5 5l-3 14"/>',
     # OnWise
     'chat': '<path d="M4.5 6.5a2 2 0 0 1 2-2h11a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H11l-4.5 3.5v-3.5a2 2 0 0 1-2-2z"/>',
     'call': '<path d="M6.5 4h3l1.5 4-2 1.5a10 10 0 0 0 5.5 5.5L16 13l4 1.5v3a2 2 0 0 1-2.2 2A15.5 15.5 0 0 1 4.5 6.2 2 2 0 0 1 6.5 4z"/>',
@@ -121,6 +122,8 @@ def app_icon(app: dict, lay: dict) -> str:
 def get_button(app: dict, lay: dict) -> str:
     if lay['id'] == 'l3':
         return '<button type="button" class="aps-get" data-waitlist="onwise">Get</button>'
+    if app.get('tag') == 'Soon':
+        return '<button type="button" class="aps-get" data-buy="office" data-notify="%s">Notify me</button>' % e(app['name'])
     plan = ' data-plan="Enterprise"' if app.get('tag') == 'Enterprise' else ''
     return '<button type="button" class="aps-get" data-buy="office"%s>Get</button>' % plan
 
@@ -130,6 +133,8 @@ def included(app: dict, lay: dict) -> str:
         if app.get('tag') == 'Pro':
             return 'Comes with OnWise Pro, <span class="px" data-nocur>US$9.99</span> a month billed by Apple.'
         return 'Included free in OnWise with every Wise Office plan.'
+    if app.get('tag') == 'Soon':
+        return 'Coming soon. Leave your address and we write once, when it opens.'
     if app.get('tag') == 'Enterprise':
         return 'Included in the Wise Office Enterprise and Sovereign plans.'
     return 'Included in every Wise Office plan, from Team to Sovereign.'
@@ -145,7 +150,7 @@ def app_detail(app: dict, lay: dict) -> str:
     <div class="aps-dn">
       <h2 class="aps-st">{e(app['name'])}</h2>
       <p class="aps-ds">{e(d['short'])}</p>
-      <p class="aps-dl"><span class="aps-l">{e(lay['layer'])}</span>{e(lay['name'])}{tag}</p>
+      <p class="aps-dl">{e(lay['name'])}{tag}</p>
     </div>
   </div>
   <div class="aps-dg">{get_button(app, lay)}<span class="aps-di">{included(app, lay)}</span></div>
@@ -178,14 +183,14 @@ def product_header() -> str:
     <div class="aps-pid">
       <span class="aps-logo" style="background-image:var({e(o['logo'])})" aria-hidden="true"></span>
       <div>
-        <h2 id="aps-on">{e(o['name'])}</h2>
+        <h1 id="aps-on">{e(o['name'])}</h1>
         <p class="aps-sub">{e(o['subtitle'])}</p>
         <p class="aps-ptx">{e(o['text'])}</p>
       </div>
     </div>
     <ul class="aps-facts">
-      <li><b>2</b><span>layers</span></li>
       <li><b>{APP_COUNT}</b><span>apps</span></li>
+      <li><b>Free</b><span>OnWise</span></li>
       <li><b>4</b><span>plans</span></li>
       <li><b>Yours</b><span>keys</span></li>
     </ul>
@@ -199,7 +204,7 @@ def layer(lay: dict) -> str:
     <div class="aps-lh">
       <span class="aps-lgo" style="background-image:var({e(lay['logo'])})" aria-hidden="true"></span>
       <div>
-        <h2 id="apsl-{e(lay['id'])}"><span class="aps-l">{e(lay['layer'])}</span>{e(lay['name'])}<span class="aps-n">{len(lay['apps'])} apps</span></h2>
+        <h2 id="apsl-{e(lay['id'])}">{e(lay['name'])}<span class="aps-n">{len(lay['apps'])} apps</span></h2>
         <p class="aps-role">{e(lay['role'])}</p>
       </div>
     </div>
@@ -210,8 +215,8 @@ def layer(lay: dict) -> str:
 
 def segments() -> str:
     btns = ['<button type="button" class="aps-tab" data-filter="all" aria-pressed="true">All apps</button>']
-    btns += ['<button type="button" class="aps-tab" data-filter="{id}" aria-pressed="false">{l} {n}</button>'.format(
-        id=e(x['id']), l=e(x['layer']), n=e(x['name'])) for x in LAYERS]
+    btns += ['<button type="button" class="aps-tab" data-filter="{id}" aria-pressed="false">{n}</button>'.format(
+        id=e(x['id']), n=e(x['name'])) for x in LAYERS]
     return '<div class="aps-tabs" role="group" aria-label="Show apps">%s</div>' % ''.join(btns)
 
 
@@ -239,7 +244,7 @@ def order_dialog() -> str:
   <div class="aps-mb" data-close></div>
   <div class="aps-dlg" role="dialog" aria-modal="true" aria-labelledby="aps-mt">
     <button type="button" class="aps-x" data-close aria-label="Close">{CLOSE_SVG}</button>
-    <span class="aps-k">Order</span>
+    <span class="aps-k" id="aps-mk">Order</span>
     <h2 id="aps-mt">{e(OFFICE['buy'])}</h2>
     <form id="aps-form" novalidate>
       <fieldset class="aps-fs"><legend>Plan</legend>{opts}</fieldset>
@@ -253,7 +258,7 @@ def order_dialog() -> str:
       </div>
       <label><span>About your office <span class="aps-o">(optional)</span></span><textarea name="usecase" rows="3"></textarea></label>
       <input type="checkbox" name="botcheck" tabindex="-1" autocomplete="off" aria-hidden="true" class="aps-hp">
-      <button class="btn btn-primary" type="submit">Send order</button>
+      <button class="btn btn-primary" type="submit" id="aps-send">Send order</button>
       <p class="aps-note" id="aps-note" role="status"></p>
       <p class="aps-fine">{e(DATA['order_note'])} See our <a href="/privacy/">Privacy Policy</a>.</p>
     </form>
@@ -261,40 +266,9 @@ def order_dialog() -> str:
 </div>"""
 
 
-def advisor() -> str:
-    a = DATA['advisor']
-    chips = ''.join('<button type="button" class="aps-chip" data-prompt="%s">%s</button>' % (e(t), e(l)) for l, t in a['prompts'])
-    cfg = {'rules': a['rules'], 'sovereign': a['sovereign_re'],
-           'apps': {x['name']: x['id'] for lay in LAYERS for x in lay['apps']}}
-    cfg_json = json.dumps(cfg, ensure_ascii=False).replace('</', '<\\/')
-    return f"""<section class="aps-adv" aria-labelledby="aps-advt">
-    <h2 id="aps-advt">{e(a['title'])}</h2>
-    <div class="aps-cmp">
-      <label for="aps-uc" class="sr">Describe your office</label>
-      <textarea id="aps-uc" rows="4" placeholder="{e(a['placeholder'])}"></textarea>
-      <div class="aps-cmpf">
-        <div class="aps-chips" aria-label="Add a section">{chips}</div>
-        <div class="aps-cmpr">
-          <label class="aps-ppl"><span>People</span><input id="aps-ppl" inputmode="numeric" placeholder="40" maxlength="6"></label>
-          <button type="button" class="aps-go" id="aps-go" aria-label="Suggest my setup"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5M5 12l7-7 7 7"/></svg></button>
-        </div>
-      </div>
-    </div>
-    <p class="aps-hint" id="aps-hint">Tell us about your office, your routine, what costs the most, what hurts, and what makes money.</p>
-    <div class="aps-res" id="aps-res" hidden aria-live="polite"></div>
-    <p class="aps-advn" id="aps-advn" hidden>{e(a['note'])}</p>
-    <script type="application/json" id="aps-adv">{cfg_json}</script>
-  </section>"""
-
-
 def page() -> str:
     p = DATA['page']
     main = f"""<section class="aps-wrap">
-  <div class="aps-head">
-    <div class="crumb"><a href="/">Wise Data</a><i>/</i><span>{e(p['title'])}</span></div>
-    <h1>{e(p['title'])}</h1>
-  </div>
-  {advisor()}
   {product_header()}
   {segments()}
   <div class="aps-list" id="aps-list" data-f="all">
