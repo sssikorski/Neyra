@@ -1,16 +1,16 @@
 {
   "page": {
     "title": "Wise Store",
-    "seo_title": "Wise Store | Wise Office and OnWise apps",
-    "seo_desc": "Wise Office, the private AI office: pick a plan from Team to Sovereign, see every app, and add OnWise, the agentic messenger, on top.",
+    "seo_title": "Wise Office | Your own private AI and the whole office around it",
+    "seo_desc": "Your own private AI and the whole office around it: mail, files, documents, signing and calls with agents doing the routine work, encrypted on your devices. Plans from Team to Sovereign.",
     "foot": "One price per company, not per person. Keys stay with your company."
   },
   "order_note": "We reply from be@wisedata.sg with the order form. Nothing is charged here.",
   "office": {
     "name": "Wise Office",
     "logo": "--lg-office",
-    "subtitle": "The private AI office, with OnWise on top",
-    "text": "Agents do the routine work on your encrypted files, and a person approves what matters. OnWise, the agentic messenger, comes on top.",
+    "subtitle": "Your own private AI, and the whole office around it.",
+    "text": "Mail, files, documents, signatures and calls in one place instead of Google, Microsoft and Zoom, with AI agents doing the routine work. Encrypted on your devices with post-quantum encryption. The keys stay with you.",
     "buy": "Get Wise Office",
     "plans": [
       {
@@ -37,6 +37,20 @@
         "per": "a month and up, by order form",
         "fit": "Isolated deployment for banks, government and large groups"
       }
+    ],
+    "benefits": [
+      [
+        "Your own private AI",
+        "It knows your company and works from your files. Nobody else holds the keys, and on Enterprise it runs on your own hardware."
+      ],
+      [
+        "The whole office in one",
+        "Mail, Drive, Docs, Sign, Meet and more, with agents that work inside them and a person who approves what matters."
+      ],
+      [
+        "Run it by asking",
+        "Give tasks in plain words in the OnWise messenger or at the Terminal prompt. Free with every plan."
+      ]
     ]
   },
   "layers": [

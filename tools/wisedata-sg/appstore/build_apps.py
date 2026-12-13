@@ -195,12 +195,7 @@ def product_header() -> str:
         <p class="aps-ptx">{e(o['text'])}</p>
       </div>
     </div>
-    <ul class="aps-facts">
-      <li><b>{APP_COUNT}</b><span>apps</span></li>
-      <li><b>Free</b><span>OnWise</span></li>
-      <li><b>4</b><span>plans</span></li>
-      <li><b>Yours</b><span>keys</span></li>
-    </ul>
+    <ul class="aps-ben">{''.join('<li><b>%s</b><span>%s</span></li>' % (e(t), e(x)) for t, x in o['benefits'])}</ul>
     {plan_picker()}
   </section>"""
 
