@@ -4,7 +4,7 @@ Hi [Name],
 
 Thank you for reviewing our application for the Inception Residency in Singapore. As requested, I’ve attached our pitch deck (10 slides) and a one-pager.
 
-In short: Wise Data is a Singapore company building sovereign intelligence infrastructure. Companies work, store data and run private AI on infrastructure they control. Wise Office, our enterprise product, combines an encrypted workspace, private AI on the client’s own hardware and agent workflows that wait for human approval. It runs on Ghostdrive, our core encryption and storage technology.
+In short: Wise Data is a Singapore company building sovereign intelligence infrastructure. Companies work, store data and run private AI on infrastructure they control. Wise Office, our enterprise product, combines an encrypted workspace, private AI on the client’s own hardware and agent workflows that wait for human approval. It is the exclusive enterprise layer of Ghostdrive encryption and storage technology.
 
 Where we are:
 - The product is built: on-device encryption, hybrid post-quantum key exchange (X25519 + ML-KEM-768) and hybrid signatures on origin records.
