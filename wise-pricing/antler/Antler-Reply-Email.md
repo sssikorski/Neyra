@@ -17,6 +17,8 @@ Where we are:
 
 Our founder and CTO, Roman Tykhovskyy, is the architect of Ghostdrive. I am co-founder and CEO. Ng Soo Yong, our co-founder and CFO, is a former MAS advisor and has founded and exited a company. The product is ready, and our next challenge is reaching customers. That is why Antler’s network in Southeast Asia matters to us.
 
+For a deeper technical look, we also have the Wise Office Security Review: 28 slides on the architecture, threat model and post-quantum cryptography, with every claim linked to its source. We are happy to share it under NDA.
+
 I’d be glad to walk you through a live demo.
 
 Best regards,
@@ -25,3 +27,4 @@ Co-founder and CEO, Wise Data
 be@wisedata.sg | wisedata.sg
 
 Attachments: WiseData-Antler-Deck.pdf, WiseData-OnePager.pdf
+Available under NDA: WiseOffice-Security-Review-NDA.pdf
