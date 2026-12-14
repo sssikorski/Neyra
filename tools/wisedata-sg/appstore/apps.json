@@ -40,16 +40,19 @@
     ],
     "benefits": [
       [
+        "compute",
         "Your own private AI",
-        "It knows your company and works from your files. Nobody else holds the keys, and on Enterprise it runs on your own hardware."
+        "Knows your company. Only you hold the keys."
       ],
       [
+        "office",
         "The whole office in one",
-        "Mail, Drive, Docs, Sign, Meet and more, with agents that work inside them and a person who approves what matters."
+        "Mail, files, docs, sign and meet, with agents inside."
       ],
       [
+        "chat",
         "Run it by asking",
-        "Give tasks in plain words in the OnWise messenger or at the Terminal prompt. Free with every plan."
+        "Plain words in OnWise or Terminal. Free with every plan."
       ]
     ]
   },

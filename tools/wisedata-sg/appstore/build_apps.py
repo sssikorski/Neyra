@@ -76,6 +76,7 @@ ICONS = {
     'code': '<path d="M8.5 7L3.5 12l5 5M15.5 7l5 5-5 5M13.5 5l-3 14"/>',
     'transfer': '<path d="M4 12h13M13 7l5 5-5 5"/><path d="M4 6.5v11"/>',
     'network': '<circle cx="12" cy="5.5" r="2.3"/><circle cx="5.5" cy="17.5" r="2.3"/><circle cx="18.5" cy="17.5" r="2.3"/><path d="M10.8 7.5L6.7 15.4M13.2 7.5l4.1 7.9M7.8 17.5h8.4"/>',
+    'office': '<rect x="4" y="4" width="7" height="7" rx="1.6"/><rect x="13" y="4" width="7" height="7" rx="1.6"/><rect x="4" y="13" width="7" height="7" rx="1.6"/><rect x="13" y="13" width="7" height="7" rx="1.6"/>',
     # OnWise
     'chat': '<path d="M4.5 6.5a2 2 0 0 1 2-2h11a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H11l-4.5 3.5v-3.5a2 2 0 0 1-2-2z"/>',
     'call': '<path d="M6.5 4h3l1.5 4-2 1.5a10 10 0 0 0 5.5 5.5L16 13l4 1.5v3a2 2 0 0 1-2.2 2A15.5 15.5 0 0 1 4.5 6.2 2 2 0 0 1 6.5 4z"/>',
@@ -195,7 +196,7 @@ def product_header() -> str:
         <p class="aps-ptx">{e(o['text'])}</p>
       </div>
     </div>
-    <ul class="aps-ben">{''.join('<li><b>%s</b><span>%s</span></li>' % (e(t), e(x)) for t, x in o['benefits'])}</ul>
+    <ul class="aps-ben">{''.join('<li><span class="aps-ico aps-ico-s">%s</span><div><b>%s</b><span>%s</span></div></li>' % (glyph(i), e(t), e(x)) for i, t, x in o['benefits'])}</ul>
     {plan_picker()}
   </section>"""
 
