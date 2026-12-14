@@ -15,7 +15,7 @@ Where we are:
 - We are discussing use cases and implementation with our first pilot companies in Singapore.
 - We are raising a US$1.2M pre-seed for 18 months. Trust and compliance come first: an independent audit, the CSA Cyber Trust mark, ISO 27001 and SOC 2. Then go-to-market, with a target of 100 paying companies by the end of 2027.
 
-We are three co-founders. I lead as CEO, Roman Tykhovskyy is CTO and the architect of Ghostdrive, and Ng Soo Yong is CFO. Soo Yong is a former MAS advisor and has founded and exited a company. The product is ready, and our next challenge is reaching customers. That is why Antler’s network in Southeast Asia matters to us.
+Our founder and CTO, Roman Tykhovskyy, is the architect of Ghostdrive. I am co-founder and CEO. Ng Soo Yong, our co-founder and CFO, is a former MAS advisor and has founded and exited a company. The product is ready, and our next challenge is reaching customers. That is why Antler’s network in Southeast Asia matters to us.
 
 I’d be glad to walk you through a live demo.
 
