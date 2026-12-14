@@ -349,6 +349,19 @@ h3{font-family:var(--d);font-size:15pt;font-weight:600;letter-spacing:-0.02em;li
 .bud b{display:block;font-family:var(--d);font-size:12.5pt;font-weight:600}
 .bud span{display:block;font-size:8.9pt;color:var(--muted);line-height:1.45;margin-top:.8mm}
 .bud b.mi{font-family:var(--b);font-size:8.9pt;font-weight:500;color:var(--soft);margin-top:1.2mm}
+.ap{display:grid;grid-template-columns:repeat(4,1fr);gap:7mm;margin-top:7mm}
+.ap .gh2{border-top:2px solid var(--line2);padding-top:3mm;font-family:var(--d);font-size:13pt;font-weight:600}
+.ap .gh2 .k{display:block;margin-bottom:1mm}
+.ap>div:first-child .gh2{border-top-color:var(--accent)}
+.ai2{display:grid;grid-template-columns:11mm 1fr;gap:3mm;align-items:center;margin-top:4mm}
+.ai2 i{width:11mm;height:11mm;border:1px solid var(--line2);border-radius:2.6mm;display:flex;align-items:center;justify-content:center;background:rgba(142,166,255,.05)}
+.ai2 i svg{width:5.4mm;height:5.4mm;stroke:var(--accent);stroke-width:1.6}
+.ai2 b{display:block;font-family:var(--d);font-size:11.4pt;font-weight:600}
+.ai2 b em{font-style:normal;font-family:var(--m);font-size:5.8pt;letter-spacing:.14em;color:var(--muted);border:1px solid var(--line2);border-radius:999px;padding:.2mm 1.6mm;margin-left:1.6mm;vertical-align:middle}
+.ai2 span{display:block;font-size:8.6pt;color:var(--muted);margin-top:.3mm;line-height:1.35}
+.stt{display:grid;grid-template-columns:repeat(3,1fr);gap:7mm;margin-top:auto;border-top:1px solid var(--line);padding-top:3.4mm}
+.stt div{font-size:9.4pt;color:var(--muted);line-height:1.45}
+.stt b{display:block;font-family:var(--m);font-size:6.8pt;letter-spacing:.2em;text-transform:uppercase;margin-bottom:1mm}
 </style>
 </head>
 <body>
@@ -361,7 +374,7 @@ h3{font-family:var(--d);font-size:15pt;font-weight:600;letter-spacing:-0.02em;li
     <p class="lead"><b>Wise Office is a private <span class="ai">AI</span> office for companies that cannot afford a leak:</b> files, chat, documents and <span class="ai">AI</span> agents that execute work, on hardware the company controls. Wise Data holds the exclusive worldwide rights to bring Ghostdrive zero-knowledge, post-quantum technology to enterprises.</p>
   </div>
   <div class="facts">
-    <div><b>Live product</b><span>Try it today at ghostdrive.com</span></div>
+    <div><b>Sixteen products</b><span>Live at wiseoffice.ai</span></div>
     <div><b>Exclusive rights</b><span>Ghostdrive for enterprises, worldwide</span></div>
     <div><b>Zero-knowledge</b><span>Client-side encryption, we hold no keys</span></div>
     <div><b>Post-quantum</b><span>Hybrid ML-KEM key exchange built in</span></div>
@@ -459,29 +472,42 @@ h3{font-family:var(--d);font-size:15pt;font-weight:600;letter-spacing:-0.02em;li
 <!-- 07 PRODUCT -->
 <section class="slide">
   <div class="hd"><span><span class="n">07</span> &nbsp;Product</span><span>Wise Office</span></div>
-  <div class="pv">
-    <div style="display:flex;flex-direction:column">
-      <h1>Live today.<br><em>Try it yourself.</em></h1>
-      <span class="try">ghostdrive.com &rarr;</span>
-      <p class="t" style="margin-top:3mm">The engine behind Wise Office runs publicly on a free testnet. Sign in with a passkey, no email needed.</p>
-      <div class="mods">
-        <div><b>Workspace</b>Drive, Mail, Notes, Pass, Sign, Calls</div>
-        <div><b>Sovereign <span class="ai">AI</span></b>A private assistant on own hardware</div>
-        <div><b><span class="ai">AI</span> agents</b>Office agents for routine company work</div>
-      </div>
-      <div class="mods" style="margin-top:auto">
-        <div><b style="color:var(--live)">Done</b>Engine built and live on public testnet</div>
-        <div><b style="color:var(--accent)">Now</b>First pilots: use cases and implementation in discussion</div>
-        <div><b>Next</b>Audits, certification, first paid rollouts</div>
-      </div>
+  <div class="s3top">
+    <h1>Wise Office.<br><em>Private <span class="ai">AI</span> and a complete office around it.</em></h1>
+    <p class="lead">Sixteen products on one encrypted foundation, <b>sealed on the company’s devices with post-quantum encryption.</b> The keys never leave them.</p>
+  </div>
+  <div class="ap">
+    <div><div class="gh2"><span class="k a">01</span>Private <span class="ai">AI</span></div>
+      <div class="ai2"><i>{{user-check}}</i><div><b>Agents</b><span>Do routine company work, a person approves</span></div></div>
+      <div class="ai2"><i>{{square-terminal}}</i><div><b>Terminal</b><span>Command line for vault and agents</span></div></div>
+      <div class="ai2"><i>{{box}}</i><div><b>City</b><span>Shared skills for the company’s agents</span></div></div>
+      <div class="ai2"><i>{{cpu}}</i><div><b>Private compute</b><span>Models on the company’s own hardware</span></div></div>
     </div>
-    <div class="shots">
-      <div><div class="shot"><img src="antler/img/gd-home.jpg" alt="Ghostdrive apps"></div><span class="cap">Twelve apps on one encrypted vault</span></div>
-      <div><div class="shot"><img src="antler/img/gd-office.jpg" alt="Office agents"></div><span class="cap">Office: <span class="ai">AI</span> agents for company work</span></div>
-      <div style="grid-column:1/3"><div class="shot" style="height:64mm"><img src="antler/img/gd-ent.jpg" alt="Enterprise"></div><span class="cap">For business: vaults on devices, nodes in the client’s data centre, <span class="ai">AI</span> on the client’s hardware</span></div>
+    <div><div class="gh2"><span class="k a">02</span>Workspace</div>
+      <div class="ai2"><i>{{folder-lock}}</i><div><b>Drive</b><span>Files encrypted on the device</span></div></div>
+      <div class="ai2"><i>{{file-text}}</i><div><b>Docs</b><span>Documents, sheets and PDF</span></div></div>
+      <div class="ai2"><i>{{notebook-pen}}</i><div><b>Notes</b><span>Private notes the <span class="ai">AI</span> can use</span></div></div>
+      <div class="ai2"><i>{{mail}}</i><div><b>Mail</b><span>Post-quantum encrypted mail</span></div></div>
+    </div>
+    <div><div class="gh2"><span class="k a">03</span>Collaboration</div>
+      <div class="ai2"><i>{{video}}</i><div><b>Meet</b><span>End-to-end encrypted calls</span></div></div>
+      <div class="ai2"><i>{{signature}}</i><div><b>Sign</b><span>Verifiable e-signatures</span></div></div>
+      <div class="ai2"><i>{{archive}}</i><div><b>Data Room</b><span>Deal rooms for sensitive files</span></div></div>
+      <div class="ai2"><i>{{arrow-right-from-line}}</i><div><b>Transfer<em>Soon</em></b><span>Large files, device to device</span></div></div>
+    </div>
+    <div><div class="gh2"><span class="k a">04</span>Security and operations</div>
+      <div class="ai2"><i>{{key-round}}</i><div><b>Vault</b><span>Passwords and passkeys</span></div></div>
+      <div class="ai2"><i>{{radar}}</i><div><b>Radar</b><span>Alerts on leaks and new devices</span></div></div>
+      <div class="ai2"><i>{{code}}</i><div><b>Code<em>Soon</em></b><span>Git and CI on own machines</span></div></div>
+      <div class="ai2"><i>{{shield-check}}</i><div><b>Managed deployment</b><span>We install and run it for you</span></div></div>
     </div>
   </div>
-  <div class="ft"><span class="src">Screens from ghostdrive.com, December 2026. Wise Office is the enterprise edition, deployed and supported by Wise Data.</span><span class="pg">07 / 10</span></div>
+  <div class="stt">
+    <div><b style="color:var(--live)">Done</b>Built on the Ghostdrive engine, live on a public testnet</div>
+    <div><b style="color:var(--accent)">Now</b>First pilots: use cases and implementation in discussion</div>
+    <div><b style="color:var(--muted)">Next</b>Audits, certification and the first paid rollouts</div>
+  </div>
+  <div class="ft"><span class="src">Wise Office is the enterprise layer of Ghostdrive technology, deployed and supported by Wise Data. Transfer and Code are in early access. wiseoffice.ai</span><span class="pg">07 / 10</span></div>
 </section>
 
 <!-- 08 GO-TO-MARKET -->

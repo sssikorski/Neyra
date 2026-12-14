@@ -6,12 +6,12 @@ Thank you for reviewing our application for the Inception Residency in Singapore
 
 In one line: Wise Office is a private AI office. Companies can use AI at work without giving away their data, and it is ready for the post-quantum era.
 
-Today, employees paste contracts, client files and financials into public AI and a dozen cloud tools, and every vendor becomes a way in. Wise Office replaces that patchwork with one private AI office: files, chat, documents, e-signatures, sovereign AI and AI agents that execute work under human approval. It runs on NVIDIA DGX Spark in the client’s own office, and only the company holds the keys.
+Today, employees paste contracts, client files and financials into public AI and a dozen cloud tools, and every vendor becomes a way in. Wise Office replaces that patchwork with one private AI office: sixteen products, from encrypted Drive, Mail, Docs and Meet to sovereign AI and AI agents that execute work under human approval. It runs on NVIDIA DGX Spark in the client’s own office, and only the company holds the keys.
 
 The engine is Ghostdrive: zero-knowledge, client-side encryption with post-quantum hybrid key exchange. Wise Data holds the exclusive worldwide rights to sell Ghostdrive to enterprises. Ghostdrive is adaptive, so we shape it into each company’s Wise Office: its use cases, integrations, compliance and deployment.
 
 Where we are:
-- The engine is live, and you can try it today at ghostdrive.com.
+- Wise Office is live: sixteen products, from AI agents to encrypted Drive, Mail and Meet. See wiseoffice.ai.
 - We are discussing use cases and implementation with our first pilot companies in Singapore.
 - We are raising a US$1.2M pre-seed for 18 months. Trust and compliance come first: an independent audit, the CSA Cyber Trust mark, ISO 27001 and SOC 2. Then go-to-market, with a target of 100 paying companies by the end of 2027.
 
