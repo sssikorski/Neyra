@@ -84,7 +84,7 @@ Wise Data is a Singapore tech company. Our product, Wise Office, is a sovereign 
 | Private AI | OnWise AI (assistant on local hardware), Wise City (permissioned company knowledge) | Ready today |
 | Agent workflows | Legal (review, redline, summarise), Finance (reconcile, flag, report), Operations (route, schedule, follow up); every payment, new recipient or deletion waits for human approval; one kill switch halts every agent | Human-approved workflows |
 | Foundation: Wise Data | On-device encryption, hybrid post-quantum key exchange, keys only the client holds | |
-| Infrastructure | Client hardware: Mac mini, NVIDIA DGX Spark, GPU servers or a dedicated node | |
+| Infrastructure | Standard: NVIDIA DGX Spark (128 GB, US$6,950 list price from October 2026; 64 GB model from US$4,999), supplied and installed with Eprom Data Systems Pte. Ltd. Alternatives: Mac mini, GPU servers or a dedicated node | |
 
 **Not a chatbot.** AI prepares contracts, reconciliations and reports; a person approves sensitive actions.
 
