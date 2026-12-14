@@ -4,22 +4,24 @@ Hi [Name],
 
 Thank you for reviewing our application for the Inception Residency in Singapore. As requested, I’ve attached our pitch deck (10 slides) and a one-pager.
 
-In one line: Wise Office is a private AI office. It lets companies use AI at work without giving away their data, and it is ready for the post-quantum era.
+In one line: Wise Office is a private AI office. Companies can use AI at work without giving away their data, and it is ready for the post-quantum era.
 
-Today, employees paste contracts, client files and financials into public AI and a dozen cloud tools, and every vendor becomes a way in. Wise Office replaces that patchwork with one private AI office. It brings together files, chat, documents, video calls and e-signatures. It adds sovereign AI and AI agents that execute work, and both run on the company’s own hardware. It is the exclusive enterprise layer of Ghostdrive, which provides zero-knowledge, client-side encryption with post-quantum hybrid key exchange (X25519 + ML-KEM-768). If our servers are breached, attackers get only ciphertext. Agents do the work, and a person approves anything that matters. Companies pay one price per company, not per user, starting at $990 a month.
+Today, employees paste contracts, client files and financials into public AI and a dozen cloud tools, and every vendor becomes a way in. Wise Office replaces that patchwork with one private AI office: files, chat, documents, e-signatures, sovereign AI and AI agents that execute work under human approval. It runs on NVIDIA DGX Spark in the client’s own office, and only the company holds the keys.
+
+The engine is Ghostdrive: zero-knowledge, client-side encryption with post-quantum hybrid key exchange. Wise Data holds the exclusive worldwide rights to sell Ghostdrive to enterprises. Ghostdrive is adaptive, so we shape it into each company’s Wise Office: its use cases, integrations, compliance and deployment.
 
 Where we are:
-- The product is built, by the founders and without outside capital.
-- Our first design-partner pilots in Singapore start this month, with law firms, finance teams and family offices.
-- Our target is 100 paying companies by the end of 2027, then Indonesia and Malaysia.
+- The engine is live, and you can try it today at ghostdrive.com.
+- We are discussing use cases and implementation with our first pilot companies in Singapore.
+- We are raising a US$1.2M pre-seed for 18 months. Trust and compliance come first: an independent audit, the CSA Cyber Trust mark, ISO 27001 and SOC 2. Then go-to-market, with a target of 100 paying companies by the end of 2027.
 
-We are three co-founders covering security engineering, growth and regulated markets. With the product built, our next challenge is reaching customers. That is why Antler’s network in Southeast Asia matters to us.
+We are three co-founders. I lead as CEO, Roman Tykhovskyy is CTO and the architect of Ghostdrive, and Ng Soo Yong is CFO. Soo Yong is a former MAS advisor and has founded and exited a company. The product is ready, and our next challenge is reaching customers. That is why Antler’s network in Southeast Asia matters to us.
 
-I’d be glad to show you a live demo.
+I’d be glad to walk you through a live demo.
 
 Best regards,
-Dimitri Sikorski
-Co-founder, Wise Data
+Dmytro Kolomiitsev
+Co-founder and CEO, Wise Data
 be@wisedata.sg | wisedata.sg
 
 Attachments: WiseData-Antler-Deck.pdf, WiseData-OnePager.pdf
