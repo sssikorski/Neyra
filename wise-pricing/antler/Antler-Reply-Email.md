@@ -27,4 +27,4 @@ Co-founder and CEO, Wise Data
 be@wisedata.sg | wisedata.sg
 
 Attachments: WiseData-Antler-Deck.pdf, WiseData-OnePager.pdf
-Available under NDA: WiseOffice-Security-Review-NDA.pdf
+Available under NDA: WiseOffice-Security-Review.pdf
