@@ -41,7 +41,7 @@ This is the single source of truth for agents who write to funds, accelerators, 
 | Stage | Pre-revenue; product built; first pilots from December 2026 |
 | Business model | B2B SaaS, company-wide subscription; Sovereign deployments for B2G and regulated enterprises |
 | Founders | 3 (section 7) |
-| Shareholding | **Do not state shareholders, directors or ownership percentages in any outreach.** The only ACRA profile on file is dated 7 May 2023 and is out of date; the founders must supply the current register. Several Singapore grants (Startup SG Tech, EDGE, Enterprise Singapore funding for Eurostars) need at least 30% held by Singapore citizens or PRs |
+| Shareholding | **Do not state shareholders, directors or ownership percentages in any outreach.** ACRA profile dated 30 March 2026: the three founders are the shareholders, and a Singapore citizen holds 30%, which meets the 30% local-shareholding rule of Startup SG Tech, EDGE and Enterprise Singapore funding for Eurostars. Confirm nothing has changed before each application |
 | Technical employees | **[CONFIRM number]** engineers, led by the technical co-founder |
 | External funding raised to date | None known; development funded internally **[CONFIRM]** |
 | Raising now | Pre-seed. Financial model assumes US$1.5M **[CONFIRM amount]** |
@@ -142,23 +142,23 @@ Target customers: regulated mid-market companies with 20–500 employees, then e
 
 ## 7. Team
 
-All three are co-founders of Wise Data. Do not list other companies they run, except where an application explicitly asks for founders' full professional history **[ask founders]**.
+Roman Tykhovskyy is the founder and CTO; Dmytro Kolomiitsev (CEO) and Ng Soo Yong (CFO) are co-founders. Do not list other companies they run, except where an application explicitly asks for founders' full professional history **[ask founders]**.
 
-**Roman Tykhovskyy, Co-founder, technology and R&D**
+**Roman Tykhovskyy, Founder and CTO**
 Roman has spent more than 25 years building systems that must stay secure under attack, from cybersecurity and cloud to distributed networks and AI agents. He designed the architecture of Wise Office from first principles: keys never leave the user and no server has to be trusted. A background in UX is why it stays simple to use.
 - 25+ years in cybersecurity, AI and distributed systems
 - Founded and built encrypted storage and privacy-first infrastructure
 - Architect of the Wise Office encryption engine
 - Owns architecture, cryptography, security roadmap, audits, signed builds and integrations
 
-**Dimitri Sikorski, Co-founder, strategy and growth**
-Dimitri turns emerging technology into working businesses. He has built companies across AI, data, fintech and investment infrastructure, taking products from idea to market and bringing in partners and capital. He has already launched a venture in Indonesia, the market Wise Office enters next.
+**Dmytro Kolomiitsev, Co-founder and CEO**
+Dmytro turns emerging technology into working businesses. He has built companies across AI, data, fintech and investment infrastructure, taking products from idea to market and bringing in partners and capital. He has already launched a venture in Indonesia, the market Wise Office enters next.
 - Company building and product commercialisation
 - Go-to-market and strategic partnerships across Asia
 - Owns go-to-market, pilots, partnerships, regional launches and investor relations
-- Name spelling: "Dimitri Sikorski" **[CONFIRM spelling matches passport/ACRA for legal forms]**
+- Name as on the ACRA register: Dmytro Kolomiitsev
 
-**Ng Soo Yong, Co-founder, corporate and regulatory**
+**Ng Soo Yong, Co-founder and CFO**
 Soo Yong has spent more than 15 years in strategic management, regulation, risk and business development across energy, infrastructure, fintech and asset management in Asia. He founded an electricity retail company and sold it in 2017, and was appointed advisor to the Monetary Authority of Singapore in 2021.
 - Advisor to the Monetary Authority of Singapore (2021)
 - Founder with an exit in electricity retail (2017)
@@ -166,7 +166,7 @@ Soo Yong has spent more than 15 years in strategic management, regulation, risk 
 - Fluent in Mandarin
 - Owns regulated and financial-sector clients, MAS engagement and the compliance programme
 
-**Team facts for forms:** 3 co-founders; working together for the company has existed since May 2023 and the founders' working history together is **[CONFIRM years]**; all committed full-time for at least two years after funding **[CONFIRM for each founder]**; founder residency for relocation programmes (Qatar, UAE) **[CONFIRM who, if anyone, would relocate]**.
+**Team facts for forms:** a founder and two co-founders; engineering is led by the CTO with 369 AI agents; working together for the company has existed since May 2023 and the founders' working history together is **[CONFIRM years]**; all committed full-time for at least two years after funding **[CONFIRM for each founder]**; founder residency for relocation programmes (Qatar, UAE) **[CONFIRM who, if anyone, would relocate]**.
 
 ---
 
@@ -328,7 +328,7 @@ Applications in progress (founders): Antler, QDB / Startup Qatar (F6S), Invest Q
 | Financials (PDF + Excel model) | `wise-pricing/financials/` | Ready |
 | Security review (28 pages) | founders' copy | Ready; mentions Ghostdrive, share only with approval |
 | Founder profiles / one-pager | not yet made | To do |
-| ACRA business profile | only the version dated 7 May 2023 is on file; a current bizfile (directors, shareholders, share capital) is needed | **Request current copy** |
+| ACRA business profile | version dated 30 March 2026 on file | Ready; refresh before grant applications |
 | Constitution | founders | **[CONFIRM]** |
 | Cap table | founders | **[CONFIRM]** |
 | IP ownership / licence documents | founders | **[CONFIRM]**, often asked by EIC, QDB and grant bodies |
@@ -375,12 +375,12 @@ be@wisedata.sg
 
 ## 16. Open items for the founders (agents: do not fill these in)
 
-1. Current ACRA bizfile (the 2023 profile is out of date): directors, shareholders, paid-up capital
-2. Cap table and Singapore citizen/PR shareholding (30% rule): the 2023 profile shows no shares held by the Singapore-citizen director, so the 30% test would fail unless the register has changed since
-3. Pre-seed amount and terms
-4. Number of engineers and total headcount
+1. Done: ACRA bizfile of 30 March 2026 is on file.
+2. Done: the Singapore-citizen co-founder holds 30%, so the 30% rule is met.
+3. Pre-seed: US$1.2M for 18 months (founders’ estimate US$1.0M); terms to confirm
+4. Done: the CTO plus 369 AI agents; the round adds an enterprise sales lead and a solutions engineer
 5. Number of pilots and pilot company sectors (names only with permission)
-6. IP ownership: is all core IP owned by Wise Data Pte. Ltd.?
+6. IP: Wise Data holds the exclusive worldwide rights to sell Ghostdrive technology to enterprises; keep the agreement ready for due diligence
 7. Years working together; full-time commitment of each founder
 8. Who could relocate (Qatar, UAE, Korea, Luxembourg programmes)
 9. Whether Ghostdrive may be named in investor and grant applications
@@ -388,5 +388,5 @@ be@wisedata.sg
 11. Any external funding or grants received in the past
 12. LOIs: collect 5–10 from network companies to support the 100-client plan
 
-13. Reconcile the co-founder list with the ACRA record: the 2023 profile does not list all three named co-founders as directors or shareholders. Agents must not describe ownership or directorships until the founders confirm the current position.
+13. Done: the 2026 register lists the three founders as shareholders. Zhao Ming remains a director without shares; agents should not describe his role.
 14. Annual returns, AGM and financial statements for FY2023 to FY2025: confirm filed; grant bodies check this.
