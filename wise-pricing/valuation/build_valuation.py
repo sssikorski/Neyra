@@ -37,7 +37,7 @@ h1,h2,h3{text-wrap:balance} p,li,span{text-wrap:pretty}
 .note b{color:var(--ink);font-weight:500}
 </style>'''
 style=base.replace('</style>','')+extra.replace('<style>','')
-N=9
+N=8
 def hd(n,t): return f'<div class="hd"><span><span class="n">{n:02d}</span> &nbsp;{t}</span><img src="../assets/wisedata-logo.png" alt="Wise Data"></div>'
 def ft(n,txt): return f'<div class="ft"><span>{txt}</span><span class="p">{n:02d} / {N:02d}</span></div>'
 
@@ -102,7 +102,7 @@ pages.append(f'''<section class="pg">{hd(3,'Market')}
 <li><b>Cohere:</b> $240M ARR in 2025 from private, on-premises enterprise AI; merging with Aleph Alpha with government support; new round reported at about $20B</li>
 <li><b>Ukraine:</b> Ministry of Digital Transformation budget of UAH 10.16B for 2026; Diia.AI and own LLMs on national servers</li></ul></div>
 </div>
-{ft(3,'Sources on slide 9. Figures from vendors and research firms differ in scope; treat market sizes as indicative.')}
+{ft(3,'Sources: Gartner (Feb 2026), MarketsandMarkets, Mordor Intelligence, GovTech Singapore, MOF, ZenDiS and openDesk, Interoperable Europe, Nextcloud, Sacra, Government of Ukraine. Figures differ in scope; treat market sizes as indicative.')}
 </section>''')
 
 # 4 deal ladder
@@ -144,7 +144,7 @@ pages.append(f'''<section class="pg">{hd(5,'Government pipeline')}
 <li><b>Likely first deal:</b> level 3, through Tender Lite</li></ul></div>
 </div>
 <div class="note"><b>Upside scenario assumption:</b> one ministry contract signed in 2027, the first national programme in 2028, and three countries by 2030. Public-sector procurement "can sometimes take years" (Nextcloud CEO, 2026), so the base case does not rely on any of these.</div>
-{ft(5,'Status as reported by the founders, December 2026. Context from public government sources, listed on slide 9.')}
+{ft(5,'Status as reported by the founders, December 2026. Context: Government of Ukraine (kmu.gov.ua), Interoperable Europe, Nextcloud, GovTech Singapore, MOF.')}
 </section>''')
 
 # 6 multiples
@@ -211,37 +211,6 @@ pages.append(f'''<section class="pg t">{hd(8,'Funding path, base case')}
 <div class="card"><span class="k">If a ministry signs in 2027</span><p>The Series A can price on the upside: $6.8M ARR at 15x, about $100M post, with less dilution for the same raise.</p></div>
 </div>
 {ft(8,'Simplified: no SAFEs, no Antler cheque, no secondary sales. Post-money for Series A and B = previous year-end ARR x 12. The financial model still shows a $1.5M pre-seed and a $4M seed; update it to this path.')}
-</section>''')
-
-# 9 risks + sources
-pages.append(f'''<section class="pg">{hd(9,'Risks and sources')}
-<h1>What could break the numbers.<br><em>And where every figure comes from.</em></h1>
-<div class="g2" style="margin-top:5mm;grid-template-columns:1fr 1.5fr">
-<div class="card"><span class="k">Risks, in order of impact</span><ul>
-<li><b>Licence:</b> without a signed, long-term exclusive licence, investors value Wise Data as a services company. Sign it before the pre-seed closes</li>
-<li><b>Key person:</b> the CTO is the architect of Ghostdrive. Founder agreement, vesting and source escrow reduce the risk</li>
-<li><b>Government timing:</b> contracts can take years and depend on budgets and donors; the upside case needs signed contracts, not talks</li>
-<li><b>Open core:</b> a fork can copy code, not certifications, contracts or the brand</li>
-<li><b>Execution:</b> 100 paying companies in 2027 is ambitious for a team that is still hiring sales</li></ul></div>
-<div class="srcs">
-<p><b>Gartner</b>, Sovereign cloud IaaS spending $80B in 2026, press release, 9 Feb 2026. gartner.com</p>
-<p><b>The Register / DCD</b>, Europe sovereign cloud spend to triple by 2027, Feb 2026.</p>
-<p><b>MarketsandMarkets</b>, PQC market $0.42B (2025) to $2.84B (2030); <b>Mordor Intelligence</b>, $4.6B by 2030.</p>
-<p><b>Finro</b>, Cybersecurity valuation multiples Q2 2026. finrofca.com</p>
-<p><b>Windsor Drake</b>, Cybersecurity valuations Q2 2026; M&amp;A activity Q1 2026. windsordrake.com</p>
-<p><b>Sofer Advisors</b>, How to value a cybersecurity company, 2026.</p>
-<p><b>Carta</b>, State of Private Markets Q3 2026; State of Pre-Seed Q3 2026. carta.com</p>
-<p><b>Sacra</b>, Mistral AI ARR and valuation, 2026. sacra.com</p>
-<p><b>TechCrunch / Fortune</b>, Cohere and Aleph Alpha merger, April 2026.</p>
-<p><b>Wikipedia</b>, Wiz, Inc.: acquisition by Google for $32B.</p>
-<p><b>GovTech Singapore</b>, FY24 ICT procurement; <b>MOF</b>, Committee of Supply FY2026 (Tender Lite up to S$1M). tech.gov.sg, mof.gov.sg</p>
-<p><b>Government of Ukraine</b>, Mintsyfra priorities for 2026 and sovereign AI; <b>RazomUA</b>, UAH 10.16B budget for 2026. kmu.gov.ua</p>
-<p><b>Interoperable Europe (OSOR)</b>, Austria's military goes open source; <b>Nextcloud</b>, Austrian economy ministry; Austrian Council of Ministers, 12 Nov 2025.</p>
-<p><b>openDesk / ZenDiS</b>, public-sector adoption and Bundeswehr framework, 2026. opendesk.eu</p>
-<p><b>Nextcloud</b>, 2025 results and public-sector procurement, 2026. nextcloud.com</p>
-<p><b>Wise Data</b>, Wise-Office-Financials (base plan); list prices.</p>
-</div></div>
-{ft(9,'Prepared for the founders of Wise Data Pte. Ltd., December 2026. Not investment advice. Valuations are scenario estimates, not offers or forecasts.')}
 </section>''')
 
 html=f'''<!doctype html><html lang="en"><head><meta charset="utf-8"><title>Wise Data valuation scenarios</title>
