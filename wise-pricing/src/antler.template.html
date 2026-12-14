@@ -362,6 +362,12 @@ h3{font-family:var(--d);font-size:15pt;font-weight:600;letter-spacing:-0.02em;li
 .stt{display:grid;grid-template-columns:repeat(3,1fr);gap:7mm;margin-top:auto;border-top:1px solid var(--line);padding-top:3.4mm}
 .stt div{font-size:9.4pt;color:var(--muted);line-height:1.45}
 .stt b{display:block;font-family:var(--m);font-size:6.8pt;letter-spacing:.2em;text-transform:uppercase;margin-bottom:1mm}
+p,li,span,b,h3,h4,.src,.story{text-wrap:pretty}
+h1,h2,h3,h4{text-wrap:balance}
+.ax{white-space:nowrap}
+p,li,span,b{text-wrap:balance}
+.story,.cover .lead{text-wrap:pretty}
+.src,.lead,p.t,.pts span,.uof span,.bud span,.job,.safe,.ft span,.hk{text-wrap:balance}
 </style>
 </head>
 <body>
@@ -472,8 +478,8 @@ h3{font-family:var(--d);font-size:15pt;font-weight:600;letter-spacing:-0.02em;li
 <!-- 07 PRODUCT -->
 <section class="slide">
   <div class="hd"><span><span class="n">07</span> &nbsp;Product</span><span>Wise Office</span></div>
-  <div class="s3top">
-    <h1>Wise Office.<br><em>Private <span class="ai">AI</span> and a complete office around it.</em></h1>
+  <div class="s3top" style="grid-template-columns:1.9fr 1fr">
+    <h1>Wise Office: private <span class="ai">AI</span><br><em>and a complete office around it.</em></h1>
     <p class="lead">Sixteen products on one encrypted foundation, <b>sealed on the company’s devices with post-quantum encryption.</b> The keys never leave them.</p>
   </div>
   <div class="ap">
