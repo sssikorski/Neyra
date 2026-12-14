@@ -1,0 +1,133 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Wise Data One-Pager</title>
+<style>
+@font-face{font-family:'Inter Tight';font-weight:400 700;src:url(assets/inter-tight.woff2) format('woff2')}
+@font-face{font-family:'IBM Plex Sans';font-weight:400 600;src:url(assets/plex-sans.woff2) format('woff2')}
+@font-face{font-family:'Plex Mono';font-weight:400;src:url(assets/plex-mono-400.woff2) format('woff2')}
+@page{size:210mm 297mm;margin:0}
+:root{--ink:#05070D;--line:rgba(160,175,230,.13);--line2:rgba(160,175,230,.26);--fg:#EEF1F8;--soft:#C3C9D9;--muted:#7E869C;--dim:#4E566B;--accent:#8EA6FF;--live:#3DD68C;
+--d:"Inter Tight",Arial,sans-serif;--b:"IBM Plex Sans",Arial,sans-serif;--m:"Plex Mono",ui-monospace,monospace}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{background:var(--ink)}
+body{font-family:var(--b);color:var(--fg);-webkit-print-color-adjust:exact;print-color-adjust:exact;font-size:7.6pt;line-height:1.42}
+.ai{font-family:"IBM Plex Sans",sans-serif;letter-spacing:0;display:inline!important;color:inherit!important;margin:0!important;font-size:inherit!important}
+.pg{width:210mm;height:297mm;padding:10mm 13mm 8mm;display:flex;flex-direction:column;overflow:hidden}
+.hd{display:flex;justify-content:space-between;align-items:center;font-family:var(--m);font-size:6.4pt;letter-spacing:.22em;text-transform:uppercase;color:var(--dim)}
+.hd img{height:6mm}
+.k{font-family:var(--m);font-size:6.2pt;letter-spacing:.2em;text-transform:uppercase;color:var(--accent)}
+h1{font-family:var(--d);font-weight:600;font-size:23pt;letter-spacing:-0.035em;line-height:1;margin-top:3mm}
+h1 em{font-style:normal;color:var(--muted)}
+.lead{font-size:8.8pt;color:var(--muted);margin-top:3mm;max-width:46em}
+.lead b{color:var(--soft);font-weight:500}
+.sec{border-top:1px solid var(--line2);padding-top:2.2mm;margin-top:3.4mm}
+.sec>.k{display:block;margin-bottom:1.6mm}
+.g2{display:grid;grid-template-columns:1fr 1fr;gap:8mm}
+.g3{display:grid;grid-template-columns:repeat(3,1fr);gap:6mm}
+p{color:var(--muted)}
+p b,li b{color:var(--soft);font-weight:500}
+ul{list-style:none}
+li{color:var(--muted);padding:1.1mm 0;border-bottom:1px solid var(--line)}
+li:last-child{border-bottom:0}
+h4{font-family:var(--d);font-size:10.6pt;font-weight:600;letter-spacing:-0.01em;color:var(--fg)}
+.row{display:grid;grid-template-columns:40mm 1fr 13mm;gap:4mm;align-items:baseline;padding:1mm 0;border-bottom:1px solid var(--line)}
+.row:last-child{border-bottom:0}
+.row b{font-family:var(--d);font-size:9.2pt;font-weight:600;color:var(--fg)}
+.row span{color:var(--muted)}
+.st{font-style:normal;justify-self:end;font-family:var(--m);font-size:5.6pt;letter-spacing:.14em;text-transform:uppercase;border:1px solid rgba(61,214,140,.45);color:var(--live);border-radius:999px;padding:.3mm 1.8mm}
+.st.p{color:var(--accent);border-color:rgba(142,166,255,.45)}
+.stack div{border:1px solid var(--line);border-radius:2mm;padding:1.3mm 3mm;margin-bottom:1.2mm}
+.stack div:last-child{border-color:var(--accent);margin-bottom:0}
+.stack b{font-family:var(--d);font-size:9.6pt;font-weight:600}
+.stack div:last-child b{color:var(--accent)}
+.stack span{color:var(--muted);margin-left:1.6mm}
+.nums{display:grid;grid-template-columns:repeat(4,1fr);gap:4mm}
+.nums b{display:block;font-family:var(--d);font-size:13pt;font-weight:500;letter-spacing:-0.03em}
+.nums span{display:block;color:var(--muted);font-size:7.6pt;line-height:1.35}
+.tm h4{font-size:10pt}
+.tm .r{font-family:var(--m);font-size:5.8pt;letter-spacing:.16em;text-transform:uppercase;color:var(--accent);margin-top:.6mm}
+.tm p{margin-top:1.2mm}
+.ft{margin-top:auto;display:flex;justify-content:space-between;align-items:flex-end;border-top:1px solid var(--line);padding-top:2.6mm;font-size:6.4pt;color:var(--dim)}
+.ct b{display:block;font-family:var(--d);font-size:13pt;font-weight:600;color:var(--fg)}
+</style>
+</head>
+<body>
+<div class="pg">
+  <div class="hd"><span>Wise Data / Singapore / One-pager for Antler</span><img src="assets/wisedata-logo.png" alt="Wise Data"></div>
+  <span class="k" style="margin-top:4mm">Sovereign intelligence infrastructure</span>
+  <h1>Own your intelligence. <em>Don’t rent it.</em></h1>
+  <p class="lead"><b>Wise Data builds the secure foundation for companies to work, store data and run private <span class="ai">AI</span> on infrastructure they control.</b> Encrypted on every device, post-quantum ready, with agents that work under human approval. The product is built; first pilots start in December 2026.</p>
+
+  <div class="g2">
+    <div class="sec"><span class="k">Problem</span>
+      <ul>
+        <li><b>Data leaves.</b> Contracts, financials and strategy flow into public <span class="ai">AI</span> and a patchwork of SaaS tools, each holding data, keys or both.</li>
+        <li><b>Agents act.</b> Companies connect agents to their data faster than they can control them.</li>
+        <li><b>Encryption expires.</b> NIST deprecates RSA and ECC after 2030. Data stolen today can be read later.</li>
+      </ul>
+    </div>
+    <div class="sec"><span class="k">Solution</span>
+      <div class="stack">
+        <div><b>Wise Data</b><span>Company: customers, roadmap, compliance</span></div>
+        <div><b>Ghostdrive</b><span>Core technology: encryption, storage, proofs</span></div>
+        <div><b>Wise Office</b><span>Product: the exclusive enterprise layer</span></div>
+      </div>
+      <p style="margin-top:1.8mm">Workspace (Drive, Messenger, Docs, Meet, Sign, Pass), private <span class="ai">AI</span> on client hardware and human-approved agent workflows for legal, finance and operations.</p>
+    </div>
+  </div>
+
+  <div class="sec"><span class="k">Technology know-how</span>
+    <div class="row"><b>Device-rooted keys</b><span>Created on the device, unlocked by passkey or a 24-word recovery phrase. We hold no keys.</span><i class="st">Built</i></div>
+    <div class="row"><b>Encrypted distributed data</b><span>Chunks of 32 to 256 KiB, padded to hide size, sealed with AES-256-GCM before upload.</span><i class="st">Built</i></div>
+    <div class="row"><b>Post-quantum hybrid</b><span>X25519 + ML-KEM-768 for mail and shared keys; Ed25519 + ML-DSA-65 on origin records.</span><i class="st">Built</i></div>
+    <div class="row"><b>DRIVE 369 Network</b><span>Permissioned Hyperledger Besu ledger for proof of origin. No gas, no token. Testnet.</span><i class="st p">Pilot</i></div>
+    <div class="row"><b>Private <span class="ai">AI</span>, governed agents</b><span>Models run on client hardware. Payments, new recipients and deletions wait for a human.</span><i class="st">Built</i></div>
+  </div>
+
+  <div class="g2">
+    <div class="sec"><span class="k">Business model</span>
+      <p><b>One price per company, not per user.</b> Every product and agent workflow included. <span class="ai">AI</span> runs on client hardware, so there is no compute on our books.</p>
+      <div class="nums" style="margin-top:2mm">
+        <div><b>$990</b><span>Team, up to 25</span></div>
+        <div><b>$2,900</b><span>Business, up to 100</span></div>
+        <div><b>$9,900</b><span>Enterprise, up to 500</span></div>
+        <div><b>$40K+</b><span>Sovereign, isolated</span></div>
+      </div>
+    </div>
+    <div class="sec"><span class="k">Market</span>
+      <div class="nums" style="grid-template-columns:repeat(3,1fr)">
+        <div><b>$555B</b><span>APAC <span class="ai">AI</span> spend by 2030 (IDC)</span></div>
+        <div><b>$2.84B</b><span>Post-quantum crypto market by 2030</span></div>
+        <div><b>371K</b><span>Enterprises in Singapore, our beachhead</span></div>
+      </div>
+      <p style="margin-top:2mm">First buyers: law firms, family offices, corporate finance and healthcare groups. Next: Indonesia and Malaysia.</p>
+    </div>
+  </div>
+
+  <div class="sec"><span class="k">Stage and plan</span>
+    <div class="g3">
+      <div><h4>Done</h4><p>Nine products in one environment. On-device encryption and post-quantum key exchange. Hybrid signatures released December 2026. Funded by the founders.</p></div>
+      <div><h4>Now</h4><p>First design-partner pilots in Singapore from December 2026. DRIVE 369 Network pilot. Audit scoping. Pre-revenue.</p></div>
+      <div><h4>Next 18 months</h4><p>Independent audit and CSA Cyber Trust mark by month 9. <b>Target: 100 paying clients and $440K MRR by the end of 2027.</b></p></div>
+    </div>
+  </div>
+
+  <div class="sec tm"><span class="k">Team: three co-founders of Wise Data</span>
+    <div class="g3">
+      <div><h4>Roman Tykhovskyy</h4><div class="r">Technology and R&amp;D</div><p>25+ years in cybersecurity, cloud, distributed systems and <span class="ai">AI</span> agents. Architect of the encryption engine.</p></div>
+      <div><h4>Dimitri Sikorski</h4><div class="r">Strategy and growth</div><p>Builds companies across <span class="ai">AI</span>, data and fintech, from idea to market. Has launched a venture in Indonesia.</p></div>
+      <div><h4>Ng Soo Yong</h4><div class="r">Corporate and regulatory</div><p>15+ years in regulation and risk. Advisor to MAS (2021), founder with an exit (2017), Chicago Booth MBA.</p></div>
+    </div>
+  </div>
+
+  <div class="sec g2" style="align-items:end">
+    <div><span class="k">Why Antler</span><p style="margin-top:1.6mm">The technology is built; distribution is next. We want Antler’s Southeast Asia network to reach the first 100 clients in Singapore, then Indonesia and Malaysia. Pre-seed use of funds: 50% go-to-market, 25% audit and compliance, 25% team.</p></div>
+    <div class="ct" style="text-align:right"><b>be@wisedata.sg</b><span style="color:var(--muted)">wisedata.sg</span></div>
+  </div>
+
+  <div class="ft"><span>Targets are planning figures, not a guaranteed forecast. Sources: IDC (Sept 2026), MarketsandMarkets 2025–2030, Singapore Department of Statistics 2025, NIST IR 8547.</span><span style="white-space:nowrap;margin-left:6mm">December 2026. Confidential.</span></div>
+</div>
+</body>
+</html>
