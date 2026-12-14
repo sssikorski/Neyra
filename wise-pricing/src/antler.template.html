@@ -62,7 +62,6 @@ h3{font-family:var(--d);font-size:15pt;font-weight:600;letter-spacing:-0.02em;li
 .prob h3{margin-top:6mm}
 /* solution */
 .sol{flex:1;display:grid;grid-template-columns:104mm 1fr;gap:14mm;margin-top:8mm;min-height:0}
-.sol.w{grid-template-columns:122mm 1fr}
 .sol h1{margin-top:0}
 .layers{display:flex;flex-direction:column;justify-content:center}
 .ly{display:grid;grid-template-columns:44mm 1fr;align-items:center;border-top:1px solid var(--line);padding:4.6mm 0}
@@ -172,7 +171,6 @@ h3{font-family:var(--d);font-size:15pt;font-weight:600;letter-spacing:-0.02em;li
 .mfoot span{display:block;font-size:9.4pt;color:var(--muted);line-height:1.5;margin-top:1.2mm}
 /* competition */
 .cp{flex:1;display:grid;grid-template-columns:104mm 1fr;gap:14mm;margin-top:8mm;min-height:0}
-.sol.w{grid-template-columns:122mm 1fr}
 .cp h1{margin-top:0}
 .chk{margin-top:7mm}
 .chk>div{display:flex;gap:3mm;align-items:baseline;border-top:1px solid var(--line);padding:3mm 0;font-size:10pt;color:var(--soft)}
@@ -256,7 +254,7 @@ h3{font-family:var(--d);font-size:15pt;font-weight:600;letter-spacing:-0.02em;li
 .tier p{font-size:9.8pt;color:var(--muted);line-height:1.5}
 .tier p strong{color:var(--soft);font-weight:500}
 .kh{margin-top:6mm;flex:1;display:flex;flex-direction:column;justify-content:center}
-.kh>div{display:grid;grid-template-columns:10mm 60mm 1fr 36mm;gap:5mm;align-items:baseline;border-top:1px solid var(--line);padding:3.6mm 0}
+.kh>div{display:grid;grid-template-columns:10mm 62mm 1fr 34mm;gap:5mm;align-items:baseline;border-top:1px solid var(--line);padding:3.6mm 0}
 .kh>div:last-child{border-bottom:1px solid var(--line)}
 .kh em{font-style:normal;font-family:var(--m);font-size:7pt;color:var(--accent)}
 .kh b{font-family:var(--d);font-size:12.5pt;font-weight:600}
@@ -281,6 +279,26 @@ h3{font-family:var(--d);font-size:15pt;font-weight:600;letter-spacing:-0.02em;li
 .why em{font-style:normal;font-family:var(--m);font-size:7pt;color:var(--accent);margin-top:1mm}
 .why b{display:block;font-family:var(--d);font-size:12pt;font-weight:600}
 .why span{display:block;font-size:9.4pt;color:var(--muted);line-height:1.5;margin-top:.6mm}
+.ba{flex:1;display:grid;grid-template-columns:1fr 1.25fr;gap:14mm;margin-top:8mm;min-height:0}
+.ba h1{margin-top:0}
+.ba .vs{align-self:center}
+.ba .vs li{font-size:11.4pt;padding:3.4mm 0}
+.ba .vs .big{font-size:20pt}
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:9mm;margin-top:10mm}
+.steps>div{border-top:2px solid var(--line2);padding-top:5mm}
+.steps>div:last-child{border-top-color:var(--accent)}
+.steps svg{width:9mm;height:9mm;stroke:var(--accent);stroke-width:1.5}
+.steps em{display:block;font-style:normal;font-family:var(--m);font-size:7pt;color:var(--accent);letter-spacing:.16em;margin-top:5mm}
+.steps b{display:block;font-family:var(--d);font-size:19pt;font-weight:600;letter-spacing:-0.02em;margin-top:1.6mm;line-height:1.15}
+.steps span{display:block;font-size:10.8pt;color:var(--muted);line-height:1.55;margin-top:2.4mm}
+.hk{margin-top:auto;display:grid;grid-template-columns:auto 1fr auto;gap:8mm;align-items:center;border:1px solid var(--line2);border-radius:3mm;padding:5mm 7mm}
+.hk .num{font-size:30pt;color:var(--live)}
+.hk p{font-size:10.4pt;color:var(--muted);line-height:1.5}
+.hk p b{color:var(--fg);font-weight:500}
+.save{display:flex;gap:8mm;align-items:baseline;margin-top:auto;border-top:1px solid var(--line);padding-top:4mm}
+.save .num{font-size:40pt;color:var(--live)}
+.save p{font-size:10.4pt;color:var(--muted);line-height:1.5;max-width:52em}
+.save p b{color:var(--fg);font-weight:500}
 </style>
 </head>
 <body>
@@ -288,14 +306,14 @@ h3{font-family:var(--d);font-size:15pt;font-weight:600;letter-spacing:-0.02em;li
 <section class="slide">
   <div class="hd"><span>Wise Data <span style="color:var(--dim)">/</span> Singapore</span><img src="assets/wisedata-logo.png" alt="Wise Data"></div>
   <div class="cover">
-    <span class="k a">Sovereign intelligence infrastructure</span>
-    <h1>Own your<br>intelligence.<br><em>Don’t rent it.</em></h1>
-    <p class="lead"><b>Wise Data builds the secure foundation for companies to work, store data and run private <span class="ai">AI</span> on infrastructure they control.</b> Encrypted on every device, post-quantum ready, with agents that work under human approval.</p>
+    <span class="k a">Wise Office by Wise Data</span>
+    <h1>Use <span class="ai">AI</span> at work.<br><em>Without giving away<br>your company.</em></h1>
+    <p class="lead"><b>Wise Office is the private office for companies that cannot afford a leak:</b> files, chat, documents and <span class="ai">AI</span> assistants in one place, on infrastructure the company controls. Only the company holds the keys.</p>
   </div>
   <div class="facts">
-    <div><b>Product built</b><span>Workspace, private <span class="ai">AI</span>, agent workflows</span></div>
-    <div><b>Pilots from December 2026</b><span>First design partners in Singapore</span></div>
-    <div><b>Singapore company</b><span>Incorporated May 2023</span></div>
+    <div><b>Product built</b><span>Nine products in one environment</span></div>
+    <div><b>Pilots this month</b><span>First Singapore design partners</span></div>
+    <div><b>One price per company</b><span>From $990 a month, not per user</span></div>
     <div><b>Three co-founders</b><span>Security, growth, regulated markets</span></div>
   </div>
   <div class="ft"><span class="src">Prepared for Antler, Inception Residency Singapore. December 2026. Confidential.</span><span class="pg">01 / 10</span></div>
@@ -303,80 +321,75 @@ h3{font-family:var(--d);font-size:15pt;font-weight:600;letter-spacing:-0.02em;li
 
 <!-- 02 PROBLEM -->
 <section class="slide">
-  <div class="hd"><span><span class="n">02</span> &nbsp;The problem</span><span>Wise Data</span></div>
-  <h1>Every company wants <span class="ai">AI</span>.<br><em>None can afford the leak.</em></h1>
-  <p class="lead">To use <span class="ai">AI</span> today, companies send contracts, financials and strategy to public models and a patchwork of SaaS tools. Each provider holds data, keys or both.</p>
-  <div class="brk"><span class="k a">One breach is enough</span><p>In 2026 alone: ransomware hit a cloud region serving 495 firms in Japan, 81.3M email addresses leaked from a mail provider’s clients, and two vendors lost their customers’ cloud keys. <b>Each provider held what the attacker needed.</b><sup style="font-size:6pt;color:var(--accent)">3</sup></p></div>
+  <div class="hd"><span><span class="n">02</span> &nbsp;The problem</span><span>Wise Office</span></div>
+  <h1>Your team already pastes contracts<br><em>into public <span class="ai">AI</span>.</em></h1>
+  <p class="lead">Employees want <span class="ai">AI</span> because it saves hours. So they send contracts, client files and financials to public chatbots and a dozen cloud tools. <b>The company loses control of its most sensitive data, and every vendor becomes a way in.</b></p>
   <div class="cols prob">
-    <div><span class="k a">01 / Data leaves</span><div class="num" style="margin-top:5mm;font-size:58pt">59%<sup>1</sup></div><h3>Sensitive work flows into public <span class="ai">AI</span>.</h3><p class="t">Of organisations plan to raise spending on GenAI protection in 2026. Prompts and files are processed outside company policy.</p></div>
-    <div><span class="k a">02 / Agents act</span><div class="num" style="margin-top:5mm;font-size:58pt">3%<sup>1</sup></div><h3>Agents arrive before controls do.</h3><p class="t">Agents are being connected to company data, yet few organisations run agent-specific security controls in production.</p></div>
-    <div><span class="k a">03 / Encryption expires</span><div class="num" style="margin-top:5mm;font-size:58pt">2030<sup>2</sup></div><h3>Harvest now, decrypt later.</h3><p class="t">NIST deprecates RSA and ECC after 2030 and disallows them after 2035. Data stolen today can be read tomorrow.</p></div>
+    <div><span class="k a">01 / Data leaves</span><div class="num" style="margin-top:5mm;font-size:58pt">59%<sup>1</sup></div><h3>Are raising spend to protect GenAI use.</h3><p class="t">Prompts and files are processed outside company policy, and nobody can pull them back.</p></div>
+    <div><span class="k a">02 / Vendors get breached</span><div class="num" style="margin-top:5mm;font-size:58pt">495<sup>2</sup></div><h3>Firms hit by one cloud breach.</h3><p class="t">In 2026, one ransomware attack on a cloud region reached 495 companies in Japan at once.</p></div>
+    <div><span class="k a">03 / Encryption expires</span><div class="num" style="margin-top:5mm;font-size:58pt">2030<sup>3</sup></div><h3>Today’s encryption is retired.</h3><p class="t">NIST deprecates RSA and ECC after 2030. Data stolen today can be read tomorrow.</p></div>
   </div>
-  <div class="ft"><span class="src">1. ETR, State of Security 2026. 2. NIST IR 8547, October 2026. 3. IDC Frontier (Oct 2026), PayCloud (6 Nov 2026), Radware (24 Nov 2026) and easyDNS (27 Nov 2026) incident notices.</span><span class="pg">02 / 10</span></div>
+  <div class="ft"><span class="src">1. ETR, State of Security 2026. 2. IDC Frontier incident notice, October 2026. 3. NIST IR 8547.</span><span class="pg">02 / 10</span></div>
 </section>
 
-<!-- 03 SOLUTION / STRUCTURE -->
+<!-- 03 SOLUTION -->
 <section class="slide">
-  <div class="hd"><span><span class="n">03</span> &nbsp;The solution</span><span>Wise Data</span></div>
-  <div class="sol w">
+  <div class="hd"><span><span class="n">03</span> &nbsp;The solution</span><span>Wise Office</span></div>
+  <div class="ba">
     <div style="display:flex;flex-direction:column">
-      <h1>A secure foundation.<br><em>A product on top.</em></h1>
-      <p class="lead" style="font-size:10.4pt">Companies keep the keys, the data and the <span class="ai">AI</span>. Servers that store it see only ciphertext. Agents prepare the work, a person approves it.</p>
-      <p class="t" style="margin-top:auto">One stack from encryption to <span class="ai">AI</span>, sold as one company-wide subscription.</p>
+      <h1>One private office.<br><em><span class="ai">AI</span> included.<br>Nothing leaks.</em></h1>
+      <p class="lead" style="font-size:10.6pt">Wise Office gives a company everything it works in, plus <span class="ai">AI</span> that runs on its own hardware. <b>Teams get the speed of <span class="ai">AI</span>. The company keeps control of its data.</b></p>
+      <p class="t" style="margin-top:auto">Others solve one piece: secure email, a productivity suite or an <span class="ai">AI</span> chatbot. We built all of it in one product.</p>
     </div>
-    <div class="stk">
-      <div class="tier"><div><span class="k a">Company</span><b>Wise Data</b></div><p><strong>Singapore technology company.</strong> Owns the customer, the product roadmap, go-to-market and compliance in Southeast Asia.</p></div>
-      <div class="arr"></div>
-      <div class="tier"><div><span class="k a">Core technology</span><b>Ghostdrive</b></div><p><strong>Encryption engine, distributed storage and proof network.</strong> Keys created on the device, data sealed before it moves.</p></div>
-      <div class="arr"></div>
-      <div class="tier hi"><div><span class="k a">Enterprise product</span><b>Wise Office</b></div><p><strong>Workspace, private <span class="ai">AI</span> and agent workflows in one environment.</strong> The exclusive enterprise layer of Ghostdrive technology.</p></div>
+    <div class="vs">
+      <div><span class="k">Today</span><div class="big">Scattered</div><ul><li>Files in other people’s clouds</li><li>Contracts pasted into public <span class="ai">AI</span></li><li>Eight subscriptions, priced per user</li><li>Every vendor holds data or keys</li></ul></div>
+      <div class="w"><span class="k">With Wise Office</span><div class="big">Private</div><ul><li>One environment for the whole team</li><li><span class="ai">AI</span> on the company’s own hardware</li><li>One price for the whole company</li><li>Only the company holds the keys</li></ul></div>
     </div>
   </div>
-  <div class="ft"><span class="src"></span><span class="pg">03 / 10</span></div>
+  <div class="ft"><span class="src">Product names are trademarks of their respective owners.</span><span class="pg">03 / 10</span></div>
 </section>
 
-<!-- 04 KNOW-HOW -->
+<!-- 04 HOW IT WORKS -->
 <section class="slide">
-  <div class="hd"><span><span class="n">04</span> &nbsp;Technology</span><span>Wise Data</span></div>
-  <h1>Breach the servers.<br><em>Get only ciphertext.</em></h1>
-  <div class="kh">
-    <div><em>01</em><b>Device-rooted keys</b><span>Keys are created on the user’s device and unlocked with a passkey or a 24-word recovery phrase. <strong>We hold no keys and no admin access.</strong></span><span class="st ok">Built</span></div>
-    <div><em>02</em><b>Encrypted distributed data</b><span>Files are split into chunks of 32 to 256 KiB, padded to hide their size and sealed with <strong>AES-256-GCM</strong> before upload.</span><span class="st ok">Built</span></div>
-    <div><em>03</em><b>Post-quantum hybrid</b><span><strong>X25519 + ML-KEM-768</strong> (FIPS 203) for mail and shared keys. <strong>Ed25519 + ML-DSA-65</strong> (FIPS 204) signatures on origin records.</span><span class="st ok">Built</span></div>
-    <div><em>04</em><b>DRIVE 369 Network</b><span>Permissioned ledger on Hyperledger Besu for proof of origin and signature seals. <strong>No gas, no token.</strong> Six validators, run by our team today.</span><span class="st tp">Pilot</span></div>
-    <div><em>05</em><b>Private <span class="ai">AI</span> and governed agents</b><span>Models and company knowledge run on client hardware. Payments, new recipients and deletions <strong>wait for a human.</strong> One kill switch stops every agent.</span><span class="st ok">Built</span></div>
+  <div class="hd"><span><span class="n">04</span> &nbsp;How it works</span><span>Wise Office</span></div>
+  <h1>Works like the tools they know.<br><em>Protected like a bank vault.</em></h1>
+  <div class="steps">
+    <div>{{lock}}<em>01 / Lock</em><b>Data is locked on the employee’s device</b><span>Before a file or message leaves the laptop, it is encrypted. The key never leaves the company.</span></div>
+    <div>{{sparkles}}<em>02 / Think</em><b><span class="ai">AI</span> works inside the company</b><span>Assistants run on the company’s own hardware and answer from its own knowledge.</span></div>
+    <div>{{user-check}}<em>03 / Approve</em><b>A person signs off on every action</b><span><span class="ai">AI</span> drafts and prepares. Payments, new recipients and deletions wait for a human.</span></div>
   </div>
-  <div class="ft"><span class="src">Published standards only: AES-256-GCM (FIPS 197), ML-KEM (FIPS 203), ML-DSA (FIPS 204). Honest limits: traffic metadata such as timing stays visible, and if a company chooses an outside <span class="ai">AI</span> model, that model sees the prompt it receives. External cryptography audit is the first use of funds.</span><span class="pg">04 / 10</span></div>
+  <div class="hk"><span class="k a">If our servers are breached</span><p><b>Attackers get scrambled data they cannot read.</b> We hold no keys and no admin access, and key exchange already uses the new post-quantum standard.</p><div class="num">0 keys</div></div>
+  <div class="ft"><span class="src">Built on Ghostdrive encryption technology; Wise Office is its exclusive enterprise layer. Published standards: AES-256-GCM on device, hybrid X25519 + ML-KEM-768 for mail and shared keys, Ed25519 + ML-DSA-65 signatures on origin records. Proof network is in pilot on a testnet. External audit is the first use of funds.</span><span class="pg">04 / 10</span></div>
 </section>
 
 <!-- 05 PRODUCT -->
 <section class="slide">
   <div class="hd"><span><span class="n">05</span> &nbsp;Product</span><span>Wise Office</span></div>
   <div class="s3top">
-    <h1>Wise Office.<br><em>Everything a company runs on.</em></h1>
-    <p class="lead">It replaces a patchwork of SaaS tools and public <span class="ai">AI</span>. <b>Three layers on one encrypted foundation, for one company-wide price.</b></p>
+    <h1>Everything a company runs on.<br><em>In one place.</em></h1>
+    <p class="lead">It replaces a patchwork of SaaS tools and public <span class="ai">AI</span>. <b>Built and ready to deploy.</b></p>
   </div>
   <div class="pg3">
     <div class="grp">
-      <div class="gh"><span class="k a">01 / Built</span><b>Workspace</b><span>Everyday tools, encrypted on every device</span></div>
+      <div class="gh"><span class="k a">01 / Work</span><b>Workspace</b><span>Everyday tools, private by default</span></div>
       <div class="pl two">
-        <div class="pi">{{folder-lock}}<div><b>Drive</b><span>Encrypted files</span></div></div>
-        <div class="pi">{{message-square-lock}}<div><b>Messenger</b><span>Post-quantum chat</span></div></div>
+        <div class="pi">{{folder-lock}}<div><b>Drive</b><span>Files and folders</span></div></div>
+        <div class="pi">{{message-square-lock}}<div><b>Messenger</b><span>Team chat</span></div></div>
         <div class="pi">{{file-text}}<div><b>Docs</b><span>Word, Excel, PDF</span></div></div>
-        <div class="pi">{{video}}<div><b>Meet</b><span>Encrypted calls</span></div></div>
-        <div class="pi">{{signature}}<div><b>Sign</b><span>Verifiable signatures</span></div></div>
-        <div class="pi">{{key-round}}<div><b>Pass</b><span>Passwords, passkeys</span></div></div>
+        <div class="pi">{{video}}<div><b>Meet</b><span>Video calls</span></div></div>
+        <div class="pi">{{signature}}<div><b>Sign</b><span>E-signatures</span></div></div>
+        <div class="pi">{{key-round}}<div><b>Pass</b><span>Passwords</span></div></div>
       </div>
     </div>
     <div class="grp">
-      <div class="gh"><span class="k a">02 / Built</span><b>Private <span class="ai">AI</span></b><span>Runs on the company’s own hardware</span></div>
+      <div class="gh"><span class="k a">02 / Ask</span><b>Private <span class="ai">AI</span></b><span>On the company’s own hardware</span></div>
       <div class="pl">
-        <div class="pi">{{sparkles}}<div><b>OnWise <span class="ai">AI</span></b><span>Assistant on local hardware</span></div></div>
-        <div class="pi">{{library}}<div><b>Wise City</b><span>Permissioned company knowledge</span></div></div>
+        <div class="pi">{{sparkles}}<div><b>OnWise <span class="ai">AI</span></b><span>A private assistant for every employee</span></div></div>
+        <div class="pi">{{library}}<div><b>Wise City</b><span>Company knowledge, by permission</span></div></div>
       </div>
     </div>
     <div class="grp hi">
-      <div class="gh"><span class="k a">03 / Human-approved</span><b>Agent workflows</b><span><span class="ai">AI</span> prepares the work, a person approves</span></div>
+      <div class="gh"><span class="k a">03 / Delegate</span><b>Agent workflows</b><span><span class="ai">AI</span> prepares, a person approves</span></div>
       <div class="pl">
         <div class="pi">{{scale}}<div><b>Legal</b><span>Review, redline, summarise</span></div></div>
         <div class="pi">{{calculator}}<div><b>Finance</b><span>Reconcile, flag, report</span></div></div>
@@ -384,109 +397,80 @@ h3{font-family:var(--d);font-size:15pt;font-weight:600;letter-spacing:-0.02em;li
       </div>
     </div>
   </div>
-  <div class="fnd">
-    <div class="fl">{{shield-check}}<div><span class="k">First buyers</span><b>Regulated teams</b></div></div>
-    <div><b>Law firms</b><span>Privilege that survives <span class="ai">AI</span></span></div>
-    <div><b>Family offices</b><span>Holdings and identities stay private</span></div>
-    <div><b>Corporate finance</b><span>Close the month, numbers stay in</span></div>
-    <div><b>Healthcare groups</b><span>Patient data on own hardware</span></div>
-  </div>
-  <div class="ft"><span class="src">Product names are trademarks of their respective owners.</span><span class="pg">05 / 10</span></div>
+  <div class="ft"><span class="src"></span><span class="pg">05 / 10</span></div>
 </section>
 
-<!-- 06 MARKET AND MODEL -->
+<!-- 06 CUSTOMERS -->
 <section class="slide">
-  <div class="hd"><span><span class="n">06</span> &nbsp;Market and business model</span><span>Wise Data</span></div>
+  <div class="hd"><span><span class="n">06</span> &nbsp;Customers</span><span>Wise Office</span></div>
+  <h1>Built for teams that handle<br><em>what cannot leak.</em></h1>
+  <div class="cols uc" style="margin-top:9mm;flex:1">
+    <div><span class="k a">Law firms</span><h3>Privilege that survives <span class="ai">AI</span>.</h3><p class="job"><span class="ai">AI</span> reviews NDAs, redlines contracts and prepares case summaries for a lawyer to approve.</p><p class="safe">Client files never reach a public model.</p><div class="deal"><div class="num">$2,900</div><span>a month, 40-person firm</span></div></div>
+    <div><span class="k a">Family offices</span><h3>Discretion as a service.</h3><p class="job">Portfolio reports, investor letters and KYC packs drafted from the office’s own records.</p><p class="safe">Holdings and identities stay private.</p><div class="deal"><div class="num">$990</div><span>a month, 20-person office</span></div></div>
+    <div><span class="k a">Corporate finance</span><h3>Month-end close in days.</h3><p class="job"><span class="ai">AI</span> reconciles invoices, flags anomalies and drafts board memos.</p><p class="safe">Every payment waits for human approval.</p><div class="deal"><div class="num">$9,900</div><span>a month, 300-person company</span></div></div>
+    <div><span class="k a">Healthcare groups</span><h3>Patient data, protected.</h3><p class="job">Teams search records, prepare referrals and coordinate in private chat.</p><p class="safe">Patient data stays on own hardware.</p><div class="deal"><div class="num">$2,900</div><span>a month, 80-person group</span></div></div>
+  </div>
+  <div class="ft"><span class="src">Wise Office list prices, billed annually. Use cases are illustrative.</span><span class="pg">06 / 10</span></div>
+</section>
+
+<!-- 07 BUSINESS MODEL AND MARKET -->
+<section class="slide">
+  <div class="hd"><span><span class="n">07</span> &nbsp;Business model and market</span><span>Wise Office</span></div>
   <div class="mk">
     <div style="display:flex;flex-direction:column">
-      <h1>A large market.<br><em>A simple model.</em></h1>
-      <div class="stats">
-        <div><span class="num">$555B<sup>1</sup></span><span><b>Asia/Pacific <span class="ai">AI</span> and GenAI spending by 2030,</b> up from $121.5B in 2025.</span></div>
-        <div><span class="num">$2.84B<sup>2</sup></span><span><b>Post-quantum cryptography market by 2030,</b> growing 46% a year.</span></div>
-        <div><span class="num">371K<sup>3</sup></span><span><b>Enterprises in Singapore,</b> our beachhead, before Indonesia and Malaysia.</span></div>
-      </div>
-    </div>
-    <div style="display:flex;flex-direction:column">
-      <span class="k a">One price per company, not per user</span>
-      <div style="margin-top:5mm">
+      <h1>One price per company.<br><em>An easy yes for the CFO.</em></h1>
+      <div style="margin-top:7mm">
         <div class="pt2"><div><b>Team</b><span>Up to 25 people</span></div><i>$990</i></div>
         <div class="pt2"><div><b>Business</b><span>Up to 100 people</span></div><i>$2,900</i></div>
         <div class="pt2"><div><b>Enterprise</b><span>Up to 500 people</span></div><i>$9,900</i></div>
         <div class="pt2"><div><b>Sovereign</b><span>Isolated deployment for banks and government</span></div><i>$40K+</i></div>
       </div>
-      <div class="cols mfoot" style="grid-template-columns:1fr 1fr;margin-top:auto">
-        <div><b>No compute on our books</b><span><span class="ai">AI</span> runs on client hardware, so revenue is subscription, not cloud cost.</span></div>
-        <div><b>Land and expand</b><span>One department first, then the whole company, then Sovereign.</span></div>
+      <div class="save"><div class="num">56%</div><p><b>Less than eight separate subscriptions</b> for a 50-person company. <span class="ai">AI</span> runs on client hardware, so there are no cloud bills on our side.</p></div>
+    </div>
+    <div style="display:flex;flex-direction:column">
+      <span class="k a">The market</span>
+      <div class="stats" style="margin-top:7mm">
+        <div><span class="num">$555B<sup>1</sup></span><span><b>Asia/Pacific <span class="ai">AI</span> spending by 2030,</b> up from $121.5B in 2025.</span></div>
+        <div><span class="num">$2.84B<sup>2</sup></span><span><b>Post-quantum security market by 2030,</b> growing 46% a year.</span></div>
+        <div><span class="num">371K<sup>3</sup></span><span><b>Enterprises in Singapore,</b> our first market, before Indonesia and Malaysia.</span></div>
       </div>
     </div>
   </div>
-  <div class="ft"><span class="src">1. IDC, September 2026. 2. MarketsandMarkets, 2025–2030. 3. Singapore Department of Statistics, 2025. US$ per month, billed annually; every product and agent workflow included.</span><span class="pg">06 / 10</span></div>
+  <div class="ft"><span class="src">US$ per month, billed annually. Savings: eight selected services at public US list prices for 50 people ($6,628 a month) vs Business ($2,900). 1. IDC, September 2026. 2. MarketsandMarkets, 2025–2030. 3. Singapore Department of Statistics, 2025.</span><span class="pg">07 / 10</span></div>
 </section>
 
-<!-- 07 STAGE AND ROADMAP -->
+<!-- 08 STAGE AND PLAN -->
 <section class="slide">
-  <div class="hd"><span><span class="n">07</span> &nbsp;Stage and roadmap</span><span>Wise Data</span></div>
-  <h1>The product is built.<br><em>Next we prove it and sell it.</em></h1>
+  <div class="hd"><span><span class="n">08</span> &nbsp;Where we are</span><span>Wise Office</span></div>
+  <h1>The product is built.<br><em>Now we sell it.</em></h1>
   <div class="rd">
     <div>
-      <div class="ph"><span class="k" style="color:var(--live)">Done</span><b>Built and working</b><span>Funded by the founders</span></div>
-      <div class="it"><b>Nine products in one environment</b><span>Workspace, private <span class="ai">AI</span> and agent workflows</span></div>
-      <div class="it"><b>Core cryptography</b><span>On-device encryption, post-quantum hybrid key exchange</span></div>
-      <div class="it"><b>Hybrid post-quantum signatures</b><span>Released on origin records, December 2026</span></div>
+      <div class="ph"><span class="k" style="color:var(--live)">Done</span><b>Built by the founders</b><span>No outside capital so far</span></div>
+      <div class="it"><b>Nine products in one environment</b><span>Workspace, private <span class="ai">AI</span>, agent workflows</span></div>
+      <div class="it"><b>Post-quantum encryption built in</b><span>Ready for the NIST 2030 deadline</span></div>
     </div>
     <div>
-      <div class="ph"><span class="k a">Now</span><b>Pilots</b><span>December 2026 to early 2027</span></div>
-      <div class="it"><b>First design-partner pilots</b><span>Regulated teams in Singapore</span></div>
-      <div class="it"><b>DRIVE 369 Network pilot</b><span>Testnet, six validators run by our team</span></div>
-      <div class="it"><b>Audit scoping</b><span>Cryptography review and penetration test</span></div>
+      <div class="ph"><span class="k a">Now</span><b>First pilots</b><span>December 2026</span></div>
+      <div class="it"><b>Design partners in Singapore</b><span>Law, finance and family offices</span></div>
+      <div class="it"><b>Security audit scoped</b><span>Independent review before scale</span></div>
     </div>
     <div>
-      <div class="ph"><span class="k">Next 18 months</span><b>Prove and scale</b><span>Funded by this round</span></div>
-      <div class="it"><b>Independent audit and CSA Cyber Trust mark</b><span>By month 9</span></div>
-      <div class="it"><b>100 paying clients, $440K MRR</b><span>By the end of 2027</span></div>
-      <div class="it"><b>Indonesia and Malaysia</b><span>With local partners and registrations</span></div>
+      <div class="ph"><span class="k">Next 12 months</span><b>Scale</b><span>With this round</span></div>
+      <div class="it"><b>100 paying companies</b><span>$440K monthly revenue by the end of 2027</span></div>
+      <div class="it"><b>Indonesia and Malaysia</b><span>Through local partners</span></div>
     </div>
   </div>
   <div class="arrrow">
-    <span class="k a">ARR plan</span>
-    <div><div class="num">$5.3M</div><small>End of 2027, 100 clients</small></div>
-    <div><div class="num">$14.9M</div><small>End of 2028, 280 clients</small></div>
-    <div><div class="num">$29.3M</div><small>End of 2029, 550 clients</small></div>
+    <span class="k a">Revenue plan, ARR</span>
+    <div><div class="num">$5.3M</div><small>End of 2027</small></div>
+    <div><div class="num">$14.9M</div><small>End of 2028</small></div>
+    <div><div class="num">$29.3M</div><small>End of 2029</small></div>
   </div>
-  <div class="ft"><span class="src">Pre-revenue. ARR plan assumes an average of $4,000 a month per client plus Sovereign contracts from $40,000 a month. Planning targets, not a guaranteed forecast.</span><span class="pg">07 / 10</span></div>
+  <div class="ft"><span class="src">Pre-revenue. Plan assumes an average of $4,000 a month per company plus Sovereign contracts. Planning targets, not a guaranteed forecast.</span><span class="pg">08 / 10</span></div>
 </section>
-
-<!-- 08 COMPETITION -->
-<section class="slide">
-  <div class="hd"><span><span class="n">08</span> &nbsp;Competition</span><span>Wise Data</span></div>
-  <div class="cp">
-    <div style="display:flex;flex-direction:column">
-      <h1 style="font-size:28pt">Others solve one piece.<br><em>We built all four.</em></h1>
-      <div class="chk">
-        <div><em>01</em><span>A complete encrypted workspace</span></div>
-        <div><em>02</em><span>Private <span class="ai">AI</span> on the client’s hardware</span></div>
-        <div><em>03</em><span>Agent workflows that execute, under human approval</span></div>
-        <div><em>04</em><span>Post-quantum protection built in</span></div>
-      </div>
-      <p class="t" style="margin-top:auto">No other platform we know of combines all four in one product for one company-wide price.</p>
-    </div>
-    <div class="mx">
-      <div class="q"></div>
-      <span class="ax x"><span class="ai">AI</span> that executes work &rarr;</span>
-      <span class="ax y">Data under company control &rarr;</span>
-      <div class="dot" style="left:14%;top:24%"><i></i><b>Encrypted suites<span>Proton and similar</span></b></div>
-      <div class="dot" style="left:42%;top:70%"><i></i><b>Productivity suites with <span class="ai">AI</span><span>Microsoft 365, Google Workspace</span></b></div>
-      <div class="dot" style="left:60%;top:86%"><i></i><b>Public <span class="ai">AI</span> platforms<span>ChatGPT, Claude</span></b></div>
-      <div class="dot" style="left:64%;top:56%"><i></i><b>Enterprise agent platforms<span>Writer and similar</span></b></div>
-      <div class="dot us" style="left:70%;top:14%"><i></i><b>Wise Office</b></div>
-    </div>
-  </div>
-  <div class="ft"><span class="src">Positioning based on public product information, December 2026. Product names are trademarks of their respective owners and are used for comparison only.</span><span class="pg">08 / 10</span></div>
-</section>
-
 <!-- 09 TEAM -->
 <section class="slide">
-  <div class="hd"><span><span class="n">09</span> &nbsp;Team</span><span>Wise Data</span></div>
+  <div class="hd"><span><span class="n">09</span> &nbsp;Team</span><span>Wise Office</span></div>
   <h1>Three co-founders of Wise Data.<br><em>Security, growth and regulated markets.</em></h1>
   <div class="cols tm">
     <div><div class="nm"><span class="av">RT</span><div><h3>Roman Tykhovskyy</h3><div class="role">Co-founder, technology and R&amp;D</div></div></div>
@@ -507,7 +491,7 @@ h3{font-family:var(--d);font-size:15pt;font-weight:600;letter-spacing:-0.02em;li
   <div class="hd"><span><span class="n">10</span> &nbsp;Why Antler</span><img src="assets/wisedata-logo.png" alt="Wise Data"></div>
   <div class="as">
     <div style="display:flex;flex-direction:column">
-      <h1 style="font-size:28pt">Technology is built.<br><em>Distribution is the next step.</em></h1>
+      <h1 style="font-size:28pt">Antler and Wise Data.<br><em>Help us reach the first 100.</em></h1>
       <div class="why" style="margin-top:7mm">
         <div><em>01</em><div><b>Path to the first 100 clients</b><span>Introductions to regulated companies and channel partners in Singapore.</span></div></div>
         <div><em>02</em><div><b>Our next markets</b><span>Antler’s Southeast Asia network across Indonesia and Malaysia.</span></div></div>

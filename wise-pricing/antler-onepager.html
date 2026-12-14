@@ -51,66 +51,69 @@ h4{font-family:var(--d);font-size:10.6pt;font-weight:600;letter-spacing:-0.01em;
 .tm p{margin-top:1.2mm}
 .ft{margin-top:auto;display:flex;justify-content:space-between;align-items:flex-end;border-top:1px solid var(--line);padding-top:2.6mm;font-size:6.4pt;color:var(--dim)}
 .ct b{display:block;font-family:var(--d);font-size:13pt;font-weight:600;color:var(--fg)}
+.cmp{display:grid;grid-template-columns:1fr 1fr;border:1px solid var(--line);border-radius:2mm;overflow:hidden}
+.cmp>div{padding:2mm 3mm}
+.cmp>div+div{border-left:1px solid var(--line)}
+.cmp .k{color:var(--muted)}
+.cmp .w .k{color:var(--live)}
+.cmp li{padding:.9mm 0}
+.cmp .w li{color:var(--fg)}
+.stp h4{margin-top:.6mm}
+.stp em{font-style:normal;font-family:var(--m);font-size:6pt;color:var(--accent);letter-spacing:.14em}
+.cu .nums b{display:block;font-family:var(--d);font-size:12pt;font-weight:500;letter-spacing:-0.02em;margin-top:.8mm}
+.cu p{margin-top:.6mm}
+.hk{margin-top:2.4mm;border:1px solid var(--line2);border-radius:2mm;padding:1.8mm 3mm;color:var(--muted)}
+.hk b{color:var(--live);font-weight:500}
 </style>
 </head>
 <body>
 <div class="pg">
   <div class="hd"><span>Wise Data / Singapore / One-pager for Antler</span><img src="assets/wisedata-logo.png" alt="Wise Data"></div>
-  <span class="k" style="margin-top:4mm">Sovereign intelligence infrastructure</span>
-  <h1>Own your intelligence. <em>Don’t rent it.</em></h1>
-  <p class="lead"><b>Wise Data builds the secure foundation for companies to work, store data and run private <span class="ai">AI</span> on infrastructure they control.</b> Encrypted on every device, post-quantum ready, with agents that work under human approval. The product is built; first pilots start in December 2026.</p>
+  <span class="k" style="margin-top:4mm">Wise Office by Wise Data</span>
+  <h1>Use <span class="ai">AI</span> at work. <em>Without giving away your company.</em></h1>
+  <p class="lead"><b>Wise Office is the private office for companies that cannot afford a leak:</b> files, chat, documents and <span class="ai">AI</span> assistants in one place, on infrastructure the company controls. Only the company has keys. Product built, pilots from December 2026.</p>
 
   <div class="g2">
-    <div class="sec"><span class="k">Problem</span>
-      <ul>
-        <li><b>Data leaves.</b> Contracts, financials and strategy flow into public <span class="ai">AI</span> and a patchwork of SaaS tools, each holding data, keys or both.</li>
-        <li><b>Agents act.</b> Companies connect agents to their data faster than they can control them.</li>
-        <li><b>Encryption expires.</b> NIST deprecates RSA and ECC after 2030. Data stolen today can be read later.</li>
+    <div class="sec"><span class="k">The problem</span>
+      <p><b>Your team already pastes contracts into public <span class="ai">AI</span>.</b> Client files and financials go to public chatbots and a dozen cloud tools. The company loses control of its data, and every vendor becomes a way in.</p>
+      <ul style="margin-top:1.4mm">
+        <li><b>59%</b> of organisations are raising spend to protect GenAI use (ETR, 2026).</li>
+        <li><b>495</b> companies hit by one cloud breach in Japan in 2026.</li>
+        <li><b>2030:</b> NIST retires today’s encryption. Data stolen now can be read later.</li>
       </ul>
     </div>
-    <div class="sec"><span class="k">Solution</span>
-      <div class="stack">
-        <div><b>Wise Data</b><span>Company: customers, roadmap, compliance</span></div>
-        <div><b>Ghostdrive</b><span>Core technology: encryption, storage, proofs</span></div>
-        <div><b>Wise Office</b><span>Product: the exclusive enterprise layer</span></div>
+    <div class="sec"><span class="k">The solution: one private office, <span class="ai">AI</span> included</span>
+      <div class="cmp">
+        <div><span class="k">Today</span><ul><li>Files in others’ clouds</li><li>Contracts in public <span class="ai">AI</span></li><li>Eight subscriptions, per user</li><li>Vendors hold data and keys</li></ul></div>
+        <div class="w"><span class="k">With Wise Office</span><ul><li>One place for the whole team</li><li><span class="ai">AI</span> on own hardware</li><li>One price per company</li><li>Only the company has keys</li></ul></div>
       </div>
-      <p style="margin-top:1.8mm">Workspace (Drive, Messenger, Docs, Meet, Sign, Pass), private <span class="ai">AI</span> on client hardware and human-approved agent workflows for legal, finance and operations.</p>
     </div>
   </div>
 
-  <div class="sec"><span class="k">Technology know-how</span>
-    <div class="row"><b>Device-rooted keys</b><span>Created on the device, unlocked by passkey or a 24-word recovery phrase. We hold no keys.</span><i class="st">Built</i></div>
-    <div class="row"><b>Encrypted distributed data</b><span>Chunks of 32 to 256 KiB, padded to hide size, sealed with AES-256-GCM before upload.</span><i class="st">Built</i></div>
-    <div class="row"><b>Post-quantum hybrid</b><span>X25519 + ML-KEM-768 for mail and shared keys; Ed25519 + ML-DSA-65 on origin records.</span><i class="st">Built</i></div>
-    <div class="row"><b>DRIVE 369 Network</b><span>Permissioned Hyperledger Besu ledger for proof of origin. No gas, no token. Testnet.</span><i class="st p">Pilot</i></div>
-    <div class="row"><b>Private <span class="ai">AI</span>, governed agents</b><span>Models run on client hardware. Payments, new recipients and deletions wait for a human.</span><i class="st">Built</i></div>
-  </div>
-
-  <div class="g2">
-    <div class="sec"><span class="k">Business model</span>
-      <p><b>One price per company, not per user.</b> Every product and agent workflow included. <span class="ai">AI</span> runs on client hardware, so there is no compute on our books.</p>
-      <div class="nums" style="margin-top:2mm">
-        <div><b>$990</b><span>Team, up to 25</span></div>
-        <div><b>$2,900</b><span>Business, up to 100</span></div>
-        <div><b>$9,900</b><span>Enterprise, up to 500</span></div>
-        <div><b>$40K+</b><span>Sovereign, isolated</span></div>
-      </div>
-    </div>
-    <div class="sec"><span class="k">Market</span>
-      <div class="nums" style="grid-template-columns:repeat(3,1fr)">
-        <div><b>$555B</b><span>APAC <span class="ai">AI</span> spend by 2030 (IDC)</span></div>
-        <div><b>$2.84B</b><span>Post-quantum crypto market by 2030</span></div>
-        <div><b>371K</b><span>Enterprises in Singapore, our beachhead</span></div>
-      </div>
-      <p style="margin-top:2mm">First buyers: law firms, family offices, corporate finance and healthcare groups. Next: Indonesia and Malaysia.</p>
-    </div>
-  </div>
-
-  <div class="sec"><span class="k">Stage and plan</span>
+  <div class="sec stp"><span class="k">How it works</span>
     <div class="g3">
-      <div><h4>Done</h4><p>Nine products in one environment. On-device encryption and post-quantum key exchange. Hybrid signatures released December 2026. Funded by the founders.</p></div>
-      <div><h4>Now</h4><p>First design-partner pilots in Singapore from December 2026. DRIVE 369 Network pilot. Audit scoping. Pre-revenue.</p></div>
-      <div><h4>Next 18 months</h4><p>Independent audit and CSA Cyber Trust mark by month 9. <b>Target: 100 paying clients and $440K MRR by the end of 2027.</b></p></div>
+      <div><em>01 / LOCK</em><h4>Data is locked on the device</h4><p>Files and messages are encrypted before they leave the laptop. The key never leaves the company.</p></div>
+      <div><em>02 / THINK</em><h4><span class="ai">AI</span> works inside the company</h4><p>Assistants run on the company’s own hardware and answer from its own knowledge.</p></div>
+      <div><em>03 / APPROVE</em><h4>A person signs off</h4><p><span class="ai">AI</span> drafts and prepares. Payments, new recipients and deletions wait for a human.</p></div>
+    </div>
+    <div class="hk"><b>If our servers are breached, attackers get scrambled data they cannot read.</b> We hold no keys and no admin access. Key exchange already uses the new post-quantum standard.</div>
+  </div>
+
+  <div class="sec cu"><span class="k">Who buys, and what they pay</span>
+    <div class="nums">
+      <div><span>Law firm, 40 people</span><b>$2,900/mo</b><p><span class="ai">AI</span> reviews NDAs and redlines contracts; client files stay private.</p></div>
+      <div><span>Family office, 20 people</span><b>$990/mo</b><p>Reports and KYC packs drafted from the office’s own records.</p></div>
+      <div><span>Corporate finance, 300</span><b>$9,900/mo</b><p>Month-end close in days; every payment waits for approval.</p></div>
+      <div><span>Banks, government</span><b>$40K+/mo</b><p>Sovereign: an isolated deployment of their own.</p></div>
+    </div>
+    <p style="margin-top:2mm"><b>One price per company, not per user:</b> a 50-person company pays 56% less than for eight separate subscriptions, and <span class="ai">AI</span> runs on client hardware, so there are no cloud bills on our side. <b>Market:</b> $555B Asia/Pacific <span class="ai">AI</span> spending by 2030 (IDC). Singapore first, then Indonesia and Malaysia.</p>
+  </div>
+
+  <div class="sec"><span class="k">Where we are</span>
+    <div class="g3">
+      <div><h4>Done</h4><p>Nine products in one environment, built by the founders without outside capital. Post-quantum encryption built in.</p></div>
+      <div><h4>Now</h4><p>First design-partner pilots in Singapore from December 2026. Independent security audit scoped.</p></div>
+      <div><h4>Next 12 months</h4><p><b>100 paying companies and $440K monthly revenue by the end of 2027.</b> Indonesia and Malaysia through partners.</p></div>
     </div>
   </div>
 
@@ -123,11 +126,11 @@ h4{font-family:var(--d);font-size:10.6pt;font-weight:600;letter-spacing:-0.01em;
   </div>
 
   <div class="sec g2" style="align-items:end">
-    <div><span class="k">Why Antler</span><p style="margin-top:1.6mm">The technology is built; distribution is next. We want Antler’s Southeast Asia network to reach the first 100 clients in Singapore, then Indonesia and Malaysia. Pre-seed use of funds: 50% go-to-market, 25% audit and compliance, 25% team.</p></div>
+    <div><span class="k">Why Antler</span><p style="margin-top:1.4mm">The product is built; now we need customers. Antler’s network can help us reach the first 100 companies in Singapore, then Indonesia and Malaysia. Pre-seed use of funds: 50% go-to-market, 25% audit and compliance, 25% team.</p></div>
     <div class="ct" style="text-align:right"><b>be@wisedata.sg</b><span style="color:var(--muted)">wisedata.sg</span></div>
   </div>
 
-  <div class="ft"><span>Targets are planning figures, not a guaranteed forecast. Sources: IDC (Sept 2026), MarketsandMarkets 2025–2030, Singapore Department of Statistics 2025, NIST IR 8547.</span><span style="white-space:nowrap;margin-left:6mm">December 2026. Confidential.</span></div>
+  <div class="ft"><span>Built on Ghostdrive encryption technology; Wise Office is its exclusive enterprise layer. Prices US$, billed annually. Targets are planning figures, not a guaranteed forecast.</span><span style="white-space:nowrap;margin-left:6mm">December 2026. Confidential.</span></div>
 </div>
 </body>
 </html>
