@@ -11,7 +11,7 @@ This is the single source of truth for agents who write to funds, accelerators, 
 1. **Never invent facts.** No customer names, revenue, LOIs, user counts, awards, partnerships, certifications or funding that are not in this document.
 2. **Be honest about stage.** Wise Office is pre-revenue. The product is built. The first pilots started in December 2026 and their commercial terms are not agreed yet. Never call pilots "paying customers" or "contracts".
 3. **Projections are plans, not facts.** Always label them "plan" or "target" (section 9).
-4. **Do not claim certifications we do not hold.** Audits, pentests, Cyber Trust, ISO 27001 and SOC 2 are planned, not done (section 10).
+4. **Do not claim certifications we do not hold.** Pentests, Cyber Trust and ISO 27001 are planned, not done (section 10). Do not mention a cryptography audit or SOC 2: they are not in the plan.
 5. **Respect competitors.** Name them only where a form asks; never disparage them; no logos.
 6. **Formatting:** no "·" dot separators in lists; write "AI" (not "Ai"); use US$ unless a form asks for another currency.
 7. **Ghostdrive / GhostDrive:** do not mention it in customer-facing material. In investor or grant forms that ask about IP origin or prior work, you may say the core engine was created by our co-founder Roman Tykhovskyy; name GhostDrive only if the founders approve for that application **[CONFIRM per application]**.
@@ -202,7 +202,7 @@ Source files: `wise-pricing/financials/Wise-Office-Financials.pdf` and `.xlsx`.
 
 **Use of funds (pre-seed):**
 - 50% go-to-market: pilots and commercial launch in Singapore, then Indonesia and Malaysia. Milestone: 100 paying clients and $440K MRR by end of 2027.
-- 25% trust and compliance: independent audit, penetration tests, signed builds, enterprise integrations. Milestone: audit report and Cyber Trust mark by month 9.
+- 25% trust and compliance: penetration tests, signed builds, Cyber Trust mark and ISO 27001. Milestone: Cyber Trust mark and first test report by month 6.
 - 25% team and operations: customer success, integration engineers, legal and finance. Milestone: delivery teams for three markets.
 - No spend on building the core product from scratch; engineering spend is integrations and support.
 
@@ -210,8 +210,9 @@ Source files: `wise-pricing/financials/Wise-Office-Financials.pdf` and `.xlsx`.
 
 ## 10. Trust and compliance roadmap (planned, not done)
 
-- Months 0–9 (funded by this round): independent cryptography audit; penetration testing (CREST-accredited) and public bug bounty; regulatory baseline (PDPA programme, Singapore export-control classification for encryption, MAS TRM due-diligence pack); CSA Cyber Trust mark (SS 712).
-- Months 9–18 and beyond: ISO/IEC 27001 and SOC 2 Type II; MTCS SS 584; ISO/IEC 42001; local registrations (Indonesia PSE and UU PDP, Malaysia PDPA).
+- Why this list: Wise Office runs on the client’s premises and Wise Data holds no client data or keys, so cloud certifications (SOC 2, MTCS) and a separate cryptography audit are not needed. Clients rely on tested software and a secure release chain. Details: antler/WiseData-Compliance-Plan.md.
+- Months 0–9 (funded by this round): penetration testing (CREST-accredited) and public bug bounty; secure release chain (HSM code signing, reproducible builds, SBOM); regulatory baseline (PDPA programme, Singapore export-control classification for encryption, MAS TRM due-diligence pack); CSA Cyber Trust mark (SS 712).
+- Months 9–18 and beyond: ISO/IEC 27001; alignment with IMDA’s Model AI Governance Framework for Agentic AI and AI Verify testing; encryption export permits and data protection as Indonesia and Malaysia open; Common Criteria (CSA SCCS) only when a government tender requires it.
 - Plus: legal opinions on electronic signatures (Singapore Electronic Transactions Act), cyber and professional indemnity insurance.
 - Available now for due diligence: security review document, threat model, protocol specification **[CONFIRM what may be shared under NDA]**.
 
@@ -349,7 +350,7 @@ Hello [Name],
 
 I'm writing on behalf of Wise Data, a Singapore company building Wise Office: a private AI workspace where companies work, communicate and run AI on their own hardware, with encryption keys that never leave their devices and post-quantum protection built on NIST standards.
 
-The product is built, our first enterprise pilots started in December 2026, and we are raising a pre-seed round to fund independent audits, certifications and go-to-market in Singapore, Indonesia and Malaysia. Our founders combine 25+ years in cybersecurity, regional go-to-market experience and a regulatory background in Singapore.
+The product is built, our first enterprise pilots started in December 2026, and we are raising a pre-seed round to fund independent security testing, certifications and go-to-market in Singapore, Indonesia and Malaysia. Our founders combine 25+ years in cybersecurity, regional go-to-market experience and a regulatory background in Singapore.
 
 I think we fit [program/fund] because [one specific reason from their thesis]. May we send our deck and financials, or book a short call?
 
@@ -377,7 +378,7 @@ be@wisedata.sg
 
 1. Done: ACRA bizfile of 30 March 2026 is on file.
 2. Done: the Singapore-citizen co-founder holds 30%, so the 30% rule is met.
-3. Pre-seed: US$1.2M for 18 months (founders’ estimate US$1.0M); terms to confirm
+3. Pre-seed: US$1.0M for 18 months (line-by-line budget in antler/WiseData-PreSeed-Budget.md); terms to confirm
 4. Done: the CTO plus 369 AI agents; the round adds an enterprise sales lead and a solutions engineer
 5. Number of pilots and pilot company sectors (names only with permission)
 6. IP: Wise Data holds the exclusive worldwide rights to sell Ghostdrive technology to enterprises; keep the agreement ready for due diligence

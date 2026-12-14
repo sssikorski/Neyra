@@ -1,25 +1,26 @@
 # Wise Data: pre-seed budget, 18 months
 
-Ask: **US$1.2M** (the founders’ initial estimate was US$1.0M; the line-by-line costs below come to US$1.2M).
+Ask: **US$1.0M**.
 Priority: trust and compliance first, then go-to-market.
 All figures in US$. Ranges are 2025–2026 market prices from public vendor sources. Final quotes are still needed.
 
-## A. Trust and compliance: $480K (40%)
+Wise Office runs on the client's premises, and Wise Data holds no client data or keys. So the budget covers what clients actually rely on: tested software, a secure release chain and certifications for our own company. Cloud-provider certifications (SOC 2, MTCS) and a separate cryptography audit are not needed at this stage. See WiseData-Compliance-Plan.md for the reasoning.
+
+## A. Trust and compliance: $300K (30%)
 
 | # | Item | Budget | Market range and basis |
 |---|---|---|---|
-| A1 | Independent cryptography and protocol audit (Ghostdrive core and Wise Office clients), top-tier firm, about 6 engineer-weeks | 120K | Top-tier firms $80K–200K+; Trail of Bits around $25K per engineer-week |
-| A2 | Penetration tests by CREST-accredited, CSA-licensed testers: web, desktop/mobile, infrastructure; retest; second round at month 12 | 60K | S$15K–35K per grey-box scope (8–12 days), retest about 25% |
+| A1 | Penetration tests by CREST-accredited, CSA-licensed testers: node, web, desktop and mobile clients, update channel; retests; second round at month 12 | 60K | S$15K–35K per grey-box scope (8–12 days), retest about 25% |
+| A2 | Supply-chain security: release signing in an HSM, reproducible builds, SBOM, signed updates | 30K | HSM and tooling, plus engineering time |
 | A3 | Public bug bounty and “Break Wise Office” challenge | 30K | Reward pool plus platform |
 | A4 | CSA Cyber Trust mark: readiness and certification | 20K | Certification body fee by headcount and tier; CSA co-funding available |
-| A5 | ISO/IEC 27001: implementation and Stage 1 and 2 audit | 40K | Audit $7.5K–40K; consultants about $1.5K per day |
-| A6 | SOC 2 Type II (Security criterion): audit and compliance platform | 55K | $25K–80K all-in for a startup’s first year |
-| A7 | ISO/IEC 42001 (AI management system), months 12–18 | 25K | Estimate, similar to ISO 27001 scope |
-| A8 | Legal and regulatory: export-control classification (Strategic Goods, Category 5 Part 2), PDPA programme, MAS TRM due-diligence pack, e-signature legal opinion, MSA, DPA and SLA templates | 75K | Law-firm fixed fees |
-| A9 | Market licences: Indonesia PSE registration and local representative, Malaysia PDPA, trademarks in SG, ID and MY | 30K | Registration agents plus filing fees |
-| A10 | Insurance: cyber and professional indemnity / tech E&O, 18 months | 25K | Startup premiums $1.8K–8K a year per line, higher at enterprise limits |
+| A5 | ISO/IEC 27001 for Wise Data: implementation and Stage 1 and 2 audit | 40K | Audit $7.5K–40K; consultants about $1.5K per day |
+| A6 | AI governance: IMDA agentic AI framework alignment, AI Verify testing | 10K | Mostly internal time; AI Verify is free |
+| A7 | Legal and regulatory: export-control classification and permits (Strategic Goods, Category 5 Part 2), PDPA programme and DPO, MAS TRM due-diligence pack, source-code escrow, open-source model licence review, Payment Services Act opinion, EULA, MSA and SLA | 70K | Law-firm fixed fees |
+| A8 | Trademarks in Singapore, Indonesia and Malaysia | 15K | Agents plus filing fees |
+| A9 | Insurance: cyber and professional indemnity / tech E&O, 18 months | 25K | Startup premiums $1.8K–8K a year per line, higher at enterprise limits |
 
-## B. Go-to-market: $470K (39%)
+## B. Go-to-market: $470K (47%)
 
 | # | Item | Budget | Basis |
 |---|---|---|---|
@@ -31,31 +32,31 @@ All figures in US$. Ranges are 2025–2026 market prices from public vendor sour
 | B6 | Indonesia and Malaysia entry: travel and local partner set-up | 40K | |
 | B7 | Sales tools: CRM and data | 10K | |
 
-## C. Engineering and operations: $250K (21%)
+## C. Engineering and operations: $230K (23%)
 
 | # | Item | Budget | Basis |
 |---|---|---|---|
 | C1 | Compute for 369 AI agents (model APIs and GPU), 18 months | 130K | About $7K a month |
-| C2 | Infrastructure: storage nodes, validators, CI, code signing, HSM | 40K | |
+| C2 | Infrastructure: test nodes, CI, release servers | 30K | |
 | C3 | Finance and legal operations: accounting, corporate secretary, annual audit | 35K | |
-| C4 | Contingency | 45K | About 4% |
+| C4 | Contingency | 35K | About 3.5% |
 
-**Total: US$1,200K.**
+**Total: US$1,000K.**
 
 ## Not included (decisions for the founders)
 - Founder salaries. If founders draw salaries from the round, the ask rises by that amount.
-- MTCS SS 584 (only needed for some government tenders) is deferred to seed.
+- Common Criteria (SCCS) and FIPS 140-3: only when a government or US buyer requires them; seed stage.
 
-## If the round closes at US$1.0M
-Drop or defer A7 ISO 42001 ($25K), scale A6 SOC 2 to Type I ($30K saved), drop B6 market entry to seed ($40K), cut B4 to $40K ($30K), and cut contingency to $0 ($45K). Saving: about $170K. The core audit, penetration tests, Cyber Trust mark and ISO 27001 stay.
+## If a client requires more
+A bank may ask for a cryptography review or a SOC 2-style report as a condition of a large contract. That cost is scoped per client and can be built into the Sovereign contract price ($40K+ a month).
 
 ## Sources
-- Trail of Bits and top-tier audit pricing: public grant proposal and comparison sites (spark.money, sherlock.xyz, 2026).
 - Penetration tests in Singapore: kolonell.com (2026), getastra.com/pentest-services/singapore.
-- SOC 2: drata.com/learn/soc-2/cost, sprinto.com/soc-2/certification-cost.
 - ISO 27001: secureframe.com/blog/iso-27001-certification-cost; EDGE grant: enterprisesg.gov.sg.
 - CSA Cyber Trust mark: csa.gov.sg; TÜV SÜD and BSI fee notes.
+- Strategic goods and encryption: customs.gov.sg (Strategic Goods Control, Category 5 Part 2, cryptographic questionnaire).
+- MAS TRM Guidelines (2021); Payment Services Act 2019: mas.gov.sg.
+- IMDA Model AI Governance Framework for Agentic AI, v1.5: imda.gov.sg.
 - DGX Spark: 128 GB at US$6,950 from October 2026, 64 GB from US$4,999 (The Register, ServeTheHome, Micro Center).
 - AE salaries: advertised Singapore roles on builtin.com, apply.workable.com, glints.com (2026).
 - Insurance: The Star (14 Sep 2026), singsaver.com.sg, secureframe.com.
-- Indonesia PSE: cekindo.com, xpnd.co.id (2026).
