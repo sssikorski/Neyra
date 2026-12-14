@@ -2,7 +2,7 @@
   "page": {
     "title": "Wise Store",
     "seo_title": "Wise Office | Your own private AI and the whole office around it",
-    "seo_desc": "Your own private AI and the whole office around it: mail, files, documents, signing and calls with agents doing the routine work, encrypted on your devices. Plans from Team to Sovereign.",
+    "seo_desc": "Your company's own private AI and a complete office around it: mail, files, documents, signatures, calls and notes, with agents doing the routine work. Sealed on your devices with post-quantum encryption. Plans from Team to Sovereign.",
     "foot": "One price per company, not per person. Keys stay with your company."
   },
   "order_note": "We reply from be@wisedata.sg with the order form. Nothing is charged here.",
@@ -10,7 +10,7 @@
     "name": "Wise Office",
     "logo": "--lg-office",
     "subtitle": "Your own private AI, and the whole office around it.",
-    "text": "Mail, files, documents, signatures and calls in one place instead of Google, Microsoft and Zoom, with AI agents doing the routine work. Encrypted on your devices with post-quantum encryption. The keys stay with you.",
+    "text": "Mail, files, documents, signatures, calls and notes in one place, instead of Google, Microsoft and Zoom. Agents handle the routine work, such as reconciling payments, screening contracts and drafting replies, and a person approves what matters. Everything is sealed on your devices with post-quantum encryption, so only you hold the keys and can read it. One price per company, not per person.",
     "buy": "Get Wise Office",
     "plans": [
       {
