@@ -1,0 +1,252 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Trust Center | Wise Data 아키텍처, 암호, 보증</title>
+<meta name="description" content="Wise Data 구성 요소가 어디에서 실행되는지, 각 구성 요소가 무엇을 읽을 수 있는지, 암호와 키 처리, AI 에이전트 통제, 알려진 한계, 독립 보증 현황.">
+<meta name="theme-color" content="#05070D">
+<link rel="canonical" href="https://wisedata.sg/ko/trust/">
+<link rel="alternate" hreflang="en" href="https://wisedata.sg/trust/">
+<link rel="alternate" hreflang="de-DE" href="https://wisedata.sg/de/trust/">
+<link rel="alternate" hreflang="de-AT" href="https://wisedata.sg/de-at/trust/">
+<link rel="alternate" hreflang="id-ID" href="https://wisedata.sg/id/trust/">
+<link rel="alternate" hreflang="zh-CN" href="https://wisedata.sg/zh/trust/">
+<link rel="alternate" hreflang="ja-JP" href="https://wisedata.sg/ja/trust/">
+<link rel="alternate" hreflang="ko-KR" href="https://wisedata.sg/ko/trust/">
+<link rel="alternate" hreflang="fr-FR" href="https://wisedata.sg/fr/trust/">
+<link rel="alternate" hreflang="es-ES" href="https://wisedata.sg/es/trust/">
+<link rel="alternate" hreflang="pt-BR" href="https://wisedata.sg/pt-br/trust/">
+<link rel="alternate" hreflang="uk-UA" href="https://wisedata.sg/uk/trust/">
+<link rel="alternate" hreflang="ar" href="https://wisedata.sg/ar/trust/">
+<link rel="alternate" hreflang="x-default" href="https://wisedata.sg/trust/">
+<link rel="icon" type="image/png" href="/favicon.png">
+<link rel="apple-touch-icon" href="/favicon.png">
+<meta property="og:title" content="Trust Center | Wise Data 아키텍처, 암호, 보증">
+<meta property="og:description" content="Wise Data 구성 요소가 어디에서 실행되는지, 각 구성 요소가 무엇을 읽을 수 있는지, 암호와 키 처리, AI 에이전트 통제, 알려진 한계, 독립 보증 현황.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://wisedata.sg/ko/trust/">
+<link rel="preload" href="/fonts/inter-tight-1bf6b3.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/fonts/fonts.css">
+<style>
+:root{--ink:#05070D;--panel:#0A0E19;--line:rgba(132,156,255,.15);--line-strong:rgba(132,156,255,.32);--fg:#EEF1FA;--muted:#9AA2B8;--dim:#808AA2;--blue:#2C55F0;--blue-hi:#7B97FF;
+--f-display:"Inter Tight","Helvetica Neue",Arial,sans-serif;--f-body:"IBM Plex Sans","Helvetica Neue",Arial,sans-serif;--f-mono:"IBM Plex Mono",ui-monospace,Menlo,monospace}
+*{box-sizing:border-box}
+html{background:var(--ink);scroll-behavior:smooth}
+body{margin:0;background:var(--ink);color:var(--fg);font-family:var(--f-body);font-size:16.5px;line-height:1.7;-webkit-font-smoothing:antialiased}
+a{color:var(--blue-hi);text-underline-offset:3px}
+a:hover{color:#fff}
+:focus-visible{outline:2px solid var(--blue-hi);outline-offset:3px;border-radius:4px}
+.wrap{max-width:820px;margin:0 auto;padding:0 max(18px,env(safe-area-inset-left,0px))}
+.top{border-bottom:1px solid var(--line);background:rgba(5,7,13,.8)}
+.top .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px;padding-top:18px;padding-bottom:18px}
+.top img{display:block;height:28px;width:auto}
+.top a.back{font-family:var(--f-mono);font-size:12px;letter-spacing:.08em;text-transform:uppercase;text-decoration:none;color:var(--muted)}
+.top a.back:hover{color:#fff}
+main{padding:56px 0 40px}
+.eyebrow{font-family:var(--f-mono);font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:var(--blue-hi)}
+h1{text-wrap:balance;font-family:var(--f-display);font-size:clamp(34px,6vw,52px);line-height:1.06;letter-spacing:-.012em;margin:10px 0 14px;font-weight:600}
+h2{font-family:var(--f-display);font-size:clamp(21px,3vw,26px);letter-spacing:-.01em;margin:44px 0 10px;font-weight:600;line-height:1.2}
+h3{font-family:var(--f-display);font-size:17px;margin:24px 0 6px;font-weight:600}
+p,li{color:#C9CFDF}
+p{margin:0 0 14px}
+ul{padding-left:22px;margin:0 0 16px}
+li{margin:6px 0}
+.meta{color:var(--dim);font-size:14px;margin-bottom:28px}
+.toc{border:1px solid var(--line);background:var(--panel);border-radius:14px;padding:18px 22px;margin:8px 0 8px}
+.toc b{font-family:var(--f-mono);font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--dim);font-weight:500}
+.toc ol{list-style:none;margin:10px 0 0;padding-left:0;columns:2;column-gap:32px}
+.toc li{margin:3px 0;break-inside:avoid}
+@media(max-width:620px){.toc ol{columns:1}}
+.box{border:1px solid var(--line-strong);border-left:3px solid var(--blue);background:var(--panel);border-radius:10px;padding:16px 20px;margin:18px 0}
+.box p:last-child{margin:0}
+table{width:100%;border-collapse:collapse;margin:12px 0 20px;font-size:15px}
+th,td{text-align:left;vertical-align:top;padding:10px 12px;border-bottom:1px solid var(--line)}
+th{font-family:var(--f-mono);font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--dim);font-weight:500}
+td{color:#C9CFDF}
+.tw{overflow-x:auto}
+footer{border-top:1px solid var(--line);padding:28px 0 48px;font-size:13.5px;color:var(--dim)}
+footer nav{display:flex;flex-direction:column;gap:9px}
+.ft{display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:32px;padding-bottom:24px;border-bottom:1px solid var(--line)}
+.ft-n{color:#fff;font-weight:600}
+footer address{font-style:normal;line-height:1.7;margin-top:8px}
+.ft-ct{display:flex;flex-direction:column;gap:9px}.ft-ct a{color:#fff;text-decoration:none;font-weight:600}
+.ft-copy{padding-top:16px}
+@media(max-width:760px){.ft{grid-template-columns:1fr}}
+footer nav a{color:var(--muted);text-decoration:none}
+footer nav a:hover,footer nav a[aria-current]{color:#fff}
+[dir=rtl] ul{padding-left:0;padding-right:22px}[dir=rtl] .box{border-left:1px solid var(--line-strong);border-right:3px solid var(--blue)}[dir=rtl] .eyebrow,[dir=rtl] .meta{letter-spacing:0}
+.langs{display:flex;flex-wrap:wrap;gap:6px 16px;margin:0 0 26px;font-size:14px}.langs a{color:var(--muted);text-decoration:none}.langs a:hover,.langs a[aria-current]{color:#fff}.langs a[aria-current]{text-decoration:underline;text-underline-offset:4px}
+.flow{margin:22px 0}.flow svg{display:block;height:auto}.flow figcaption{color:var(--muted);font-size:14px;margin-top:10px}
+footer nav a[aria-current]{text-decoration:underline;text-underline-offset:4px}
+</style>
+<style id="lsw-css">
+/* LSW-CSS */
+.lsw{position:relative;display:inline-flex;margin-inline-start:8px;flex:none}
+.lsw-b{display:inline-flex;align-items:center;justify-content:center;gap:6px;height:40px;min-width:40px;padding:0 10px;border-radius:999px;border:1px solid rgba(132,156,255,.32);background:rgba(10,14,25,.6);color:#EEF1FA;font:600 13px/1 "IBM Plex Sans",Arial,sans-serif;letter-spacing:.04em;cursor:pointer;-webkit-tap-highlight-color:transparent;transition:background .2s,border-color .2s,transform .12s}
+.lsw-b:hover{border-color:#7B97FF;color:#fff}
+.lsw-b:focus-visible{outline:2px solid #7B97FF;outline-offset:2px}
+.lsw-b:active{transform:scale(.96)}
+.lsw-b[aria-expanded="true"]{background:#2C55F0;border-color:#2C55F0;color:#fff}
+.lsw-b span{display:none}
+@media(min-width:720px){.lsw-b span{display:inline}.lsw-b{padding:0 14px}}
+.lsw-m{position:absolute;inset-inline-end:0;top:calc(100% + 10px);z-index:200;width:230px;max-height:min(70vh,480px);overflow:auto;background:#0A0E19;border:1px solid rgba(132,156,255,.32);border-radius:16px;padding:6px;box-shadow:0 18px 50px rgba(0,0,0,.55)}
+.lsw-m[hidden]{display:none}
+.lsw-m a{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px 12px;border-radius:10px;color:#C9CFDF;font:500 15px/1.2 "IBM Plex Sans",Arial,sans-serif;text-decoration:none}
+.lsw-m a:hover,.lsw-m a:focus-visible{background:rgba(44,85,240,.18);color:#fff;outline:none}
+.lsw-m a[aria-current="true"]{color:#fff;background:rgba(44,85,240,.28)}
+.lsw-m a[aria-current="true"]::after{content:"✓";color:#7B97FF}
+.top .lsw{margin-inline-start:14px}
+.top .wrap>.back{margin-inline-start:auto}
+.top .wrap{justify-content:flex-start!important}
+/* LSW-CSS-END */
+</style>
+<style id="aps-nav-css">
+.aps-nb{display:inline-flex;align-items:center;justify-content:center;gap:7px;height:40px;min-width:40px;padding:0 10px;margin-inline-start:8px;flex:none;border-radius:999px;border:1px solid rgba(132,156,255,.32);background:rgba(10,14,25,.6);color:#EEF1FA;font:600 13px/1 "IBM Plex Sans",Arial,sans-serif;letter-spacing:.02em;text-decoration:none;transition:background .2s,border-color .2s,transform .12s;-webkit-tap-highlight-color:transparent}
+.aps-nb:hover{border-color:#7B97FF;color:#fff}
+.aps-nb:focus-visible{outline:2px solid #7B97FF;outline-offset:2px}
+.aps-nb:active{transform:scale(.96)}
+.aps-nb[aria-current="page"]{background:#2C55F0;border-color:#2C55F0;color:#fff}
+.aps-nb span{display:none}
+@media(min-width:720px){.aps-nb span{display:inline}.aps-nb{padding:0 14px}}
+.top .aps-nb{margin-inline-start:14px}
+.top .aps-nb+.lsw{margin-inline-start:8px}
+@media(max-width:400px){.nav-r .aps-nb,.nav-r .lsw-b{height:36px;min-width:36px;padding:0 8px}.nav-r .aps-nb,.nav-r .lsw{margin-inline-start:6px}}
+@media(max-width:520px){.top .aps-nb{display:none}}
+</style>
+<meta property="og:image" content="https://wisedata.sg/assets/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Wise Data: 포스트 퀀텀 시대를 위한 프라이빗 AI 및 암호 인프라">
+<meta property="og:site_name" content="Wise Data">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Trust Center | Wise Data 아키텍처, 암호, 보증">
+<meta name="twitter:description" content="Wise Data 구성 요소가 어디에서 실행되는지, 각 구성 요소가 무엇을 읽을 수 있는지, 암호와 키 처리, AI 에이전트 통제, 알려진 한계, 독립 보증 현황.">
+<script type="application/ld+json" id="wd-ld">{"@context": "https://schema.org", "@graph": [{"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Wise Data", "item": "https://wisedata.sg/"}, {"@type": "ListItem", "position": 2, "name": "Trust Center", "item": "https://wisedata.sg/trust/"}]}]}</script>
+<style id="l10n-nav">.brand{flex:0 0 auto}.logo{flex:0 0 auto;object-fit:contain}@media (max-width:520px){.logo{height:21px}.nav-r{gap:5px}.nav-r .burger{height:38px;padding:0 9px 0 11px;gap:5px;font-size:12.5px}.nav-r .btn{height:38px;padding:0 11px;font-size:12.5px;white-space:nowrap}.nav-r .lsw-b{height:38px;padding:0 9px}}@media (max-width:420px){.nav-r .burger{font-size:12px;padding:0 7px 0 9px}.nav-r .btn{font-size:12px;padding:0 8px}.nav-r .lsw-b{padding:0 7px}.nav-r{gap:3px}}@media (max-width:370px){.nav-r .btn-primary{display:none}}</style><style id="l10n-css">h1,h2,h3,h4,p,li,b,em,span,a,label,button{overflow-wrap:break-word}p,li{hyphens:auto}.hm-stat,.hm-stats>*{min-width:0}[class*="we-"]{min-width:0}.we-cc,.we-pass-h{max-width:100%}.we-pane-h{flex-wrap:wrap}.we-live{white-space:normal}.we-pane-h,.we-pane-h b{min-width:0;white-space:normal;overflow-wrap:anywhere}</style><style id="l10n-ko">body{word-break:keep-all}</style>
+</head>
+<body>
+<header class="top"><div class="wrap">
+  <a href="/ko/" aria-label="Wise Data 홈"><img src="/logo.png" alt="Wise Data" width="158" height="28"></a>
+  <a class="back" href="/ko/">← wisedata.sg</a>
+<a class="aps-nb" href="/ko/apps/" aria-label="Wise Store"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="4" width="6.5" height="6.5" rx="1.5"/><rect x="13.5" y="4" width="6.5" height="6.5" rx="1.5"/><rect x="4" y="13.5" width="6.5" height="6.5" rx="1.5"/><rect x="13.5" y="13.5" width="6.5" height="6.5" rx="1.5"/></svg><span>Wise Store</span></a><div class="lsw" id="lsw"><button type="button" class="lsw-b" aria-haspopup="true" aria-expanded="false" aria-controls="lswm" aria-label="Language: 한국어"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.8 3 2.8 15 0 18M12 3c-2.8 3-2.8 15 0 18"/></svg><span>KO</span></button><div class="lsw-m" id="lswm" hidden><a href="/trust/" hreflang="en" lang="en">English</a><a href="/de/trust/" hreflang="de-DE" lang="de-DE">Deutsch (Deutschland)</a><a href="/de-at/trust/" hreflang="de-AT" lang="de-AT">Deutsch (Österreich)</a><a href="/id/trust/" hreflang="id-ID" lang="id-ID">Bahasa Indonesia</a><a href="/zh/trust/" hreflang="zh-CN" lang="zh-CN">简体中文</a><a href="/ja/trust/" hreflang="ja" lang="ja">日本語</a><a href="/ko/trust/" hreflang="ko" lang="ko" aria-current="true">한국어</a><a href="/fr/trust/" hreflang="fr-FR" lang="fr-FR">Français</a><a href="/es/trust/" hreflang="es-ES" lang="es-ES">Español</a><a href="/pt-br/trust/" hreflang="pt-BR" lang="pt-BR">Português (Brasil)</a><a href="/uk/trust/" hreflang="uk" lang="uk">Українська</a><a href="/ar/trust/" hreflang="ar" lang="ar">العربية</a></div></div></div></header>
+<main><div class="wrap">
+  <div class="eyebrow">신뢰</div>
+  <h1>Trust Center</h1>
+  <div class="meta">Wise Data Pte. Ltd. · UEN 202317584K · 2026년 12월 6일 시행</div>
+  <div class="toc"><b>목차</b><ol><li><a href="#status">1. 현재 위치</a></li><li><a href="#architecture">2. 실행 위치</a></li><li><a href="#cryptography">3. 암호</a></li><li><a href="#keys">4. 키와 복구</a></li><li><a href="#ai">5. AI 에이전트와 사람의 통제</a></li><li><a href="#limits">6. 알려진 한계</a></li><li><a href="#contacts">7. 연락처</a></li></ol></div>
+  <section id="status"><h2>1. 현재 위치</h2><div class="box"><p><b>보증 현황, 2026년 12월.</b> Wise Data는 독립적인 보안 인증을 보유하고 있지 않으며, 독립 감사도 완료되지 않았습니다. 프로그램은 시작되었습니다. 침투 테스트의 범위를 정하는 중이며 ISO/IEC 27001 준비가 진행 중입니다. 독립 감사는 2027년 3월까지 완료하는 것을 목표로 합니다. 이 페이지는 귀사 팀이 본격적인 기술·법률 실사를 진행할지 판단할 수 있도록, 현재 구현된 내용을 한계까지 포함해 설명합니다.</p></div>
+<p>이 Trust Center는 보안, 프라이버시 또는 조달 검토의 출발점입니다. 검토자가 가장 먼저 요청하는 문서를 연결하고, 지금 이용 가능한 문서와 아직 작성 중인 문서를 구분해 알려 드립니다.</p>
+<div class="tw"><table>
+<tr><th>문서</th><th>제공 현황</th></tr>
+<tr><td>아키텍처 및 데이터 흐름 설명(이 페이지)</td><td>공개</td></tr>
+<tr><td><a href="/ko/security/">취약점 공개 정책</a> 및 <a href="/.well-known/security.txt">security.txt</a></td><td>공개</td></tr>
+<tr><td><a href="/ko/subprocessors/">하위 처리자 목록</a></td><td>공개</td></tr>
+<tr><td><a href="/dpa/">데이터 처리 계약</a>: 약관 요약</td><td>공개. 전체 템플릿은 요청 시 제공</td></tr>
+<tr><td>배포별 키 관리와 메타데이터 노출을 포함한 보안 개요</td><td>NDA 하에 제공</td></tr>
+<tr><td>작성 완료된 보안 설문(예: CAIQ 또는 귀사 양식)</td><td>요청 시 제공</td></tr>
+<tr><td>침투 테스트 요약</td><td>첫 독립 테스트 이후. 아직 제공되지 않음</td></tr>
+<tr><td>인증서(ISO/IEC 27001 등)</td><td>보유한 것 없음. 참조: <a href="/ko/#h-road">보증 로드맵</a></td></tr>
+</table></div>
+<p>NDA 하의 문서 또는 실사 통화를 원하시면 다음으로 문의하십시오: <a href="mailto:be@wisedata.sg">be@wisedata.sg</a> .</p></section><section id="architecture"><h2>2. 실행 위치</h2>
+<p>Wise Data는 소프트웨어를 공급하고 구축합니다. 하드웨어는 고객의 소유입니다. 입문 워크로드에는 Apple Mac mini, 더 큰 로컬 모델에는 NVIDIA DGX Spark, 또는 멀티 노드 GPU 서버를 씁니다. Wise Data는 고객 데이터를 호스팅하거나 고객 인프라를 운영하거나 컴퓨팅 자원을 임대하지 않습니다.</p>
+<figure class="flow" role="img" aria-labelledby="flow-cap">
+<svg viewBox="0 0 760 400" width="100%" xmlns="http://www.w3.org/2000/svg" font-family="IBM Plex Sans, Arial, sans-serif">
+<defs><marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#7B97FF"/></marker></defs>
+<rect x="10" y="10" width="470" height="380" rx="16" fill="#0A0E19" stroke="#2C55F0" stroke-dasharray="6 5"/>
+<text x="30" y="40" fill="#7B97FF" font-size="13" letter-spacing="1.5">고객 경계 내부</text>
+<rect x="30" y="64" width="190" height="112" rx="12" fill="#12205A" stroke="#7B97FF"/>
+<text x="46" y="92" fill="#fff" font-size="16" font-weight="600">사용자 기기</text>
+<text x="46" y="116" fill="#C9CFDF" font-size="13">키는 여기서 생성</text>
+<text x="46" y="136" fill="#C9CFDF" font-size="13">AES-256-GCM으로 봉인</text>
+<text x="46" y="154" fill="#C9CFDF" font-size="13">이동하기 전에</text>
+<rect x="270" y="64" width="190" height="112" rx="12" fill="#12205A" stroke="#7B97FF"/>
+<text x="286" y="92" fill="#fff" font-size="16" font-weight="600">고객 노드</text>
+<text x="286" y="116" fill="#C9CFDF" font-size="13">고객이 소유하고</text>
+<text x="286" y="136" fill="#C9CFDF" font-size="13">비용을 부담하는 하드웨어.</text>
+<text x="286" y="154" fill="#C9CFDF" font-size="13">봉인된 블록 저장</text>
+<rect x="270" y="228" width="190" height="112" rx="12" fill="#12205A" stroke="#7B97FF"/>
+<text x="286" y="256" fill="#fff" font-size="16" font-weight="600">로컬 AI 모델</text>
+<text x="286" y="280" fill="#C9CFDF" font-size="13">노드에서 실행. 사용자나</text>
+<text x="286" y="300" fill="#C9CFDF" font-size="13">정책이 허용한 작업에</text>
+<text x="286" y="320" fill="#C9CFDF" font-size="13">한해 콘텐츠를 읽음</text>
+<rect x="30" y="228" width="190" height="112" rx="12" fill="#0A0E19" stroke="#5B6378"/>
+<text x="46" y="256" fill="#fff" font-size="16" font-weight="600">승인</text>
+<text x="46" y="280" fill="#C9CFDF" font-size="13">결제, 새 수신자,</text>
+<text x="46" y="300" fill="#C9CFDF" font-size="13">접근 변경, 삭제는</text>
+<text x="46" y="320" fill="#C9CFDF" font-size="13">사람을 기다림</text>
+<path d="M220 120H262" stroke="#7B97FF" stroke-width="2" marker-end="url(#ar)" marker-start="url(#ar)"/>
+<path d="M365 176V220" stroke="#7B97FF" stroke-width="2" marker-end="url(#ar)" marker-start="url(#ar)"/>
+<path d="M125 176V220" stroke="#5B6378" stroke-width="2" stroke-dasharray="4 4" marker-end="url(#ar)"/>
+<rect x="540" y="64" width="200" height="112" rx="12" fill="#0A0E19" stroke="#5B6378"/>
+<text x="556" y="92" fill="#fff" font-size="16" font-weight="600">Wise Data 릴레이</text>
+<text x="556" y="116" fill="#C9CFDF" font-size="13">검색과 봉인된 메시지</text>
+<text x="556" y="136" fill="#C9CFDF" font-size="13">전달. 메타데이터는</text>
+<text x="556" y="154" fill="#C9CFDF" font-size="13">보지만 콘텐츠는 못 봄</text>
+<rect x="540" y="228" width="200" height="126" rx="12" fill="#0A0E19" stroke="#5B6378" stroke-dasharray="4 4"/>
+<text x="556" y="256" fill="#fff" font-size="16" font-weight="600">선택적 외부</text>
+<text x="556" y="276" fill="#fff" font-size="16" font-weight="600">서비스</text>
+<text x="556" y="300" fill="#C9CFDF" font-size="13">고객이 켠 경우에만.</text>
+<text x="556" y="320" fill="#C9CFDF" font-size="13">전송된 내용을</text>
+<text x="556" y="338" fill="#C9CFDF" font-size="13">읽음</text>
+<path d="M460 110H532" stroke="#7B97FF" stroke-width="2" marker-end="url(#ar)" marker-start="url(#ar)"/>
+<text x="470" y="100" fill="#9AA2B8" font-size="11">봉인됨</text>
+<path d="M460 290H532" stroke="#5B6378" stroke-width="2" stroke-dasharray="4 4" marker-end="url(#ar)"/>
+<text x="470" y="280" fill="#9AA2B8" font-size="11">읽을 수 있음</text>
+</svg>
+<figcaption id="flow-cap">콘텐츠를 읽을 수 있는 위치. 실선은 봉인된 데이터를, 점선은 수신자가 읽을 수 있는 데이터를 나타냅니다. 점선 경계 안의 모든 것은 고객이 소유한 하드웨어에서 실행됩니다.</figcaption>
+</figure>
+<div class="tw"><table>
+<tr><th>구성 요소</th><th>운영 주체</th><th>읽을 수 있는 것</th></tr>
+<tr><td>사용자 기기</td><td>고객</td><td>로그인한 사용자가 열 수 있도록 허용된 모든 것. 키는 여기서 생성되고 보관됩니다</td></tr>
+<tr><td>고객 노드</td><td>고객, 고객 소유의 하드웨어에서</td><td>봉인된 블록을 저장합니다. 로컬 모델은 사용자나 정책이 허용한 작업을 수행하는 동안에만 콘텐츠를 읽습니다</td></tr>
+<tr><td>Wise Data 릴레이</td><td>Wise Data</td><td>봉인된 트래픽만. 연결 메타데이터(수신자 식별자, IP 주소, 시간, 크기 구간)를 확인합니다. 발신자는 봉인 안에 담겨 전달됩니다. 메시지나 파일 콘텐츠는 저장하지 않습니다</td></tr>
+<tr><td>에이전트용 웹 검색(선택)</td><td>릴레이를 통한 Brave Search</td><td>검색어. 사용자의 신원이나 파일은 아님</td></tr>
+<tr><td>외부 AI 모델(선택)</td><td>고객이 선택하고 계약한 제공업체</td><td>전송된 프롬프트와 컨텍스트. 고객이 연결하지 않으면 꺼져 있음</td></tr>
+</table></div></section><section id="cryptography"><h2>3. 암호</h2>
+<ul>
+<li><b>콘텐츠:</b> 파일이나 메시지가 이동하기 전에 사용자의 기기에서 AES-256-GCM을 적용합니다.</li>
+<li><b>키 설정:</b> 지원되는 봉인 공유 흐름에서 X25519와 ML-KEM-768(NIST FIPS 203)의 하이브리드. 그 밖의 흐름은 기존(클래식) 키 설정을 사용하며, 적용 범위는 배포별로 명시합니다.</li>
+<li><b>서명:</b> 원장에 고정된 출처 기록에 ML-DSA-65(NIST FIPS 204)와 Ed25519를 병행하는 하이브리드 양자내성 서명. 2026년 12월 10일부터 적용되었으며 공식 테스트 벡터로 검증했습니다. 신원 서명은 Ed25519를 사용하며 다음으로 같은 하이브리드로 전환합니다.</li>
+<li><b>전송 구간:</b> 모든 연결에 TLS를 적용하며, 위의 콘텐츠 암호화와 별도입니다.</li>
+<li><b>공개 검토:</b> 기반이 되는 암호 코어는 Apache-2.0 또는 MIT 라이선스로 공개되어 있습니다. 애플리케이션은 오픈 소스가 아닙니다.</li>
+</ul>
+<p>저희는 이 시스템을 포스트 퀀텀 전환을 고려해 설계했다고 설명합니다. 어떤 부분도 양자 내성이 입증되었다고 표현하지 않으며, 이를 설치한다고 해서 고객의 다른 시스템이 포스트 퀀텀이 되는 것은 아닙니다.</p></section><section id="keys"><h2>4. 키와 복구</h2>
+<ul>
+<li>키는 사용자의 기기에서 생성됩니다. Wise Data는 키를 받지 않으며 고객 콘텐츠를 복호화할 수 없습니다.</li>
+<li>사용자는 24개의 복구 단어로 접근 권한을 복구합니다. 복구 단어와 로그인된 모든 기기를 잃으면 Wise Data를 포함해 누구도 해당 사용자의 데이터를 열 수 없습니다.</li>
+<li>한 사람에게 의존하지 않는 복구 경로가 필요한 조직은 배포 범위를 정할 때 요청하십시오. 합의된 내용은 해당 배포의 보안 개요에 기재됩니다.</li>
+</ul></section><section id="ai"><h2>5. AI 에이전트와 사람의 통제</h2>
+<ul>
+<li>각 에이전트에는 정해진 권한, 도구, 데이터 범위가 있습니다. 접근 권한이 부여된 파일을 바탕으로 일합니다.</li>
+<li>전송, 공유, 삭제, 결제, 로그인, 도구 실행은 매번 사람의 승인을 기다립니다.</li>
+<li>하나의 통제로 워크스페이스의 모든 에이전트를 멈춥니다.</li>
+<li>에이전트의 단계와 승인은 고객이 검토할 수 있는 활동 기록에 남습니다.</li>
+<li>AI 출력은 틀릴 수 있습니다. 에이전트는 업무를 준비하고, 책임 있는 사람이 결정합니다.</li>
+</ul></section><section id="limits"><h2>6. 알려진 한계</h2>
+<p>검토자는 무엇보다 먼저 다음을 알아야 합니다.</p>
+<ul>
+<li>릴레이는 위에서 설명한 연결 메타데이터를 확인합니다. 콘텐츠는 봉인된 상태로 유지됩니다.</li>
+<li>하이브리드 양자내성 보호는 지원되는 흐름의 키 교환과 출처 기록의 서명에 적용됩니다. 신원 서명, 기기 연결, 통화 키 교환은 아직 기존 방식입니다.</li>
+<li>Wise Sign은 검증 가능한 이력이 남는 서명 기록을 생성합니다. eIDAS에 따른 적격 전자서명이나 싱가포르 전자거래법(Electronic Transactions Act)에 따른 안전한 전자서명이 아닙니다.</li>
+<li>기반 스토리지 네트워크의 일부 구성 요소는 파일럿 단계입니다. 배포에서 어떤 구성 요소를 사용하는지는 해당 보안 개요에 명시됩니다.</li>
+<li>고객이 외부 AI 모델을 연결하면 해당 제공업체는 전달받은 프롬프트와 컨텍스트를 읽을 수 있습니다.</li>
+</ul></section><section id="contacts"><h2>7. 연락처</h2>
+<p>모든 문의는 한 주소로: <a href="mailto:be@wisedata.sg">be@wisedata.sg</a>. 보안 문제는 제목에 “Security”, 개인정보는 “Privacy”, NDA 하의 문서나 설문은 “Due diligence”를 넣어 주십시오.</p></section>
+</div></main>
+<footer><div class="wrap">
+  <div class="ft">
+    <div><b class="ft-n">Wise Data Pte. Ltd.</b><address>UEN 202317584K<br>883 North Bridge Road, #17-05, Southbank, Singapore 198785</address></div>
+    <nav aria-label="법적 고지"><a href="/privacy/">개인정보처리방침</a><a href="/terms/">이용 약관</a><a href="/cookies/">쿠키 정책</a><a href="/legal/">법적 고지</a><a href="/terms-of-service/">서비스 약관</a><a href="/refunds/">환불 정책</a><a href="/ko/contact/">문의</a><a href="/ko/about/">회사 소개</a><a href="/ko/trust/" aria-current="page">Trust Center</a><a href="/ko/government/">공공 부문</a><a href="/ko/security/">보안</a><a href="/ko/subprocessors/">수탁사</a><a href="/dpa/">DPA</a></nav>
+    <div class="ft-ct"><a href="mailto:be@wisedata.sg">be@wisedata.sg</a><a href="tel:+6590214767">+65 9021 4767</a></div>
+  </div>
+  <div class="ft-copy">© 2026 Wise Data Pte. Ltd.</div>
+</div></footer>
+<script id="lsw-js">(function(){var w=document.getElementById('lsw');if(!w)return;var b=w.querySelector('.lsw-b'),m=w.querySelector('.lsw-m');
+function set(o){b.setAttribute('aria-expanded',String(o));m.hidden=!o;if(o){var c=m.querySelector('[aria-current]')||m.querySelector('a');c&&c.focus({preventScroll:true})}}
+b.addEventListener('click',function(e){e.stopPropagation();set(m.hidden)});
+document.addEventListener('click',function(e){if(!m.hidden&&!w.contains(e.target))set(false)});
+document.addEventListener('keydown',function(e){if(e.key==='Escape'&&!m.hidden){set(false);b.focus()}});})();</script>
+<script id="l10n-navfit">(function(){function f(){var n=document.querySelector(".nav-r"),c=n&&n.querySelector(".btn-primary");if(!c)return;c.style.display="";if(innerWidth<=520&&n.getBoundingClientRect().right>document.documentElement.clientWidth-8)c.style.display="none"}f();addEventListener("resize",f);if(document.fonts&&document.fonts.ready)document.fonts.ready.then(f)})();</script>
+</body>
+</html>
