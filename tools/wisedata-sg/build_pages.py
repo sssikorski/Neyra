@@ -94,13 +94,13 @@ def page(slug, title, intro, body_html, toc, eyebrow='Legal', effective=None):
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>{title} · Wise Data</title>
+<title>{title} | Wise Data</title>
 <meta name="description" content="{html.escape(intro)}">
 <meta name="theme-color" content="#05070D">
 <link rel="canonical" href="https://wisedata.sg/{slug}/">
 <link rel="icon" type="image/png" href="/favicon.png">
 <link rel="apple-touch-icon" href="/favicon.png">
-<meta property="og:title" content="{title} · Wise Data">
+<meta property="og:title" content="{title} | Wise Data">
 <meta property="og:description" content="{html.escape(intro)}">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://wisedata.sg/{slug}/">
@@ -116,7 +116,7 @@ def page(slug, title, intro, body_html, toc, eyebrow='Legal', effective=None):
 <main><div class="wrap">
   <div class="eyebrow">{eyebrow}</div>
   <h1>{title}</h1>
-  <div class="meta">{CO} · UEN {UEN} · Effective {effective}</div>
+  <div class="meta">{CO}, UEN {UEN}, Effective {effective}</div>
   {toc_html}
   {body_html}
 </div></main>

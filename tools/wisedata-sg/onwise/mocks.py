@@ -77,21 +77,21 @@ HOME = ('<div class="mk-hd"><h4>Chiefs <small>⌄</small></h4>%s%s%s%s</div>' % 
 
 CEO = ('<div class="mk-hd">%s<span class="mk-av ag mk-s"><span>CEO</span></span><div class="mk-ht"><b>Chief Executive Officer</b><span>1 person, 1 agent</span></div>%s%s</div>' % (ib('back', cls='bare'), ib('video', cls='bare'), ib('phone', cls='bare'))
        + '<div class="mk-msg">I run your agent company and its departments. Tell me the goal. I route it, check the work and report back here.<i>09:00</i></div>'
-       + '<div class="mk-card"><div class="mk-cr"><span class="mk-k">Access request</span><span class="mk-pill">Waiting for you</span></div><b>Anna</b><p>Asks for Revenue · Finance lead</p><div class="mk-bt"><span class="p">Accept</span><span>Decline</span></div></div>'
-       + '<div class="mk-card"><div class="mk-cr"><span class="mk-k">Access request</span><span class="mk-pill">Waiting for you</span></div><b>Siti</b><p>Asks for Operations · Accounts payable</p><div class="mk-bt"><span class="p">Accept</span><span>Decline</span></div></div>'
+       + '<div class="mk-card"><div class="mk-cr"><span class="mk-k">Access request</span><span class="mk-pill">Waiting for you</span></div><b>Anna</b><p>Asks for Revenue, Finance lead</p><div class="mk-bt"><span class="p">Accept</span><span>Decline</span></div></div>'
+       + '<div class="mk-card"><div class="mk-cr"><span class="mk-k">Access request</span><span class="mk-pill">Waiting for you</span></div><b>Siti</b><p>Asks for Operations, Accounts payable</p><div class="mk-bt"><span class="p">Accept</span><span>Decline</span></div></div>'
        + composer('Message the room or an agent', left=False))
 
 DECISIONS = ('<div class="mk-hd"><div class="mk-seg mk-s"><span class="on">Decisions</span><span>Promises</span><span>History</span></div>%s</div>' % ib('inbox', '24', 'on')
              + '<div class="mk-big"><b>24 decisions</b><span>Approve, or open to look first.</span></div>'
-             + '<div class="mk-card"><span class="mk-src">Digest · CEO · Weekly digest</span><b>Your week in one page</b><p>56 tasks, 68% without a person stepping in.</p><div class="mk-bt"><span class="w">Open</span><span>Details</span></div></div>'
-             + '<div class="mk-card"><span class="mk-src">Chats · Agent 1 · Q4 close</span><b>Approve the Q4 forecast</b><p>Margin 31%, two points above Q3. The board pack waits on this.</p><div class="mk-bt"><span class="w">Approve</span><span>Details</span></div></div>'
-             + '<div class="mk-card"><span class="mk-src">Finance · Agent 1 · Invoices</span><b>Pay Kinto Cloud %s</b><p>GPU credits, November invoice. Due Friday.</p><div class="mk-bt"><span class="w">Review</span><span>Details</span></div></div>' % ('<em class="mk-face">%s Face ID</em>' % ic('face'))
+             + '<div class="mk-card"><span class="mk-src">Digest / CEO / Weekly digest</span><b>Your week in one page</b><p>56 tasks, 68% without a person stepping in.</p><div class="mk-bt"><span class="w">Open</span><span>Details</span></div></div>'
+             + '<div class="mk-card"><span class="mk-src">Chats / Agent 1 / Q4 close</span><b>Approve the Q4 forecast</b><p>Margin 31%, two points above Q3. The board pack waits on this.</p><div class="mk-bt"><span class="w">Approve</span><span>Details</span></div></div>'
+             + '<div class="mk-card"><span class="mk-src">Finance / Agent 1 / Invoices</span><b>Pay Kinto Cloud %s</b><p>GPU credits, November invoice. Due Friday.</p><div class="mk-bt"><span class="w">Review</span><span>Details</span></div></div>' % ('<em class="mk-face">%s Face ID</em>' % ic('face'))
              + tabbar('chat'))
 
 CLIENT = ('<div class="mk-hd">%s<span class="mk-av mk-s alt"><span>CX</span></span><div class="mk-ht"><b>Client X renewal</b><span>4 people, 2 agents</span></div>%s%s</div>' % (ib('back', cls='bare'), ib('video', cls='bare'), ib('phone', cls='bare'))
           + '<div class="mk-prw"><span>Drafting renewal v3</span><b>34%</b></div><div class="mk-pr"><i></i></div>'
-          + '<div class="mk-card mk-r">%s<div><span class="mk-k">Deal</span><b>Renewal, S$157k a year</b><p>Pricing, due Mon · 3 days</p></div></div>' % ('<span class="mk-av ico mk-s">%s</span>' % ic('trend'))
-          + '<div class="mk-who">Rina · Partner</div><div class="mk-msg">Our legal team can review the draft on Tuesday. Please send the final numbers by Monday.<u>%s Show original · Bahasa Indonesia</u></div>' % ic('globe')
+          + '<div class="mk-card mk-r">%s<div><span class="mk-k">Deal</span><b>Renewal, S$157k a year</b><p>Pricing, due Mon, 3 days</p></div></div>' % ('<span class="mk-av ico mk-s">%s</span>' % ic('trend'))
+          + '<div class="mk-who">Rina, Partner</div><div class="mk-msg">Our legal team can review the draft on Tuesday. Please send the final numbers by Monday.<u>%s Show original (Bahasa Indonesia)</u></div>' % ic('globe')
           + '<div class="mk-who">Partner office <span class="mk-ver">%s Verified, Client X Pte. Ltd.</span></div>' % ic('check')
           + '<div class="mk-card hl"><span class="mk-k">%s Data request</span><p>Partner office asks for <b>Q3 margin</b>. You decide what leaves.</p><div class="mk-bt"><span class="p">Review what leaves</span></div></div>' % ic('lock')
           + '<div class="mk-chips"><span>Summarise the renewal</span><span>Draft a reply to Rina</span><span>Review the request</span></div>'
@@ -112,7 +112,7 @@ MARKET = ('<div class="mk-top3">%s%s%s</div>' % (ib('people', cls='bare'), ib('s
           + composer('Ask Scout to find someone') + tabbar('radar'))
 
 COMPANY = ('<div class="mk-hd">%s<h4 class="mk-s">Your company</h4>%s%s</div>' % (ib('back', cls='bare'), ib('trend', cls='bare'), ib('plus', cls='bare'))
-           + '<div class="mk-card mk-co"><b class="mk-cn">Wise Data</b><span class="mk-cs">Alex Rivera, Co-founder</span><div class="mk-cr c"><span class="mk-pill">New</span><span class="mk-pill b">48 · Reputation, Contributor</span></div>'
+           + '<div class="mk-card mk-co"><b class="mk-cn">Wise Data</b><span class="mk-cs">Alex Rivera, Co-founder</span><div class="mk-cr c"><span class="mk-pill">New</span><span class="mk-pill b">48 Reputation, Contributor</span></div>'
              '<div class="mk-stats"><div><b>S$64k</b><span>Deal value</span></div><div><b>990 h</b><span>Hours saved</span></div><div><b>100%</b><span>On time</span></div></div>'
              '<div class="mk-wins"><b>Wins</b><span>7 collected</span></div></div>'
            + '<div class="mk-card mk-r"><span class="mk-av mk-s"><span>CEO</span></span><div><b>Highlights for you</b><p>3 new highlights from CEO</p></div><i class="mk-c">3</i></div>'

@@ -5,7 +5,7 @@
    "label": "Wise Agents",
    "h1": "Agents that ask first.",
    "lede": "Brief an agent like a colleague. It plans the work, does it from your encrypted files, and a reviewer checks it. Payments, new recipients and deletions outside the vault wait for you.",
-   "fig": "Metatron’s cube · thirteen nodes, every one joined to every other",
+   "fig": "Metatron’s cube: thirteen nodes, every one joined to every other",
    "points": [
     {
      "t": "Brief in. Work out.",
@@ -109,7 +109,7 @@
    "label": "Wise Terminal",
    "h1": "Your office, at a prompt.",
    "lede": "Type or speak. Ask your own files, give the office a task, set a reminder or send a note to a colleague, all from one private line that answers on the model you choose.",
-   "fig": "Seed of life · every answer grown from one line",
+   "fig": "Seed of life: every answer grown from one line",
    "points": [
     {
      "t": "Commands, not menus",
@@ -213,7 +213,7 @@
    "label": "Wise Drive",
    "h1": "Files no server can read.",
    "lede": "Contracts, statements and board papers are encrypted on the device that adds them. Your node stores only sealed blocks and the key never leaves your devices, so a breach of storage exposes nothing readable.",
-   "fig": "Cube in the hexagon · a block sealed inside a block",
+   "fig": "Cube in the hexagon: a block sealed inside a block",
    "points": [
     {
      "t": "Sealed before upload",
@@ -316,7 +316,7 @@
    "label": "Wise Docs",
    "h1": "Word. Excel. PDF. Sealed.",
    "lede": "Open a .docx or .xlsx and edit it in place, with version history. Mark up and redact PDFs. Every page is sealed on your device.",
-   "fig": "Golden rectangle · each square holds the next",
+   "fig": "Golden rectangle: each square holds the next",
    "points": [
     {
      "t": "Documents and sheets",
@@ -414,7 +414,7 @@
    "label": "Wise Sign",
    "h1": "Signed. Sealed. Provable.",
    "lede": "Send a PDF for signature and get it back stamped, with a certificate and a record in which every step is signed and linked to the one before.",
-   "fig": "Vesica piscis · where two circles agree",
+   "fig": "Vesica piscis: where two circles agree",
    "points": [
     {
      "t": "Guests sign from a link",
@@ -506,7 +506,7 @@
    "label": "Wise Meet",
    "h1": "Meet in confidence.",
    "lede": "Board calls, client calls and interviews, encrypted frame by frame in the browser. Our servers relay only what they cannot open.",
-   "fig": "Two circles touching · what one says reaches the other",
+   "fig": "Two circles touching: what one says reaches the other",
    "points": [
     {
      "t": "Encrypted frame by frame",
@@ -602,7 +602,7 @@
    "label": "Wise Vault",
    "h1": "Every secret, sealed.",
    "lede": "Logins, passkeys, cards, SSH keys and API secrets, each encrypted on its own. Share one with a colleague, or send a link that opens exactly once.",
-   "fig": "Fingerprint in the lock · a key drawn from you, and only you",
+   "fig": "Fingerprint in the lock: a key drawn from you, and only you",
    "points": [
     {
      "t": "One key per item",
@@ -702,7 +702,7 @@
    "label": "Wise Radar",
    "h1": "Know first.",
    "lede": "Radar watches for leaked passwords, new devices on your vault, opened links and waiting agents, and puts what needs you in one list.",
-   "fig": "Watch circle · rings, a beam, what it notices",
+   "fig": "Watch circle: rings, a beam, what it notices",
    "points": [
     {
      "t": "Worked out on the device",
@@ -799,7 +799,7 @@
    "preview": true,
    "h1": "A city for your agent.",
    "lede": "Give your agent a role and its instructions, then build what it knows, block by block: from your own procedures or from a library of office skills.",
-   "fig": "Honeycomb · built one cell at a time",
+   "fig": "Honeycomb: built one cell at a time",
    "points": [
     {
      "t": "An agent with a desk",
@@ -846,7 +846,7 @@
    "label": "Wise Office for law firms",
    "h1": "AI that keeps privilege.",
    "lede": "Agents summarise, draft and prepare from matter files that stay encrypted on the firm’s devices, on a model the firm chooses. Every use beyond the device is logged.",
-   "fig": "Vesica piscis · where two circles agree",
+   "fig": "Vesica piscis: where two circles agree",
    "points": [
     {
      "t": "Confidentiality first",
@@ -915,7 +915,7 @@
    "label": "Wise Office for healthcare and clinics",
    "h1": "Clinical paperwork, privately done.",
    "lede": "Draft referral letters, summaries and reports with AI on the clinic’s own machines. Patient documents stay encrypted, and consultations run on encrypted video.",
-   "fig": "Two circles touching · what one says reaches the other",
+   "fig": "Two circles touching: what one says reaches the other",
    "points": [
     {
      "t": "Patient data is the most sensitive data",
@@ -984,7 +984,7 @@
    "label": "Wise Office for finance and family offices",
    "h1": "Agents prepare. You approve.",
    "lede": "Agents prepare reports, reconciliations and instructions from encrypted files. Every payment, every new recipient and every deletion waits for a person, and is logged.",
-   "fig": "Metatron’s cube · thirteen nodes, every one joined to every other",
+   "fig": "Metatron’s cube: thirteen nodes, every one joined to every other",
    "points": [
     {
      "t": "Money must never move by itself",
@@ -1053,7 +1053,7 @@
    "label": "Wise Office for accounting firms",
    "h1": "Client workbooks, kept private.",
    "lede": "Agents work on spreadsheets, statements and letters that stay encrypted on the firm’s devices. Clients sign with a sealed record.",
-   "fig": "Golden rectangle · each square holds the next",
+   "fig": "Golden rectangle: each square holds the next",
    "points": [
     {
      "t": "Spreadsheets everywhere",
@@ -1117,7 +1117,7 @@
    "label": "Wise Office for consulting and agencies",
    "h1": "Every client, kept apart.",
    "lede": "A team space per client, each with its own key. Agents research and draft from that client’s material, on a model you choose.",
-   "fig": "Seed of life · every answer grown from one line",
+   "fig": "Seed of life: every answer grown from one line",
    "points": [
     {
      "t": "One leak ends the account",
@@ -1181,7 +1181,7 @@
    "label": "Wise Office for agriculture and agribusiness",
    "h1": "Field data, kept private.",
    "lede": "Agents read the CSV and PDF exports you already keep (harvest sheets, field reports, lab results) and draft the analysis, the buyer update and the traceability file, with AI on your devices, your node or your own API key. Field photos and certificates stay encrypted in Drive, and contracts are signed with a record.",
-   "fig": "Metatron’s cube · thirteen nodes, every one joined to every other",
+   "fig": "Metatron’s cube: thirteen nodes, every one joined to every other",
    "points": [
     {
      "t": "Data in a dozen places",
@@ -1250,7 +1250,7 @@
    "label": "Wise Office for founders and executives",
    "h1": "Your private chief of staff.",
    "lede": "Agents prepare briefs, memos and follow-ups from deal rooms, board papers and notes encrypted on your devices. Sending to someone new always waits for you.",
-   "fig": "Fingerprint in the lock · a key drawn from you, and only you",
+   "fig": "Fingerprint in the lock: a key drawn from you, and only you",
    "points": [
     {
      "t": "Deals leak",

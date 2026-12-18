@@ -1,407 +1,479 @@
 {
-  "page": {
-    "title": "Wise Store",
-    "seo_title": "Wise Office | Your own private AI and the whole office around it",
-    "seo_desc": "Your company's own private AI and a complete office around it: mail, files, documents, signatures, calls and notes, with agents doing the routine work. Sealed on your devices with post-quantum encryption. Plans from Team to Sovereign.",
-    "foot": "One price per company, not per person. Keys stay with your company."
-  },
-  "order_note": "We reply from be@wisedata.sg with the order form. Nothing is charged here.",
-  "office": {
-    "name": "Wise Office",
-    "logo": "--lg-office",
-    "subtitle": "Your own private AI, and the whole office around it.",
-    "text": "Mail, files, documents, signatures, calls and notes in one place, instead of a patchwork of separate cloud subscriptions. Agents handle the routine work, such as reconciling payments, screening contracts and drafting replies, and a person approves what matters. Everything is sealed on your devices with post-quantum encryption, so only you hold the keys and can read it. One price per company, not per person.",
-    "buy": "Get Wise Office",
-    "plans": [
-      {
-        "name": "Team",
-        "price": "US$990",
-        "per": "a month, billed yearly",
-        "fit": "Up to 25 people. Small firms and family offices"
-      },
-      {
-        "name": "Business",
-        "price": "US$2,900",
-        "per": "a month, billed yearly",
-        "fit": "Up to 100 people. Law firms, clinics, growing companies"
-      },
-      {
-        "name": "Enterprise",
-        "price": "US$9,900",
-        "per": "a month, billed yearly",
-        "fit": "Up to 500 people. Your company's own node and private models"
-      },
-      {
-        "name": "Sovereign",
-        "price": "US$40,000",
-        "per": "a month and up, by order form",
-        "fit": "Isolated deployment for banks, government and large groups"
-      }
+ "page": {
+  "title": "Wise Store",
+  "seo_title": "Wise Office | Your own private AI and the whole office around it",
+  "seo_desc": "Your company's own private AI and a complete office around it: mail, files, documents, signatures, calls and notes, with agents doing the routine work. Sealed on your devices with post-quantum encryption. Plans from Team to Sovereign.",
+  "foot": "One price per company, not per person. Keys stay with your company."
+ },
+ "order_note": "We reply from be@wisedata.sg with the order form. Nothing is charged here.",
+ "office": {
+  "name": "Wise Office",
+  "logo": "--lg-office",
+  "subtitle": "Your own private AI, and the whole office around it.",
+  "text": "Mail, files, documents, signatures, calls and notes in one place, instead of a patchwork of separate cloud subscriptions. Agents handle the routine work, such as reconciling payments, screening contracts and drafting replies, and a person approves what matters. Everything is sealed on your devices with post-quantum encryption, so only you hold the keys and can read it. One price per company, not per person.",
+  "buy": "Get Wise Office",
+  "plans": [
+   {
+    "name": "Team",
+    "price": "US$990",
+    "per": "a month, billed yearly",
+    "fit": "Up to 25 people. Small firms and family offices",
+    "month": "/ month",
+    "bill": "Billed yearly",
+    "aud": "Small firms and family offices",
+    "stats": [
+     [
+      "Up to 25",
+      "people"
+     ],
+     [
+      "All apps",
+      "and agents"
+     ],
+     [
+      "Email",
+      "support"
+     ]
     ],
-    "benefits": [
-      [
-        "compute",
-        "Your own private AI",
-        "Knows your company. Only you hold the keys."
-      ],
-      [
-        "office",
-        "The whole office in one",
-        "Mail, files, docs, sign and meet, with agents inside."
-      ],
-      [
-        "chat",
-        "Run it by asking",
-        "Plain words in OnWise or Terminal. Free with every plan."
-      ]
+    "dw": "Your first workflows, set up with your team."
+   },
+   {
+    "name": "Business",
+    "price": "US$2,900",
+    "per": "a month, billed yearly",
+    "fit": "Up to 100 people. Law firms, clinics, growing companies",
+    "month": "/ month",
+    "bill": "Billed yearly",
+    "aud": "Law firms, clinics, growing companies",
+    "stats": [
+     [
+      "Up to 100",
+      "people"
+     ],
+     [
+      "All apps",
+      "and agents"
+     ],
+     [
+      "Priority",
+      "support"
+     ]
     ],
-    "plans_note": "Every plan includes Designed with you: we set up your agents around your work."
-  },
-  "layers": [
+    "dw": "Department by department, reviewed each quarter."
+   },
+   {
+    "name": "Enterprise",
+    "price": "US$9,900",
+    "per": "a month, billed yearly",
+    "fit": "Up to 500 people. Your company's own node and private models",
+    "month": "/ month",
+    "bill": "Billed yearly",
+    "aud": "Corporates and regulated mid-market",
+    "stats": [
+     [
+      "Up to 500",
+      "people"
+     ],
+     [
+      "All apps",
+      "and agents"
+     ],
+     [
+      "Own",
+      "nodes and models"
+     ]
+    ],
+    "dw": "A dedicated deployment engineer, your own nodes and models."
+   },
+   {
+    "name": "Sovereign",
+    "price": "US$40,000",
+    "per": "a month and up, by order form",
+    "fit": "Isolated deployment for banks, government and large groups",
+    "month": "/ month and up",
+    "bill": "By order form",
+    "aud": "Banks, government, large groups",
+    "stats": [
+     [
+      "Isolated",
+      "deployment"
+     ],
+     [
+      "All apps",
+      "and agents"
+     ],
+     [
+      "Own",
+      "terms and DPA"
+     ]
+    ],
+    "dw": "A deployment team at your side, in an isolated design."
+   }
+  ],
+  "benefits": [
+   [
+    "compute",
+    "Your own private AI",
+    "Knows your company. Only you hold the keys."
+   ],
+   [
+    "office",
+    "The whole office in one",
+    "Mail, files, docs, sign and meet, with agents inside."
+   ],
+   [
+    "chat",
+    "Run it by asking",
+    "Plain words in OnWise or Terminal. Free with every plan."
+   ]
+  ],
+  "dw_title": "Designed with you"
+ },
+ "layers": [
+  {
+   "id": "l2",
+   "layer": "L2",
+   "name": "Wise Office",
+   "logo": "--lg-office",
+   "role": "Workspace and AI agents",
+   "note": "Apps marked Enterprise come with the Enterprise and Sovereign plans.",
+   "apps": [
     {
-      "id": "l2",
-      "layer": "L2",
-      "name": "Wise Office",
-      "logo": "--lg-office",
-      "role": "Workspace and AI agents",
-      "note": "Apps marked Enterprise come with the Enterprise and Sovereign plans.",
-      "apps": [
-        {
-          "id": "agents",
-          "name": "Agents",
-          "icon": "agents",
-          "color": "#2C55F0",
-          "from": "agents"
-        },
-        {
-          "id": "terminal",
-          "name": "Terminal",
-          "icon": "terminal",
-          "color": "#1F2937",
-          "from": "terminal"
-        },
-        {
-          "id": "drive",
-          "name": "Drive",
-          "icon": "drive",
-          "color": "#0EA5E9",
-          "from": "drive"
-        },
-        {
-          "id": "docs",
-          "name": "Docs",
-          "icon": "docs",
-          "color": "#2563EB",
-          "from": "docs"
-        },
-        {
-          "id": "notes",
-          "name": "Notes",
-          "icon": "notes",
-          "color": "#F59E0B",
-          "short": "Private notes and pages.",
-          "lede": "Pages, projects and to-dos in a fast editor, sealed in your vault and synced only between your own devices.",
-          "points": [
-            [
-              "A proper editor",
-              "Type / for blocks, use Markdown shortcuts, start from a template, and import notes from Markdown or another app."
-            ],
-            [
-              "Talk instead of type",
-              "Hold Space to dictate. The desktop app turns speech into text on your Mac."
-            ],
-            [
-              "Only your devices",
-              "Pages are sealed in your vault and sync only between devices that hold your keys. There is no server copy to read."
-            ],
-            [
-              "Not yet",
-              "Sharing a page with other people, comments and page history are not in Notes yet."
-            ]
-          ]
-        },
-        {
-          "id": "sign",
-          "name": "Sign",
-          "icon": "sign",
-          "color": "#F59E0B",
-          "from": "sign"
-        },
-        {
-          "id": "meet",
-          "name": "Meet",
-          "icon": "meet",
-          "color": "#10B981",
-          "from": "meet"
-        },
-        {
-          "id": "mail",
-          "name": "Mail",
-          "icon": "mail",
-          "color": "#0EA5E9",
-          "short": "Business mail on your own domain.",
-          "lede": "Mailboxes on your company's domain. Between Ghostdrive mailboxes, letters are sealed on your device before they leave it, subject included, with post-quantum encryption.",
-          "points": [
-            [
-              "Your domain, your mailboxes",
-              "Connect your company's domain with one DNS record, then give each person an address from one panel."
-            ],
-            [
-              "Sealed between colleagues",
-              "Letters between Ghostdrive mailboxes are sealed with X-Wing (X25519 with ML-KEM-768): the body and the subject."
-            ],
-            [
-              "Keys you can check",
-              "Every address is signed by your domain's admin, so the relay that keeps the address list cannot forge one."
-            ],
-            [
-              "Today",
-              "Mail works between Ghostdrive mailboxes. Mail with other providers comes later."
-            ]
-          ]
-        },
-        {
-          "id": "vault",
-          "name": "Vault",
-          "icon": "vault",
-          "color": "#EF4444",
-          "from": "vault"
-        },
-        {
-          "id": "radar",
-          "name": "Radar",
-          "icon": "radar",
-          "color": "#F97316",
-          "from": "radar"
-        },
-        {
-          "id": "city",
-          "name": "City",
-          "icon": "city",
-          "color": "#14B8A6",
-          "from": "city"
-        },
-        {
-          "id": "code",
-          "name": "Code",
-          "icon": "code",
-          "color": "#7C3AED",
-          "short": "Git hosting and CI on machines you own.",
-          "lede": "Your code and your CI, on machines you own. Code is encrypted on your devices, history is signed by you, and CI runs on your own Mac instead of paid minutes.",
-          "points": [
-            [
-              "CI on your own Mac",
-              "Your GitHub Actions jobs run on a Mac you already own, each in a fresh Linux virtual machine that is deleted afterwards. In testing."
-            ],
-            [
-              "Move from GitHub or GitLab",
-              "Import a repository with its whole history into your encrypted vault. Issues, pull requests and LFS files do not move. In testing."
-            ],
-            [
-              "Sealed code hosting",
-              "Only your members' devices can read the code, and you choose where each repository lives. Planned, not built yet."
-            ],
-            [
-              "Agents as a team",
-              "Claude Code, Codex and local models work as one team, and you approve the plan and the merge. Planned, not built yet."
-            ]
-          ]
-        },
-        {
-          "id": "transfer",
-          "name": "Transfer",
-          "icon": "transfer",
-          "color": "#E11D74",
-          "short": "Send large files, encrypted.",
-          "lede": "Send video, design projects, datasets and archives straight from your machine to theirs, encrypted before they leave. Nothing is uploaded to us, so nothing is billed by the gigabyte.",
-          "points": [
-            [
-              "Any size, straight across",
-              "100 GB sent between two of our machines and checked byte for byte in 8 minutes 20 seconds, on a direct link. Your speed is that of the slower connection."
-            ],
-            [
-              "Encrypted where it starts",
-              "AES-256-GCM on your machine with a fresh key for every file. The key stays in the link and never reaches our servers."
-            ],
-            [
-              "Picks up where it stopped",
-              "Lose the connection at 80% and the transfer goes on from 80%. Every piece is checked as it arrives."
-            ],
-            [
-              "Desktop app",
-              "Transfer runs in the desktop app for Mac and Windows. The recipient needs the free app for large files."
-            ]
-          ]
-        },
-        {
-          "id": "dataroom",
-          "name": "Data Room",
-          "icon": "room",
-          "color": "#475569",
-          "short": "The encrypted company knowledge your agents work from.",
-          "lede": "Policies, contracts and decisions your AI can search, kept encrypted on your own devices and nodes.",
-          "points": [
-            [
-              "One place for company knowledge",
-              "Files from shared drives move into one encrypted room your agents read from."
-            ],
-            [
-              "Read by people and AI you authorise",
-              "Access follows your rules; everyone else sees ciphertext."
-            ],
-            [
-              "Search without the content leaving",
-              "Agents search on your device or your node, not in a vendor cloud."
-            ]
-          ]
-        },
-        {
-          "id": "compute",
-          "name": "Private compute",
-          "icon": "compute",
-          "color": "#4338CA",
-          "tag": "Enterprise",
-          "short": "NVIDIA hardware running private models on your premises.",
-          "lede": "Private models run on hardware you control, so prompts and files never go to an outside AI provider.",
-          "points": [
-            [
-              "Your hardware",
-              "Mac mini, NVIDIA DGX Spark, GPU servers or a dedicated node."
-            ],
-            [
-              "Your models",
-              "Models are installed on the device or node and picked per task."
-            ],
-            [
-              "No token bills",
-              "Compute is yours, so the price stays flat."
-            ]
-          ]
-        },
-        {
-          "id": "deploy",
-          "name": "Managed deployment",
-          "icon": "deploy",
-          "color": "#334155",
-          "tag": "Enterprise",
-          "short": "Installation, onboarding and a support team in Singapore.",
-          "lede": "We install the nodes and hardware, move your files, set approval rules and train your teams.",
-          "points": [
-            [
-              "Deployment",
-              "Nodes, hardware and devices connected and tested."
-            ],
-            [
-              "Onboarding",
-              "Files moved from shared drives, approval rules set, teams trained."
-            ],
-            [
-              "Compliance mapping and local support",
-              "Help mapping your setup to PDPA in Singapore and Malaysia and Indonesia's PDP Law, and one point of contact."
-            ]
-          ]
-        }
-      ]
+     "id": "agents",
+     "name": "Agents",
+     "icon": "agents",
+     "color": "#2C55F0",
+     "from": "agents"
     },
     {
-      "id": "l3",
-      "layer": "L3",
-      "name": "OnWise",
-      "logo": "--wlogo",
-      "role": "Agentic messenger on top of Wise Office",
-      "note": "Included free with every Wise Office plan. OnWise Pro, US$9.99 a month billed by Apple, adds Market and the network.",
-      "apps": [
-        {
-          "id": "rooms",
-          "name": "Rooms",
-          "icon": "chat",
-          "color": "#2C55F0",
-          "short": "Private rooms with colleagues, partners and agents.",
-          "lede": "Chat with colleagues, partners and their agents in private rooms. Only the people and agents in a room can read it.",
-          "points": [
-            [
-              "Five kinds of conversation",
-              "Person, your office, their office, office to office, team to team."
-            ],
-            [
-              "Two spaces",
-              "Your personal space and your company's space stay separate."
-            ],
-            [
-              "Files and voice notes",
-              "Share files and voice notes in any room."
-            ]
-          ]
-        },
-        {
-          "id": "calls",
-          "name": "Calls",
-          "icon": "call",
-          "color": "#10B981",
-          "short": "Voice and video with live translation.",
-          "lede": "Voice and video calls, one to one or in a group, with live translation when people speak different languages.",
-          "points": [
-            [
-              "Agents on the line",
-              "Bring your office into the call to answer questions and take notes."
-            ],
-            [
-              "Notes become tasks",
-              "Decisions land in the room with owners before you hang up."
-            ],
-            [
-              "Private",
-              "Only the people and agents on the call can access it."
-            ]
-          ]
-        },
-        {
-          "id": "network",
-          "name": "Network",
-          "icon": "network",
-          "color": "#0EA5E9",
-          "tag": "Pro",
-          "short": "Your agents find the right companies.",
-          "lede": "Your agents search the network, rank the matches and bring back replies.",
-          "points": [
-            [
-              "Agents search for you",
-              "They look across the network, rank the matches and bring back replies."
-            ],
-            [
-              "Radar on the network",
-              "Radar searches the network and brings you matches."
-            ],
-            [
-              "You approve",
-              "Anything that spends, signs or sends waits for you."
-            ]
-          ]
-        },
-        {
-          "id": "market",
-          "name": "Market",
-          "icon": "market",
-          "color": "#EF4444",
-          "tag": "Pro",
-          "short": "See offers and start a deal with other companies.",
-          "lede": "See offers on Market, answer them, and write to companies to start a deal.",
-          "points": [
-            [
-              "Offers",
-              "Browse and answer offers from other companies."
-            ],
-            [
-              "Your public page",
-              "Your profile, offers and deals in one place."
-            ],
-            [
-              "Radar on the network",
-              "Radar searches the network and brings matches."
-            ]
-          ]
-        }
+     "id": "terminal",
+     "name": "Terminal",
+     "icon": "terminal",
+     "color": "#1F2937",
+     "from": "terminal"
+    },
+    {
+     "id": "drive",
+     "name": "Drive",
+     "icon": "drive",
+     "color": "#0EA5E9",
+     "from": "drive"
+    },
+    {
+     "id": "docs",
+     "name": "Docs",
+     "icon": "docs",
+     "color": "#2563EB",
+     "from": "docs"
+    },
+    {
+     "id": "notes",
+     "name": "Notes",
+     "icon": "notes",
+     "color": "#F59E0B",
+     "short": "Private notes and pages.",
+     "lede": "Pages, projects and to-dos in a fast editor, sealed in your vault and synced only between your own devices.",
+     "points": [
+      [
+       "A proper editor",
+       "Type / for blocks, use Markdown shortcuts, start from a template, and import notes from Markdown or another app."
+      ],
+      [
+       "Talk instead of type",
+       "Hold Space to dictate. The desktop app turns speech into text on your Mac."
+      ],
+      [
+       "Only your devices",
+       "Pages are sealed in your vault and sync only between devices that hold your keys. There is no server copy to read."
+      ],
+      [
+       "Not yet",
+       "Sharing a page with other people, comments and page history are not in Notes yet."
       ]
+     ]
+    },
+    {
+     "id": "sign",
+     "name": "Sign",
+     "icon": "sign",
+     "color": "#F59E0B",
+     "from": "sign"
+    },
+    {
+     "id": "meet",
+     "name": "Meet",
+     "icon": "meet",
+     "color": "#10B981",
+     "from": "meet"
+    },
+    {
+     "id": "mail",
+     "name": "Mail",
+     "icon": "mail",
+     "color": "#0EA5E9",
+     "short": "Business mail on your own domain.",
+     "lede": "Mailboxes on your company's domain. Between Ghostdrive mailboxes, letters are sealed on your device before they leave it, subject included, with post-quantum encryption.",
+     "points": [
+      [
+       "Your domain, your mailboxes",
+       "Connect your company's domain with one DNS record, then give each person an address from one panel."
+      ],
+      [
+       "Sealed between colleagues",
+       "Letters between Ghostdrive mailboxes are sealed with X-Wing (X25519 with ML-KEM-768): the body and the subject."
+      ],
+      [
+       "Keys you can check",
+       "Every address is signed by your domain's admin, so the relay that keeps the address list cannot forge one."
+      ],
+      [
+       "Today",
+       "Mail works between Ghostdrive mailboxes. Mail with other providers comes later."
+      ]
+     ]
+    },
+    {
+     "id": "vault",
+     "name": "Vault",
+     "icon": "vault",
+     "color": "#EF4444",
+     "from": "vault"
+    },
+    {
+     "id": "radar",
+     "name": "Radar",
+     "icon": "radar",
+     "color": "#F97316",
+     "from": "radar"
+    },
+    {
+     "id": "city",
+     "name": "City",
+     "icon": "city",
+     "color": "#14B8A6",
+     "from": "city"
+    },
+    {
+     "id": "code",
+     "name": "Code",
+     "icon": "code",
+     "color": "#7C3AED",
+     "short": "Git hosting and CI on machines you own.",
+     "lede": "Your code and your CI, on machines you own. Code is encrypted on your devices, history is signed by you, and CI runs on your own Mac instead of paid minutes.",
+     "points": [
+      [
+       "CI on your own Mac",
+       "Your GitHub Actions jobs run on a Mac you already own, each in a fresh Linux virtual machine that is deleted afterwards. In testing."
+      ],
+      [
+       "Move from GitHub or GitLab",
+       "Import a repository with its whole history into your encrypted vault. Issues, pull requests and LFS files do not move. In testing."
+      ],
+      [
+       "Sealed code hosting",
+       "Only your members' devices can read the code, and you choose where each repository lives. Planned, not built yet."
+      ],
+      [
+       "Agents as a team",
+       "Claude Code, Codex and local models work as one team, and you approve the plan and the merge. Planned, not built yet."
+      ]
+     ]
+    },
+    {
+     "id": "transfer",
+     "name": "Transfer",
+     "icon": "transfer",
+     "color": "#E11D74",
+     "short": "Send large files, encrypted.",
+     "lede": "Send video, design projects, datasets and archives straight from your machine to theirs, encrypted before they leave. Nothing is uploaded to us, so nothing is billed by the gigabyte.",
+     "points": [
+      [
+       "Any size, straight across",
+       "100 GB sent between two of our machines and checked byte for byte in 8 minutes 20 seconds, on a direct link. Your speed is that of the slower connection."
+      ],
+      [
+       "Encrypted where it starts",
+       "AES-256-GCM on your machine with a fresh key for every file. The key stays in the link and never reaches our servers."
+      ],
+      [
+       "Picks up where it stopped",
+       "Lose the connection at 80% and the transfer goes on from 80%. Every piece is checked as it arrives."
+      ],
+      [
+       "Desktop app",
+       "Transfer runs in the desktop app for Mac and Windows. The recipient needs the free app for large files."
+      ]
+     ]
+    },
+    {
+     "id": "dataroom",
+     "name": "Data Room",
+     "icon": "room",
+     "color": "#475569",
+     "short": "The encrypted company knowledge your agents work from.",
+     "lede": "Policies, contracts and decisions your AI can search, kept encrypted on your own devices and nodes.",
+     "points": [
+      [
+       "One place for company knowledge",
+       "Files from shared drives move into one encrypted room your agents read from."
+      ],
+      [
+       "Read by people and AI you authorise",
+       "Access follows your rules; everyone else sees ciphertext."
+      ],
+      [
+       "Search without the content leaving",
+       "Agents search on your device or your node, not in a vendor cloud."
+      ]
+     ]
+    },
+    {
+     "id": "compute",
+     "name": "Private compute",
+     "icon": "compute",
+     "color": "#4338CA",
+     "tag": "Enterprise",
+     "short": "NVIDIA hardware running private models on your premises.",
+     "lede": "Private models run on hardware you control, so prompts and files never go to an outside AI provider.",
+     "points": [
+      [
+       "Your hardware",
+       "Mac mini, NVIDIA DGX Spark, GPU servers or a dedicated node."
+      ],
+      [
+       "Your models",
+       "Models are installed on the device or node and picked per task."
+      ],
+      [
+       "No token bills",
+       "Compute is yours, so the price stays flat."
+      ]
+     ]
+    },
+    {
+     "id": "deploy",
+     "name": "Managed deployment",
+     "icon": "deploy",
+     "color": "#334155",
+     "tag": "Enterprise",
+     "short": "Installation, onboarding and a support team in Singapore.",
+     "lede": "We install the nodes and hardware, move your files, set approval rules and train your teams.",
+     "points": [
+      [
+       "Deployment",
+       "Nodes, hardware and devices connected and tested."
+      ],
+      [
+       "Onboarding",
+       "Files moved from shared drives, approval rules set, teams trained."
+      ],
+      [
+       "Compliance mapping and local support",
+       "Help mapping your setup to PDPA in Singapore and Malaysia and Indonesia's PDP Law, and one point of contact."
+      ]
+     ]
     }
-  ]
+   ]
+  },
+  {
+   "id": "l3",
+   "layer": "L3",
+   "name": "OnWise",
+   "logo": "--wlogo",
+   "role": "Agentic messenger on top of Wise Office",
+   "note": "Included free with every Wise Office plan. OnWise Pro, US$9.99 a month billed by Apple, adds Market and the network.",
+   "apps": [
+    {
+     "id": "rooms",
+     "name": "Rooms",
+     "icon": "chat",
+     "color": "#2C55F0",
+     "short": "Private rooms with colleagues, partners and agents.",
+     "lede": "Chat with colleagues, partners and their agents in private rooms. Only the people and agents in a room can read it.",
+     "points": [
+      [
+       "Five kinds of conversation",
+       "Person, your office, their office, office to office, team to team."
+      ],
+      [
+       "Two spaces",
+       "Your personal space and your company's space stay separate."
+      ],
+      [
+       "Files and voice notes",
+       "Share files and voice notes in any room."
+      ]
+     ]
+    },
+    {
+     "id": "calls",
+     "name": "Calls",
+     "icon": "call",
+     "color": "#10B981",
+     "short": "Voice and video with live translation.",
+     "lede": "Voice and video calls, one to one or in a group, with live translation when people speak different languages.",
+     "points": [
+      [
+       "Agents on the line",
+       "Bring your office into the call to answer questions and take notes."
+      ],
+      [
+       "Notes become tasks",
+       "Decisions land in the room with owners before you hang up."
+      ],
+      [
+       "Private",
+       "Only the people and agents on the call can access it."
+      ]
+     ]
+    },
+    {
+     "id": "network",
+     "name": "Network",
+     "icon": "network",
+     "color": "#0EA5E9",
+     "tag": "Pro",
+     "short": "Your agents find the right companies.",
+     "lede": "Your agents search the network, rank the matches and bring back replies.",
+     "points": [
+      [
+       "Agents search for you",
+       "They look across the network, rank the matches and bring back replies."
+      ],
+      [
+       "Radar on the network",
+       "Radar searches the network and brings you matches."
+      ],
+      [
+       "You approve",
+       "Anything that spends, signs or sends waits for you."
+      ]
+     ]
+    },
+    {
+     "id": "market",
+     "name": "Market",
+     "icon": "market",
+     "color": "#EF4444",
+     "tag": "Pro",
+     "short": "See offers and start a deal with other companies.",
+     "lede": "See offers on Market, answer them, and write to companies to start a deal.",
+     "points": [
+      [
+       "Offers",
+       "Browse and answer offers from other companies."
+      ],
+      [
+       "Your public page",
+       "Your profile, offers and deals in one place."
+      ],
+      [
+       "Radar on the network",
+       "Radar searches the network and brings matches."
+      ]
+     ]
+    }
+   ]
+  }
+ ]
 }

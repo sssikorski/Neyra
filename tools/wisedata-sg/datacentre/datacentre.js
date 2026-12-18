@@ -129,7 +129,7 @@ if(map){
   for(let y=st/2;y<430;y+=st)for(let x=st/2;x<600;x+=st){const hit=polys.find(o=>inside(x,y,o.p));if(hit)dots+=`<circle class="land ${hit.k==='jb'?'jb':''}" cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="1.7"/>`}
   s+=`<g>${dots}</g>`;
   const T=(lo,la,t,a)=>`<text class="maplbl" x="${X(lo)}" y="${Y(la)}" ${a?`text-anchor="${a}"`:''}>${t}</text>`;
-  s+=T(103.05,1.98,'JOHOR · MALAYSIA')+T(102.86,.98,'SUMATRA')+T(104.62,.84,'RIAU ISLANDS · INDONESIA','end')+T(102.86,2.05,'↑ KUALA LUMPUR');
+  s+=T(103.05,1.98,'JOHOR, MALAYSIA')+T(102.86,.98,'SUMATRA')+T(104.62,.84,'RIAU ISLANDS, INDONESIA','end')+T(102.86,2.05,'↑ KUALA LUMPUR');
   const M={sg:[103.83,1.35,'Singapore','HQ'],jb:[103.72,1.66,'Johor','SCALE'],bt:[104.03,1.1,'Batam','EXPANSION']};
   const pt=k=>[X(M[k][0]),Y(M[k][1])];
   const curve=(a,b,bend)=>{const[x1,y1]=pt(a),[x2,y2]=pt(b),mx=(x1+x2)/2+bend,my=(y1+y2)/2;return`M${x1},${y1} Q${mx},${my} ${x2},${y2}`};

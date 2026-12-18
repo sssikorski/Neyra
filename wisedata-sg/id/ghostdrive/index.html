@@ -151,10 +151,10 @@
     <h2>Disegel sebelum keluar.<br>Disimpan di node Anda.</h2>
     <p class="lede">Cara Ghostdrive melindungi sebuah file, langkah demi langkah.</p>
     <ol class="gsteps">
-      <li class="dc-rv"><div class="gs-top"><span class="gs-n">01</span></div><b>Disegel di perangkat</b><p>File dienkripsi di laptop atau ponsel sebelum berpindah. Kunci berasal dari passkey atau 24 kata pemulihan dan tetap bersama Anda.</p><code>AES-256-GCM · HKDF-SHA256</code></li>
-      <li class="dc-rv"><div class="gs-top"><span class="gs-n">02</span></div><b>Dipecah menjadi blok</b><p>Setiap file menjadi blok-blok kecil, masing-masing diperiksa terhadap sidik jarinya saat dibaca. Ubah satu halaman, dan hanya blok yang berubah yang disinkronkan.</p><code>Blok ≤256 KiB · SHA2-256</code></li>
-      <li class="dc-rv"><div class="gs-top"><span class="gs-n">03</span></div><b>Disimpan oleh node Anda</b><p>Blok berada di perangkat Anda dan di node perusahaan di kantor atau pusat data Anda. Isi file disimpan di perangkat dan node perusahaan Anda, bukan di cloud yang dikelola vendor.</p><code>Node perusahaan · node cadangan</code></li>
-      <li class="dc-rv"><div class="gs-top"><span class="gs-n">04</span></div><b>Dibaca oleh AI Anda</b><p>Model berjalan di perangkat atau di node Anda. Wise Office bekerja dari Data Room Anda, dan bertanya sebelum membelanjakan, menandatangani, atau mengirim.</p><code>Model di perangkat · node Anda</code></li>
+      <li class="dc-rv"><div class="gs-top"><span class="gs-n">01</span></div><b>Disegel di perangkat</b><p>File dienkripsi di laptop atau ponsel sebelum berpindah. Kunci berasal dari passkey atau 24 kata pemulihan dan tetap bersama Anda.</p><code>AES-256-GCM, HKDF-SHA256</code></li>
+      <li class="dc-rv"><div class="gs-top"><span class="gs-n">02</span></div><b>Dipecah menjadi blok</b><p>Setiap file menjadi blok-blok kecil, masing-masing diperiksa terhadap sidik jarinya saat dibaca. Ubah satu halaman, dan hanya blok yang berubah yang disinkronkan.</p><code>Blok ≤256 KiB, SHA2-256</code></li>
+      <li class="dc-rv"><div class="gs-top"><span class="gs-n">03</span></div><b>Disimpan oleh node Anda</b><p>Blok berada di perangkat Anda dan di node perusahaan di kantor atau pusat data Anda. Isi file disimpan di perangkat dan node perusahaan Anda, bukan di cloud yang dikelola vendor.</p><code>Node perusahaan, node cadangan</code></li>
+      <li class="dc-rv"><div class="gs-top"><span class="gs-n">04</span></div><b>Dibaca oleh AI Anda</b><p>Model berjalan di perangkat atau di node Anda. Wise Office bekerja dari Data Room Anda, dan bertanya sebelum membelanjakan, menandatangani, atau mengirim.</p><code>Model di perangkat, node Anda</code></li>
     </ol>
     <div class="gstat">
       <div><span>Vault, passkey dan kata pemulihan, catatan, pencarian memori, Wise Office, sinkronisasi perangkat, pesan, node perusahaan</span></div>
@@ -592,7 +592,7 @@ if(stage){
       setCards({yo:['Sedang dikerjakan','on'],mo:['Memeriksa kalender Daniel','on']});
       await add(chat,{n:"Kantor Anda",ag:1,x:"Siap. Saya tanyakan ke kantor mitra sekarang."},g);if(g!==gen)return;
       await add(chat,{n:"Kantor Anda",ag:1,x:'Kamis 15:00 cocok untuk keduanya. Sudah dipesan.'},g);if(g!==gen)return;
-      chat.appendChild(wm({ok:'Panggilan dipindah · Kamis 15:00'}));fitBox(chat);setCards({yo:['Selesai','on'],mi:['Diberi tahu','on']})}},
+      chat.appendChild(wm({ok:'Panggilan dipindah: Kamis 15:00'}));fitBox(chat);setCards({yo:['Selesai','on'],mi:['Diberi tahu','on']})}},
     {dur:9000,run:async g=>{cap.textContent=' ';route.innerHTML='';who.textContent='Anda';setCards({yo:['Sedang bicara dengan Anda','spk']});vw.start();
       let sec=0;tm.textContent='00:00';const ti=setInterval(()=>{if(g!==gen){clearInterval(ti);return}sec++;tm.textContent='00:'+String(sec).padStart(2,'0')},1000);
       talk(true,.25);await typeTo(cap,'Kirim presentasi final ke Daniel sebelum Kamis, dengan harga baru.',g,G,105);if(g!==gen)return;talk(false,.12);await sleep(500);if(g!==gen)return;
@@ -613,7 +613,7 @@ if(stage){
       await add(oo,{n:"Kantor mitra",ag:1,o:1,i:'N',x:'Daniel tanda tangan setelah tinjauan hukum. Kamis?'},g);if(g!==gen)return;
       setCards({yo:['Berbicara dengan mitra','spk'],mo:['Berbicara dengan kantor Anda','spk'],tm:['Satu agen mengirim versi revisi','on']});
       await add(oo,{n:"Kantor Anda",ag:1,x:'Kamis bisa. Saya kirim versi revisinya sekarang.'},g);if(g!==gen)return;
-      oo.appendChild(wm({ok:'Disepakati · Anna dan Daniel diberi tahu'}));fitBox(oo);setCards({mi:['Diberi tahu','on'],yo:['Selesai','on'],mo:['Selesai','on']})}}
+      oo.appendChild(wm({ok:'Disepakati, Anna dan Daniel diberi tahu'}));fitBox(oo);setCards({mi:['Diberi tahu','on'],yo:['Selesai','on'],mo:['Selesai','on']})}}
   ];
   async function loop(){const g=++gen;let i=0;
     while(g===gen){const sc=S[i];show(i,sc.dur);const t0=performance.now();await sc.run(g);if(g!==gen)break;const rest=sc.dur-(performance.now()-t0);if(rest>0)await sleep(rest);if(g!==gen)break;vw.stop();talk(false);i=(i+1)%S.length}}
@@ -635,11 +635,11 @@ if(G2){
   function pulse(a,b){const A=centre(a),B=centre(b),c=document.createElementNS(NS,'circle');c.setAttribute('r','4.5');c.setAttribute('class','pl');sv.appendChild(c);const t0=performance.now();
     (function f(t){const k=Math.min(1,(t-t0)/750),e=k<.5?2*k*k:1-Math.pow(-2*k+2,2)/2;c.setAttribute('cx',A[0]+(B[0]-A[0])*e);c.setAttribute('cy',A[1]+(B[1]-A[1])*e);if(k<1)requestAnimationFrame(f);else c.remove()})(t0)}
   const T=[
-    {t:'Anda · Mitra',m:'Panggilan video',k:'video',e:[['you','mi']],L:[['mi','Mitra','Siap untuk Selasa?'],['al','Anda','Ya. Proposal v4 sudah ada di ruang.'],['mi','Mitra','Sempurna. Saya ajak Maya dari bagian hukum.']]},
-    {t:"Anda · Kantor Anda",m:'Panggilan suara',k:'voice',e:[['you','yo'],['yo','yc'],['yo','yl'],['yo','yf']],L:[[0,'Anda','Siapkan ringkasan satu halaman tentang perusahaan mitra untuk besok.'],[1,"Kantor Anda",'Siap. Tiga agen Anda sedang mengerjakannya. Selesai sekitar sepuluh menit.'],[0,'Anda','Tambahkan dua pertanyaan yang sebaiknya saya ajukan.'],[1,"Kantor Anda",'Selesai. Akan saya posting di ruang.']]},
-    {t:"Anda · Kantor mitra",m:'Chat',k:'chat',e:[['you','mo']],L:[{n:'Anda',i:'Y',me:1,t:'14:05',x:'Bisakah Daniel menyetujui syarat yang direvisi hari ini?'},{n:"Kantor mitra",ag:1,o:1,i:'N',t:'14:05',x:'Daniel rapat sampai 17:00. Saya bisa pesan 17:30 selama sepuluh menit.'},{n:'Anda',i:'Y',me:1,t:'14:06',x:'Pesan.'},{n:"Kantor mitra",ag:1,o:1,i:'N',t:'14:06',x:'Sudah dipesan. Undangan dikirim ke Anda berdua.'}]},
-    {t:"Kantor Anda · Kantor mitra",m:'Agen sedang berbicara',k:'chat',e:[['yo','mo']],L:[{n:"Kantor Anda",ag:1,i:'A',t:'02:14',x:'Kami meminta panggilan 45 menit minggu depan untuk membahas proposal.'},{n:"Kantor mitra",ag:1,o:1,i:'N',t:'02:14',x:'Selasa 15:00 atau Rabu 10:00 bisa dari pihak kami.'},{n:"Kantor Anda",ag:1,i:'A',t:'02:15',x:'Selasa 15:00 dikonfirmasi. Agenda terlampir.'},{act:'Panggilan dipesan · Anna dan Daniel diberi tahu',btn:'Selesai',done:1}]},
-    {t:"Agen Anda · Agen mitra",m:'Agen sedang berbicara',k:'chat',e:[['yf','mf']],L:[{n:"Agen Anda",ag:1,i:'F',t:'11:20',x:'Harga revisi terlampir. Dibagikan sesuai ketentuan NDA yang disetujui Anna.'},{n:"Agen mitra",ag:1,o:1,i:'F',t:'11:21',x:'Diterima. Batas pengadaan kami US$250 ribu. Di atas itu perlu Daniel.'},{n:"Agen Anda",ag:1,i:'F',t:'11:22',x:'Mengerti. Saya bagi menjadi dua tahap di bawah batas.'},{act:'Penawaran revisi siap · menunggu Anna',btn:'Tinjau'}]}
+    {t:'Anda ↔ Mitra',m:'Panggilan video',k:'video',e:[['you','mi']],L:[['mi','Mitra','Siap untuk Selasa?'],['al','Anda','Ya. Proposal v4 sudah ada di ruang.'],['mi','Mitra','Sempurna. Saya ajak Maya dari bagian hukum.']]},
+    {t:"Anda ↔ Kantor Anda",m:'Panggilan suara',k:'voice',e:[['you','yo'],['yo','yc'],['yo','yl'],['yo','yf']],L:[[0,'Anda','Siapkan ringkasan satu halaman tentang perusahaan mitra untuk besok.'],[1,"Kantor Anda",'Siap. Tiga agen Anda sedang mengerjakannya. Selesai sekitar sepuluh menit.'],[0,'Anda','Tambahkan dua pertanyaan yang sebaiknya saya ajukan.'],[1,"Kantor Anda",'Selesai. Akan saya posting di ruang.']]},
+    {t:"Anda ↔ Kantor mitra",m:'Chat',k:'chat',e:[['you','mo']],L:[{n:'Anda',i:'Y',me:1,t:'14:05',x:'Bisakah Daniel menyetujui syarat yang direvisi hari ini?'},{n:"Kantor mitra",ag:1,o:1,i:'N',t:'14:05',x:'Daniel rapat sampai 17:00. Saya bisa pesan 17:30 selama sepuluh menit.'},{n:'Anda',i:'Y',me:1,t:'14:06',x:'Pesan.'},{n:"Kantor mitra",ag:1,o:1,i:'N',t:'14:06',x:'Sudah dipesan. Undangan dikirim ke Anda berdua.'}]},
+    {t:"Kantor Anda ↔ Kantor mitra",m:'Agen sedang berbicara',k:'chat',e:[['yo','mo']],L:[{n:"Kantor Anda",ag:1,i:'A',t:'02:14',x:'Kami meminta panggilan 45 menit minggu depan untuk membahas proposal.'},{n:"Kantor mitra",ag:1,o:1,i:'N',t:'02:14',x:'Selasa 15:00 atau Rabu 10:00 bisa dari pihak kami.'},{n:"Kantor Anda",ag:1,i:'A',t:'02:15',x:'Selasa 15:00 dikonfirmasi. Agenda terlampir.'},{act:'Panggilan dipesan, Anna dan Daniel diberi tahu',btn:'Selesai',done:1}]},
+    {t:"Agen Anda ↔ Agen mitra",m:'Agen sedang berbicara',k:'chat',e:[['yf','mf']],L:[{n:"Agen Anda",ag:1,i:'F',t:'11:20',x:'Harga revisi terlampir. Dibagikan sesuai ketentuan NDA yang disetujui Anna.'},{n:"Agen mitra",ag:1,o:1,i:'F',t:'11:21',x:'Diterima. Batas pengadaan kami US$250 ribu. Di atas itu perlu Daniel.'},{n:"Agen Anda",ag:1,i:'F',t:'11:22',x:'Mengerti. Saya bagi menjadi dua tahap di bawah batas.'},{act:'Penawaran revisi siap, menunggu Anna',btn:'Tinjau'}]}
   ];
   let cur=0,gen=0,auto=true,vis=false,pt,wv2=null;
   function light(tp){G2.querySelectorAll('.wn.hot').forEach(n=>n.classList.remove('hot'));sv.querySelectorAll('line.on').forEach(l=>l.classList.remove('on'));
@@ -674,7 +674,7 @@ if(CW){
            ['al','Anda','Kantor, apakah 4% masih menjaga margin kita?',null],
            ['yo',"Kantor Anda",'Ya. Margin tetap 31%. Pada 5% turun menjadi 29%.',['Jawaban','Margin 31% dengan batas 4%']],
            ['sa','Mitra 2','Kami perlu versi revisi paling lambat Kamis.',null],
-           ['yo',"Kantor Anda",'Dicatat. Saya kirim ke Anda hari Rabu.',['Tugas','Versi revisi untuk Maya · Rabu · kantor Anda']]];
+           ['yo',"Kantor Anda",'Dicatat. Saya kirim ke Anda hari Rabu.',['Tugas','Versi revisi untuk Maya, Rabu, kantor Anda']]];
   let gen=0,vis=false,sec=18*60+22,ti;
   async function run(){const g=++gen;notes.innerHTML='';
     clearInterval(ti);ti=setInterval(()=>{sec++;tmEl.textContent=Math.floor(sec/60)+':'+String(sec%60).padStart(2,'0')},1000);

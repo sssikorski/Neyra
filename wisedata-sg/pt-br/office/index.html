@@ -795,7 +795,7 @@ if(stage){
       setCards({yo:['Trabalhando nisso','on'],mo:['Verificando a agenda do Daniel','on']});
       await add(chat,{n:"Seu escritório",ag:1,x:"Pode deixar. Já estou falando com o escritório do parceiro."},g);if(g!==gen)return;
       await add(chat,{n:"Seu escritório",ag:1,x:'Quinta às 15:00 funciona para os dois. Agendado.'},g);if(g!==gen)return;
-      chat.appendChild(wm({ok:'Reunião remarcada · quinta 15:00'}));fitBox(chat);setCards({yo:['Feito','on'],mi:['Avisado','on']})}},
+      chat.appendChild(wm({ok:'Reunião remarcada: quinta 15:00'}));fitBox(chat);setCards({yo:['Feito','on'],mi:['Avisado','on']})}},
     {dur:9000,run:async g=>{cap.textContent=' ';route.innerHTML='';who.textContent='Você';setCards({yo:['Em chamada com você','spk']});vw.start();
       let sec=0;tm.textContent='00:00';const ti=setInterval(()=>{if(g!==gen){clearInterval(ti);return}sec++;tm.textContent='00:'+String(sec).padStart(2,'0')},1000);
       talk(true,.25);await typeTo(cap,'Mande ao Daniel a apresentação final antes de quinta, com os novos preços.',g,G,105);if(g!==gen)return;talk(false,.12);await sleep(500);if(g!==gen)return;
@@ -816,7 +816,7 @@ if(stage){
       await add(oo,{n:"Parceiro",ag:1,o:1,i:'N',x:'O Daniel assina depois de uma revisão jurídica. Quinta?'},g);if(g!==gen)return;
       setCards({yo:['Falando com o parceiro','spk'],mo:['Falando com o seu escritório','spk'],tm:['Um agente envia a versão com alterações','on']});
       await add(oo,{n:"Seu escritório",ag:1,x:'Quinta funciona. Enviando a versão com alterações agora.'},g);if(g!==gen)return;
-      oo.appendChild(wm({ok:'Combinado · Anna e Daniel avisados'}));fitBox(oo);setCards({mi:['Avisado','on'],yo:['Feito','on'],mo:['Feito','on']})}}
+      oo.appendChild(wm({ok:'Combinado, Anna e Daniel avisados'}));fitBox(oo);setCards({mi:['Avisado','on'],yo:['Feito','on'],mo:['Feito','on']})}}
   ];
   async function loop(){const g=++gen;let i=0;
     while(g===gen){const sc=S[i];show(i,sc.dur);const t0=performance.now();await sc.run(g);if(g!==gen)break;const rest=sc.dur-(performance.now()-t0);if(rest>0)await sleep(rest);if(g!==gen)break;vw.stop();talk(false);i=(i+1)%S.length}}
@@ -838,11 +838,11 @@ if(G2){
   function pulse(a,b){const A=centre(a),B=centre(b),c=document.createElementNS(NS,'circle');c.setAttribute('r','4.5');c.setAttribute('class','pl');sv.appendChild(c);const t0=performance.now();
     (function f(t){const k=Math.min(1,(t-t0)/750),e=k<.5?2*k*k:1-Math.pow(-2*k+2,2)/2;c.setAttribute('cx',A[0]+(B[0]-A[0])*e);c.setAttribute('cy',A[1]+(B[1]-A[1])*e);if(k<1)requestAnimationFrame(f);else c.remove()})(t0)}
   const T=[
-    {t:'Você · Parceiro',m:'Chamada de vídeo',k:'video',e:[['you','mi']],L:[['mi','Parceiro','Tudo pronto para terça?'],['al','Você','Sim. A proposta v4 está na sala.'],['mi','Parceiro','Perfeito. Vou levar a Maya, do jurídico.']]},
-    {t:"Você · Seu escritório",m:'Chamada de voz',k:'voice',e:[['you','yo'],['yo','yc'],['yo','yl'],['yo','yf']],L:[[0,'Você','Prepare para amanhã um resumo de uma página sobre a empresa parceira.'],[1,"Seu escritório",'Pode deixar. Três dos seus agentes estão nisso. Pronto em uns dez minutos.'],[0,'Você','Inclua duas perguntas que eu deveria fazer.'],[1,"Seu escritório",'Feito. Vou publicar na sala.']]},
-    {t:"Você · Escritório do parceiro",m:'Chat',k:'chat',e:[['you','mo']],L:[{n:'Você',i:'Y',me:1,t:'14:05',x:'O Daniel consegue aprovar os termos revisados hoje?'},{n:"Parceiro",ag:1,o:1,i:'N',t:'14:05',x:'O Daniel está em reuniões até as 17:00. Posso reservar 17:30 por dez minutos.'},{n:'Você',i:'Y',me:1,t:'14:06',x:'Pode reservar.'},{n:"Parceiro",ag:1,o:1,i:'N',t:'14:06',x:'Reservado. Convites enviados para vocês dois.'}]},
-    {t:"Seu escritório · Escritório do parceiro",m:'Agentes conversando',k:'chat',e:[['yo','mo']],L:[{n:"Seu escritório",ag:1,i:'A',t:'02:14',x:'Solicitamos uma reunião de 45 minutos na semana que vem para repassar a proposta.'},{n:"Parceiro",ag:1,o:1,i:'N',t:'02:14',x:'Terça 15:00 ou quarta 10:00 funcionam para nós.'},{n:"Seu escritório",ag:1,i:'A',t:'02:15',x:'Terça 15:00 confirmada. Pauta anexa.'},{act:'Reunião agendada · Anna e Daniel avisados',btn:'Feito',done:1}]},
-    {t:"Seu agente · Agente do parceiro",m:'Agentes conversando',k:'chat',e:[['yf','mf']],L:[{n:"Seu agente",ag:1,i:'F',t:'11:20',x:'Preços revisados em anexo. Compartilhados nos termos do NDA aprovado pela Anna.'},{n:"Agente do parceiro",ag:1,o:1,i:'F',t:'11:21',x:'Recebido. Nosso limite de compras é de US$ 250 mil. Acima disso, precisa do Daniel.'},{n:"Seu agente",ag:1,i:'F',t:'11:22',x:'Entendido. Vou dividir em duas fases abaixo do limite.'},{act:'Orçamento revisado pronto · aguardando a Anna',btn:'Revisar'}]}
+    {t:'Você ↔ Parceiro',m:'Chamada de vídeo',k:'video',e:[['you','mi']],L:[['mi','Parceiro','Tudo pronto para terça?'],['al','Você','Sim. A proposta v4 está na sala.'],['mi','Parceiro','Perfeito. Vou levar a Maya, do jurídico.']]},
+    {t:"Você ↔ Seu escritório",m:'Chamada de voz',k:'voice',e:[['you','yo'],['yo','yc'],['yo','yl'],['yo','yf']],L:[[0,'Você','Prepare para amanhã um resumo de uma página sobre a empresa parceira.'],[1,"Seu escritório",'Pode deixar. Três dos seus agentes estão nisso. Pronto em uns dez minutos.'],[0,'Você','Inclua duas perguntas que eu deveria fazer.'],[1,"Seu escritório",'Feito. Vou publicar na sala.']]},
+    {t:"Você ↔ Escritório do parceiro",m:'Chat',k:'chat',e:[['you','mo']],L:[{n:'Você',i:'Y',me:1,t:'14:05',x:'O Daniel consegue aprovar os termos revisados hoje?'},{n:"Parceiro",ag:1,o:1,i:'N',t:'14:05',x:'O Daniel está em reuniões até as 17:00. Posso reservar 17:30 por dez minutos.'},{n:'Você',i:'Y',me:1,t:'14:06',x:'Pode reservar.'},{n:"Parceiro",ag:1,o:1,i:'N',t:'14:06',x:'Reservado. Convites enviados para vocês dois.'}]},
+    {t:"Seu escritório ↔ Escritório do parceiro",m:'Agentes conversando',k:'chat',e:[['yo','mo']],L:[{n:"Seu escritório",ag:1,i:'A',t:'02:14',x:'Solicitamos uma reunião de 45 minutos na semana que vem para repassar a proposta.'},{n:"Parceiro",ag:1,o:1,i:'N',t:'02:14',x:'Terça 15:00 ou quarta 10:00 funcionam para nós.'},{n:"Seu escritório",ag:1,i:'A',t:'02:15',x:'Terça 15:00 confirmada. Pauta anexa.'},{act:'Reunião agendada, Anna e Daniel avisados',btn:'Feito',done:1}]},
+    {t:"Seu agente ↔ Agente do parceiro",m:'Agentes conversando',k:'chat',e:[['yf','mf']],L:[{n:"Seu agente",ag:1,i:'F',t:'11:20',x:'Preços revisados em anexo. Compartilhados nos termos do NDA aprovado pela Anna.'},{n:"Agente do parceiro",ag:1,o:1,i:'F',t:'11:21',x:'Recebido. Nosso limite de compras é de US$ 250 mil. Acima disso, precisa do Daniel.'},{n:"Seu agente",ag:1,i:'F',t:'11:22',x:'Entendido. Vou dividir em duas fases abaixo do limite.'},{act:'Orçamento revisado pronto, aguardando a Anna',btn:'Revisar'}]}
   ];
   let cur=0,gen=0,auto=true,vis=false,pt,wv2=null;
   function light(tp){G2.querySelectorAll('.wn.hot').forEach(n=>n.classList.remove('hot'));sv.querySelectorAll('line.on').forEach(l=>l.classList.remove('on'));
@@ -877,7 +877,7 @@ if(CW){
            ['al','Você','Escritório, 4% ainda preserva a nossa margem?',null],
            ['yo',"Seu escritório",'Sim. A margem fica em 31%. Com 5%, cai para 29%.',['Resposta','Margem de 31% com teto de 4%']],
            ['sa','Parceiro 2','Precisamos da versão com alterações até quinta.',null],
-           ['yo',"Seu escritório",'Anotado. Envio para você na quarta.',['Tarefa','Versão com alterações para a Maya · quarta · seu escritório']]];
+           ['yo',"Seu escritório",'Anotado. Envio para você na quarta.',['Tarefa','Versão com alterações para a Maya, quarta, seu escritório']]];
   let gen=0,vis=false,sec=18*60+22,ti;
   async function run(){const g=++gen;notes.innerHTML='';
     clearInterval(ti);ti=setInterval(()=>{sec++;tmEl.textContent=Math.floor(sec/60)+':'+String(sec%60).padStart(2,'0')},1000);

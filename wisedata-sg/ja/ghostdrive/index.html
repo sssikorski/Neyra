@@ -151,10 +151,10 @@
     <h2>離れる前に封印。<br>自社のノードに保管。</h2>
     <p class="lede">Ghostdrive がファイルを守る仕組みを、順を追って。</p>
     <ol class="gsteps">
-      <li class="dc-rv"><div class="gs-top"><span class="gs-n">01</span></div><b>端末上で封印</b><p>ファイルは移動する前に、ノートPCやスマートフォン上で暗号化されます。鍵はパスキーまたは24語のリカバリーワードから生成され、あなたの手元にとどまります。</p><code>AES-256-GCM · HKDF-SHA256</code></li>
-      <li class="dc-rv"><div class="gs-top"><span class="gs-n">02</span></div><b>ブロックに分割</b><p>各ファイルは小さなブロックになり、読み込むたびにフィンガープリントと照合されます。1ページを編集すれば、同期されるのは変更されたブロックだけです。</p><code>ブロック ≤256 KiB · SHA2-256</code></li>
-      <li class="dc-rv"><div class="gs-top"><span class="gs-n">03</span></div><b>自社のノードが保管</b><p>ブロックは、あなたの端末と、オフィスまたはデータセンターにある社内ノードに置かれます。ファイルの内容は、ベンダーが運営するクラウドではなく、あなたの端末と社内ノードに保存されます。</p><code>社内ノード · バックアップノード</code></li>
-      <li class="dc-rv"><div class="gs-top"><span class="gs-n">04</span></div><b>あなたのAIが読む</b><p>モデルは端末上またはあなたのノード上で動きます。Wise Office はデータルームをもとに作業し、支出、署名、送信の前に確認します。</p><code>端末上のモデル · あなたのノード</code></li>
+      <li class="dc-rv"><div class="gs-top"><span class="gs-n">01</span></div><b>端末上で封印</b><p>ファイルは移動する前に、ノートPCやスマートフォン上で暗号化されます。鍵はパスキーまたは24語のリカバリーワードから生成され、あなたの手元にとどまります。</p><code>AES-256-GCM, HKDF-SHA256</code></li>
+      <li class="dc-rv"><div class="gs-top"><span class="gs-n">02</span></div><b>ブロックに分割</b><p>各ファイルは小さなブロックになり、読み込むたびにフィンガープリントと照合されます。1ページを編集すれば、同期されるのは変更されたブロックだけです。</p><code>ブロック ≤256 KiB、SHA2-256</code></li>
+      <li class="dc-rv"><div class="gs-top"><span class="gs-n">03</span></div><b>自社のノードが保管</b><p>ブロックは、あなたの端末と、オフィスまたはデータセンターにある社内ノードに置かれます。ファイルの内容は、ベンダーが運営するクラウドではなく、あなたの端末と社内ノードに保存されます。</p><code>社内ノード、バックアップノード</code></li>
+      <li class="dc-rv"><div class="gs-top"><span class="gs-n">04</span></div><b>あなたのAIが読む</b><p>モデルは端末上またはあなたのノード上で動きます。Wise Office はデータルームをもとに作業し、支出、署名、送信の前に確認します。</p><code>端末上のモデル、あなたのノード</code></li>
     </ol>
     <div class="gstat">
       <div><span>保管庫、パスキーとリカバリーワード、メモ、メモリー検索、Wise Office、端末間同期、メッセージ、社内ノード</span></div>
@@ -592,7 +592,7 @@ if(stage){
       setCards({yo:['対応中','on'],mo:['Daniel の予定を確認中','on']});
       await add(chat,{n:"自社",ag:1,x:"承知しました。パートナーのオフィスに確認します。"},g);if(g!==gen)return;
       await add(chat,{n:"自社",ag:1,x:'木曜15:00で双方OKです。予約しました。'},g);if(g!==gen)return;
-      chat.appendChild(wm({ok:'通話を変更 · 木曜15:00'}));fitBox(chat);setCards({yo:['完了','on'],mi:['通知済み','on']})}},
+      chat.appendChild(wm({ok:'通話を変更: 木曜15:00'}));fitBox(chat);setCards({yo:['完了','on'],mi:['通知済み','on']})}},
     {dur:9000,run:async g=>{cap.textContent=' ';route.innerHTML='';who.textContent='あなた';setCards({yo:['あなたと通話中','spk']});vw.start();
       let sec=0;tm.textContent='00:00';const ti=setInterval(()=>{if(g!==gen){clearInterval(ti);return}sec++;tm.textContent='00:'+String(sec).padStart(2,'0')},1000);
       talk(true,.25);await typeTo(cap,'木曜までに新しい価格を入れた最終版の資料を Daniel に送って。',g,G,105);if(g!==gen)return;talk(false,.12);await sleep(500);if(g!==gen)return;
@@ -613,7 +613,7 @@ if(stage){
       await add(oo,{n:"パートナー",ag:1,o:1,i:'N',x:'Daniel は法務確認の後に署名します。木曜でどうですか？'},g);if(g!==gen)return;
       setCards({yo:['パートナーと協議中','spk'],mo:['あなたのオフィスと協議中','spk'],tm:['エージェントが修正版を送付','on']});
       await add(oo,{n:"自社",ag:1,x:'木曜で大丈夫です。今、修正版を送ります。'},g);if(g!==gen)return;
-      oo.appendChild(wm({ok:'合意 · Anna と Daniel に通知済み'}));fitBox(oo);setCards({mi:['通知済み','on'],yo:['完了','on'],mo:['完了','on']})}}
+      oo.appendChild(wm({ok:'合意、Anna と Daniel に通知済み'}));fitBox(oo);setCards({mi:['通知済み','on'],yo:['完了','on'],mo:['完了','on']})}}
   ];
   async function loop(){const g=++gen;let i=0;
     while(g===gen){const sc=S[i];show(i,sc.dur);const t0=performance.now();await sc.run(g);if(g!==gen)break;const rest=sc.dur-(performance.now()-t0);if(rest>0)await sleep(rest);if(g!==gen)break;vw.stop();talk(false);i=(i+1)%S.length}}
@@ -635,11 +635,11 @@ if(G2){
   function pulse(a,b){const A=centre(a),B=centre(b),c=document.createElementNS(NS,'circle');c.setAttribute('r','4.5');c.setAttribute('class','pl');sv.appendChild(c);const t0=performance.now();
     (function f(t){const k=Math.min(1,(t-t0)/750),e=k<.5?2*k*k:1-Math.pow(-2*k+2,2)/2;c.setAttribute('cx',A[0]+(B[0]-A[0])*e);c.setAttribute('cy',A[1]+(B[1]-A[1])*e);if(k<1)requestAnimationFrame(f);else c.remove()})(t0)}
   const T=[
-    {t:'あなた · パートナー',m:'ビデオ通話',k:'video',e:[['you','mi']],L:[['mi','パートナー','火曜の準備はできていますか？'],['al','あなた','はい。提案書 v4 はルームにあります。'],['mi','パートナー','よかった。法務の Maya も連れていきます。']]},
-    {t:"あなた · あなたのオフィス",m:'音声通話',k:'voice',e:[['you','yo'],['yo','yc'],['yo','yl'],['yo','yf']],L:[[0,'あなた','明日までに、パートナー企業について1ページの概要を用意して。'],[1,"自社",'承知しました。あなたのエージェント3人が対応中です。10分ほどで完成します。'],[0,'あなた','聞いておくべき質問を2つ加えて。'],[1,"自社",'完了しました。ルームに投稿します。']]},
-    {t:"あなた · パートナーのオフィス",m:'チャット',k:'chat',e:[['you','mo']],L:[{n:'あなた',i:'Y',me:1,t:'14:05',x:'Daniel は今日、修正後の条件を承認できますか？'},{n:"パートナー",ag:1,o:1,i:'N',t:'14:05',x:'Daniel は17:00まで会議です。17:30から10分間押さえられます。'},{n:'あなた',i:'Y',me:1,t:'14:06',x:'押さえて。'},{n:"パートナー",ag:1,o:1,i:'N',t:'14:06',x:'予約しました。お二人に招待を送りました。'}]},
-    {t:"あなたのオフィス · パートナーのオフィス",m:'エージェント同士で協議中',k:'chat',e:[['yo','mo']],L:[{n:"自社",ag:1,i:'A',t:'02:14',x:'来週、提案内容を確認する45分の通話をお願いします。'},{n:"パートナー",ag:1,o:1,i:'N',t:'02:14',x:'当方は火曜15:00か水曜10:00が可能です。'},{n:"自社",ag:1,i:'A',t:'02:15',x:'火曜15:00で確定。議題を添付します。'},{act:'通話を予約 · Anna と Daniel に通知済み',btn:'完了',done:1}]},
-    {t:"あなたのエージェント · パートナーのエージェント",m:'エージェント同士で協議中',k:'chat',e:[['yf','mf']],L:[{n:"自社AI",ag:1,i:'F',t:'11:20',x:'改定価格を添付します。Anna が承認したNDAの条件で共有しています。'},{n:"パートナーのエージェント",ag:1,o:1,i:'F',t:'11:21',x:'受け取りました。当社の調達上限は25万米ドルです。それを超える場合は Daniel の承認が必要です。'},{n:"自社AI",ag:1,i:'F',t:'11:22',x:'了解です。上限内に収まるよう2段階に分けます。'},{act:'改定見積もり完成 · Anna の確認待ち',btn:'確認する'}]}
+    {t:'あなた ↔ パートナー',m:'ビデオ通話',k:'video',e:[['you','mi']],L:[['mi','パートナー','火曜の準備はできていますか？'],['al','あなた','はい。提案書 v4 はルームにあります。'],['mi','パートナー','よかった。法務の Maya も連れていきます。']]},
+    {t:"あなた ↔ あなたのオフィス",m:'音声通話',k:'voice',e:[['you','yo'],['yo','yc'],['yo','yl'],['yo','yf']],L:[[0,'あなた','明日までに、パートナー企業について1ページの概要を用意して。'],[1,"自社",'承知しました。あなたのエージェント3人が対応中です。10分ほどで完成します。'],[0,'あなた','聞いておくべき質問を2つ加えて。'],[1,"自社",'完了しました。ルームに投稿します。']]},
+    {t:"あなた ↔ パートナーのオフィス",m:'チャット',k:'chat',e:[['you','mo']],L:[{n:'あなた',i:'Y',me:1,t:'14:05',x:'Daniel は今日、修正後の条件を承認できますか？'},{n:"パートナー",ag:1,o:1,i:'N',t:'14:05',x:'Daniel は17:00まで会議です。17:30から10分間押さえられます。'},{n:'あなた',i:'Y',me:1,t:'14:06',x:'押さえて。'},{n:"パートナー",ag:1,o:1,i:'N',t:'14:06',x:'予約しました。お二人に招待を送りました。'}]},
+    {t:"あなたのオフィス ↔ パートナーのオフィス",m:'エージェント同士で協議中',k:'chat',e:[['yo','mo']],L:[{n:"自社",ag:1,i:'A',t:'02:14',x:'来週、提案内容を確認する45分の通話をお願いします。'},{n:"パートナー",ag:1,o:1,i:'N',t:'02:14',x:'当方は火曜15:00か水曜10:00が可能です。'},{n:"自社",ag:1,i:'A',t:'02:15',x:'火曜15:00で確定。議題を添付します。'},{act:'通話を予約、Anna と Daniel に通知済み',btn:'完了',done:1}]},
+    {t:"あなたのエージェント ↔ パートナーのエージェント",m:'エージェント同士で協議中',k:'chat',e:[['yf','mf']],L:[{n:"自社AI",ag:1,i:'F',t:'11:20',x:'改定価格を添付します。Anna が承認したNDAの条件で共有しています。'},{n:"パートナーのエージェント",ag:1,o:1,i:'F',t:'11:21',x:'受け取りました。当社の調達上限は25万米ドルです。それを超える場合は Daniel の承認が必要です。'},{n:"自社AI",ag:1,i:'F',t:'11:22',x:'了解です。上限内に収まるよう2段階に分けます。'},{act:'改定見積もり完成、Anna の確認待ち',btn:'確認する'}]}
   ];
   let cur=0,gen=0,auto=true,vis=false,pt,wv2=null;
   function light(tp){G2.querySelectorAll('.wn.hot').forEach(n=>n.classList.remove('hot'));sv.querySelectorAll('line.on').forEach(l=>l.classList.remove('on'));
@@ -674,7 +674,7 @@ if(CW){
            ['al','あなた','オフィス、4%でも利益率は守れる？',null],
            ['yo',"自社",'はい。利益率は31%を維持します。5%だと29%に下がります。',['回答','上限4%で利益率31%']],
            ['sa','パートナー 2','木曜までに修正版が必要です。',null],
-           ['yo',"自社",'承知しました。水曜にお送りします。',['タスク','修正版を Maya へ · 水曜 · あなたのオフィス']]];
+           ['yo',"自社",'承知しました。水曜にお送りします。',['タスク','修正版を Maya へ、水曜、あなたのオフィス']]];
   let gen=0,vis=false,sec=18*60+22,ti;
   async function run(){const g=++gen;notes.innerHTML='';
     clearInterval(ti);ti=setInterval(()=>{sec++;tmEl.textContent=Math.floor(sec/60)+':'+String(sec%60).padStart(2,'0')},1000);

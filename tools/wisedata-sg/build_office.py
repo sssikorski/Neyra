@@ -98,7 +98,7 @@ document.addEventListener('click',ev=>{if(!m.hidden&&!ev.target.closest('.nav'))
 
 def page(path, title, desc, main):
     url = 'https://wisedata.sg/' + path
-    full = '%s · Wise Office · Wise Data' % title if title != 'Wise Office' else 'Wise Office · Wise Data'
+    full = '%s | Wise Office | Wise Data' % title if title != 'Wise Office' else 'Wise Office | Wise Data'
     doc = f"""<!doctype html>
 <html lang="en">
 <head>
@@ -330,9 +330,9 @@ qs = ['Find every renewal and notice date across the contracts folder.', 'Turn t
 m += '<section class="band bt"><div class="wrap"><span class="kc-h">Ask</span><h2>Ask your data in plain words.</h2><p class="lede">A few of the questions a company can put to its own files.</p><div class="wo-qs">%s</div></div></section>' % ''.join('<span>%s</span>' % e(q) for q in qs)
 m += '<section class="band bt"><div class="wrap"><span class="kc-h">Digital gold, kept yours</span><h2>Data is only an asset while it is yours.</h2><div class="intg">%s</div><p class="note">Files are encrypted on your devices, so nothing we or any cloud hold can be read, mined or sold. When you turn on network AI, its operator reads each request to answer it; on your device or your own server, no one else does.</p><p class="wo-more"><a href="/office/security/">Read the technical overview <span aria-hidden="true">→</span></a></p></div></section>' % ''.join(
     '<div><b>%s</b><span>%s</span><span class="fine" style="font-family:var(--f-mono);font-size:12px">%s</span></div>' % (e(a), e(b), e(c)) for a, b, c in [
-        ('Private by default', 'Files are encrypted on each person’s device with keys made there, from a passkey or 24 recovery words. Your files are sealed before they leave your devices; the network keeps only what it cannot open.', 'AES-256-GCM file blocks · keys never leave the device'),
+        ('Private by default', 'Files are encrypted on each person’s device with keys made there, from a passkey or 24 recovery words. Your files are sealed before they leave your devices; the network keeps only what it cannot open.', 'AES-256-GCM file blocks, keys never leave the device'),
         ('A new kind of encryption', 'Sharing between people uses a hybrid post-quantum key exchange, so what you share today stays sealed against tomorrow’s computers.', 'X-Wing: X25519 with ML-KEM-768'),
-        ('A ledger of record', 'Signatures and credit entries are sealed on a permissioned ledger, so a later change to a record shows. It carries fingerprints, never content.', 'Hyperledger Besu · QBFT consensus')])
+        ('A ledger of record', 'Signatures and credit entries are sealed on a permissioned ledger, so a later change to a record shows. It carries fingerprints, never content.', 'Hyperledger Besu, QBFT consensus')])
 m += cta(title='Make your data work.')
 written.append(page('office/data/', 'Data', 'Your data is your edge: Wise Office turns contracts, spreadsheets and correspondence into answers and decisions, encrypted on your own devices.', m))
 
@@ -407,12 +407,12 @@ S = [
  ])),
  ('quantum', 'Quantum readiness', 'Which parts already resist a quantum computer, and which are still classical.', table([
   ['', 'Protects', 'Against a quantum computer', 'Status'],
-  ['AES-256-GCM · HKDF-SHA-256 · SHA-256', 'File, note and password content, call frames', 'About 128 bits of security remain', 'Resists today'],
+  ['AES-256-GCM, HKDF-SHA-256, SHA-256', 'File, note and password content, call frames', 'About 128 bits of security remain', 'Resists today'],
   ['X-Wing: X25519 with ML-KEM-768', 'Messages, invitations and keys shared between people', 'Both halves would have to be broken', 'Resists today'],
-  ['Passkey PRF · 24-word root', 'Unlocking and recovery', 'Symmetric 256-bit secrets', 'Resists today'],
+  ['Passkey PRF, 24-word root', 'Unlocking and recovery', 'Symmetric 256-bit secrets', 'Resists today'],
   ['ML-DSA-65 with Ed25519 (hybrid signatures)', 'Origin records anchored in the ledger', 'Both halves would have to be broken', 'Resists today. Live since 10 December 2026'],
   ['Ed25519 signatures', 'Wise IDs and approvals', 'Could forge future signatures; sealed data stays sealed', 'Classical. Moving to the same hybrid next'],
-  ['X25519 device linking · Noise transport between peers', 'Adding a device, connections between peers', 'Classical; the transport carries content that is already sealed', 'Classical. Hybrid upgrade planned'],
+  ['X25519 device linking, Noise transport between peers', 'Adding a device, connections between peers', 'Classical; the transport carries content that is already sealed', 'Classical. Hybrid upgrade planned'],
  ])),
  ('limits', 'Limits, stated plainly', 'What this design does not do, so that nobody finds out later.', ul([
   'The app is the trusted base. An unlocked device, or a modified app, can read what its user can.',
@@ -439,7 +439,7 @@ m = hero([('Wise Office', '/office/'), ('Security', None)], 'Technical overview'
          'Keys are made on your devices, content is encrypted there, and servers carry what they cannot open. This page says how, with the algorithms, and where the limits are.',
          [('Book a security briefing', '/office/#start', 'btn-primary'), ('Enterprise', '/office/enterprise/', 'btn-ghost')])
 nav = '<nav class="tech-nav" aria-label="On this page">%s</nav>' % ''.join('<a href="#%s">%s</a>' % (k, e(t)) for k, t, _, _ in S)
-m += '<section class="band bt"><div class="wrap"><span class="kc-h">In five lines</span><h2>The short version.</h2>%s<p class="fine" style="margin-top:18px">Version 1.4 · 10 December 2026 · Wise Data Pte. Ltd.</p>%s<div class="tech">%s</div></div></section>' % (
+m += '<section class="band bt"><div class="wrap"><span class="kc-h">In five lines</span><h2>The short version.</h2>%s<p class="fine" style="margin-top:18px">Version 1.4, 10 December 2026, Wise Data Pte. Ltd.</p>%s<div class="tech">%s</div></div></section>' % (
     '<div class="tech" style="margin-top:0"><section style="border:0;padding-top:10px">' + five.replace('<ol class="five">', '<ul class="five">').replace('</ol>', '</ul>') + '</section></div>',
     nav, ''.join('<section id="%s"><h2>%s</h2><p class="lede">%s</p>%s</section>' % (k, e(t), e(l), b) for k, t, l, b in S))
 m += cta(title='Questions from your security team?', lede='We brief your IT on the architecture, the cryptography and the list of what our servers can see.')

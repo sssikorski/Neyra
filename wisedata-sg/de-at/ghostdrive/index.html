@@ -151,10 +151,10 @@
     <h2>Versiegelt, bevor es geht.<br>Auf Ihren Knoten verwahrt.</h2>
     <p class="lede">Wie Ghostdrive eine Datei schützt, Schritt für Schritt.</p>
     <ol class="gsteps">
-      <li class="dc-rv"><div class="gs-top"><span class="gs-n">01</span></div><b>Auf dem Gerät versiegelt</b><p>Dateien werden auf Laptop oder Smartphone verschlüsselt, bevor sie sich bewegen. Die Schlüssel stammen aus einem Passkey oder 24 Wiederherstellungswörtern und bleiben bei Ihnen.</p><code>AES-256-GCM · HKDF-SHA256</code></li>
-      <li class="dc-rv"><div class="gs-top"><span class="gs-n">02</span></div><b>In Blöcke zerlegt</b><p>Jede Datei wird zu kleinen Blöcken, die beim Lesen jeweils gegen ihren Fingerabdruck geprüft werden. Ändern Sie eine Seite, werden nur die geänderten Blöcke synchronisiert.</p><code>Blöcke ≤256 KiB · SHA2-256</code></li>
-      <li class="dc-rv"><div class="gs-top"><span class="gs-n">03</span></div><b>Von Ihren Knoten verwahrt</b><p>Blöcke liegen auf Ihren Geräten und auf Unternehmensknoten in Ihrem Büro oder Rechenzentrum. Dateiinhalte werden auf Ihren Geräten und Unternehmensknoten gespeichert, nicht in einer vom Anbieter betriebenen Cloud.</p><code>Unternehmensknoten · Backup-Knoten</code></li>
-      <li class="dc-rv"><div class="gs-top"><span class="gs-n">04</span></div><b>Von Ihrer KI gelesen</b><p>Das Modell läuft auf dem Gerät oder auf Ihrem Knoten. Wise Office arbeitet mit Ihrem Datenraum und fragt nach, bevor es Geld ausgibt, unterschreibt oder sendet.</p><code>Modell auf dem Gerät · Ihr Knoten</code></li>
+      <li class="dc-rv"><div class="gs-top"><span class="gs-n">01</span></div><b>Auf dem Gerät versiegelt</b><p>Dateien werden auf Laptop oder Smartphone verschlüsselt, bevor sie sich bewegen. Die Schlüssel stammen aus einem Passkey oder 24 Wiederherstellungswörtern und bleiben bei Ihnen.</p><code>AES-256-GCM, HKDF-SHA256</code></li>
+      <li class="dc-rv"><div class="gs-top"><span class="gs-n">02</span></div><b>In Blöcke zerlegt</b><p>Jede Datei wird zu kleinen Blöcken, die beim Lesen jeweils gegen ihren Fingerabdruck geprüft werden. Ändern Sie eine Seite, werden nur die geänderten Blöcke synchronisiert.</p><code>Blöcke ≤256 KiB, SHA2-256</code></li>
+      <li class="dc-rv"><div class="gs-top"><span class="gs-n">03</span></div><b>Von Ihren Knoten verwahrt</b><p>Blöcke liegen auf Ihren Geräten und auf Unternehmensknoten in Ihrem Büro oder Rechenzentrum. Dateiinhalte werden auf Ihren Geräten und Unternehmensknoten gespeichert, nicht in einer vom Anbieter betriebenen Cloud.</p><code>Unternehmensknoten, Backup-Knoten</code></li>
+      <li class="dc-rv"><div class="gs-top"><span class="gs-n">04</span></div><b>Von Ihrer KI gelesen</b><p>Das Modell läuft auf dem Gerät oder auf Ihrem Knoten. Wise Office arbeitet mit Ihrem Datenraum und fragt nach, bevor es Geld ausgibt, unterschreibt oder sendet.</p><code>Modell auf dem Gerät, Ihr Knoten</code></li>
     </ol>
     <div class="gstat">
       <div><span>Tresor, Passkeys und Wiederherstellungswörter, Notizen, Gedächtnissuche, Wise Office, Geräte-Synchronisierung, Nachrichten, Unternehmensknoten</span></div>
@@ -592,7 +592,7 @@ if(stage){
       setCards({yo:['In Arbeit','on'],mo:['Prüfe Daniels Kalender','on']});
       await add(chat,{n:"Ihr Büro",ag:1,x:"Mache ich. Ich frage jetzt das Partnerbüro."},g);if(g!==gen)return;
       await add(chat,{n:"Ihr Büro",ag:1,x:'Donnerstag 15:00 passt für beide. Gebucht.'},g);if(g!==gen)return;
-      chat.appendChild(wm({ok:'Termin verschoben · Donnerstag 15:00'}));fitBox(chat);setCards({yo:['Erledigt','on'],mi:['Benachrichtigt','on']})}},
+      chat.appendChild(wm({ok:'Termin verschoben: Donnerstag 15:00'}));fitBox(chat);setCards({yo:['Erledigt','on'],mi:['Benachrichtigt','on']})}},
     {dur:9000,run:async g=>{cap.textContent=' ';route.innerHTML='';who.textContent='Sie';setCards({yo:['Im Gespräch mit Ihnen','spk']});vw.start();
       let sec=0;tm.textContent='00:00';const ti=setInterval(()=>{if(g!==gen){clearInterval(ti);return}sec++;tm.textContent='00:'+String(sec).padStart(2,'0')},1000);
       talk(true,.25);await typeTo(cap,'Schick Daniel vor Donnerstag die finale Präsentation mit den neuen Preisen.',g,G,105);if(g!==gen)return;talk(false,.12);await sleep(500);if(g!==gen)return;
@@ -613,7 +613,7 @@ if(stage){
       await add(oo,{n:"Partnerbüro",ag:1,o:1,i:'N',x:'Daniel unterschreibt nach einer rechtlichen Prüfung. Donnerstag?'},g);if(g!==gen)return;
       setCards({yo:['Spricht mit dem Partner','spk'],mo:['Spricht mit Ihrem Büro','spk'],tm:['Ein Agent sendet die Änderungsfassung','on']});
       await add(oo,{n:"Ihr Büro",ag:1,x:'Donnerstag passt. Ich sende die Änderungsfassung jetzt.'},g);if(g!==gen)return;
-      oo.appendChild(wm({ok:'Vereinbart · Anna und Daniel benachrichtigt'}));fitBox(oo);setCards({mi:['Benachrichtigt','on'],yo:['Erledigt','on'],mo:['Erledigt','on']})}}
+      oo.appendChild(wm({ok:'Vereinbart, Anna und Daniel benachrichtigt'}));fitBox(oo);setCards({mi:['Benachrichtigt','on'],yo:['Erledigt','on'],mo:['Erledigt','on']})}}
   ];
   async function loop(){const g=++gen;let i=0;
     while(g===gen){const sc=S[i];show(i,sc.dur);const t0=performance.now();await sc.run(g);if(g!==gen)break;const rest=sc.dur-(performance.now()-t0);if(rest>0)await sleep(rest);if(g!==gen)break;vw.stop();talk(false);i=(i+1)%S.length}}
@@ -635,11 +635,11 @@ if(G2){
   function pulse(a,b){const A=centre(a),B=centre(b),c=document.createElementNS(NS,'circle');c.setAttribute('r','4.5');c.setAttribute('class','pl');sv.appendChild(c);const t0=performance.now();
     (function f(t){const k=Math.min(1,(t-t0)/750),e=k<.5?2*k*k:1-Math.pow(-2*k+2,2)/2;c.setAttribute('cx',A[0]+(B[0]-A[0])*e);c.setAttribute('cy',A[1]+(B[1]-A[1])*e);if(k<1)requestAnimationFrame(f);else c.remove()})(t0)}
   const T=[
-    {t:'Sie · Partner',m:'Videoanruf',k:'video',e:[['you','mi']],L:[['mi','Partner','Bereit für Dienstag?'],['al','Sie','Ja. Angebot v4 liegt im Raum.'],['mi','Partner','Perfekt. Ich bringe Maya aus der Rechtsabteilung mit.']]},
-    {t:"Sie · Ihr Büro",m:'Sprachanruf',k:'voice',e:[['you','yo'],['yo','yc'],['yo','yl'],['yo','yf']],L:[[0,'Sie','Bereite bis morgen ein einseitiges Briefing über das Partnerunternehmen vor.'],[1,"Ihr Büro",'Mache ich. Drei Ihrer Agenten arbeiten daran. In etwa zehn Minuten fertig.'],[0,'Sie','Ergänze zwei Fragen, die ich stellen sollte.'],[1,"Ihr Büro",'Erledigt. Ich stelle es in den Raum.']]},
-    {t:"Sie · Partnerbüro",m:'Chat',k:'chat',e:[['you','mo']],L:[{n:'Sie',i:'Y',me:1,t:'14:05',x:'Kann Daniel die überarbeiteten Konditionen heute freigeben?'},{n:"Partnerbüro",ag:1,o:1,i:'N',t:'14:05',x:'Daniel ist bis 17:00 in Besprechungen. Ich kann 17:30 für zehn Minuten blocken.'},{n:'Sie',i:'Y',me:1,t:'14:06',x:'Buch es.'},{n:"Partnerbüro",ag:1,o:1,i:'N',t:'14:06',x:'Gebucht. Einladungen an Sie beide verschickt.'}]},
-    {t:"Ihr Büro · Partnerbüro",m:'Agenten im Gespräch',k:'chat',e:[['yo','mo']],L:[{n:"Ihr Büro",ag:1,i:'A',t:'02:14',x:'Wir bitten um einen 45-minütigen Termin nächste Woche, um das Angebot durchzugehen.'},{n:"Partnerbüro",ag:1,o:1,i:'N',t:'02:14',x:'Dienstag 15:00 oder Mittwoch 10:00 passen bei uns.'},{n:"Ihr Büro",ag:1,i:'A',t:'02:15',x:'Dienstag 15:00 bestätigt. Agenda anbei.'},{act:'Termin gebucht · Anna und Daniel benachrichtigt',btn:'Erledigt',done:1}]},
-    {t:"Ihr Agent · Partner-Agent",m:'Agenten im Gespräch',k:'chat',e:[['yf','mf']],L:[{n:"Ihr Agent",ag:1,i:'F',t:'11:20',x:'Überarbeitete Preise anbei. Geteilt unter den NDA-Bedingungen, die Anna freigegeben hat.'},{n:"Partner-Agent",ag:1,o:1,i:'F',t:'11:21',x:'Erhalten. Unser Beschaffungslimit liegt bei 250.000 US$. Alles darüber braucht Daniel.'},{n:"Ihr Agent",ag:1,i:'F',t:'11:22',x:'Verstanden. Ich teile es in zwei Phasen unter dem Limit auf.'},{act:'Überarbeitetes Angebot fertig · wartet auf Anna',btn:'Prüfen'}]}
+    {t:'Sie ↔ Partner',m:'Videoanruf',k:'video',e:[['you','mi']],L:[['mi','Partner','Bereit für Dienstag?'],['al','Sie','Ja. Angebot v4 liegt im Raum.'],['mi','Partner','Perfekt. Ich bringe Maya aus der Rechtsabteilung mit.']]},
+    {t:"Sie ↔ Ihr Büro",m:'Sprachanruf',k:'voice',e:[['you','yo'],['yo','yc'],['yo','yl'],['yo','yf']],L:[[0,'Sie','Bereite bis morgen ein einseitiges Briefing über das Partnerunternehmen vor.'],[1,"Ihr Büro",'Mache ich. Drei Ihrer Agenten arbeiten daran. In etwa zehn Minuten fertig.'],[0,'Sie','Ergänze zwei Fragen, die ich stellen sollte.'],[1,"Ihr Büro",'Erledigt. Ich stelle es in den Raum.']]},
+    {t:"Sie ↔ Partnerbüro",m:'Chat',k:'chat',e:[['you','mo']],L:[{n:'Sie',i:'Y',me:1,t:'14:05',x:'Kann Daniel die überarbeiteten Konditionen heute freigeben?'},{n:"Partnerbüro",ag:1,o:1,i:'N',t:'14:05',x:'Daniel ist bis 17:00 in Besprechungen. Ich kann 17:30 für zehn Minuten blocken.'},{n:'Sie',i:'Y',me:1,t:'14:06',x:'Buch es.'},{n:"Partnerbüro",ag:1,o:1,i:'N',t:'14:06',x:'Gebucht. Einladungen an Sie beide verschickt.'}]},
+    {t:"Ihr Büro ↔ Partnerbüro",m:'Agenten im Gespräch',k:'chat',e:[['yo','mo']],L:[{n:"Ihr Büro",ag:1,i:'A',t:'02:14',x:'Wir bitten um einen 45-minütigen Termin nächste Woche, um das Angebot durchzugehen.'},{n:"Partnerbüro",ag:1,o:1,i:'N',t:'02:14',x:'Dienstag 15:00 oder Mittwoch 10:00 passen bei uns.'},{n:"Ihr Büro",ag:1,i:'A',t:'02:15',x:'Dienstag 15:00 bestätigt. Agenda anbei.'},{act:'Termin gebucht, Anna und Daniel benachrichtigt',btn:'Erledigt',done:1}]},
+    {t:"Ihr Agent ↔ Partner-Agent",m:'Agenten im Gespräch',k:'chat',e:[['yf','mf']],L:[{n:"Ihr Agent",ag:1,i:'F',t:'11:20',x:'Überarbeitete Preise anbei. Geteilt unter den NDA-Bedingungen, die Anna freigegeben hat.'},{n:"Partner-Agent",ag:1,o:1,i:'F',t:'11:21',x:'Erhalten. Unser Beschaffungslimit liegt bei 250.000 US$. Alles darüber braucht Daniel.'},{n:"Ihr Agent",ag:1,i:'F',t:'11:22',x:'Verstanden. Ich teile es in zwei Phasen unter dem Limit auf.'},{act:'Überarbeitetes Angebot fertig, wartet auf Anna',btn:'Prüfen'}]}
   ];
   let cur=0,gen=0,auto=true,vis=false,pt,wv2=null;
   function light(tp){G2.querySelectorAll('.wn.hot').forEach(n=>n.classList.remove('hot'));sv.querySelectorAll('line.on').forEach(l=>l.classList.remove('on'));
@@ -674,7 +674,7 @@ if(CW){
            ['al','Sie','Büro, hält 4 % noch unsere Marge?',null],
            ['yo',"Ihr Büro",'Ja. Die Marge bleibt bei 31 %. Bei 5 % sinkt sie auf 29 %.',['Antwort','Marge 31 % bei 4 % Obergrenze']],
            ['sa','Partner 2','Wir brauchen die Änderungsfassung bis Donnerstag.',null],
-           ['yo',"Ihr Büro",'Notiert. Ich sende sie Ihnen am Mittwoch.',['Aufgabe','Änderungsfassung an Maya · Mittwoch · Ihr Büro']]];
+           ['yo',"Ihr Büro",'Notiert. Ich sende sie Ihnen am Mittwoch.',['Aufgabe','Änderungsfassung an Maya, Mittwoch, Ihr Büro']]];
   let gen=0,vis=false,sec=18*60+22,ti;
   async function run(){const g=++gen;notes.innerHTML='';
     clearInterval(ti);ti=setInterval(()=>{sec++;tmEl.textContent=Math.floor(sec/60)+':'+String(sec%60).padStart(2,'0')},1000);

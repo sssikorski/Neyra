@@ -151,10 +151,10 @@
     <h2>Sealed before it leaves.<br>Kept on your nodes.</h2>
     <p class="lede">How Ghostdrive protects a file, step by step.</p>
     <ol class="gsteps">
-      <li class="dc-rv"><div class="gs-top"><span class="gs-n">01</span></div><b>Sealed on the device</b><p>Files are encrypted on the laptop or phone before they move. Keys come from a passkey or 24 recovery words and stay with you.</p><code>AES-256-GCM · HKDF-SHA256</code></li>
-      <li class="dc-rv"><div class="gs-top"><span class="gs-n">02</span></div><b>Split into blocks</b><p>Each file becomes small blocks, each checked against its fingerprint on read. Edit a page, and only the changed blocks sync.</p><code>Blocks ≤256 KiB · SHA2-256</code></li>
-      <li class="dc-rv"><div class="gs-top"><span class="gs-n">03</span></div><b>Kept by your nodes</b><p>Blocks live on your devices and on company nodes in your office or data centre. File content is stored on your devices and company nodes, not in a vendor-run cloud.</p><code>Company node · backup node</code></li>
-      <li class="dc-rv"><div class="gs-top"><span class="gs-n">04</span></div><b>Read by your AI</b><p>The model runs on the device or on your node. Wise Office works from your Data Room, and asks before it spends, signs or sends.</p><code>On-device model · your node</code></li>
+      <li class="dc-rv"><div class="gs-top"><span class="gs-n">01</span></div><b>Sealed on the device</b><p>Files are encrypted on the laptop or phone before they move. Keys come from a passkey or 24 recovery words and stay with you.</p><code>AES-256-GCM, HKDF-SHA256</code></li>
+      <li class="dc-rv"><div class="gs-top"><span class="gs-n">02</span></div><b>Split into blocks</b><p>Each file becomes small blocks, each checked against its fingerprint on read. Edit a page, and only the changed blocks sync.</p><code>Blocks ≤256 KiB, SHA2-256</code></li>
+      <li class="dc-rv"><div class="gs-top"><span class="gs-n">03</span></div><b>Kept by your nodes</b><p>Blocks live on your devices and on company nodes in your office or data centre. File content is stored on your devices and company nodes, not in a vendor-run cloud.</p><code>Company node, backup node</code></li>
+      <li class="dc-rv"><div class="gs-top"><span class="gs-n">04</span></div><b>Read by your AI</b><p>The model runs on the device or on your node. Wise Office works from your Data Room, and asks before it spends, signs or sends.</p><code>On-device model, your node</code></li>
     </ol>
     <div class="gstat">
       <div><span>Vault, passkeys and recovery words, notes, memory search, Wise Office, device sync, messages, company node</span></div>
@@ -592,7 +592,7 @@ if(stage){
       setCards({yo:['Working on it','on'],mo:['Checking Daniel\'s calendar','on']});
       await add(chat,{n:"Your office",ag:1,x:"On it. Asking the partner office now."},g);if(g!==gen)return;
       await add(chat,{n:"Your office",ag:1,x:'Thursday 15:00 works for both. Booked.'},g);if(g!==gen)return;
-      chat.appendChild(wm({ok:'Call moved · Thursday 15:00'}));fitBox(chat);setCards({yo:['Done','on'],mi:['Notified','on']})}},
+      chat.appendChild(wm({ok:'Call moved: Thursday 15:00'}));fitBox(chat);setCards({yo:['Done','on'],mi:['Notified','on']})}},
     {dur:9000,run:async g=>{cap.textContent=' ';route.innerHTML='';who.textContent='You';setCards({yo:['On a call with you','spk']});vw.start();
       let sec=0;tm.textContent='00:00';const ti=setInterval(()=>{if(g!==gen){clearInterval(ti);return}sec++;tm.textContent='00:'+String(sec).padStart(2,'0')},1000);
       talk(true,.25);await typeTo(cap,'Send Daniel the final deck before Thursday, with the new pricing.',g,G,105);if(g!==gen)return;talk(false,.12);await sleep(500);if(g!==gen)return;
@@ -613,7 +613,7 @@ if(stage){
       await add(oo,{n:"Partner office",ag:1,o:1,i:'N',x:'Daniel signs after a legal review. Thursday?'},g);if(g!==gen)return;
       setCards({yo:['Talking to partner','spk'],mo:['Talking to your office','spk'],tm:['An agent sends the redline','on']});
       await add(oo,{n:"Your office",ag:1,x:'Thursday works. Sending the redline now.'},g);if(g!==gen)return;
-      oo.appendChild(wm({ok:'Agreed · Anna and Daniel notified'}));fitBox(oo);setCards({mi:['Notified','on'],yo:['Done','on'],mo:['Done','on']})}}
+      oo.appendChild(wm({ok:'Agreed, Anna and Daniel notified'}));fitBox(oo);setCards({mi:['Notified','on'],yo:['Done','on'],mo:['Done','on']})}}
   ];
   async function loop(){const g=++gen;let i=0;
     while(g===gen){const sc=S[i];show(i,sc.dur);const t0=performance.now();await sc.run(g);if(g!==gen)break;const rest=sc.dur-(performance.now()-t0);if(rest>0)await sleep(rest);if(g!==gen)break;vw.stop();talk(false);i=(i+1)%S.length}}
@@ -635,11 +635,11 @@ if(G2){
   function pulse(a,b){const A=centre(a),B=centre(b),c=document.createElementNS(NS,'circle');c.setAttribute('r','4.5');c.setAttribute('class','pl');sv.appendChild(c);const t0=performance.now();
     (function f(t){const k=Math.min(1,(t-t0)/750),e=k<.5?2*k*k:1-Math.pow(-2*k+2,2)/2;c.setAttribute('cx',A[0]+(B[0]-A[0])*e);c.setAttribute('cy',A[1]+(B[1]-A[1])*e);if(k<1)requestAnimationFrame(f);else c.remove()})(t0)}
   const T=[
-    {t:'You · Partner',m:'Video call',k:'video',e:[['you','mi']],L:[['mi','Partner','Ready for Tuesday?'],['al','You','Yes. Proposal v4 is in the room.'],['mi','Partner','Perfect. I\'ll bring Maya from legal.']]},
-    {t:"You · Your office",m:'Voice call',k:'voice',e:[['you','yo'],['yo','yc'],['yo','yl'],['yo','yf']],L:[[0,'You','Prepare a one-page brief on the partner company for tomorrow.'],[1,"Your office",'On it. Three of your agents are on it. Ready in about ten minutes.'],[0,'You','Add two questions I should ask.'],[1,"Your office",'Done. I\'ll post it in the room.']]},
-    {t:"You · Partner office",m:'Chat',k:'chat',e:[['you','mo']],L:[{n:'You',i:'Y',me:1,t:'14:05',x:'Can Daniel sign off on the revised terms today?'},{n:"Partner office",ag:1,o:1,i:'N',t:'14:05',x:'Daniel is in meetings until 17:00. I can hold 17:30 for ten minutes.'},{n:'You',i:'Y',me:1,t:'14:06',x:'Book it.'},{n:"Partner office",ag:1,o:1,i:'N',t:'14:06',x:'Booked. Invites sent to both of you.'}]},
-    {t:"Your office · Partner office",m:'Agents talking',k:'chat',e:[['yo','mo']],L:[{n:"Your office",ag:1,i:'A',t:'02:14',x:'Requesting a 45-minute call next week to walk through the proposal.'},{n:"Partner office",ag:1,o:1,i:'N',t:'02:14',x:'Tuesday 15:00 or Wednesday 10:00 work on our side.'},{n:"Your office",ag:1,i:'A',t:'02:15',x:'Tuesday 15:00 confirmed. Agenda attached.'},{act:'Call booked · Anna and Daniel notified',btn:'Done',done:1}]},
-    {t:"Your agent · Partner agent",m:'Agents talking',k:'chat',e:[['yf','mf']],L:[{n:"Your agent",ag:1,i:'F',t:'11:20',x:'Revised pricing attached. Shared under the NDA terms Anna approved.'},{n:"Partner agent",ag:1,o:1,i:'F',t:'11:21',x:'Received. Our procurement limit is US$250k. Anything above needs Daniel.'},{n:"Your agent",ag:1,i:'F',t:'11:22',x:'Understood. Splitting it into two phases under the limit.'},{act:'Revised quote ready · waiting for Anna',btn:'Review'}]}
+    {t:'You ↔ Partner',m:'Video call',k:'video',e:[['you','mi']],L:[['mi','Partner','Ready for Tuesday?'],['al','You','Yes. Proposal v4 is in the room.'],['mi','Partner','Perfect. I\'ll bring Maya from legal.']]},
+    {t:"You ↔ Your office",m:'Voice call',k:'voice',e:[['you','yo'],['yo','yc'],['yo','yl'],['yo','yf']],L:[[0,'You','Prepare a one-page brief on the partner company for tomorrow.'],[1,"Your office",'On it. Three of your agents are on it. Ready in about ten minutes.'],[0,'You','Add two questions I should ask.'],[1,"Your office",'Done. I\'ll post it in the room.']]},
+    {t:"You ↔ Partner office",m:'Chat',k:'chat',e:[['you','mo']],L:[{n:'You',i:'Y',me:1,t:'14:05',x:'Can Daniel sign off on the revised terms today?'},{n:"Partner office",ag:1,o:1,i:'N',t:'14:05',x:'Daniel is in meetings until 17:00. I can hold 17:30 for ten minutes.'},{n:'You',i:'Y',me:1,t:'14:06',x:'Book it.'},{n:"Partner office",ag:1,o:1,i:'N',t:'14:06',x:'Booked. Invites sent to both of you.'}]},
+    {t:"Your office ↔ Partner office",m:'Agents talking',k:'chat',e:[['yo','mo']],L:[{n:"Your office",ag:1,i:'A',t:'02:14',x:'Requesting a 45-minute call next week to walk through the proposal.'},{n:"Partner office",ag:1,o:1,i:'N',t:'02:14',x:'Tuesday 15:00 or Wednesday 10:00 work on our side.'},{n:"Your office",ag:1,i:'A',t:'02:15',x:'Tuesday 15:00 confirmed. Agenda attached.'},{act:'Call booked, Anna and Daniel notified',btn:'Done',done:1}]},
+    {t:"Your agent ↔ Partner agent",m:'Agents talking',k:'chat',e:[['yf','mf']],L:[{n:"Your agent",ag:1,i:'F',t:'11:20',x:'Revised pricing attached. Shared under the NDA terms Anna approved.'},{n:"Partner agent",ag:1,o:1,i:'F',t:'11:21',x:'Received. Our procurement limit is US$250k. Anything above needs Daniel.'},{n:"Your agent",ag:1,i:'F',t:'11:22',x:'Understood. Splitting it into two phases under the limit.'},{act:'Revised quote ready, waiting for Anna',btn:'Review'}]}
   ];
   let cur=0,gen=0,auto=true,vis=false,pt,wv2=null;
   function light(tp){G2.querySelectorAll('.wn.hot').forEach(n=>n.classList.remove('hot'));sv.querySelectorAll('line.on').forEach(l=>l.classList.remove('on'));
@@ -674,7 +674,7 @@ if(CW){
            ['al','You','Office, does 4% still hold our margin?',null],
            ['yo',"Your office",'Yes. Margin stays at 31%. At 5% it drops to 29%.',['Answer','Margin 31% at a 4% cap']],
            ['sa','Partner 2','We need the redline by Thursday.',null],
-           ['yo',"Your office",'Noted. I\'ll send it to you on Wednesday.',['Task','Redline to Maya · Wednesday · your office']]];
+           ['yo',"Your office",'Noted. I\'ll send it to you on Wednesday.',['Task','Redline to Maya, Wednesday, your office']]];
   let gen=0,vis=false,sec=18*60+22,ti;
   async function run(){const g=++gen;notes.innerHTML='';
     clearInterval(ti);ti=setInterval(()=>{sec++;tmEl.textContent=Math.floor(sec/60)+':'+String(sec%60).padStart(2,'0')},1000);

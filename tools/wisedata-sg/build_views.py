@@ -6,11 +6,11 @@ OUT = os.environ.get('WD_OUT', os.path.join(os.path.dirname(os.path.abspath(__fi
 src = open(os.path.join(OUT, 'index.html'), encoding='utf8').read()
 
 VIEWS = {
-    'office': ('office', 'Wise Office · Wise Data',
+    'office': ('office', 'Wise Office | Wise Data',
                'The private AI office: agents research and draft from your company’s files, encrypted on your own devices. A person approves what matters. Wise Office by Wise Data, Singapore.'),
-    'ghostdrive': ('gd', 'Ghostdrive Enterprise · Wise Data',
+    'ghostdrive': ('gd', 'Ghostdrive Enterprise | Wise Data',
                    'Encrypted company files and private AI on your own nodes. Ghostdrive Enterprise, deployed by Wise Data.'),
-    'onwise': ('wee', 'OnWise · Wise Data',
+    'onwise': ('wee', 'OnWise | Wise Data',
             'OnWise: one messenger for your team, your AI workforce and the companies you work with. Join the waitlist. By Wise Data.'),
 }
 
@@ -71,7 +71,7 @@ open(os.path.join(OUT, 'datacentre', 'index.html'), 'w', encoding='utf8').write(
 # old /wee/ address redirects to /onwise/
 os.makedirs(os.path.join(OUT, 'wee'), exist_ok=True)
 open(os.path.join(OUT, 'wee', 'index.html'), 'w', encoding='utf8').write('''<!doctype html>
-<html lang="en"><head><meta charset="utf-8"><title>OnWise · Wise Data</title>
+<html lang="en"><head><meta charset="utf-8"><title>OnWise | Wise Data</title>
 <meta name="robots" content="noindex"><link rel="canonical" href="https://wisedata.sg/onwise/">
 <meta http-equiv="refresh" content="0; url=/onwise/">
 <script>location.replace('/onwise/'+location.hash)</script></head>

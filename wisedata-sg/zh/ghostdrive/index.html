@@ -151,10 +151,10 @@
     <h2>离开之前即已密封。<br>保存在您的节点上。</h2>
     <p class="lede">Ghostdrive 如何一步步保护文件。</p>
     <ol class="gsteps">
-      <li class="dc-rv"><div class="gs-top"><span class="gs-n">01</span></div><b>在设备上密封</b><p>文件在移动之前就在笔记本电脑或手机上加密。密钥来自通行密钥或 24 个恢复词，始终由您保管。</p><code>AES-256-GCM · HKDF-SHA256</code></li>
-      <li class="dc-rv"><div class="gs-top"><span class="gs-n">02</span></div><b>拆分为数据块</b><p>每个文件被拆分成小数据块，读取时逐块核对其指纹。编辑一页，只同步改动的数据块。</p><code>数据块 ≤256 KiB · SHA2-256</code></li>
-      <li class="dc-rv"><div class="gs-top"><span class="gs-n">03</span></div><b>由您的节点保存</b><p>数据块存放在您的设备上，以及您办公室或数据中心的公司节点上。文件内容存储在您的设备和公司节点上，而不是供应商运营的云端。</p><code>公司节点 · 备份节点</code></li>
-      <li class="dc-rv"><div class="gs-top"><span class="gs-n">04</span></div><b>由您的 AI 读取</b><p>模型在设备上或您的节点上运行。Wise Office 基于您的数据室工作，在花钱、签署或发送之前都会先询问。</p><code>设备端模型 · 您的节点</code></li>
+      <li class="dc-rv"><div class="gs-top"><span class="gs-n">01</span></div><b>在设备上密封</b><p>文件在移动之前就在笔记本电脑或手机上加密。密钥来自通行密钥或 24 个恢复词，始终由您保管。</p><code>AES-256-GCM, HKDF-SHA256</code></li>
+      <li class="dc-rv"><div class="gs-top"><span class="gs-n">02</span></div><b>拆分为数据块</b><p>每个文件被拆分成小数据块，读取时逐块核对其指纹。编辑一页，只同步改动的数据块。</p><code>数据块 ≤256 KiB，SHA2-256</code></li>
+      <li class="dc-rv"><div class="gs-top"><span class="gs-n">03</span></div><b>由您的节点保存</b><p>数据块存放在您的设备上，以及您办公室或数据中心的公司节点上。文件内容存储在您的设备和公司节点上，而不是供应商运营的云端。</p><code>公司节点，备份节点</code></li>
+      <li class="dc-rv"><div class="gs-top"><span class="gs-n">04</span></div><b>由您的 AI 读取</b><p>模型在设备上或您的节点上运行。Wise Office 基于您的数据室工作，在花钱、签署或发送之前都会先询问。</p><code>设备端模型，您的节点</code></li>
     </ol>
     <div class="gstat">
       <div><span>保险库、通行密钥和恢复词、笔记、记忆搜索、Wise Office、设备同步、消息、公司节点</span></div>
@@ -592,7 +592,7 @@ if(stage){
       setCards({yo:['正在处理','on'],mo:['正在查看 Daniel 的日程','on']});
       await add(chat,{n:"您的办公室",ag:1,x:"收到。正在联系合作伙伴的办公室。"},g);if(g!==gen)return;
       await add(chat,{n:"您的办公室",ag:1,x:'周四 15:00 双方都方便。已预订。'},g);if(g!==gen)return;
-      chat.appendChild(wm({ok:'通话已改期 · 周四 15:00'}));fitBox(chat);setCards({yo:['完成','on'],mi:['已通知','on']})}},
+      chat.appendChild(wm({ok:'通话已改期: 周四 15:00'}));fitBox(chat);setCards({yo:['完成','on'],mi:['已通知','on']})}},
     {dur:9000,run:async g=>{cap.textContent=' ';route.innerHTML='';who.textContent='您';setCards({yo:['正在与您通话','spk']});vw.start();
       let sec=0;tm.textContent='00:00';const ti=setInterval(()=>{if(g!==gen){clearInterval(ti);return}sec++;tm.textContent='00:'+String(sec).padStart(2,'0')},1000);
       talk(true,.25);await typeTo(cap,'周四前把最终版演示文稿发给 Daniel，附上新价格。',g,G,105);if(g!==gen)return;talk(false,.12);await sleep(500);if(g!==gen)return;
@@ -613,7 +613,7 @@ if(stage){
       await add(oo,{n:"合作伙伴办公室",ag:1,o:1,i:'N',x:'Daniel 会在法务审核后签字。周四可以吗？'},g);if(g!==gen)return;
       setCards({yo:['正在与合作伙伴沟通','spk'],mo:['正在与您的办公室沟通','spk'],tm:['一个智能体发送修订稿','on']});
       await add(oo,{n:"您的办公室",ag:1,x:'周四可以。现在发送修订稿。'},g);if(g!==gen)return;
-      oo.appendChild(wm({ok:'已达成一致 · 已通知 Anna 和 Daniel'}));fitBox(oo);setCards({mi:['已通知','on'],yo:['完成','on'],mo:['完成','on']})}}
+      oo.appendChild(wm({ok:'已达成一致，已通知 Anna 和 Daniel'}));fitBox(oo);setCards({mi:['已通知','on'],yo:['完成','on'],mo:['完成','on']})}}
   ];
   async function loop(){const g=++gen;let i=0;
     while(g===gen){const sc=S[i];show(i,sc.dur);const t0=performance.now();await sc.run(g);if(g!==gen)break;const rest=sc.dur-(performance.now()-t0);if(rest>0)await sleep(rest);if(g!==gen)break;vw.stop();talk(false);i=(i+1)%S.length}}
@@ -635,11 +635,11 @@ if(G2){
   function pulse(a,b){const A=centre(a),B=centre(b),c=document.createElementNS(NS,'circle');c.setAttribute('r','4.5');c.setAttribute('class','pl');sv.appendChild(c);const t0=performance.now();
     (function f(t){const k=Math.min(1,(t-t0)/750),e=k<.5?2*k*k:1-Math.pow(-2*k+2,2)/2;c.setAttribute('cx',A[0]+(B[0]-A[0])*e);c.setAttribute('cy',A[1]+(B[1]-A[1])*e);if(k<1)requestAnimationFrame(f);else c.remove()})(t0)}
   const T=[
-    {t:'您 · 合作伙伴',m:'视频通话',k:'video',e:[['you','mi']],L:[['mi','合作伙伴','周二准备好了吗？'],['al','您','好了。方案 v4 已经在会话室里。'],['mi','合作伙伴','太好了。我会带上法务部的 Maya。']]},
-    {t:"您 · 您的办公室",m:'语音通话',k:'voice',e:[['you','yo'],['yo','yc'],['yo','yl'],['yo','yf']],L:[[0,'您','为明天准备一页关于合作伙伴公司的简报。'],[1,"您的办公室",'收到。您的三个智能体正在处理。大约十分钟后完成。'],[0,'您','再加两个我应该问的问题。'],[1,"您的办公室",'完成。我会发到会话室。']]},
-    {t:"您 · 合作伙伴办公室",m:'聊天',k:'chat',e:[['you','mo']],L:[{n:'您',i:'Y',me:1,t:'14:05',x:'Daniel 今天能批准修订后的条款吗？'},{n:"合作伙伴办公室",ag:1,o:1,i:'N',t:'14:05',x:'Daniel 开会到 17:00。我可以预留 17:30 的十分钟。'},{n:'您',i:'Y',me:1,t:'14:06',x:'订下来。'},{n:"合作伙伴办公室",ag:1,o:1,i:'N',t:'14:06',x:'已预订。邀请已发给你们两位。'}]},
-    {t:"您的办公室 · 合作伙伴办公室",m:'智能体对话中',k:'chat',e:[['yo','mo']],L:[{n:"您的办公室",ag:1,i:'A',t:'02:14',x:'希望下周安排一次 45 分钟的通话，逐项讨论方案。'},{n:"合作伙伴办公室",ag:1,o:1,i:'N',t:'02:14',x:'我方周二 15:00 或周三 10:00 都可以。'},{n:"您的办公室",ag:1,i:'A',t:'02:15',x:'已确认周二 15:00。议程已附上。'},{act:'通话已预订 · 已通知 Anna 和 Daniel',btn:'完成',done:1}]},
-    {t:"您的智能体 · 合作伙伴的智能体",m:'智能体对话中',k:'chat',e:[['yf','mf']],L:[{n:"您的智能体",ag:1,i:'F',t:'11:20',x:'附上修订后的价格。按 Anna 批准的保密协议条款共享。'},{n:"合作伙伴的智能体",ag:1,o:1,i:'F',t:'11:21',x:'已收到。我们的采购上限是 25 万美元。超过部分需要 Daniel 批准。'},{n:"您的智能体",ag:1,i:'F',t:'11:22',x:'明白。拆分为两个都在上限以内的阶段。'},{act:'修订报价已就绪 · 等待 Anna',btn:'审阅'}]}
+    {t:'您 ↔ 合作伙伴',m:'视频通话',k:'video',e:[['you','mi']],L:[['mi','合作伙伴','周二准备好了吗？'],['al','您','好了。方案 v4 已经在会话室里。'],['mi','合作伙伴','太好了。我会带上法务部的 Maya。']]},
+    {t:"您 ↔ 您的办公室",m:'语音通话',k:'voice',e:[['you','yo'],['yo','yc'],['yo','yl'],['yo','yf']],L:[[0,'您','为明天准备一页关于合作伙伴公司的简报。'],[1,"您的办公室",'收到。您的三个智能体正在处理。大约十分钟后完成。'],[0,'您','再加两个我应该问的问题。'],[1,"您的办公室",'完成。我会发到会话室。']]},
+    {t:"您 ↔ 合作伙伴办公室",m:'聊天',k:'chat',e:[['you','mo']],L:[{n:'您',i:'Y',me:1,t:'14:05',x:'Daniel 今天能批准修订后的条款吗？'},{n:"合作伙伴办公室",ag:1,o:1,i:'N',t:'14:05',x:'Daniel 开会到 17:00。我可以预留 17:30 的十分钟。'},{n:'您',i:'Y',me:1,t:'14:06',x:'订下来。'},{n:"合作伙伴办公室",ag:1,o:1,i:'N',t:'14:06',x:'已预订。邀请已发给你们两位。'}]},
+    {t:"您的办公室 ↔ 合作伙伴办公室",m:'智能体对话中',k:'chat',e:[['yo','mo']],L:[{n:"您的办公室",ag:1,i:'A',t:'02:14',x:'希望下周安排一次 45 分钟的通话，逐项讨论方案。'},{n:"合作伙伴办公室",ag:1,o:1,i:'N',t:'02:14',x:'我方周二 15:00 或周三 10:00 都可以。'},{n:"您的办公室",ag:1,i:'A',t:'02:15',x:'已确认周二 15:00。议程已附上。'},{act:'通话已预订，已通知 Anna 和 Daniel',btn:'完成',done:1}]},
+    {t:"您的智能体 ↔ 合作伙伴的智能体",m:'智能体对话中',k:'chat',e:[['yf','mf']],L:[{n:"您的智能体",ag:1,i:'F',t:'11:20',x:'附上修订后的价格。按 Anna 批准的保密协议条款共享。'},{n:"合作伙伴的智能体",ag:1,o:1,i:'F',t:'11:21',x:'已收到。我们的采购上限是 25 万美元。超过部分需要 Daniel 批准。'},{n:"您的智能体",ag:1,i:'F',t:'11:22',x:'明白。拆分为两个都在上限以内的阶段。'},{act:'修订报价已就绪，等待 Anna',btn:'审阅'}]}
   ];
   let cur=0,gen=0,auto=true,vis=false,pt,wv2=null;
   function light(tp){G2.querySelectorAll('.wn.hot').forEach(n=>n.classList.remove('hot'));sv.querySelectorAll('line.on').forEach(l=>l.classList.remove('on'));
@@ -674,7 +674,7 @@ if(CW){
            ['al','您','办公室，4% 还能守住我们的利润率吗？',null],
            ['yo',"您的办公室",'可以。利润率保持在 31%。如果是 5%，会降到 29%。',['回答','上限 4% 时利润率 31%']],
            ['sa','合作伙伴 2','我们需要在周四前拿到修订稿。',null],
-           ['yo',"您的办公室",'记下了。我周三发给您。',['任务','修订稿发给 Maya · 周三 · 您的办公室']]];
+           ['yo',"您的办公室",'记下了。我周三发给您。',['任务','修订稿发给 Maya，周三，您的办公室']]];
   let gen=0,vis=false,sec=18*60+22,ti;
   async function run(){const g=++gen;notes.innerHTML='';
     clearInterval(ti);ti=setInterval(()=>{sec++;tmEl.textContent=Math.floor(sec/60)+':'+String(sec%60).padStart(2,'0')},1000);

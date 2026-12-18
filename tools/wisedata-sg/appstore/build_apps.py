@@ -168,17 +168,30 @@ def app_detail(app: dict, lay: dict) -> str:
 </article>"""
 
 
+SPARK_SVG = ('<svg viewBox="0 0 24 24" fill="none" stroke="#7B97FF" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true">'
+             '<path d="M12 3l1.9 5.1L19 10l-5.1 1.9L12 17l-1.9-5.1L5 10l5.1-1.9z"/><path d="M19 15l.8 2.2L22 18l-2.2.8L19 21l-.8-2.2L16 18l2.2-.8z"/></svg>')
+
+
+def plan_card(p: dict, i: int) -> str:
+    stats = ''.join('<li><b>%s</b><span>%s</span></li>' % (e(v), e(t)) for v, t in p['stats'])
+    return ('<div class="aps-pr" data-plan="{n}"{hid}>'
+            '<span class="aps-pfor">{aud}</span>'
+            '<div class="aps-pp"><b>{pr}</b><i>{mo}</i></div>'
+            '<span class="aps-pbill">{bill}</span>'
+            '<ul class="aps-pst">{stats}</ul>'
+            '<div class="aps-pdw">{svg}<div><b>{dwt}</b><span>{dw}</span></div></div>'
+            '</div>').format(n=e(p['name']), hid='' if i == 1 else ' hidden', aud=e(p['aud']), pr=e(p['price']),
+                             mo=e(p['month']), bill=e(p['bill']), stats=stats, svg=SPARK_SVG,
+                             dwt=e(OFFICE['dw_title']), dw=e(p['dw']))
+
+
 def plan_picker() -> str:
     tabs = ''.join('<button type="button" class="aps-seg-b" data-plan="{n}" aria-pressed="{on}">{n}</button>'.format(
         n=e(p['name']), on='true' if i == 1 else 'false') for i, p in enumerate(OFFICE['plans']))
-    prices = ''.join(('<div class="aps-pr" data-plan="{n}"{hid}><span class="aps-pp"><b>{pr}</b><i>{per}</i></span>'
-                      '<span class="aps-pf">{fit}</span></div>').format(
-        n=e(p['name']), pr=e(p['price']), per=e(p['per']), fit=e(p['fit']), hid='' if i == 1 else ' hidden')
-        for i, p in enumerate(OFFICE['plans']))
+    prices = ''.join(plan_card(p, i) for i, p in enumerate(OFFICE['plans']))
     return f"""<div class="aps-plan">
       <div class="aps-seg" role="group" aria-label="Plan">{tabs}</div>
       {prices}
-      <p class="aps-pnote">{e(OFFICE['plans_note'])}</p>
       <div class="aps-buyr">
         <button type="button" class="btn btn-primary aps-buyb" data-buy="office">{e(OFFICE['buy'])}</button>
         <div class="cur-tg" role="group" aria-label="Currency"><button type="button" data-cur="sgd" aria-pressed="true">S$ SGD</button><button type="button" data-cur="usd" aria-pressed="false">US$ USD</button></div>
