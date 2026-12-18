@@ -8,6 +8,8 @@ import re
 HERE = os.path.dirname(os.path.abspath(__file__))
 OUT = os.environ.get('WD_OUT', os.path.join(HERE, '..', '..', '..', 'wisedata-sg'))
 ANCHOR = '<div class="lsw" id="lsw">'
+# The store is the home page now (logo link), so the header button is off; running this removes old copies.
+ENABLED = False
 GRID = ('<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.7" '
         'stroke-linejoin="round" aria-hidden="true"><rect x="4" y="4" width="6.5" height="6.5" rx="1.5"/>'
         '<rect x="13.5" y="4" width="6.5" height="6.5" rx="1.5"/><rect x="4" y="13.5" width="6.5" height="6.5" rx="1.5"/>'
@@ -39,7 +41,7 @@ def strip(t: str) -> str:
 
 def apply(t: str, current: bool) -> str:
     t = strip(t)
-    if ANCHOR not in t:
+    if not ENABLED or ANCHOR not in t:
         return t
     t = t.replace(ANCHOR, button(current) + ANCHOR, 1)
     return t.replace('</head>', CSS + '\n</head>', 1)

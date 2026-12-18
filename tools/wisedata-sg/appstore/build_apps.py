@@ -11,14 +11,18 @@ import html
 import json
 import os
 import re
+import sys
+
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import home_sections  # noqa: E402
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(HERE)
 OUT = os.environ.get('WD_OUT', os.path.join(ROOT, '..', '..', 'wisedata-sg'))
 SRC = open(os.path.join(OUT, 'index.html'), encoding='utf8').read()
 DATA = json.load(open(os.path.join(HERE, 'apps.json'), encoding='utf8'))
-CSS = open(os.path.join(HERE, 'apps.css'), encoding='utf8').read()
-JS = open(os.path.join(HERE, 'apps.js'), encoding='utf8').read()
+CSS = open(os.path.join(HERE, 'apps.css'), encoding='utf8').read() + '\n' + open(os.path.join(HERE, 'home.css'), encoding='utf8').read()
+JS = open(os.path.join(HERE, 'apps.js'), encoding='utf8').read() + '\n' + open(os.path.join(HERE, 'home.js'), encoding='utf8').read()
 e = lambda t: html.escape(t, quote=True)  # noqa: E731
 
 BASES = {'v-home': '/', 'v-office': '/office/', 'v-dc': '/datacentre/', 'v-gd': '/ghostdrive/', 'v-wee': '/onwise/'}
@@ -292,9 +296,9 @@ def page() -> str:
   <div class="aps-list" id="aps-list" data-f="all">
   {''.join(layer(x) for x in LAYERS)}
   </div>
-  <p class="aps-foot">{e(p['foot'])}</p>
+  {home_sections.render(glyph, OFFICE['buy'])}
 </section>"""
-    url = 'https://wisedata.sg/apps/'
+    url = 'https://wisedata.sg/'
     return f"""<!doctype html>
 <html lang="en">
 <head>

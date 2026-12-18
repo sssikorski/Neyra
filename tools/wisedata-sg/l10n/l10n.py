@@ -34,7 +34,7 @@ OUT = os.environ.get('WD_OUT', os.path.join(HERE, '..', '..', '..', 'wisedata-sg
 BASE = 'https://wisedata.sg'
 LANG_CODES = ip.ORDER
 LEGAL = {'/legal/', '/privacy/', '/terms/', '/terms-of-service/', '/cookies/', '/refunds/', '/dpa/'}
-SKIP_PAGES = LEGAL | {'/datacentre/', '/wee/'}  # redirects need no copy
+SKIP_PAGES = LEGAL | {'/datacentre/', '/wee/', '/apps/'}  # redirects need no copy
 
 TOK = re.compile(r'<!--.*?-->|<(script|style)\b[^>]*>.*?</\1\s*>|<[^>]+>|[^<]+', re.S | re.I)
 ATTR = re.compile(r'\b(aria-label|alt|title|placeholder|content)="([^"]*)"')

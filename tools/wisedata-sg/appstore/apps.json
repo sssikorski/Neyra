@@ -9,8 +9,8 @@
  "office": {
   "name": "Wise Office",
   "logo": "--lg-office",
-  "subtitle": "Your own private AI, and the whole office around it.",
-  "text": "Mail, files, documents, signatures, clients, calls and notes in one place, instead of a patchwork of separate cloud subscriptions. Agents handle the routine work, such as reconciling payments, screening contracts and drafting replies, and a person approves what matters. Files are encrypted on your devices, with hybrid post-quantum key exchange in supported sharing flows, and the keys stay with you. One price per company, not per person.",
+  "subtitle": "Private AI workspace for business teams.",
+  "text": "Turn recurring team work into controlled AI workflows. Mail, files, documents, signatures and meetings in one workspace, with AI assistants that prepare reports, review documents and research questions from your company’s information. A person approves what matters. One price per company, not per person.",
   "buy": "Get Wise Office",
   "plans": [
    {
@@ -113,18 +113,18 @@
   "benefits": [
    [
     "compute",
-    "Your own private AI",
-    "Knows your company. Only you hold the keys."
+    "Private AI on your hardware",
+    "Models run on hardware your company owns."
    ],
    [
     "office",
-    "The whole office in one",
-    "Mail, files, docs, sign and meet, with agents inside."
+    "The whole workspace in one",
+    "Mail, files, docs, sign and meet, with assistants inside."
    ],
    [
-    "chat",
-    "Run it by asking",
-    "Plain words in OnWise or Terminal. Free with every plan."
+    "deploy",
+    "A person approves",
+    "Sending, sharing and payments wait for a person."
    ]
   ],
   "dw_title": "Configured"
@@ -380,8 +380,8 @@
    "layer": "L3",
    "name": "OnWise",
    "logo": "--wlogo",
-   "role": "Agentic messenger on top of Wise Office",
-   "note": "Included free with every Wise Office plan. OnWise Pro, US$9.99 a month billed by Apple, adds Market and the network.",
+   "role": "Business communication. In development",
+   "note": "In development, early access by waitlist. Planned: included with every Wise Office plan; OnWise Pro, US$9.99 a month billed by Apple, adds Market and the network.",
    "apps": [
     {
      "id": "rooms",
