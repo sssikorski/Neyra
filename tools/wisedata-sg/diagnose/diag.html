@@ -1,0 +1,68 @@
+<!-- DG-START -->
+<!-- WORKFLOW CHECK -->
+<section class="band bt dg" id="h-diag" aria-labelledby="dgTitle">
+  <div class="wrap dg-grid">
+    <div class="dg-copy">
+      <span class="hm-k">Workflow check</span>
+      <h2 id="dgTitle">Describe the work.<br>See what fits.</h2>
+      <p class="lede">Before you read the rest of this site, tell us what slows your team down. You get an instant first match from our products. If it looks right, send it to our team and a person replies.</p>
+      <ol class="dg-how">
+        <li><b>Describe</b><span>The task, in your own words.</span></li>
+        <li><b>Three quick questions</b><span>Team size, where data must stay, timing.</span></li>
+        <li><b>First match</b><span>What fits today, what we configure, what we scope.</span></li>
+      </ol>
+      <p class="dg-priv">The match runs in your browser. Nothing is sent until you choose to send it.</p>
+    </div>
+
+    <div class="dg-card" id="dg">
+      <div class="dg-steps" aria-hidden="true"><span class="dg-on">1 Describe</span><span>2 Context</span><span>3 Match</span></div>
+
+      <div class="dg-pane" data-step="1">
+        <label class="dg-lbl" for="dgText">What work takes too long, or needs tighter control?</label>
+        <textarea id="dgText" rows="5" maxlength="1200" placeholder="For example: our associates spend hours checking supplier contracts against our standard terms, and partners want every change flagged before it goes out."></textarea>
+        <div class="dg-ex" role="group" aria-label="Examples">
+          <button type="button" data-ex="We review supplier contracts against our standard terms and flag deviations for a partner to approve.">Contract review</button>
+          <button type="button" data-ex="Month-end close takes too long: reconciliations, variance notes and the management report are prepared by hand from spreadsheets.">Month-end reporting</button>
+          <button type="button" data-ex="Our policies, procedures and past client files are scattered across drives and email, and people cannot find the right version.">Find company knowledge</button>
+          <button type="button" data-ex="Leadership wants one weekly briefing with updates, decisions and open actions from every team.">Leadership briefing</button>
+          <button type="button" data-ex="After client meetings, follow-ups and next steps get lost between email and chat.">Client follow-ups</button>
+        </div>
+        <div class="dg-row"><span class="dg-err" id="dgErr" role="alert"></span><button type="button" class="btn btn-primary" id="dgNext">Next <span aria-hidden="true">→</span></button></div>
+      </div>
+
+      <div class="dg-pane" data-step="2" hidden>
+        <fieldset class="dg-q"><legend>How many people would use it?</legend>
+          <div class="dg-opts" data-q="size"><button type="button" data-v="s">Up to 25</button><button type="button" data-v="m">26 to 100</button><button type="button" data-v="l">101 to 500</button><button type="button" data-v="xl">More than 500</button></div></fieldset>
+        <fieldset class="dg-q"><legend>Where must the data stay?</legend>
+          <div class="dg-opts" data-q="data"><button type="button" data-v="own">On our own hardware</button><button type="button" data-v="iso">Isolated, no outside connection</button><button type="button" data-v="flex">Flexible</button><button type="button" data-v="ns">Not sure</button></div></fieldset>
+        <fieldset class="dg-q"><legend>When do you want to start?</legend>
+          <div class="dg-opts" data-q="when"><button type="button" data-v="q">This quarter</button><button type="button" data-v="h">Within six months</button><button type="button" data-v="x">Just exploring</button></div></fieldset>
+        <div class="dg-row"><button type="button" class="dg-back" data-go="1">← Back</button><button type="button" class="btn btn-primary" id="dgRun">See my match <span aria-hidden="true">→</span></button></div>
+      </div>
+
+      <div class="dg-pane" data-step="3" hidden>
+        <div class="dg-scan" id="dgScan" aria-hidden="true"><i></i><span>Reading your description</span><span>Matching against our products</span><span>Preparing your first match</span></div>
+        <div class="dg-out" id="dgOut" aria-live="polite"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="dg-modal" id="dgModal" hidden>
+  <div class="dg-mback" data-dg-close></div>
+  <div class="dg-dlg" role="dialog" aria-modal="true" aria-labelledby="dgMTitle">
+    <button type="button" class="dg-x" data-dg-close aria-label="Close"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+    <h3 id="dgMTitle">Send this to our team</h3>
+    <p class="dg-msub">Your description, answers and first match are included. A person reads it and replies by email.</p>
+    <form id="dgForm" novalidate>
+      <label>Name<input name="name" autocomplete="name" required></label>
+      <label>Work email<input name="email" type="email" autocomplete="email" required></label>
+      <label><span>Company <em>optional</em></span><input name="company" autocomplete="organization"></label>
+      <input class="dg-hp" type="checkbox" name="botcheck" tabindex="-1" autocomplete="off" aria-hidden="true">
+      <button type="submit" class="btn btn-primary">Send to Wise Data <span aria-hidden="true">→</span></button>
+      <p class="dg-note" id="dgNote" role="status"></p>
+      <p class="dg-alt">Prefer email? Write to <a href="mailto:be@wisedata.sg">be@wisedata.sg</a>.</p>
+    </form>
+  </div>
+</div>
+<!-- DG-END -->
