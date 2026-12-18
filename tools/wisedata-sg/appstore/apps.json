@@ -5,7 +5,7 @@
   "seo_desc": "Your company's own private AI and a complete office around it: mail, files, documents, signatures, clients, calls and notes, with agents doing the routine work. Encrypted on your devices, with hybrid post-quantum key exchange in supported flows. Plans from Team to Sovereign.",
   "foot": "One price per company, not per person. Keys stay with your company."
  },
- "order_note": "We reply from be@wisedata.sg with the order form. Nothing is charged here.",
+ "order_note": "Sending this does not place an order or charge anything. We reply from be@wisedata.sg to agree scope and price.",
  "office": {
   "name": "Wise Office",
   "logo": "--lg-office",
@@ -136,7 +136,7 @@
    "name": "Wise Office",
    "logo": "--lg-office",
    "role": "Workspace and AI agents",
-   "note": "Apps marked Enterprise come with the Enterprise and Sovereign plans.",
+   "note": "Every app here is included in every Wise Office plan. Apps marked Enterprise come with the Enterprise and Sovereign plans. Code is in development.",
    "apps": [
     {
      "id": "agents",
@@ -277,7 +277,8 @@
        "Agents as a team",
        "Claude Code, Codex and local models work as one team, and you approve the plan and the merge. Planned, not built yet."
       ]
-     ]
+     ],
+     "tag": "In development"
     },
     {
      "id": "transfer",
@@ -345,8 +346,8 @@
        "Models are installed on the device or node and picked per task."
       ],
       [
-       "No token bills",
-       "Compute is yours, so the price stays flat."
+       "Fewer per-token charges",
+       "Private compute can reduce reliance on per-token external model charges. Hardware and operating costs remain separate."
       ]
      ]
     },

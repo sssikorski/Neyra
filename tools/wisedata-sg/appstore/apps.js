@@ -120,13 +120,13 @@
     var p = form.querySelector('input[name="plan"]:checked');
     var label = 'Wise Office' + (p ? ' ' + p.value : '');
     var data = {
-      access_key: modal.getAttribute('data-key'), subject: 'Wise Store order: ' + label, from_name: 'Wise Store',
-      name: n.value.trim(), email: m.value.trim(), replyto: m.value.trim(), Order: label,
+      access_key: modal.getAttribute('data-key'), subject: 'Wise Store proposal request: ' + label, from_name: 'Wise Store',
+      name: n.value.trim(), email: m.value.trim(), replyto: m.value.trim(), 'Plan considered': label,
       Company: form.elements.company.value.trim(), People: form.elements.people.value.trim(),
-      'About the office': form.elements.usecase.value.trim(), 'Suggested setup': suggested, page: location.href
+      'Workflow': form.elements.usecase.value.trim(), 'Suggested setup': suggested, page: location.href
     };
     if (form.elements.botcheck.checked) data.botcheck = true;
-    if (!LIVE) { say('Preview: on wisedata.sg this order goes to be@wisedata.sg.'); return; }
+    if (!LIVE) { say('Preview: on wisedata.sg this request goes to be@wisedata.sg.'); return; }
     var btn = form.querySelector('button[type="submit"]'), txt = btn.textContent;
     btn.disabled = true; btn.textContent = 'Sending…';
     fetch('https://api.web3forms.com/submit', {
@@ -134,7 +134,7 @@
     }).then(function (r) {
       return r.json().catch(function () { return {}; }).then(function (j) { if (!r.ok || j.success === false) throw new Error('send failed'); });
     }).then(function () {
-      form.reset(); say('Thanks. We will reply from be@wisedata.sg with the order form.', true);
+      form.reset(); say('Thanks. We will reply from be@wisedata.sg to discuss scope. Nothing is ordered or charged.', true);
     }).catch(function () {
       say('We could not send this just now. Please write to be@wisedata.sg.');
     }).then(function () { btn.disabled = false; btn.textContent = txt; });
