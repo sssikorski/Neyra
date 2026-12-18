@@ -8,7 +8,7 @@ OUT = os.environ.get('WD_OUT', os.path.join(HERE, '..', '..', '..', 'wisedata-sg
 PAGES = [os.path.join(OUT, d, 'index.html') for d in ('', 'office', 'ghostdrive', 'onwise')]
 ANCHOR = '<!-- WORKFLOWS -->'
 HERO_LINK = '<a class="btn btn-ghost" href="#h-flow">See how it works <span aria-hidden="true">↓</span></a>'
-NEW_LINK = '<a class="btn btn-ghost" href="#h-diag">Check what fits <span aria-hidden="true">↓</span></a>'
+NEW_LINK = '<a class="btn btn-ghost" href="#h-diag">Get a free diagnosis <span aria-hidden="true">↓</span></a>'
 
 
 def read(name):
@@ -21,7 +21,7 @@ def apply(text):
     text = re.sub(r'<!-- DG-START -->.*?<!-- DG-END -->\n', '', text, flags=re.S)
     text = re.sub(r'<style id="dg-css">.*?</style>\n', '', text, flags=re.S)
     text = re.sub(r'<script id="dg-js">.*?</script>\n', '', text, flags=re.S)
-    text = text.replace(NEW_LINK, HERO_LINK)
+    text = re.sub(r'<a class="btn btn-ghost" href="#h-diag">[^<]*<span aria-hidden="true">↓</span></a>', HERO_LINK, text)
     assert ANCHOR in text, 'home workflows anchor missing'
     text = text.replace(ANCHOR, read('diag.html') + '\n' + ANCHOR, 1)
     text = text.replace(HERO_LINK, NEW_LINK, 1)
