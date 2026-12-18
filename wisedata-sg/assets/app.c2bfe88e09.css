@@ -2050,6 +2050,7 @@ li.n{color:var(--dim)!important}
 .dw-steps p{margin:0;color:var(--muted);font-size:14.5px;line-height:1.5}
 .dw-grid{display:grid;grid-template-columns:1.25fr 1fr;gap:16px;margin-top:16px}
 .dw-grid .rm-h{margin-bottom:14px}
+#h-built h2{max-width:none}
 .dw-grid ul{padding:0;margin:0}
 .dw-plans{border-color:rgba(123,151,255,.4)}
 .dw-more{display:inline-block;margin-top:16px;font:600 14px var(--f-display);color:var(--blue-hi)}

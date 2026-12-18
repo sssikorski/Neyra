@@ -77,7 +77,7 @@ else:
     s = s[:i] + hide + '\n' + s[i:]
 
 # a neutral example on the Wise Office page
-rep('Draft the investor update from the numbers in the data room.', 'Draft the board update from the numbers in the data room.')
+rep('Draft the investor update from the numbers in Drive.', 'Draft the board update from the numbers in Drive.')
 
 # the hidden Wise Data Centre view and its script leave the page; a copy is kept for when it comes back
 KEEP = os.path.join(HERE, 'datacentre')

@@ -20,7 +20,7 @@ terms_service = [
  ('services', 'What we sell', """
 <div class="tw"><table>
 <tr><th>Service</th><th>What it is</th><th>Status</th></tr>
-<tr><td>Wise Office</td><td>Software as a service: a private AI office with agents, encrypted Drive, Docs, Sign, Meet, Vault, Radar and related apps, used on your own devices and your company's node</td><td>Early access, paid plans available on request</td></tr>
+<tr><td>Wise Office</td><td>Software as a service: a private AI office with agents, encrypted Drive, Docs, Sign, CRM, Meet, Vault, Radar and related apps, used on your own devices and your company's node</td><td>Early access, paid plans available on request</td></tr>
 <tr><td>Ghostdrive Enterprise</td><td>Deployment and support for encrypted company storage and private AI on machines the customer buys and owns</td><td>Pilots under a written proposal</td></tr>
 <tr><td>OnWise</td><td>A messenger for people, AI agents and companies</td><td>In development. Nothing is sold yet; the waitlist is free</td></tr>
 </table></div>

@@ -1249,7 +1249,7 @@
    "kind": "solution",
    "label": "Wise Office for founders and executives",
    "h1": "Your private chief of staff.",
-   "lede": "Agents prepare briefs, memos and follow-ups from deal rooms, board papers and notes encrypted on your devices. Sending to someone new always waits for you.",
+   "lede": "Agents prepare briefs, memos and follow-ups from deal files, board papers and notes encrypted on your devices. Sending to someone new always waits for you.",
    "fig": "Fingerprint in the lock: a key drawn from you, and only you",
    "points": [
     {
@@ -1275,7 +1275,7 @@
     },
     {
      "app": "Wise Drive",
-     "d": "A data room with links that expire, encrypted on your devices."
+     "d": "Shared folders with links that expire, encrypted on your devices."
     },
     {
      "app": "Wise Sign",

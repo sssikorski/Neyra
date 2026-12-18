@@ -54,7 +54,8 @@ document.addEventListener('click',ev=>{if(!m.hidden&&!ev.target.closest('.nav'))
 FORM_KEY = re.search(r"KEY='([0-9a-f-]+)'", open(os.path.join(ROOT, 'seed', 'seed.js'), encoding='utf8').read()).group(1)
 
 ICONS = {
-    # Enterprise and Data Room apps
+    # Enterprise and CRM apps
+    'crm': '<circle cx="9" cy="8" r="3"/><path d="M3.5 19c.8-3 3-4.5 5.5-4.5s4.7 1.5 5.5 4.5"/><path d="M14.5 12.5l2.5-2.5 2 2 3-3"/>',
     'room': '<rect x="3.5" y="4" width="17" height="5" rx="1.2"/><path d="M5 9v9.5A1.5 1.5 0 0 0 6.5 20h11a1.5 1.5 0 0 0 1.5-1.5V9"/><path d="M10 13h4"/>',
     'search': '<circle cx="11" cy="11" r="6"/><path d="M20 20l-4.2-4.2M8.5 11h5"/>',
     'compute': '<rect x="6" y="6" width="12" height="12" rx="2"/><rect x="9.5" y="9.5" width="5" height="5" rx="1"/><path d="M9 3v3M15 3v3M9 18v3M15 18v3M3 9h3M3 15h3M18 9h3M18 15h3"/>',

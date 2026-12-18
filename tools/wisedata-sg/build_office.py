@@ -267,10 +267,10 @@ plans = plans[:plans.index('<p class="wo-more">')]
 m = hero([('Wise Office', '/office/'), ('Pricing', None)], 'Pricing', 'Simple plans. The whole company included.',
          'One monthly price per company, not per person. Every app and every agent workflow included.',
          [('Book a demo', '/office/#start', 'btn-primary')])
-m += '<section class="band bt"><div class="wrap"><span class="kc-h">Plans</span><h2>Four plans. Every app.<br>Designed with you on every one.</h2>%s<p class="fine wo-pnote">Card billing through Stripe opens to early customers first; until then, plans start on request.</p></div></section>' % plans.strip()
+m += '<section class="band bt"><div class="wrap"><span class="kc-h">Plans</span><h2>Four plans. Every app.<br>Custom-built on every one.</h2>%s<p class="fine wo-pnote">Plans start on request, by order form.</p></div></section>' % plans.strip()
 m += faq([
- {'q': 'What does every plan include?', 'a': 'Every app in Wise Office and every agent workflow, for the whole company: Drive, Docs, Sign, Messenger, Meet, Pass, private AI and agents that work under human approval. One price for the company, not per person. No add-ons, and no token bills from us. And on every plan, Designed with you: we map your use cases and set up your agents, permissions and approvals with your team.'},
- {'q': 'Do you tailor Wise Office to our company?', 'a': 'Yes, on every plan. We start from your work, design your agents and approval rules around it, and deploy on hardware you own. The depth grows with the plan: Team sets up your first workflows with your team, Business goes department by department, Enterprise has a dedicated deployment engineer, and Sovereign a deployment team at your side.'},
+ {'q': 'What does every plan include?', 'a': 'Every app in Wise Office and every agent workflow, for the whole company: Drive, Docs, Sign, CRM, Messenger, Meet, Pass, private AI and agents that work under human approval. One price for the company, not per person. No add-ons, and no token bills from us. And every plan is custom-built: we adapt the apps, agents, workflows and models to your use cases, so you get a solution, not just software.'},
+ {'q': 'Do you tailor Wise Office to our company?', 'a': 'Yes, on every plan. Each company gets its own build on our technology: we start from your work, adapt the whole stack to it and deploy on hardware you own. The depth grows with the plan: Team builds your first use cases, Business goes department by department, Enterprise has a dedicated solution team, and Sovereign a full solution team on an isolated stack.'},
  {'q': 'Which plan fits us?', 'a': 'Team for up to 25 people, Business for up to 100, Enterprise for up to 500. Sovereign is an isolated deployment for banks, government and large groups, agreed in an order form.'},
  {'q': 'Can we try it first?', 'a': 'Yes. Start with a free sandbox, move one department, then the whole company. Making an account and looking around is free.'},
  {'q': 'Why does my company need its own node?', 'a': 'Because Wise Office works at the edge. The node, on hardware your company runs, keeps the workspace’s encrypted files and runs routines while everyone is away; your people’s devices reach it directly or through our relay, which cannot open your files. Your IT starts it; in early access our team helps.'},
@@ -284,7 +284,7 @@ written.append(page('office/pricing/', 'Pricing', 'Wise Office pricing: Team US$
 
 # ---------- enterprise ----------
 m = hero([('Wise Office', '/office/'), ('Enterprise', None)], 'Wise Office for Enterprise', 'Your nodes. Your models.',
-         'Run the private AI office at the edge: on your company’s own nodes, on your premises, with models on your own servers. A dedicated deployment engineer designs it with you; your IT runs the nodes.',
+         'Run the private AI office at the edge: on your company’s own nodes, on your premises, with models on your own servers. A dedicated solution team builds it around your processes; your IT runs the nodes.',
          [('Book a demo', '/office/#start', 'btn-primary'), ('For your security team', '/office/security/', 'btn-ghost')])
 m += caps([{'t': 'On your devices', 'd': 'Always. Files are encrypted on each person’s device, and a private model can answer on the device itself, in a browser with WebGPU.'},
            {'t': 'Your company’s nodes', 'd': 'Nodes your company runs on its own hardware. They keep the workspace’s encrypted files and run routines while everyone is away. A node that does that holds your vault’s key, so on your hardware only you can read it.'},
@@ -297,7 +297,7 @@ rows = [['Requirement', 'Wise Office'],
         ['Human approval for payments, new recipients and deletions outside the vault', 'Yes, always'],
         ['Log of AI use beyond the device', 'Yes, in each person’s vault'],
         ['Data processing agreement', 'Agreed in your contract'],
-        ['Deployment designed around your use cases', 'Yes, with a dedicated deployment engineer']]
+        ['A solution custom-built for your use cases', 'Yes, by a dedicated solution team']]
 t = '<div class="wo-tw"><table class="wo-t wo-ent2"><thead><tr><th scope="col">Requirement</th><th scope="col">Wise Office</th></tr></thead><tbody>%s</tbody></table></div>' % ''.join(
     '<tr><th scope="row">%s</th><td>%s</td></tr>' % (e(a), e(b)) for a, b in rows[1:])
 m += '<section class="band bt"><div class="wrap"><span class="kc-h">Requirements</span><h2>What IT will ask.</h2><p class="lede">Our answers, in plain words.</p>%s<p class="wo-more"><a href="/office/security/">Read the technical overview <span aria-hidden="true">→</span></a></p></div></section>' % t
@@ -319,14 +319,14 @@ written.append(page('office/enterprise/', 'Enterprise', 'Wise Office for Enterpr
 m = hero([('Wise Office', '/office/'), ('Data', None)], 'Wise Data', 'Your data is your edge.',
          'Contracts, spreadsheets, correspondence and meeting notes hold what your company knows. Wise Office turns them into answers, reports and decisions, and hands them to no one.',
          [('Book a demo', '/office/#start', 'btn-primary'), ('How it stays private', '/office/security/', 'btn-ghost')])
-m += caps([{'t': 'Gather', 'd': 'Files, sheets and notes go into an encrypted Drive and a data room. Each is sealed on your device before it leaves it.'},
+m += caps([{'t': 'Gather', 'd': 'Files, sheets and notes go into an encrypted Drive, and clients and deals into the CRM. Each is sealed on your device before it leaves it.'},
            {'t': 'Understand', 'd': 'Agents read only what you allow. They summarise, compare, pull out figures and dates, and research the web around them.'},
            {'t': 'Remember', 'd': 'What the office learns becomes company knowledge you can read and correct, so the next task starts from it.'},
            {'t': 'Decide', 'd': 'Reports, tables and drafts land in your Drive for a person to check. Sending anything to someone new waits for your yes.'}],
           kc='From records to intelligence', title='Data mining, the way an office does it.').replace('class="caps"', 'class="caps wo-c4"')
 qs = ['Find every renewal and notice date across the contracts folder.', 'Turn this month’s invoices into a variance note for the board.',
       'Compare what customers asked this quarter with the last.', 'Build a chronology of the matter from the correspondence.',
-      'List the suppliers we pay most, and what each contract allows.', 'Draft the investor update from the numbers in the data room.']
+      'List the suppliers we pay most, and what each contract allows.', 'Draft the investor update from the numbers in Drive.']
 m += '<section class="band bt"><div class="wrap"><span class="kc-h">Ask</span><h2>Ask your data in plain words.</h2><p class="lede">A few of the questions a company can put to its own files.</p><div class="wo-qs">%s</div></div></section>' % ''.join('<span>%s</span>' % e(q) for q in qs)
 m += '<section class="band bt"><div class="wrap"><span class="kc-h">Digital gold, kept yours</span><h2>Data is only an asset while it is yours.</h2><div class="intg">%s</div><p class="note">Files are encrypted on your devices, so nothing we or any cloud hold can be read, mined or sold. When you turn on network AI, its operator reads each request to answer it; on your device or your own server, no one else does.</p><p class="wo-more"><a href="/office/security/">Read the technical overview <span aria-hidden="true">→</span></a></p></div></section>' % ''.join(
     '<div><b>%s</b><span>%s</span><span class="fine" style="font-family:var(--f-mono);font-size:12px">%s</span></div>' % (e(a), e(b), e(c)) for a, b, c in [

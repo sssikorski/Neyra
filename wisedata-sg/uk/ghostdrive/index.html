@@ -26,7 +26,7 @@
 <link rel="alternate" hreflang="uk-UA" href="https://wisedata.sg/uk/ghostdrive/">
 <link rel="alternate" hreflang="ar" href="https://wisedata.sg/ar/ghostdrive/">
 <link rel="alternate" hreflang="x-default" href="https://wisedata.sg/ghostdrive/">
-<link rel="stylesheet" href="/assets/app.034900addc.css">
+<link rel="stylesheet" href="/assets/app.c2bfe88e09.css">
 <style>
 .sm .nd.you rect{fill:url(#gYou);stroke:#7B97FF}
 .sm .nd.you.work rect,.sm .nd.you.done rect{fill:url(#gYou)}
@@ -154,7 +154,7 @@
       <li class="dc-rv"><div class="gs-top"><span class="gs-n">01</span></div><b>Запечатано на пристрої</b><p>Файли шифруються на ноутбуці чи телефоні ще до передачі. Ключі походять від ключа доступу (passkey) або 24 слів відновлення й залишаються у вас.</p><code>AES-256-GCM, HKDF-SHA256</code></li>
       <li class="dc-rv"><div class="gs-top"><span class="gs-n">02</span></div><b>Поділ на блоки</b><p>Кожен файл стає невеликими блоками, і кожен під час читання звіряється зі своїм відбитком. Змініть сторінку, і синхронізуються лише змінені блоки.</p><code>Блоки ≤256 KiB, SHA2-256</code></li>
       <li class="dc-rv"><div class="gs-top"><span class="gs-n">03</span></div><b>Зберігається вашими вузлами</b><p>Блоки живуть на ваших пристроях і на вузлах компанії у вашому офісі чи дата-центрі. Вміст файлів зберігається на ваших пристроях і вузлах компанії, а не в хмарі вендора.</p><code>Вузол компанії, резервний вузол</code></li>
-      <li class="dc-rv"><div class="gs-top"><span class="gs-n">04</span></div><b>Прочитано вашим ШІ</b><p>Модель працює на пристрої або на вашому вузлі. Wise Office працює з вашою Data Room і питає дозволу, перш ніж витратити кошти, підписати чи надіслати.</p><code>Модель на пристрої, ваш вузол</code></li>
+      <li class="dc-rv"><div class="gs-top"><span class="gs-n">04</span></div><b>Прочитано вашим ШІ</b><p>Модель працює на пристрої або на вашому вузлі. Wise Office працює з вашим зашифрованим Drive і питає, перш ніж витрачати, підписувати чи надсилати.</p><code>Модель на пристрої, ваш вузол</code></li>
     </ol>
     <div class="gstat">
       <div><span>Сховище, ключі доступу та слова відновлення, нотатки, пошук у пам’яті, Wise Office, синхронізація пристроїв, повідомлення, вузол компанії</span></div>
@@ -173,14 +173,14 @@
     <div class="dmd gly">
       <div class="md-vis"><svg class="iso" id="gdStack" viewBox="0 0 560 420" aria-hidden="true"></svg></div>
       <div class="md-parts" id="gdLayers">
-        <button type="button" class="gl2" data-l="0"><span class="gl-o o-wd">Wise Data</span><b>Wise Office</b><span>ШІ-агенти для кожного відділу, що працюють із вашою Data Room.</span></button>
-        <button type="button" class="gl2" data-l="1"><span class="gl-o o-gd">Ghostdrive</span><b>Зашифрована пам’ять</b><span>Сховища, нотатки, пошук у пам’яті, Data Room і синхронізація.</span></button>
+        <button type="button" class="gl2" data-l="0"><span class="gl-o o-wd">Wise Data</span><b>Wise Office</b><span>ШІ-агенти для кожного відділу, які працюють з вашим зашифрованим Drive.</span></button>
+        <button type="button" class="gl2" data-l="1"><span class="gl-o o-gd">Ghostdrive</span><b>Зашифрована пам’ять</b><span>Сейфи, нотатки, пошук у пам’яті, Drive і синхронізація.</span></button>
         <button type="button" class="gl2" data-l="2"><span class="gl-o o-wd">Wise Data</span><b>Приватні обчислення</b><span>Обладнання NVIDIA з приватними моделями та вузлами компанії.</span></button>
         <button type="button" class="gl2" data-l="3"><span class="gl-o o-you">Ви</span><b>Ваші приміщення</b><span>Ваш офіс або дата-центр.</span></button>
       </div>
     </div>
     <div class="svc">
-      <div class="dc-rv"><b>Розгортання</b><span>Ми встановлюємо вузли й обладнання, підключаємо ваші пристрої та налаштовуємо Data Room.</span></div>
+      <div class="dc-rv"><b>Розгортання</b><span>Ми встановлюємо вузли й обладнання, підключаємо ваші пристрої та налаштовуємо зашифрований Drive.</span></div>
       <div class="dc-rv"><b>Запровадження</b><span>Ми переносимо файли зі спільних дисків, налаштовуємо правила затвердження й навчаємо ваші команди.</span></div>
       <div class="dc-rv"><b>Узгодження з вимогами</b><span>Допомагаємо зіставити ваше налаштування з PDPA у Сінгапурі й Малайзії та Законом про захист персональних даних (PDP Law) Індонезії.</span></div>
       <div class="dc-rv"><b>Локальна підтримка</b><span>Команда в Сінгапурі та одна контактна особа.</span></div>
@@ -208,7 +208,7 @@
   <div class="wrap start-grid">
     <div>
       <h2>Почніть з однієї команди.</h2>
-      <p class="lede">Одна команда, одна Data Room, один вузол. Працює на ваших машинах за кілька тижнів.</p>
+      <p class="lede">Одна команда, один Drive, один вузол. Працює на ваших машинах за кілька тижнів.</p>
       <div class="path">
         <div><span class="w">ТИЖДЕНЬ 1</span><div><b>Ми обираємо сценарій.</b><span class="s">Одна команда, один масив знань, один результат, який можна виміряти.</span></div></div>
         <div><span class="w">ТИЖНІ 2–4</span><div><b>Ми встановлюємо.</b><span class="s">Вузол і обладнання NVIDIA у вашому офісі або виділене середовище за NDA.</span></div></div>
