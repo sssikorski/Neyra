@@ -174,3 +174,8 @@ body.aps-lock{overflow:hidden}
 @keyframes apsIn{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
 @media (prefers-reduced-motion:reduce){.aps-plan .aps-pr{animation:none}}
 @media (max-width:420px){.aps-plan{padding:16px}.aps-pst{gap:6px}.aps-pst li{padding:10px}.aps-pst b{font-size:15px}}
+
+/* store header without a product logo: headline only */
+.aps-pid.aps-pid-t{grid-template-columns:minmax(0,1fr)}
+.aps-pid-t h1{max-width:none;font-size:clamp(34px,3.5vw,50px)}
+.aps-pid-t .aps-ptx{grid-column:auto}

@@ -238,10 +238,9 @@ def plan_picker() -> str:
 def product_header() -> str:
     o = OFFICE
     return f"""<section class="aps-prod" aria-labelledby="aps-on">
-    <div class="aps-pid">
-      <span class="aps-logo" style="background-image:var({e(o['logo'])})" aria-hidden="true"></span>
+    <div class="aps-pid aps-pid-t">
       <div>
-        <h1 id="aps-on">{e(o['name'])}</h1>
+        <h1 id="aps-on">{e(o['headline'])}</h1>
         <p class="aps-sub">{e(o['subtitle'])}</p>
         <p class="aps-ptx">{e(o['text'])}</p>
       </div>

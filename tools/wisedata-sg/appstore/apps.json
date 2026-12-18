@@ -9,8 +9,8 @@
  "office": {
   "name": "Wise Office",
   "logo": "--lg-office",
-  "subtitle": "Private AI workspace for business teams.",
-  "text": "Turn recurring team work into controlled AI workflows. Mail, files, documents, signatures and meetings in one workspace, with AI assistants that prepare reports, review documents and research questions from your company’s information. A person approves what matters.",
+  "subtitle": "Private AI workspace, post-quantum encrypted on your own devices.",
+  "text": "AI agents and ready apps for mail, files, documents, signatures, calls and messaging, in one environment your company controls. We design and tune them around your workflows. A person approves what matters.",
   "buy": "Get Wise Office",
   "plans": [
    {
@@ -114,20 +114,21 @@
    [
     "compute",
     "Private AI on your hardware",
-    "Models run on hardware your company owns."
+    "Models run on a node your company owns. Prompts and files stay in-house."
    ],
    [
-    "office",
-    "The whole workspace in one",
-    "Mail, files, docs, sign and meet, with assistants inside."
+    "vault",
+    "Post-quantum encryption",
+    "AES-256-GCM on each device. Hybrid X25519 + ML-KEM-768 key exchange in supported flows."
    ],
    [
     "deploy",
-    "A person approves",
-    "Sending, sharing and payments wait for a person."
+    "Signed and approved",
+    "Payments, sending and sharing wait for a person. Origin records signed with ML-DSA-65 + Ed25519."
    ]
   ],
-  "dw_title": "Configured"
+  "dw_title": "Configured",
+  "headline": "Agentic intelligence, built around your company."
  },
  "layers": [
   {
