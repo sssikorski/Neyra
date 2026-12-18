@@ -1343,6 +1343,7 @@ root.addEventListener('click',function(e){
 
 /* hand over to the contact form at the bottom of the page, with the description and diagnosis filled in */
 function toForm(){
+  if(window.apsOrder){window.apsOrder(document.getElementById('dgRun'),{title:'Discuss your use case',usecase:txt.value.trim(),summary:result?summary(result):''});return}
   var biz=document.getElementById('tabBiz');if(biz)biz.click();
   var msg=document.getElementById('hmMsg'),dest=document.getElementById('hmForm')||document.getElementById('h-contact');
   if(msg)msg.value=txt.value.trim()+(result?'\n\nFirst diagnosis\n'+summary(result):'');

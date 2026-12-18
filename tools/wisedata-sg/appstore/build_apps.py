@@ -11,14 +11,46 @@ import html
 import json
 import os
 import re
+import sys
+
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import usecases  # noqa: E402
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(HERE)
 OUT = os.environ.get('WD_OUT', os.path.join(ROOT, '..', '..', 'wisedata-sg'))
 SRC = open(os.path.join(OUT, 'index.html'), encoding='utf8').read()
 DATA = json.load(open(os.path.join(HERE, 'apps.json'), encoding='utf8'))
-CSS = open(os.path.join(HERE, 'apps.css'), encoding='utf8').read()
-JS = open(os.path.join(HERE, 'apps.js'), encoding='utf8').read()
+DIAG = os.path.join(ROOT, 'diagnose')
+
+
+def _read(*parts: str) -> str:
+    with open(os.path.join(*parts), encoding='utf8') as f:
+        return f.read()
+
+
+CSS = '\n'.join([_read(HERE, 'apps.css'), _read(DIAG, 'diag.css'), _read(HERE, 'usecases.css')])
+JS = '\n'.join([_read(HERE, 'apps.js'), _read(HERE, 'usecases.js'), _read(DIAG, 'diag.js')])
+
+
+def diag_block() -> str:
+    """The home-page diagnosis, reworded for one use case and placed inside the store wrapper."""
+    h = _read(DIAG, 'diag.html')
+    swaps = [
+        ('class="band bt dg" id="h-diag"', 'class="dg" id="describe"'),
+        ('<div class="wrap dg-grid">', '<div class="dg-grid">'),
+        ('<span class="hm-k">Free diagnosis</span>', '<span class="hm-k">Your use case</span>'),
+        ('Where is your team <span class="dg-h2b">losing time?</span>', 'Describe <span class="dg-h2b">your use case.</span>'),
+        ('Describe your company the way you would brief a consultant: your team, the work, where the hours go and what you want to change. '
+         'In two minutes you see which processes AI can take over, which of our products cover them today, and what we would build around your workflow.',
+         'Tell us the process, who does it today and where the time goes. You see what AI can take over, what Wise Office covers today and what we would build for you.'),
+        ('Tell us your team size and what you do, where time is lost, and what you want to achieve.',
+         'For example: three people in finance key 400 supplier invoices a month by hand and match them to orders. We want them to handle only the exceptions.'),
+    ]
+    for a, b in swaps:
+        assert a in h, a[:40]
+        h = h.replace(a, b)
+    return h
 e = lambda t: html.escape(t, quote=True)  # noqa: E731
 
 BASES = {'v-home': '/', 'v-office': '/office/', 'v-dc': '/datacentre/', 'v-gd': '/ghostdrive/', 'v-wee': '/onwise/'}
@@ -227,7 +259,6 @@ def layer(lay: dict) -> str:
       </div>
     </div>
     <div class="aps-home"><ul class="aps-grid">{icons}</ul></div>
-    <p class="aps-lnote">{e(lay['note']).replace('US$9.99', '<span class="px" data-nocur>US$9.99</span>')}</p>
   </section>"""
 
 
@@ -292,7 +323,8 @@ def page() -> str:
   <div class="aps-list" id="aps-list" data-f="all">
   {''.join(layer(x) for x in LAYERS)}
   </div>
-  <p class="aps-foot">{e(p['foot'])}</p>
+  {usecases.render()}
+  {diag_block()}
 </section>"""
     url = 'https://wisedata.sg/apps/'
     return f"""<!doctype html>
