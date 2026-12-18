@@ -72,11 +72,6 @@ body.dg-lock{overflow:hidden}
 @media (prefers-reduced-motion:reduce){.dg-pane,.dg-out>*,.dg-dlg{animation:none;opacity:1;transform:none}.dg-scan{display:none}}
 
 .dg-h2b{display:block;background:linear-gradient(100deg,#fff 5%,var(--blue-hi) 60%,var(--electric) 100%);-webkit-background-clip:text;background-clip:text;color:transparent}
-.dg-get{list-style:none;margin:30px 0 0;padding:0;display:grid;gap:16px}
-.dg-get li{display:grid;grid-template-columns:22px 1fr;column-gap:12px}
-.dg-get li::before{content:"";grid-row:span 2;width:22px;height:22px;margin-top:2px;border-radius:7px;background:rgba(43,213,118,.12) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%232BD576' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12l5 5 9-10'/%3E%3C/svg%3E") center/13px no-repeat;border:1px solid rgba(43,213,118,.35)}
-.dg-get b{font-family:var(--f-display);font-weight:600;font-size:17px}
-.dg-get span{color:var(--muted);font-size:15px}
 .dg-hint{color:var(--muted);font-size:15px;margin:-6px 0 12px}
 .dg-cov{list-style:none;margin:0 0 16px;padding:0;display:grid;grid-template-columns:1fr 1fr;gap:8px 18px}
 .dg-cov li{font-size:14px;color:var(--dim);display:flex;gap:9px;align-items:center;transition:color .3s}
@@ -103,5 +98,9 @@ body.dg-lock{overflow:hidden}
 .dg-k0 h4 i{background:rgba(255,255,255,.06);color:var(--muted)}
 .dg-blk blockquote{margin:0 0 8px;padding:8px 14px;border-left:2px solid var(--blue-hi);color:var(--fg);font-size:15px;font-style:italic;background:rgba(44,85,240,.06);border-radius:0 10px 10px 0}
 .dg-blk ul b{color:var(--fg)}
-@media (max-width:560px){.dg-cov{grid-template-columns:1fr}.dg-meter{margin-left:0;width:100%}.dg-tool{flex:1 1 100%;justify-content:center}}
+@media (max-width:560px){.dg-tool{flex:1 1 auto;justify-content:center}}
 .dg-copy h2{font-size:clamp(34px,4.4vw,58px);line-height:1.04}
+.dg-get{display:flex;flex-wrap:wrap;gap:8px;margin-top:28px}
+.dg-get span{font-size:14px;padding:7px 14px;border-radius:999px;border:1px solid var(--line-strong);background:rgba(44,85,240,.08)}
+.dg-cov{display:flex;flex-wrap:wrap;gap:6px 14px}
+.dg-tip:empty{display:none}

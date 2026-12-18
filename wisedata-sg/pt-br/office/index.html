@@ -26,7 +26,7 @@
 <link rel="alternate" hreflang="uk-UA" href="https://wisedata.sg/uk/office/">
 <link rel="alternate" hreflang="ar" href="https://wisedata.sg/ar/office/">
 <link rel="alternate" hreflang="x-default" href="https://wisedata.sg/office/">
-<link rel="stylesheet" href="/assets/app.f09c9324c0.css">
+<link rel="stylesheet" href="/assets/app.bc4dfe2c95.css">
 <style>
 .sm .nd.you rect{fill:url(#gYou);stroke:#7B97FF}
 .sm .nd.you.work rect,.sm .nd.you.done rect{fill:url(#gYou)}
@@ -1242,23 +1242,23 @@ var APPS={
 };
 var DOMAINS=[
   {t:'Contract review',rx:/contract|clause|\bnda\b|legal|lawyer|playbook|agreement|lease|litigation|redline|matter/i,apps:['terminal','docs','agents','sign'],
-   wf:'AI checks each draft against your playbook and flags deviations. A lawyer approves every change.',link:['How it works for law firms','/office/for/law-firms/']},
+   wf:'Drafts checked against your playbook. A lawyer approves.',link:['Details →','/office/for/law-firms/']},
   {t:'Month-end and reporting',rx:/reconcil|invoice|month.?end|variance|ledger|payable|receivable|budget|forecast|financ|audit|\btax|bookkeep|expense|management report/i,apps:['terminal','docs','agents'],
-   wf:'Reconciliations, variance notes and report drafts prepared from your approved records, ready for review.',link:['How it works for finance teams','/office/for/finance/']},
+   wf:'Reconciliations and report drafts, ready for review.',link:['Details →','/office/for/finance/']},
   {t:'Client engagements',rx:/accounting firm|our clients.{0,20}(books|accounts)|bookkeeping clients|engagement/i,apps:['terminal','docs','drive'],
-   wf:'Client documents collected and first drafts prepared per engagement, with a reviewer sign-off.',link:['How it works for accounting firms','/office/for/accounting/']},
+   wf:'Documents collected and drafts prepared per client.',link:['Details →','/office/for/accounting/']},
   {t:'Leadership briefings',rx:/board|briefing|leadership|\bceo\b|executive|partners? meeting|weekly update|status report/i,apps:['terminal','docs','meet'],
-   wf:'Updates, decisions and open actions from every team in one brief for leadership.',link:['How it works for executives','/office/for/executives/']},
+   wf:'One weekly brief from every team.',link:['Details →','/office/for/executives/']},
   {t:'Finding information',rx:/find|search|scattered|knowledge|polic|procedure|\bsop|onboarding|archive|latest version|shared drive|where (is|are)/i,apps:['gd','terminal','drive'],
-   wf:'Answers from your approved files, each with a link back to the source document.',link:['See Ghostdrive Enterprise','/ghostdrive/']},
+   wf:'Answers from your files, with the source.',link:['Details →','/ghostdrive/']},
   {t:'Sales and proposals',rx:/sales|deal|\bleads?\b|proposal|pipeline|\brfp|tender|quotation|prospect/i,apps:['terminal','docs','agents','sign'],
-   wf:'Account history, research and proposal drafts ready before each client conversation.',link:['See team workflows','/office/#teams']},
+   wf:'Research and proposal drafts before every call.',link:['Details →','/office/#teams']},
   {t:'Internal requests',rx:/request|approv|procure|purchase|\bhr\b|leave|hiring|recruit|ticket|vendor|supplier|logistic|inventory/i,apps:['agents','city','terminal'],
-   wf:'Repeatable requests become tracked steps, each with an owner and an approval point.',link:['See team workflows','/office/#teams']},
+   wf:'Requests tracked, with owners and approvals.',link:['Details →','/office/#teams']},
   {t:'Follow-ups',rx:/follow.?up|meeting|minutes|inbox|email|whatsapp|chat|calls?\b|next steps/i,apps:['meet','terminal','onwise'],
-   wf:'Meeting notes and next steps captured and assigned, so nothing is lost between email and chat.',link:['Conheça o OnWise','/onwise/']},
+   wf:'Next steps captured and assigned.',link:['Details →','/onwise/']},
   {t:'Sensitive data',rx:/confidential|sensitive|privacy|\bpdpa|gdpr|secur|password|patient|medical|clinic|personal data/i,apps:['drive','vault','radar'],
-   wf:'Encryption, access rules and alerts set up for the data you name as sensitive.',link:['See how it works in healthcare','/office/for/healthcare/']}
+   wf:'Encryption, access rules and alerts.',link:['Details →','/office/for/healthcare/']}
 ];
 var COVER={
   team:/\b\d[\d,]*\s*(-|to)?\s*\d*\s*(-?person|people|staff|employees|lawyers|accountants|doctors|members|fte|headcount)|team of|we are an? |our (firm|company|team|department|practice)/i,
@@ -1287,29 +1287,28 @@ var txt=document.getElementById('dgText'),err=document.getElementById('dgErr'),o
     tip=document.getElementById('dgTip'),meter=document.getElementById('dgMeter'),result=null;
 function esc(s){return String(s).replace(/[&<>"']/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
 function go(n){root.querySelectorAll('.dg-pane').forEach(function(p){p.hidden=p.getAttribute('data-step')!==String(n)});
-  root.querySelectorAll('.dg-steps span').forEach(function(s,i){s.classList.toggle('dg-on',i<n)})}
+  }
 
 /* coverage checklist and meter, updated as the visitor types or dictates */
 function covered(t){var c={};Object.keys(COVER).forEach(function(k){c[k]=COVER[k].test(t)});return c}
 function cover(){var c=covered(txt.value),n=0;
   document.querySelectorAll('#dgCov li').forEach(function(li){var on=c[li.getAttribute('data-k')];li.classList.toggle('ok',on);if(on)n++});
-  meter.querySelector('b').style.width=(n/6*100)+'%';meter.querySelector('span').textContent=n+' of 6 points';meter.classList.toggle('full',n>=5)}
+  meter.querySelector('b').style.width=(n/6*100)+'%';meter.querySelector('span').textContent=n+'/6';meter.classList.toggle('full',n>=5)}
 txt.addEventListener('input',cover);
 
 /* voice input, where the browser offers speech recognition */
 var SR=window.SpeechRecognition||window.webkitSpeechRecognition,mic=document.getElementById('dgMic'),rec=null,base='';
-function micOff(){if(rec){rec.onend=null;rec.stop();rec=null}mic.setAttribute('aria-pressed','false');mic.querySelector('span').textContent='Speak instead'}
+function micOff(){if(rec){rec.onend=null;rec.stop();rec=null}mic.setAttribute('aria-pressed','false');mic.querySelector('span').textContent='Dictate'}
 mic.addEventListener('click',function(){
-  if(rec){micOff();tip.textContent='Voice input stopped. Edit the text if anything was misheard.';return}
-  if(!SR){tip.textContent='Voice input is not available in this browser. Try Chrome, Edge or Safari, or the microphone on your phone keyboard.';return}
+  if(rec){micOff();return}
+  if(!SR){tip.textContent='Voice input is not supported in this browser.';return}
   rec=new SR();rec.continuous=true;rec.interimResults=true;rec.lang=document.documentElement.lang||'en-US';
   base=txt.value?txt.value.replace(/\s*$/,' '):'';
   rec.onresult=function(e){var fin='',tmp='';for(var i=e.resultIndex;i<e.results.length;i++){var r=e.results[i];if(r.isFinal)fin+=r[0].transcript;else tmp+=r[0].transcript}
     if(fin){base+=fin.trim()+' '}txt.value=base+tmp;cover()};
-  rec.onerror=function(e){tip.textContent=e.error==='not-allowed'?'Microphone access was blocked. Allow it in your browser settings, or type instead.':'Voice input stopped. You can try again or type instead.';micOff()};
+  rec.onerror=function(e){tip.textContent=e.error==='not-allowed'?'Microphone access is blocked.':'';micOff()};
   rec.onend=function(){micOff()};
-  try{rec.start();mic.setAttribute('aria-pressed','true');mic.querySelector('span').textContent='Listening. Tap to stop';
-    tip.textContent='Speak freely about your team, the work, where time is lost and what you want to change. Your browser\'s speech service turns it into text.'}
+  try{rec.start();mic.setAttribute('aria-pressed','true');mic.querySelector('span').textContent='Listening…';tip.textContent=''}
   catch(_){micOff()}});
 
 /* prompt for the visitor's own AI assistant */
@@ -1317,15 +1316,14 @@ document.getElementById('dgPrompt').addEventListener('click',async function(){
   var ok=false;try{await navigator.clipboard.writeText(PROMPT);ok=true}catch(_){}
   if(!ok){var a=document.createElement('textarea');a.value=PROMPT;a.setAttribute('readonly','');a.style.cssText='position:fixed;opacity:0';document.body.appendChild(a);a.select();
     try{ok=document.execCommand('copy')}catch(_){}a.remove()}
-  this.querySelector('span').textContent=ok?'Prompt copied':'Copy failed';var b=this;setTimeout(function(){b.querySelector('span').textContent='Copy a prompt for your AI assistant'},2600);
-  tip.textContent=ok?'Paste the prompt into the AI assistant your team uses. It drafts the description from what it knows about your work. Check it, then paste the answer here.':'Your browser blocked copying. Write to be@wisedata.sg and we will send you the prompt.'});
+  this.querySelector('span').textContent=ok?'Copied':'Copy failed';var b=this;setTimeout(function(){b.querySelector('span').textContent='Copy AI prompt'},2000)});
 
 function teamSize(t){var m=t.match(/(\d[\d,]*)\s*(?:-|to)?\s*(?:\d+\s*)?(?:-?person|people|staff|employees|lawyers|accountants|doctors|members|fte)/i)||t.match(/team of (\d[\d,]*)/i);
   return m?parseInt(m[1].replace(/,/g,''),10):0}
-function plan(n){if(!n)return null;if(n<=25)return['Equipe','up to 25 people'];if(n<=100)return['Empresa','up to 100 people'];if(n<=500)return['Enterprise','up to 500 people, with your own node and private models'];return['Enterprise ou Sovereign','scoped by order form']}
-function deploy(t){if(/air.?gap|isolated|offline|no internet|no outside/i.test(t))return['An isolated deployment, scoped as Sovereign.',0];
-  if(/on.?prem|premises|own (server|hardware|infrastructure)|in.?house|must stay|singapore/i.test(t))return['Deployed on hardware your company owns.',0];
-  return['We recommend a deployment pattern once we know your data rules.',1]}
+function plan(n){if(!n)return null;if(n<=25)return['Equipe','up to 25 people'];if(n<=100)return['Empresa','up to 100 people'];if(n<=500)return['Enterprise','up to 500 people'];return['Enterprise ou Sovereign','scoped by order form']}
+function deploy(t){if(/air.?gap|isolated|offline|no internet|no outside/i.test(t))return['Isolated deployment (Sovereign).',0];
+  if(/on.?prem|premises|own (server|hardware|infrastructure)|in.?house|must stay|singapore/i.test(t))return['On hardware you own.',0];
+  return['Deployment to be chosen with you.',1]}
 function quotes(t){return t.split(/(?<=[.!?])\s+|\n+/).filter(function(s){return PAIN.test(s)&&s.length>20}).slice(0,2).map(function(s){s=s.trim();return s.length>240?s.slice(0,237)+'…':s})}
 
 function diagnose(t){
@@ -1336,14 +1334,14 @@ function diagnose(t){
 
 function render(m){
   var i=0,h='';function st(){return' style="--i:'+(i++)+'"'}
-  h+='<div class="dg-rh"'+st()+'><span class="hm-k">Your first diagnosis</span><div class="dg-heard">'+(m.hits.length?m.hits.map(function(x){return'<span class="dg-tag">'+esc(x.d.t)+'</span>'}).join(''):'<span class="dg-tag">A process to look at closely</span>')+(m.size?'<span class="dg-tag dg-tag2">'+m.size+' people</span>':'')+'</div></div>';
-  if(m.q.length)h+='<div class="dg-blk dg-k0"'+st()+'><h4><i>What we heard</i>Where time is lost today</h4>'+m.q.map(function(s){return'<blockquote>'+esc(s)+'</blockquote>'}).join('')+'</div>';
-  h+='<div class="dg-blk dg-k2"'+st()+'><h4><i>Start here</i>Where AI takes work off your team</h4><ul>'+(m.hits.length?m.hits.map(function(x){return'<li><b>'+esc(x.d.t)+'.</b> '+esc(x.d.wf)+' <a href="'+x.d.link[1]+'">'+esc(x.d.link[0])+' →</a></li>'}).join(''):'<li>Your description does not match one of our standard workflows yet. That is common for operations that are specific to a business. Send it to us and we will tell you honestly whether and how it fits.</li>')+'</ul></div>';
-  h+='<div class="dg-blk dg-k1"'+st()+'><h4><i>Ready now</i>Products that fit today</h4><div class="dg-apps">'+m.apps.map(function(a){var p=APPS[a];return'<a class="dg-app" href="'+p[2]+'"><b>'+esc(p[0])+'</b><span>'+esc(p[1])+'</span></a>'}).join('')+'</div></div>';
-  h+='<div class="dg-blk dg-k3"'+st()+'><h4><i>Built for you</i>What we scope and quote separately</h4><ul>'+(m.sys.length?'<li>Connecting to your '+esc(m.sys.join(', '))+'. We review it in discovery and do not assume a ready-made connector.</li>':'')+'<li>Any workflow beyond the standard apps. You get the scope and the price before any work starts.</li></ul></div>';
-  h+='<div class="dg-blk dg-k4"'+st()+'><h4><i>Setup</i>What it would run on</h4><ul>'+(m.plan?'<li>Plan: <b>'+esc(m.plan[0])+'</b>, '+esc(m.plan[1])+'. <a href="/pt-br/office/pricing/">See pricing →</a></li>':'<li>The plan depends on how many people use it. <a href="/pt-br/office/pricing/">See pricing →</a></li>')+'<li>'+esc(m.dep[0])+(m.dep[1]?' <a href="/pt-br/deployment/">Deployment options →</a>':'')+'</li></ul></div>';
-  h+='<p class="dg-fine"'+st()+'>This first diagnosis is matched automatically against our product catalogue. It is not a quote or a promise of results. Our team reads every description before replying.</p>';
-  h+='<div class="dg-cta"'+st()+'><button type="button" class="btn btn-primary" id="dgSend">Get a reply from our team <span aria-hidden="true">→</span></button><button type="button" class="dg-back" data-go="1">Edit my description</button></div>';
+  h+='<div class="dg-rh"'+st()+'><span class="hm-k">Your diagnosis</span><div class="dg-heard">'+(m.hits.length?m.hits.map(function(x){return'<span class="dg-tag">'+esc(x.d.t)+'</span>'}).join(''):'<span class="dg-tag">A process to look at closely</span>')+(m.size?'<span class="dg-tag dg-tag2">'+m.size+' people</span>':'')+'</div></div>';
+  if(m.q.length)h+='<div class="dg-blk dg-k0"'+st()+'><h4>Where time is lost</h4>'+m.q.map(function(s){return'<blockquote>'+esc(s)+'</blockquote>'}).join('')+'</div>';
+  h+='<div class="dg-blk dg-k2"'+st()+'><h4><i>Start here</i>What to automate</h4><ul>'+(m.hits.length?m.hits.map(function(x){return'<li><b>'+esc(x.d.t)+'.</b> '+esc(x.d.wf)+' <a href="'+x.d.link[1]+'">'+esc(x.d.link[0])+'</a></li>'}).join(''):'<li>No standard match yet. Send it to us and we will tell you if it fits.</li>')+'</ul></div>';
+  h+='<div class="dg-blk dg-k1"'+st()+'><h4><i>Ready now</i>What runs today</h4><div class="dg-apps">'+m.apps.map(function(a){var p=APPS[a];return'<a class="dg-app" href="'+p[2]+'"><b>'+esc(p[0])+'</b><span>'+esc(p[1])+'</span></a>'}).join('')+'</div></div>';
+  h+='<div class="dg-blk dg-k3"'+st()+'><h4><i>Custom</i>What we build</h4><ul>'+(m.sys.length?'<li>Connection to your '+esc(m.sys.join(', '))+'.</li>':'')+'<li>Anything beyond the standard apps. Quoted before work starts.</li></ul></div>';
+  h+='<div class="dg-blk dg-k4"'+st()+'><h4><i>Setup</i>Plan and deployment</h4><ul>'+(m.plan?'<li><b>'+esc(m.plan[0])+'</b> plan, '+esc(m.plan[1])+'. <a href="/pt-br/office/pricing/">Pricing →</a></li>':'<li>Plan depends on team size. <a href="/pt-br/office/pricing/">Pricing →</a></li>')+'<li>'+esc(m.dep[0])+(m.dep[1]?' <a href="/pt-br/deployment/">Options →</a>':'')+'</li></ul></div>';
+  h+='<p class="dg-fine"'+st()+'>Automatic first match. Not a quote.</p>';
+  h+='<div class="dg-cta"'+st()+'><button type="button" class="btn btn-primary" id="dgSend">Talk to our team <span aria-hidden="true">→</span></button><button type="button" class="dg-back" data-go="1">Edit</button></div>';
   out.innerHTML=h}
 
 function summary(m){return['Areas: '+(m.hits.map(function(x){return x.d.t}).join(', ')||'none matched'),'Team size: '+(m.size||'not stated'),
@@ -1352,7 +1350,7 @@ function summary(m){return['Areas: '+(m.hits.map(function(x){return x.d.t}).join
 root.addEventListener('click',function(e){
   var g=e.target.closest('[data-go]');if(g){go(1);txt.focus();return}
   if(e.target.closest('#dgRun')){var t=txt.value.trim();
-    if(t.length<60){err.textContent='Add a few sentences: your team, the work, and where time is lost.';txt.focus();return}
+    if(t.length<60){err.textContent='Tell us a bit more.';txt.focus();return}
     err.textContent='';micOff();go(2);result=diagnose(t);out.innerHTML='';scan.hidden=false;
     if(root.getBoundingClientRect().top<0)root.scrollIntoView({block:'start',behavior:RM?'auto':'smooth'});
     setTimeout(function(){scan.hidden=true;render(result)},RM?0:1600);return}
@@ -1368,7 +1366,7 @@ form.addEventListener('submit',async function(e){
   e.preventDefault();
   var n=form.elements.name,m=form.elements.email,bad=null;
   [n,m].forEach(function(i){var b=!i.value.trim()||(i.type==='email'&&!/^\S+@\S+\.\S+$/.test(i.value.trim()));i.style.borderColor=b?'#E5484D':'';if(b&&!bad)bad=i});
-  if(bad){bad.focus();say('Please add your name and a valid work email.');return}
+  if(bad){bad.focus();say('Add your name and work email.');return}
   if(!LIVE){say('Prévia: no wisedata.sg isto vai para be@wisedata.sg.');return}
   var data={access_key:KEY,subject:'Wise Data: operations diagnosis',from_name:'Wise Data website',name:n.value.trim(),email:m.value.trim(),replyto:m.value.trim(),
     Company:form.elements.company.value.trim(),'Company today':txt.value.trim(),'First diagnosis':result?summary(result):'',page:location.href};
@@ -1376,8 +1374,8 @@ form.addEventListener('submit',async function(e){
   var btn=form.querySelector('button[type="submit"]'),t=btn.innerHTML;btn.disabled=true;btn.textContent='Enviando…';
   try{var r=await fetch('https://api.web3forms.com/submit',{method:'POST',headers:{'Content-Type':'application/json',Accept:'application/json'},body:JSON.stringify(data)});
     var j=await r.json().catch(function(){return{}});if(!r.ok||j.success===false)throw new Error('send failed');
-    form.reset();say('Thanks. We have your description and will reply by email.',true)}
-  catch(_){say('Não conseguimos enviar agora. Escreva para be@wisedata.sg.')}
+    form.reset();say('Sent. We will reply by email.',true)}
+  catch(_){say('Not sent. Write to be@wisedata.sg.')}
   finally{btn.disabled=false;btn.innerHTML=t}});
 })();
 </script>

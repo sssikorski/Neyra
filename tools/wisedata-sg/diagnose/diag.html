@@ -3,46 +3,38 @@
 <section class="band bt dg" id="h-diag" aria-labelledby="dgTitle">
   <div class="wrap dg-grid">
     <div class="dg-copy">
-      <span class="hm-k">Free operations diagnosis</span>
-      <h2 id="dgTitle">Tell us where the work gets stuck. <span class="dg-h2b">See what to fix first.</span></h2>
-      <p class="lede">Most teams know where hours disappear. Few know which part AI should take over, which part stays with people, and what it would take. Describe your company as it is today and get a first diagnosis in a couple of minutes.</p>
-      <ul class="dg-get">
-        <li><b>Where AI saves time in your work</b><span>The processes worth taking on first, based on what you describe.</span></li>
-        <li><b>What you can run now</b><span>Products that fit today, without development.</span></li>
-        <li><b>What needs building</b><span>Custom parts, scoped and quoted before any work starts.</span></li>
-        <li><b>The setup that fits</b><span>Plan and deployment matched to your team size and data rules.</span></li>
-      </ul>
-      <p class="dg-priv">Nothing reaches us until you press Send. No sign-up to see your diagnosis.</p>
+      <span class="hm-k">Free diagnosis</span>
+      <h2 id="dgTitle">Where is your team <span class="dg-h2b">losing time?</span></h2>
+      <p class="lede">Describe your company. Get a diagnosis in two minutes.</p>
+      <div class="dg-get"><span>What to automate</span><span>What runs today</span><span>What we build</span></div>
     </div>
 
     <div class="dg-card" id="dg">
-      <div class="dg-steps" aria-hidden="true"><span class="dg-on">1 Describe</span><span>2 Diagnosis</span><span>3 Reply</span></div>
 
       <div class="dg-pane" data-step="1">
-        <label class="dg-lbl" for="dgText">Describe your company or department as it is today</label>
-        <p class="dg-hint">The more concrete, the sharper the diagnosis. Cover these points:</p>
+        <label class="dg-lbl" for="dgText">Your company today</label>
         <ul class="dg-cov" id="dgCov">
-          <li data-k="team">Who you are and how many people</li>
-          <li data-k="work">What the team does day to day</li>
-          <li data-k="pain">Where time and money are lost</li>
-          <li data-k="goal">What you want to achieve</li>
-          <li data-k="first">What you would change first</li>
-          <li data-k="data">Where your data must stay</li>
+          <li data-k="team">Team size</li>
+          <li data-k="work">What you do</li>
+          <li data-k="pain">Pain points</li>
+          <li data-k="goal">Goals</li>
+          <li data-k="first">First priority</li>
+          <li data-k="data">Data rules</li>
         </ul>
         <div class="dg-field">
-          <textarea id="dgText" rows="8" maxlength="4000" placeholder="Example: We are a 40-person law firm in Singapore, mostly corporate and employment work. Associates spend 10 or more hours a week checking contracts against our standard terms, and client files sit across email and shared drives, so finding the latest version takes time. We want to take on more matters without hiring and cut first-review time in half. First we would change contract review. Client data must stay on our own premises."></textarea>
+          <textarea id="dgText" rows="8" maxlength="4000" placeholder="We're a 40-person law firm. Contract review takes 10+ hours a week, files are scattered. We want to grow without hiring. Client data must stay on-site."></textarea>
           <div class="dg-tools">
-            <button type="button" class="dg-tool" id="dgMic" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg><span>Speak instead</span></button>
-            <button type="button" class="dg-tool" id="dgPrompt"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V5a1 1 0 0 0-1-1H5a1 1 0 0 0-1 1v10a1 1 0 0 0 1 1h3"/></svg><span>Copy a prompt for your AI assistant</span></button>
-            <span class="dg-meter" id="dgMeter" aria-live="polite"><i><b style="width:0"></b></i><span>0 of 6 points</span></span>
+            <button type="button" class="dg-tool" id="dgMic" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg><span>Dictate</span></button>
+            <button type="button" class="dg-tool" id="dgPrompt" title="Paste into your AI assistant, then paste its answer here"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V5a1 1 0 0 0-1-1H5a1 1 0 0 0-1 1v10a1 1 0 0 0 1 1h3"/></svg><span>Copy AI prompt</span></button>
+            <span class="dg-meter" id="dgMeter" aria-live="polite"><i><b style="width:0"></b></i><span>0/6</span></span>
           </div>
         </div>
-        <p class="dg-tip" id="dgTip" role="status">Already use an AI assistant at work? Copy our prompt, paste it there, and paste its answer back here.</p>
-        <div class="dg-row"><span class="dg-err" id="dgErr" role="alert"></span><button type="button" class="btn btn-primary" id="dgRun">Get my diagnosis <span aria-hidden="true">→</span></button></div>
+        <p class="dg-tip" id="dgTip" role="status"></p>
+        <div class="dg-row"><span class="dg-err" id="dgErr" role="alert"></span><button type="button" class="btn btn-primary" id="dgRun">Get diagnosis <span aria-hidden="true">→</span></button></div>
       </div>
 
       <div class="dg-pane" data-step="2" hidden>
-        <div class="dg-scan" id="dgScan" aria-hidden="true"><i></i><span>Reading your description</span><span>Finding where time is lost</span><span>Matching what we can deploy</span></div>
+        <div class="dg-scan" id="dgScan" aria-hidden="true"><i></i><span>Reading</span><span>Matching</span></div>
         <div class="dg-out" id="dgOut" aria-live="polite"></div>
       </div>
     </div>
@@ -53,16 +45,15 @@
   <div class="dg-mback" data-dg-close></div>
   <div class="dg-dlg" role="dialog" aria-modal="true" aria-labelledby="dgMTitle">
     <button type="button" class="dg-x" data-dg-close aria-label="Close"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
-    <h3 id="dgMTitle">Get a reply from our team</h3>
-    <p class="dg-msub">We read your description and diagnosis, then reply by email with what we would set up first and what it would take. No obligation.</p>
+    <h3 id="dgMTitle">Talk to our team</h3>
+    <p class="dg-msub">We reply by email with what to set up first.</p>
     <form id="dgForm" novalidate>
       <label>Name<input name="name" autocomplete="name" required></label>
       <label>Work email<input name="email" type="email" autocomplete="email" required></label>
       <label><span>Company <em>optional</em></span><input name="company" autocomplete="organization"></label>
       <input class="dg-hp" type="checkbox" name="botcheck" tabindex="-1" autocomplete="off" aria-hidden="true">
-      <button type="submit" class="btn btn-primary">Send to Wise Data <span aria-hidden="true">→</span></button>
+      <button type="submit" class="btn btn-primary">Send <span aria-hidden="true">→</span></button>
       <p class="dg-note" id="dgNote" role="status"></p>
-      <p class="dg-alt">Prefer email? Write to <a href="mailto:be@wisedata.sg">be@wisedata.sg</a>.</p>
     </form>
   </div>
 </div>
