@@ -27,6 +27,9 @@ open(os.path.join(OUT, 'assets', 'site.css'), 'w', encoding='utf8').write(css + 
 .sub-hero .hx-bg{opacity:.75}
 .sub-hero h1{font-family:var(--f-display);font-size:clamp(44px,6.4vw,88px);line-height:1;font-weight:600;letter-spacing:-.018em;margin-top:18px;max-width:16ch}
 .sub-hero .lede{max-width:60ch;color:var(--fg);opacity:.86}
+.sub-hero h1.lg{font-size:clamp(36px,4.6vw,64px);line-height:1.04;max-width:22ch}
+.wo-buyer{margin-top:14px}
+@media (max-width:430px){body.sub .nav-r>.btn-primary{display:none}}
 .crumb{display:flex;flex-wrap:wrap;gap:8px;align-items:center;font-family:var(--f-mono);font-size:11.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--dim)}
 .crumb a{color:var(--muted);text-decoration:none}.crumb a:hover{color:var(--fg)}
 .crumb i{font-style:normal;color:var(--dim)}
@@ -181,11 +184,12 @@ def hero(crumbs, label, h1, lede, ctas, chip=None):
     cr = ' <i>/</i> '.join('<a href="%s">%s</a>' % (h, e(t)) if h else '<span>%s</span>' % e(t) for t, h in crumbs)
     ch = ' <span class="chip">%s</span>' % e(chip) if chip else ''
     btns = ''.join('<a class="btn %s" href="%s"%s>%s</a>' % (c, h, ' rel="noopener"' if h.startswith('http') else '', t) for t, h, c in ctas)
+    lg = ' class="lg"' if len(h1) > 40 else ''
     return f"""<section class="sub-hero">
   <div class="hx-bg" aria-hidden="true"><div class="hx-aur a1"></div><div class="hx-aur a2"></div><div class="hx-vign"></div></div>
   <div class="wrap">
     <nav class="crumb" aria-label="Breadcrumb">{cr}</nav>
-    <h1><span class="kc-h" style="margin-top:34px;font-weight:500">{e(label)}<span class="sr">: </span>{ch}</span>{e(h1)}</h1>
+    <h1{lg}><span class="kc-h" style="margin-top:34px;font-weight:500">{e(label)}<span class="sr">: </span>{ch}</span>{e(h1)}</h1>
     <p class="lede">{e(lede)}</p>
     <div class="hx-cta">{btns}</div>
   </div>
@@ -205,9 +209,9 @@ def faq(items, title='Questions, answered.'):
     return '<section class="band bt"><div class="wrap"><span class="kc-h">FAQ</span><h2>%s</h2><div class="wo-faq">%s</div></div></section>' % (e(title), qs)
 
 
-def cta(title='Think beyond smart.', lede='Tell us the first piece of work worth handing to agents. We start small and on your terms.'):
+def cta(title='Think beyond smart.', lede='Tell us which recurring task should be easier. We start with one workflow and measure what changes.'):
     return f"""<section class="band bt start-cta"><div class="wrap"><span class="kc-h">Your office. Your keys.</span><h2>{e(title)}</h2><p class="lede">{e(lede)}</p>
-<div class="wo-ctas"><a class="btn btn-primary" href="/office/#start">Book a demo</a><a class="btn btn-ghost" href="/office/pricing/">See pricing</a></div></div></section>"""
+<div class="wo-ctas"><a class="btn btn-primary" href="/office/#start">Discuss a workflow</a><a class="btn btn-ghost" href="/office/pricing/">See pricing</a></div></div></section>"""
 
 
 def table(rows, cmp=False):
@@ -228,7 +232,7 @@ written = []
 for slug, p in C['products'].items():
     name = p['label']
     m = hero([('Wise Office', '/office/'), ('Apps', '/office/#apps'), (name, None)], name, p['h1'], p['lede'],
-             [('Book a demo', '/office/#start', 'btn-primary'), ('See pricing', '/office/pricing/', 'btn-ghost')],
+             [('Discuss a workflow', '/office/#start', 'btn-primary'), ('See pricing', '/office/pricing/', 'btn-ghost')],
              chip='Preview' if p.get('preview') else None)
     m += caps(p['points'], kc='What it does', title='What %s does.' % name)
     steps = ''.join('<li>%s</li>' % e(s) for s in p['steps'])
@@ -249,7 +253,15 @@ for slug, p in C['products'].items():
 for slug, s in C['solutions'].items():
     short = s['label'].replace('Wise Office for ', '')
     m = hero([('Wise Office', '/office/'), ('Solutions', '/office/#for'), (short[:1].upper() + short[1:], None)], s['label'], s['h1'], s['lede'],
-             [('Book a demo', '/office/#start', 'btn-primary'), ('See pricing', '/office/pricing/', 'btn-ghost')])
+             [('Discuss a workflow', '/office/#start', 'btn-primary'), ('See pricing', '/office/pricing/', 'btn-ghost')])
+    if s.get('workflows'):
+        m = m.replace('<div class="hx-cta">', '<p class="fine wo-buyer">%s</p><div class="hx-cta">' % e(s['buyer']), 1) if s.get('buyer') else m
+        wf = ''.join('<div class="hm-sec"><span class="dw-n">%02d</span><b>%s</b><p>%s</p></div>' % (i + 1, e(w['t']), e(w['d'])) for i, w in enumerate(s['workflows']))
+        ms = ''.join('<li>%s</li>' % e(x) for x in s['measures'])
+        m += ('<section class="band bt"><div class="wrap"><span class="kc-h">Workflows</span><h2>Three workflows to start with.</h2><div class="hm-secs">%s</div>'
+              '<div class="dw-grid"><div class="rm-col"><span class="rm-h">What a pilot measures</span><ul>%s</ul></div><div class="rm-col"><span class="rm-h">Who stays in control</span><ul><li>%s</li></ul>'
+              '<a class="dw-more" href="/how-we-measure/">How we measure <span aria-hidden="true">→</span></a></div></div>'
+              '<div class="wo-ctas" style="margin-top:28px"><a class="btn btn-primary" href="/office/#start">Scope a pilot</a></div></div></section>') % (wf, ms, e(s['control']))
     m += caps(s['points'], kc='The problem', title='What gets in the way.')
     helps = ''.join('<div><b><a href="/office/%s/">%s</a></b><span>%s</span></div>' % (APP_BY_NAME.get(h['app'], 'agents'), e(h['app']), e(h['d'])) for h in s['helps'])
     m += '<section class="band bt"><div class="wrap"><span class="kc-h">Wise Office</span><h2>How Wise Office helps.</h2><div class="intg wo-helps">%s</div></div></section>' % helps
@@ -264,15 +276,55 @@ for slug, s in C['solutions'].items():
 # ---------- pricing ----------
 plans = SRC[SRC.index('<div class="wo-plans p4">'):]
 plans = plans[:plans.index('<p class="wo-more">')]
-m = hero([('Wise Office', '/office/'), ('Pricing', None)], 'Pricing', 'Simple plans. The whole company included.',
-         'One monthly price per company, not per person. Every app and every agent workflow included.',
-         [('Book a demo', '/office/#start', 'btn-primary')])
-m += '<section class="band bt"><div class="wrap"><span class="kc-h">Plans</span><h2>Four plans. Every app.<br>Custom-built on every one.</h2>%s<p class="fine wo-pnote">Plans start on request, by order form.</p></div></section>' % plans.strip()
+m = hero([('Wise Office', '/office/'), ('Pricing', None)], 'Pricing', 'Simple plans. One price per company.',
+         'One monthly price per company, not per person, for the Wise Office apps and agent workflows. Hardware, implementation and any outside AI provider are shown as separate cost lines.',
+         [('Discuss a workflow', '/office/#start', 'btn-primary')])
+m += '<section class="band bt"><div class="wrap"><span class="kc-h">Plans</span><h2>Four plans.<br>One price per company.</h2>%s<p class="fine wo-pnote">Plans start on request, by order form.</p></div></section>' % plans.strip()
+
+COSTS = [('Wise Data subscription', 'The Wise Office plan: one yearly price per company, set by plan size, for the apps and agent workflows. What your plan covers is set out in the order form.'),
+         ('Infrastructure', 'Hardware your company owns, such as a Mac mini to start or a DGX Spark for larger local models, plus installation, networking and operation. Wise Data does not host your data or rent you compute.'),
+         ('External AI services', 'Optional. If you connect an outside model provider, you contract with that provider and it bills your own account directly. Wise Data does not bill you for that usage.'),
+         ('Implementation and support', 'Integration with your systems, data migration, training and ongoing support where your scope needs them. Quoted in the proposal after scoping.')]
+m += '<section class="band bt" id="cost"><div class="wrap"><span class="kc-h">Total cost</span><h2>Understand the full cost<br>before you deploy.</h2><p class="lede">A private AI deployment has more than one cost line. We show each of them in the proposal, so the decision is made on the full cost, not only the subscription.</p><div class="hm-secs wo-c4">%s</div></div></section>' % ''.join(
+    '<div class="hm-sec"><span class="dw-n">%02d</span><b>%s</b><p>%s</p></div>' % (i + 1, e(a), e(b)) for i, (a, b) in enumerate(COSTS))
+m += """<section class="band bt" id="calc"><div class="wrap"><span class="kc-h">Baseline</span><h2>What does this workflow<br>cost today?</h2><p class="lede">Start with the cost of the work as it is done now. Enter your own figures; nothing is sent anywhere.</p>
+<style>.wo-calc{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:16px;margin-top:40px}.wo-calc form,.wo-calc .wc-out{border:1px solid var(--line);border-radius:22px;padding:26px;background:linear-gradient(180deg,#0D1222,#090C16)}.wo-calc form{display:grid;gap:16px;min-width:0}.wo-calc .wc-out{display:block;min-width:0}.wo-calc .wc-out .dw-n{display:block;line-height:1.5}.wo-calc label{display:grid;gap:7px;font-size:14px;color:var(--muted)}.wo-calc input[type=number]{font:inherit;font-size:16px;color:var(--fg);background:#05070D;border:1px solid var(--line-strong);border-radius:12px;padding:11px 13px;width:100%}.wo-calc .wc-mode{display:flex;flex-wrap:wrap;gap:8px 18px;font-size:14px;color:var(--muted)}.wo-calc .wc-mode label{display:flex;align-items:center;gap:8px}.wo-calc .wc-out b.big{display:block;font:600 clamp(34px,4.4vw,52px)/1.05 var(--f-display);letter-spacing:-.02em;margin:10px 0 12px}.wo-calc .wc-out p{margin:0 0 14px;color:var(--muted);font-size:14.5px;line-height:1.55}.wo-calc .wc-out ul{margin:0;padding-left:18px;color:var(--muted);font-size:14.5px;line-height:1.7}.wo-calc .hid{display:none}@media (max-width:860px){.wo-calc{grid-template-columns:minmax(0,1fr)}}</style>
+<div class="wo-calc"><form id="calcF" novalidate>
+<div class="wc-mode" role="radiogroup" aria-label="How you count the tasks"><label><input type="radio" name="cm" value="pp" checked> Tasks per person</label><label><input type="radio" name="cm" value="tot"> Total tasks per month</label></div>
+<label class="cpp">Number of people involved<input id="cP" type="number" min="0" step="1" value="5" inputmode="numeric"></label>
+<label class="cpp">Tasks per person per month<input id="cT" type="number" min="0" step="1" value="20" inputmode="numeric"></label>
+<label class="ctot hid">Total tasks per month<input id="cV" type="number" min="0" step="1" value="100" inputmode="numeric"></label>
+<label>Average time per task, in hours<input id="cH" type="number" min="0" step="0.25" value="1.5" inputmode="decimal"></label>
+<label>Fully loaded hourly labour cost, in your currency<input id="cR" type="number" min="0" step="1" value="60" inputmode="decimal"></label>
+<p class="fine">Fully loaded: salary plus employer costs and relevant overhead, if available.</p>
+</form>
+<div class="wc-out" aria-live="polite"><span class="dw-n">Estimated current annual labour cost for this workflow</span><b class="big" id="cOut">0</b>
+<p>This is the estimated cost of the workflow today. A scoped pilot measures how much time, review effort and operating cost the proposed workflow changes.</p>
+<p>To compare it with an investment, include the annual platform subscription, implementation and integration, hardware or hosting (with amortisation where relevant), external model and API usage, and ongoing support and administration.</p>
+<p class="fine">Time made available to your people is capacity, not automatically a cash saving. It becomes economic value when the business can redeploy that time, increase throughput, avoid hiring or reduce actual expense.</p></div></div>
+<script>(function(){var f=document.getElementById('calcF');if(!f)return;function v(i){var x=parseFloat(document.getElementById(i).value);return isFinite(x)&&x>0?x:0}
+function run(){var tot=f.querySelector('input[name=cm]:checked').value==='tot';f.querySelectorAll('.cpp').forEach(function(l){l.classList.toggle('hid',tot)});f.querySelector('.ctot').classList.toggle('hid',!tot);
+var n=(tot?v('cV'):v('cP')*v('cT'))*v('cH')*v('cR')*12;var lang=document.documentElement.lang||'en';var t;try{t=Math.round(n).toLocaleString(lang)}catch(e){t=Math.round(n).toLocaleString()}document.getElementById('cOut').textContent=t}
+f.addEventListener('input',run);f.addEventListener('change',run);f.addEventListener('submit',function(e){e.preventDefault()});run()})();</script>
+</div></section>"""
+PILOT = [('Assess', 'The task, its owner, frequency, current tools, data sources and known failure points.'),
+         ('Baseline', 'Current time, volume, review effort, exception rate and operating cost, where measurable.'),
+         ('Scope', 'Users, data access, integrations, model and deployment, human approvals and acceptance criteria.'),
+         ('Configure', 'Only the agreed workflow. The scope does not grow without your agreement.'),
+         ('Evaluate', 'Like-for-like tasks compared, with human review of quality and exceptions.'),
+         ('Decide', 'What worked, what did not, remaining dependencies, recurring costs and the next suitable workflow.')]
+GETS = ['A workflow map and agreed scope.', 'A baseline measurement sheet.', 'A working pilot in the agreed environment.', 'Assumptions, dependencies and known limitations.',
+        'A security and data-flow summary for the selected deployment.', 'A results report comparing baseline and pilot.', 'A costed next-step recommendation.']
+m += ('<section class="band bt" id="pilot"><div class="wrap"><span class="kc-h">Pilot</span><h2>Start with one workflow.<br>Measure what changes.</h2><p class="lede">We select one repeatable task, document how your team handles it today and agree on the measures that matter. Wise Data then configures a focused AI workflow using an agreed data set, access rules and review steps. At the end, you receive a clear comparison of the baseline and the pilot result before deciding whether to expand.</p>'
+      '<ol class="dw-steps s6">%s</ol><div class="dw-grid"><div class="rm-col"><span class="rm-h">What you receive</span><ul>%s</ul></div><div class="rm-col"><span class="rm-h">Terms</span><ul><li>Typical pilot duration is confirmed after workflow and integration scoping.</li><li>Acceptance criteria are agreed in writing before work starts.</li><li>The pilot runs on the deployment proposed for your company.</li><li>Fee and terms are set out in the pilot proposal.</li></ul><a class="dw-more" href="/how-we-measure/">How we measure <span aria-hidden="true">→</span></a></div></div>'
+      '<div class="wo-ctas" style="margin-top:28px"><a class="btn btn-primary" href="/office/#start">Scope a pilot</a></div></div></section>') % (
+    ''.join('<li><span class="dw-n">%02d</span><b>%s</b><p>%s</p></li>' % (i + 1, e(a), e(b)) for i, (a, b) in enumerate(PILOT)),
+    ''.join('<li>%s</li>' % e(x) for x in GETS))
 m += faq([
- {'q': 'What does every plan include?', 'a': 'Every app in Wise Office and every agent workflow, for the whole company: Drive, Docs, Sign, CRM, Messenger, Meet, Pass, private AI and agents that work under human approval. One price for the company, not per person. No add-ons, and no token bills from us. And every plan is custom-built: we adapt the apps, agents, workflows and models to your use cases, so you get a solution, not just software.'},
- {'q': 'Do you tailor Wise Office to our company?', 'a': 'Yes, on every plan. Each company gets its own build on our technology: we start from your work, adapt the whole stack to it and deploy on hardware you own. The depth grows with the plan: Team builds your first use cases, Business goes department by department, Enterprise has a dedicated solution team, and Sovereign a full solution team on an isolated stack.'},
+ {'q': 'What does a plan cover?', 'a': 'The Wise Office apps and agent workflows for the whole company, under human approval, for one price per company, not per person. No token bills from us. Hardware, implementation work and any outside AI provider you connect are separate cost lines, shown in the proposal. The exact inclusions are set out in your order form.'},
+ {'q': 'Do you configure Wise Office around our work?', 'a': 'Yes. We start from one workflow: we map how your team handles it today, then configure assistants, access rules and review steps around it. Integrations with other systems depend on what your systems support and are agreed during scoping. Bespoke development, where needed, is quoted separately.'},
  {'q': 'Which plan fits us?', 'a': 'Team for up to 25 people, Business for up to 100, Enterprise for up to 500. Sovereign is an isolated deployment for banks, government and large groups, agreed in an order form.'},
- {'q': 'Can we try it first?', 'a': 'Yes. Start with a free sandbox, move one department, then the whole company. Making an account and looking around is free.'},
+ {'q': 'Can we try it first?', 'a': 'Yes. Start with one workflow in a scoped pilot, measured against criteria agreed before work starts. Then extend it team by team.'},
  {'q': 'Why does my company need its own node?', 'a': 'Because Wise Office works at the edge. The node, on hardware your company runs, keeps the workspace’s encrypted files and runs routines while everyone is away; your people’s devices reach it directly or through our relay, which cannot open your files. Your IT starts it; in early access our team helps.'},
  {'q': 'Which AI does the work?', 'a': 'The one you choose: a model on your devices, on your node, or a provider with your own API key. A provider you connect bills you directly.'},
  {'q': 'How do we pay?', 'a': 'By card through Stripe or by invoice, in US dollars, billed yearly. Card billing opens to early customers first; until then, plans start on request.'},
@@ -280,12 +332,12 @@ m += faq([
  {'q': 'More than 500 people?', 'a': 'Talk to us: a larger company is set up on Sovereign, on its own nodes.'},
  {'q': 'Who is the contract with?', 'a': 'Wise Data Pte. Ltd. (UEN 202317584K), a Singapore company.'}])
 m += cta()
-written.append(page('office/pricing/', 'Pricing', 'Wise Office pricing: Team US$990, Business US$2,900, Enterprise US$9,900 a month, billed yearly, for the whole company. Sovereign from US$40,000.', m))
+written.append(page('office/pricing/', 'Pricing', 'Wise Office pricing: Team US$990, Business US$2,900, Enterprise US$9,900 a month, billed yearly, per company. See the full cost model, a workflow cost calculator and how a scoped pilot works.', m))
 
 # ---------- enterprise ----------
 m = hero([('Wise Office', '/office/'), ('Enterprise', None)], 'Wise Office for Enterprise', 'Your nodes. Your models.',
-         'Run the private AI office at the edge: on your company’s own nodes, on your premises, with models on your own servers. A dedicated solution team builds it around your processes; your IT runs the nodes.',
-         [('Book a demo', '/office/#start', 'btn-primary'), ('For your security team', '/office/security/', 'btn-ghost')])
+         'Run the private AI office at the edge: on your company’s own nodes, on your premises, with models on your own servers. Our team configures it around your processes; your IT runs the nodes.',
+         [('Discuss a workflow', '/office/#start', 'btn-primary'), ('For your security team', '/office/security/', 'btn-ghost')])
 m += caps([{'t': 'On your devices', 'd': 'Always. Files are encrypted on each person’s device, and a private model can answer on the device itself, in a browser with WebGPU.'},
            {'t': 'Your company’s nodes', 'd': 'Nodes your company runs on its own hardware. They keep the workspace’s encrypted files and run routines while everyone is away. A node that does that holds your vault’s key, so on your hardware only you can read it.'},
            {'t': 'At the edge', 'd': 'Your nodes and devices connect peer to peer; our relay helps them find each other and passes on sealed messages. With AI models on your own servers, what your agents read is never sent to a model outside them; web research sends only the search words.'}],
@@ -297,7 +349,7 @@ rows = [['Requirement', 'Wise Office'],
         ['Human approval for payments, new recipients and deletions outside the vault', 'Yes, always'],
         ['Log of AI use beyond the device', 'Yes, in each person’s vault'],
         ['Data processing agreement', 'Agreed in your contract'],
-        ['A solution custom-built for your use cases', 'Yes, by a dedicated solution team']]
+        ['Configuration around your workflows', 'Yes, scoped with your team']]
 t = '<div class="wo-tw"><table class="wo-t wo-ent2"><thead><tr><th scope="col">Requirement</th><th scope="col">Wise Office</th></tr></thead><tbody>%s</tbody></table></div>' % ''.join(
     '<tr><th scope="row">%s</th><td>%s</td></tr>' % (e(a), e(b)) for a, b in rows[1:])
 m += '<section class="band bt"><div class="wrap"><span class="kc-h">Requirements</span><h2>What IT will ask.</h2><p class="lede">Our answers, in plain words.</p>%s<p class="wo-more"><a href="/office/security/">Read the technical overview <span aria-hidden="true">→</span></a></p></div></section>' % t
@@ -318,8 +370,8 @@ written.append(page('office/enterprise/', 'Enterprise', 'Wise Office for Enterpr
 # ---------- data ----------
 m = hero([('Wise Office', '/office/'), ('Data', None)], 'Wise Data', 'Your data is your edge.',
          'Contracts, spreadsheets, correspondence and meeting notes hold what your company knows. Wise Office turns them into answers, reports and decisions, and hands them to no one.',
-         [('Book a demo', '/office/#start', 'btn-primary'), ('How it stays private', '/office/security/', 'btn-ghost')])
-m += caps([{'t': 'Gather', 'd': 'Files, sheets and notes go into an encrypted Drive, and clients and deals into the CRM. Each is sealed on your device before it leaves it.'},
+         [('Discuss a workflow', '/office/#start', 'btn-primary'), ('How it stays private', '/office/security/', 'btn-ghost')])
+m += caps([{'t': 'Gather', 'd': 'Files, sheets and notes go into an encrypted Drive. Each is sealed on your device before it leaves it.'},
            {'t': 'Understand', 'd': 'Agents read only what you allow. They summarise, compare, pull out figures and dates, and research the web around them.'},
            {'t': 'Remember', 'd': 'What the office learns becomes company knowledge you can read and correct, so the next task starts from it.'},
            {'t': 'Decide', 'd': 'Reports, tables and drafts land in your Drive for a person to check. Sending anything to someone new waits for your yes.'}],
@@ -443,7 +495,7 @@ m += '<section class="band bt"><div class="wrap"><span class="kc-h">In five line
     '<div class="tech" style="margin-top:0"><section style="border:0;padding-top:10px">' + five.replace('<ol class="five">', '<ul class="five">').replace('</ol>', '</ul>') + '</section></div>',
     nav, ''.join('<section id="%s"><h2>%s</h2><p class="lede">%s</p>%s</section>' % (k, e(t), e(l), b) for k, t, l, b in S))
 m += cta(title='Questions from your security team?', lede='We brief your IT on the architecture, the cryptography and the list of what our servers can see.')
-written.append(page('office/security/', 'Security', 'How Wise Office works: keys made on your devices, AES-256-GCM, post-quantum sharing (X25519 with ML-KEM-768), a permissioned ledger, and the limits stated plainly.', m))
+written.append(page('office/security/', 'Security', 'How Wise Office works: keys made on your devices, AES-256-GCM, hybrid post-quantum key exchange (X25519 with ML-KEM-768) in supported sharing flows, a permissioned ledger, and the limits stated plainly.', m))
 
 # ---------- sitemap ----------
 sm = os.path.join(OUT, 'sitemap.xml')

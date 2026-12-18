@@ -1,5 +1,5 @@
 /* ===== OnWise landing (built from the app prototype) ===== */
-.owh .hx-h{font-size:clamp(44px,5.2vw,76px)}
+.owh .hx-h{font-size:min(62px,8.2cqi)}
 .owh .hx-body{margin-top:22px;font-size:clamp(17px,1.5vw,20px);color:var(--fg);opacity:.86;max-width:46ch}
 @media (max-width:1060px){.ow-stage{margin-top:18px}}
 

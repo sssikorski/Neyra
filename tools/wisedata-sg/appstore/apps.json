@@ -2,7 +2,7 @@
  "page": {
   "title": "Wise Store",
   "seo_title": "Wise Office | Your own private AI and the whole office around it",
-  "seo_desc": "Your company's own private AI and a complete office around it: mail, files, documents, signatures, clients, calls and notes, with agents doing the routine work. Sealed on your devices with post-quantum encryption. Plans from Team to Sovereign.",
+  "seo_desc": "Your company's own private AI and a complete office around it: mail, files, documents, signatures, clients, calls and notes, with agents doing the routine work. Encrypted on your devices, with hybrid post-quantum key exchange in supported flows. Plans from Team to Sovereign.",
   "foot": "One price per company, not per person. Keys stay with your company."
  },
  "order_note": "We reply from be@wisedata.sg with the order form. Nothing is charged here.",
@@ -10,7 +10,7 @@
   "name": "Wise Office",
   "logo": "--lg-office",
   "subtitle": "Your own private AI, and the whole office around it.",
-  "text": "Mail, files, documents, signatures, clients, calls and notes in one place, instead of a patchwork of separate cloud subscriptions. Agents handle the routine work, such as reconciling payments, screening contracts and drafting replies, and a person approves what matters. Everything is sealed on your devices with post-quantum encryption, so only you hold the keys and can read it. One price per company, not per person.",
+  "text": "Mail, files, documents, signatures, clients, calls and notes in one place, instead of a patchwork of separate cloud subscriptions. Agents handle the routine work, such as reconciling payments, screening contracts and drafting replies, and a person approves what matters. Files are encrypted on your devices, with hybrid post-quantum key exchange in supported sharing flows, and the keys stay with you. One price per company, not per person.",
   "buy": "Get Wise Office",
   "plans": [
    {
@@ -31,11 +31,11 @@
       "and agents"
      ],
      [
-      "Own",
-      "solution lead"
+      "Per",
+      "company"
      ]
     ],
-    "dw": "Your first use cases, built for your team."
+    "dw": "Configured around your first workflow, then measured."
    },
    {
     "name": "Business",
@@ -55,11 +55,11 @@
       "and agents"
      ],
      [
-      "Own",
-      "solution team"
+      "Per",
+      "company"
      ]
     ],
-    "dw": "Built out department by department, extended each quarter."
+    "dw": "Extended workflow by workflow, team by team."
    },
    {
     "name": "Enterprise",
@@ -83,7 +83,7 @@
       "nodes and models"
      ]
     ],
-    "dw": "A dedicated solution team, your own nodes and models."
+    "dw": "Your own nodes and models, configured with your IT."
    },
    {
     "name": "Sovereign",
@@ -107,7 +107,7 @@
       "terms and DPA"
      ]
     ],
-    "dw": "A full solution team building an isolated stack around your mandate."
+    "dw": "An isolated deployment, agreed in an order form."
    }
   ],
   "benefits": [
@@ -119,7 +119,7 @@
    [
     "office",
     "The whole office in one",
-    "Mail, files, docs, sign, CRM and meet, with agents inside."
+    "Mail, files, docs, sign and meet, with agents inside."
    ],
    [
     "chat",
@@ -127,7 +127,7 @@
     "Plain words in OnWise or Terminal. Free with every plan."
    ]
   ],
-  "dw_title": "Custom-built"
+  "dw_title": "Configured"
  },
  "layers": [
   {
@@ -212,7 +212,7 @@
      "icon": "mail",
      "color": "#0EA5E9",
      "short": "Business mail on your own domain.",
-     "lede": "Mailboxes on your company's domain. Between Ghostdrive mailboxes, letters are sealed on your device before they leave it, subject included, with post-quantum encryption.",
+     "lede": "Mailboxes on your company's domain. Between Ghostdrive mailboxes, letters are sealed on your device before they leave it, subject included.",
      "points": [
       [
        "Your domain, your mailboxes",
@@ -310,20 +310,20 @@
      "name": "CRM",
      "icon": "crm",
      "color": "#0E7490",
-     "short": "Clients and deals that keep themselves up to date.",
-     "lede": "An agentic CRM built around how your company sells. Mail, meetings, calls and signatures fill it in, agents prepare every next step, and a person approves it. Sealed on your own devices.",
+     "short": "Bring deal context and follow-up work into one view.",
+     "lede": "Client and deal context in one view, with follow-ups prepared for a person to approve. Scope, availability and integrations are confirmed with you during workflow scoping.",
      "points": [
       [
-       "Fills itself in",
-       "Contacts, deals and history build up from Mail, Meet, calls and Sign. Nobody types a record."
+       "Deal context in one place",
+       "Contacts, deals and their history kept together, next to the files and correspondence they relate to."
       ],
       [
-       "Agents work every deal",
-       "A brief before each meeting, stalled deals flagged, follow-ups and proposals drafted. A person approves before anything is sent."
+       "Follow-ups prepared",
+       "A brief before a meeting and drafted follow-ups. A person approves before anything is sent."
       ],
       [
-       "Built around how you sell",
-       "Stages, fields and rules shaped to your sales process, with your client list sealed on your own devices."
+       "Shaped to how you sell",
+       "Stages and fields set up around your sales process during scoping."
       ]
      ]
     },

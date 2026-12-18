@@ -7,10 +7,10 @@ OUT = os.environ.get('WD_OUT', os.path.join(HERE, '..', '..', 'wisedata-sg'))
 BASE = 'https://wisedata.sg'
 SITE = 'Wise Data'
 M = {
- '/': ('Wise Data | Post-quantum agentic intelligence, built around your company',
-       'We design, deploy and tune private AI agents around your use cases, on hardware you own, with data sealed on your devices by post-quantum encryption. Included in every plan.'),
- '/office/': ('Wise Office | Private AI workspace with governed agents on your own hardware',
-       'A private AI office: agents research and draft from your encrypted company files, and a person approves what matters. Set up inside your walls by Wise Data.'),
+ '/': ('Wise Data | Private AI Workflows for Business Operations',
+       'Wise Data designs private AI workflows for document-heavy business operations. Connect company information to research, document review, reporting and coordination with controls over access and deployment.'),
+ '/office/': ('Wise Office | Private AI Workspace for Business Teams',
+       'Turn recurring team work into controlled AI workflows. Wise Office helps teams prepare reports, review documents, research business questions and coordinate follow-ups, with people approving what matters.'),
  '/office/agents/': ('Wise Agents | AI agents with defined permissions and human approval',
        'Brief an agent like a colleague. It plans the work from your encrypted files, a reviewer checks it, and payments or deletions wait for a person.'),
  '/office/terminal/': ('Wise Terminal | Ask your company files in plain language',
@@ -36,15 +36,15 @@ M = {
  '/office/enterprise/': ('Wise Office for enterprise IT | Deploy on nodes you own and control',
        'Run the private AI office on your own nodes and servers. Your IT starts them, Wise Data helps. Answers to the questions a security team asks first.'),
  '/office/pricing/': ('Wise Office pricing | Team, Business, Enterprise and Sovereign',
-       'Wise Office plans for the whole company, one price per company: Team, Business, Enterprise and Sovereign. Node hardware and deployment are scoped separately.'),
- '/ghostdrive/': ('Ghostdrive Enterprise | Company memory sealed on your devices for private AI',
-       'Files are encrypted on your devices before they leave them, and your AI reads them on your own nodes. Enterprise deployment and support from Wise Data.'),
- '/onwise/': ('OnWise | One messenger for people, AI agents and partner companies',
-       'Chat, call and delegate with your team and your AI office, and let your office settle details with a partner’s. Join the waitlist.'),
+       'Wise Office plans, one price per company: Team, Business, Enterprise and Sovereign. The full cost model, a workflow cost calculator and how a scoped pilot works.'),
+ '/ghostdrive/': ('Ghostdrive | Controlled Company Files and Knowledge',
+       'Find the information your team needs and keep control of the files behind it. Ghostdrive stores, organises and shares business files under defined access, as context for approved workflows.'),
+ '/onwise/': ('OnWise | Business Communication and Coordination',
+       'OnWise keeps business conversations connected to the decisions, owners and follow-up actions they create. In development; early access by waitlist.'),
  '/apps/': ('Wise Office | Your own private AI and the whole office around it',
-       'Your company\'s own private AI and a complete office around it: mail, files, documents, signatures, clients, calls and notes, with agents doing the routine work. Sealed on your devices with post-quantum encryption. Plans from Team to Sovereign.'),
+       'Your company\'s own private AI and a complete office around it: mail, files, documents, signatures, clients, calls and notes, with agents doing the routine work. Encrypted on your devices, with hybrid post-quantum key exchange in supported flows. Plans from Team to Sovereign.'),
  '/about/': ('About Wise Data | Singapore company building private AI infrastructure',
-       'Wise Data Pte. Ltd. builds private AI and cryptographic infrastructure that organisations set up on hardware they own. Company details and contacts.'),
+       'Wise Data Pte. Ltd. designs private AI workflows for document-heavy business operations, deployed on hardware the customer owns. Company details and contacts.'),
  '/contact/': ('Contact Wise Data | Business and government enquiries',
        'Request an enterprise architecture briefing, or government technical and legal documentation. Singapore office, email and phone.'), '/trust/': ('Trust Center | Wise Data architecture, cryptography, assurance',
        'Where Wise Data components run, what each can read, the cryptography and key handling, AI agent controls, known limits and the status of independent assurance.'),
@@ -54,6 +54,10 @@ M = {
        'Report a security vulnerability to Wise Data: what to include, response times, good-faith research and scope.'),
  '/subprocessors/': ('Subprocessors | Wise Data',
        'The third parties that may process personal data on behalf of Wise Data, with purpose, data and location.'),
+ '/deployment/': ('Private AI Deployment and Security Overview | Wise Data',
+       'Deployment patterns on hardware the customer owns, who runs what, where data is processed, separate cost lines, and plain answers to ten security and procurement questions.'),
+ '/how-we-measure/': ('How We Measure AI Workflows | Wise Data',
+       'How Wise Data baselines a workflow, evaluates a pilot against agreed criteria and reports the result, keeping released capacity separate from cash savings.'),
  '/dpa/': ('Data Processing Agreement | Wise Data',
        'What the Wise Data Processing Agreement covers under Singapore’s PDPA and the EU GDPR, and how to request the full template.'),
 }
@@ -68,6 +72,8 @@ FOR = {'law-firms':('law firms','privilege, matter files and clause review'),'he
  'executives':('founders and executives','board papers, briefs and follow-ups')}
 for k,(n,w) in FOR.items():
     M['/office/for/%s/'%k] = ('Private AI for %s | Wise Office'%n,'Agents prepare %s from files kept encrypted on your own devices. A person approves what matters.'%w)
+M['/office/for/law-firms/'] = ('Private AI Workflows for Law Firms | Wise Office', 'Search matter files, compare contract language with firm playbooks and prepare first-pass chronologies and review notes, with lawyers keeping control of legal analysis and approval.')
+M['/office/for/accounting/'] = ('Private AI for the Monthly Close | Wise Office for Accounting', 'Assemble supporting records, investigate variances and prepare reporting drafts in one reviewable process, while finance professionals keep reconciliation checks and approval.')
 CRUMB = {'office':'Wise Office','agents':'Wise Agents','terminal':'Wise Terminal','drive':'Wise Drive','docs':'Wise Docs','sign':'Wise Sign','meet':'Wise Meet','vault':'Wise Vault','radar':'Wise Radar','city':'Wise City','data':'Data handling','security':'Security','enterprise':'Enterprise','pricing':'Pricing','for':'Solutions','ghostdrive':'Ghostdrive Enterprise','onwise':'OnWise','about':'About','contact':'Contact','apps':'Wise Store','trust':'Trust Center','government':'Government','security':'Security','subprocessors':'Subprocessors','dpa':'DPA'}
 APPS = {'/office/agents/':'Wise Agents','/office/terminal/':'Wise Terminal','/office/drive/':'Wise Drive','/office/docs/':'Wise Docs','/office/sign/':'Wise Sign','/office/meet/':'Wise Meet','/office/vault/':'Wise Vault','/office/radar/':'Wise Radar','/office/city/':'Wise City','/office/':'Wise Office','/ghostdrive/':'Ghostdrive Enterprise','/onwise/':'OnWise'}
 esc = lambda t: t.replace('&','&amp;').replace('"','&quot;')
@@ -106,7 +112,7 @@ for f in glob.glob(os.path.join(OUT, '**', 'index.html'), recursive=True):
         s = put(s, r'<meta property="%s" content="[^"]*">' % prop, '<meta property="%s" content="%s">' % (prop, esc(val)))
     s = put(s, r'<meta property="og:type" content="[^"]*">', '<meta property="og:type" content="website">')
     s = re.sub(r'\n?<meta property="og:image:(?:width|height|alt)" content="[^"]*">', '', s)
-    s = put(s, r'<meta property="og:image" content="[^"]*">', '<meta property="og:image" content="%s/assets/og.png">\n<meta property="og:image:width" content="1200">\n<meta property="og:image:height" content="630">\n<meta property="og:image:alt" content="Wise Data: private AI and cryptographic infrastructure for the post-quantum era">' % BASE)
+    s = put(s, r'<meta property="og:image" content="[^"]*">', '<meta property="og:image" content="%s/assets/og.png">\n<meta property="og:image:width" content="1200">\n<meta property="og:image:height" content="630">\n<meta property="og:image:alt" content="Wise Data: private AI workflows for business operations">' % BASE)
     s = put(s, r'<meta property="og:site_name" content="[^"]*">', '<meta property="og:site_name" content="Wise Data">')
     s = put(s, r'<meta name="twitter:card" content="[^"]*">', '<meta name="twitter:card" content="summary_large_image">')
     s = put(s, r'<meta name="twitter:title" content="[^"]*">', '<meta name="twitter:title" content="%s">' % esc(t))

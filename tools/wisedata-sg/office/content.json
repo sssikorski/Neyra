@@ -844,8 +844,8 @@
   "law-firms": {
    "kind": "solution",
    "label": "Wise Office for law firms",
-   "h1": "AI that keeps privilege.",
-   "lede": "Agents summarise, draft and prepare from matter files that stay encrypted on the firm’s devices, on a model the firm chooses. Every use beyond the device is logged.",
+   "h1": "Spend more time on legal judgement. Less time assembling the matter.",
+   "lede": "Wise Office can be configured to help legal teams search matter files, compare contract language with firm-approved playbooks and prepare first-pass chronologies and review notes, with lawyers retaining control of legal analysis and final approval.",
    "fig": "Vesica piscis: where two circles agree",
    "points": [
     {
@@ -908,7 +908,30 @@
      "a": "Simple electronic signatures are valid for most contracts in Singapore; wills, trusts, powers of attorney and property sales are excluded."
     }
    ],
-   "slug": "law-firms"
+   "slug": "law-firms",
+   "buyer": "For managing partners, COOs, heads of legal operations and innovation partners.",
+   "workflows": [
+    {
+     "t": "Clause extraction and comparison",
+     "d": "Extract clauses from a contract set and compare them with the firm’s approved playbook, flagging departures for a lawyer to assess."
+    },
+    {
+     "t": "Matter chronology and summary",
+     "d": "Prepare a first-pass chronology and document summary from an approved file set, with each entry traceable to its source."
+    },
+    {
+     "t": "Due-diligence and client briefings",
+     "d": "Prepare a due-diligence summary or client briefing from designated documents, ready for lawyer review."
+    }
+   ],
+   "measures": [
+    "Time to assemble a first-pass review",
+    "Number of documents processed",
+    "Material items missed or corrected in review",
+    "Lawyer review effort",
+    "Source traceability"
+   ],
+   "control": "Wise Office prepares; lawyers decide. It does not give legal advice, and no review is complete without a lawyer. Accuracy is validated for each task during the pilot."
   },
   "healthcare": {
    "kind": "solution",
@@ -1051,8 +1074,8 @@
   "accounting": {
    "kind": "solution",
    "label": "Wise Office for accounting firms",
-   "h1": "Client workbooks, kept private.",
-   "lede": "Agents work on spreadsheets, statements and letters that stay encrypted on the firm’s devices. Clients sign with a sealed record.",
+   "h1": "Bring the work behind the monthly close into one reviewable process.",
+   "lede": "Use private AI workflows to assemble supporting records, investigate variances and prepare reporting drafts, while finance professionals retain reconciliation checks and approval.",
    "fig": "Golden rectangle: each square holds the next",
    "points": [
     {
@@ -1110,7 +1133,29 @@
      "a": "Up to 20,000 rows and 200 columns, with about 120 functions."
     }
    ],
-   "slug": "accounting"
+   "slug": "accounting",
+   "buyer": "For managing partners, CFOs, finance directors and heads of accounting operations.",
+   "workflows": [
+    {
+     "t": "Supporting documents and reconciliation",
+     "d": "Collect the supporting documents for each account and prepare the reconciliation for an accountant to check."
+    },
+    {
+     "t": "Variance explanation drafts",
+     "d": "Draft explanations for variances in the month’s figures, for controller review."
+    },
+    {
+     "t": "Monthly management report",
+     "d": "Prepare the monthly management-report draft from the approved figures and commentary."
+    }
+   ],
+   "measures": [
+    "Time per reconciliation or reporting pack",
+    "Number of manual handoffs",
+    "Exceptions requiring correction",
+    "Time to final approval"
+   ],
+   "control": "Finance professionals keep the reconciliation checks and approve every output. Nothing is posted, sent or paid without a person."
   },
   "consulting": {
    "kind": "solution",

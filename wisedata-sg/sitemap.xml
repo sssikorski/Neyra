@@ -37,13 +37,17 @@
   <url><loc>https://wisedata.sg/government/</loc></url>
   <url><loc>https://wisedata.sg/security/</loc></url>
   <url><loc>https://wisedata.sg/subprocessors/</loc></url>
+  <url><loc>https://wisedata.sg/deployment/</loc></url>
+  <url><loc>https://wisedata.sg/how-we-measure/</loc></url>
   <url><loc>https://wisedata.sg/dpa/</loc></url>
   <url><loc>https://wisedata.sg/de/</loc></url>
   <url><loc>https://wisedata.sg/de/about/</loc></url>
   <url><loc>https://wisedata.sg/de/apps/</loc></url>
   <url><loc>https://wisedata.sg/de/contact/</loc></url>
+  <url><loc>https://wisedata.sg/de/deployment/</loc></url>
   <url><loc>https://wisedata.sg/de/ghostdrive/</loc></url>
   <url><loc>https://wisedata.sg/de/government/</loc></url>
+  <url><loc>https://wisedata.sg/de/how-we-measure/</loc></url>
   <url><loc>https://wisedata.sg/de/office/</loc></url>
   <url><loc>https://wisedata.sg/de/office/agents/</loc></url>
   <url><loc>https://wisedata.sg/de/office/city/</loc></url>
@@ -73,8 +77,10 @@
   <url><loc>https://wisedata.sg/de-at/about/</loc></url>
   <url><loc>https://wisedata.sg/de-at/apps/</loc></url>
   <url><loc>https://wisedata.sg/de-at/contact/</loc></url>
+  <url><loc>https://wisedata.sg/de-at/deployment/</loc></url>
   <url><loc>https://wisedata.sg/de-at/ghostdrive/</loc></url>
   <url><loc>https://wisedata.sg/de-at/government/</loc></url>
+  <url><loc>https://wisedata.sg/de-at/how-we-measure/</loc></url>
   <url><loc>https://wisedata.sg/de-at/office/</loc></url>
   <url><loc>https://wisedata.sg/de-at/office/agents/</loc></url>
   <url><loc>https://wisedata.sg/de-at/office/city/</loc></url>
@@ -104,8 +110,10 @@
   <url><loc>https://wisedata.sg/id/about/</loc></url>
   <url><loc>https://wisedata.sg/id/apps/</loc></url>
   <url><loc>https://wisedata.sg/id/contact/</loc></url>
+  <url><loc>https://wisedata.sg/id/deployment/</loc></url>
   <url><loc>https://wisedata.sg/id/ghostdrive/</loc></url>
   <url><loc>https://wisedata.sg/id/government/</loc></url>
+  <url><loc>https://wisedata.sg/id/how-we-measure/</loc></url>
   <url><loc>https://wisedata.sg/id/office/</loc></url>
   <url><loc>https://wisedata.sg/id/office/agents/</loc></url>
   <url><loc>https://wisedata.sg/id/office/city/</loc></url>
@@ -135,8 +143,10 @@
   <url><loc>https://wisedata.sg/zh/about/</loc></url>
   <url><loc>https://wisedata.sg/zh/apps/</loc></url>
   <url><loc>https://wisedata.sg/zh/contact/</loc></url>
+  <url><loc>https://wisedata.sg/zh/deployment/</loc></url>
   <url><loc>https://wisedata.sg/zh/ghostdrive/</loc></url>
   <url><loc>https://wisedata.sg/zh/government/</loc></url>
+  <url><loc>https://wisedata.sg/zh/how-we-measure/</loc></url>
   <url><loc>https://wisedata.sg/zh/office/</loc></url>
   <url><loc>https://wisedata.sg/zh/office/agents/</loc></url>
   <url><loc>https://wisedata.sg/zh/office/city/</loc></url>
@@ -166,8 +176,10 @@
   <url><loc>https://wisedata.sg/ja/about/</loc></url>
   <url><loc>https://wisedata.sg/ja/apps/</loc></url>
   <url><loc>https://wisedata.sg/ja/contact/</loc></url>
+  <url><loc>https://wisedata.sg/ja/deployment/</loc></url>
   <url><loc>https://wisedata.sg/ja/ghostdrive/</loc></url>
   <url><loc>https://wisedata.sg/ja/government/</loc></url>
+  <url><loc>https://wisedata.sg/ja/how-we-measure/</loc></url>
   <url><loc>https://wisedata.sg/ja/office/</loc></url>
   <url><loc>https://wisedata.sg/ja/office/agents/</loc></url>
   <url><loc>https://wisedata.sg/ja/office/city/</loc></url>
@@ -197,8 +209,10 @@
   <url><loc>https://wisedata.sg/ko/about/</loc></url>
   <url><loc>https://wisedata.sg/ko/apps/</loc></url>
   <url><loc>https://wisedata.sg/ko/contact/</loc></url>
+  <url><loc>https://wisedata.sg/ko/deployment/</loc></url>
   <url><loc>https://wisedata.sg/ko/ghostdrive/</loc></url>
   <url><loc>https://wisedata.sg/ko/government/</loc></url>
+  <url><loc>https://wisedata.sg/ko/how-we-measure/</loc></url>
   <url><loc>https://wisedata.sg/ko/office/</loc></url>
   <url><loc>https://wisedata.sg/ko/office/agents/</loc></url>
   <url><loc>https://wisedata.sg/ko/office/city/</loc></url>
@@ -228,8 +242,10 @@
   <url><loc>https://wisedata.sg/fr/about/</loc></url>
   <url><loc>https://wisedata.sg/fr/apps/</loc></url>
   <url><loc>https://wisedata.sg/fr/contact/</loc></url>
+  <url><loc>https://wisedata.sg/fr/deployment/</loc></url>
   <url><loc>https://wisedata.sg/fr/ghostdrive/</loc></url>
   <url><loc>https://wisedata.sg/fr/government/</loc></url>
+  <url><loc>https://wisedata.sg/fr/how-we-measure/</loc></url>
   <url><loc>https://wisedata.sg/fr/office/</loc></url>
   <url><loc>https://wisedata.sg/fr/office/agents/</loc></url>
   <url><loc>https://wisedata.sg/fr/office/city/</loc></url>
@@ -259,8 +275,10 @@
   <url><loc>https://wisedata.sg/es/about/</loc></url>
   <url><loc>https://wisedata.sg/es/apps/</loc></url>
   <url><loc>https://wisedata.sg/es/contact/</loc></url>
+  <url><loc>https://wisedata.sg/es/deployment/</loc></url>
   <url><loc>https://wisedata.sg/es/ghostdrive/</loc></url>
   <url><loc>https://wisedata.sg/es/government/</loc></url>
+  <url><loc>https://wisedata.sg/es/how-we-measure/</loc></url>
   <url><loc>https://wisedata.sg/es/office/</loc></url>
   <url><loc>https://wisedata.sg/es/office/agents/</loc></url>
   <url><loc>https://wisedata.sg/es/office/city/</loc></url>
@@ -290,8 +308,10 @@
   <url><loc>https://wisedata.sg/pt-br/about/</loc></url>
   <url><loc>https://wisedata.sg/pt-br/apps/</loc></url>
   <url><loc>https://wisedata.sg/pt-br/contact/</loc></url>
+  <url><loc>https://wisedata.sg/pt-br/deployment/</loc></url>
   <url><loc>https://wisedata.sg/pt-br/ghostdrive/</loc></url>
   <url><loc>https://wisedata.sg/pt-br/government/</loc></url>
+  <url><loc>https://wisedata.sg/pt-br/how-we-measure/</loc></url>
   <url><loc>https://wisedata.sg/pt-br/office/</loc></url>
   <url><loc>https://wisedata.sg/pt-br/office/agents/</loc></url>
   <url><loc>https://wisedata.sg/pt-br/office/city/</loc></url>
@@ -321,8 +341,10 @@
   <url><loc>https://wisedata.sg/uk/about/</loc></url>
   <url><loc>https://wisedata.sg/uk/apps/</loc></url>
   <url><loc>https://wisedata.sg/uk/contact/</loc></url>
+  <url><loc>https://wisedata.sg/uk/deployment/</loc></url>
   <url><loc>https://wisedata.sg/uk/ghostdrive/</loc></url>
   <url><loc>https://wisedata.sg/uk/government/</loc></url>
+  <url><loc>https://wisedata.sg/uk/how-we-measure/</loc></url>
   <url><loc>https://wisedata.sg/uk/office/</loc></url>
   <url><loc>https://wisedata.sg/uk/office/agents/</loc></url>
   <url><loc>https://wisedata.sg/uk/office/city/</loc></url>
@@ -352,8 +374,10 @@
   <url><loc>https://wisedata.sg/ar/about/</loc></url>
   <url><loc>https://wisedata.sg/ar/apps/</loc></url>
   <url><loc>https://wisedata.sg/ar/contact/</loc></url>
+  <url><loc>https://wisedata.sg/ar/deployment/</loc></url>
   <url><loc>https://wisedata.sg/ar/ghostdrive/</loc></url>
   <url><loc>https://wisedata.sg/ar/government/</loc></url>
+  <url><loc>https://wisedata.sg/ar/how-we-measure/</loc></url>
   <url><loc>https://wisedata.sg/ar/office/</loc></url>
   <url><loc>https://wisedata.sg/ar/office/agents/</loc></url>
   <url><loc>https://wisedata.sg/ar/office/city/</loc></url>

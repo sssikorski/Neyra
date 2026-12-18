@@ -297,11 +297,94 @@ the GDPR, and the Data Processing Agreement applies.</p>"""),
 customer’s own data processing terms instead where a public body or regulated firm requires its own.</p>"""),
 ]
 
+deployment = [
+ ('patterns', 'Deployment patterns', """
+<p>Wise Data helps design and configure the compute, models and deployment setup for your AI workloads, based on performance,
+security, data-location and operating requirements. The patterns available today all run on hardware the customer owns:</p>
+<div class="tw"><table>
+<tr><th>Pattern</th><th>Typical use</th></tr>
+<tr><td>Apple Mac mini</td><td>Entry workloads and a first workflow pilot</td></tr>
+<tr><td>NVIDIA DGX Spark</td><td>Larger local models for a team or department</td></tr>
+<tr><td>Multi-node GPU servers</td><td>Larger organisations, heavier workloads or isolated deployments</td></tr>
+</table></div>
+<p>The pattern for your company is proposed after workflow scoping. We do not host customer data, operate customer infrastructure or rent compute.</p>"""),
+
+ ('operations', 'Hardware, operations and cost', """
+<ul>
+<li><b>Hardware:</b> owned and funded by the customer, bought from its own supplier.</li>
+<li><b>Operations:</b> the customer’s IT runs the hardware. Wise Data supplies the software, sets it up with your IT and supports it as agreed in the deployment scope.</li>
+<li><b>Models:</b> local models run on the customer’s hardware. Outside AI models are optional, off unless the customer connects one, and contracted by the customer with a provider it chooses.</li>
+<li><b>Costs:</b> the Wise Office subscription, the hardware, implementation and support work, and any outside AI usage are separate cost lines. See <a href="/office/pricing/#cost">the full cost model</a>.</li>
+</ul>"""),
+
+ ('questions', 'Security and deployment overview', """
+<p>Plain answers to the questions a buyer usually asks first. The <a href="/trust/">Trust Center</a> gives the exact technical scope; where the two differ, the Trust Center applies.</p>
+<div class="tw"><table>
+<tr><th>Question</th><th>Answer</th></tr>
+<tr><td>1. What data is stored, processed and transmitted?</td><td>Files and messages are encrypted on the user’s device before they move. The customer node stores sealed blocks. Its local model reads content only while carrying out a task that a user or a policy allows. The Wise Data relay forwards sealed traffic</td></tr>
+<tr><td>2. Where are files, prompts, indexes, logs and outputs kept?</td><td>Files and outputs are kept in the customer’s encrypted workspace, on its devices and node. Prompts to a local model stay on the customer’s hardware. The exact location of search indexes and logs is stated per deployment in its security overview</td></tr>
+<tr><td>3. Who controls the encryption keys?</td><td>The customer. Keys are generated on the user’s device. Wise Data never receives them and cannot decrypt customer content</td></tr>
+<tr><td>4. What can Wise Data personnel access?</td><td>Not customer content. The relay sees connection metadata: the recipient’s identifier, IP addresses, times and size classes. Any access to customer hardware during setup or support is granted by the customer’s IT and agreed in the deployment scope</td></tr>
+<tr><td>5. Which outside model providers may receive prompts or context?</td><td>Only a provider the customer chooses and connects. It can read the prompts and context it receives. Optional web search for agents sends the search words through the relay to Brave Search</td></tr>
+<tr><td>6. How are identity, roles, permissions and approvals enforced?</td><td>People sign in with passkeys. Each agent has defined permissions, tools and data scope. Sending, sharing, deleting, payments, signing in and running tools wait for a person, every time. One control stops every agent. Removing a person from a team space changes its key</td></tr>
+<tr><td>7. What audit logs exist?</td><td>Agent steps and approvals are recorded in an activity trail the customer can review. Use of AI beyond the device is logged in the user’s vault. Signature steps in Wise Sign are recorded in a verifiable trail</td></tr>
+<tr><td>8. Which cryptography is used where?</td><td>AES-256-GCM for content on the device. Hybrid X25519 with ML-KEM-768 key establishment in supported sealed-sharing flows; other flows are classical. Hybrid ML-DSA-65 with Ed25519 signatures on origin records only. TLS on every connection</td></tr>
+<tr><td>9. Which audits, certifications and tests are complete?</td><td>None is complete, and no certification is held. A penetration test is being scoped and ISO/IEC 27001 preparation is under way. We aim to complete independent audits by March 2027</td></tr>
+<tr><td>10. Which documents can be shared?</td><td>Public: the Trust Center, vulnerability disclosure policy, subprocessor list and DPA summary. Under NDA: a security overview per deployment, with key management and metadata exposure. On request: a completed security questionnaire and the full DPA template</td></tr>
+</table></div>
+<p>Deployment and data controls depend on the selected architecture. Write to """ + mail(MAIL) + """ with “Due diligence” in the subject to discuss deployment requirements.</p>"""),
+]
+
+measure = [
+ ('principle', 'What we measure, and why', """
+<p>We start with how a task is done today, configure one focused workflow, and compare the result against measures agreed
+before work starts. The aim is a decision based on evidence: expand, change or stop.</p>
+<p>We do not yet publish customer results. Examples on this site, such as the board-pack walkthrough on the home page, are
+labelled as illustrative and are not customer cases.</p>"""),
+
+ ('baseline', 'The baseline', """
+<p>Before anything is configured, we record how the work is performed now, where it can be measured:</p>
+<ul>
+<li><b>Time:</b> how long one task takes to prepare, end to end.</li>
+<li><b>Volume:</b> how many tasks a month, and how many people are involved.</li>
+<li><b>Review effort:</b> how much time reviewers spend checking and correcting.</li>
+<li><b>Exceptions:</b> the rate of errors, rework and cases that need escalation.</li>
+<li><b>Operating cost:</b> the labour cost of the workflow today. Our <a href="/office/pricing/#calc">workflow cost calculator</a> gives a first estimate.</li>
+</ul>"""),
+
+ ('evaluation', 'The evaluation', """
+<ul>
+<li>Like-for-like tasks are compared: the same kind of work, before and during the pilot.</li>
+<li>People review the quality of the output and every exception. Accuracy is judged by the team that owns the work.</li>
+<li>Acceptance criteria are agreed in writing before work starts. “The customer is satisfied” is not a criterion.</li>
+<li>The scope does not grow during the pilot without your agreement.</li>
+</ul>"""),
+
+ ('report', 'What you receive', """
+<ul>
+<li>A workflow map and the agreed scope.</li>
+<li>A baseline measurement sheet.</li>
+<li>A working pilot in the agreed environment.</li>
+<li>A list of assumptions, dependencies and known limitations.</li>
+<li>A security and data-flow summary for the selected deployment.</li>
+<li>A results report comparing baseline and pilot.</li>
+<li>A costed recommendation for the next step.</li>
+</ul>"""),
+
+ ('value', 'Capacity is not cash', """
+<p>Time made available to your people is capacity, not automatically a cash saving. It becomes economic value when the
+business can redeploy that time, increase throughput, avoid hiring or reduce actual expense. The results report keeps
+these apart.</p>
+<p>Pilot duration is confirmed after workflow and integration scoping. Write to """ + mail(MAIL) + """ to scope a pilot.</p>"""),
+]
+
 SPECS = {
  'trust': ('Trust Center', 'How Wise Data protects information: where things run, what each component can read, cryptography, keys, AI controls, known limits and assurance status.', trust, 'Trust'),
  'government': ('Government and public sector', 'Private AI and device-side encryption on hardware the institution owns, designed for the post-quantum transition. Use cases, due-diligence documents and assessments by jurisdiction.', government, 'Public sector'),
  'security': ('Security and vulnerability disclosure', 'How to report a security vulnerability to Wise Data, what we commit to, good-faith research and scope.', security, 'Security'),
  'subprocessors': ('Subprocessors', 'Third parties that may process personal data on behalf of Wise Data: purpose, data and location.', subprocessors, 'Trust'),
+ 'deployment': ('Choose an AI environment that fits your data and operating requirements', 'Deployment patterns, who runs what, where data is processed, what each option costs, and a security and deployment overview with plain answers to ten questions.', deployment, 'Private AI deployment'),
+ 'how-we-measure': ('How we measure', 'How Wise Data measures a workflow before and during a pilot: the baseline, the evaluation, what you receive, and why released capacity is not the same as cash savings.', measure, 'Resources'),
  'dpa': ('Data Processing Agreement', 'Summary of the Data Processing Agreement Wise Data signs with customers under the PDPA and the GDPR.', dpa, 'Trust'),
 }
 

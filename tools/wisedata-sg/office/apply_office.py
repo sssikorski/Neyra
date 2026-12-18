@@ -58,11 +58,11 @@ NAV = '<a href="#how">How it works</a>\n      <a href="#apps">Apps</a>\n      <a
 # 4. header section links, menu, footer
 rep_re(r'(<nav class="links v-office" aria-label="Sections">\s*).*?(\s*</nav>)', r'\g<1>' + NAV + r'\g<2>')
 rep_re(r'<div class="menu-l v-office">.*?</div>',
-       '<div class="menu-l v-office"><a href="#apps">Apps</a><a href="#how">How it works</a><a href="#for">Solutions</a><a href="#private">Security</a><a href="#plans">Plans</a><a href="#enterprise">Enterprise</a><a href="#start">Book a demo</a></div>')
+       '<div class="menu-l v-office"><a href="#teams">Solutions</a><a href="#apps">Apps</a><a href="#how">How it works</a><a href="#for">Industries</a><a href="#private">Security</a><a href="#plans">Plans</a><a href="#enterprise">Enterprise</a><a href="#start">Discuss a workflow</a></div>')
 rep('<b>Wise Office</b><span>AI agents for your departments. Call one. It gets done.</span>',
     '<b>Wise Office</b><span>The private AI office. Agents work on your encrypted files; a person approves.</span>')
 rep_re(r'<nav class="v-office" aria-label="Footer">.*?</nav>',
-       '<nav class="v-office" aria-label="Footer"><a href="#apps">Apps</a><a href="/office/pricing/">Pricing</a><a href="/office/security/">Security</a><a href="/office/enterprise/">Enterprise</a><a href="/office/data/">Data</a><a href="#start">Book a demo</a></nav>')
+       '<nav class="v-office" aria-label="Footer"><a href="#apps">Apps</a><a href="/office/pricing/">Pricing</a><a href="/office/security/">Security</a><a href="/office/enterprise/">Enterprise</a><a href="/office/data/">Data</a><a href="#start">Discuss a workflow</a></nav>')
 
 # 5. home page copy
 rep('<span class="hm-d">An AI workforce for your departments.</span>', '<span class="hm-d">The private AI office.</span>')
