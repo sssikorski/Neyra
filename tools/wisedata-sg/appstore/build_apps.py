@@ -44,6 +44,7 @@ def diag_block() -> str:
         ('Describe your company the way you would brief a consultant: your team, the work, where the hours go and what you want to change. '
          'In two minutes you see which processes AI can take over, which of our products cover them today, and what we would build around your workflow.',
          'Tell us the process, who does it today and where the time goes. You see what AI can take over, what Wise Office covers today and what we would build for you.'),
+        ('\n      <p class="dg-how2">Type it, dictate it, or let your own AI draft it with our prompt.</p>', ''),
         ('Tell us your team size and what you do, where time is lost, and what you want to achieve.',
          'For example: three people in finance key 400 supplier invoices a month by hand and match them to orders. We want them to handle only the exceptions.'),
     ]
@@ -75,6 +76,8 @@ def fix_hash_links(block: str) -> str:
 HEADER = fix_hash_links(grab('<header class="nav">', '</header>'))
 # the home view's Explore links, shown on this page (data-view="apps" hides every v-* block)
 FOOTER = fix_hash_links(grab('<footer>', '</footer>')).replace('<nav class="v-home" aria-label="Footer">', '<nav aria-label="Footer">', 1)
+# The store footer has no brand block: no logo, tagline or company address.
+FOOTER = re.sub(r'\s*<div class="ft-brand">.*?</address>\s*</div>', '', FOOTER, count=1, flags=re.S)
 SEED = (open(os.path.join(ROOT, 'seed', 'seed.html'), encoding='utf8').read().strip() + '\n<script>\n'
         + open(os.path.join(ROOT, 'seed', 'seed.js'), encoding='utf8').read().strip() + '\n</script>')
 MENU_JS = """(function(){const b=document.getElementById('burger'),m=document.getElementById('menu');if(!b||!m)return;

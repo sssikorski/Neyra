@@ -103,5 +103,4 @@ def render() -> str:
     <p class="auc-lede">Processes that repeat every day, follow clear rules and end with a check by a person. This is where AI agents pay off first.</p>
     <div class="auc-tabs" role="tablist" aria-label="Use cases">{tabs}</div>
     <div class="auc-box">{panels}</div>
-    <p class="auc-src">Results are published industry figures from 2025–2026 deployments, not Wise Data customer results. In a pilot we measure yours against your own baseline.</p>
   </section>"""
