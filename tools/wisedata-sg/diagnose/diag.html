@@ -6,27 +6,16 @@
       <span class="hm-k">Free diagnosis</span>
       <h2 id="dgTitle">Where is your team <span class="dg-h2b">losing time?</span></h2>
       <p class="lede">Describe your company. Get a diagnosis in two minutes.</p>
-      <div class="dg-get"><span>What to automate</span><span>What runs today</span><span>What we build</span></div>
     </div>
 
     <div class="dg-card" id="dg">
 
       <div class="dg-pane" data-step="1">
-        <label class="dg-lbl" for="dgText">Your company today</label>
-        <ul class="dg-cov" id="dgCov">
-          <li data-k="team">Team size</li>
-          <li data-k="work">What you do</li>
-          <li data-k="pain">Pain points</li>
-          <li data-k="goal">Goals</li>
-          <li data-k="first">First priority</li>
-          <li data-k="data">Data rules</li>
-        </ul>
         <div class="dg-field">
-          <textarea id="dgText" rows="8" maxlength="4000" placeholder="We're a 40-person law firm. Contract review takes 10+ hours a week, files are scattered. We want to grow without hiring. Client data must stay on-site."></textarea>
+          <textarea id="dgText" rows="7" maxlength="4000" aria-label="Describe your company" placeholder="Tell us your team size and what you do, where time is lost, and what you want to achieve."></textarea>
           <div class="dg-tools">
-            <button type="button" class="dg-tool" id="dgMic" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg><span>Dictate</span></button>
-            <button type="button" class="dg-tool" id="dgPrompt" title="Paste into your AI assistant, then paste its answer here"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V5a1 1 0 0 0-1-1H5a1 1 0 0 0-1 1v10a1 1 0 0 0 1 1h3"/></svg><span>Copy AI prompt</span></button>
-            <span class="dg-meter" id="dgMeter" aria-live="polite"><i><b style="width:0"></b></i><span>0/6</span></span>
+            <button type="button" class="dg-tool dg-ico" id="dgMic" aria-pressed="false" aria-label="Dictate" title="Dictate"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg></button>
+            <button type="button" class="dg-tool" id="dgPrompt"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V5a1 1 0 0 0-1-1H5a1 1 0 0 0-1 1v10a1 1 0 0 0 1 1h3"/></svg><span>Copy prompt for your LLM</span></button>
           </div>
         </div>
         <p class="dg-tip" id="dgTip" role="status"></p>

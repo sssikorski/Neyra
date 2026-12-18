@@ -26,7 +26,7 @@
 <link rel="alternate" hreflang="uk-UA" href="https://wisedata.sg/uk/ghostdrive/">
 <link rel="alternate" hreflang="ar" href="https://wisedata.sg/ar/ghostdrive/">
 <link rel="alternate" hreflang="x-default" href="https://wisedata.sg/ghostdrive/">
-<link rel="stylesheet" href="/assets/app.bc4dfe2c95.css">
+<link rel="stylesheet" href="/assets/app.aab0b7ed71.css">
 <style>
 .sm .nd.you rect{fill:url(#gYou);stroke:#7B97FF}
 .sm .nd.you.work rect,.sm .nd.you.done rect{fill:url(#gYou)}
@@ -1035,55 +1035,37 @@ var DOMAINS=[
   {t:'Sensitive data',rx:/confidential|sensitive|privacy|\bpdpa|gdpr|secur|password|patient|medical|clinic|personal data/i,apps:['drive','vault','radar'],
    wf:'Encryption, access rules and alerts.',link:['Details →','/office/for/healthcare/']}
 ];
-var COVER={
-  team:/\b\d[\d,]*\s*(-|to)?\s*\d*\s*(-?person|people|staff|employees|lawyers|accountants|doctors|members|fte|headcount)|team of|we are an? |our (firm|company|team|department|practice)/i,
-  work:/we (do|provide|handle|run|serve|offer|work|manage|advise)|our (clients|work|business)|day to day|daily|specialis|mostly|focus on/i,
-  pain:/hours?|slow|manual|takes|lost|delay|error|mistake|bottleneck|can.?t find|scattered|by hand|repetitive|backlog|too long|waste|copy.?paste|chas/i,
-  goal:/goal|want to|aim|would like|target|achieve|reduce|increase|grow|faster|improve|without hiring|cut /i,
-  first:/first|priority|most important|start with|biggest|urgent/i,
-  data:/data|confidential|on.?prem|premises|cloud|pdpa|gdpr|regulat|privacy|must stay|own server/i
-};
 var SYS=/\b(erp|crm|api|database|portal|core banking|emr|ehr|excel|spreadsheets?|website|accounting software|accounting system|hris|ticketing)\b/ig;
 var PAIN=/hours?|slow|manual|takes|lost|delay|error|mistake|bottleneck|can.?t find|scattered|by hand|repetitive|backlog|too long|waste|copy.?paste|chas/i;
 
 var PROMPT=['I want a short, accurate description of my company\'s current operations to send to an AI workflow provider.',
-'Using what you know about my work from our conversations and anything I have shared with you, write a plain-text brief of 150 to 300 words under these headings:',
-'1. Company and team: what we do, industry, location, number of people, and which department this is about.',
-'2. Daily work: the main recurring tasks, and the tools and documents we use for them.',
-'3. Where time and money are lost: specific bottlenecks, manual steps, delays or errors, with rough hours or volumes where you know them.',
-'4. Goals: what we want to achieve in the next 6 to 12 months.',
-'5. First priority: the one process we would change first, and why.',
-'6. Data rules: where our data must stay, and any confidentiality or regulatory requirements.',
+'Using what you know about my work from our conversations and anything I have shared with you, write a plain-text brief of 150 to 300 words under these three headings:',
+'1. Company and team: what we do, industry, number of people, the department this is about, and any rules on where our data must stay.',
+'2. Where time is lost: the specific tasks, manual steps, delays or errors, with rough hours or volumes where you know them.',
+'3. Goals: what we want to achieve in the next 6 to 12 months, and which process we would change first.',
 'Describe how things work today, not how we would like them to be. If you do not know something, write [to confirm] instead of guessing.',
 'Do not include passwords, client or employee personal data, or confidential figures.',
 'Output only the brief, ready to paste.'].join('\n');
 
 var txt=document.getElementById('dgText'),err=document.getElementById('dgErr'),out=document.getElementById('dgOut'),scan=document.getElementById('dgScan'),
-    tip=document.getElementById('dgTip'),meter=document.getElementById('dgMeter'),result=null;
+    tip=document.getElementById('dgTip'),result=null;
 function esc(s){return String(s).replace(/[&<>"']/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
 function go(n){root.querySelectorAll('.dg-pane').forEach(function(p){p.hidden=p.getAttribute('data-step')!==String(n)});
   }
 
-/* coverage checklist and meter, updated as the visitor types or dictates */
-function covered(t){var c={};Object.keys(COVER).forEach(function(k){c[k]=COVER[k].test(t)});return c}
-function cover(){var c=covered(txt.value),n=0;
-  document.querySelectorAll('#dgCov li').forEach(function(li){var on=c[li.getAttribute('data-k')];li.classList.toggle('ok',on);if(on)n++});
-  meter.querySelector('b').style.width=(n/6*100)+'%';meter.querySelector('span').textContent=n+'/6';meter.classList.toggle('full',n>=5)}
-txt.addEventListener('input',cover);
-
 /* voice input, where the browser offers speech recognition */
 var SR=window.SpeechRecognition||window.webkitSpeechRecognition,mic=document.getElementById('dgMic'),rec=null,base='';
-function micOff(){if(rec){rec.onend=null;rec.stop();rec=null}mic.setAttribute('aria-pressed','false');mic.querySelector('span').textContent='Dictate'}
+function micOff(){if(rec){rec.onend=null;rec.stop();rec=null}mic.setAttribute('aria-pressed','false');mic.setAttribute('aria-label','Dictate')}
 mic.addEventListener('click',function(){
   if(rec){micOff();return}
   if(!SR){tip.textContent='Voice input is not supported in this browser.';return}
   rec=new SR();rec.continuous=true;rec.interimResults=true;rec.lang=document.documentElement.lang||'en-US';
   base=txt.value?txt.value.replace(/\s*$/,' '):'';
   rec.onresult=function(e){var fin='',tmp='';for(var i=e.resultIndex;i<e.results.length;i++){var r=e.results[i];if(r.isFinal)fin+=r[0].transcript;else tmp+=r[0].transcript}
-    if(fin){base+=fin.trim()+' '}txt.value=base+tmp;cover()};
+    if(fin){base+=fin.trim()+' '}txt.value=base+tmp};
   rec.onerror=function(e){tip.textContent=e.error==='not-allowed'?'Microphone access is blocked.':'';micOff()};
   rec.onend=function(){micOff()};
-  try{rec.start();mic.setAttribute('aria-pressed','true');mic.querySelector('span').textContent='Listening…';tip.textContent=''}
+  try{rec.start();mic.setAttribute('aria-pressed','true');mic.setAttribute('aria-label','Stop dictation');tip.textContent=''}
   catch(_){micOff()}});
 
 /* prompt for the visitor's own AI assistant */
@@ -1091,7 +1073,7 @@ document.getElementById('dgPrompt').addEventListener('click',async function(){
   var ok=false;try{await navigator.clipboard.writeText(PROMPT);ok=true}catch(_){}
   if(!ok){var a=document.createElement('textarea');a.value=PROMPT;a.setAttribute('readonly','');a.style.cssText='position:fixed;opacity:0';document.body.appendChild(a);a.select();
     try{ok=document.execCommand('copy')}catch(_){}a.remove()}
-  this.querySelector('span').textContent=ok?'Copied':'Copy failed';var b=this;setTimeout(function(){b.querySelector('span').textContent='Copy AI prompt'},2000)});
+  this.querySelector('span').textContent=ok?'Copied':'Copy failed';var b=this;setTimeout(function(){b.querySelector('span').textContent='Copy prompt for your LLM'},2000)});
 
 function teamSize(t){var m=t.match(/(\d[\d,]*)\s*(?:-|to)?\s*(?:\d+\s*)?(?:-?person|people|staff|employees|lawyers|accountants|doctors|members|fte)/i)||t.match(/team of (\d[\d,]*)/i);
   return m?parseInt(m[1].replace(/,/g,''),10):0}
