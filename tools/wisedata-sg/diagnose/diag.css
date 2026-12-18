@@ -114,3 +114,12 @@ body.dg-lock{overflow:hidden}
 .dg-scope{margin:12px 0 0;font-size:13px;color:var(--dim)}
 .dg-out>*{transform:none!important}
 @media (max-width:900px){.dg-card{box-shadow:none}.dg::before{display:none}.dg-app:hover{transform:none}}
+.dg-tools{display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:8px}
+.dg-tools #dgPrompt{justify-self:center}
+.dg-send{width:42px;height:42px;border-radius:50%;border:0;background:var(--blue);display:grid;place-items:center;cursor:pointer;box-shadow:0 8px 24px -8px rgba(1,63,253,.9);transition:transform .2s,background .2s}
+.dg-send:hover{background:var(--electric);transform:translateY(-1px)}
+.dg-send svg{width:20px;height:20px;fill:none;stroke:#fff;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
+.dg-err{margin:10px 0 0;min-height:0}
+.dg-err:empty{display:none}
+@media (max-width:560px){.dg-tools #dgPrompt{flex:none;font-size:13px;padding:8px 12px}}
+.dg-tools #dgPrompt{white-space:nowrap}@media (max-width:560px){.dg-tools #dgPrompt{font-size:12.5px;padding:8px 10px;gap:6px}.dg-tools{gap:6px;padding:8px}}
