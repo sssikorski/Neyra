@@ -34,24 +34,18 @@ JS = '\n'.join([_read(HERE, 'apps.js'), _read(HERE, 'usecases.js'), _read(DIAG, 
 
 
 def diag_block() -> str:
-    """The home-page diagnosis, reworded for one use case and placed inside the store wrapper."""
+    """The home-page diagnosis under a single heading, placed inside the store header."""
     h = _read(DIAG, 'diag.html')
     swaps = [
         ('class="band bt dg" id="h-diag"', 'class="dg" id="describe"'),
         ('<div class="wrap dg-grid">', '<div class="dg-grid">'),
-        ('<h2 id="dgTitle">', '<h2 id="dgTitle" class="dg-h2s">'),
-        ('<span class="hm-k">Free diagnosis</span>', '<span class="hm-k">Your use case</span>'),
-        ('Where is your team <span class="dg-h2b">losing time?</span>', 'Describe <span class="dg-h2b">your use case.</span>'),
-        ('Describe your company the way you would brief a consultant: your team, the work, where the hours go and what you want to change. '
-         'In two minutes you see which processes AI can take over, which of our products cover them today, and what we would build around your workflow.',
-         'Tell us the process, who does it today and where the time goes. We pick the plan that fits and show what AI can take over.'),
-        ('\n      <p class="dg-how2">Type it, dictate it, or let your own AI draft it with our prompt.</p>', ''),
-        ('Tell us your team size and what you do, where time is lost, and what you want to achieve.',
-         'For example: three people in finance key 400 supplier invoices a month by hand and match them to orders. We want them to handle only the exceptions.'),
     ]
     for a, b in swaps:
         assert a in h, a[:40]
         h = h.replace(a, b)
+    # One centred line over the input instead of the home page's kicker, heading and lede.
+    h, n = re.subn(r'<div class="dg-copy">.*?</div>', '<h2 class="dg-one" id="dgTitle">Describe your use case</h2>', h, count=1, flags=re.S)
+    assert n == 1, 'diagnosis copy block missing'
     return h
 e = lambda t: html.escape(t, quote=True)  # noqa: E731
 
