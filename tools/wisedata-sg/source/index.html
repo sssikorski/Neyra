@@ -2298,6 +2298,27 @@ li.n{color:var(--dim)!important}
 .wo-plans .pl .btn{margin-top:4px}
 .ow-plans3{grid-template-columns:repeat(3,minmax(0,1fr));max-width:none}
 @media (max-width:980px){.ow-plans3{grid-template-columns:1fr}}
+
+/* Office plan cards: audience, price, billing pill, spec rows, Designed with you, inclusions */
+.wo-plans.p4 .pl{gap:0;position:relative;overflow:hidden}
+.wo-plans.p4 .pl.hl::after{content:"";position:absolute;inset:0 0 auto;height:2px;background:linear-gradient(90deg,transparent,#7B97FF,transparent)}
+.wo-plans.p4 .pfor{margin-top:8px;font-size:13.5px;line-height:1.4;color:var(--muted)}
+@media (min-width:1101px){.wo-plans.p4 .pfor{min-height:2.8em}}
+.wo-plans.p4 .pp{display:grid;gap:6px;margin-top:18px}
+.wo-plans.p4 .pp b{background:linear-gradient(180deg,#fff 30%,#AFC0FF);-webkit-background-clip:text;background-clip:text;color:transparent}
+.wo-plans.p4 .pp span{font-size:15px}
+.wo-plans.p4 .pbill{justify-self:start;margin-top:10px;display:inline-flex;align-items:center;height:24px;padding:0 10px;border-radius:999px;border:1px solid var(--line-strong);font:500 11px/1 var(--f-mono);letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+.wo-plans.p4 .pst{list-style:none;margin:20px 0 0;padding:0;display:grid;gap:0}
+.wo-plans.p4 .pst li{padding:10px 0;border-top:1px solid var(--line);display:flex;justify-content:space-between;align-items:baseline;gap:12px;font-size:14px;color:var(--muted)}
+.wo-plans.p4 .pst li::before{content:none}
+.wo-plans.p4 .pst b{font:600 15.5px/1.2 var(--f-display);color:var(--fg)}
+.wo-plans.p4 .pst span{text-align:right}
+.wo-plans.p4 .pdw{margin-top:6px;display:grid;grid-template-columns:auto minmax(0,1fr);gap:10px;align-items:start;padding:12px;border-radius:14px;border:1px solid rgba(123,151,255,.38);background:linear-gradient(90deg,rgba(44,85,240,.2),rgba(44,85,240,.04))}
+.wo-plans.p4 .pdw svg{width:20px;height:20px;margin-top:1px}
+.wo-plans.p4 .pdw b{display:block;font:600 13.5px/1.2 var(--f-display);color:#dfe6ff}
+.wo-plans.p4 .pdw span{display:block;margin-top:3px;font-size:13px;line-height:1.4;color:var(--muted);hyphens:auto}
+.wo-plans.p4 .pinc{margin-top:16px}
+.wo-plans.p4 .pinc li{font-size:14px}
 /* WO-CSS-END */
 
 /* OW-CSS-START */
@@ -3770,31 +3791,39 @@ body.sd-lock{overflow:hidden}
     <div class="cur-tg" role="group" aria-label="Currency"><button type="button" data-cur="sgd" aria-pressed="true">S$ SGD</button><button type="button" data-cur="usd" aria-pressed="false">US$ USD</button></div><div class="wo-plans p4">
       <div class="pl">
         <span class="pn">Team</span>
-        <div class="pp"><b><span class="px" data-sgd="S$1,337" data-usd="US$990">S$1,337</span></b><span>a month, billed yearly</span></div>
-        <p class="pd">Up to 25 people</p>
-        <p class="pw">Small firms and family offices</p>
-        <ul><li><b>Designed with you:</b> your first workflows set up with your team</li><li>Every app and every agent workflow</li><li>AI on hardware your company controls</li><li>Encrypted on every device</li><li>Email support</li></ul>
+        <span class="pfor">Small firms and family offices</span>
+        <div class="pp"><b><span class="px" data-sgd="S$1,337" data-usd="US$990">S$1,337</span></b><span>/ month</span></div>
+        <span class="pbill">Billed yearly</span>
+        <ul class="pst"><li><b>Up to 25</b><span>people</span></li><li><b>All apps</b><span>and agents</span></li><li><b>Email</b><span>support</span></li></ul>
+        <div class="pdw"><svg viewBox="0 0 24 24" fill="none" stroke="#7B97FF" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l1.9 5.1L19 10l-5.1 1.9L12 17l-1.9-5.1L5 10l5.1-1.9z"/><path d="M19 15l.8 2.2L22 18l-2.2.8L19 21l-.8-2.2L16 18l2.2-.8z"/></svg><div><b>Designed with you</b><span>Your first workflows, set up with your team.</span></div></div>
+        <ul class="pinc"><li>AI on hardware your company controls</li><li>Encrypted on every device</li></ul>
       </div>
       <div class="pl hl">
         <span class="pn">Business</span>
-        <div class="pp"><b><span class="px" data-sgd="S$3,915" data-usd="US$2,900">S$3,915</span></b><span>a month, billed yearly</span></div>
-        <p class="pd">Up to 100 people</p>
-        <p class="pw">Law firms, clinics, growing companies</p>
-        <ul><li><b>Designed with you:</b> department by department, reviewed each quarter</li><li>Every app and every agent workflow</li><li>AI on hardware your company controls</li><li>Encrypted on every device</li><li>Priority support</li></ul>
+        <span class="pfor">Law firms, clinics, growing companies</span>
+        <div class="pp"><b><span class="px" data-sgd="S$3,915" data-usd="US$2,900">S$3,915</span></b><span>/ month</span></div>
+        <span class="pbill">Billed yearly</span>
+        <ul class="pst"><li><b>Up to 100</b><span>people</span></li><li><b>All apps</b><span>and agents</span></li><li><b>Priority</b><span>support</span></li></ul>
+        <div class="pdw"><svg viewBox="0 0 24 24" fill="none" stroke="#7B97FF" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l1.9 5.1L19 10l-5.1 1.9L12 17l-1.9-5.1L5 10l5.1-1.9z"/><path d="M19 15l.8 2.2L22 18l-2.2.8L19 21l-.8-2.2L16 18l2.2-.8z"/></svg><div><b>Designed with you</b><span>Department by department, reviewed each quarter.</span></div></div>
+        <ul class="pinc"><li>AI on hardware your company controls</li><li>Encrypted on every device</li></ul>
       </div>
       <div class="pl">
         <span class="pn">Enterprise</span>
-        <div class="pp"><b><span class="px" data-sgd="S$13,365" data-usd="US$9,900">S$13,365</span></b><span>a month, billed yearly</span></div>
-        <p class="pd">Up to 500 people</p>
-        <p class="pw">Corporates and regulated mid-market</p>
-        <ul><li><b>Designed with you:</b> a dedicated deployment engineer</li><li>Every app and every agent workflow</li><li>AI on hardware your company controls</li><li>Encrypted on every device</li><li>Your company’s own nodes and models</li><li>A security briefing for your IT</li></ul>
+        <span class="pfor">Corporates and regulated mid-market</span>
+        <div class="pp"><b><span class="px" data-sgd="S$13,365" data-usd="US$9,900">S$13,365</span></b><span>/ month</span></div>
+        <span class="pbill">Billed yearly</span>
+        <ul class="pst"><li><b>Up to 500</b><span>people</span></li><li><b>All apps</b><span>and agents</span></li><li><b>Own</b><span>nodes and models</span></li></ul>
+        <div class="pdw"><svg viewBox="0 0 24 24" fill="none" stroke="#7B97FF" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l1.9 5.1L19 10l-5.1 1.9L12 17l-1.9-5.1L5 10l5.1-1.9z"/><path d="M19 15l.8 2.2L22 18l-2.2.8L19 21l-.8-2.2L16 18l2.2-.8z"/></svg><div><b>Designed with you</b><span>A dedicated deployment engineer, your own nodes and models.</span></div></div>
+        <ul class="pinc"><li>AI on hardware your company controls</li><li>Encrypted on every device</li><li>A security briefing for your IT</li></ul>
       </div>
       <div class="pl">
         <span class="pn">Sovereign</span>
-        <div class="pp"><b><span class="px" data-sgd="S$54,000" data-usd="US$40,000">S$54,000</span></b><span>a month and up, by order form</span></div>
-        <p class="pd">Isolated deployment</p>
-        <p class="pw">Banks, government, large groups</p>
-        <ul><li><b>Designed with you:</b> a deployment team at your side</li><li>Everything in Enterprise</li><li>Deployed apart from any other customer</li><li>Terms and data processing agreement of your own</li></ul>
+        <span class="pfor">Banks, government, large groups</span>
+        <div class="pp"><b><span class="px" data-sgd="S$54,000" data-usd="US$40,000">S$54,000</span></b><span>/ month and up</span></div>
+        <span class="pbill">By order form</span>
+        <ul class="pst"><li><b>Isolated</b><span>deployment</span></li><li><b>All apps</b><span>and agents</span></li><li><b>Own</b><span>terms and DPA</span></li></ul>
+        <div class="pdw"><svg viewBox="0 0 24 24" fill="none" stroke="#7B97FF" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l1.9 5.1L19 10l-5.1 1.9L12 17l-1.9-5.1L5 10l5.1-1.9z"/><path d="M19 15l.8 2.2L22 18l-2.2.8L19 21l-.8-2.2L16 18l2.2-.8z"/></svg><div><b>Designed with you</b><span>A deployment team at your side, in an isolated design.</span></div></div>
+        <ul class="pinc"><li>Everything in Enterprise</li><li>Deployed apart from any other customer</li></ul>
       </div>
     </div>
     <p class="fine wo-pnote">Start with a free sandbox, move one department, then the whole company. Plans start on request. Our team designs your deployment with you and helps your IT start your company’s node. See the <a href="/terms-of-service/">Terms of Service</a> and <a href="/refunds/">Refund and Cancellation Policy</a>.</p>

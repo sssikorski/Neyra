@@ -179,3 +179,24 @@
 .wo-plans .pl .btn{margin-top:4px}
 .ow-plans3{grid-template-columns:repeat(3,minmax(0,1fr));max-width:none}
 @media (max-width:980px){.ow-plans3{grid-template-columns:1fr}}
+
+/* Office plan cards: audience, price, billing pill, spec rows, Designed with you, inclusions */
+.wo-plans.p4 .pl{gap:0;position:relative;overflow:hidden}
+.wo-plans.p4 .pl.hl::after{content:"";position:absolute;inset:0 0 auto;height:2px;background:linear-gradient(90deg,transparent,#7B97FF,transparent)}
+.wo-plans.p4 .pfor{margin-top:8px;font-size:13.5px;line-height:1.4;color:var(--muted)}
+@media (min-width:1101px){.wo-plans.p4 .pfor{min-height:2.8em}}
+.wo-plans.p4 .pp{display:grid;gap:6px;margin-top:18px}
+.wo-plans.p4 .pp b{background:linear-gradient(180deg,#fff 30%,#AFC0FF);-webkit-background-clip:text;background-clip:text;color:transparent}
+.wo-plans.p4 .pp span{font-size:15px}
+.wo-plans.p4 .pbill{justify-self:start;margin-top:10px;display:inline-flex;align-items:center;height:24px;padding:0 10px;border-radius:999px;border:1px solid var(--line-strong);font:500 11px/1 var(--f-mono);letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+.wo-plans.p4 .pst{list-style:none;margin:20px 0 0;padding:0;display:grid;gap:0}
+.wo-plans.p4 .pst li{padding:10px 0;border-top:1px solid var(--line);display:flex;justify-content:space-between;align-items:baseline;gap:12px;font-size:14px;color:var(--muted)}
+.wo-plans.p4 .pst li::before{content:none}
+.wo-plans.p4 .pst b{font:600 15.5px/1.2 var(--f-display);color:var(--fg)}
+.wo-plans.p4 .pst span{text-align:right}
+.wo-plans.p4 .pdw{margin-top:6px;display:grid;grid-template-columns:auto minmax(0,1fr);gap:10px;align-items:start;padding:12px;border-radius:14px;border:1px solid rgba(123,151,255,.38);background:linear-gradient(90deg,rgba(44,85,240,.2),rgba(44,85,240,.04))}
+.wo-plans.p4 .pdw svg{width:20px;height:20px;margin-top:1px}
+.wo-plans.p4 .pdw b{display:block;font:600 13.5px/1.2 var(--f-display);color:#dfe6ff}
+.wo-plans.p4 .pdw span{display:block;margin-top:3px;font-size:13px;line-height:1.4;color:var(--muted);hyphens:auto}
+.wo-plans.p4 .pinc{margin-top:16px}
+.wo-plans.p4 .pinc li{font-size:14px}
