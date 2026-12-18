@@ -1079,7 +1079,12 @@ document.getElementById('dgPrompt').addEventListener('click',async function(){
 
 function teamSize(t){var m=t.match(/(\d[\d,]*)\s*(?:-|to)?\s*(?:\d+\s*)?(?:-?person|people|staff|employees|lawyers|accountants|doctors|members|fte)/i)||t.match(/team of (\d[\d,]*)/i);
   return m?parseInt(m[1].replace(/,/g,''),10):0}
-function plan(n){if(!n)return null;if(n<=25)return['Tim','up to 25 people'];if(n<=100)return['Bisnis','up to 100 people'];if(n<=500)return['Enterprise','up to 500 people'];return['Enterprise atau Sovereign','scoped by order form']}
+var TIERS=['Tim','Bisnis','Enterprise','Sovereign'],TIER_WHY=['up to 25 people','up to 100 people','up to 500 people','isolated deployment, by order form'];
+function plan(n,t){var k=-1,why='';
+  if(n){k=n<=25?0:n<=100?1:n<=500?2:3;why=k<3?TIER_WHY[k]:'over 500 people, scoped by order form'}
+  if(/\b(own|private|local) (models?|llms?|gpus?)\b|\bgpu|dedicated node|on.?prem|own (server|hardware|infrastructure)/i.test(t||'')&&k<2){k=2;why='own node and private models'}
+  if(/air.?gap|isolated|offline|no internet|sovereign|government|ministry|central bank|defen[cs]e/i.test(t||'')&&k<3){k=3;why=TIER_WHY[3]}
+  return k<0?null:[TIERS[k],why]}
 function deploy(t){if(/air.?gap|isolated|offline|no internet|no outside/i.test(t))return['Isolated deployment (Sovereign).',0];
   if(/on.?prem|premises|own (server|hardware|infrastructure)|in.?house|must stay|singapore/i.test(t))return['On hardware you own.',0];
   return['Deployment to be chosen with you.',1]}
@@ -1089,7 +1094,7 @@ function diagnose(t){
   var hits=DOMAINS.map(function(d){var m=t.match(new RegExp(d.rx.source,'ig'));return{d:d,n:m?m.length:0}}).filter(function(h){return h.n}).sort(function(a,b){return b.n-a.n}).slice(0,3);
   var apps=[];hits.forEach(function(h){h.d.apps.forEach(function(a){if(apps.indexOf(a)<0)apps.push(a)})});if(!hits.length)apps=['terminal','agents'];
   var sys=[];(t.match(SYS)||[]).forEach(function(s){s=s.toLowerCase();if(/^(erp|crm|api|emr|ehr|hris)$/.test(s))s=s.toUpperCase();if(sys.indexOf(s)<0)sys.push(s)});
-  var n=teamSize(t);return{hits:hits,apps:apps.slice(0,5),sys:sys,size:n,plan:plan(n),dep:deploy(t),q:quotes(t)}}
+  var n=teamSize(t);return{hits:hits,apps:apps.slice(0,5),sys:sys,size:n,plan:plan(n,t),dep:deploy(t),q:quotes(t)}}
 
 function render(m){
   var i=0,h='';function st(){return' style="--i:'+(i++)+'"'}
@@ -1099,10 +1104,12 @@ function render(m){
   h+='<div class="dg-blk dg-k1"'+st()+'><h4><i>Ready now</i>What runs today</h4><div class="dg-apps">'+m.apps.map(function(a){var p=APPS[a];return'<a class="dg-app" href="'+p[2]+'"><b>'+esc(p[0])+'</b><span>'+esc(p[1])+'</span></a>'}).join('')+'</div></div>';
   var bl=m.hits.length?m.hits.slice(0,2):[];
   h+='<div class="dg-blk dg-k3"'+st()+'><h4><i>Custom</i>What we would build for you</h4>'+(bl.length?bl.map(function(x){return'<p class="dg-sub">'+esc(x.d.t)+'</p><ul>'+BUILD[x.d.t].map(function(l){return'<li>'+esc(l)+'</li>'}).join('')+'</ul>'}).join(''):'<ul>'+BUILD_NONE.map(function(l){return'<li>'+esc(l)+'</li>'}).join('')+'</ul>')+(m.sys.length?'<p class="dg-sub">Your systems</p><ul><li>Connection to your '+esc(m.sys.join(', '))+', reviewed in discovery.</li></ul>':'')+'<p class="dg-scope">Proposed scope. We confirm it with you and quote it before any work starts.</p></div>';
-  h+='<div class="dg-blk dg-k4"'+st()+'><h4><i>Setup</i>Plan and deployment</h4><ul>'+(m.plan?'<li><b>'+esc(m.plan[0])+'</b> plan, '+esc(m.plan[1])+'. <a href="/id/apps/">Plans and prices →</a></li>':'<li>Plan depends on team size. <a href="/id/apps/">Plans and prices →</a></li>')+'<li>'+esc(m.dep[0])+(m.dep[1]?' <a href="/id/deployment/">Options →</a>':'')+'</li></ul></div>';
+  h+='<div class="dg-blk dg-k4"'+st()+'><h4><i>Setup</i>Plan and deployment</h4><ul>'+(m.plan?'<li><b>'+esc(m.plan[0])+'</b> plan, '+esc(m.plan[1])+'. '+PLINK()+'</li>':'<li>Plan depends on team size. '+PLINK()+'</li>')+'<li>'+esc(m.dep[0])+(m.dep[1]?' <a href="/id/deployment/">Options →</a>':'')+'</li></ul></div>';
   h+='<p class="dg-fine"'+st()+'>Automatic first match. Not a quote.</p>';
   h+='<div class="dg-cta"'+st()+'><button type="button" class="btn btn-primary" id="dgSend">Talk to our team <span aria-hidden="true">→</span></button><button type="button" class="dg-back" data-go="1">Edit</button></div>';
-  out.innerHTML=h}
+  out.innerHTML=h;
+  if(window.apsPickPlan&&m.plan)window.apsPickPlan(m.plan[0])}
+function PLINK(){return window.apsPickPlan?'<a href="#plans">See the plan →</a>':'<a href="/id/apps/">Plans and prices →</a>'}
 
 function summary(m){return['Areas: '+(m.hits.map(function(x){return x.d.t}).join(', ')||'none matched'),'Team size: '+(m.size||'not stated'),
   'Products: '+m.apps.map(function(a){return APPS[a][0]}).join(', '),'Systems mentioned: '+(m.sys.join(', ')||'none'),'Setup: '+(m.plan?m.plan[0]:'to confirm')+'. '+m.dep[0]].join('\n')}

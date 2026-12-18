@@ -179,3 +179,25 @@ body.aps-lock{overflow:hidden}
 .aps-pid.aps-pid-t{grid-template-columns:minmax(0,1fr)}
 .aps-pid-t h1{max-width:none;font-size:clamp(34px,3.5vw,50px)}
 .aps-pid-t .aps-ptx{grid-column:auto}
+
+/* header: headline and facts across, then the use-case diagnosis beside the plan it picks */
+.aps-prod{grid-template-columns:minmax(0,1.3fr) minmax(300px,1fr);grid-template-areas:"id id" "facts facts" "fit plan"}
+.aps-pid-t h1{max-width:22ch}
+.aps-pid-t .aps-ptx{max-width:70ch}
+.aps-fit{grid-area:fit;min-width:0}
+.aps-fit .dg{margin:0;overflow:visible}
+.aps-fit .dg::before{display:none}
+.aps-fit .dg-grid{display:grid;grid-template-columns:minmax(0,1fr);gap:16px;padding:0}
+.aps-fit .dg-copy h2.dg-h2s{margin-top:6px;font:600 clamp(24px,2.4vw,30px)/1.15 var(--f-display);letter-spacing:-.01em}
+.aps-fit .dg-copy .lede{margin-top:8px;font-size:15.5px;line-height:1.55;color:var(--muted);max-width:60ch}
+.aps-fit .hm-k{color:var(--blue-hi)}
+.aps-fit .dg-card{min-height:0}
+.aps-match{margin:0;display:inline-flex;align-items:center;gap:8px;justify-self:start;padding:6px 12px;border-radius:999px;background:rgba(43,213,118,.1);border:1px solid rgba(43,213,118,.4);color:#7BE8A8;font:500 12px/1 var(--f-mono);letter-spacing:.06em;text-transform:uppercase}
+.aps-match[hidden]{display:none}
+.aps-match::before{content:"";width:7px;height:7px;border-radius:50%;background:#2BD576}
+.aps-plan.aps-hit{animation:apsHit 1.6s ease-out}
+@keyframes apsHit{0%{box-shadow:0 0 0 0 rgba(43,213,118,.55)}40%{box-shadow:0 0 0 6px rgba(43,213,118,.25)}100%{box-shadow:0 0 0 0 rgba(43,213,118,0)}}
+.aps-plan{align-self:start}
+@media (max-width:980px){.aps-prod{grid-template-columns:1fr;grid-template-areas:"id" "facts" "fit" "plan"}}
+@media (prefers-reduced-motion:reduce){.aps-plan.aps-hit{animation:none}}
+@media (min-width:981px){.aps-prod .aps-plan{position:sticky;top:88px}}

@@ -27,6 +27,15 @@
     [].forEach.call(document.querySelectorAll('.aps-pr'), function (x) { x.hidden = x.dataset.plan !== p; });
   }
 
+  /* the use-case diagnosis picks the plan that fits and marks it */
+  window.apsPickPlan = function (p) {
+    if (!document.querySelector('.aps-seg-b[data-plan="' + p + '"]')) return;
+    pickPlan(p);
+    var box = document.getElementById('plans'), tag = document.getElementById('aps-match');
+    if (tag) tag.hidden = false;
+    if (box) { box.classList.remove('aps-hit'); void box.offsetWidth; box.classList.add('aps-hit'); }
+  };
+
   function lock(on) { document.body.classList.toggle('aps-lock', on); }
   function enter(m, box) {
     if (reduce) return;

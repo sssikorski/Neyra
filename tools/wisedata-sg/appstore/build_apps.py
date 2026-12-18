@@ -39,11 +39,12 @@ def diag_block() -> str:
     swaps = [
         ('class="band bt dg" id="h-diag"', 'class="dg" id="describe"'),
         ('<div class="wrap dg-grid">', '<div class="dg-grid">'),
+        ('<h2 id="dgTitle">', '<h2 id="dgTitle" class="dg-h2s">'),
         ('<span class="hm-k">Free diagnosis</span>', '<span class="hm-k">Your use case</span>'),
         ('Where is your team <span class="dg-h2b">losing time?</span>', 'Describe <span class="dg-h2b">your use case.</span>'),
         ('Describe your company the way you would brief a consultant: your team, the work, where the hours go and what you want to change. '
          'In two minutes you see which processes AI can take over, which of our products cover them today, and what we would build around your workflow.',
-         'Tell us the process, who does it today and where the time goes. You see what AI can take over, what Wise Office covers today and what we would build for you.'),
+         'Tell us the process, who does it today and where the time goes. We pick the plan that fits and show what AI can take over.'),
         ('\n      <p class="dg-how2">Type it, dictate it, or let your own AI draft it with our prompt.</p>', ''),
         ('Tell us your team size and what you do, where time is lost, and what you want to achieve.',
          'For example: three people in finance key 400 supplier invoices a month by hand and match them to orders. We want them to handle only the exceptions.'),
@@ -225,7 +226,8 @@ def plan_picker() -> str:
     tabs = ''.join('<button type="button" class="aps-seg-b" data-plan="{n}" aria-pressed="{on}">{n}</button>'.format(
         n=e(p['name']), on='true' if i == 1 else 'false') for i, p in enumerate(OFFICE['plans']))
     prices = ''.join(plan_card(p, i) for i, p in enumerate(OFFICE['plans']))
-    return f"""<div class="aps-plan">
+    return f"""<div class="aps-plan" id="plans">
+      <p class="aps-match" id="aps-match" hidden>Suggested for your use case</p>
       <div class="aps-seg" role="group" aria-label="Plan">{tabs}</div>
       {prices}
       <div class="aps-buyr">
@@ -246,6 +248,7 @@ def product_header() -> str:
       </div>
     </div>
     <ul class="aps-ben">{''.join('<li><span class="aps-ico aps-ico-s">%s</span><div><b>%s</b><span>%s</span></div></li>' % (glyph(i), e(t), e(x)) for i, t, x in o['benefits'])}</ul>
+    <div class="aps-fit">{diag_block()}</div>
     {plan_picker()}
   </section>"""
 
@@ -326,7 +329,6 @@ def page() -> str:
   {''.join(layer(x) for x in LAYERS)}
   </div>
   {usecases.render()}
-  {diag_block()}
 </section>"""
     url = 'https://wisedata.sg/apps/'
     return f"""<!doctype html>
