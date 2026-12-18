@@ -26,7 +26,7 @@
 <link rel="alternate" hreflang="uk-UA" href="https://wisedata.sg/uk/onwise/">
 <link rel="alternate" hreflang="ar" href="https://wisedata.sg/ar/onwise/">
 <link rel="alternate" hreflang="x-default" href="https://wisedata.sg/onwise/">
-<link rel="stylesheet" href="/assets/app.aab0b7ed71.css">
+<link rel="stylesheet" href="/assets/app.6517bb7338.css">
 <style>
 .sm .nd.you rect{fill:url(#gYou);stroke:#7B97FF}
 .sm .nd.you.work rect,.sm .nd.you.done rect{fill:url(#gYou)}
@@ -1333,6 +1333,8 @@ var DOMAINS=[
   {t:'Sensitive data',rx:/confidential|sensitive|privacy|\bpdpa|gdpr|secur|password|patient|medical|clinic|personal data/i,apps:['drive','vault','radar'],
    wf:'Encryption, access rules and alerts.',link:['Details →','/office/for/healthcare/']}
 ];
+var BUILD={"Contract review": ["Your playbook turned into review rules: preferred clauses, fallbacks and red lines.", "An agent that marks up each incoming draft in your template and explains every deviation.", "Routing to the responsible lawyer for approval, with a record of each decision."], "Month-end and reporting": ["Checks that match your ledgers, bank data and supporting documents line by line.", "Variance notes drafted in your reporting format, linked to the figures behind them.", "A month-end checklist showing what is done, what is waiting and who approves it."], "Client engagements": ["A per-client intake that collects and files the documents you need each period.", "First drafts of schedules and working papers in your firm's templates.", "Reviewer queues, so every draft is signed off before it reaches the client."], "Leadership briefings": ["A weekly brief assembled from each team's updates, decisions and open actions.", "Tracking on every decision, with owners and due dates.", "Delivered in your format, visible only to the people who should see it."], "Finding information": ["Your approved files organised by client, matter or department, with your access rules mirrored.", "Answers that cite the exact document and version they came from.", "Outdated and duplicate versions flagged, so people find the current one."], "Sales and proposals": ["Account briefs prepared from your past work and notes before each meeting.", "Proposal drafts in your template, using your pricing and past proposals.", "Next steps logged after each call, with owners and reminders."], "Internal requests": ["Your recurring requests mapped into clear steps with owners.", "Agents that prepare each request and stop where a person must approve.", "One view of what is open, late or blocked."], "Follow-ups": ["Meeting notes turned into actions with owners and dates.", "Reminders until each follow-up is closed.", "Client threads from email and chat in one place (OnWise, in development)."], "Sensitive data": ["Access rules defined by role, client or matter.", "Encryption keys held on your devices, not ours.", "Alerts for leaked passwords, new devices and unusual access."]};
+var BUILD_NONE=['A step-by-step map of your process, made with your team.','A split of which steps AI prepares and where a person decides.','A written scope and price before anything is built.'];
 var SYS=/\b(erp|crm|api|database|portal|core banking|emr|ehr|excel|spreadsheets?|website|accounting software|accounting system|hris|ticketing)\b/ig;
 var PAIN=/hours?|slow|manual|takes|lost|delay|error|mistake|bottleneck|can.?t find|scattered|by hand|repetitive|backlog|too long|waste|copy.?paste|chas/i;
 
@@ -1393,8 +1395,9 @@ function render(m){
   if(m.q.length)h+='<div class="dg-blk dg-k0"'+st()+'><h4>Where time is lost</h4>'+m.q.map(function(s){return'<blockquote>'+esc(s)+'</blockquote>'}).join('')+'</div>';
   h+='<div class="dg-blk dg-k2"'+st()+'><h4><i>Start here</i>What to automate</h4><ul>'+(m.hits.length?m.hits.map(function(x){return'<li><b>'+esc(x.d.t)+'.</b> '+esc(x.d.wf)+' <a href="'+x.d.link[1]+'">'+esc(x.d.link[0])+'</a></li>'}).join(''):'<li>No standard match yet. Send it to us and we will tell you if it fits.</li>')+'</ul></div>';
   h+='<div class="dg-blk dg-k1"'+st()+'><h4><i>Ready now</i>What runs today</h4><div class="dg-apps">'+m.apps.map(function(a){var p=APPS[a];return'<a class="dg-app" href="'+p[2]+'"><b>'+esc(p[0])+'</b><span>'+esc(p[1])+'</span></a>'}).join('')+'</div></div>';
-  h+='<div class="dg-blk dg-k3"'+st()+'><h4><i>Custom</i>What we build</h4><ul>'+(m.sys.length?'<li>Connection to your '+esc(m.sys.join(', '))+'.</li>':'')+'<li>Anything beyond the standard apps. Quoted before work starts.</li></ul></div>';
-  h+='<div class="dg-blk dg-k4"'+st()+'><h4><i>Setup</i>Plan and deployment</h4><ul>'+(m.plan?'<li><b>'+esc(m.plan[0])+'</b> plan, '+esc(m.plan[1])+'. <a href="/fr/office/pricing/">Pricing →</a></li>':'<li>Plan depends on team size. <a href="/fr/office/pricing/">Pricing →</a></li>')+'<li>'+esc(m.dep[0])+(m.dep[1]?' <a href="/fr/deployment/">Options →</a>':'')+'</li></ul></div>';
+  var bl=m.hits.length?m.hits.slice(0,2):[];
+  h+='<div class="dg-blk dg-k3"'+st()+'><h4><i>Custom</i>What we would build for you</h4>'+(bl.length?bl.map(function(x){return'<p class="dg-sub">'+esc(x.d.t)+'</p><ul>'+BUILD[x.d.t].map(function(l){return'<li>'+esc(l)+'</li>'}).join('')+'</ul>'}).join(''):'<ul>'+BUILD_NONE.map(function(l){return'<li>'+esc(l)+'</li>'}).join('')+'</ul>')+(m.sys.length?'<p class="dg-sub">Your systems</p><ul><li>Connection to your '+esc(m.sys.join(', '))+', reviewed in discovery.</li></ul>':'')+'<p class="dg-scope">Proposed scope. We confirm it with you and quote it before any work starts.</p></div>';
+  h+='<div class="dg-blk dg-k4"'+st()+'><h4><i>Setup</i>Plan and deployment</h4><ul>'+(m.plan?'<li><b>'+esc(m.plan[0])+'</b> plan, '+esc(m.plan[1])+'. <a href="/fr/apps/">Plans and prices →</a></li>':'<li>Plan depends on team size. <a href="/fr/apps/">Plans and prices →</a></li>')+'<li>'+esc(m.dep[0])+(m.dep[1]?' <a href="/fr/deployment/">Options →</a>':'')+'</li></ul></div>';
   h+='<p class="dg-fine"'+st()+'>Automatic first match. Not a quote.</p>';
   h+='<div class="dg-cta"'+st()+'><button type="button" class="btn btn-primary" id="dgSend">Talk to our team <span aria-hidden="true">→</span></button><button type="button" class="dg-back" data-go="1">Edit</button></div>';
   out.innerHTML=h}
@@ -1407,31 +1410,17 @@ root.addEventListener('click',function(e){
   if(e.target.closest('#dgRun')){var t=txt.value.trim();
     if(t.length<60){err.textContent='Tell us a bit more.';txt.focus();return}
     err.textContent='';micOff();go(2);result=diagnose(t);out.innerHTML='';scan.hidden=false;
-    if(root.getBoundingClientRect().top<0)root.scrollIntoView({block:'start',behavior:RM?'auto':'smooth'});
+    txt.blur();if(root.getBoundingClientRect().top<0)root.scrollIntoView({block:'start'});
     setTimeout(function(){scan.hidden=true;render(result)},RM?0:1600);return}
-  if(e.target.closest('#dgSend'))openM()});
+  if(e.target.closest('#dgSend'))toForm()});
 
-var modal=document.getElementById('dgModal'),form=document.getElementById('dgForm'),note=document.getElementById('dgNote'),last=null;
-function openM(){last=document.activeElement;modal.hidden=false;document.body.classList.add('dg-lock');setTimeout(function(){form.elements.name.focus()},50)}
-function closeM(){modal.hidden=true;document.body.classList.remove('dg-lock');if(last&&last.focus)last.focus()}
-modal.addEventListener('click',function(e){if(e.target.closest('[data-dg-close]'))closeM()});
-document.addEventListener('keydown',function(e){if(!modal.hidden&&e.key==='Escape')closeM()});
-function say(t,ok){note.textContent=t;note.className='dg-note'+(ok?' ok':'')}
-form.addEventListener('submit',async function(e){
-  e.preventDefault();
-  var n=form.elements.name,m=form.elements.email,bad=null;
-  [n,m].forEach(function(i){var b=!i.value.trim()||(i.type==='email'&&!/^\S+@\S+\.\S+$/.test(i.value.trim()));i.style.borderColor=b?'#E5484D':'';if(b&&!bad)bad=i});
-  if(bad){bad.focus();say('Add your name and work email.');return}
-  if(!LIVE){say('Aperçu : sur wisedata.sg, ce message est envoyé à be@wisedata.sg.');return}
-  var data={access_key:KEY,subject:'Wise Data: operations diagnosis',from_name:'Wise Data website',name:n.value.trim(),email:m.value.trim(),replyto:m.value.trim(),
-    Company:form.elements.company.value.trim(),'Company today':txt.value.trim(),'First diagnosis':result?summary(result):'',page:location.href};
-  if(form.elements.botcheck.checked)data.botcheck=true;
-  var btn=form.querySelector('button[type="submit"]'),t=btn.innerHTML;btn.disabled=true;btn.textContent='Envoi…';
-  try{var r=await fetch('https://api.web3forms.com/submit',{method:'POST',headers:{'Content-Type':'application/json',Accept:'application/json'},body:JSON.stringify(data)});
-    var j=await r.json().catch(function(){return{}});if(!r.ok||j.success===false)throw new Error('send failed');
-    form.reset();say('Sent. We will reply by email.',true)}
-  catch(_){say('Not sent. Write to be@wisedata.sg.')}
-  finally{btn.disabled=false;btn.innerHTML=t}});
+/* hand over to the contact form at the bottom of the page, with the description and diagnosis filled in */
+function toForm(){
+  var biz=document.getElementById('tabBiz');if(biz)biz.click();
+  var msg=document.getElementById('hmMsg'),dest=document.getElementById('hmForm')||document.getElementById('h-contact');
+  if(msg)msg.value=txt.value.trim()+(result?'\n\nFirst diagnosis\n'+summary(result):'');
+  if(dest)dest.scrollIntoView({block:'center'});
+  var f=document.querySelector('#hmForm input');if(f&&matchMedia('(pointer: fine)').matches)setTimeout(function(){f.focus({preventScroll:true})},50)}
 })();
 </script>
 <script id="l10n-navfit">(function(){function f(){var n=document.querySelector(".nav-r"),c=n&&n.querySelector(".btn-primary");if(!c)return;c.style.display="";if(innerWidth<=520&&n.getBoundingClientRect().right>document.documentElement.clientWidth-8)c.style.display="none"}f();addEventListener("resize",f);if(document.fonts&&document.fonts.ready)document.fonts.ready.then(f)})();</script>

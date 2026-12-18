@@ -2691,3 +2691,8 @@ body.dg-lock{overflow:hidden}
 .dg-tools{justify-content:space-between}
 .dg textarea{min-height:190px}
 .dg-card{min-height:0}
+.dg-how2{margin-top:16px;color:var(--dim);font-size:15px}
+.dg-sub{margin:10px 0 6px;font-size:14px;font-weight:600;color:var(--fg)}
+.dg-scope{margin:12px 0 0;font-size:13px;color:var(--dim)}
+.dg-out>*{transform:none!important}
+@media (max-width:900px){.dg-card{box-shadow:none}.dg::before{display:none}.dg-app:hover{transform:none}}

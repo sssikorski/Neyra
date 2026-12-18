@@ -2703,6 +2703,7 @@ body.dg-lock{overflow:hidden}
 .dg-ico svg{width:18px;height:18px}
 .dg-tools{justify-content:space-between}
 .dg textarea{min-height:190px}
+.dg-card{min-height:0}
 
 
 /* sub-pages */
