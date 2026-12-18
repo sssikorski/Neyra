@@ -1,0 +1,416 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Wise Data: agentic intelligence, built around your company</title>
+<style>
+@font-face{font-family:'Inter Tight';font-weight:400 700;src:url(assets/inter-tight.woff2) format('woff2')}
+@font-face{font-family:'IBM Plex Sans';font-weight:400 600;src:url(assets/plex-sans.woff2) format('woff2')}
+@font-face{font-family:'Plex Mono';font-weight:400;src:url(assets/plex-mono-400.woff2) format('woff2')}
+@font-face{font-family:'Plex Mono';font-weight:500;src:url(assets/plex-mono-500.woff2) format('woff2')}
+@page{size:338.67mm 190.5mm;margin:0}
+:root{
+  --ink:#05070D; --panel:#0A0D17; --panel2:#0E1220;
+  --line:rgba(160,175,230,.13); --line2:rgba(160,175,230,.26);
+  --fg:#EEF1F8; --soft:#C3C9D9; --muted:#7E869C; --dim:#4E566B;
+  --accent:#8EA6FF; --live:#3DD68C; --amber:#E9B65C;
+  --d:"Inter Tight",Arial,sans-serif; --b:"IBM Plex Sans",Arial,sans-serif; --m:"Plex Mono",ui-monospace,monospace;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{background:var(--ink)}
+body{font-family:var(--b);color:var(--fg);-webkit-print-color-adjust:exact;print-color-adjust:exact;font-feature-settings:"tnum" 1}
+svg{display:block}
+.slide{width:338.67mm;height:190.5mm;padding:13mm 19mm 10mm;background:var(--ink);position:relative;overflow:hidden;display:flex;flex-direction:column;break-after:page}
+.slide:last-child{break-after:auto}
+.hd{display:flex;justify-content:space-between;align-items:center;font-family:var(--m);font-size:7pt;letter-spacing:.22em;text-transform:uppercase;color:var(--dim)}
+.hd .n{color:var(--accent)}
+.hd img{height:6.4mm}
+.ft{margin-top:auto;display:flex;justify-content:space-between;align-items:flex-end;gap:12mm;padding-top:4mm}
+.ft .src{font-size:6.6pt;color:var(--dim);line-height:1.55;max-width:74em}
+.ft .pg{font-family:var(--m);font-size:6.8pt;letter-spacing:.2em;color:var(--dim);white-space:nowrap}
+.k{font-family:var(--m);font-size:6.8pt;letter-spacing:.2em;text-transform:uppercase;color:var(--muted)}
+.k.a{color:var(--accent)}
+.k.g{color:var(--live)}
+h1{font-family:var(--d);font-weight:600;font-size:31pt;letter-spacing:-0.035em;line-height:1.03;margin-top:8mm}
+h1 em{font-style:normal;color:var(--muted)}
+.lead{font-size:11pt;color:var(--muted);line-height:1.55;max-width:50em;margin-top:4mm}
+.lead b{color:var(--soft);font-weight:500}
+h3{font-family:var(--d);font-size:14.5pt;font-weight:600;letter-spacing:-0.02em;line-height:1.18}
+p.t{font-size:9.6pt;color:var(--muted);line-height:1.55;margin-top:2.4mm}
+p.t b{color:var(--soft);font-weight:500}
+.ico svg{width:6mm;height:6mm;stroke:var(--accent);stroke-width:1.6}
+
+/* 1 cover */
+.cover{flex:1;display:flex;flex-direction:column;justify-content:center}
+.cover h1{font-size:58pt;margin-top:5mm;letter-spacing:-0.045em;line-height:.97}
+.cover .lead{font-size:13pt;max-width:44em;margin-top:7mm}
+.facts{display:grid;grid-template-columns:repeat(4,1fr);border-top:1px solid var(--line);padding-top:5mm}
+.facts>div{padding-right:6mm;display:grid;grid-template-columns:9mm 1fr}
+.facts b{display:block;font-family:var(--d);font-size:12.5pt;font-weight:600;letter-spacing:-0.01em}
+.facts span{display:block;font-size:9pt;color:var(--muted);margin-top:1mm;line-height:1.4}
+
+/* 2 why */
+.why{display:grid;grid-template-columns:repeat(3,1fr);margin-top:auto;margin-bottom:1mm}
+.why>div{padding:0 8mm;border-left:1px solid var(--line);display:flex;flex-direction:column}
+.why>div:first-child{padding-left:0;border-left:0}
+.why>div:last-child{padding-right:0}
+.why .big{font-family:var(--d);font-weight:500;font-size:46pt;letter-spacing:-0.045em;line-height:.95;margin-top:5mm}
+.why .big small{font-size:14pt;letter-spacing:-0.01em;color:var(--muted);margin-left:1.5mm}
+.why h3{margin-top:5mm}
+.why ul{list-style:none;margin-top:3.4mm}
+.why li{font-size:9pt;color:var(--muted);line-height:1.45;padding:2mm 0;border-top:1px solid var(--line)}
+.why li b{color:var(--soft);font-weight:500}
+
+/* 3 designed with you */
+.steps{display:grid;grid-template-columns:repeat(5,1fr);gap:0;margin-top:9mm}
+.steps>div{border-top:2px solid var(--line2);padding:4mm 6mm 0 0}
+.steps>div:first-child{border-top-color:var(--accent)}
+.steps em{font-style:normal;font-family:var(--m);font-size:7pt;color:var(--accent);letter-spacing:.15em}
+.steps b{display:block;font-family:var(--d);font-size:15pt;font-weight:600;margin-top:2mm;letter-spacing:-0.02em}
+.steps span{display:block;font-size:9.2pt;color:var(--muted);line-height:1.5;margin-top:2mm}
+.recv{margin-top:auto;border:1px solid var(--line2);border-radius:3mm;padding:5mm 6mm;display:grid;grid-template-columns:44mm repeat(3,1fr);column-gap:7mm;row-gap:4mm}
+.recv .lbl{grid-row:span 2;border-right:1px solid var(--line);padding-right:6mm}
+.recv .lbl b{display:block;font-family:var(--d);font-size:15pt;font-weight:600;margin-top:2mm;line-height:1.15}
+.recv .it{display:grid;grid-template-columns:6.5mm 1fr}
+.recv .it svg{width:4.4mm;height:4.4mm;stroke:var(--live);stroke-width:2;margin-top:.4mm}
+.recv .it b{display:block;font-size:10pt;font-weight:500;color:var(--fg)}
+.recv .it span{display:block;font-size:8.6pt;color:var(--muted);margin-top:.5mm;line-height:1.4}
+
+/* 4 private */
+.two{flex:1;display:grid;grid-template-columns:1fr 1.05fr;gap:14mm;margin-top:7mm;min-height:0}
+.two h1{margin-top:0}
+.lyr{margin-top:6mm}
+.lyr>div{display:grid;grid-template-columns:9mm 1fr;border-top:1px solid var(--line);padding:3.6mm 0}
+.lyr em{font-style:normal;font-family:var(--m);font-size:7pt;color:var(--accent);margin-top:1.2mm}
+.lyr b{display:block;font-family:var(--d);font-size:12.5pt;font-weight:600}
+.lyr span{display:block;font-size:9.2pt;color:var(--muted);line-height:1.5;margin-top:.8mm}
+.lyr code{font-family:var(--m);font-size:7.8pt;color:var(--soft)}
+.see{align-self:center;border:1px solid var(--line2);border-radius:3mm;overflow:hidden}
+.see .h{padding:4.4mm 5.5mm;border-bottom:1px solid var(--line2);display:flex;justify-content:space-between;align-items:baseline}
+.see .h b{font-family:var(--d);font-size:13pt;font-weight:600}
+.see table{width:100%;border-collapse:collapse}
+.see td{font-size:9.2pt;padding:3mm 5.5mm;border-top:1px solid var(--line);vertical-align:top;line-height:1.4}
+.see tr:first-child td{border-top:0}
+.see td:first-child{color:var(--soft);width:56%}
+.see td:last-child{color:var(--muted)}
+.see .no{color:var(--live);font-weight:500}
+.see .yes{color:var(--amber);font-weight:500}
+
+/* 5 stack */
+.stk{flex:1;display:grid;grid-template-columns:1.08fr 1fr;gap:13mm;margin-top:7mm;min-height:0}
+.stk h1{margin-top:0}
+.layers{margin-top:5mm}
+.layers>div{display:grid;grid-template-columns:22mm 1fr;border-top:1px solid var(--line);padding:3.2mm 0;align-items:baseline}
+.layers>div:last-child{border-bottom:1px solid var(--line)}
+.layers b{display:block;font-family:var(--d);font-size:12pt;font-weight:600}
+.layers span{display:block;font-size:9pt;color:var(--muted);line-height:1.45;margin-top:.5mm}
+.apps{display:grid;grid-template-columns:repeat(3,1fr);gap:3.2mm 5mm;margin-top:5mm}
+.apps div b{font-family:var(--d);font-size:10.5pt;font-weight:600}
+.apps div span{display:block;font-size:8.2pt;color:var(--muted);line-height:1.35;margin-top:.4mm}
+.flow{border:1px solid var(--line2);border-radius:3mm;padding:5mm 5.5mm;display:flex;flex-direction:column;align-self:stretch}
+.flow .q{margin-top:3mm;font-family:var(--d);font-size:14pt;font-weight:600;letter-spacing:-0.015em}
+.flow ol{list-style:none;margin-top:4mm;display:flex;flex-direction:column;gap:0}
+.flow li{display:grid;grid-template-columns:22mm 1fr;padding:2.8mm 0;border-top:1px solid var(--line);font-size:9.2pt;color:var(--muted);line-height:1.45}
+.flow li .k{font-size:6.4pt;margin-top:.6mm}
+.flow li b{color:var(--soft);font-weight:500}
+.flow .done{margin-top:auto;padding-top:3.6mm;border-top:1px solid var(--line2);display:flex;gap:3mm;align-items:center;font-size:9.6pt;color:var(--fg)}
+.flow .done svg{width:5mm;height:5mm;stroke:var(--live);stroke-width:2}
+
+/* 6 sectors */
+.sec{display:grid;grid-template-columns:repeat(3,1fr);gap:8mm 9mm;margin-top:auto;margin-bottom:2mm}
+.sec>div{border-top:1px solid var(--line2);padding-top:3.6mm;display:grid;grid-template-columns:9mm 1fr}
+.sec b{display:block;font-family:var(--d);font-size:13.5pt;font-weight:600;letter-spacing:-0.01em}
+.sec p{font-size:9.8pt;color:var(--soft);line-height:1.45;margin-top:1.2mm}
+.sec ul{list-style:none;margin-top:1.6mm}
+.sec li{font-size:9.2pt;color:var(--muted);line-height:1.45;padding-left:3.4mm;position:relative}
+.sec li::before{content:"";position:absolute;left:0;top:2.1mm;width:1.5mm;height:1px;background:var(--muted)}
+.sec .rule-t{display:block;margin-top:2mm;font-family:var(--m);font-size:6.4pt;letter-spacing:.12em;text-transform:uppercase;color:var(--accent);line-height:1.5}
+
+/* 7 compare */
+table.cmp{width:100%;border-collapse:collapse;margin-top:6mm;table-layout:fixed}
+.cmp th,.cmp td{text-align:left;vertical-align:top;padding:2.7mm 3.6mm;border-top:1px solid var(--line);font-size:9.4pt;line-height:1.4}
+.cmp thead th{border-top:0;padding-bottom:3mm;font-weight:400}
+.cmp thead th b{display:block;font-family:var(--d);font-size:11.5pt;font-weight:600;color:var(--fg)}
+.cmp thead th span{display:block;font-size:7.8pt;color:var(--dim);margin-top:.6mm}
+.cmp tbody th{font-family:var(--m);font-size:6.6pt;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);font-weight:400;padding-top:3mm}
+.cmp td{color:var(--muted)}
+.cmp .w{background:rgba(238,241,248,.045);color:var(--fg)}
+.cmp thead .w{border-top:2px solid var(--live);border-radius:0}
+.cmp thead .w b{color:var(--live)}
+.cmp col.c0{width:17%}
+
+/* 8 plans */
+.plans{display:grid;grid-template-columns:repeat(4,1fr);gap:5mm;margin-top:7mm}
+.plan{border:1px solid var(--line2);border-radius:3mm;padding:5mm 5mm 4.6mm;display:flex;flex-direction:column}
+.plan.hi{border-color:rgba(61,214,140,.55)}
+.plan .nm{display:flex;justify-content:space-between;align-items:baseline}
+.plan .nm b{font-family:var(--d);font-size:15pt;font-weight:600}
+.plan .pr{font-family:var(--d);font-size:27pt;font-weight:500;letter-spacing:-0.04em;margin-top:3mm;line-height:1}
+.plan .pr small{font-size:9pt;color:var(--muted);letter-spacing:0;margin-left:1mm;font-family:var(--b);font-weight:400}
+.plan .who{font-size:9pt;color:var(--soft);margin-top:2mm}
+.plan .fit{font-size:8.6pt;color:var(--muted);margin-top:.6mm}
+.plan .dw{margin-top:3.4mm;padding-top:3mm;border-top:1px solid var(--line);font-size:8.8pt;color:var(--fg);line-height:1.45}
+.plan .dw i{font-style:normal;color:var(--live)}
+.plan ul{list-style:none;margin-top:2mm}
+.plan li{font-size:8.5pt;color:var(--muted);line-height:1.4;padding:1.1mm 0}
+.pnote{display:grid;grid-template-columns:repeat(3,1fr);gap:9mm;margin-top:auto;padding-top:4mm}
+.pnote>div{border-top:1px solid var(--line);padding-top:3mm}
+.pnote b{display:block;font-family:var(--d);font-size:11pt;font-weight:600}
+.pnote span{display:block;font-size:8.8pt;color:var(--muted);line-height:1.5;margin-top:1mm}
+
+/* 9 trust + start */
+.end{flex:1;display:grid;grid-template-columns:1.05fr 1fr;gap:14mm;margin-top:7mm;min-height:0}
+.end h1{margin-top:0;font-size:27pt}
+.tl{margin-top:4.4mm}
+.tl>div{border-top:1px solid var(--line);padding:2.8mm 0}
+.tl .k{display:block;margin-bottom:1mm}
+.tl span{display:block;font-size:9pt;color:var(--muted);line-height:1.5}
+.tl span b{color:var(--soft);font-weight:500}
+.go{border:1px solid var(--line2);border-radius:3mm;padding:6mm;display:flex;flex-direction:column}
+.go h2{font-family:var(--d);font-size:21pt;font-weight:600;letter-spacing:-0.03em;line-height:1.1}
+.go h2 em{font-style:normal;color:var(--muted)}
+.go ol{list-style:none;margin-top:5mm}
+.go li{display:grid;grid-template-columns:20mm 1fr;border-top:1px solid var(--line);padding:3mm 0}
+.go li .k{margin-top:.8mm}
+.go li b{display:block;font-family:var(--d);font-size:11.5pt;font-weight:600}
+.go li span{display:block;font-size:8.8pt;color:var(--muted);margin-top:.5mm;line-height:1.4}
+.ct{margin-top:auto;display:flex;justify-content:space-between;align-items:flex-end;padding-top:4mm;border-top:1px solid var(--line2)}
+.ct .mail{font-family:var(--d);font-size:17pt;font-weight:600;letter-spacing:-0.02em}
+.ct .sub{font-size:8.8pt;color:var(--muted);margin-top:1.2mm;line-height:1.5}
+.ct img{width:22mm;height:22mm;border-radius:1.5mm}
+</style>
+</head>
+<body>
+
+<!-- 1 COVER -->
+<section class="slide">
+  <div class="hd"><span>Wise Data <span class="n">/</span> Private agentic intelligence</span><img src="assets/wisedata-logo.png" alt="Wise Data"></div>
+  <div class="cover">
+    <div class="k a">Post-quantum. Fully private. Encrypted on your devices.</div>
+    <h1>Agentic intelligence,<br>built around <em>your company.</em></h1>
+    <p class="lead">We design, deploy and tune private AI agents around the work your teams actually do. They run on <b>hardware you own</b>, on data <b>sealed on your devices</b> with post-quantum encryption. The design work is <b>included in every plan.</b></p>
+  </div>
+  <div class="facts">
+    <div><span class="ico"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" > <path d="M13 7 8.7 2.7a2.41 2.41 0 0 0-3.4 0L2.7 5.3a2.41 2.41 0 0 0 0 3.4L7 13" /> <path d="m8 6 2-2" /> <path d="m18 16 2-2" /> <path d="m17 11 4.3 4.3c.94.94.94 2.46 0 3.4l-2.6 2.6c-.94.94-2.46.94-3.4 0L11 17" /> <path d="M21.174 6.812a1 1 0 0 0-3.986-3.987L3.842 16.174a2 2 0 0 0-.5.83l-1.321 4.352a.5.5 0 0 0 .623.622l4.353-1.32a2 2 0 0 0 .83-.497z" /> <path d="m15 5 4 4" /> </svg></span><div><b>Designed with you</b><span>Your use cases first, never a template</span></div></div>
+    <div><span class="ico"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" > <rect width="20" height="8" x="2" y="2" rx="2" ry="2" /> <rect width="20" height="8" x="2" y="14" rx="2" ry="2" /> <line x1="6" x2="6.01" y1="6" y2="6" /> <line x1="6" x2="6.01" y1="18" y2="18" /> </svg></span><div><b>On your hardware</b><span>We do not host your data or rent compute</span></div></div>
+    <div><span class="ico"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" > <path d="M2.586 17.414A2 2 0 0 0 2 18.828V21a1 1 0 0 0 1 1h3a1 1 0 0 0 1-1v-1a1 1 0 0 1 1-1h1a1 1 0 0 0 1-1v-1a1 1 0 0 1 1-1h.172a2 2 0 0 0 1.414-.586l.814-.814a6.5 6.5 0 1 0-4-4z" /> <circle cx="16.5" cy="7.5" r=".5" fill="currentColor" /> </svg></span><div><b>Your keys</b><span>Created on your devices. We cannot read your files</span></div></div>
+    <div><span class="ico"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" > <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2" /> <circle cx="9" cy="7" r="4" /> <polyline points="16 11 18 13 22 9" /> </svg></span><div><b>A person approves</b><span>Payments, sends, sign-ins and deletions</span></div></div>
+  </div>
+  <div class="ft"><span class="src">Wise Data Pte. Ltd., Singapore. UEN 202317584K. wisedata.sg</span><span class="pg">01 / 09</span></div>
+</section>
+
+<!-- 2 WHY NOW -->
+<section class="slide">
+  <div class="hd"><span><span class="n">02</span> / Why now</span><span>Wise Data</span></div>
+  <h1>Your teams already use <span>AI</span>.<br><em>The question is who controls it.</em></h1>
+  <p class="lead">Agents are moving from answering questions to acting on your files and systems. Three things now decide whether that becomes an advantage or a liability.</p>
+  <div class="why">
+    <div>
+      <div class="k a">01 / Pilots stall</div>
+      <div class="big">95%</div>
+      <h3>of generative AI pilots show no measurable return.</h3>
+      <p class="t">Generic tools stop at the demo. The companies that succeed ask for systems <b>shaped around their own work</b> and hold the vendor to agreed results. That is where we start.</p>
+    </div>
+    <div>
+      <div class="k a">02 / Agents need limits</div>
+      <h3 style="margin-top:5mm">Regulators now expect a person to stay accountable for what an agent does.</h3>
+      <ul>
+        <li><b>IMDA, January 2026.</b> Model AI Governance Framework for Agentic AI: human approval at significant checkpoints.</li>
+        <li><b>MAS, October 2026.</b> AI Risk Management Guidelines: accountability stays with the institution, also for third-party AI.</li>
+        <li><b>MinLaw, March 2026.</b> Guide for using generative AI in the legal sector: client confidentiality comes first.</li>
+      </ul>
+    </div>
+    <div>
+      <div class="k a">03 / Encryption ages</div>
+      <h3 style="margin-top:5mm">Data stolen today can be decrypted once capable quantum computers exist.</h3>
+      <ul>
+        <li><b>CSA, July 2026.</b> Quantum-Safe Migration Handbook sets the path for organisations and their suppliers.</li>
+        <li><b>MAS, November 2026.</b> Consultation on quantum-safe migration guidance and timelines for financial institutions.</li>
+        <li><b>Contracts, records and IP</b> must stay confidential for years. Their protection has to be planned now.</li>
+      </ul>
+    </div>
+  </div>
+  <div class="ft"><span class="src">Sources: MIT NANDA, The GenAI Divide: State of AI in Business 2025. IMDA, Model AI Governance Framework for Agentic AI (22 January 2026). Ministry of Law, Guide for Using Generative AI in the Legal Sector (6 March 2026). CSA, Quantum-Safe Migration Handbook (July 2026). MAS, Guidelines on AI Risk Management (October 2026) and consultation paper on quantum-safe migration (November 2026).</span><span class="pg">02 / 09</span></div>
+</section>
+
+<!-- 3 DESIGNED WITH YOU -->
+<section class="slide">
+  <div class="hd"><span><span class="n">03</span> / How we work</span><span>Wise Data</span></div>
+  <h1>Designed with you.<br><em>Included in every plan.</em></h1>
+  <p class="lead">We don’t hand you a template. We start from your work: where it piles up, which data it needs, what must never leave and who signs off. Then we build the agents around it.</p>
+  <div class="steps">
+    <div><em>01</em><b>Discover</b><span>We sit down with your teams and map where work piles up, which data it needs and what must never leave.</span></div>
+    <div><em>02</em><b>Design</b><span>Your agents, what each may read and do, which actions wait for a person, and which model runs where.</span></div>
+    <div><em>03</em><b>Deploy</b><span>On hardware you own. Keys are created on your devices. Agent skills are built around your processes.</span></div>
+    <div><em>04</em><b>Prove</b><span>A pilot in one department, measured against success criteria we agree with you before we start.</span></div>
+    <div><em>05</em><b>Expand</b><span>The next use cases, and regular reviews of permissions and rules as your company changes.</span></div>
+  </div>
+  <div class="recv">
+    <div class="lbl"><span class="k g">You receive</span><b>Documents, not promises.</b></div>
+    <div class="it"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" > <path d="M20 6 9 17l-5-5" /> </svg><div><b>A use-case map</b><span>Which work goes to agents first, and why.</span></div></div>
+    <div class="it"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" > <path d="M20 6 9 17l-5-5" /> </svg><div><b>Your agent roster</b><span>What each agent may read and do.</span></div></div>
+    <div class="it"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" > <path d="M20 6 9 17l-5-5" /> </svg><div><b>Your approval rules</b><span>What always waits for a person.</span></div></div>
+    <div class="it"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" > <path d="M20 6 9 17l-5-5" /> </svg><div><b>Your deployment record</b><span>Architecture and data flows, under NDA.</span></div></div>
+    <div class="it"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" > <path d="M20 6 9 17l-5-5" /> </svg><div><b>Your hardware sizing</b><span>Sized to your workloads, not a headcount.</span></div></div>
+    <div class="it"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" > <path d="M20 6 9 17l-5-5" /> </svg><div><b>Pilot success criteria</b><span>Agreed in writing before we start.</span></div></div>
+  </div>
+  <div class="ft"><span class="src">The depth of the work grows with the plan: see page 8.</span><span class="pg">03 / 09</span></div>
+</section>
+
+<!-- 4 PRIVATE BY CONSTRUCTION -->
+<section class="slide">
+  <div class="hd"><span><span class="n">04</span> / Privacy and control</span><span>Wise Data</span></div>
+  <div class="two">
+    <div>
+      <h1>Private by construction.<br><em>Ready for the quantum era.</em></h1>
+      <p class="lead">Three layers of one architecture. In every deployment we configure all three to your data, your people and your rules.</p>
+      <div class="lyr">
+        <div><em>01</em><div><b>Protect information</b><span>Files and messages are encrypted on the user’s device before they move, with <code>AES-256-GCM</code>. Keys are created on your devices and never reach us.</span></div></div>
+        <div><em>02</em><div><b>Govern intelligence</b><span>Each agent has defined permissions, tools and data scope. Payments, sends to someone new, sign-ins and deletions wait for a person. One Stop key halts every agent. Every step is recorded.</span></div></div>
+        <div><em>03</em><div><b>Prepare cryptography</b><span>Hybrid post-quantum key exchange, <code>X25519 + ML-KEM-768</code>, in supported sharing flows. Hybrid <code>ML-DSA-65 + Ed25519</code> signatures on origin records since December 2026.</span></div></div>
+      </div>
+    </div>
+    <div class="see">
+      <div class="h"><b>What Wise Data can see</b><span class="k">Stated plainly</span></div>
+      <table>
+        <tr><td>Your files, documents, notes and passwords</td><td><span class="no">Never.</span> Only sealed blocks, without the key</td></tr>
+        <tr><td>Your meetings</td><td><span class="no">Never.</span> Encrypted in the browser</td></tr>
+        <tr><td>What your agents work on, on your hardware</td><td><span class="no">Never.</span> Your model reads it on your machines</td></tr>
+        <tr><td>Who a sealed message is for</td><td><span class="yes">Recipient ID only.</span> Never the sender or contents</td></tr>
+        <tr><td>Times, IP addresses and size classes</td><td><span class="yes">Yes,</span> as any server needs to deliver data</td></tr>
+        <tr><td>An outside AI model, if you connect one</td><td>That provider reads what it is sent. Off unless you turn it on</td></tr>
+      </table>
+    </div>
+  </div>
+  <div class="ft"><span class="src">Wise Data supplies software and sets it up. The hardware belongs to the customer. No part of the system is described as quantum-proof, and installing it does not make your other systems post-quantum. Full details: wisedata.sg/trust.</span><span class="pg">04 / 09</span></div>
+</section>
+
+<!-- 5 STACK -->
+<section class="slide">
+  <div class="hd"><span><span class="n">05</span> / What you get</span><span>Wise Data</span></div>
+  <div class="stk">
+    <div>
+      <h1>One office of agents,<br><em>on hardware you own.</em></h1>
+      <div class="layers">
+        <div><span class="k a">Talk</span><div><b>OnWise</b><span>Chat, voice and video with people and agents, and with the AI offices of other companies.</span></div></div>
+        <div><span class="k a">Work</span><div><b>Wise Office</b><span>The private AI office. Agents research and draft from your files. A person approves what matters.</span></div></div>
+        <div><span class="k a">Remember</span><div><b>Ghostdrive Enterprise</b><span>Company memory, encrypted on your devices. Your AI reads it on your own machines.</span></div></div>
+        <div><span class="k a">Run</span><div><b>Your hardware</b><span>From an Apple Mac mini to NVIDIA DGX Spark or multi-node GPU servers, in your office or data centre.</span></div></div>
+      </div>
+      <div class="apps">
+        <div><b>Agents</b><span>Do the routine. You approve.</span></div>
+        <div><b>Drive</b><span>Files sealed before they leave.</span></div>
+        <div><b>Docs</b><span>Word, Excel and PDF in the vault.</span></div>
+        <div><b>Sign</b><span>E-signatures with a sealed record.</span></div>
+        <div><b>Meet</b><span>Encrypted video meetings.</span></div>
+        <div><b>Vault</b><span>Passwords, each with its own key.</span></div>
+      </div>
+    </div>
+    <div class="flow">
+      <span class="k">Example: one deployment, designed for board work</span>
+      <div class="q">“Prepare the board pack for Thursday.”</div>
+      <ol>
+        <li><span class="k a">Talk</span><span>The CEO sends a <b>ten-second voice note</b> in OnWise. No forms, no tickets.</span></li>
+        <li><span class="k a">Work</span><span>Wise Office makes a <b>five-step plan</b>. A researcher pulls the Q3 numbers, a writer drafts the brief, a reviewer checks it.</span></li>
+        <li><span class="k a">Remember</span><span>Agents read <b>last quarter’s reports and contracts</b>, sealed on the company’s own nodes.</span></li>
+        <li><span class="k a">Run</span><span>The model works on an <b>NVIDIA node at the office</b>. Nothing goes to an outside AI.</span></li>
+      </ol>
+      <div class="done"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" > <circle cx="12" cy="12" r="10" /> <path d="m9 12 2 2 4-4" /> </svg><span>Board pack ready. <b style="font-weight:500">Waiting for the CEO’s approval</b> before anything is sent.</span></div>
+    </div>
+  </div>
+  <div class="ft"><span class="src">Each product can be deployed on its own, and each is set up for your use cases. The model is your choice: on your devices, on your node, or a provider with your own API key.</span><span class="pg">05 / 09</span></div>
+</section>
+
+<!-- 6 SECTORS -->
+<section class="slide">
+  <div class="hd"><span><span class="n">06</span> / Where we start</span><span>Wise Data</span></div>
+  <h1>For teams that can’t take chances with data.<br><em>Starting points, not templates.</em></h1>
+  <div class="sec">
+    <div><span class="ico"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" > <path d="m16 16 3-8 3 8c-.87.65-1.92 1-3 1s-2.13-.35-3-1Z" /> <path d="m2 16 3-8 3 8c-.87.65-1.92 1-3 1s-2.13-.35-3-1Z" /> <path d="M7 21h10" /> <path d="M12 3v18" /> <path d="M3 7h2c2 0 5-1 7-2 2 1 5 2 7 2h2" /> </svg></span><div><b>Law, accounting and advisory firms</b><p>AI on client matters. Privileged files stay with the firm.</p><ul><li>Summarise a matter bundle and draft the client update</li><li>Build a chronology from the correspondence</li></ul><span class="rule-t">Client confidentiality, legal privilege</span></div></div>
+    <div><span class="ico"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" > <line x1="3" x2="21" y1="22" y2="22" /> <line x1="6" x2="6" y1="18" y2="11" /> <line x1="10" x2="10" y1="18" y2="11" /> <line x1="14" x2="14" y1="18" y2="11" /> <line x1="18" x2="18" y1="18" y2="11" /> <polygon points="12 2 20 7 4 7" /> </svg></span><div><b>Financial services and family offices</b><p>Agents prepare the transfer and the report. A person sends it.</p><ul><li>Reconcile, report and answer auditors without sending ledgers to a public cloud</li><li>One view across several entities for the principal</li></ul><span class="rule-t">MAS AI risk management, outsourcing</span></div></div>
+    <div><span class="ico"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" > <path d="M11 2v2" /> <path d="M5 2v2" /> <path d="M5 3H4a2 2 0 0 0-2 2v4a6 6 0 0 0 12 0V5a2 2 0 0 0-2-2h-1" /> <path d="M8 15a6 6 0 0 0 12 0v-3" /> <circle cx="20" cy="10" r="2" /> </svg></span><div><b>Healthcare groups and clinics</b><p>Records stay on the clinic’s own machines.</p><ul><li>Draft referral letters and summaries</li><li>Scheduling, billing and supplier admin</li></ul><span class="rule-t">Patient confidentiality, PDPA</span></div></div>
+    <div><span class="ico"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" > <path d="M6 22V4a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v18Z" /> <path d="M6 12H4a2 2 0 0 0-2 2v6a2 2 0 0 0 2 2h2" /> <path d="M18 9h2a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2h-2" /> <path d="M10 6h4" /> <path d="M10 10h4" /> <path d="M10 14h4" /> <path d="M10 18h4" /> </svg></span><div><b>Holdings and corporate groups</b><p>One office of agents across several companies.</p><ul><li>Turn a 90-page board pack into a two-page brief</li><li>Find every renewal date across the contracts</li></ul><span class="rule-t">Board confidentiality, PDPA</span></div></div>
+    <div><span class="ico"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" > <path d="M10 10V5a1 1 0 0 1 1-1h2a1 1 0 0 1 1 1v5" /> <path d="M14 6a6 6 0 0 1 6 6v3" /> <path d="M4 15v-3a6 6 0 0 1 6-6" /> <rect x="2" y="15" width="20" height="4" rx="1" /> </svg></span><div><b>Real estate and construction</b><p>Tenders, contracts and site reports, sorted and followed up.</p><ul><li>Compare tender responses against the specification</li><li>Track notices and deadlines across projects</li></ul><span class="rule-t">Tender confidentiality, PDPA</span></div></div>
+    <div><span class="ico"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" > <path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z" /> <path d="m9 12 2 2 4-4" /> </svg></span><div><b>Public sector and critical infrastructure</b><p>AI inside the institution’s own walls, keys held by the institution.</p><ul><li>AI on closed archives, with nothing sent outside</li><li>Drafts and briefs; decisions stay with an official</li></ul><span class="rule-t">Classification levels, quantum-safe migration</span></div></div>
+  </div>
+  <div class="ft"><span class="src">Examples of work we see agents taking on. In the Design step we choose yours.</span><span class="pg">06 / 09</span></div>
+</section>
+
+<!-- 7 COMPARISON -->
+<section class="slide">
+  <div class="hd"><span><span class="n">07</span> / Your options</span><span>Wise Data</span></div>
+  <h1>Four ways to put agents to work.<br><em>Where Wise Data is different.</em></h1>
+  <table class="cmp">
+    <colgroup><col class="c0"><col><col><col><col></colgroup>
+    <thead><tr>
+      <th></th>
+      <th><b>Cloud AI assistants</b><span>For example ChatGPT Enterprise, Microsoft 365 Copilot</span></th>
+      <th><b>Enterprise agent platforms</b><span>For example Palantir AIP, Cohere North</span></th>
+      <th><b>Build it yourself</b><span>Open models and an in-house team</span></th>
+      <th class="w"><b>Wise Data</b><span>Wise Office on Ghostdrive</span></th>
+    </tr></thead>
+    <tbody>
+      <tr><th>Shaped around your work</th><td>You configure a general tool</td><td>Yes, by vendor engineers, usually within large contracts</td><td>Yes, by your own team</td><td class="w">Yes, in every plan, from S$1,337 a month</td></tr>
+      <tr><th>Where it runs</th><td>The vendor’s cloud</td><td>Your cloud, on premises or air-gapped</td><td>Wherever you build it</td><td class="w">On hardware you own</td></tr>
+      <tr><th>Who can read your content</th><td>The vendor processes it under contract</td><td>Depends on the deployment</td><td>Your team</td><td class="w">Your people only. Encrypted on devices, keys with you</td></tr>
+      <tr><th>Post-quantum protection</th><td>On the vendor’s roadmap</td><td>Not stated in public materials</td><td>Up to your team</td><td class="w">Hybrid key exchange live; hybrid signatures since December 2026</td></tr>
+      <tr><th>Human approval on actions</th><td>Varies by tool</td><td>Configurable</td><td>You build it</td><td class="w">Built in for payments, sends, sign-ins and deletions</td></tr>
+      <tr><th>Pricing</th><td>Per user, per month</td><td>Enterprise contracts</td><td>Salaries and hardware</td><td class="w">One price per company, not per person</td></tr>
+      <tr><th>Independent certification</th><td>Yes, for example SOC 2 and ISO 27001</td><td>Yes, for major vendors</td><td>Yours to obtain</td><td class="w">Not yet. Penetration test and ISO 27001 under way</td></tr>
+    </tbody>
+  </table>
+  <div class="ft"><span class="src">Based on each vendor’s public materials as at December 2026. Product names belong to their owners; capabilities change, so check with each vendor. All four options can be the right choice. We fit companies that want agents shaped around their work without sending their content outside.</span><span class="pg">07 / 09</span></div>
+</section>
+
+<!-- 8 PLANS -->
+<section class="slide">
+  <div class="hd"><span><span class="n">08</span> / Plans</span><span>Wise Data</span></div>
+  <h1>One price for the whole company.<br><em>Not per person.</em></h1>
+  <div class="plans">
+    <div class="plan"><div class="nm"><b>Team</b></div><div class="pr">S$1,337<small>a month</small></div><div class="who">Up to 25 people</div><div class="fit">Small firms and family offices</div><div class="dw"><i>Designed with you:</i> your first workflows, set up with your team</div><ul><li>Every app and every agent workflow</li><li>AI on hardware your company controls</li><li>Email support</li></ul></div>
+    <div class="plan hi"><div class="nm"><b>Business</b></div><div class="pr">S$3,915<small>a month</small></div><div class="who">Up to 100 people</div><div class="fit">Law firms, clinics, growing companies</div><div class="dw"><i>Designed with you:</i> department by department, reviewed each quarter</div><ul><li>Everything in Team</li><li>Encrypted on every device</li><li>Priority support</li></ul></div>
+    <div class="plan"><div class="nm"><b>Enterprise</b></div><div class="pr">S$13,365<small>a month</small></div><div class="who">Up to 500 people</div><div class="fit">Corporates and regulated mid-market</div><div class="dw"><i>Designed with you:</i> a dedicated deployment engineer</div><ul><li>Everything in Business</li><li>Your company’s own nodes and models</li><li>A security briefing for your IT</li></ul></div>
+    <div class="plan"><div class="nm"><b>Sovereign</b></div><div class="pr">S$54,000+<small>a month</small></div><div class="who">By order form</div><div class="fit">Banks, government, large groups</div><div class="dw"><i>Designed with you:</i> a deployment team at your side</div><ul><li>Everything in Enterprise</li><li>Deployed apart from any other customer</li><li>Your own terms and DPA</li></ul></div>
+  </div>
+  <div class="pnote">
+    <div><b>Everything included</b><span>Drive, Docs, Sign, Messenger, Meet, Vault, private AI and agents for the whole company. No add-ons and no token bills from us.</span></div>
+    <div><b>Your hardware, your model</b><span>You buy and own the machines; we size them in the Design step. Use a model on your node, or a provider with your own API key.</span></div>
+    <div><b>Start small</b><span>A free sandbox, then one department, then the whole company. Billed yearly, with a full refund within 14 days of the first payment.</span></div>
+  </div>
+  <div class="ft"><span class="src">Prices in Singapore dollars, billed yearly. Hardware is bought separately. Current terms: wisedata.sg/office/pricing.</span><span class="pg">08 / 09</span></div>
+</section>
+
+<!-- 9 TRUST + NEXT STEPS -->
+<section class="slide">
+  <div class="hd"><span><span class="n">09</span> / Proof and next steps</span><span>Wise Data</span></div>
+  <div class="end">
+    <div>
+      <h1>Proof, not promises.<br><em>Here is exactly where we stand.</em></h1>
+      <div class="tl">
+        <div><span class="k g">In place today</span><span><b>Device-side encryption, hybrid post-quantum key exchange and hybrid signatures</b> on origin records. Human approval and an activity trail for every agent. The cryptographic core is open source under Apache-2.0 or MIT.</span></div>
+        <div><span class="k a">Known limits</span><span>Our relay sees connection metadata. Identity signatures, device linking and call key exchange are still classical. Some storage components are at pilot stage; each deployment’s security overview lists which it uses.</span></div>
+        <div><span class="k" style="color:var(--amber)">Assurance status</span><span>We hold <b>no independent certification yet</b>. A penetration test is being scoped and ISO/IEC 27001 preparation is under way; we aim to complete independent audits by March 2027.</span></div>
+        <div><span class="k">For your review</span><span>Architecture and data flows, a security overview per deployment and a completed security questionnaire, <b>under NDA</b>.</span></div>
+      </div>
+    </div>
+    <div class="go">
+      <h2>Tell us the work.<br><em>We design the intelligence around it.</em></h2>
+      <ol>
+        <li><span class="k a">Step 1</span><div><b>A use-case session</b><span>Your teams, your tools and the work that piles up.</span></div></li>
+        <li><span class="k a">Step 2</span><div><b>Your deployment design</b><span>Agents, permissions, approvals, and where it all runs.</span></div></li>
+        <li><span class="k a">Step 3</span><div><b>A pilot on your hardware</b><span>One department, measured against criteria agreed up front.</span></div></li>
+      </ol>
+      <div class="ct">
+        <div><div class="mail">be@wisedata.sg</div><div class="sub">+65 9021 4767<br>Bring the first piece of work you would hand to agents.</div></div>
+        <img src="assets/qr-wisedata.svg" alt="wisedata.sg">
+      </div>
+    </div>
+  </div>
+  <div class="ft"><span class="src">Wise Data Pte. Ltd., 883 North Bridge Road, #17-05 Southbank, Singapore 198785. UEN 202317584K.</span><span class="pg">09 / 09</span></div>
+</section>
+<script>
+(function(){const w=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT);const n=[];while(w.nextNode())n.push(w.currentNode);
+n.forEach(t=>{const s=t.data;if(s.trim().split(/\s+/).length<3)return;const m=s.match(/^([\s\S]*\S)\s+(\S+\s*)$/);if(m)t.data=m[1]+'\u00a0'+m[2];});})();
+</script>
+</body>
+</html>

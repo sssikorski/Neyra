@@ -1,0 +1,147 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Wise Data: one-page overview</title>
+<style>
+@font-face{font-family:'Inter Tight';font-weight:400 700;src:url(assets/inter-tight.woff2) format('woff2')}
+@font-face{font-family:'IBM Plex Sans';font-weight:400 600;src:url(assets/plex-sans.woff2) format('woff2')}
+@font-face{font-family:'Plex Mono';font-weight:400;src:url(assets/plex-mono-400.woff2) format('woff2')}
+@font-face{font-family:'Plex Mono';font-weight:500;src:url(assets/plex-mono-500.woff2) format('woff2')}
+@page{size:210mm 297mm;margin:0}
+:root{
+  --ink:#05070D; --line:rgba(160,175,230,.14); --line2:rgba(160,175,230,.28);
+  --fg:#EEF1F8; --soft:#C3C9D9; --muted:#828AA0; --dim:#545C71;
+  --accent:#8EA6FF; --live:#3DD68C; --amber:#E9B65C;
+  --d:"Inter Tight",Arial,sans-serif; --b:"IBM Plex Sans",Arial,sans-serif; --m:"Plex Mono",ui-monospace,monospace;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{background:var(--ink)}
+body{font-family:var(--b);color:var(--fg);-webkit-print-color-adjust:exact;print-color-adjust:exact;font-feature-settings:"tnum" 1}
+svg{display:block}
+.pg1{width:210mm;height:297mm;padding:11mm 15mm 8mm;display:flex;flex-direction:column;overflow:hidden;position:relative}
+.hd{display:flex;justify-content:space-between;align-items:center;font-family:var(--m);font-size:6.6pt;letter-spacing:.22em;text-transform:uppercase;color:var(--dim)}
+.hd img{height:6mm}
+.k{font-family:var(--m);font-size:6.3pt;letter-spacing:.2em;text-transform:uppercase;color:var(--muted)}
+.k.a{color:var(--accent)} .k.g{color:var(--live)}
+h1{font-family:var(--d);font-weight:600;font-size:26pt;letter-spacing:-0.04em;line-height:1.0;margin-top:3mm}
+h1 em{font-style:normal;color:var(--muted)}
+.lead{font-size:9.4pt;color:var(--muted);line-height:1.5;margin-top:3mm;max-width:46em}
+.lead b{color:var(--soft);font-weight:500}
+.sec{margin-top:4.8mm}
+.sec>.k{display:block;margin-bottom:2mm}
+.three{display:grid;grid-template-columns:repeat(3,1fr);gap:6mm;border-top:1px solid var(--line2);padding-top:3.4mm}
+.three b{display:block;font-family:var(--d);font-size:11pt;font-weight:600}
+.three span{display:block;font-size:8pt;color:var(--muted);line-height:1.45;margin-top:1mm}
+.three code{font-family:var(--m);font-size:7pt;color:var(--soft)}
+.steps{display:grid;grid-template-columns:repeat(5,1fr);border-top:1px solid var(--line2)}
+.steps>div{padding:3mm 3.6mm 0 0}
+.steps em{font-style:normal;font-family:var(--m);font-size:6.4pt;color:var(--accent)}
+.steps b{display:block;font-family:var(--d);font-size:10.5pt;font-weight:600;margin-top:.8mm}
+.steps span{display:block;font-size:7.9pt;color:var(--muted);line-height:1.42;margin-top:.8mm}
+.recv{margin-top:3mm;font-size:8.2pt;color:var(--soft);line-height:1.5}
+.recv b{color:var(--live);font-weight:500}
+.sect{display:grid;grid-template-columns:1fr 1fr 1fr;gap:2mm 6mm;border-top:1px solid var(--line2);padding-top:3mm}
+.sect div b{display:block;font-family:var(--d);font-size:9.6pt;font-weight:600}
+.sect div span{display:block;font-size:7.9pt;color:var(--muted);line-height:1.4;margin-top:.4mm}
+table.cmp{width:100%;border-collapse:collapse;table-layout:fixed}
+.cmp th,.cmp td{text-align:left;padding:1.4mm 2.4mm;border-top:1px solid var(--line);font-size:7.8pt;line-height:1.35;vertical-align:top}
+.cmp thead th{border-top:1px solid var(--line2);font-family:var(--d);font-size:8.8pt;font-weight:600;color:var(--fg)}
+.cmp tbody th{font-family:var(--m);font-size:5.9pt;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);font-weight:400;padding-top:2mm}
+.cmp td{color:var(--muted)}
+.cmp .w{background:rgba(238,241,248,.05);color:var(--fg)}
+.cmp thead .w{color:var(--live);border-top:2px solid var(--live)}
+.cmp col.c0{width:25%}
+.plans{display:grid;grid-template-columns:repeat(4,1fr);border:1px solid var(--line2);border-radius:2.4mm}
+.plan{padding:2.6mm 3.4mm;border-left:1px solid var(--line)}.plan:first-child{border-left:0}
+.plan b{font-family:var(--d);font-size:10.5pt;font-weight:600}
+.plan .pr{white-space:nowrap;font-family:var(--d);font-size:13pt;font-weight:500;letter-spacing:-0.03em;margin-top:1.2mm}
+.plan .pr small{font-family:var(--b);font-size:7pt;color:var(--muted);letter-spacing:0;margin-left:.8mm;font-weight:400}
+.plan span{display:block;font-size:7.2pt;color:var(--muted);line-height:1.35;margin-top:.6mm}
+.plan i{font-style:normal;color:var(--live)}
+.pn{font-size:7.6pt;color:var(--dim);line-height:1.5;margin-top:2mm}
+.end{margin-top:auto;display:grid;grid-template-columns:1fr auto;gap:8mm;align-items:end;border-top:1px solid var(--line2);padding-top:4mm}
+.end .st{font-size:7.9pt;color:var(--muted);line-height:1.5}
+.end .st b{color:var(--soft);font-weight:500}
+.end .cta{font-family:var(--d);font-size:15pt;font-weight:600;letter-spacing:-0.02em;margin-top:2.4mm}
+.end .cta em{font-style:normal;color:var(--muted)}
+.end .ml{font-size:9pt;color:var(--fg);margin-top:1.4mm}
+.end .ml span{color:var(--muted)}
+.end img{width:21mm;height:21mm;border-radius:1.2mm}
+.fn{font-size:6.2pt;color:var(--dim);margin-top:3mm;line-height:1.5}
+</style>
+</head>
+<body>
+<section class="pg1">
+  <div class="hd"><span>Wise Data / Private agentic intelligence</span><img src="assets/wisedata-logo.png" alt="Wise Data"></div>
+
+  <div style="margin-top:6mm"><span class="k a">Post-quantum. Fully private. Encrypted on your devices.</span></div>
+  <h1>Agentic intelligence,<br>built around <em>your company.</em></h1>
+  <p class="lead">We design, deploy and tune private AI agents around the work your teams actually do. They run on <b>hardware you own</b>, on data <b>sealed on your devices</b> with post-quantum encryption, and a <b>person approves</b> what matters. The design work is included in every plan.</p>
+  <p class="lead" style="margin-top:2mm">Generic AI tools stall at the pilot, regulators expect a person to stay accountable for what an agent does, and data stolen today can be decrypted later. <b>We start from your work, build approvals in, and use hybrid post-quantum key exchange today.</b></p>
+
+  <div class="sec">
+    <span class="k">Designed with you, in every plan</span>
+    <div class="steps">
+      <div><em>01</em><b>Discover</b><span>Where work piles up, what must never leave.</span></div>
+      <div><em>02</em><b>Design</b><span>Agents, permissions, approvals, models.</span></div>
+      <div><em>03</em><b>Deploy</b><span>On your hardware, keys on your devices.</span></div>
+      <div><em>04</em><b>Prove</b><span>One department, criteria agreed up front.</span></div>
+      <div><em>05</em><b>Expand</b><span>Next use cases, regular reviews of rules.</span></div>
+    </div>
+    <p class="recv"><b>You receive</b> a use-case map, your agent roster, your approval rules, a deployment record under NDA, hardware sizing and pilot success criteria.</p>
+  </div>
+
+  <div class="sec">
+    <span class="k">Where we start</span>
+    <div class="sect">
+      <div><b>Law, accounting, advisory</b><span>Privileged files stay with the firm.</span></div>
+      <div><b>Finance and family offices</b><span>Agents prepare. A person sends.</span></div>
+      <div><b>Healthcare groups and clinics</b><span>Records stay on your machines.</span></div>
+      <div><b>Holdings and corporate groups</b><span>One office across several companies.</span></div>
+      <div><b>Real estate and construction</b><span>Tenders, contracts, site reports.</span></div>
+      <div><b>Public sector</b><span>Inside your walls, with your own keys.</span></div>
+    </div>
+  </div>
+
+  <div class="sec">
+    <span class="k">Your options</span>
+    <table class="cmp">
+      <colgroup><col class="c0"><col><col><col></colgroup>
+      <thead><tr><th></th><th>Cloud AI assistants</th><th>Enterprise agent platforms</th><th class="w">Wise Data</th></tr></thead>
+      <tbody>
+        <tr><th>Shaped around your work</th><td>You configure a general tool</td><td>By vendor engineers, large contracts</td><td class="w">In every plan</td></tr>
+        <tr><th>Where it runs</th><td>The vendor’s cloud</td><td>Your cloud or on premises</td><td class="w">Hardware you own</td></tr>
+        <tr><th>Who reads your content</th><td>The vendor, under contract</td><td>Depends on the deployment</td><td class="w">Your people only, your keys</td></tr>
+        <tr><th>Pricing</th><td>Per user, per month</td><td>Enterprise contracts</td><td class="w">One price per company</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="sec">
+    <span class="k">Plans: one price for the whole company</span>
+    <div class="plans">
+      <div class="plan"><b>Team</b><div class="pr">S$1,337<small>a month</small></div><span>Up to 25 people</span><span><i>First workflows with your team</i></span></div>
+      <div class="plan"><b>Business</b><div class="pr">S$3,915<small>a month</small></div><span>Up to 100 people</span><span><i>Department by department</i></span></div>
+      <div class="plan"><b>Enterprise</b><div class="pr">S$13,365<small>a month</small></div><span>Up to 500 people</span><span><i>Dedicated deployment engineer</i></span></div>
+      <div class="plan"><b>Sovereign</b><div class="pr">S$54,000+<small>a month</small></div><span>Isolated, by order form</span><span><i>Deployment team at your side</i></span></div>
+    </div>
+    <p class="pn">Billed yearly. Every app and agent workflow included, no token bills from us. Hardware bought separately. Free sandbox to start.</p>
+  </div>
+
+  <div class="end">
+    <div>
+      <p class="st"><b>Where we stand.</b> No independent certification yet. Penetration test and ISO/IEC 27001 preparation under way, audits targeted by March 2027. Architecture and data flows for your review under NDA.</p>
+      <div class="cta">Tell us the work. <em>We design the intelligence around it.</em></div>
+      <div class="ml">be@wisedata.sg <span>&nbsp;&nbsp;+65 9021 4767&nbsp;&nbsp; wisedata.sg</span></div>
+    </div>
+    <img src="assets/qr-wisedata.svg" alt="wisedata.sg">
+  </div>
+  <p class="fn">Wise Data Pte. Ltd., UEN 202317584K, 883 North Bridge Road, #17-05 Southbank, Singapore 198785. Comparison based on vendors’ public materials as at December 2026; capabilities change.</p>
+</section>
+<script>
+(function(){const w=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT);const n=[];while(w.nextNode())n.push(w.currentNode);
+n.forEach(t=>{const s=t.data;if(s.trim().split(/\s+/).length<3)return;const m=s.match(/^([\s\S]*\S)\s+(\S+\s*)$/);if(m)t.data=m[1]+'\u00a0'+m[2];});})();
+</script>
+</body>
+</html>
