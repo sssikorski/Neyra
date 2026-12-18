@@ -830,7 +830,6 @@ input[type=range]::-moz-range-thumb{width:14px;height:14px;border-radius:50%;bac
 .hmh .hx-h{font-size:min(66px,10.6cqi)}.hmh .hx-sub{font-size:clamp(16px,1.3vw,19px)}
 .hx-h .l:nth-child(1) .w:nth-child(4){animation-delay:.23s}.hx-h .l:nth-child(2) .w:nth-child(4){animation-delay:.5s}.hx-h .l:nth-child(3) .w:nth-child(4){animation-delay:.8s}
 @media (max-width:1100px){.hmh .hx-h{font-size:min(72px,10.6cqi)}}
-#h-measure .dw-grid+.fine{margin-top:16px}
 @media (max-width:520px){.hmh .hx-h{font-size:clamp(34px,9.8vw,44px)}}
 @media (min-width:1320px){.hx-cards{right:-96px}}
 @media (min-width:1181px) and (max-width:1319px){.hx-cards{right:-40px}}
@@ -2560,6 +2559,19 @@ body.sd-lock{overflow:hidden}
 .wo-plans .pp b .px,.px{font:inherit;color:inherit;letter-spacing:inherit}
 
 
+/* Home hero: same visual gap above and below the headline */
+.hmh .hx-std{margin-bottom:clamp(12px,1.3vw,18px)}
+/* Smooth scrolling on phones and tablets: no animated 90px blurs, no backdrop blurs except the header, clip instead of hidden */
+body{overflow-x:clip}
+.rise{animation-fill-mode:backwards}
+@media (max-width:900px),(pointer:coarse){
+  .hx-aur{animation:none!important;filter:none;will-change:auto;opacity:.45}
+  .hm-lb,#hmForm,#hgForm,.menu,.fseg button.on{backdrop-filter:none;-webkit-backdrop-filter:none}
+  .nav{backdrop-filter:none;-webkit-backdrop-filter:none;background:rgba(5,7,13,.96)}
+  html{scroll-behavior:auto}
+}
+
+
 /* LSW-CSS */
 .lsw{position:relative;display:inline-flex;margin-inline-start:8px;flex:none}
 .lsw-b{display:inline-flex;align-items:center;justify-content:center;gap:6px;height:40px;min-width:40px;padding:0 10px;border-radius:999px;border:1px solid rgba(132,156,255,.32);background:rgba(10,14,25,.6);color:#EEF1FA;font:600 13px/1 "IBM Plex Sans",Arial,sans-serif;letter-spacing:.04em;cursor:pointer;-webkit-tap-highlight-color:transparent;transition:background .2s,border-color .2s,transform .12s}
@@ -2718,6 +2730,10 @@ body.dg-lock{overflow:hidden}
 .dg-err:empty{display:none}
 @media (max-width:560px){.dg-tools #dgPrompt{flex:none;font-size:13px;padding:8px 12px}}
 .dg-tools #dgPrompt{white-space:nowrap}@media (max-width:560px){.dg-tools #dgPrompt{font-size:12.5px;padding:8px 10px;gap:6px}.dg-tools{gap:6px;padding:8px}}
+.dg-tools{grid-template-columns:1fr auto auto}
+.dg-tools #dgPrompt{justify-self:start;height:42px;padding:0 16px}
+.dg-tools .dg-ico,.dg-send{width:42px;height:42px;padding:0}
+@media (max-width:560px){.dg-tools #dgPrompt{height:42px;padding:0 12px}}
 
 
 /* sub-pages */
