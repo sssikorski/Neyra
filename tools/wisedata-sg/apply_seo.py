@@ -7,9 +7,7 @@ OUT = os.environ.get('WD_OUT', os.path.join(HERE, '..', '..', 'wisedata-sg'))
 BASE = 'https://wisedata.sg'
 SITE = 'Wise Data'
 M = {
- '/': ('Wise Data | Wise Office, the Private AI Workspace for Business Teams',
-       'Wise Office turns recurring team work into controlled AI workflows: the apps, use cases, plans and how each workflow is configured around your company, on hardware you own.'),
- '/platform/': ('Wise Data Platform | Private AI Workflows for Business Operations',
+ '/': ('Wise Data | Private AI Workflows for Business Operations',
        'Wise Data designs private AI workflows for document-heavy business operations. Connect company information to research, document review, reporting and coordination with controls over access and deployment.'),
  '/office/': ('Wise Office | Private AI Workspace for Business Teams',
        'Turn recurring team work into controlled AI workflows. Wise Office helps teams prepare reports, review documents, research business questions and coordinate follow-ups, with people approving what matters.'),
@@ -43,6 +41,8 @@ M = {
        'Find the information your team needs and keep control of the files behind it. Ghostdrive stores, organises and shares business files under defined access, as context for approved workflows.'),
  '/onwise/': ('OnWise | Business Communication and Coordination',
        'OnWise keeps business conversations connected to the decisions, owners and follow-up actions they create. In development; early access by waitlist.'),
+ '/apps/': ('Wise Office | Private AI Workspace, Apps, Use Cases and Plans',
+       'Wise Office apps, use cases and plans: turn recurring team work into controlled AI workflows, configured around your company, on hardware you own.'),
  '/about/': ('About Wise Data | Singapore company building private AI infrastructure',
        'Wise Data Pte. Ltd. designs private AI workflows for document-heavy business operations, deployed on hardware the customer owns. Company details and contacts.'),
  '/contact/': ('Contact Wise Data | Business and government enquiries',

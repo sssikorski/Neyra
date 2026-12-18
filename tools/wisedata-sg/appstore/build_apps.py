@@ -298,7 +298,7 @@ def page() -> str:
   </div>
   {home_sections.render(glyph, OFFICE['buy'])}
 </section>"""
-    url = 'https://wisedata.sg/'
+    url = 'https://wisedata.sg/apps/'
     return f"""<!doctype html>
 <html lang="en">
 <head>

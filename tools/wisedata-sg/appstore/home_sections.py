@@ -145,7 +145,7 @@ def start(buy: str) -> str:
           'Pilot duration is confirmed after workflow and integration scoping.', 'ah-st')}
     <ol class="ah-steps ah-s3">{li}</ol>
     <div class="ah-cta"><a class="btn btn-primary" href="/contact/">Discuss a workflow</a><button type="button" class="btn btn-ghost" data-buy="office">{e(buy)}</button>
-      <a class="ah-link" href="/platform/">Read the full overview <span aria-hidden="true">→</span></a></div>
+      <a class="ah-link" href="/">Read the full overview <span aria-hidden="true">→</span></a></div>
   </section>"""
 
 

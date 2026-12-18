@@ -1560,7 +1560,6 @@ body:not([data-view="wee"]) .v-wee{display:none!important}
 body[data-view="wee"] .v-office{display:none!important}
 body[data-view="wee"] .mpc[data-go="wee"]{border-color:var(--blue);box-shadow:0 0 0 1px var(--blue)}
 body[data-view="wee"] .mpc[data-go="wee"] .here{display:inline-block}
-body[data-view="home"] .mpc[data-go="home"]{border-color:var(--blue);box-shadow:0 0 0 1px var(--blue)}body[data-view="home"] .mpc[data-go="home"] .here{display:inline-block}
 #wee [id]{scroll-margin-top:72px}
 .we-mark{width:18px;height:18px;flex:0 0 auto}
 .we-k{font-family:var(--f-mono);font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--dim)}
