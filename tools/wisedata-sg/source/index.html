@@ -2758,6 +2758,10 @@ body.dg-lock{overflow:hidden}
 .dg-err:empty{display:none}
 @media (max-width:560px){.dg-tools #dgPrompt{flex:none;font-size:13px;padding:8px 12px}}
 .dg-tools #dgPrompt{white-space:nowrap}@media (max-width:560px){.dg-tools #dgPrompt{font-size:12.5px;padding:8px 10px;gap:6px}.dg-tools{gap:6px;padding:8px}}
+.dg-tools{grid-template-columns:1fr auto auto}
+.dg-tools #dgPrompt{justify-self:start;height:42px;padding:0 16px}
+.dg-tools .dg-ico,.dg-send{width:42px;height:42px;padding:0}
+@media (max-width:560px){.dg-tools #dgPrompt{height:42px;padding:0 12px}}
 </style>
 </head>
 <body>
@@ -2882,6 +2886,7 @@ body.dg-lock{overflow:hidden}
 
 
 
+
 <!-- DG-START -->
 <!-- OPERATIONS DIAGNOSIS -->
 <section class="band bt dg" id="h-diag" aria-labelledby="dgTitle">
@@ -2899,8 +2904,8 @@ body.dg-lock{overflow:hidden}
         <div class="dg-field">
           <textarea id="dgText" rows="7" maxlength="4000" aria-label="Describe your company" placeholder="Tell us your team size and what you do, where time is lost, and what you want to achieve."></textarea>
           <div class="dg-tools">
-            <button type="button" class="dg-tool dg-ico" id="dgMic" aria-pressed="false" aria-label="Dictate" title="Dictate"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg></button>
             <button type="button" class="dg-tool" id="dgPrompt"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V5a1 1 0 0 0-1-1H5a1 1 0 0 0-1 1v10a1 1 0 0 0 1 1h3"/></svg><span>Copy prompt for your LLM</span></button>
+            <button type="button" class="dg-tool dg-ico" id="dgMic" aria-pressed="false" aria-label="Dictate" title="Dictate"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg></button>
             <button type="button" class="dg-send" id="dgRun" aria-label="Get diagnosis" title="Get diagnosis"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5M5 12l7-7 7 7"/></svg></button>
           </div>
         </div>

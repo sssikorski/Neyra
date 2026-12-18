@@ -123,3 +123,7 @@ body.dg-lock{overflow:hidden}
 .dg-err:empty{display:none}
 @media (max-width:560px){.dg-tools #dgPrompt{flex:none;font-size:13px;padding:8px 12px}}
 .dg-tools #dgPrompt{white-space:nowrap}@media (max-width:560px){.dg-tools #dgPrompt{font-size:12.5px;padding:8px 10px;gap:6px}.dg-tools{gap:6px;padding:8px}}
+.dg-tools{grid-template-columns:1fr auto auto}
+.dg-tools #dgPrompt{justify-self:start;height:42px;padding:0 16px}
+.dg-tools .dg-ico,.dg-send{width:42px;height:42px;padding:0}
+@media (max-width:560px){.dg-tools #dgPrompt{height:42px;padding:0 12px}}
