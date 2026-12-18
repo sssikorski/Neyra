@@ -80,7 +80,7 @@ reviewer usually asks for first, and says which ones are available now and which
 <tr><td>Security overview with key management and metadata exposure, per deployment</td><td>Under NDA</td></tr>
 <tr><td>Completed security questionnaire (for example CAIQ or your own)</td><td>On request</td></tr>
 <tr><td>Penetration test summary</td><td>After the first independent test. Not available yet</td></tr>
-<tr><td>Certificates (ISO/IEC 27001 and others)</td><td>None held. See the <a href="/#h-road">assurance roadmap</a></td></tr>
+<tr><td>Certificates (ISO/IEC 27001 and others)</td><td>None held</td></tr>
 </table></div>
 <p>Write to """ + mail(MAIL) + """ for documents under NDA or a due-diligence call.</p>"""),
 

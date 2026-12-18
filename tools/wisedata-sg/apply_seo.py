@@ -7,8 +7,8 @@ OUT = os.environ.get('WD_OUT', os.path.join(HERE, '..', '..', 'wisedata-sg'))
 BASE = 'https://wisedata.sg'
 SITE = 'Wise Data'
 M = {
- '/': ('Wise Data | Private AI and cryptographic infrastructure for the post-quantum era',
-       'Private AI environments and cryptographic foundations set up on hardware you own. Protect information, govern AI agents and prepare for post-quantum migration.'),
+ '/': ('Wise Data | Post-quantum agentic intelligence, built around your company',
+       'We design, deploy and tune private AI agents around your use cases, on hardware you own, with data sealed on your devices by post-quantum encryption. Included in every plan.'),
  '/office/': ('Wise Office | Private AI workspace with governed agents on your own hardware',
        'A private AI office: agents research and draft from your encrypted company files, and a person approves what matters. Set up inside your walls by Wise Data.'),
  '/office/agents/': ('Wise Agents | AI agents with defined permissions and human approval',

@@ -178,6 +178,7 @@ def plan_picker() -> str:
     return f"""<div class="aps-plan">
       <div class="aps-seg" role="group" aria-label="Plan">{tabs}</div>
       {prices}
+      <p class="aps-pnote">{e(OFFICE['plans_note'])}</p>
       <div class="aps-buyr">
         <button type="button" class="btn btn-primary aps-buyb" data-buy="office">{e(OFFICE['buy'])}</button>
         <div class="cur-tg" role="group" aria-label="Currency"><button type="button" data-cur="sgd" aria-pressed="true">S$ SGD</button><button type="button" data-cur="usd" aria-pressed="false">US$ USD</button></div>

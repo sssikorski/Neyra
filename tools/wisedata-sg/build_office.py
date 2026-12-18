@@ -267,9 +267,10 @@ plans = plans[:plans.index('<p class="wo-more">')]
 m = hero([('Wise Office', '/office/'), ('Pricing', None)], 'Pricing', 'Simple plans. The whole company included.',
          'One monthly price per company, not per person. Every app and every agent workflow included.',
          [('Book a demo', '/office/#start', 'btn-primary')])
-m += '<section class="band bt"><div class="wrap"><span class="kc-h">Plans</span><h2>Four plans. Every app.</h2>%s<p class="fine wo-pnote">Card billing through Stripe opens to early customers first; until then, plans start on request.</p></div></section>' % plans.strip()
+m += '<section class="band bt"><div class="wrap"><span class="kc-h">Plans</span><h2>Four plans. Every app.<br>Designed with you on every one.</h2>%s<p class="fine wo-pnote">Card billing through Stripe opens to early customers first; until then, plans start on request.</p></div></section>' % plans.strip()
 m += faq([
- {'q': 'What does every plan include?', 'a': 'Every app in Wise Office and every agent workflow, for the whole company: Drive, Docs, Sign, Messenger, Meet, Pass, private AI and agents that work under human approval. One price for the company, not per person. No add-ons, and no token bills from us.'},
+ {'q': 'What does every plan include?', 'a': 'Every app in Wise Office and every agent workflow, for the whole company: Drive, Docs, Sign, Messenger, Meet, Pass, private AI and agents that work under human approval. One price for the company, not per person. No add-ons, and no token bills from us. And on every plan, Designed with you: we map your use cases and set up your agents, permissions and approvals with your team.'},
+ {'q': 'Do you tailor Wise Office to our company?', 'a': 'Yes, on every plan. We start from your work, design your agents and approval rules around it, and deploy on hardware you own. The depth grows with the plan: Team sets up your first workflows with your team, Business goes department by department, Enterprise has a dedicated deployment engineer, and Sovereign a deployment team at your side.'},
  {'q': 'Which plan fits us?', 'a': 'Team for up to 25 people, Business for up to 100, Enterprise for up to 500. Sovereign is an isolated deployment for banks, government and large groups, agreed in an order form.'},
  {'q': 'Can we try it first?', 'a': 'Yes. Start with a free sandbox, move one department, then the whole company. Making an account and looking around is free.'},
  {'q': 'Why does my company need its own node?', 'a': 'Because Wise Office works at the edge. The node, on hardware your company runs, keeps the workspace’s encrypted files and runs routines while everyone is away; your people’s devices reach it directly or through our relay, which cannot open your files. Your IT starts it; in early access our team helps.'},
@@ -283,33 +284,33 @@ written.append(page('office/pricing/', 'Pricing', 'Wise Office pricing: Team US$
 
 # ---------- enterprise ----------
 m = hero([('Wise Office', '/office/'), ('Enterprise', None)], 'Wise Office for Enterprise', 'Your nodes. Your models.',
-         'Run the private AI office at the edge: on your company’s own nodes, on your premises, with models on your own servers. Your IT runs the nodes; we help them start.',
+         'Run the private AI office at the edge: on your company’s own nodes, on your premises, with models on your own servers. A dedicated deployment engineer designs it with you; your IT runs the nodes.',
          [('Book a demo', '/office/#start', 'btn-primary'), ('For your security team', '/office/security/', 'btn-ghost')])
 m += caps([{'t': 'On your devices', 'd': 'Always. Files are encrypted on each person’s device, and a private model can answer on the device itself, in a browser with WebGPU.'},
            {'t': 'Your company’s nodes', 'd': 'Nodes your company runs on its own hardware. They keep the workspace’s encrypted files and run routines while everyone is away. A node that does that holds your vault’s key, so on your hardware only you can read it.'},
            {'t': 'At the edge', 'd': 'Your nodes and devices connect peer to peer; our relay helps them find each other and passes on sealed messages. With AI models on your own servers, what your agents read is never sent to a model outside them; web research sends only the search words.'}],
           kc='Where it runs', title='Three places it can run.')
-rows = [['Requirement', 'Today', 'Next'],
-        ['Encryption on the device, keys held by you', 'Yes', ''],
-        ['Company nodes on your own hardware', 'Yes', ''],
-        ['AI models on your own servers', 'Yes', ''],
-        ['Human approval for payments, new recipients and deletions outside the vault', 'Yes, always', ''],
-        ['Log of AI use beyond the device', 'Yes, in each person’s vault', 'An export for administrators'],
-        ['Data processing agreement', 'Agreed in your contract', 'A published standard agreement'],
-        ['Single sign-on (SAML) and provisioning (SCIM)', 'No', 'On the roadmap'],
-        ['Uptime commitment with service credits', 'No', 'After we publish measured uptime']]
-t = '<div class="wo-tw"><table class="wo-t wo-ent2"><thead><tr><th scope="col">Requirement</th><th scope="col">Today</th><th scope="col">Next</th></tr></thead><tbody>%s</tbody></table></div>' % ''.join(
-    '<tr><th scope="row">%s</th><td>%s</td><td>%s</td></tr>' % (e(a), e(b), e(c) or '–') for a, b, c in rows[1:])
-m += '<section class="band bt"><div class="wrap"><span class="kc-h">Requirements</span><h2>What IT will ask.</h2><p class="lede">Our answers today, including the ones that are no.</p>%s<p class="wo-more"><a href="/office/security/">Read the technical overview <span aria-hidden="true">→</span></a></p></div></section>' % t
-steps = [('A first call', 'We find the first piece of work worth handing to agents, and who approves it.'),
-         ('A pilot', 'A small team tries it on real work before you commit.'),
+rows = [['Requirement', 'Wise Office'],
+        ['Encryption on the device, keys held by you', 'Yes'],
+        ['Company nodes on your own hardware', 'Yes'],
+        ['AI models on your own servers', 'Yes'],
+        ['Human approval for payments, new recipients and deletions outside the vault', 'Yes, always'],
+        ['Log of AI use beyond the device', 'Yes, in each person’s vault'],
+        ['Data processing agreement', 'Agreed in your contract'],
+        ['Deployment designed around your use cases', 'Yes, with a dedicated deployment engineer']]
+t = '<div class="wo-tw"><table class="wo-t wo-ent2"><thead><tr><th scope="col">Requirement</th><th scope="col">Wise Office</th></tr></thead><tbody>%s</tbody></table></div>' % ''.join(
+    '<tr><th scope="row">%s</th><td>%s</td></tr>' % (e(a), e(b)) for a, b in rows[1:])
+m += '<section class="band bt"><div class="wrap"><span class="kc-h">Requirements</span><h2>What IT will ask.</h2><p class="lede">Our answers, in plain words.</p>%s<p class="wo-more"><a href="/office/security/">Read the technical overview <span aria-hidden="true">→</span></a></p></div></section>' % t
+steps = [('A use-case session', 'We find the first pieces of work worth handing to agents, and who approves them.'),
+         ('Your deployment design', 'Your agents, their permissions, the approvals they wait for, and where it all runs.'),
+         ('A pilot', 'One department tries it on real work, measured against criteria agreed up front.'),
          ('A security briefing', 'Your IT gets the architecture, the cryptography and the list of what our servers can see.'),
          ('One contract', 'An order form with Wise Data Pte. Ltd. under Singapore law, the plan billed yearly in US dollars.'),
          ('Your nodes, started', 'Your IT starts the company’s nodes with our help, and we help your team sign in and hire the first agents.')]
 m += '<section class="band bt"><div class="wrap"><span class="kc-h">Rollout</span><h2>From first call to live.</h2><div class="path" style="margin-top:30px;max-width:760px">%s</div></div></section>' % ''.join(
     '<div><span class="w">STEP %d</span><div><b>%s.</b><span class="s">%s</span></div></div>' % (i + 1, e(a), e(b)) for i, (a, b) in enumerate(steps))
-m += faq([{'q': 'Can we run it with no connection to Wise Data at all?', 'a': 'Not entirely, today. Files, models and agents can run on your own node and servers, but devices still find each other through our relay, and connecting outside AI tools passes through it. Your files cross it sealed; an agent’s web-search words pass through it to the search engine. Tell us what must stay inside your network.'},
-          {'q': 'Do you support single sign-on?', 'a': 'Not yet. People sign in with passkeys, and a leaver is removed from each team space, which changes its key. SAML and SCIM are on our roadmap.'},
+m += faq([{'q': 'Can we run it with no connection to Wise Data at all?', 'a': 'Files, models and agents run on your own node and servers. Devices find each other through our relay, and connecting outside AI tools passes through it. Your files cross it sealed; an agent’s web-search words pass through it to the search engine. In the Design step we map what must stay inside your network.'},
+          {'q': 'How do people sign in?', 'a': 'With passkeys. A leaver is removed from each team space, which changes its key.'},
           {'q': 'How is Enterprise priced?', 'a': 'Enterprise covers up to 500 people for one price per company, billed yearly. An isolated deployment for a bank, a government body or a large group is Sovereign, agreed in an order form. All prices are on the pricing page.'}])
 m += cta()
 written.append(page('office/enterprise/', 'Enterprise', 'Wise Office for Enterprise: your company’s own nodes on your premises, models on your own servers, human approval for payments and new recipients.', m))

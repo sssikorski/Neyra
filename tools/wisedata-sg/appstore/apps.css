@@ -154,3 +154,4 @@ body.aps-lock{overflow:hidden}
 .aps-dlg textarea{width:100%;min-width:0;box-sizing:border-box;padding:10px 12px;border-radius:12px;border:1px solid var(--line-strong);background:#05070D;color:var(--fg);font:400 14.5px/1.45 var(--f-body);resize:vertical}
 .aps-dlg textarea:focus{outline:none;border-color:var(--blue-hi)}
 .aps-pid h1{font:600 clamp(34px,4.4vw,56px)/1.04 var(--f-display);letter-spacing:-.018em}
+.aps-pnote{margin:10px 0 0;font-size:14px;line-height:1.45;color:var(--muted)}

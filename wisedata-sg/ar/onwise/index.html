@@ -26,7 +26,7 @@
 <link rel="alternate" hreflang="uk-UA" href="https://wisedata.sg/uk/onwise/">
 <link rel="alternate" hreflang="ar" href="https://wisedata.sg/ar/onwise/">
 <link rel="alternate" hreflang="x-default" href="https://wisedata.sg/onwise/">
-<link rel="stylesheet" href="/assets/app.9fc3243a38.css">
+<link rel="stylesheet" href="/assets/app.d7b2961ab7.css">
 <style>
 .sm .nd.you rect{fill:url(#gYou);stroke:#7B97FF}
 .sm .nd.you.work rect,.sm .nd.you.done rect{fill:url(#gYou)}
@@ -641,7 +641,7 @@ if(form)form.addEventListener('submit',e=>{e.preventDefault();const f=e.target;
 const body=document.body,burger=document.getElementById('burger'),menu=document.getElementById('menu');
 const PATHS={home:'/ar/',office:'/ar/office/',dc:'/ar/datacentre/',gd:'/ar/ghostdrive/',wee:'/ar/onwise/'};
 const ROOT=['home','office','datacentre','ghostdrive','wee'];
-const TITLES={home:'Wise Data',office:'Wise Office · Wise Data',dc:'Wise Data Centre · Wise Data',gd:'Ghostdrive Enterprise · Wise Data',wee:'OnWise · Wise Data'};
+const TITLES={home:'Wise Data',office:'Wise Office | Wise Data',dc:'Wise Data Centre | Wise Data',gd:'Ghostdrive Enterprise | Wise Data',wee:'OnWise | Wise Data'};
 let cur=null;const OWN=body.dataset.view||'home';
 function pathView(){const p=location.pathname.replace(/index\.html$/,'');for(const k in PATHS){if(k!=='home'&&k!=='dc'&&p===PATHS[k])return k}return null}
 function viewFor(h){h=(h||'').replace('#','');if(h==='top')return cur||OWN;if(h===''||h==='home'||h.indexOf('h-')===0)return'home';if(h==='datacentre'||h.indexOf('dc-')===0)return'home';if(h==='ghostdrive'||h.indexOf('gd-')===0)return'gd';if(h==='wee'||h.indexOf('wee-')===0)return'wee';const el=document.getElementById(h);if(el){const w=el.closest('.v-home,.v-office,.v-gd,.v-wee');if(!w)return cur||OWN;for(const k of ['home','office','gd','wee'])if(w.classList.contains('v-'+k))return k}return'office'}
@@ -711,7 +711,7 @@ if(sv){
   const BX=188,BY=146,BS=26,BG=8,blocks=[];
   for(let r=0;r<3;r++)for(let c=0;c<4;c++){const x=BX+c*(BS+BG),y=BY+r*(BS+BG);blocks.push([x,y]);
     s+=`<g class="blk" id="gb${blocks.length-1}"><rect x="${x}" y="${y}" width="${BS}" height="${BS}" rx="5"/><path d="M${x+9} ${y+12}v-2.5a4 4 0 0 1 8 0V${y+12}M${x+7.5} ${y+12}h11v7h-11z"/></g>`}
-  s+=`<text class="t b" x="${BX}" y="${BY+3*(BS+BG)+14}">مختوم · AES-256-GCM</text><text class="t" x="${BX}" y="${BY-14}">كتل ≤256 KIB</text>`;
+  s+=`<text class="t b" x="${BX}" y="${BY+3*(BS+BG)+14}">مختوم: AES-256-GCM</text><text class="t" x="${BX}" y="${BY-14}">كتل ≤256 KIB</text>`;
   // nodes
   const ND=[['عقدة المكتب','مكتبك',62],['عقدة النسخ الاحتياطي','مركز البيانات',176],['جهاز ثانٍ','هاتفك',290]];
   const gx=BX+4*(BS+BG)-BG,gy=BY+1.5*(BS+BG)-BG/2;
