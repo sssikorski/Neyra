@@ -147,6 +147,7 @@ table.cmp{width:100%;border-collapse:collapse;margin-top:6mm;table-layout:fixed}
 .plan .nm b{font-family:var(--d);font-size:15pt;font-weight:600}
 .plan .pr{font-family:var(--d);font-size:27pt;font-weight:500;letter-spacing:-0.04em;margin-top:3mm;line-height:1}
 .plan .pr small{font-size:9pt;color:var(--muted);letter-spacing:0;margin-left:1mm;font-family:var(--b);font-weight:400}
+.plan .usd{font-size:8.4pt;color:var(--muted);margin-top:1mm}
 .plan .who{font-size:9pt;color:var(--soft);margin-top:2mm}
 .plan .fit{font-size:8.6pt;color:var(--muted);margin-top:.6mm}
 .plan .dw{margin-top:3.4mm;padding-top:3mm;border-top:1px solid var(--line);font-size:8.8pt;color:var(--fg);line-height:1.45}
@@ -178,6 +179,52 @@ table.cmp{width:100%;border-collapse:collapse;margin-top:6mm;table-layout:fixed}
 .ct .mail{font-family:var(--d);font-size:17pt;font-weight:600;letter-spacing:-0.02em}
 .ct .sub{font-size:8.8pt;color:var(--muted);margin-top:1.2mm;line-height:1.5}
 .ct img{width:22mm;height:22mm;border-radius:1.5mm}
+
+/* use cases */
+.uc{display:grid;grid-template-columns:repeat(4,1fr);gap:7mm;margin-top:auto}
+.uc>div{display:flex;flex-direction:column;border-top:2px solid var(--line2);padding-top:3.6mm}
+.uh{display:grid;grid-template-columns:9mm 1fr;align-items:start}
+.uh b{display:block;font-family:var(--d);font-size:14pt;font-weight:600;letter-spacing:-0.015em}
+.uh span:not(.ico){display:block;font-size:8.4pt;color:var(--muted);margin-top:.4mm}
+.uc dl{margin-top:3mm}
+.uc dt{font-family:var(--m);font-size:6.3pt;letter-spacing:.16em;text-transform:uppercase;color:var(--accent);margin-top:2.6mm}
+.uc dd{font-size:8.9pt;color:var(--soft);line-height:1.45;margin-top:.8mm}
+.uc .m{margin-top:auto;padding-top:3mm;border-top:1px solid var(--line);font-size:9pt;color:var(--fg);line-height:1.4}
+.uc .m .k{display:block;margin-bottom:1mm}
+/* market */
+table.mkt{width:100%;border-collapse:collapse;margin-top:6mm;table-layout:fixed}
+.mkt th,.mkt td{text-align:left;vertical-align:top;padding:2.6mm 3mm;border-top:1px solid var(--line);font-size:8.8pt;line-height:1.4;color:var(--muted)}
+.mkt thead th{border-top:0;font-weight:400}
+.mkt thead th b{display:block;font-family:var(--d);font-size:11pt;font-weight:600;color:var(--fg);line-height:1.2}
+.mkt thead th span{display:block;font-size:7.6pt;color:var(--dim);margin-top:.6mm}
+.mkt tbody th{font-family:var(--m);font-size:6.4pt;letter-spacing:.14em;text-transform:uppercase;font-weight:400;padding-top:3mm}
+.mkt tr.pr td{color:var(--soft)}
+.mkt .w{background:rgba(238,241,248,.045);color:var(--fg)!important}
+.mkt thead .w{border-top:2px solid var(--live)}
+.mkt thead .w b{color:var(--live)}
+.mkt col.c0{width:12%} .mkt col.cw{width:16%}
+/* cost */
+.cost{display:grid;grid-template-columns:1.6fr 1fr;gap:9mm;margin-top:7mm}
+table.ct2{width:100%;border-collapse:collapse;align-self:start}
+.ct2 th,.ct2 td{text-align:left;padding:3.4mm 3.4mm;border-top:1px solid var(--line);vertical-align:top}
+.ct2 thead th{border-top:0;font-family:var(--m);font-size:6.4pt;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);font-weight:400}
+.ct2 tbody th b{display:block;font-family:var(--d);font-size:12.5pt;font-weight:600}
+.ct2 tbody th span{display:block;font-size:8pt;color:var(--muted);margin-top:.6mm;font-weight:400}
+.ct2 td{white-space:nowrap;font-family:var(--d);font-size:14.5pt;font-weight:500;letter-spacing:-0.02em;color:var(--soft)}
+.ct2 td small{display:block;font-family:var(--b);font-size:7.6pt;letter-spacing:0;color:var(--dim);font-weight:400;margin-top:.6mm}
+.ct2 .w{background:rgba(238,241,248,.045);color:var(--live)}
+.ct2 thead .w{border-top:2px solid var(--live);color:var(--live)}
+.side{display:flex;flex-direction:column;gap:5mm}
+.call{border:1px solid var(--line2);border-radius:3mm;padding:4.4mm 5mm}
+.vs2{display:grid;grid-template-columns:1fr 1fr;gap:5mm;margin-top:3mm}
+.vs2 span{display:block;font-size:8.4pt;color:var(--muted)}
+.vs2 b{display:block;font-family:var(--d);font-size:20pt;font-weight:500;letter-spacing:-0.03em;margin-top:1mm;color:var(--soft)}
+.vs2 small{display:block;font-size:7.8pt;color:var(--dim);margin-top:.4mm}
+.vs2 .w b{color:var(--live)}
+.cnote{display:grid;grid-template-columns:repeat(3,1fr);gap:9mm;margin-top:auto;padding-top:4mm}
+.cnote>div{border-top:1px solid var(--line);padding-top:3mm}
+.cnote b{display:block;font-family:var(--d);font-size:11pt;font-weight:600}
+.cnote span{display:block;font-size:8.8pt;color:var(--muted);line-height:1.5;margin-top:1mm}
 </style>
 </head>
 <body>
@@ -196,7 +243,7 @@ table.cmp{width:100%;border-collapse:collapse;margin-top:6mm;table-layout:fixed}
     <div><span class="ico"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" > <path d="M2.586 17.414A2 2 0 0 0 2 18.828V21a1 1 0 0 0 1 1h3a1 1 0 0 0 1-1v-1a1 1 0 0 1 1-1h1a1 1 0 0 0 1-1v-1a1 1 0 0 1 1-1h.172a2 2 0 0 0 1.414-.586l.814-.814a6.5 6.5 0 1 0-4-4z" /> <circle cx="16.5" cy="7.5" r=".5" fill="currentColor" /> </svg></span><div><b>Your keys</b><span>Created on your devices. We cannot read your files</span></div></div>
     <div><span class="ico"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" > <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2" /> <circle cx="9" cy="7" r="4" /> <polyline points="16 11 18 13 22 9" /> </svg></span><div><b>A person approves</b><span>Payments, sends, sign-ins and deletions</span></div></div>
   </div>
-  <div class="ft"><span class="src">Wise Data Pte. Ltd., Singapore. UEN 202317584K. wisedata.sg</span><span class="pg">01 / 09</span></div>
+  <div class="ft"><span class="src">Wise Data Pte. Ltd., Singapore. UEN 202317584K. wisedata.sg</span><span class="pg">01 / 10</span></div>
 </section>
 
 <!-- 2 WHY NOW -->
@@ -230,7 +277,7 @@ table.cmp{width:100%;border-collapse:collapse;margin-top:6mm;table-layout:fixed}
       </ul>
     </div>
   </div>
-  <div class="ft"><span class="src">Sources: MIT NANDA, The GenAI Divide: State of AI in Business 2025. IMDA, Model AI Governance Framework for Agentic AI (22 January 2026). Ministry of Law, Guide for Using Generative AI in the Legal Sector (6 March 2026). CSA, Quantum-Safe Migration Handbook (July 2026). MAS, Guidelines on AI Risk Management (October 2026) and consultation paper on quantum-safe migration (November 2026).</span><span class="pg">02 / 09</span></div>
+  <div class="ft"><span class="src">Sources: MIT NANDA, The GenAI Divide: State of AI in Business 2025. IMDA, Model AI Governance Framework for Agentic AI (22 January 2026). Ministry of Law, Guide for Using Generative AI in the Legal Sector (6 March 2026). CSA, Quantum-Safe Migration Handbook (July 2026). MAS, Guidelines on AI Risk Management (October 2026) and consultation paper on quantum-safe migration (November 2026).</span><span class="pg">02 / 10</span></div>
 </section>
 
 <!-- 3 DESIGNED WITH YOU -->
@@ -254,12 +301,58 @@ table.cmp{width:100%;border-collapse:collapse;margin-top:6mm;table-layout:fixed}
     <div class="it"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" > <path d="M20 6 9 17l-5-5" /> </svg><div><b>Your hardware sizing</b><span>Sized to your workloads, not a headcount.</span></div></div>
     <div class="it"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" > <path d="M20 6 9 17l-5-5" /> </svg><div><b>Pilot success criteria</b><span>Agreed in writing before we start.</span></div></div>
   </div>
-  <div class="ft"><span class="src">The depth of the work grows with the plan: see page 8.</span><span class="pg">03 / 09</span></div>
+  <div class="ft"><span class="src">The depth of the work grows with the plan: see page 9.</span><span class="pg">03 / 10</span></div>
+</section>
+
+<!-- 4 USE CASES -->
+<section class="slide">
+  <div class="hd"><span><span class="n">04</span> / Built around your use cases</span><span>Wise Data</span></div>
+  <h1>Your first agents do your work.<br><em>Not a demo of someone else’s.</em></h1>
+  <p class="lead">Every engagement starts with one piece of work that piles up. Four examples of how a first deployment is designed, and how its success is measured.</p>
+  <div class="uc">
+    <div>
+      <div class="uh"><span class="ico"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" > <path d="m16 16 3-8 3 8c-.87.65-1.92 1-3 1s-2.13-.35-3-1Z" /> <path d="m2 16 3-8 3 8c-.87.65-1.92 1-3 1s-2.13-.35-3-1Z" /> <path d="M7 21h10" /> <path d="M12 3v18" /> <path d="M3 7h2c2 0 5-1 7-2 2 1 5 2 7 2h2" /> </svg></span><div><b>Law firm</b><span>40 lawyers, Business plan</span></div></div>
+      <dl>
+        <dt>Today</dt><dd>Lawyers paste clauses into public AI, or the firm faces a legal AI contract with a 20-seat minimum.</dd>
+        <dt>We design</dt><dd>A matter agent per practice group that reads only that matter’s sealed folder, builds chronologies and drafts the client update.</dd>
+        <dt>A person decides</dt><dd>Nothing reaches a client until the responsible partner approves it.</dd>
+      </dl>
+      <div class="m"><span class="k g">Pilot measured by</span>Hours from instruction to first draft, in one practice group</div>
+    </div>
+    <div>
+      <div class="uh"><span class="ico"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" > <line x1="3" x2="21" y1="22" y2="22" /> <line x1="6" x2="6" y1="18" y2="11" /> <line x1="10" x2="10" y1="18" y2="11" /> <line x1="14" x2="14" y1="18" y2="11" /> <line x1="18" x2="18" y1="18" y2="11" /> <polygon points="12 2 20 7 4 7" /> </svg></span><div><b>Family office</b><span>12 people, Team plan</span></div></div>
+      <dl>
+        <dt>Today</dt><dd>Statements from several banks arrive by email and are rebuilt by hand in spreadsheets each month.</dd>
+        <dt>We design</dt><dd>A reporting agent that consolidates statements across entities into one monthly pack for the principal, and drafts payment instructions.</dd>
+        <dt>A person decides</dt><dd>Every payment waits for approval. “Always allow” never covers money.</dd>
+      </dl>
+      <div class="m"><span class="k g">Pilot measured by</span>Days to close the month and deliver the principal’s pack</div>
+    </div>
+    <div>
+      <div class="uh"><span class="ico"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" > <path d="M11 2v2" /> <path d="M5 2v2" /> <path d="M5 3H4a2 2 0 0 0-2 2v4a6 6 0 0 0 12 0V5a2 2 0 0 0-2-2h-1" /> <path d="M8 15a6 6 0 0 0 12 0v-3" /> <circle cx="20" cy="10" r="2" /> </svg></span><div><b>Clinic group</b><span>80 staff, Business plan</span></div></div>
+      <dl>
+        <dt>Today</dt><dd>Doctors type referral letters after hours. Admin staff chase schedules, invoices and suppliers.</dd>
+        <dt>We design</dt><dd>A model on the clinic’s own machine drafts referral letters from consult notes. Agents take scheduling, billing and supplier admin.</dd>
+        <dt>A person decides</dt><dd>The doctor signs every letter. Patient records never leave the clinic.</dd>
+      </dl>
+      <div class="m"><span class="k g">Pilot measured by</span>Minutes per referral letter, in one clinic</div>
+    </div>
+    <div>
+      <div class="uh"><span class="ico"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" > <path d="M6 22V4a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v18Z" /> <path d="M6 12H4a2 2 0 0 0-2 2v6a2 2 0 0 0 2 2h2" /> <path d="M18 9h2a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2h-2" /> <path d="M10 6h4" /> <path d="M10 10h4" /> <path d="M10 14h4" /> <path d="M10 18h4" /> </svg></span><div><b>Corporate group</b><span>300 staff, Enterprise plan</span></div></div>
+      <dl>
+        <dt>Today</dt><dd>Board packs are assembled by hand from five subsidiaries. Contract renewals are tracked in spreadsheets.</dd>
+        <dt>We design</dt><dd>A board-pack agent across the subsidiaries’ sealed data and a renewal tracker across all contracts, with a dedicated deployment engineer.</dd>
+        <dt>A person decides</dt><dd>The CFO approves the pack before it goes to the board.</dd>
+      </dl>
+      <div class="m"><span class="k g">Pilot measured by</span>Working days to a complete board pack</div>
+    </div>
+  </div>
+  <div class="ft"><span class="src">Illustrative first deployments. The use cases, agents, approval rules and success measures are agreed with each customer in the Discover and Design steps. Also deployed for accounting and advisory firms, real estate and construction, and the public sector.</span><span class="pg">04 / 10</span></div>
 </section>
 
 <!-- 4 PRIVATE BY CONSTRUCTION -->
 <section class="slide">
-  <div class="hd"><span><span class="n">04</span> / Privacy and control</span><span>Wise Data</span></div>
+  <div class="hd"><span><span class="n">05</span> / Privacy and control</span><span>Wise Data</span></div>
   <div class="two">
     <div>
       <h1>Private by construction.<br><em>Ready for the quantum era.</em></h1>
@@ -282,12 +375,12 @@ table.cmp{width:100%;border-collapse:collapse;margin-top:6mm;table-layout:fixed}
       </table>
     </div>
   </div>
-  <div class="ft"><span class="src">Wise Data supplies software and sets it up. The hardware belongs to the customer. No part of the system is described as quantum-proof, and installing it does not make your other systems post-quantum. Full details: wisedata.sg/trust.</span><span class="pg">04 / 09</span></div>
+  <div class="ft"><span class="src">Wise Data supplies software and sets it up. The hardware belongs to the customer. No part of the system is described as quantum-proof, and installing it does not make your other systems post-quantum. Full details: wisedata.sg/trust.</span><span class="pg">05 / 10</span></div>
 </section>
 
 <!-- 5 STACK -->
 <section class="slide">
-  <div class="hd"><span><span class="n">05</span> / What you get</span><span>Wise Data</span></div>
+  <div class="hd"><span><span class="n">06</span> / What you get</span><span>Wise Data</span></div>
   <div class="stk">
     <div>
       <h1>One office of agents,<br><em>on hardware you own.</em></h1>
@@ -318,71 +411,88 @@ table.cmp{width:100%;border-collapse:collapse;margin-top:6mm;table-layout:fixed}
       <div class="done"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" > <circle cx="12" cy="12" r="10" /> <path d="m9 12 2 2 4-4" /> </svg><span>Board pack ready. <b style="font-weight:500">Waiting for the CEO’s approval</b> before anything is sent.</span></div>
     </div>
   </div>
-  <div class="ft"><span class="src">Each product can be deployed on its own, and each is set up for your use cases. The model is your choice: on your devices, on your node, or a provider with your own API key.</span><span class="pg">05 / 09</span></div>
+  <div class="ft"><span class="src">Each product can be deployed on its own, and each is set up for your use cases. The model is your choice: on your devices, on your node, or a provider with your own API key.</span><span class="pg">06 / 10</span></div>
 </section>
 
-<!-- 6 SECTORS -->
+<!-- 7 MARKET -->
 <section class="slide">
-  <div class="hd"><span><span class="n">06</span> / Where we start</span><span>Wise Data</span></div>
-  <h1>For teams that can’t take chances with data.<br><em>Starting points, not templates.</em></h1>
-  <div class="sec">
-    <div><span class="ico"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" > <path d="m16 16 3-8 3 8c-.87.65-1.92 1-3 1s-2.13-.35-3-1Z" /> <path d="m2 16 3-8 3 8c-.87.65-1.92 1-3 1s-2.13-.35-3-1Z" /> <path d="M7 21h10" /> <path d="M12 3v18" /> <path d="M3 7h2c2 0 5-1 7-2 2 1 5 2 7 2h2" /> </svg></span><div><b>Law, accounting and advisory firms</b><p>AI on client matters. Privileged files stay with the firm.</p><ul><li>Summarise a matter bundle and draft the client update</li><li>Build a chronology from the correspondence</li></ul><span class="rule-t">Client confidentiality, legal privilege</span></div></div>
-    <div><span class="ico"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" > <line x1="3" x2="21" y1="22" y2="22" /> <line x1="6" x2="6" y1="18" y2="11" /> <line x1="10" x2="10" y1="18" y2="11" /> <line x1="14" x2="14" y1="18" y2="11" /> <line x1="18" x2="18" y1="18" y2="11" /> <polygon points="12 2 20 7 4 7" /> </svg></span><div><b>Financial services and family offices</b><p>Agents prepare the transfer and the report. A person sends it.</p><ul><li>Reconcile, report and answer auditors without sending ledgers to a public cloud</li><li>One view across several entities for the principal</li></ul><span class="rule-t">MAS AI risk management, outsourcing</span></div></div>
-    <div><span class="ico"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" > <path d="M11 2v2" /> <path d="M5 2v2" /> <path d="M5 3H4a2 2 0 0 0-2 2v4a6 6 0 0 0 12 0V5a2 2 0 0 0-2-2h-1" /> <path d="M8 15a6 6 0 0 0 12 0v-3" /> <circle cx="20" cy="10" r="2" /> </svg></span><div><b>Healthcare groups and clinics</b><p>Records stay on the clinic’s own machines.</p><ul><li>Draft referral letters and summaries</li><li>Scheduling, billing and supplier admin</li></ul><span class="rule-t">Patient confidentiality, PDPA</span></div></div>
-    <div><span class="ico"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" > <path d="M6 22V4a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v18Z" /> <path d="M6 12H4a2 2 0 0 0-2 2v6a2 2 0 0 0 2 2h2" /> <path d="M18 9h2a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2h-2" /> <path d="M10 6h4" /> <path d="M10 10h4" /> <path d="M10 14h4" /> <path d="M10 18h4" /> </svg></span><div><b>Holdings and corporate groups</b><p>One office of agents across several companies.</p><ul><li>Turn a 90-page board pack into a two-page brief</li><li>Find every renewal date across the contracts</li></ul><span class="rule-t">Board confidentiality, PDPA</span></div></div>
-    <div><span class="ico"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" > <path d="M10 10V5a1 1 0 0 1 1-1h2a1 1 0 0 1 1 1v5" /> <path d="M14 6a6 6 0 0 1 6 6v3" /> <path d="M4 15v-3a6 6 0 0 1 6-6" /> <rect x="2" y="15" width="20" height="4" rx="1" /> </svg></span><div><b>Real estate and construction</b><p>Tenders, contracts and site reports, sorted and followed up.</p><ul><li>Compare tender responses against the specification</li><li>Track notices and deadlines across projects</li></ul><span class="rule-t">Tender confidentiality, PDPA</span></div></div>
-    <div><span class="ico"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" > <path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z" /> <path d="m9 12 2 2 4-4" /> </svg></span><div><b>Public sector and critical infrastructure</b><p>AI inside the institution’s own walls, keys held by the institution.</p><ul><li>AI on closed archives, with nothing sent outside</li><li>Drafts and briefs; decisions stay with an official</li></ul><span class="rule-t">Classification levels, quantum-safe migration</span></div></div>
-  </div>
-  <div class="ft"><span class="src">Examples of work we see agents taking on. In the Design step we choose yours.</span><span class="pg">06 / 09</span></div>
-</section>
-
-<!-- 7 COMPARISON -->
-<section class="slide">
-  <div class="hd"><span><span class="n">07</span> / Your options</span><span>Wise Data</span></div>
-  <h1>Four ways to put agents to work.<br><em>Where Wise Data is different.</em></h1>
-  <table class="cmp">
-    <colgroup><col class="c0"><col><col><col><col></colgroup>
+  <div class="hd"><span><span class="n">07</span> / What companies use today</span><span>Wise Data</span></div>
+  <h1>What companies use today.<br><em>And what each one costs.</em></h1>
+  <table class="mkt">
+    <colgroup><col class="c0"><col><col><col><col><col><col class="cw"></colgroup>
     <thead><tr>
       <th></th>
-      <th><b>Cloud AI assistants</b><span>For example ChatGPT Enterprise, Microsoft 365 Copilot</span></th>
-      <th><b>Enterprise agent platforms</b><span>For example Palantir AIP, Cohere North</span></th>
-      <th><b>Build it yourself</b><span>Open models and an in-house team</span></th>
+      <th><b>Microsoft 365 Copilot</b><span>Assistant in Microsoft 365</span></th>
+      <th><b>ChatGPT Enterprise</b><span>OpenAI’s assistant for companies</span></th>
+      <th><b>Glean</b><span>Enterprise search and agents</span></th>
+      <th><b>Harvey</b><span>AI for law firms</span></th>
+      <th><b>Palantir AIP, Cohere North</b><span>Enterprise agent platforms</span></th>
       <th class="w"><b>Wise Data</b><span>Wise Office on Ghostdrive</span></th>
     </tr></thead>
     <tbody>
-      <tr><th>Shaped around your work</th><td>You configure a general tool</td><td>Yes, by vendor engineers, usually within large contracts</td><td>Yes, by your own team</td><td class="w">Yes, in every plan, from S$1,337 a month</td></tr>
-      <tr><th>Where it runs</th><td>The vendor’s cloud</td><td>Your cloud, on premises or air-gapped</td><td>Wherever you build it</td><td class="w">On hardware you own</td></tr>
-      <tr><th>Who can read your content</th><td>The vendor processes it under contract</td><td>Depends on the deployment</td><td>Your team</td><td class="w">Your people only. Encrypted on devices, keys with you</td></tr>
-      <tr><th>Post-quantum protection</th><td>On the vendor’s roadmap</td><td>Not stated in public materials</td><td>Up to your team</td><td class="w">Hybrid key exchange live; hybrid signatures since December 2026</td></tr>
-      <tr><th>Human approval on actions</th><td>Varies by tool</td><td>Configurable</td><td>You build it</td><td class="w">Built in for payments, sends, sign-ins and deletions</td></tr>
-      <tr><th>Pricing</th><td>Per user, per month</td><td>Enterprise contracts</td><td>Salaries and hardware</td><td class="w">One price per company, not per person</td></tr>
-      <tr><th>Independent certification</th><td>Yes, for example SOC 2 and ISO 27001</td><td>Yes, for major vendors</td><td>Yours to obtain</td><td class="w">Not yet. Penetration test and ISO 27001 under way</td></tr>
+      <tr class="pr"><th>Price</th><td>US$30 per user a month, on top of a Microsoft 365 licence</td><td>About US$60 per user a month, reported</td><td>About US$45–50 per user a month, reported</td><td>About US$1,200 per lawyer a month, reported</td><td>Not published. Enterprise contracts</td><td class="w">From US$990 a month for the whole company</td></tr>
+      <tr><th>Minimum</th><td>Annual commitment</td><td>About 150 seats, reported</td><td>About 100 seats, reported</td><td>20 to 25 seats, reported</td><td>Large contracts</td><td class="w">None. Plans by company size</td></tr>
+      <tr><th>Where it runs</th><td>Microsoft’s cloud</td><td>OpenAI’s cloud</td><td>Glean’s cloud or your cloud</td><td>Harvey’s cloud</td><td>Your cloud, on premises or air-gapped</td><td class="w">Hardware you own</td></tr>
+      <tr><th>Shaped around your work</th><td>You configure it</td><td>You configure it</td><td>Connectors to your systems</td><td>Built for legal work</td><td>Yes, by vendor engineers</td><td class="w">Yes, designed with you in every plan</td></tr>
+      <tr><th>Certification</th><td>Yes</td><td>Yes</td><td>Yes</td><td>Yes</td><td>Yes</td><td class="w">Not yet. Audits under way</td></tr>
     </tbody>
   </table>
-  <div class="ft"><span class="src">Based on each vendor’s public materials as at December 2026. Product names belong to their owners; capabilities change, so check with each vendor. All four options can be the right choice. We fit companies that want agents shaped around their work without sending their content outside.</span><span class="pg">07 / 09</span></div>
+  <div class="ft"><span class="src">Annual billing, before tax. Microsoft 365 Copilot: list price of the enterprise add-on; Copilot Business is US$21 for up to 300 users. ChatGPT Enterprise, Glean and Harvey do not publish prices; figures are buyer reports collected by third parties and vary by deal. Many vendors add usage credits on top of seats. Product names belong to their owners. Sources as at December 2026; check with each vendor.</span><span class="pg">07 / 10</span></div>
+</section>
+
+<!-- 8 COST -->
+<section class="slide">
+  <div class="hd"><span><span class="n">08</span> / What you pay</span><span>Wise Data</span></div>
+  <h1>You pay per person today.<br><em>With us, one price for the company.</em></h1>
+  <div class="cost">
+    <table class="ct2"><colgroup><col style="width:22%"><col><col><col><col style="width:16%"></colgroup>
+      <thead><tr><th>A month, US$</th><th>Microsoft 365 Copilot</th><th>ChatGPT Enterprise</th><th>Glean</th><th class="w">Wise Data</th></tr></thead>
+      <tbody>
+        <tr><th><b>25 people</b><span>Wise Data Team</span></th><td>525<small>Copilot Business</small></td><td>9,000<small>150-seat minimum</small></td><td>4,500+<small>100-seat minimum</small></td><td class="w">990</td></tr>
+        <tr><th><b>100 people</b><span>Wise Data Business</span></th><td>2,100<small>Copilot Business</small></td><td>9,000<small>150-seat minimum</small></td><td>4,500–5,000</td><td class="w">2,900</td></tr>
+        <tr><th><b>500 people</b><span>Wise Data Enterprise</span></th><td>15,000</td><td>30,000</td><td>15,000–25,000<small>volume pricing</small></td><td class="w">9,900</td></tr>
+      </tbody>
+    </table>
+    <div class="side">
+      <div class="call">
+        <span class="k a">Law firm, 25 lawyers</span>
+        <div class="vs2"><div><span>Harvey, reported</span><b>~US$30,000</b><small>a month</small></div><div class="w"><span>Wise Data Team</span><b>US$990</b><small>a month, the whole firm</small></div></div>
+      </div>
+      <div class="call">
+        <span class="k a">Company of 500, per year</span>
+        <div class="vs2"><div><span>Microsoft 365 Copilot</span><b>US$180,000</b><small>plus Microsoft 365 licences</small></div><div class="w"><span>Wise Data Enterprise</span><b>US$118,800</b><small>with a deployment engineer</small></div></div>
+      </div>
+    </div>
+  </div>
+  <div class="cnote">
+    <div><b>What their price buys</b><span>An assistant in the vendor’s cloud, configured by your team, per person.</span></div>
+    <div><b>What ours buys</b><span>Agents designed with you, plus Drive, Docs, Sign, Meet and Vault for every person, on hardware you own.</span></div>
+    <div><b>Where they cost less</b><span>For a small team that only needs a general assistant and is comfortable with the cloud, Copilot or ChatGPT Business costs less.</span></div>
+  </div>
+  <div class="ft"><span class="src">Seats times the prices on page 7. Not included on either side: your existing software licences, hardware (bought once; an NVIDIA DGX Spark from about US$5,000) and a model provider, if you connect one with your own key. Wise Data prices in S$ on page 9.</span><span class="pg">08 / 10</span></div>
 </section>
 
 <!-- 8 PLANS -->
 <section class="slide">
-  <div class="hd"><span><span class="n">08</span> / Plans</span><span>Wise Data</span></div>
+  <div class="hd"><span><span class="n">09</span> / Plans</span><span>Wise Data</span></div>
   <h1>One price for the whole company.<br><em>Not per person.</em></h1>
   <div class="plans">
-    <div class="plan"><div class="nm"><b>Team</b></div><div class="pr">S$1,337<small>a month</small></div><div class="who">Up to 25 people</div><div class="fit">Small firms and family offices</div><div class="dw"><i>Designed with you:</i> your first workflows, set up with your team</div><ul><li>Every app and every agent workflow</li><li>AI on hardware your company controls</li><li>Email support</li></ul></div>
-    <div class="plan hi"><div class="nm"><b>Business</b></div><div class="pr">S$3,915<small>a month</small></div><div class="who">Up to 100 people</div><div class="fit">Law firms, clinics, growing companies</div><div class="dw"><i>Designed with you:</i> department by department, reviewed each quarter</div><ul><li>Everything in Team</li><li>Encrypted on every device</li><li>Priority support</li></ul></div>
-    <div class="plan"><div class="nm"><b>Enterprise</b></div><div class="pr">S$13,365<small>a month</small></div><div class="who">Up to 500 people</div><div class="fit">Corporates and regulated mid-market</div><div class="dw"><i>Designed with you:</i> a dedicated deployment engineer</div><ul><li>Everything in Business</li><li>Your company’s own nodes and models</li><li>A security briefing for your IT</li></ul></div>
-    <div class="plan"><div class="nm"><b>Sovereign</b></div><div class="pr">S$54,000+<small>a month</small></div><div class="who">By order form</div><div class="fit">Banks, government, large groups</div><div class="dw"><i>Designed with you:</i> a deployment team at your side</div><ul><li>Everything in Enterprise</li><li>Deployed apart from any other customer</li><li>Your own terms and DPA</li></ul></div>
+    <div class="plan"><div class="nm"><b>Team</b></div><div class="pr">S$1,337<small>a month</small></div><div class="usd">US$990</div><div class="who">Up to 25 people</div><div class="fit">Small firms and family offices</div><div class="dw"><i>Designed with you:</i> your first workflows, set up with your team</div><ul><li>Every app and every agent workflow</li><li>AI on hardware your company controls</li><li>Email support</li></ul></div>
+    <div class="plan hi"><div class="nm"><b>Business</b></div><div class="pr">S$3,915<small>a month</small></div><div class="usd">US$2,900</div><div class="who">Up to 100 people</div><div class="fit">Law firms, clinics, growing companies</div><div class="dw"><i>Designed with you:</i> department by department, reviewed each quarter</div><ul><li>Everything in Team</li><li>Encrypted on every device</li><li>Priority support</li></ul></div>
+    <div class="plan"><div class="nm"><b>Enterprise</b></div><div class="pr">S$13,365<small>a month</small></div><div class="usd">US$9,900</div><div class="who">Up to 500 people</div><div class="fit">Corporates and regulated mid-market</div><div class="dw"><i>Designed with you:</i> a dedicated deployment engineer</div><ul><li>Everything in Business</li><li>Your company’s own nodes and models</li><li>A security briefing for your IT</li></ul></div>
+    <div class="plan"><div class="nm"><b>Sovereign</b></div><div class="pr">S$54,000+<small>a month</small></div><div class="usd">US$40,000+</div><div class="who">By order form</div><div class="fit">Banks, government, large groups</div><div class="dw"><i>Designed with you:</i> a deployment team at your side</div><ul><li>Everything in Enterprise</li><li>Deployed apart from any other customer</li><li>Your own terms and DPA</li></ul></div>
   </div>
   <div class="pnote">
     <div><b>Everything included</b><span>Drive, Docs, Sign, Messenger, Meet, Vault, private AI and agents for the whole company. No add-ons and no token bills from us.</span></div>
     <div><b>Your hardware, your model</b><span>You buy and own the machines; we size them in the Design step. Use a model on your node, or a provider with your own API key.</span></div>
     <div><b>Start small</b><span>A free sandbox, then one department, then the whole company. Billed yearly, with a full refund within 14 days of the first payment.</span></div>
   </div>
-  <div class="ft"><span class="src">Prices in Singapore dollars, billed yearly. Hardware is bought separately. Current terms: wisedata.sg/office/pricing.</span><span class="pg">08 / 09</span></div>
+  <div class="ft"><span class="src">Prices billed yearly, in Singapore or US dollars. Hardware is bought separately. Current terms: wisedata.sg/office/pricing.</span><span class="pg">09 / 10</span></div>
 </section>
 
 <!-- 9 TRUST + NEXT STEPS -->
 <section class="slide">
-  <div class="hd"><span><span class="n">09</span> / Proof and next steps</span><span>Wise Data</span></div>
+  <div class="hd"><span><span class="n">10</span> / Proof and next steps</span><span>Wise Data</span></div>
   <div class="end">
     <div>
       <h1>Proof, not promises.<br><em>Here is exactly where we stand.</em></h1>
@@ -406,8 +516,9 @@ table.cmp{width:100%;border-collapse:collapse;margin-top:6mm;table-layout:fixed}
       </div>
     </div>
   </div>
-  <div class="ft"><span class="src">Wise Data Pte. Ltd., 883 North Bridge Road, #17-05 Southbank, Singapore 198785. UEN 202317584K.</span><span class="pg">09 / 09</span></div>
+  <div class="ft"><span class="src">Wise Data Pte. Ltd., 883 North Bridge Road, #17-05 Southbank, Singapore 198785. UEN 202317584K.</span><span class="pg">10 / 10</span></div>
 </section>
+
 <script>
 (function(){const w=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT);const n=[];while(w.nextNode())n.push(w.currentNode);
 n.forEach(t=>{const s=t.data;if(s.trim().split(/\s+/).length<3)return;const m=s.match(/^([\s\S]*\S)\s+(\S+\s*)$/);if(m)t.data=m[1]+'\u00a0'+m[2];});})();

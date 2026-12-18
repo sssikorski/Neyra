@@ -28,7 +28,7 @@ h1{font-family:var(--d);font-weight:600;font-size:26pt;letter-spacing:-0.04em;li
 h1 em{font-style:normal;color:var(--muted)}
 .lead{font-size:9.4pt;color:var(--muted);line-height:1.5;margin-top:3mm;max-width:46em}
 .lead b{color:var(--soft);font-weight:500}
-.sec{margin-top:4.8mm}
+.sec{margin-top:4.2mm}
 .sec>.k{display:block;margin-bottom:2mm}
 .three{display:grid;grid-template-columns:repeat(3,1fr);gap:6mm;border-top:1px solid var(--line2);padding-top:3.4mm}
 .three b{display:block;font-family:var(--d);font-size:11pt;font-weight:600}
@@ -51,7 +51,10 @@ table.cmp{width:100%;border-collapse:collapse;table-layout:fixed}
 .cmp td{color:var(--muted)}
 .cmp .w{background:rgba(238,241,248,.05);color:var(--fg)}
 .cmp thead .w{color:var(--live);border-top:2px solid var(--live)}
-.cmp col.c0{width:25%}
+.cmp col.c0{width:22%}
+.cmp tr.big td{font-family:var(--d);font-size:12pt;font-weight:500;color:var(--soft)}
+.cmp tr.big td.w{color:var(--live)}
+.cmp tr.big small{display:block;font-family:var(--b);font-size:6.8pt;font-weight:400;color:var(--dim);margin-top:.3mm}
 .plans{display:grid;grid-template-columns:repeat(4,1fr);border:1px solid var(--line2);border-radius:2.4mm}
 .plan{padding:2.6mm 3.4mm;border-left:1px solid var(--line)}.plan:first-child{border-left:0}
 .plan b{font-family:var(--d);font-size:10.5pt;font-weight:600}
@@ -105,28 +108,28 @@ table.cmp{width:100%;border-collapse:collapse;table-layout:fixed}
   </div>
 
   <div class="sec">
-    <span class="k">Your options</span>
+    <span class="k">What a company of 100 pays a month today, and with us</span>
     <table class="cmp">
-      <colgroup><col class="c0"><col><col><col></colgroup>
-      <thead><tr><th></th><th>Cloud AI assistants</th><th>Enterprise agent platforms</th><th class="w">Wise Data</th></tr></thead>
+      <colgroup><col class="c0"><col><col><col><col></colgroup>
+      <thead><tr><th></th><th>Microsoft 365 Copilot</th><th>ChatGPT Enterprise</th><th>Glean</th><th class="w">Wise Data</th></tr></thead>
       <tbody>
-        <tr><th>Shaped around your work</th><td>You configure a general tool</td><td>By vendor engineers, large contracts</td><td class="w">In every plan</td></tr>
-        <tr><th>Where it runs</th><td>The vendor’s cloud</td><td>Your cloud or on premises</td><td class="w">Hardware you own</td></tr>
-        <tr><th>Who reads your content</th><td>The vendor, under contract</td><td>Depends on the deployment</td><td class="w">Your people only, your keys</td></tr>
-        <tr><th>Pricing</th><td>Per user, per month</td><td>Enterprise contracts</td><td class="w">One price per company</td></tr>
+        <tr class="big"><th>A month, US$</th><td>2,100–3,000<small>per user</small></td><td>~9,000<small>150-seat minimum</small></td><td>~4,500–5,000<small>per user</small></td><td class="w">2,900<small>the whole company</small></td></tr>
+        <tr><th>Where it runs</th><td>Microsoft’s cloud</td><td>OpenAI’s cloud</td><td>Glean’s or your cloud</td><td class="w">Hardware you own</td></tr>
+        <tr><th>Shaped around your work</th><td>You configure it</td><td>You configure it</td><td>Connectors</td><td class="w">Designed with you</td></tr>
       </tbody>
     </table>
+    <p class="pn"><b style="color:var(--soft);font-weight:500">Law firm of 25:</b> Harvey about US$30,000 a month, reported; Wise Data Team US$990. Unpublished prices are buyer reports, December 2026.</p>
   </div>
 
   <div class="sec">
     <span class="k">Plans: one price for the whole company</span>
     <div class="plans">
-      <div class="plan"><b>Team</b><div class="pr">S$1,337<small>a month</small></div><span>Up to 25 people</span><span><i>First workflows with your team</i></span></div>
-      <div class="plan"><b>Business</b><div class="pr">S$3,915<small>a month</small></div><span>Up to 100 people</span><span><i>Department by department</i></span></div>
-      <div class="plan"><b>Enterprise</b><div class="pr">S$13,365<small>a month</small></div><span>Up to 500 people</span><span><i>Dedicated deployment engineer</i></span></div>
-      <div class="plan"><b>Sovereign</b><div class="pr">S$54,000+<small>a month</small></div><span>Isolated, by order form</span><span><i>Deployment team at your side</i></span></div>
+      <div class="plan"><b>Team</b><div class="pr">S$1,337<small>US$990</small></div><span>Up to 25 people</span><span><i>First workflows with your team</i></span></div>
+      <div class="plan"><b>Business</b><div class="pr">S$3,915<small>US$2,900</small></div><span>Up to 100 people</span><span><i>Department by department</i></span></div>
+      <div class="plan"><b>Enterprise</b><div class="pr">S$13,365<small>US$9,900</small></div><span>Up to 500 people</span><span><i>Dedicated deployment engineer</i></span></div>
+      <div class="plan"><b>Sovereign</b><div class="pr">S$54,000+<small>US$40,000+</small></div><span>Isolated, by order form</span><span><i>Deployment team at your side</i></span></div>
     </div>
-    <p class="pn">Billed yearly. Every app and agent workflow included, no token bills from us. Hardware bought separately. Free sandbox to start.</p>
+    <p class="pn">Monthly prices, billed yearly. Every app and agent workflow included, no token bills from us. Hardware bought separately. Free sandbox to start.</p>
   </div>
 
   <div class="end">
