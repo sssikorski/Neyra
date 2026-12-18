@@ -95,7 +95,7 @@
 .aps-app:hover .aps-ico-m{transform:translateY(-3px) scale(1.04)}
 .aps-app:active .aps-ico-m{transform:scale(.92)}
 .aps-lb{max-width:100%;font:500 13px/1.25 var(--f-body);text-align:center;color:#E8ECF7;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;text-shadow:0 1px 2px rgba(0,0,0,.5)}
-.aps-bd{position:absolute;top:-6px;right:calc(50% - 44px);padding:3px 6px;border-radius:999px;background:#fff;color:#05070D;font:700 9.5px/1 var(--f-mono);letter-spacing:.04em;text-transform:uppercase;white-space:nowrap;box-shadow:0 2px 8px rgba(0,0,0,.4)}
+.aps-bd{position:absolute;top:-6px;right:calc(50% - 44px);padding:3px 6px;border-radius:999px;background:#fff;color:#05070D;font:700 9.5px/1 var(--f-mono);letter-spacing:.04em;text-transform:uppercase;box-shadow:0 2px 8px rgba(0,0,0,.4)}
 .aps-lnote{margin-top:12px;font-size:14px;color:var(--dim);max-width:80ch}
 .aps-foot{margin-top:40px;color:var(--dim);font-size:14px;max-width:70ch}
 
@@ -207,107 +207,6 @@ body.aps-lock{overflow:hidden}
 @keyframes apsIn{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
 @media (prefers-reduced-motion:reduce){.aps-plan .aps-pr{animation:none}}
 @media (max-width:420px){.aps-plan{padding:16px}.aps-pst{gap:6px}.aps-pst li{padding:10px}.aps-pst b{font-size:15px}}
-
-/* Home page sections below the apps (home_sections.py): use cases, the configuration visual, cost and control, start. */
-.ah-sec{margin-top:clamp(76px,9vw,128px)}
-.ah-k{display:block;color:var(--blue-hi)}
-.ah-h2{font:600 clamp(30px,3.7vw,50px)/1.05 var(--f-display);letter-spacing:-.02em;margin-top:14px;max-width:22ch}
-.ah-lede{margin-top:14px;max-width:62ch;color:var(--muted);font-size:16.5px;line-height:1.55}
-.ah-fine{margin-top:14px;font-size:12.5px;line-height:1.5;color:var(--dim)}
-.ah-apps svg{width:16px;height:16px}
-.ah-apps .f{fill:url(#aps-gf)}
-
-/* use cases */
-.ah-ucs{list-style:none;padding:0;margin:34px 0 0;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px}
-.ah-uc{display:flex;flex-direction:column;gap:14px;padding:18px;border:1px solid var(--line);border-radius:20px;background:linear-gradient(180deg,#0D1222,#090C16);transition:border-color .25s,transform .25s}
-.ah-uc:hover{border-color:rgba(123,151,255,.45);transform:translateY(-2px)}
-.ah-dep{font:600 11px/1 var(--f-mono);letter-spacing:.12em;text-transform:uppercase;color:var(--blue-hi)}
-.ah-q{margin:0;padding:11px 13px;border-radius:14px 14px 14px 4px;background:rgba(44,85,240,.16);border:1px solid rgba(123,151,255,.28);font-size:14.5px;line-height:1.45;color:var(--fg)}
-.ah-out{margin:0;font-size:14px;line-height:1.5;color:var(--muted)}
-.ah-apps{display:flex;gap:6px;margin-top:auto;padding-top:4px}
-.ah-apps i{display:grid;place-items:center;width:30px;height:30px;border-radius:9px;border:1px solid var(--line-strong);background:#0A0E19;color:#DCE4FF}
-@media (max-width:1180px){
-  .ah-ucs{grid-template-columns:none;grid-auto-flow:column;grid-auto-columns:min(78%,300px);overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:8px;scrollbar-width:thin}
-  .ah-uc{scroll-snap-align:start}
-}
-
-/* one workflow, explained */
-.fit{margin-top:34px;padding:16px;border:1px solid var(--line-strong);border-radius:26px;background:radial-gradient(120% 70% at 50% 0%,rgba(44,85,240,.16),transparent 62%),linear-gradient(180deg,#0B1020,#070A14)}
-.fit-tabs{display:flex;flex-wrap:wrap;gap:4px;padding:4px;border-radius:999px;border:1px solid var(--line-strong);width:max-content;max-width:100%;background:rgba(5,7,13,.6)}
-.fit-t{height:34px;padding:0 16px;border:0;border-radius:999px;background:transparent;color:var(--muted);font:500 14px/1 var(--f-body);cursor:pointer;transition:color .2s,background .2s}
-.fit-t:hover{color:var(--fg)}
-.fit-t[aria-selected="true"]{background:#fff;color:#05070D}
-.fit-t:focus-visible{outline:2px solid var(--blue-hi);outline-offset:2px}
-.fit-stage{margin-top:18px}
-.fit-ex[hidden]{display:none}
-.fit svg{width:18px;height:18px}
-.fit .f{fill:url(#aps-gf)}
-.fx{opacity:0;transform:translateY(10px);transition:opacity .5s ease var(--d,0s),transform .7s cubic-bezier(.2,.8,.2,1) var(--d,0s)}
-.play .fx{opacity:1;transform:none}
-.wf-title{margin:0 0 16px;font:600 19px/1.3 var(--f-display)}
-.wf-steps{position:relative;list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
-.wf-line{position:absolute;left:20px;right:20px;top:20px;height:2px;border-radius:2px;background:linear-gradient(90deg,#7B97FF,#2C55F0 70%,#F5B544);transform:scaleX(0);transform-origin:left;transition:transform 1.8s cubic-bezier(.4,0,.2,1) .2s}
-.play .wf-line{transform:scaleX(1)}
-.wf-steps li{position:relative;display:grid;gap:6px;align-content:start}
-.wf-i{display:grid;place-items:center;width:42px;height:42px;border-radius:13px;border:1px solid var(--line-strong);background:#0B1020;color:#DCE4FF;z-index:1}
-.wf-gate .wf-i{border-color:rgba(245,181,68,.55);color:#FFD58A;background:#17130A}
-.wf-n{font:500 10.5px/1 var(--f-mono);letter-spacing:.1em;color:var(--dim);margin-top:6px}
-.wf-steps b{font:600 16px/1.25 var(--f-display)}
-.wf-gate b{color:#FFD58A}
-.wf-steps li>span:last-child{font-size:14px;line-height:1.5;color:var(--muted)}
-.wf-out{margin-top:20px;padding:14px 16px;border-radius:16px;border:1px solid rgba(43,213,118,.35);background:rgba(43,213,118,.06);display:grid;gap:6px}
-.wf-out .aps-k{color:#7BE8A8}
-.wf-out p{margin:0;font-size:15px;line-height:1.5;color:var(--fg)}
-.wf-ctl{margin:12px 0 0;font-size:14px;color:var(--muted);display:flex;gap:9px;align-items:center}
-.wf-ctl::before{content:"";flex:none;width:8px;height:8px;border-radius:50%;background:#F5B544}
-@media (max-width:820px){
-  .wf-steps{grid-template-columns:minmax(0,1fr);gap:14px}
-  .wf-line{left:20px;right:auto;top:20px;bottom:20px;width:2px;height:auto;background:linear-gradient(180deg,#7B97FF,#2C55F0 70%,#F5B544);transform:scaleY(0);transform-origin:top}
-  .play .wf-line{transform:scaleY(1)}
-  .wf-steps li{grid-template-columns:42px minmax(0,1fr);column-gap:14px}
-  .wf-i{grid-row:span 3}
-  .wf-n{margin-top:0}
-}
-@media (prefers-reduced-motion:reduce){.fit *,.fit .fx{transition:none!important;animation:none!important}}
-
-/* steps, cost and control, start */
-.ah-steps{list-style:none;padding:0;margin:40px 0 0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:22px}
-.ah-steps.ah-s3{grid-template-columns:repeat(3,minmax(0,1fr));margin-top:34px}
-.ah-steps li{display:grid;gap:6px;align-content:start;padding-top:14px;border-top:1px solid var(--line-strong)}
-.ah-steps b{font:600 18px/1.2 var(--f-display)}
-.ah-steps li>span:last-child{font-size:14.5px;line-height:1.5;color:var(--muted)}
-.ah-cc{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:34px}
-.ah-pan{padding:22px;border:1px solid var(--line);border-radius:22px;background:linear-gradient(180deg,#0D1222,#090C16)}
-.ah-pan ul{list-style:none;margin:14px 0 0;padding:0;display:grid}
-.ah-pan li{display:grid;grid-template-columns:150px minmax(0,1fr);gap:14px;padding:12px 0;border-top:1px solid var(--line)}
-.ah-pan li b{font:600 15px/1.35 var(--f-display)}
-.ah-pan li span{font-size:14.5px;line-height:1.5;color:var(--muted)}
-.ah-more{display:flex;flex-wrap:wrap;gap:8px 22px;margin:14px 0 0;font-size:14.5px}
-.ah-more a,.ah-link{color:var(--blue-hi);text-decoration:none}
-.ah-more a:hover,.ah-link:hover{color:#fff}
-.ah-cta{display:flex;flex-wrap:wrap;align-items:center;gap:12px 14px;margin-top:30px}
-.ah-link{margin-inline-start:8px;font-size:15px}
-@media (max-width:900px){.ah-cc{grid-template-columns:minmax(0,1fr)}.ah-steps,.ah-steps.ah-s3{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media (max-width:560px){.ah-steps,.ah-steps.ah-s3{grid-template-columns:minmax(0,1fr)}.ah-pan li{grid-template-columns:minmax(0,1fr);gap:2px}}
-@media (max-width:560px){.fit{padding:12px}.fit-tabs{flex-wrap:nowrap;overflow-x:auto;width:100%;scrollbar-width:none}.fit-t{flex:none;padding:0 13px;font-size:13.5px}}
-
-/* control columns, short steps, FAQ */
-.ah-cols{list-style:none;padding:0;margin:34px 0 0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
-.ah-col{display:grid;gap:8px;align-content:start;padding:22px;border:1px solid var(--line);border-radius:20px;background:linear-gradient(180deg,#0D1222,#090C16)}
-.ah-col b{font:600 18px/1.25 var(--f-display)}
-.ah-col>span:last-child{font-size:14.5px;line-height:1.55;color:var(--muted)}
-.ah-cols+.ah-more{margin-top:18px}
-.ah-short b{font-size:16.5px;line-height:1.35}
-.ah-start{padding:clamp(24px,4vw,44px);border:1px solid var(--line-strong);border-radius:28px;background:radial-gradient(90% 80% at 0% 0%,rgba(44,85,240,.16),transparent 60%),#080B15}
-.ah-faq{margin-top:24px;border-top:1px solid var(--line)}
-.ah-q1{border-bottom:1px solid var(--line)}
-.ah-q1 summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;gap:16px;padding:18px 2px;font:600 17px/1.35 var(--f-display)}
-.ah-q1 summary::-webkit-details-marker{display:none}
-.ah-q1 summary::after{content:"+";flex:none;color:var(--blue-hi);font-weight:400;font-size:22px;line-height:1;transition:transform .2s}
-.ah-q1[open] summary::after{transform:rotate(45deg)}
-.ah-q1 p{margin:0 0 18px;max-width:72ch;font-size:15px;line-height:1.6;color:var(--muted)}
-.ah-q1 a{color:var(--blue-hi)}
-@media (max-width:900px){.ah-cols{grid-template-columns:minmax(0,1fr)}}
 
 </style>
 <style id="cur-css">
@@ -430,7 +329,7 @@ body.aps-lock{overflow:hidden}
       </div>
     </div>
     <ul class="aps-ben"><li><span class="aps-ico aps-ico-s"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect class="f" x="6" y="6" width="12" height="12" rx="2"/><rect class="f" x="9.5" y="9.5" width="5" height="5" rx="1"/><path d="M9 3v3M15 3v3M9 18v3M15 18v3M3 9h3M3 15h3M18 9h3M18 15h3"/></svg></span><div><b>Private AI on your hardware</b><span>Models run on hardware your company owns.</span></div></li><li><span class="aps-ico aps-ico-s"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect class="f" x="4" y="4" width="7" height="7" rx="1.6"/><rect class="f" x="13" y="4" width="7" height="7" rx="1.6"/><rect class="f" x="4" y="13" width="7" height="7" rx="1.6"/><rect class="f" x="13" y="13" width="7" height="7" rx="1.6"/></svg></span><div><b>The whole workspace in one</b><span>Mail, files, docs, sign and meet, with assistants inside.</span></div></li><li><span class="aps-ico aps-ico-s"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path class="f" d="M12 3l7 4v5c0 4.4-3 7.6-7 9-4-1.4-7-4.6-7-9V7z"/><path d="M9 12l2 2 4-4"/></svg></span><div><b>A person approves</b><span>Sending, sharing and payments wait for a person.</span></div></li></ul>
-    <div class="aps-plan" id="plans">
+    <div class="aps-plan">
       <div class="aps-seg" role="group" aria-label="方案"><button type="button" class="aps-seg-b" data-plan="Team" aria-pressed="false">团队</button><button type="button" class="aps-seg-b" data-plan="Business" aria-pressed="true">企业</button><button type="button" class="aps-seg-b" data-plan="Enterprise" aria-pressed="false">企业版</button><button type="button" class="aps-seg-b" data-plan="Sovereign" aria-pressed="false">Sovereign</button></div>
       <div class="aps-pr" data-plan="Team" hidden><span class="aps-pfor">小型事务所和家族办公室</span><div class="aps-pp"><b><span class="px" data-sgd="S$1,337" data-usd="US$990">S$1,337</span></b><i>/ 月</i></div><span class="aps-pbill">按年计费</span><ul class="aps-pst"><li><b>最多 25</b><span>人</span></li><li><b>全部应用</b><span>和智能体</span></li><li><b>Per</b><span>company</span></li></ul><div class="aps-pdw"><svg viewBox="0 0 24 24" fill="none" stroke="#7B97FF" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l1.9 5.1L19 10l-5.1 1.9L12 17l-1.9-5.1L5 10l5.1-1.9z"/><path d="M19 15l.8 2.2L22 18l-2.2.8L19 21l-.8-2.2L16 18l2.2-.8z"/></svg><div><b>Configured</b><span>Configured around your first workflow, then measured.</span></div></div></div><div class="aps-pr" data-plan="Business"><span class="aps-pfor">律师事务所、诊所、成长型公司</span><div class="aps-pp"><b><span class="px" data-sgd="S$3,915" data-usd="US$2,900">S$3,915</span></b><i>/ 月</i></div><span class="aps-pbill">按年计费</span><ul class="aps-pst"><li><b>最多 100</b><span>人</span></li><li><b>全部应用</b><span>和智能体</span></li><li><b>Per</b><span>company</span></li></ul><div class="aps-pdw"><svg viewBox="0 0 24 24" fill="none" stroke="#7B97FF" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l1.9 5.1L19 10l-5.1 1.9L12 17l-1.9-5.1L5 10l5.1-1.9z"/><path d="M19 15l.8 2.2L22 18l-2.2.8L19 21l-.8-2.2L16 18l2.2-.8z"/></svg><div><b>Configured</b><span>Extended workflow by workflow, team by team.</span></div></div></div><div class="aps-pr" data-plan="Enterprise" hidden><span class="aps-pfor">大型企业和受监管的中型企业</span><div class="aps-pp"><b><span class="px" data-sgd="S$13,365" data-usd="US$9,900">S$13,365</span></b><i>/ 月</i></div><span class="aps-pbill">按年计费</span><ul class="aps-pst"><li><b>最多 500</b><span>人</span></li><li><b>全部应用</b><span>和智能体</span></li><li><b>自有</b><span>节点和模型</span></li></ul><div class="aps-pdw"><svg viewBox="0 0 24 24" fill="none" stroke="#7B97FF" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l1.9 5.1L19 10l-5.1 1.9L12 17l-1.9-5.1L5 10l5.1-1.9z"/><path d="M19 15l.8 2.2L22 18l-2.2.8L19 21l-.8-2.2L16 18l2.2-.8z"/></svg><div><b>Configured</b><span>Your own nodes and models, configured with your IT.</span></div></div></div><div class="aps-pr" data-plan="Sovereign" hidden><span class="aps-pfor">银行、政府、大型集团</span><div class="aps-pp"><b><span class="px" data-sgd="S$54,000" data-usd="US$40,000">S$54,000</span></b><i>/ 月起</i></div><span class="aps-pbill">按订单表</span><ul class="aps-pst"><li><b>隔离式</b><span>部署</span></li><li><b>全部应用</b><span>和智能体</span></li><li><b>自有</b><span>条款和 DPA</span></li></ul><div class="aps-pdw"><svg viewBox="0 0 24 24" fill="none" stroke="#7B97FF" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l1.9 5.1L19 10l-5.1 1.9L12 17l-1.9-5.1L5 10l5.1-1.9z"/><path d="M19 15l.8 2.2L22 18l-2.2.8L19 21l-.8-2.2L16 18l2.2-.8z"/></svg><div><b>Configured</b><span>An isolated deployment, agreed in an order form.</span></div></div></div>
       <div class="aps-buyr">
@@ -449,8 +348,8 @@ body.aps-lock{overflow:hidden}
         <p class="aps-role">Workspace and AI agents</p>
       </div>
     </div>
-    <div class="aps-home"><ul class="aps-grid"><li><button type="button" class="aps-app" data-app="agents" aria-label="智能体" aria-haspopup="dialog"><span class="aps-ico aps-ico-m"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle class="f" cx="12" cy="8" r="3.2"/><path d="M5.5 20c.8-3.6 3.4-5.5 6.5-5.5s5.7 1.9 6.5 5.5"/><path d="M18 4.5l1.5 1.5L22 3.5"/></svg></span><span class="aps-lb">智能体</span></button></li><li><button type="button" class="aps-app" data-app="terminal" aria-label="Terminal" aria-haspopup="dialog"><span class="aps-ico aps-ico-m"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect class="f" x="3" y="4.5" width="18" height="15" rx="2.5"/><path d="M7 10l3 2.5L7 15M12.5 15H17"/></svg></span><span class="aps-lb">Terminal</span></button></li><li><button type="button" class="aps-app" data-app="drive" aria-label="Drive" aria-haspopup="dialog"><span class="aps-ico aps-ico-m"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path class="f" d="M3.5 7.5a2 2 0 0 1 2-2h4l2 2h7a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2h-13a2 2 0 0 1-2-2z"/><rect class="f" x="9.5" y="12" width="5" height="4" rx="1"/><path d="M10.5 12v-1a1.5 1.5 0 0 1 3 0v1"/></svg></span><span class="aps-lb">Drive</span></button></li><li><button type="button" class="aps-app" data-app="docs" aria-label="Docs" aria-haspopup="dialog"><span class="aps-ico aps-ico-m"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path class="f" d="M7 3h7l4 4v14H7z"/><path d="M14 3v4h4M10 12h5M10 15h5M10 18h3"/></svg></span><span class="aps-lb">Docs</span></button></li><li><button type="button" class="aps-app" data-app="notes" aria-label="笔记" aria-haspopup="dialog"><span class="aps-ico aps-ico-m"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect class="f" x="5" y="3.5" width="14" height="17" rx="2.5"/><path d="M9 3.5v17M12.5 8.5h3.5M12.5 12h3.5"/></svg></span><span class="aps-lb">笔记</span></button></li><li><button type="button" class="aps-app" data-app="sign" aria-label="Sign" aria-haspopup="dialog"><span class="aps-ico aps-ico-m"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 17c2.5 0 3.5-6 5.5-6S11 16 13 16s2.2-3 3.5-3 1.5 2 3.5 2"/><path d="M4 21h16"/></svg></span><span class="aps-lb">Sign</span></button></li><li><button type="button" class="aps-app" data-app="meet" aria-label="Meet" aria-haspopup="dialog"><span class="aps-ico aps-ico-m"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect class="f" x="3" y="6" width="13" height="12" rx="2.5"/><path d="M16 10.5l5-3v9l-5-3"/></svg></span><span class="aps-lb">Meet</span></button></li><li><button type="button" class="aps-app" data-app="mail" aria-label="Mail" aria-haspopup="dialog"><span class="aps-ico aps-ico-m"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect class="f" x="3.5" y="5.5" width="17" height="13" rx="2.5"/><path d="M4 7.5l8 6 8-6"/></svg></span><span class="aps-lb">Mail</span></button></li><li><button type="button" class="aps-app" data-app="vault" aria-label="Vault" aria-haspopup="dialog"><span class="aps-ico aps-ico-m"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle class="f" cx="8" cy="15" r="4"/><path d="M11 12l8-8M16 7l2.5 2.5M14 9l2 2"/></svg></span><span class="aps-lb">Vault</span></button></li><li><button type="button" class="aps-app" data-app="radar" aria-label="Radar" aria-haspopup="dialog"><span class="aps-ico aps-ico-m"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle class="f" cx="12" cy="12" r="9"/><circle class="f" cx="12" cy="12" r="5"/><path d="M12 12l6-5"/></svg></span><span class="aps-lb">Radar</span></button></li><li><button type="button" class="aps-app" data-app="city" aria-label="City" aria-haspopup="dialog"><span class="aps-ico aps-ico-m"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path class="f" d="M12 3l7.8 4.5v9L12 21l-7.8-4.5v-9z"/><path d="M12 12l7.8-4.5M12 12v9M12 12L4.2 7.5"/></svg></span><span class="aps-lb">City</span></button></li><li><button type="button" class="aps-app" data-app="code" aria-label="Code, In development" aria-haspopup="dialog"><span class="aps-ico aps-ico-m"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8.5 7L3.5 12l5 5M15.5 7l5 5-5 5M13.5 5l-3 14"/></svg></span><span class="aps-bd">Dev</span><span class="aps-lb">Code</span></button></li><li><button type="button" class="aps-app" data-app="transfer" aria-label="Transfer" aria-haspopup="dialog"><span class="aps-ico aps-ico-m"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h13M13 7l5 5-5 5"/><path d="M4 6.5v11"/></svg></span><span class="aps-lb">Transfer</span></button></li><li><button type="button" class="aps-app" data-app="crm" aria-label="CRM" aria-haspopup="dialog"><span class="aps-ico aps-ico-m"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle class="f" cx="9" cy="8" r="3"/><path d="M3.5 19c.8-3 3-4.5 5.5-4.5s4.7 1.5 5.5 4.5"/><path d="M14.5 12.5l2.5-2.5 2 2 3-3"/></svg></span><span class="aps-lb">CRM</span></button></li><li><button type="button" class="aps-app" data-app="compute" aria-label="Private compute, Enterprise" aria-haspopup="dialog"><span class="aps-ico aps-ico-m"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect class="f" x="6" y="6" width="12" height="12" rx="2"/><rect class="f" x="9.5" y="9.5" width="5" height="5" rx="1"/><path d="M9 3v3M15 3v3M9 18v3M15 18v3M3 9h3M3 15h3M18 9h3M18 15h3"/></svg></span><span class="aps-bd">企业版</span><span class="aps-lb">私有算力</span></button></li><li><button type="button" class="aps-app" data-app="deploy" aria-label="Managed deployment, Enterprise" aria-haspopup="dialog"><span class="aps-ico aps-ico-m"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path class="f" d="M12 3l7 4v5c0 4.4-3 7.6-7 9-4-1.4-7-4.6-7-9V7z"/><path d="M9 12l2 2 4-4"/></svg></span><span class="aps-bd">企业版</span><span class="aps-lb">托管部署</span></button></li></ul></div>
-    <p class="aps-lnote">Every app here is included in every Wise Office plan. Apps marked Enterprise come with the Enterprise and Sovereign plans. Code is in development.</p>
+    <div class="aps-home"><ul class="aps-grid"><li><button type="button" class="aps-app" data-app="agents" aria-label="智能体" aria-haspopup="dialog"><span class="aps-ico aps-ico-m"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle class="f" cx="12" cy="8" r="3.2"/><path d="M5.5 20c.8-3.6 3.4-5.5 6.5-5.5s5.7 1.9 6.5 5.5"/><path d="M18 4.5l1.5 1.5L22 3.5"/></svg></span><span class="aps-lb">智能体</span></button></li><li><button type="button" class="aps-app" data-app="terminal" aria-label="Terminal" aria-haspopup="dialog"><span class="aps-ico aps-ico-m"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect class="f" x="3" y="4.5" width="18" height="15" rx="2.5"/><path d="M7 10l3 2.5L7 15M12.5 15H17"/></svg></span><span class="aps-lb">Terminal</span></button></li><li><button type="button" class="aps-app" data-app="drive" aria-label="Drive" aria-haspopup="dialog"><span class="aps-ico aps-ico-m"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path class="f" d="M3.5 7.5a2 2 0 0 1 2-2h4l2 2h7a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2h-13a2 2 0 0 1-2-2z"/><rect class="f" x="9.5" y="12" width="5" height="4" rx="1"/><path d="M10.5 12v-1a1.5 1.5 0 0 1 3 0v1"/></svg></span><span class="aps-lb">Drive</span></button></li><li><button type="button" class="aps-app" data-app="docs" aria-label="Docs" aria-haspopup="dialog"><span class="aps-ico aps-ico-m"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path class="f" d="M7 3h7l4 4v14H7z"/><path d="M14 3v4h4M10 12h5M10 15h5M10 18h3"/></svg></span><span class="aps-lb">Docs</span></button></li><li><button type="button" class="aps-app" data-app="notes" aria-label="笔记" aria-haspopup="dialog"><span class="aps-ico aps-ico-m"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect class="f" x="5" y="3.5" width="14" height="17" rx="2.5"/><path d="M9 3.5v17M12.5 8.5h3.5M12.5 12h3.5"/></svg></span><span class="aps-lb">笔记</span></button></li><li><button type="button" class="aps-app" data-app="sign" aria-label="Sign" aria-haspopup="dialog"><span class="aps-ico aps-ico-m"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 17c2.5 0 3.5-6 5.5-6S11 16 13 16s2.2-3 3.5-3 1.5 2 3.5 2"/><path d="M4 21h16"/></svg></span><span class="aps-lb">Sign</span></button></li><li><button type="button" class="aps-app" data-app="meet" aria-label="Meet" aria-haspopup="dialog"><span class="aps-ico aps-ico-m"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect class="f" x="3" y="6" width="13" height="12" rx="2.5"/><path d="M16 10.5l5-3v9l-5-3"/></svg></span><span class="aps-lb">Meet</span></button></li><li><button type="button" class="aps-app" data-app="mail" aria-label="Mail" aria-haspopup="dialog"><span class="aps-ico aps-ico-m"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect class="f" x="3.5" y="5.5" width="17" height="13" rx="2.5"/><path d="M4 7.5l8 6 8-6"/></svg></span><span class="aps-lb">Mail</span></button></li><li><button type="button" class="aps-app" data-app="vault" aria-label="Vault" aria-haspopup="dialog"><span class="aps-ico aps-ico-m"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle class="f" cx="8" cy="15" r="4"/><path d="M11 12l8-8M16 7l2.5 2.5M14 9l2 2"/></svg></span><span class="aps-lb">Vault</span></button></li><li><button type="button" class="aps-app" data-app="radar" aria-label="Radar" aria-haspopup="dialog"><span class="aps-ico aps-ico-m"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle class="f" cx="12" cy="12" r="9"/><circle class="f" cx="12" cy="12" r="5"/><path d="M12 12l6-5"/></svg></span><span class="aps-lb">Radar</span></button></li><li><button type="button" class="aps-app" data-app="city" aria-label="City" aria-haspopup="dialog"><span class="aps-ico aps-ico-m"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path class="f" d="M12 3l7.8 4.5v9L12 21l-7.8-4.5v-9z"/><path d="M12 12l7.8-4.5M12 12v9M12 12L4.2 7.5"/></svg></span><span class="aps-lb">City</span></button></li><li><button type="button" class="aps-app" data-app="code" aria-label="Code" aria-haspopup="dialog"><span class="aps-ico aps-ico-m"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8.5 7L3.5 12l5 5M15.5 7l5 5-5 5M13.5 5l-3 14"/></svg></span><span class="aps-lb">Code</span></button></li><li><button type="button" class="aps-app" data-app="transfer" aria-label="Transfer" aria-haspopup="dialog"><span class="aps-ico aps-ico-m"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h13M13 7l5 5-5 5"/><path d="M4 6.5v11"/></svg></span><span class="aps-lb">Transfer</span></button></li><li><button type="button" class="aps-app" data-app="crm" aria-label="CRM" aria-haspopup="dialog"><span class="aps-ico aps-ico-m"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle class="f" cx="9" cy="8" r="3"/><path d="M3.5 19c.8-3 3-4.5 5.5-4.5s4.7 1.5 5.5 4.5"/><path d="M14.5 12.5l2.5-2.5 2 2 3-3"/></svg></span><span class="aps-lb">CRM</span></button></li><li><button type="button" class="aps-app" data-app="compute" aria-label="Private compute, Enterprise" aria-haspopup="dialog"><span class="aps-ico aps-ico-m"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect class="f" x="6" y="6" width="12" height="12" rx="2"/><rect class="f" x="9.5" y="9.5" width="5" height="5" rx="1"/><path d="M9 3v3M15 3v3M9 18v3M15 18v3M3 9h3M3 15h3M18 9h3M18 15h3"/></svg></span><span class="aps-bd">企业版</span><span class="aps-lb">私有算力</span></button></li><li><button type="button" class="aps-app" data-app="deploy" aria-label="Managed deployment, Enterprise" aria-haspopup="dialog"><span class="aps-ico aps-ico-m"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path class="f" d="M12 3l7 4v5c0 4.4-3 7.6-7 9-4-1.4-7-4.6-7-9V7z"/><path d="M9 12l2 2 4-4"/></svg></span><span class="aps-bd">企业版</span><span class="aps-lb">托管部署</span></button></li></ul></div>
+    <p class="aps-lnote">Apps marked Enterprise come with the Enterprise and Sovereign plans.</p>
   </section><section class="aps-lay" data-layer="l3" id="l3" aria-labelledby="apsl-l3">
     <div class="aps-lh">
       <span class="aps-lgo" style="background-image:var(--wlogo)" aria-hidden="true"></span>
@@ -463,44 +362,7 @@ body.aps-lock{overflow:hidden}
     <p class="aps-lnote">In development, early access by waitlist. Planned: included with every Wise Office plan; OnWise Pro, <span class="px" data-nocur>US$9.99</span> a month billed by Apple, adds Market and the network.</p>
   </section>
   </div>
-  <section class="ah-sec" aria-labelledby="ah-uses"><span class="aps-k ah-k">Wise Office in practice</span><h2 class="ah-h2" id="ah-uses">Start with the work your team repeats.</h2><p class="ah-lede">Wise Office turns recurring tasks into controlled workflows. It uses the information and rules your company approves, prepares the work for review, and leaves consequential decisions with your people.</p><ul class="ah-ucs"><li class="ah-uc"><span class="ah-dep">财务</span><p class="ah-q">Reconcile this month’s accounts and explain the unmatched items.</p><p class="ah-out">A reconciliation pack with exceptions, variance notes and source records.</p><span class="ah-apps" aria-hidden="true"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path class="f" d="M3.5 7.5a2 2 0 0 1 2-2h4l2 2h7a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2h-13a2 2 0 0 1-2-2z"/><rect class="f" x="9.5" y="12" width="5" height="4" rx="1"/><path d="M10.5 12v-1a1.5 1.5 0 0 1 3 0v1"/></svg></i><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path class="f" d="M7 3h7l4 4v14H7z"/><path d="M14 3v4h4M10 12h5M10 15h5M10 18h3"/></svg></i><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle class="f" cx="12" cy="8" r="3.2"/><path d="M5.5 20c.8-3.6 3.4-5.5 6.5-5.5s5.7 1.9 6.5 5.5"/><path d="M18 4.5l1.5 1.5L22 3.5"/></svg></i></span></li><li class="ah-uc"><span class="ah-dep">法律</span><p class="ah-q">Review this supplier agreement against our contract playbook.</p><p class="ah-out">Clause-level findings, proposed changes and references to the relevant wording.</p><span class="ah-apps" aria-hidden="true"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path class="f" d="M7 3h7l4 4v14H7z"/><path d="M14 3v4h4M10 12h5M10 15h5M10 18h3"/></svg></i><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle class="f" cx="12" cy="8" r="3.2"/><path d="M5.5 20c.8-3.6 3.4-5.5 6.5-5.5s5.7 1.9 6.5 5.5"/><path d="M18 4.5l1.5 1.5L22 3.5"/></svg></i><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 17c2.5 0 3.5-6 5.5-6S11 16 13 16s2.2-3 3.5-3 1.5 2 3.5 2"/><path d="M4 21h16"/></svg></i></span></li><li class="ah-uc"><span class="ah-dep">Executive</span><p class="ah-q">Turn this quarter’s reports into a board briefing.</p><p class="ah-out">A concise brief covering material changes, open decisions and action owners.</p><span class="ah-apps" aria-hidden="true"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path class="f" d="M3.5 7.5a2 2 0 0 1 2-2h4l2 2h7a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2h-13a2 2 0 0 1-2-2z"/><rect class="f" x="9.5" y="12" width="5" height="4" rx="1"/><path d="M10.5 12v-1a1.5 1.5 0 0 1 3 0v1"/></svg></i><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path class="f" d="M7 3h7l4 4v14H7z"/><path d="M14 3v4h4M10 12h5M10 15h5M10 18h3"/></svg></i><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle class="f" cx="12" cy="8" r="3.2"/><path d="M5.5 20c.8-3.6 3.4-5.5 6.5-5.5s5.7 1.9 6.5 5.5"/><path d="M18 4.5l1.5 1.5L22 3.5"/></svg></i></span></li><li class="ah-uc"><span class="ah-dep">营收</span><p class="ah-q">Prepare me for tomorrow’s meeting with this client.</p><p class="ah-out">A client brief with relevant history, open items and proposed next steps.</p><span class="ah-apps" aria-hidden="true"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle class="f" cx="9" cy="8" r="3"/><path d="M3.5 19c.8-3 3-4.5 5.5-4.5s4.7 1.5 5.5 4.5"/><path d="M14.5 12.5l2.5-2.5 2 2 3-3"/></svg></i><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path class="f" d="M3.5 7.5a2 2 0 0 1 2-2h4l2 2h7a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2h-13a2 2 0 0 1-2-2z"/><rect class="f" x="9.5" y="12" width="5" height="4" rx="1"/><path d="M10.5 12v-1a1.5 1.5 0 0 1 3 0v1"/></svg></i><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle class="f" cx="12" cy="8" r="3.2"/><path d="M5.5 20c.8-3.6 3.4-5.5 6.5-5.5s5.7 1.9 6.5 5.5"/><path d="M18 4.5l1.5 1.5L22 3.5"/></svg></i></span></li><li class="ah-uc"><span class="ah-dep">运营</span><p class="ah-q">Route this request through our approval procedure.</p><p class="ah-out">A prepared request with assigned reviewers, required checks and a decision record.</p><span class="ah-apps" aria-hidden="true"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle class="f" cx="12" cy="8" r="3.2"/><path d="M5.5 20c.8-3.6 3.4-5.5 6.5-5.5s5.7 1.9 6.5 5.5"/><path d="M18 4.5l1.5 1.5L22 3.5"/></svg></i><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 17c2.5 0 3.5-6 5.5-6S11 16 13 16s2.2-3 3.5-3 1.5 2 3.5 2"/><path d="M4 21h16"/></svg></i><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle class="f" cx="12" cy="12" r="9"/><circle class="f" cx="12" cy="12" r="5"/><path d="M12 12l6-5"/></svg></i></span></li></ul><p class="ah-fine">Your team defines the workflow and approval rules. Illustrative requests only; each workflow is scoped and configured with your team.</p></section><section class="ah-sec" id="workflow" aria-labelledby="ah-fit">
-    <span class="aps-k ah-k">From request to review</span><h2 class="ah-h2" id="ah-fit">See how one workflow works.</h2><p class="ah-lede">A request starts the process. Wise Office gathers the approved information, applies your team’s rules and prepares an output for the right person to review.</p>
-    <div class="fit" data-fit>
-      <div class="fit-tabs" role="tablist" aria-label="Example workflows"><button type="button" role="tab" class="fit-t" id="fit-t0" aria-controls="fit-p0" aria-selected="true">Contract review</button><button type="button" role="tab" class="fit-t" id="fit-t1" aria-controls="fit-p1" aria-selected="false" tabindex="-1">Account reconciliation</button><button type="button" role="tab" class="fit-t" id="fit-t2" aria-controls="fit-p2" aria-selected="false" tabindex="-1">Board briefing</button></div>
-      <div class="fit-stage"><div class="fit-ex wfp" id="fit-p0" role="tabpanel" aria-labelledby="fit-t0">
-      <p class="wf-title">Contract review against your playbook</p>
-      <ol class="wf-steps"><span class="wf-line" aria-hidden="true"></span><li class="fx wf-s" style="--d:0.20s"><span class="wf-i"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path class="f" d="M3.5 7.5a2 2 0 0 1 2-2h4l2 2h7a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2h-13a2 2 0 0 1-2-2z"/><rect class="f" x="9.5" y="12" width="5" height="4" rx="1"/><path d="M10.5 12v-1a1.5 1.5 0 0 1 3 0v1"/></svg></span><span class="wf-n">1</span><b>Collect</b><span>Bring together the contract and the reference documents the reviewer is allowed to use.</span></li><li class="fx wf-s" style="--d:0.65s"><span class="wf-i"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle class="f" cx="12" cy="8" r="3.2"/><path d="M5.5 20c.8-3.6 3.4-5.5 6.5-5.5s5.7 1.9 6.5 5.5"/><path d="M18 4.5l1.5 1.5L22 3.5"/></svg></span><span class="wf-n">2</span><b>Compare</b><span>Check key clauses against your firm’s positions and flag departures or missing terms.</span></li><li class="fx wf-s" style="--d:1.10s"><span class="wf-i"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path class="f" d="M7 3h7l4 4v14H7z"/><path d="M14 3v4h4M10 12h5M10 15h5M10 18h3"/></svg></span><span class="wf-n">3</span><b>Prepare</b><span>Create review notes with the relevant contract wording linked to each finding.</span></li><li class="fx wf-s wf-gate" style="--d:1.55s"><span class="wf-i"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle class="f" cx="12" cy="8" r="3.5"/><path d="M5 20c1-3.8 3.7-5.5 7-5.5s6 1.7 7 5.5"/></svg></span><span class="wf-n">4</span><b>批准</b><span>The responsible lawyer checks the findings and decides what, if anything, is sent to the counterparty.</span></li></ol>
-      <div class="wf-out fx" style="--d:2.2s"><span class="aps-k">Output</span><p>Review pack: flagged clauses, proposed wording and source references, ready for lawyer review.</p></div>
-      <p class="wf-ctl fx" style="--d:2.6s">Nothing is sent to the counterparty before the responsible person approves it.</p>
-    </div><div class="fit-ex wfp" id="fit-p1" role="tabpanel" aria-labelledby="fit-t1" hidden>
-      <p class="wf-title">Month-end account reconciliation</p>
-      <ol class="wf-steps"><span class="wf-line" aria-hidden="true"></span><li class="fx wf-s" style="--d:0.20s"><span class="wf-i"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path class="f" d="M3.5 7.5a2 2 0 0 1 2-2h4l2 2h7a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2h-13a2 2 0 0 1-2-2z"/><rect class="f" x="9.5" y="12" width="5" height="4" rx="1"/><path d="M10.5 12v-1a1.5 1.5 0 0 1 3 0v1"/></svg></span><span class="wf-n">1</span><b>Collect</b><span>Bring together the bank statements and ledger exports the finance team is allowed to use.</span></li><li class="fx wf-s" style="--d:0.65s"><span class="wf-i"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle class="f" cx="12" cy="8" r="3.2"/><path d="M5.5 20c.8-3.6 3.4-5.5 6.5-5.5s5.7 1.9 6.5 5.5"/><path d="M18 4.5l1.5 1.5L22 3.5"/></svg></span><span class="wf-n">2</span><b>Compare</b><span>Match bank lines against the ledger and list the items that do not match.</span></li><li class="fx wf-s" style="--d:1.10s"><span class="wf-i"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path class="f" d="M7 3h7l4 4v14H7z"/><path d="M14 3v4h4M10 12h5M10 15h5M10 18h3"/></svg></span><span class="wf-n">3</span><b>Prepare</b><span>Draft variance notes for each exception, with the source records linked.</span></li><li class="fx wf-s wf-gate" style="--d:1.55s"><span class="wf-i"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle class="f" cx="12" cy="8" r="3.5"/><path d="M5 20c1-3.8 3.7-5.5 7-5.5s6 1.7 7 5.5"/></svg></span><span class="wf-n">4</span><b>批准</b><span>The finance manager checks the pack and decides what is posted or followed up.</span></li></ol>
-      <div class="wf-out fx" style="--d:2.2s"><span class="aps-k">Output</span><p>Reconciliation pack: exceptions, variance notes and source records, ready for review.</p></div>
-      <p class="wf-ctl fx" style="--d:2.6s">Nothing is posted before the finance manager approves it.</p>
-    </div><div class="fit-ex wfp" id="fit-p2" role="tabpanel" aria-labelledby="fit-t2" hidden>
-      <p class="wf-title">Quarterly board briefing</p>
-      <ol class="wf-steps"><span class="wf-line" aria-hidden="true"></span><li class="fx wf-s" style="--d:0.20s"><span class="wf-i"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path class="f" d="M3.5 7.5a2 2 0 0 1 2-2h4l2 2h7a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2h-13a2 2 0 0 1-2-2z"/><rect class="f" x="9.5" y="12" width="5" height="4" rx="1"/><path d="M10.5 12v-1a1.5 1.5 0 0 1 3 0v1"/></svg></span><span class="wf-n">1</span><b>Collect</b><span>Bring together this quarter’s reports and the last minutes, within each reader’s access.</span></li><li class="fx wf-s" style="--d:0.65s"><span class="wf-i"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle class="f" cx="12" cy="8" r="3.2"/><path d="M5.5 20c.8-3.6 3.4-5.5 6.5-5.5s5.7 1.9 6.5 5.5"/><path d="M18 4.5l1.5 1.5L22 3.5"/></svg></span><span class="wf-n">2</span><b>Compare</b><span>Identify material changes against the previous quarter and the open decisions.</span></li><li class="fx wf-s" style="--d:1.10s"><span class="wf-i"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path class="f" d="M7 3h7l4 4v14H7z"/><path d="M14 3v4h4M10 12h5M10 15h5M10 18h3"/></svg></span><span class="wf-n">3</span><b>Prepare</b><span>Draft a concise brief with action owners, each point linked to its source.</span></li><li class="fx wf-s wf-gate" style="--d:1.55s"><span class="wf-i"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle class="f" cx="12" cy="8" r="3.5"/><path d="M5 20c1-3.8 3.7-5.5 7-5.5s6 1.7 7 5.5"/></svg></span><span class="wf-n">4</span><b>批准</b><span>The responsible executive reviews the brief and decides when it is shared with the board.</span></li></ol>
-      <div class="wf-out fx" style="--d:2.2s"><span class="aps-k">Output</span><p>Board brief: material changes, open decisions and action owners, ready for review.</p></div>
-      <p class="wf-ctl fx" style="--d:2.6s">Nothing is shared with the board before the responsible executive approves it.</p>
-    </div></div>
-    </div>
-    <p class="ah-fine">Illustrative examples. Your workflow is mapped and configured with your team during scoping.</p>
-  </section><section class="ah-sec" id="configured" aria-labelledby="ah-cfg">
-    <span class="aps-k ah-k">Built around your process</span><h2 class="ah-h2" id="ah-cfg">Your workflow. Your rules. Your environment.</h2><p class="ah-lede">We start with how the work is done today. Then we configure the workflow around the information it uses, the people responsible and the decisions that require approval.</p>
-    <ol class="ah-steps ah-s3"><li><span class="aps-n">01</span><b>Map the work</b><span>We identify the recurring task, its inputs, current systems, owners and approval points.</span></li><li><span class="aps-n">02</span><b>Configure the workflow</b><span>We set up the relevant assistants, app capabilities, access rules and human checks around your process.</span></li><li><span class="aps-n">03</span><b>Test against a baseline</b><span>We run the agreed workflow and compare it with the current process using measures set before the pilot.</span></li></ol>
-  </section><section class="ah-sec" aria-labelledby="ah-cc">
-    <span class="aps-k ah-k">Control before scale</span><h2 class="ah-h2" id="ah-cc">Know what runs, what it costs and who approves.</h2><p class="ah-lede">Deployment is scoped around your team’s requirements. The operating model, infrastructure, external model use and implementation costs are made clear before deployment.</p>
-    <ul class="ah-cols"><li class="ah-col"><span class="aps-n">01</span><b>部署</b><span>Every plan runs on a node on hardware your company owns. Dedicated nodes and private models come with the Enterprise and Sovereign plans.</span></li><li class="ah-col"><span class="aps-n">02</span><b>Approvals and access</b><span>Define which information each workflow can use, who reviews its output and which actions require a person’s approval.</span></li><li class="ah-col"><span class="aps-n">03</span><b>Cost model</b><span>The Wise Office subscription is priced per company. Hardware, implementation and optional external AI services are scoped separately.</span></li></ul>
-    <p class="ah-more"><a href="/zh/deployment/">Explore deployment <span aria-hidden="true">→</span></a><a href="/zh/trust/">Review security controls <span aria-hidden="true">→</span></a><a href="#plans">View plans <span aria-hidden="true">→</span></a></p>
-  </section><section class="ah-sec ah-start" aria-labelledby="ah-st">
-    <span class="aps-k ah-k">开始使用</span><h2 class="ah-h2" id="ah-st">Start with one workflow.</h2><p class="ah-lede">Bring us one recurring task your team wants to improve. We will map the inputs, systems, roles and approval points, then agree how to measure the pilot before it begins.</p>
-    <ol class="ah-steps ah-s3 ah-short"><li><span class="aps-n">01</span><b>Tell us what work your team repeats.</b></li><li><span class="aps-n">02</span><b>Agree the scope, data access and success measures.</b></li><li><span class="aps-n">03</span><b>Review the pilot results and decide what to expand.</b></li></ol>
-    <div class="ah-cta"><button type="button" class="btn btn-primary" data-buy="office">Discuss a workflow</button><a class="btn btn-ghost" href="#plans">View plans</a></div>
-    <p class="ah-fine">Pilot scope, duration and fees are confirmed after discovery.</p>
-  </section><section class="ah-sec" aria-labelledby="ah-faq">
-    <span class="aps-k ah-k">Questions</span><h2 class="ah-h2" id="ah-faq">Before you decide.</h2>
-    <div class="ah-faq"><details class="ah-q1"><summary>Where does Wise Office run?</summary><p>On a node installed on hardware your company owns, with encryption keys created and kept on your users’ devices. Enterprise and Sovereign add dedicated nodes and private models; Sovereign is an isolated deployment agreed in an order form. <a href="/zh/deployment/">Deployment options</a>.</p></details><details class="ah-q1"><summary>Can we use our existing documents and systems?</summary><p>Your approved documents, yes. Which sources, access rights and integrations a workflow uses is reviewed during scoping, and each connection is confirmed before it is part of the proposal. We do not assume ready-made connectors.</p></details><details class="ah-q1"><summary>Can an agent send messages or make payments on its own?</summary><p>No. Paying, sending to a new recipient, signing in and deleting outside the vault stop for a person’s approval every time. You can add other actions to that list for each workflow.</p></details><details class="ah-q1"><summary>Wise Data 能读取我们的文件吗？</summary><p>Files and messages are encrypted on the user’s device before they move. Wise Data’s relay carries sealed traffic only and does not store their content, but it does see connection metadata: identifiers, IP addresses, times and size classes. If you connect an outside AI model, that provider reads what is sent to it. The <a href="/zh/trust/">Trust Center</a> sets out the exact scope.</p></details><details class="ah-q1"><summary>What does a pilot cost and how long does it take?</summary><p>Scope, duration and fees depend on the workflow and its integrations. They are confirmed in writing after discovery, before any work starts.</p></details></div>
-  </section>
+  <p class="aps-foot">One price per company, not per person. Keys stay with your company.</p>
 </section>
 </main>
 <div class="aps-m aps-sm" id="aps-s" hidden>
@@ -521,7 +383,7 @@ body.aps-lock{overflow:hidden}
       <p class="aps-dl">Wise Office</p>
     </div>
   </div>
-  
+  <div class="aps-dg"><button type="button" class="aps-get" data-buy="office">Get</button><span class="aps-di">Included in every Wise Office plan, from Team to Sovereign.</span></div>
   <p class="aps-dle">像对待同事一样向智能体交代任务。它会规划工作，基于您的加密文件完成，并由审阅者检查。付款、新收件人和保险库之外的删除都会等您确认。</p>
   <span class="aps-k">Highlights</span>
   <ul class="aps-hl"><li><b>交代任务，交付成果。</b><span>一项任务会变成最多六个步骤的计划，由最合适的智能体每次两步并行完成。审阅者为结果打分；低于 85 分（满分 100）时，会在您看到之前返工。</span></li><li><b>You hold the brake</b><span>付款、向新收件人发送、登录以及保险库之外的删除，每次都会停下来等待批准。资金绝不会自动运行，一个停止键即可同时叫停所有智能体。</span></li><li><b>Research and routines</b><span>智能体为任务进行网络研究，每步最多三次搜索，并将所学内容保存为您可以更正的公司知识。例行任务可在您的公司节点上最频繁每小时重复一次。</span></li></ul>
@@ -531,11 +393,11 @@ body.aps-lock{overflow:hidden}
     <span class="aps-ico aps-ico-l"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect class="f" x="3" y="4.5" width="18" height="15" rx="2.5"/><path d="M7 10l3 2.5L7 15M12.5 15H17"/></svg></span>
     <div class="aps-dn">
       <h2 class="aps-st">Terminal</h2>
-      <p class="aps-ds">Ask, search and assign work from one place.</p>
+      <p class="aps-ds">您的办公室，在一行提示符里。</p>
       <p class="aps-dl">Wise Office</p>
     </div>
   </div>
-  
+  <div class="aps-dg"><button type="button" class="aps-get" data-buy="office">Get</button><span class="aps-di">Included in every Wise Office plan, from Team to Sovereign.</span></div>
   <p class="aps-dle">打字或说话。询问您自己的文件、给办公室布置任务、设置提醒或给同事留言，全部通过一个私有的命令行完成，由您选择的模型作答。</p>
   <span class="aps-k">Highlights</span>
   <ul class="aps-hl"><li><b>Commands, not menus</b><span>/office 把任务交给您的智能体，/find 搜索您的会话、笔记和文件，/note 记录一个想法，/send 通过 Wise ID 联系同事，/remind 和 /schedule 在您的公司节点上运行。</span></li><li><b>Speak to it</b><span>按住说话，或保持免提对话，并听取朗读的回答。可直接把语音或视频笔记录入会话。</span></li><li><b>Answers from your files</b><span>它根据您保存的内容作答，并说明由哪个模型作答：设备上的私有模型、您的服务器或您自己的密钥。它的记忆在您的设备上建立索引，并封存在您的保险库中。</span></li></ul>
@@ -545,14 +407,14 @@ body.aps-lock{overflow:hidden}
     <span class="aps-ico aps-ico-l"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path class="f" d="M3.5 7.5a2 2 0 0 1 2-2h4l2 2h7a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2h-13a2 2 0 0 1-2-2z"/><rect class="f" x="9.5" y="12" width="5" height="4" rx="1"/><path d="M10.5 12v-1a1.5 1.5 0 0 1 3 0v1"/></svg></span>
     <div class="aps-dn">
       <h2 class="aps-st">Drive</h2>
-      <p class="aps-ds">Files are encrypted on your device before upload.</p>
+      <p class="aps-ds">没有服务器能读取的文件。</p>
       <p class="aps-dl">Wise Office</p>
     </div>
   </div>
-  
+  <div class="aps-dg"><button type="button" class="aps-get" data-buy="office">Get</button><span class="aps-di">Included in every Wise Office plan, from Team to Sovereign.</span></div>
   <p class="aps-dle">合同、对账单和董事会文件在添加它们的设备上加密。您的节点只存储已封存的数据块，密钥从不离开您的设备，因此存储被攻破也不会泄露任何可读内容。</p>
   <span class="aps-k">Highlights</span>
-  <ul class="aps-hl"><li><b>Sealed before upload</b><span>每个文件都在设备上被切成数据块并用 AES-256-GCM 封存。只有持有您密钥的人才能将它们重新拼合。</span></li><li><b>Links on your terms</b><span>将文件分享一小时、一天、一周、一个月，或直到您关闭链接。关闭链接会阻止新的打开；已经打开过的人仍会保留内容。</span></li></ul>
+  <ul class="aps-hl"><li><b>Sealed before upload</b><span>每个文件都在设备上被切成数据块并用 AES-256-GCM 封存。只有持有您密钥的人才能将它们重新拼合。</span></li><li><b>Links on your terms</b><span>将文件分享一小时、一天、一周、一个月，或直到您关闭链接。关闭链接会阻止新的打开；已经打开过的人仍会保留内容。</span></li><li><b>Fast at any size</b><span>在我们的测试中，一万个文件在 8 毫秒内完成列出。</span></li></ul>
 </article>
 <article class="aps-det" data-app="docs">
   <div class="aps-dh">
@@ -563,7 +425,7 @@ body.aps-lock{overflow:hidden}
       <p class="aps-dl">Wise Office</p>
     </div>
   </div>
-  
+  <div class="aps-dg"><button type="button" class="aps-get" data-buy="office">Get</button><span class="aps-di">Included in every Wise Office plan, from Team to Sovereign.</span></div>
   <p class="aps-dle">打开 .docx 或 .xlsx 并就地编辑，保留版本历史。为 PDF 添加标注并涂黑。每一页都在您的设备上加密封存。</p>
   <span class="aps-k">Highlights</span>
   <ul class="aps-hl"><li><b>Documents and sheets</b><span>就地编辑 Word 文档，以及最多 20,000 行、200 列、约 120 个函数的电子表格。只有您更改的单元格会写回原文件。</span></li><li><b>PDFs, properly redacted</b><span>添加文字、高亮、签名和日期，填写 PDF 自带的表单，并进行涂黑，使黑框下的内容真正从文件中消失，而不只是被遮住。</span></li><li><b>Notes for every project</b><span>支持 / 块和 Markdown 的页面、模板、听写，以及从 Notion、Markdown 或 HTML 导入。</span></li></ul>
@@ -577,7 +439,7 @@ body.aps-lock{overflow:hidden}
       <p class="aps-dl">Wise Office</p>
     </div>
   </div>
-  
+  <div class="aps-dg"><button type="button" class="aps-get" data-buy="office">Get</button><span class="aps-di">Included in every Wise Office plan, from Team to Sovereign.</span></div>
   <p class="aps-dle">Pages, projects and to-dos in a fast editor, sealed in your vault and synced only between your own devices.</p>
   <span class="aps-k">Highlights</span>
   <ul class="aps-hl"><li><b>A proper editor</b><span>Type / for blocks, use Markdown shortcuts, start from a template, and import notes from Markdown or another app.</span></li><li><b>Talk instead of type</b><span>Hold Space to dictate. The desktop app turns speech into text on your Mac.</span></li><li><b>Only your devices</b><span>Pages are sealed in your vault and sync only between devices that hold your keys. There is no server copy to read.</span></li><li><b>Not yet</b><span>Sharing a page with other people, comments and page history are not in Notes yet.</span></li></ul>
@@ -591,7 +453,7 @@ body.aps-lock{overflow:hidden}
       <p class="aps-dl">Wise Office</p>
     </div>
   </div>
-  
+  <div class="aps-dg"><button type="button" class="aps-get" data-buy="office">Get</button><span class="aps-di">Included in every Wise Office plan, from Team to Sovereign.</span></div>
   <p class="aps-dle">发送 PDF 供签署，收回时带有印章、证书，以及每一步都经签名并与前一步相链接的记录。</p>
   <span class="aps-k">Highlights</span>
   <ul class="aps-hl"><li><b>Guests sign from a link</b><span>客户和交易对方无需账户。打开信封的密钥位于链接中浏览器绝不会发送给服务器的那一部分。</span></li><li><b>A record that holds</b><span>已发送、已打开、已签署、已拒绝：每一步都经签名并以哈希相链接，其指纹通常在一分钟内封存到 Wise Data 的账本上，使之后的更改会显现。文档本身绝不会放上去。</span></li><li><b>A complete file</b><span>完成的 PDF 带有印章、证书和附带的完整签署记录，可直接归档或交给审计人员。</span></li></ul>
@@ -605,10 +467,10 @@ body.aps-lock{overflow:hidden}
       <p class="aps-dl">Wise Office</p>
     </div>
   </div>
-  
+  <div class="aps-dg"><button type="button" class="aps-get" data-buy="office">Get</button><span class="aps-di">Included in every Wise Office plan, from Team to Sovereign.</span></div>
   <p class="aps-dle">董事会会议、客户通话和面试，在浏览器中逐帧加密。我们的服务器只转发它们无法打开的内容。</p>
   <span class="aps-k">Highlights</span>
-  <ul class="aps-hl"><li><b>Encrypted frame by frame</b><span>Each person’s sound and video are sealed with AES-GCM-256 under their own key.</span></li><li><b>Captions on the device</b><span>实时英文字幕在每个人自己的设备上生成；没有音频会发送到转录服务。</span></li><li><b>No surprises</b><span>访客需等待主持人放行，录制需要所有人同意。文件会封存到发起请求者的 Drive 中。</span></li></ul>
+  <ul class="aps-hl"><li><b>Encrypted frame by frame</b><span>每个人的声音和视频都用其自己的密钥以 AES-GCM-256 封存。在我们的测试中，十二个人在 360p 下保持了每秒 20 帧。</span></li><li><b>Captions on the device</b><span>实时英文字幕在每个人自己的设备上生成；没有音频会发送到转录服务。</span></li><li><b>No surprises</b><span>访客需等待主持人放行，录制需要所有人同意。文件会封存到发起请求者的 Drive 中。</span></li></ul>
 </article>
 <article class="aps-det" data-app="mail">
   <div class="aps-dh">
@@ -619,7 +481,7 @@ body.aps-lock{overflow:hidden}
       <p class="aps-dl">Wise Office</p>
     </div>
   </div>
-  
+  <div class="aps-dg"><button type="button" class="aps-get" data-buy="office">Get</button><span class="aps-di">Included in every Wise Office plan, from Team to Sovereign.</span></div>
   <p class="aps-dle">Mailboxes on your company&#x27;s domain. Between Ghostdrive mailboxes, letters are sealed on your device before they leave it, subject included.</p>
   <span class="aps-k">Highlights</span>
   <ul class="aps-hl"><li><b>Your domain, your mailboxes</b><span>Connect your company&#x27;s domain with one DNS record, then give each person an address from one panel.</span></li><li><b>Sealed between colleagues</b><span>Letters between Ghostdrive mailboxes are sealed with X-Wing (X25519 with ML-KEM-768): the body and the subject.</span></li><li><b>Keys you can check</b><span>Every address is signed by your domain&#x27;s admin, so the relay that keeps the address list cannot forge one.</span></li><li><b>目前</b><span>Mail works between Ghostdrive mailboxes. Mail with other providers comes later.</span></li></ul>
@@ -633,7 +495,7 @@ body.aps-lock{overflow:hidden}
       <p class="aps-dl">Wise Office</p>
     </div>
   </div>
-  
+  <div class="aps-dg"><button type="button" class="aps-get" data-buy="office">Get</button><span class="aps-di">Included in every Wise Office plan, from Team to Sovereign.</span></div>
   <p class="aps-dle">登录信息、通行密钥、银行卡、SSH 密钥和 API 机密，各自独立加密。与同事共享一项，或发送只能打开一次的链接。</p>
   <span class="aps-k">Highlights</span>
   <ul class="aps-hl"><li><b>One key per item</b><span>每一项都单独封存，因此连网站的名称也不会以可读的形式离开您的设备。</span></li><li><b>Watchtower</b><span>找出弱、重复、陈旧和不安全的密码，并通过只发送哈希的前五个字符来检查是否泄露。</span></li><li><b>Secrets that self-destruct</b><span>一次性链接在 15 分钟、一小时或一天内只能打开一次，输错五次口令后即销毁。</span></li></ul>
@@ -643,11 +505,11 @@ body.aps-lock{overflow:hidden}
     <span class="aps-ico aps-ico-l"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle class="f" cx="12" cy="12" r="9"/><circle class="f" cx="12" cy="12" r="5"/><path d="M12 12l6-5"/></svg></span>
     <div class="aps-dn">
       <h2 class="aps-st">Radar</h2>
-      <p class="aps-ds">See security events and approvals that need attention.</p>
+      <p class="aps-ds">抢先知道。</p>
       <p class="aps-dl">Wise Office</p>
     </div>
   </div>
-  
+  <div class="aps-dg"><button type="button" class="aps-get" data-buy="office">Get</button><span class="aps-di">Included in every Wise Office plan, from Team to Sovereign.</span></div>
   <p class="aps-dle">Radar 监视泄露的密码、您保险库上的新设备、被打开的链接和等待中的智能体，并把需要您处理的事项放在一个列表中。</p>
   <span class="aps-k">Highlights</span>
   <ul class="aps-hl"><li><b>Worked out on the device</b><span>Radar 在您自己的设备上读取您的保险库。没有任何服务器决定、甚至知道它向您显示了什么。</span></li><li><b>A weekly breach check</b><span>每周一次，以及每当密码更改时，都会将您的密码与已知泄露数据进行核对，而不暴露这些密码。</span></li><li><b>One list for what needs you</b><span>新设备、被打开的链接、等待批准的智能体：集中在一处，按顺序排列。</span></li></ul>
@@ -657,11 +519,11 @@ body.aps-lock{overflow:hidden}
     <span class="aps-ico aps-ico-l"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path class="f" d="M12 3l7.8 4.5v9L12 21l-7.8-4.5v-9z"/><path d="M12 12l7.8-4.5M12 12v9M12 12L4.2 7.5"/></svg></span>
     <div class="aps-dn">
       <h2 class="aps-st">City</h2>
-      <p class="aps-ds">Build agents around your company&#x27;s procedures.</p>
+      <p class="aps-ds">属于您的智能体之城。</p>
       <p class="aps-dl">Wise Office</p>
     </div>
   </div>
-  
+  <div class="aps-dg"><button type="button" class="aps-get" data-buy="office">Get</button><span class="aps-di">Included in every Wise Office plan, from Team to Sovereign.</span></div>
   <p class="aps-dle">为您的智能体设定角色和指令，然后一块一块地构建它所知道的内容：来自您自己的流程，或来自办公技能库。</p>
   <span class="aps-k">Highlights</span>
   <ul class="aps-hl"><li><b>An agent with a desk</b><span>给它命名，选择角色（法务、财务、研究、运营、人事、合规，或您自定义），并写下它的指令：它协助什么，绝不做什么。</span></li><li><b>Blocks from a skills library</b><span>可从保密协议分拣、月末核对、出资通知跟踪表或董事会材料简报开始，也可自己编写模块。每个模块都要通过安全、质量、诚实和隐私检查，并经过签名。</span></li><li><b>A city your team shares</b><span>选择一个团队空间并勾选要分享的模块。同事会在他们的地图上看到由您签名的模块，并在自己的设备上向其提问。没有任何内容会发布到公开地图，也不会读取其他人智能体的消息。</span></li></ul>
@@ -672,10 +534,10 @@ body.aps-lock{overflow:hidden}
     <div class="aps-dn">
       <h2 class="aps-st">Code</h2>
       <p class="aps-ds">Git hosting and CI on machines you own.</p>
-      <p class="aps-dl">Wise Office<span class="aps-dt">In development</span></p>
+      <p class="aps-dl">Wise Office</p>
     </div>
   </div>
-  <div class="aps-dg"><span class="aps-di">In development. Not available yet.</span></div>
+  <div class="aps-dg"><button type="button" class="aps-get" data-buy="office">Get</button><span class="aps-di">Included in every Wise Office plan, from Team to Sovereign.</span></div>
   <p class="aps-dle">Your code and your CI, on machines you own. Code is encrypted on your devices, history is signed by you, and CI runs on your own Mac instead of paid minutes.</p>
   <span class="aps-k">Highlights</span>
   <ul class="aps-hl"><li><b>CI on your own Mac</b><span>Your GitHub Actions jobs run on a Mac you already own, each in a fresh Linux virtual machine that is deleted afterwards. In testing.</span></li><li><b>Move from GitHub or GitLab</b><span>Import a repository with its whole history into your encrypted vault. Issues, pull requests and LFS files do not move. In testing.</span></li><li><b>Sealed code hosting</b><span>Only your members&#x27; devices can read the code, and you choose where each repository lives. Planned, not built yet.</span></li><li><b>Agents as a team</b><span>Claude Code, Codex and local models work as one team, and you approve the plan and the merge. Planned, not built yet.</span></li></ul>
@@ -689,7 +551,7 @@ body.aps-lock{overflow:hidden}
       <p class="aps-dl">Wise Office</p>
     </div>
   </div>
-  
+  <div class="aps-dg"><button type="button" class="aps-get" data-buy="office">Get</button><span class="aps-di">Included in every Wise Office plan, from Team to Sovereign.</span></div>
   <p class="aps-dle">Send video, design projects, datasets and archives straight from your machine to theirs, encrypted before they leave. Nothing is uploaded to us, so nothing is billed by the gigabyte.</p>
   <span class="aps-k">Highlights</span>
   <ul class="aps-hl"><li><b>Any size, straight across</b><span>100 GB sent between two of our machines and checked byte for byte in 8 minutes 20 seconds, on a direct link. Your speed is that of the slower connection.</span></li><li><b>Encrypted where it starts</b><span>AES-256-GCM on your machine with a fresh key for every file. The key stays in the link and never reaches our servers.</span></li><li><b>Picks up where it stopped</b><span>Lose the connection at 80% and the transfer goes on from 80%. Every piece is checked as it arrives.</span></li><li><b>Desktop app</b><span>Transfer runs in the desktop app for Mac and Windows. The recipient needs the free app for large files.</span></li></ul>
@@ -703,7 +565,7 @@ body.aps-lock{overflow:hidden}
       <p class="aps-dl">Wise Office</p>
     </div>
   </div>
-  
+  <div class="aps-dg"><button type="button" class="aps-get" data-buy="office">Get</button><span class="aps-di">Included in every Wise Office plan, from Team to Sovereign.</span></div>
   <p class="aps-dle">Client and deal context in one view, with follow-ups prepared for a person to approve. Scope, availability and integrations are confirmed with you during workflow scoping.</p>
   <span class="aps-k">Highlights</span>
   <ul class="aps-hl"><li><b>Deal context in one place</b><span>Contacts, deals and their history kept together, next to the files and correspondence they relate to.</span></li><li><b>Follow-ups prepared</b><span>A brief before a meeting and drafted follow-ups. A person approves before anything is sent.</span></li><li><b>Shaped to how you sell</b><span>Stages and fields set up around your sales process during scoping.</span></li></ul>
@@ -717,10 +579,10 @@ body.aps-lock{overflow:hidden}
       <p class="aps-dl">Wise Office<span class="aps-dt">企业版</span></p>
     </div>
   </div>
-  <div class="aps-dg"><span class="aps-di">Enterprise service, scoped and quoted per deployment.</span></div>
+  <div class="aps-dg"><button type="button" class="aps-get" data-buy="office" data-plan="Enterprise">Get</button><span class="aps-di">Included in the Wise Office Enterprise and Sovereign plans.</span></div>
   <p class="aps-dle">Private models run on hardware you control, so prompts and files never go to an outside AI provider.</p>
   <span class="aps-k">Highlights</span>
-  <ul class="aps-hl"><li><b>您的硬件</b><span>Mac mini, NVIDIA DGX Spark, GPU servers or a dedicated node.</span></li><li><b>Your models</b><span>Models are installed on the device or node and picked per task.</span></li><li><b>Fewer per-token charges</b><span>Private compute can reduce reliance on per-token external model charges. Hardware and operating costs remain separate.</span></li></ul>
+  <ul class="aps-hl"><li><b>您的硬件</b><span>Mac mini, NVIDIA DGX Spark, GPU servers or a dedicated node.</span></li><li><b>Your models</b><span>Models are installed on the device or node and picked per task.</span></li><li><b>No token bills</b><span>Compute is yours, so the price stays flat.</span></li></ul>
 </article>
 <article class="aps-det" data-app="deploy">
   <div class="aps-dh">
@@ -731,7 +593,7 @@ body.aps-lock{overflow:hidden}
       <p class="aps-dl">Wise Office<span class="aps-dt">企业版</span></p>
     </div>
   </div>
-  <div class="aps-dg"><span class="aps-di">Enterprise service, scoped and quoted per deployment.</span></div>
+  <div class="aps-dg"><button type="button" class="aps-get" data-buy="office" data-plan="Enterprise">Get</button><span class="aps-di">Included in the Wise Office Enterprise and Sovereign plans.</span></div>
   <p class="aps-dle">We install the nodes and hardware, move your files, set approval rules and train your teams.</p>
   <span class="aps-k">Highlights</span>
   <ul class="aps-hl"><li><b>部署</b><span>Nodes, hardware and devices connected and tested.</span></li><li><b>上线</b><span>Files moved from shared drives, approval rules set, teams trained.</span></li><li><b>Compliance mapping and local support</b><span>Help mapping your setup to PDPA in Singapore and Malaysia and Indonesia&#x27;s PDP Law, and one point of contact.</span></li></ul>
@@ -745,7 +607,7 @@ body.aps-lock{overflow:hidden}
       <p class="aps-dl">OnWise</p>
     </div>
   </div>
-  <div class="aps-dg"><span class="aps-di">In development. Early access by waitlist.</span><button type="button" class="aps-get" data-waitlist="onwise">Join the waitlist</button></div>
+  <div class="aps-dg"><button type="button" class="aps-get" data-waitlist="onwise">Get</button><span class="aps-di">Included free in OnWise with every Wise Office plan.</span></div>
   <p class="aps-dle">Chat with colleagues, partners and their agents in private rooms. Only the people and agents in a room can read it.</p>
   <span class="aps-k">Highlights</span>
   <ul class="aps-hl"><li><b>Five kinds of conversation</b><span>Person, your office, their office, office to office, team to team.</span></li><li><b>Two spaces</b><span>Your personal space and your company&#x27;s space stay separate.</span></li><li><b>Files and voice notes</b><span>Share files and voice notes in any room.</span></li></ul>
@@ -759,7 +621,7 @@ body.aps-lock{overflow:hidden}
       <p class="aps-dl">OnWise</p>
     </div>
   </div>
-  <div class="aps-dg"><span class="aps-di">In development. Early access by waitlist.</span><button type="button" class="aps-get" data-waitlist="onwise">Join the waitlist</button></div>
+  <div class="aps-dg"><button type="button" class="aps-get" data-waitlist="onwise">Get</button><span class="aps-di">Included free in OnWise with every Wise Office plan.</span></div>
   <p class="aps-dle">Voice and video calls, one to one or in a group, with live translation when people speak different languages.</p>
   <span class="aps-k">Highlights</span>
   <ul class="aps-hl"><li><b>Agents on the line</b><span>Bring your office into the call to answer questions and take notes.</span></li><li><b>笔记变成任务</b><span>Decisions land in the room with owners before you hang up.</span></li><li><b>私有</b><span>Only the people and agents on the call can access it.</span></li></ul>
@@ -773,7 +635,7 @@ body.aps-lock{overflow:hidden}
       <p class="aps-dl">OnWise<span class="aps-dt">Pro</span></p>
     </div>
   </div>
-  <div class="aps-dg"><span class="aps-di">In development. Early access by waitlist.</span><button type="button" class="aps-get" data-waitlist="onwise">Join the waitlist</button></div>
+  <div class="aps-dg"><button type="button" class="aps-get" data-waitlist="onwise">Get</button><span class="aps-di">Comes with OnWise Pro, <span class="px" data-nocur>US$9.99</span> a month billed by Apple.</span></div>
   <p class="aps-dle">Your agents search the network, rank the matches and bring back replies.</p>
   <span class="aps-k">Highlights</span>
   <ul class="aps-hl"><li><b>Agents search for you</b><span>They look across the network, rank the matches and bring back replies.</span></li><li><b>Radar on the network</b><span>Radar searches the network and brings you matches.</span></li><li><b>您来批准</b><span>Anything that spends, signs or sends waits for you.</span></li></ul>
@@ -787,7 +649,7 @@ body.aps-lock{overflow:hidden}
       <p class="aps-dl">OnWise<span class="aps-dt">Pro</span></p>
     </div>
   </div>
-  <div class="aps-dg"><span class="aps-di">In development. Early access by waitlist.</span><button type="button" class="aps-get" data-waitlist="onwise">Join the waitlist</button></div>
+  <div class="aps-dg"><button type="button" class="aps-get" data-waitlist="onwise">Get</button><span class="aps-di">Comes with OnWise Pro, <span class="px" data-nocur>US$9.99</span> a month billed by Apple.</span></div>
   <p class="aps-dle">See offers on Market, answer them, and write to companies to start a deal.</p>
   <span class="aps-k">Highlights</span>
   <ul class="aps-hl"><li><b>报价</b><span>Browse and answer offers from other companies.</span></li><li><b>Your public page</b><span>Your profile, offers and deals in one place.</span></li><li><b>Radar on the network</b><span>Radar searches the network and brings matches.</span></li></ul>
@@ -797,10 +659,10 @@ body.aps-lock{overflow:hidden}
   <div class="aps-mb" data-close></div>
   <div class="aps-dlg" role="dialog" aria-modal="true" aria-labelledby="aps-mt">
     <button type="button" class="aps-x" data-close aria-label="关闭"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
-    <span class="aps-k">Proposal</span>
-    <h2 id="aps-mt">Discuss a workflow</h2>
+    <span class="aps-k">Order</span>
+    <h2 id="aps-mt">Get Wise Office</h2>
     <form id="aps-form" novalidate>
-      <fieldset class="aps-fs"><legend>Plan you are considering</legend><label class="aps-opt"><input type="radio" name="plan" value="Team"><span><b>团队</b><b><span class="px" data-sgd="S$1,337" data-usd="US$990">S$1,337</span></b><i>每月，按年计费</i><small>Up to 25 people. Small firms and family offices</small></span></label><label class="aps-opt"><input type="radio" name="plan" value="Business" checked><span><b>企业</b><b><span class="px" data-sgd="S$3,915" data-usd="US$2,900">S$3,915</span></b><i>每月，按年计费</i><small>Up to 100 people. Law firms, clinics, growing companies</small></span></label><label class="aps-opt"><input type="radio" name="plan" value="Enterprise"><span><b>企业版</b><b><span class="px" data-sgd="S$13,365" data-usd="US$9,900">S$13,365</span></b><i>每月，按年计费</i><small>Up to 500 people. Your company&#x27;s own node and private models</small></span></label><label class="aps-opt"><input type="radio" name="plan" value="Sovereign"><span><b>Sovereign</b><b><span class="px" data-sgd="S$54,000" data-usd="US$40,000">S$54,000</span></b><i>每月起，按订购单</i><small>Isolated deployment for banks, government and large groups</small></span></label></fieldset>
+      <fieldset class="aps-fs"><legend>方案</legend><label class="aps-opt"><input type="radio" name="plan" value="Team"><span><b>团队</b><b><span class="px" data-sgd="S$1,337" data-usd="US$990">S$1,337</span></b><i>每月，按年计费</i><small>Up to 25 people. Small firms and family offices</small></span></label><label class="aps-opt"><input type="radio" name="plan" value="Business" checked><span><b>企业</b><b><span class="px" data-sgd="S$3,915" data-usd="US$2,900">S$3,915</span></b><i>每月，按年计费</i><small>Up to 100 people. Law firms, clinics, growing companies</small></span></label><label class="aps-opt"><input type="radio" name="plan" value="Enterprise"><span><b>企业版</b><b><span class="px" data-sgd="S$13,365" data-usd="US$9,900">S$13,365</span></b><i>每月，按年计费</i><small>Up to 500 people. Your company&#x27;s own node and private models</small></span></label><label class="aps-opt"><input type="radio" name="plan" value="Sovereign"><span><b>Sovereign</b><b><span class="px" data-sgd="S$54,000" data-usd="US$40,000">S$54,000</span></b><i>每月起，按订购单</i><small>Isolated deployment for banks, government and large groups</small></span></label></fieldset>
       <div class="aps-two">
         <label>姓名<input name="name" autocomplete="name" required></label>
         <label>工作邮箱<input name="email" type="email" autocomplete="email" required></label>
@@ -809,11 +671,11 @@ body.aps-lock{overflow:hidden}
         <label>公司<input name="company" autocomplete="organization"></label>
         <label><span>人员 <span class="aps-o">（选填）</span></span><input name="people" inputmode="numeric"></label>
       </div>
-      <label><span>The workflow to start with <span class="aps-o">（选填）</span></span><textarea name="usecase" rows="3"></textarea></label>
+      <label><span>About your office <span class="aps-o">（选填）</span></span><textarea name="usecase" rows="3"></textarea></label>
       <input type="checkbox" name="botcheck" tabindex="-1" autocomplete="off" aria-hidden="true" class="aps-hp">
-      <button class="btn btn-primary" type="submit">Request a proposal</button>
+      <button class="btn btn-primary" type="submit">Send order</button>
       <p class="aps-note" id="aps-note" role="status"></p>
-      <p class="aps-fine">Sending this does not place an order or charge anything. We reply from be@wisedata.sg to agree scope and price. See our <a href="/privacy/">隐私政策</a>.</p>
+      <p class="aps-fine">We reply from be@wisedata.sg with the order form. Nothing is charged here. See our <a href="/privacy/">隐私政策</a>.</p>
     </form>
   </div>
 </div>
@@ -968,13 +830,13 @@ document.addEventListener('click',ev=>{if(!m.hidden&&!ev.target.closest('.nav'))
     var p = form.querySelector('input[name="plan"]:checked');
     var label = 'Wise Office' + (p ? ' ' + p.value : '');
     var data = {
-      access_key: modal.getAttribute('data-key'), subject: 'Wise Store proposal request: ' + label, from_name: 'Wise Store',
-      name: n.value.trim(), email: m.value.trim(), replyto: m.value.trim(), 'Plan considered': label,
+      access_key: modal.getAttribute('data-key'), subject: 'Wise Store order: ' + label, from_name: 'Wise Store',
+      name: n.value.trim(), email: m.value.trim(), replyto: m.value.trim(), Order: label,
       Company: form.elements.company.value.trim(), People: form.elements.people.value.trim(),
-      'Workflow': form.elements.usecase.value.trim(), 'Suggested setup': suggested, page: location.href
+      'About the office': form.elements.usecase.value.trim(), 'Suggested setup': suggested, page: location.href
     };
     if (form.elements.botcheck.checked) data.botcheck = true;
-    if (!LIVE) { say('Preview: on wisedata.sg this request goes to be@wisedata.sg.'); return; }
+    if (!LIVE) { say('Preview: on wisedata.sg this order goes to be@wisedata.sg.'); return; }
     var btn = form.querySelector('button[type="submit"]'), txt = btn.textContent;
     btn.disabled = true; btn.textContent = '正在发送…';
     fetch('https://api.web3forms.com/submit', {
@@ -982,7 +844,7 @@ document.addEventListener('click',ev=>{if(!m.hidden&&!ev.target.closest('.nav'))
     }).then(function (r) {
       return r.json().catch(function () { return {}; }).then(function (j) { if (!r.ok || j.success === false) throw new Error('send failed'); });
     }).then(function () {
-      form.reset(); say('Thanks. We will reply from be@wisedata.sg to discuss scope. Nothing is ordered or charged.', true);
+      form.reset(); say('Thanks. We will reply from be@wisedata.sg with the order form.', true);
     }).catch(function () {
       say('暂时无法发送。请发送邮件至 be@wisedata.sg。');
     }).then(function () { btn.disabled = false; btn.textContent = txt; });
@@ -991,57 +853,6 @@ document.addEventListener('click',ev=>{if(!m.hidden&&!ev.target.closest('.nav'))
   window.apsOrder = openOrder;
   window.addEventListener('popstate', function () { apply(location.hash.slice(1), false); });
   apply(location.hash.slice(1), false);
-})();
-
-/* Home page: the configuration visual. Each example plays once when shown (CSS transitions keyed by --d);
-   examples rotate while the visual is on screen, until a visitor picks one. Reduced motion shows the end state. */
-(function () {
-  var root = document.querySelector('[data-fit]');
-  if (!root) return;
-  var tabs = [].slice.call(root.querySelectorAll('.fit-t'));
-  var panels = [].slice.call(root.querySelectorAll('.fit-ex'));
-  var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  var CYCLE_MS = 11500;
-  var cur = 0, timer = null, auto = !reduce, visible = false, hover = false;
-
-  function schedule() {
-    clearTimeout(timer);
-    if (auto && visible && !hover) timer = setTimeout(function () { show((cur + 1) % panels.length); }, CYCLE_MS);
-  }
-
-  function show(i) {
-    cur = i;
-    tabs.forEach(function (t, n) {
-      t.setAttribute('aria-selected', String(n === i));
-      t.tabIndex = n === i ? 0 : -1;
-    });
-    panels.forEach(function (p, n) { p.hidden = n !== i; p.classList.remove('play'); });
-    var p = panels[i];
-    void p.offsetWidth;
-    requestAnimationFrame(function () { p.classList.add('play'); });
-    schedule();
-  }
-
-  tabs.forEach(function (t, n) {
-    t.addEventListener('click', function () { auto = false; show(n); });
-    t.addEventListener('keydown', function (ev) {
-      var d = ev.key === 'ArrowRight' ? 1 : ev.key === 'ArrowLeft' ? -1 : 0;
-      if (!d) return;
-      ev.preventDefault();
-      var k = (n + d + tabs.length) % tabs.length;
-      auto = false; show(k); tabs[k].focus();
-    });
-  });
-  root.addEventListener('mouseenter', function () { hover = true; clearTimeout(timer); });
-  root.addEventListener('mouseleave', function () { hover = false; schedule(); });
-
-  if (reduce || !('IntersectionObserver' in window)) { visible = true; show(0); return; }
-  var started = false;
-  new IntersectionObserver(function (entries) {
-    visible = entries[0].isIntersecting;
-    if (visible && !started) { started = true; show(0); return; }
-    if (visible) schedule(); else clearTimeout(timer);
-  }, { threshold: 0.35 }).observe(root);
 })();
 
 </script>

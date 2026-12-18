@@ -11,18 +11,14 @@ import html
 import json
 import os
 import re
-import sys
-
-sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-import home_sections  # noqa: E402
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(HERE)
 OUT = os.environ.get('WD_OUT', os.path.join(ROOT, '..', '..', 'wisedata-sg'))
 SRC = open(os.path.join(OUT, 'index.html'), encoding='utf8').read()
 DATA = json.load(open(os.path.join(HERE, 'apps.json'), encoding='utf8'))
-CSS = open(os.path.join(HERE, 'apps.css'), encoding='utf8').read() + '\n' + open(os.path.join(HERE, 'home.css'), encoding='utf8').read()
-JS = open(os.path.join(HERE, 'apps.js'), encoding='utf8').read() + '\n' + open(os.path.join(HERE, 'home.js'), encoding='utf8').read()
+CSS = open(os.path.join(HERE, 'apps.css'), encoding='utf8').read()
+JS = open(os.path.join(HERE, 'apps.js'), encoding='utf8').read()
 e = lambda t: html.escape(t, quote=True)  # noqa: E731
 
 BASES = {'v-home': '/', 'v-office': '/office/', 'v-dc': '/datacentre/', 'v-gd': '/ghostdrive/', 'v-wee': '/onwise/'}
@@ -116,30 +112,12 @@ CLOSE_SVG = ('<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke
              'stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>')
 
 
-# Store-page copy fixes (apps brief): plainer subtitles, no benchmark claims.
-SHORT_FIX = {
-    'city': "Build agents around your company's procedures.",
-    'radar': 'See security events and approvals that need attention.',
-    'terminal': 'Ask, search and assign work from one place.',
-    'drive': 'Files are encrypted on your device before upload.',
-}
-DROP_POINT = ('millisecond',)
-STRIP_SENTENCE = ('Twelve people held 20 frames a second at 360p in our tests.',)
-
-
-def clean_point(t: str, d: str) -> tuple:
-    for x in STRIP_SENTENCE:
-        d = d.replace(' ' + x, '').replace(x, '')
-    return (t, d)
-
-
 def details(app: dict) -> dict:
     """Subtitle, lede and highlights of an app: office apps take theirs from office/content.json."""
     if app.get('from'):
         c = CONTENT[app['from']]
-        pts = [clean_point(p['t'], p['d']) for p in c['points'] if not any(w in p['d'] for w in DROP_POINT)]
-        return {'short': SHORT_FIX.get(app['id'], c['h1']), 'lede': c['lede'], 'points': pts}
-    return {'short': SHORT_FIX.get(app['id'], app['short']), 'lede': app['lede'], 'points': [tuple(p) for p in app['points']]}
+        return {'short': c['h1'], 'lede': c['lede'], 'points': [(p['t'], p['d']) for p in c['points']]}
+    return {'short': app['short'], 'lede': app['lede'], 'points': [tuple(p) for p in app['points']]}
 
 
 def tile(app: dict, size: str) -> str:
@@ -147,24 +125,28 @@ def tile(app: dict, size: str) -> str:
 
 
 def app_icon(app: dict, lay: dict) -> str:
-    short_tag = {'In development': 'Dev'}.get(app.get('tag', ''), app.get('tag', ''))
-    badge = '<span class="aps-bd">%s</span>' % e(short_tag) if short_tag else ''
+    badge = '<span class="aps-bd">%s</span>' % e(app['tag']) if app.get('tag') else ''
     label = app['name'] + (', ' + app['tag'] if app.get('tag') else '')
     return ('<li><button type="button" class="aps-app" data-app="{id}" aria-label="{al}" aria-haspopup="dialog">'
             '{tile}{badge}<span class="aps-lb">{n}</span></button></li>').format(
         id=e(app['id']), al=e(label), tile=tile(app, 'm'), badge=badge, n=e(app['name']))
 
 
-def status_line(app: dict, lay: dict) -> str:
-    """One status line per app sheet: inclusion is stated once per group, so only exceptions show here."""
+def get_button(app: dict, lay: dict) -> str:
     if lay['id'] == 'l3':
-        return ('<div class="aps-dg"><span class="aps-di">In development. Early access by waitlist.</span>'
-                '<button type="button" class="aps-get" data-waitlist="onwise">Join the waitlist</button></div>')
+        return '<button type="button" class="aps-get" data-waitlist="onwise">Get</button>'
+    plan = ' data-plan="Enterprise"' if app.get('tag') == 'Enterprise' else ''
+    return '<button type="button" class="aps-get" data-buy="office"%s>Get</button>' % plan
+
+
+def included(app: dict, lay: dict) -> str:
+    if lay['id'] == 'l3':
+        if app.get('tag') == 'Pro':
+            return 'Comes with OnWise Pro, <span class="px" data-nocur>US$9.99</span> a month billed by Apple.'
+        return 'Included free in OnWise with every Wise Office plan.'
     if app.get('tag') == 'Enterprise':
-        return '<div class="aps-dg"><span class="aps-di">Enterprise service, scoped and quoted per deployment.</span></div>'
-    if app.get('tag') == 'In development':
-        return '<div class="aps-dg"><span class="aps-di">In development. Not available yet.</span></div>'
-    return ''
+        return 'Included in the Wise Office Enterprise and Sovereign plans.'
+    return 'Included in every Wise Office plan, from Team to Sovereign.'
 
 
 def app_detail(app: dict, lay: dict) -> str:
@@ -180,7 +162,7 @@ def app_detail(app: dict, lay: dict) -> str:
       <p class="aps-dl">{e(lay['name'])}{tag}</p>
     </div>
   </div>
-  {status_line(app, lay)}
+  <div class="aps-dg">{get_button(app, lay)}<span class="aps-di">{included(app, lay)}</span></div>
   <p class="aps-dle">{e(d['lede'])}</p>
   <span class="aps-k">Highlights</span>
   <ul class="aps-hl">{points}</ul>
@@ -208,7 +190,7 @@ def plan_picker() -> str:
     tabs = ''.join('<button type="button" class="aps-seg-b" data-plan="{n}" aria-pressed="{on}">{n}</button>'.format(
         n=e(p['name']), on='true' if i == 1 else 'false') for i, p in enumerate(OFFICE['plans']))
     prices = ''.join(plan_card(p, i) for i, p in enumerate(OFFICE['plans']))
-    return f"""<div class="aps-plan" id="plans">
+    return f"""<div class="aps-plan">
       <div class="aps-seg" role="group" aria-label="Plan">{tabs}</div>
       {prices}
       <div class="aps-buyr">
@@ -280,10 +262,10 @@ def order_dialog() -> str:
   <div class="aps-mb" data-close></div>
   <div class="aps-dlg" role="dialog" aria-modal="true" aria-labelledby="aps-mt">
     <button type="button" class="aps-x" data-close aria-label="Close">{CLOSE_SVG}</button>
-    <span class="aps-k">Proposal</span>
-    <h2 id="aps-mt">Discuss a workflow</h2>
+    <span class="aps-k">Order</span>
+    <h2 id="aps-mt">{e(OFFICE['buy'])}</h2>
     <form id="aps-form" novalidate>
-      <fieldset class="aps-fs"><legend>Plan you are considering</legend>{opts}</fieldset>
+      <fieldset class="aps-fs"><legend>Plan</legend>{opts}</fieldset>
       <div class="aps-two">
         <label>Name<input name="name" autocomplete="name" required></label>
         <label>Work email<input name="email" type="email" autocomplete="email" required></label>
@@ -292,9 +274,9 @@ def order_dialog() -> str:
         <label>Company<input name="company" autocomplete="organization"></label>
         <label><span>People <span class="aps-o">(optional)</span></span><input name="people" inputmode="numeric"></label>
       </div>
-      <label><span>The workflow to start with <span class="aps-o">(optional)</span></span><textarea name="usecase" rows="3"></textarea></label>
+      <label><span>About your office <span class="aps-o">(optional)</span></span><textarea name="usecase" rows="3"></textarea></label>
       <input type="checkbox" name="botcheck" tabindex="-1" autocomplete="off" aria-hidden="true" class="aps-hp">
-      <button class="btn btn-primary" type="submit">Request a proposal</button>
+      <button class="btn btn-primary" type="submit">Send order</button>
       <p class="aps-note" id="aps-note" role="status"></p>
       <p class="aps-fine">{e(DATA['order_note'])} See our <a href="/privacy/">Privacy Policy</a>.</p>
     </form>
@@ -310,7 +292,7 @@ def page() -> str:
   <div class="aps-list" id="aps-list" data-f="all">
   {''.join(layer(x) for x in LAYERS)}
   </div>
-  {home_sections.render(glyph, OFFICE['buy'])}
+  <p class="aps-foot">{e(p['foot'])}</p>
 </section>"""
     url = 'https://wisedata.sg/apps/'
     return f"""<!doctype html>
