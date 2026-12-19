@@ -1,0 +1,66 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHeader from '../components/PageHeader.astro';
+import PhoneFrame from '../components/PhoneFrame.astro';
+import LeadForm from '../components/LeadForm.astro';
+import CurrencyToggle from '../components/CurrencyToggle.astro';
+import c from '../content/office.json';
+---
+<Base title={c.seo.title} description={c.seo.description}>
+  <PageHeader eyebrow={c.hero.eyebrow} title={c.hero.title} lead={c.hero.lead}>
+    <div class="mt-8 flex flex-col justify-center gap-3 sm:flex-row">
+      <a href="#demo" class="btn btn-primary">Book a demo</a>
+      <a href="/pricing" class="btn btn-secondary">See pricing</a>
+    </div>
+  </PageHeader>
+
+  <section class="pb-16 md:pb-24" aria-label="What Wise Office includes">
+    <div class="container-site grid items-center gap-12 md:grid-cols-[1fr_1.2fr] md:gap-16">
+      <div class="reveal"><PhoneFrame screen="office" alt="Office screen in Company Brain: CEO agent always on, departments switched on or off." eager /></div>
+      <ul class="grid gap-4 sm:grid-cols-2">
+        {c.features.map((f) => (
+          <li class="card reveal p-6"><h2 class="text-[20px] tracking-[-0.02em]">{f.t}</h2><p class="mt-1.5 text-[15px] text-ink-2">{f.d}</p></li>
+        ))}
+      </ul>
+    </div>
+  </section>
+
+  <section class="dark-section section" aria-labelledby="node-h">
+    <div class="container-site grid gap-10 md:grid-cols-2 md:items-center">
+      <div class="reveal">
+        <p class="eyebrow text-[#9DB2FF]">{c.node.eyebrow}</p>
+        <h2 id="node-h" class="h-section mt-3">{c.node.title}</h2>
+        <p class="lead mt-4 text-[#C5C9D3]">{c.node.text}</p>
+      </div>
+      <div class="reveal rounded-[28px] bg-white/[0.06] p-7 shadow-[inset_0_0_0_1px_rgb(255_255_255/0.08)] md:p-9">
+        <div class="flex flex-wrap items-center justify-between gap-4">
+          <h2 class="text-[22px]">{c.price.title}</h2>
+          <CurrencyToggle dark />
+        </div>
+        <p class="mt-6 flex flex-wrap items-baseline gap-x-2">
+          <span class="text-[44px] font-semibold tracking-[-0.03em]" data-price data-sgd={c.price.SGD} data-usd={c.price.USD}>{c.price.SGD}</span>
+          <span class="text-[#C5C9D3]">{c.price.period}</span>
+        </p>
+        <p class="mt-2 text-[15px] text-[#C5C9D3]">{c.node.note}</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="demo" class="section scroll-mt-16" aria-labelledby="demo-h">
+    <div class="container-site max-w-3xl">
+      <div class="text-center">
+        <h2 id="demo-h" class="h-section">{c.demo.title}</h2>
+        <p class="lead mx-auto mt-4 max-w-xl">{c.demo.lead}</p>
+      </div>
+      <div class="card mt-10 p-6 md:p-9">
+        <LeadForm kind="demo" id="demo" />
+      </div>
+    </div>
+  </section>
+  <script is:inline>
+    if (location.search.includes('sent=1')) {
+      var f = document.querySelector('#demo form[data-lead-form]');
+      if (f) { f.classList.add('hidden'); f.nextElementSibling.classList.remove('hidden'); }
+    }
+  </script>
+</Base>

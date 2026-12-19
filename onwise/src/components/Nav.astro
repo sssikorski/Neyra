@@ -1,0 +1,48 @@
+---
+import Logo from './Logo.astro';
+import CtaButton from './CtaButton.astro';
+import { site } from '../lib/site';
+const path = Astro.url.pathname.replace(/\/$/, '') || '/';
+const signIn = site.signup.signInUrl || '/start#sign-in';
+---
+<header class="sticky top-0 z-40 backdrop-blur-xl bg-[rgb(244_245_247/0.78)]">
+  <nav class="container-site flex h-16 items-center justify-between gap-4" aria-label="Main">
+    <a href="/" class="rounded-lg" aria-label="OnWise home"><Logo /></a>
+
+    <ul class="hidden items-center gap-1 md:flex">
+      {site.nav.map((item) => (
+        <li>
+          <a
+            href={item.href}
+            class={`rounded-full px-3.5 py-2 text-[15px] font-medium transition-colors hover:bg-soft ${path === item.href ? 'text-ink' : 'text-ink-2'}`}
+            aria-current={path === item.href ? 'page' : undefined}
+          >{item.label}</a>
+        </li>
+      ))}
+    </ul>
+
+    <div class="hidden items-center gap-2 md:flex">
+      <a href={signIn} class="rounded-full px-3.5 py-2 text-[15px] font-medium text-ink-2 hover:bg-soft">Sign in</a>
+      <CtaButton size="sm" />
+    </div>
+
+    <details class="nav-menu md:hidden">
+      <summary class="flex h-11 w-11 cursor-pointer list-none items-center justify-center rounded-full bg-soft" aria-label="Menu">
+        <svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><path d="M2 5h14M2 13h14" stroke="#0A0B0F" stroke-width="1.8" stroke-linecap="round"/></svg>
+      </summary>
+      <div class="card absolute inset-x-4 top-[68px] p-3">
+        <ul class="flex flex-col">
+          {site.nav.map((item) => (
+            <li><a href={item.href} class="block rounded-2xl px-4 py-3 text-[17px] font-medium hover:bg-bg" aria-current={path === item.href ? 'page' : undefined}>{item.label}</a></li>
+          ))}
+          <li><a href={signIn} class="block rounded-2xl px-4 py-3 text-[17px] font-medium text-ink-2 hover:bg-bg">Sign in</a></li>
+        </ul>
+        <div class="p-2 pt-3"><CtaButton class="w-full" /></div>
+      </div>
+    </details>
+  </nav>
+</header>
+
+<style>
+  .nav-menu summary::-webkit-details-marker { display: none; }
+</style>

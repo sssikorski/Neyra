@@ -1,0 +1,51 @@
+{
+  "name": "OnWise",
+  "tagline": "Your business, in one chat.",
+  "company": {
+    "legalName": "Wise Data Pte. Ltd.",
+    "city": "Singapore",
+    "uen": "202317584K",
+    "email": "hello@onwise.ai"
+  },
+  "signup": {
+    "_comment": "mode 'waitlist' opens the waitlist form. Switch to 'link' and set url when public sign-up opens.",
+    "mode": "waitlist",
+    "url": "",
+    "signInUrl": ""
+  },
+  "nav": [
+    { "label": "Product", "href": "/product" },
+    { "label": "Network", "href": "/network" },
+    { "label": "Pricing", "href": "/pricing" },
+    { "label": "Wise Office", "href": "/office" }
+  ],
+  "footer": [
+    {
+      "title": "Product",
+      "links": [
+        { "label": "Overview", "href": "/product" },
+        { "label": "Network", "href": "/network" },
+        { "label": "Pricing", "href": "/pricing" },
+        { "label": "Wise Office", "href": "/office" }
+      ]
+    },
+    {
+      "title": "Company",
+      "links": [
+        { "label": "About", "href": "/about" },
+        { "label": "Security", "href": "/security" },
+        { "label": "Get started", "href": "/start" }
+      ]
+    },
+    {
+      "title": "Legal",
+      "links": [
+        { "label": "Terms", "href": "/terms" },
+        { "label": "Privacy", "href": "/privacy" }
+      ]
+    }
+  ],
+  "countries": ["Singapore", "Indonesia", "Malaysia", "Thailand", "Vietnam", "Philippines", "Other"],
+  "roles": ["Founder", "CEO", "C-level", "Employee", "Partner or supplier", "Other"],
+  "teamSizes": ["1-10", "11-50", "51-200", "201+"]
+}

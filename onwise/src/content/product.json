@@ -1,0 +1,85 @@
+{
+  "seo": { "title": "Product: messenger, OnWise GPT, AI office and deals | OnWise", "description": "One app for chats, your assistant, your AI office and deals with other companies. Agents prepare the work. You approve it." },
+  "hero": { "eyebrow": "Product", "title": "One app. Four jobs.", "lead": "Talk to people and partners, ask your assistant, run your AI office and close deals, in one place." },
+  "betaNote": "Beta means it works today with demo data or a simulated step. We label it so you know what to expect.",
+  "sections": [
+    {
+      "id": "messenger", "eyebrow": "Messenger", "plan": "Pro", "screen": "chats",
+      "title": "Your conversations, one list.",
+      "lead": "People, companies, teams and agents sit in one list, sorted by what you need now.",
+      "alt": "Chats list with agents, team chats and partner companies.",
+      "items": [
+        { "t": "One list for people, companies, teams and agents", "s": "live" },
+        { "t": "Topics inside a chat. In agent chats, a topic is a task with a status.", "s": "live" },
+        { "t": "Chat tools for each chat: Topics, Promises, Meetings, Tools, Info", "s": "live" },
+        { "t": "Quiet mode per chat", "s": "live" },
+        { "t": "Promises: a message with a commitment and a date becomes a promise, with reminders", "s": "beta" },
+        { "t": "Meetings: send three free times, the other side picks one", "s": "beta" },
+        { "t": "Email as chats, with drafts prepared by an agent", "s": "beta" },
+        { "t": "Calls with meeting notes: summary, decisions, actions, promises", "s": "beta" }
+      ]
+    },
+    {
+      "id": "gpt", "eyebrow": "OnWise GPT", "plan": "Free and Pro", "screen": "gpt",
+      "title": "Ask. It answers from your business.",
+      "lead": "Your assistant opens with one question: \"What's the move?\"",
+      "alt": "OnWise GPT answering a question with sources and asking before it sends a counter offer.",
+      "items": [
+        { "t": "Chat history, voice input, files and photos", "s": "live" },
+        { "t": "Side menu: Company Brain, Storage, Documents, CRM, Meet, Calendar", "s": "live" },
+        { "t": "Answers from your chats, calendar and Company Brain, with sources", "s": "beta" },
+        { "t": "Commands like \"Archive the Sales chat\". It says what it will do and waits for yes.", "s": "beta" },
+        { "t": "Ideas and bugs: a chat with the Wise Data team, with text, voice and screenshots", "s": "beta" }
+      ]
+    },
+    {
+      "id": "office", "eyebrow": "AI office", "plan": "Pro and Wise Office", "screen": "decisions",
+      "title": "Your departments, as agents.",
+      "lead": "A CEO agent is always on. Switch on C-level agents for the work you have.",
+      "alt": "Decisions screen with an overnight summary and items to approve, challenge, hand off or do later.",
+      "items": [
+        { "t": "CEO agent, plus Finance, Operations, Sales, Marketing, People, Legal, Client service, IT and security, Content creation", "s": "live" },
+        { "t": "Switch each department on or off in Company Brain", "s": "live" },
+        { "t": "Each department has a chat, commands and a board with numbers", "s": "beta" },
+        { "t": "Ask a department in plain text, from the chat you are in", "s": "beta" },
+        { "t": "Decisions: Approve, Challenge this, Hand off, Later. Plus an overnight summary.", "s": "beta" },
+        { "t": "Agent limits: an agent may settle inside limits you set. Outside them, you decide.", "s": "beta" }
+      ]
+    },
+    {
+      "id": "deals", "eyebrow": "Deals", "plan": "Pro", "screen": "deal",
+      "title": "The deal lives in the chat.",
+      "lead": "No separate deal page. One card in the conversation with the other company.",
+      "alt": "A deal card in a chat with terms, progress and Accept, Counter and Decline buttons.",
+      "items": [
+        { "t": "Stages, terms marked Agreed or Open, change requests", "s": "beta" },
+        { "t": "Accept, Counter or Decline from the card", "s": "beta" },
+        { "t": "Templates: supply of goods, project, service, software, referral, reseller, partnership, investment, loan, hire, lease, sponsorship, license and more", "s": "beta" },
+        { "t": "Sign, pay and approve with Face ID", "s": "beta" }
+      ]
+    }
+  ],
+  "brain": {
+    "eyebrow": "Company Brain",
+    "title": "Tell OnWise about your company once.",
+    "lead": "Company Brain holds what your agents need to know.",
+    "items": [
+      { "t": "Setup", "d": "Your intent and your story." },
+      { "t": "Office", "d": "Which agents are on." },
+      { "t": "Public", "d": "What the network sees." },
+      { "t": "Storage", "d": "Your files in one place." },
+      { "t": "Learned", "d": "What agents learned from your edits." }
+    ]
+  },
+  "next": {
+    "title": "Coming next",
+    "lead": "Not built yet. We will add these as they are ready.",
+    "items": [
+      "Import from WhatsApp and Telegram",
+      "Push notifications",
+      "Send later, delivered at the time you set",
+      "Public company pages on the network",
+      "Bahasa Indonesia"
+    ]
+  }
+}

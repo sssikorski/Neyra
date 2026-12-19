@@ -1,0 +1,6 @@
+---
+// Small tag for feature status. LIVE items get no tag; BETA items get a neutral "Beta" chip.
+interface Props { status: string }
+const { status } = Astro.props;
+---
+{status === 'beta' && <span class="chip chip-neutral ml-2 align-[2px]">Beta</span>}

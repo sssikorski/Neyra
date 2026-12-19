@@ -1,0 +1,48 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHeader from '../components/PageHeader.astro';
+import c from '../content/about.json';
+import { site } from '../lib/site';
+const co = site.company;
+---
+<Base title={c.seo.title} description={c.seo.description}>
+  <PageHeader eyebrow={c.hero.eyebrow} title={c.hero.title} lead={c.hero.lead} />
+
+  <section class="pb-16 md:pb-24" aria-labelledby="why-h">
+    <div class="container-site max-w-3xl reveal">
+      <h2 id="why-h" class="h-section">{c.why.title}</h2>
+      <p class="lead mt-5">{c.why.text}</p>
+    </div>
+  </section>
+
+  <section class="section pt-0 md:pt-0" aria-labelledby="layers-h">
+    <div class="container-site">
+      <h2 id="layers-h" class="h-section reveal">{c.layers.title}</h2>
+      <ol class="mt-8 grid gap-4 md:grid-cols-3">
+        {c.layers.items.map((l, i) => (
+          <li class="card reveal p-7">
+            <span class="text-[14px] font-semibold text-ink-2">{i + 1} · {l.who}</span>
+            <h3 class="mt-2 text-[24px]">{l.t}</h3>
+            <p class="mt-2 text-ink-2">{l.d}</p>
+          </li>
+        ))}
+      </ol>
+    </div>
+  </section>
+
+  <section class="pb-20 md:pb-28" aria-labelledby="contact-h">
+    <div class="container-site">
+      <div class="card grid gap-6 p-7 md:grid-cols-2 md:p-10">
+        <div>
+          <h2 id="contact-h" class="text-[28px]">Contact</h2>
+          <p class="mt-2 text-ink-2">Write to us. A person will reply.</p>
+        </div>
+        <dl class="grid gap-3 text-[16px]">
+          <div><dt class="text-[14px] text-ink-2">Company</dt><dd class="font-medium">{co.legalName}</dd></div>
+          <div><dt class="text-[14px] text-ink-2">Registered in</dt><dd class="font-medium">{co.city}, UEN {co.uen}</dd></div>
+          <div><dt class="text-[14px] text-ink-2">Email</dt><dd><a class="font-medium text-accent hover:underline" href={`mailto:${co.email}`}>{co.email}</a></dd></div>
+        </dl>
+      </div>
+    </div>
+  </section>
+</Base>

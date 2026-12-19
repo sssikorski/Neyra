@@ -1,0 +1,22 @@
+---
+import LeadForm from './LeadForm.astro';
+---
+<dialog id="waitlist-dialog" class="waitlist m-auto w-[min(560px,calc(100vw-24px))] rounded-[28px] bg-white p-0 text-ink shadow-lift" aria-labelledby="waitlist-title">
+  <div class="max-h-[calc(100dvh-24px)] overflow-y-auto p-6 sm:p-8">
+    <div class="mb-5 flex items-start justify-between gap-4">
+      <div>
+        <h2 id="waitlist-title" class="text-[28px]">Get OnWise</h2>
+        <p class="mt-1 text-ink-2">Sign-up opens soon. Join the waitlist and we will write to you first.</p>
+      </div>
+      <button type="button" class="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-soft" data-close aria-label="Close">
+        <svg width="14" height="14" viewBox="0 0 14 14" aria-hidden="true"><path d="M2 2l10 10M12 2L2 12" stroke="#0A0B0F" stroke-width="1.8" stroke-linecap="round"/></svg>
+      </button>
+    </div>
+    <LeadForm kind="waitlist" id="wl" />
+  </div>
+</dialog>
+
+<style>
+  .waitlist[open] { animation: pop 220ms ease-out; }
+  @keyframes pop { from { opacity: 0; transform: translateY(12px) scale(0.98); } to { opacity: 1; transform: none; } }
+</style>

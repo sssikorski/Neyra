@@ -1,0 +1,72 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHeader from '../components/PageHeader.astro';
+import PhoneFrame from '../components/PhoneFrame.astro';
+import StatusTag from '../components/StatusTag.astro';
+import CtaButton from '../components/CtaButton.astro';
+import c from '../content/product.json';
+---
+<Base title={c.seo.title} description={c.seo.description}>
+  <PageHeader eyebrow={c.hero.eyebrow} title={c.hero.title} lead={c.hero.lead}>
+    <nav aria-label="Product sections" class="mt-8 flex flex-wrap justify-center gap-2">
+      {c.sections.map((s) => <a href={`#${s.id}`} class="btn btn-secondary btn-sm">{s.eyebrow}</a>)}
+    </nav>
+  </PageHeader>
+
+  {c.sections.map((s, i) => (
+    <section id={s.id} class="section scroll-mt-16" aria-labelledby={`${s.id}-h`}>
+      <div class="container-site grid items-center gap-12 md:grid-cols-2 md:gap-16">
+        <div class={`reveal ${i % 2 ? 'md:order-2' : ''}`}>
+          <p class="eyebrow">{s.eyebrow} <span class="ml-1 text-ink-2">· {s.plan}</span></p>
+          <h2 id={`${s.id}-h`} class="h-section mt-3">{s.title}</h2>
+          <p class="lead mt-4">{s.lead}</p>
+          <ul class="mt-7 divide-y divide-line/70 rounded-[24px] bg-white px-5 shadow-soft">
+            {s.items.map((it) => (
+              <li class="py-3.5 text-[16px]">{it.t}<StatusTag status={it.s} /></li>
+            ))}
+          </ul>
+        </div>
+        <div class={`reveal ${i % 2 ? 'md:order-1' : ''}`}>
+          <PhoneFrame screen={s.screen as 'chats'} alt={s.alt} eager={i === 0} />
+        </div>
+      </div>
+    </section>
+  ))}
+
+  <section class="section" aria-labelledby="brain-h">
+    <div class="container-site">
+      <div class="max-w-2xl reveal">
+        <p class="eyebrow">{c.brain.eyebrow}</p>
+        <h2 id="brain-h" class="h-section mt-3">{c.brain.title}</h2>
+        <p class="lead mt-4">{c.brain.lead}</p>
+      </div>
+      <ul class="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-5">
+        {c.brain.items.map((b) => (
+          <li class="card reveal p-6"><h3 class="text-[19px] tracking-[-0.02em]">{b.t}</h3><p class="mt-1.5 text-[15px] text-ink-2">{b.d}</p></li>
+        ))}
+      </ul>
+    </div>
+  </section>
+
+  <section class="pb-20 md:pb-28" aria-labelledby="next-h">
+    <div class="container-site grid gap-6 md:grid-cols-2">
+      <div class="card reveal p-7 md:p-9">
+        <h2 id="next-h" class="text-[26px]">{c.next.title}</h2>
+        <p class="mt-2 text-ink-2">{c.next.lead}</p>
+        <ul class="mt-5 space-y-2.5">
+          {c.next.items.map((n) => <li class="flex gap-3"><span class="mt-[9px] h-1.5 w-1.5 shrink-0 rounded-full bg-muted" aria-hidden="true"></span>{n}</li>)}
+        </ul>
+      </div>
+      <div class="card reveal flex flex-col justify-between gap-6 p-7 md:p-9">
+        <div>
+          <h2 class="text-[26px]">About the Beta label</h2>
+          <p class="mt-2 text-ink-2">{c.betaNote}</p>
+        </div>
+        <div class="flex flex-col gap-3 sm:flex-row">
+          <CtaButton label="Get OnWise, free" />
+          <a href="/pricing" class="btn btn-secondary">See pricing</a>
+        </div>
+      </div>
+    </div>
+  </section>
+</Base>

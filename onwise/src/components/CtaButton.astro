@@ -1,0 +1,22 @@
+---
+/**
+ * "Get OnWise" button. In waitlist mode it opens the waitlist dialog
+ * (no-JS fallback: /start). Switch site.json signup.mode to "link" to send
+ * people to the real sign-up URL instead.
+ */
+import { signupHref, isWaitlist } from '../lib/site';
+interface Props {
+  label?: string;
+  variant?: 'primary' | 'secondary' | 'accent' | 'light';
+  size?: 'md' | 'sm';
+  event?: string;
+  class?: string;
+}
+const { label = 'Get OnWise', variant = 'primary', size = 'md', event, class: cls = '' } = Astro.props;
+---
+<a
+  href={signupHref()}
+  class={`btn btn-${variant} ${size === 'sm' ? 'btn-sm' : ''} ${cls}`}
+  data-waitlist={isWaitlist ? '' : undefined}
+  data-event={event}
+>{label}</a>

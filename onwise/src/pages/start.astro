@@ -1,0 +1,48 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHeader from '../components/PageHeader.astro';
+import LeadForm from '../components/LeadForm.astro';
+const steps = [
+  { t: 'You', d: 'Create your account.' },
+  { t: 'Your company', d: 'Tell us about your company. It joins the network through Wise Office.' },
+  { t: 'Your plan', d: 'Pick OnWise Free or Pro.' },
+];
+---
+<Base title="Get OnWise: join the waitlist | OnWise" description="Sign-up for OnWise opens soon. Join the waitlist and we will write to you first.">
+  <PageHeader eyebrow="Get OnWise" title="Sign-up opens soon." lead="Join the waitlist and we will write to you first." />
+
+  <section class="pb-16 md:pb-24" aria-label="Waitlist">
+    <div class="container-site grid gap-6 md:grid-cols-[1fr_1.4fr]">
+      <div class="card p-7">
+        <h2 class="text-[24px]">How sign-up works</h2>
+        <ol class="mt-5 grid gap-5">
+          {steps.map((s, i) => (
+            <li class="flex gap-4">
+              <span class="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-ink text-[14px] font-semibold text-white">{i + 1}</span>
+              <div><h3 class="text-[17px] tracking-[-0.01em]">{s.t}</h3><p class="text-[15px] text-ink-2">{s.d}</p></div>
+            </li>
+          ))}
+        </ol>
+      </div>
+      <div class="card p-6 md:p-9">
+        <LeadForm kind="waitlist" id="start" />
+      </div>
+    </div>
+  </section>
+
+  <section id="sign-in" class="pb-20 md:pb-28 scroll-mt-20" aria-labelledby="signin-h">
+    <div class="container-site">
+      <div class="card p-7 text-center md:p-10">
+        <h2 id="signin-h" class="text-[26px]">Sign in</h2>
+        <p class="mx-auto mt-2 max-w-lg text-ink-2">Sign-in opens with the app. Join the waitlist above and we will send you access.</p>
+      </div>
+    </div>
+  </section>
+  <script is:inline>
+    // No-JS fallback: the API redirects back here with ?sent=1
+    if (location.search.includes('sent=1')) {
+      var f = document.querySelector('form[data-lead-form]');
+      if (f) { f.classList.add('hidden'); f.nextElementSibling.classList.remove('hidden'); }
+    }
+  </script>
+</Base>

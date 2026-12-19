@@ -1,0 +1,8 @@
+---
+import pricing from '../content/pricing.json';
+const def = pricing.defaultCurrency;
+const { dark = false } = Astro.props as { dark?: boolean };
+---
+<div class={`seg ${dark ? 'seg-dark' : ''}`} role="group" aria-label="Currency" data-currency-toggle>
+  {pricing.currencies.map((c) => <button type="button" data-cur={c} aria-pressed={String(c === def)}>{c}</button>)}
+</div>

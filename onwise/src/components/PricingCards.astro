@@ -1,0 +1,47 @@
+---
+import pricing from '../content/pricing.json';
+import CtaButton from './CtaButton.astro';
+interface Props { compact?: boolean; level?: 2 | 3 }
+const { compact = false, level = 3 } = Astro.props;
+const H = `h${level}` as 'h2' | 'h3';
+const def = pricing.defaultCurrency as 'SGD' | 'USD';
+---
+<div class="grid gap-4 md:grid-cols-3 md:gap-5">
+  {pricing.plans.map((p) => (
+    <article class={`card relative flex flex-col p-6 md:p-7 ${p.recommended ? 'ring-2 ring-accent' : ''}`} aria-labelledby={`plan-${p.id}${compact ? '-t' : ''}`}>
+      <div class="flex items-center justify-between gap-2">
+        <H id={`plan-${p.id}${compact ? '-t' : ''}`} class="text-[22px]">{p.name}</H>
+        {p.recommended && <span class="chip chip-accent">Recommended</span>}
+      </div>
+      <p class="mt-1 text-[15px] text-ink-2">{p.summary}</p>
+      <div class="mt-5 min-h-[64px]">
+        {p.price ? (
+          <p class="flex flex-wrap items-baseline gap-x-2">
+            <span class="text-[34px] font-semibold tracking-[-0.03em]" data-price data-sgd={p.price.SGD} data-usd={p.price.USD}>{p.price[def]}</span>
+            {p.period && <span class="text-[15px] text-ink-2">{p.period}</span>}
+          </p>
+        ) : (
+          <p class="text-[34px] font-semibold tracking-[-0.03em]">{p.priceLabel}</p>
+        )}
+        {p.note && <p class="mt-1 text-[14px] text-ink-2">{p.note}</p>}
+      </div>
+      {!compact && (
+        <ul class="mt-5 space-y-2.5 text-[15px]">
+          {p.features.map((f) => (
+            <li class="flex gap-2.5">
+              <svg class="mt-[3px] shrink-0" width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="8" fill="#E6ECFE"/><path d="M4.8 8.2l2.1 2.1 4.3-4.5" stroke="#2C55F0" stroke-width="1.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              <span>{f}</span>
+            </li>
+          ))}
+        </ul>
+      )}
+      <div class="mt-auto pt-6">
+        {p.cta.action === 'waitlist' ? (
+          <CtaButton label={p.cta.label} variant={p.recommended ? 'accent' : 'secondary'} class="w-full" />
+        ) : (
+          <a href={p.cta.href} class="btn btn-primary w-full">{p.cta.label}</a>
+        )}
+      </div>
+    </article>
+  ))}
+</div>

@@ -1,0 +1,86 @@
+{
+  "_comment": "All prices live here. Pro price is not final: keep price null to show 'Coming soon'.",
+  "defaultCurrency": "SGD",
+  "currencies": ["SGD", "USD"],
+  "plans": [
+    {
+      "id": "free",
+      "name": "OnWise Free",
+      "summary": "Your assistant and your Company Brain.",
+      "price": { "SGD": "S$0", "USD": "US$0" },
+      "period": "",
+      "recommended": false,
+      "cta": { "label": "Get OnWise, free", "action": "waitlist" },
+      "features": [
+        "OnWise GPT, the assistant",
+        "Company Brain setup",
+        "One assistant, no departments",
+        "Browse the network",
+        "Runs in the Wise Data cloud"
+      ]
+    },
+    {
+      "id": "pro",
+      "name": "OnWise Pro",
+      "summary": "The full messenger and your AI office.",
+      "price": null,
+      "priceLabel": "Coming soon",
+      "period": "",
+      "recommended": true,
+      "cta": { "label": "Join the waitlist", "action": "waitlist" },
+      "features": [
+        "All of OnWise Free",
+        "Full messenger and calls",
+        "AI office: CEO and C-level agents",
+        "Deals inside the chat",
+        "Full member of the network",
+        "Radar: your agent finds partners",
+        "Runs in the Wise Data cloud"
+      ]
+    },
+    {
+      "id": "office",
+      "name": "Wise Office",
+      "summary": "For companies. Your team, roles and private node.",
+      "price": { "SGD": "S$498", "USD": "US$369" },
+      "period": "/ month, unlimited seats",
+      "note": "Node hardware and deployment scoped separately.",
+      "recommended": false,
+      "cta": { "label": "Book a demo", "action": "link", "href": "/office#demo" },
+      "features": [
+        "All of OnWise Pro",
+        "Team account",
+        "Roles: Founder, CEO, C-level, Employee",
+        "CRM and storage",
+        "Setup by Wise Data",
+        "Option: private node in your office"
+      ]
+    }
+  ],
+  "faq": [
+    {
+      "q": "How do I sign up?",
+      "a": "Through the Wise Office onboarding: first you, then your company. At the end you pick OnWise Free or Pro. Sign-up is not public yet, so join the waitlist and we will write to you."
+    },
+    {
+      "q": "What is the difference between Free and Pro?",
+      "a": "Free gives you OnWise GPT and Company Brain setup, with one assistant. Pro adds the full messenger, calls, the AI office with CEO and C-level agents, deals in the chat, full network membership and Radar."
+    },
+    {
+      "q": "Why is there no Pro price yet?",
+      "a": "The Pro price is not final. We will publish it here once it is set. Join the waitlist to hear first."
+    },
+    {
+      "q": "Where does my data live?",
+      "a": "Free and Pro run in the Wise Data cloud. Only Wise Office on a private node keeps your data inside your company. See Security for details."
+    },
+    {
+      "q": "What does Wise Office add?",
+      "a": "A team account with roles (Founder, CEO, C-level, Employee), CRM, storage and setup by Wise Data. You can also run it on a private node in your office."
+    },
+    {
+      "q": "Is the node hardware included in the Wise Office price?",
+      "a": "No. Node hardware and deployment are scoped separately, based on your team and setup. Book a demo to talk it through."
+    }
+  ]
+}

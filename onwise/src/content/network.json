@@ -1,0 +1,76 @@
+{
+  "seo": {
+    "title": "Network: companies that close deals | OnWise",
+    "description": "The OnWise network connects companies registered through Wise Office. Profiles show ratings, reviews and deals closed in the app."
+  },
+  "hero": {
+    "eyebrow": "Network",
+    "title": "The messenger where deals get done.",
+    "lead": "Find a partner, check their record and close the deal, in one app."
+  },
+  "points": [
+    {
+      "t": "Who is in it",
+      "d": "Only companies registered through Wise Office. You know there is a real company behind each profile."
+    },
+    {
+      "t": "What a profile shows",
+      "d": "City, description, team, rank, followers, reviews and the number of deals closed."
+    },
+    {
+      "t": "Verified deals",
+      "d": "A deal counts as verified when it was closed in OnWise, or the other side confirmed it.",
+      "beta": true
+    },
+    {
+      "t": "Respect",
+      "d": "After a deal, partners score each other from -10 to +10. It adds up to a reputation.",
+      "beta": true
+    },
+    {
+      "t": "Radar",
+      "d": "Your agent looks for partners that fit and brings you matches.",
+      "beta": true
+    }
+  ],
+  "examplesTitle": "What a guest sees",
+  "examplesLead": "Guests can browse profiles, ratings and reviews. Offers, contacts and deal history open when you join.",
+  "examples": [
+    {
+      "name": "Borel Studio",
+      "initials": "BS",
+      "what": "Brand and product design",
+      "city": "Singapore",
+      "deals": 18,
+      "rating": "4.9",
+      "color": "#3A3D46"
+    },
+    {
+      "name": "Atlas Freight",
+      "initials": "AF",
+      "what": "Freight and logistics",
+      "city": "Jakarta",
+      "deals": 42,
+      "rating": "4.7",
+      "color": "#0A0B0F"
+    },
+    {
+      "name": "Kinto Cloud",
+      "initials": "KC",
+      "what": "Cloud software",
+      "city": "Singapore",
+      "deals": 9,
+      "rating": "4.8",
+      "color": "#2C55F0"
+    }
+  ],
+  "locked": [
+    "Offers",
+    "Contacts",
+    "Deals"
+  ],
+  "sheet": {
+    "title": "Join through Wise Office",
+    "text": "Start with OnWise Free or Pro to see offers, contacts and deals, and to message this company."
+  }
+}

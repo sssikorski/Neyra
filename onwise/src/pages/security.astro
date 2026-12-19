@@ -1,0 +1,51 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHeader from '../components/PageHeader.astro';
+import c from '../content/security.json';
+import { site } from '../lib/site';
+---
+<Base title={c.seo.title} description={c.seo.description}>
+  <PageHeader eyebrow={c.hero.eyebrow} title={c.hero.title} lead={c.hero.lead} />
+
+  <section class="pb-16 md:pb-24" aria-labelledby="where-h">
+    <div class="container-site">
+      <h2 id="where-h" class="h-section reveal">Where data lives</h2>
+      <ul class="mt-8 grid gap-4 md:grid-cols-2 lg:grid-cols-4">
+        {c.plans.map((p) => (
+          <li class={`card reveal p-6 ${p.private ? 'ring-2 ring-accent' : ''}`}>
+            <h3 class="text-[19px] tracking-[-0.02em]">{p.plan}</h3>
+            <p class={`mt-3 inline-flex chip ${p.private ? 'chip-accent' : 'chip-neutral'}`}>{p.where}</p>
+            <p class="mt-3 text-[15px] text-ink-2">{p.d}</p>
+          </li>
+        ))}
+      </ul>
+      <p class="mt-6 max-w-3xl text-[15px] text-ink-2">Only Wise Office on a private node keeps data inside your company. On the other plans, data is in the Wise Data cloud.</p>
+    </div>
+  </section>
+
+  <section class="section pt-0 md:pt-0" aria-labelledby="who-h">
+    <div class="container-site grid gap-10 md:grid-cols-[1fr_1.6fr]">
+      <h2 id="who-h" class="h-section reveal">Who sees what</h2>
+      <ul class="grid gap-4">
+        {c.who.map((w) => <li class="card reveal p-6"><h3 class="text-[19px] tracking-[-0.02em]">{w.t}</h3><p class="mt-1.5 text-ink-2">{w.d}</p></li>)}
+      </ul>
+    </div>
+  </section>
+
+  <section class="section pt-0 md:pt-0" aria-labelledby="agents-h">
+    <div class="container-site grid gap-10 md:grid-cols-[1fr_1.6fr]">
+      <h2 id="agents-h" class="h-section reveal">What agents can do</h2>
+      <ul class="grid gap-4 sm:grid-cols-2">
+        {c.agents.map((a) => <li class="card reveal p-6"><h3 class="flex items-center gap-2 text-[19px] tracking-[-0.02em]">{a.t}{a.beta && <span class="chip chip-neutral">Beta</span>}</h3><p class="mt-1.5 text-ink-2">{a.d}</p></li>)}
+      </ul>
+    </div>
+  </section>
+
+  <section class="pb-20 md:pb-28">
+    <div class="container-site">
+      <div class="card p-7 text-center md:p-10">
+        <p class="text-[19px]">{c.contact} <a class="font-semibold text-accent underline-offset-4 hover:underline" href={`mailto:${site.company.email}`}>{site.company.email}</a>.</p>
+      </div>
+    </div>
+  </section>
+</Base>

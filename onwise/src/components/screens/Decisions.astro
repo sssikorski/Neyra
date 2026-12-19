@@ -1,0 +1,19 @@
+<div class="scr-body">
+  <div class="scr-sub">CEO agent</div>
+  <div class="scr-title">Decisions</div>
+  <div class="scr-card" style="padding:10px">
+    <div class="scr-name">Overnight summary</div>
+    <div class="scr-msg" style="white-space:normal">Finance closed the Q4 plan. Sales drafted 4 follow-ups. 2 items need you.</div>
+  </div>
+  {[
+    ['Finance', 'Pay Kinto Cloud invoice S$2,400', 'Inside your limit'],
+    ['Sales', 'Counter Atlas Freight at 1% penalty', 'Needs your OK'],
+  ].map(([d, t, s]) => (
+    <div class="scr-card" style="padding:10px">
+      <div class="flex items-center justify-between"><span class="scr-k">{d}</span><span class={`scr-chip ${s === 'Needs your OK' ? 'blue' : 'grey'}`}>{s}</span></div>
+      <div class="scr-name" style="margin-top:4px">{t}</div>
+      <div class="mt-2 grid grid-cols-2 gap-1.5"><span class="scr-btn dark">Approve</span><span class="scr-btn light">Challenge this</span></div>
+      <div class="mt-1.5 grid grid-cols-2 gap-1.5"><span class="scr-btn light">Hand off</span><span class="scr-btn light">Later</span></div>
+    </div>
+  ))}
+</div>

@@ -1,0 +1,148 @@
+---
+import Base from '../layouts/Base.astro';
+import PhoneFrame from '../components/PhoneFrame.astro';
+import CtaButton from '../components/CtaButton.astro';
+import FeatureRow from '../components/FeatureRow.astro';
+import PricingCards from '../components/PricingCards.astro';
+import home from '../content/home.json';
+import { EVENTS } from '../lib/site';
+
+const alts: Record<string, string> = {
+  chats: 'OnWise Chats screen: one list with agents, teams and partner companies.',
+  office: 'Office screen in Company Brain: CEO agent always on, departments switched on or off.',
+  promises: 'A chat with a promise card, a reminder and three meeting times to pick from.',
+  deal: 'A deal card inside a chat: terms marked Agreed or Open, with Accept, Counter and Decline.',
+  network: 'A company profile with a Verified chip, deals closed, reviews and locked blocks.',
+};
+const { hero, problem, steps, features, control, pricingTeaser, finalCta } = home;
+---
+<Base title={home.seo.title} description={home.seo.description}>
+  <!-- Hero -->
+  <section class="pt-10 pb-16 md:pt-20 md:pb-24" aria-labelledby="hero-h">
+    <div class="container-site grid items-center gap-12 md:grid-cols-[1.1fr_1fr] md:gap-10">
+      <div class="text-center md:text-left">
+        <h1 id="hero-h" class="h-display">{hero.headline}</h1>
+        <p class="mt-4 text-[clamp(1.5rem,4.6vw,2.25rem)] font-semibold tracking-[-0.03em] leading-[1.15] text-ink-2">{hero.sub}</p>
+        <p class="lead mx-auto mt-5 max-w-[32rem] md:mx-0">{hero.line}</p>
+        <div class="mt-8 flex flex-col gap-3 sm:flex-row sm:justify-center md:justify-start">
+          <CtaButton label={hero.primary} event={EVENTS.heroCta} />
+          <a href="#how" class="btn btn-secondary">{hero.secondary}</a>
+        </div>
+      </div>
+      <PhoneFrame screen="chats" alt={alts.chats} eager />
+    </div>
+  </section>
+
+  <!-- Problem -->
+  <section class="section pt-8 md:pt-10" aria-labelledby="problem-h">
+    <div class="container-site">
+      <h2 id="problem-h" class="sr-only">{problem.title}</h2>
+      <ul class="mx-auto grid max-w-4xl gap-2 text-center">
+        {problem.lines.map((l, i) => (
+          <li class={`reveal text-[clamp(1.75rem,6vw,3.25rem)] font-semibold tracking-[-0.03em] leading-[1.12] ${i === 2 ? 'text-ink' : 'text-ink-2'}`}>{l}</li>
+        ))}
+      </ul>
+    </div>
+  </section>
+
+  <!-- How it works -->
+  <section id="how" class="section scroll-mt-16" aria-labelledby="how-h">
+    <div class="container-site">
+      <div class="mx-auto max-w-2xl text-center reveal">
+        <p class="eyebrow">{steps.eyebrow}</p>
+        <h2 id="how-h" class="h-section mt-3">{steps.title}</h2>
+      </div>
+      <ol class="mt-12 grid gap-4 md:grid-cols-3 md:gap-5">
+        {steps.items.map((s, i) => (
+          <li class="card reveal flex flex-col p-6 md:p-7">
+            <span class="flex h-9 w-9 items-center justify-center rounded-full bg-ink text-[15px] font-semibold text-white">{s.n}</span>
+            <h3 class="h-card mt-5">{s.title}</h3>
+            <p class="mt-2 text-ink-2">{s.text}</p>
+            <div class="mt-6 rounded-[20px] bg-bg p-4 text-[14px]" aria-hidden="true">
+              {i === 0 && (
+                <div class="flex flex-col gap-2">
+                  <span class="self-end rounded-[18px] rounded-br-md bg-ink px-3.5 py-2 text-white">What's the move on Atlas Freight?</span>
+                  <span class="self-start text-[13px] text-ink-2">Atlas Freight is an example company</span>
+                </div>
+              )}
+              {i === 1 && (
+                <div class="flex items-center gap-3">
+                  <span class="flex h-9 w-9 items-center justify-center rounded-xl bg-accent text-[11px] font-bold text-white">CRO</span>
+                  <div><p class="font-semibold">Sales is drafting</p><p class="text-[13px] text-ink-2">Counter offer, 1% penalty</p></div>
+                </div>
+              )}
+              {i === 2 && (
+                <div class="flex gap-2">
+                  <span class="btn btn-primary btn-sm flex-1">Approve</span>
+                  <span class="btn btn-light btn-sm flex-1">Challenge</span>
+                </div>
+              )}
+            </div>
+          </li>
+        ))}
+      </ol>
+    </div>
+  </section>
+
+  <!-- Features -->
+  {features.map((f, i) => (
+    <FeatureRow
+      eyebrow={f.eyebrow}
+      title={f.title}
+      text={f.text}
+      points={f.points}
+      screen={f.screen as 'office'}
+      alt={alts[f.screen]}
+      flip={i % 2 === 1}
+      beta={f.beta}
+    />
+  ))}
+
+  <!-- You stay in control (the one dark section) -->
+  <section class="dark-section section" aria-labelledby="control-h">
+    <div class="container-site">
+      <div class="max-w-2xl reveal">
+        <p class="eyebrow text-[#9DB2FF]">{control.eyebrow}</p>
+        <h2 id="control-h" class="h-section mt-3">{control.title}</h2>
+        <p class="lead mt-4 text-[#C5C9D3]">{control.text}</p>
+      </div>
+      <ul class="mt-12 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+        {control.items.map((c) => (
+          <li class="reveal rounded-[24px] bg-white/[0.06] p-6 shadow-[inset_0_0_0_1px_rgb(255_255_255/0.08)]">
+            <h3 class="text-[19px] tracking-[-0.02em]">{c.title}</h3>
+            <p class="mt-2 text-[15px] text-[#C5C9D3]">{c.text}</p>
+          </li>
+        ))}
+      </ul>
+      <a href={control.link.href} class="mt-10 inline-flex items-center gap-2 font-semibold text-white hover:text-[#C9D5FF]">{control.link.label} <span aria-hidden="true">→</span></a>
+    </div>
+  </section>
+
+  <!-- Pricing teaser -->
+  <section class="section" aria-labelledby="pt-h">
+    <div class="container-site">
+      <div class="flex flex-col gap-4 md:flex-row md:items-end md:justify-between reveal">
+        <div>
+          <p class="eyebrow">{pricingTeaser.eyebrow}</p>
+          <h2 id="pt-h" class="h-section mt-3">{pricingTeaser.title}</h2>
+        </div>
+        <a href={pricingTeaser.link.href} class="inline-flex items-center gap-2 font-semibold text-accent hover:text-accent-deep">{pricingTeaser.link.label} <span aria-hidden="true">→</span></a>
+      </div>
+      <div class="mt-10 reveal"><PricingCards compact /></div>
+    </div>
+  </section>
+
+  <!-- Final CTA -->
+  <section class="pb-20 md:pb-28" aria-labelledby="final-h">
+    <div class="container-site">
+      <div class="reveal rounded-[28px] bg-white px-6 py-14 text-center shadow-soft md:py-20">
+        <h2 id="final-h" class="h-section">{finalCta.title}</h2>
+        <p class="lead mx-auto mt-4 max-w-xl">{finalCta.text}</p>
+        <div class="mt-8 flex flex-col justify-center gap-3 sm:flex-row">
+          <CtaButton label={finalCta.primary} />
+          <a href="/office#demo" class="btn btn-secondary">{finalCta.secondary}</a>
+        </div>
+      </div>
+    </div>
+  </section>
+</Base>

@@ -1,0 +1,67 @@
+---
+/**
+ * Phone frame with an image slot.
+ * Drop a real screenshot at public/screens/<screen>.webp (390x844 or same ratio)
+ * and it replaces the HTML placeholder at build time. No code change needed.
+ */
+import fs from 'node:fs';
+import path from 'node:path';
+import Screen from './screens/Screen.astro';
+
+interface Props {
+  screen: 'chats' | 'office' | 'promises' | 'deal' | 'network' | 'gpt' | 'decisions';
+  alt: string;
+  eager?: boolean;
+  caption?: string | false;
+  class?: string;
+}
+const { screen, alt, eager = false, caption = 'Demo companies and data', class: cls = '' } = Astro.props;
+const file = `/screens/${screen}.webp`;
+const hasImage = fs.existsSync(path.join(process.cwd(), 'public', file));
+---
+<div class={`phone mx-auto w-full max-w-[300px] ${cls}`}>
+  <div class="phone-body">
+    <div class="phone-screen">
+      {hasImage ? (
+        <img src={file} alt={alt} width="390" height="844" loading={eager ? 'eager' : 'lazy'} decoding="async" fetchpriority={eager ? 'high' : undefined} class="h-full w-full object-cover" />
+      ) : (
+        <div role="img" aria-label={alt} class="h-full w-full">
+          <div aria-hidden="true" class="h-full w-full"><Screen id={screen} /></div>
+        </div>
+      )}
+    </div>
+    <span class="phone-island" aria-hidden="true"></span>
+  </div>
+  {caption && <p class="mt-4 text-center text-[13px] text-ink-2"><span class="chip chip-example">Example</span> <span class="ml-1">{caption}</span></p>}
+</div>
+
+<style>
+  .phone-body {
+    position: relative;
+    aspect-ratio: 390 / 844;
+    padding: 9px;
+    border-radius: 48px;
+    background: #0A0B0F;
+    box-shadow:
+      0 0 0 1.5px #2A2C33 inset,
+      0 40px 80px -30px rgb(10 11 15 / 0.45),
+      0 12px 30px -12px rgb(10 11 15 / 0.25);
+  }
+  .phone-screen {
+    position: relative;
+    height: 100%;
+    overflow: hidden;
+    border-radius: 39px;
+    background: #F4F5F7;
+  }
+  .phone-island {
+    position: absolute;
+    top: 19px;
+    left: 50%;
+    width: 84px;
+    height: 24px;
+    transform: translateX(-50%);
+    border-radius: 999px;
+    background: #0A0B0F;
+  }
+</style>

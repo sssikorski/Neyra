@@ -1,0 +1,38 @@
+---
+import PhoneFrame from './PhoneFrame.astro';
+interface Props {
+  eyebrow: string;
+  title: string;
+  text: string;
+  points?: string[];
+  screen: 'chats' | 'office' | 'promises' | 'deal' | 'network' | 'gpt' | 'decisions';
+  alt: string;
+  flip?: boolean;
+  beta?: boolean;
+  id?: string;
+}
+const { eyebrow, title, text, points = [], screen, alt, flip = false, beta = false, id } = Astro.props;
+---
+<section class="section" id={id} aria-labelledby={id ? `${id}-h` : undefined}>
+  <div class="container-site grid items-center gap-12 md:grid-cols-2 md:gap-16">
+    <div class={`reveal ${flip ? 'md:order-2' : ''}`}>
+      <p class="eyebrow flex items-center gap-2">{eyebrow}{beta && <span class="chip chip-neutral">Beta</span>}</p>
+      <h2 id={id ? `${id}-h` : undefined} class="h-section mt-3">{title}</h2>
+      <p class="lead mt-4 max-w-[30rem]">{text}</p>
+      {points.length > 0 && (
+        <ul class="mt-6 space-y-3">
+          {points.map((p) => (
+            <li class="flex gap-3 text-[16px]">
+              <span class="mt-[9px] h-1.5 w-1.5 shrink-0 rounded-full bg-accent" aria-hidden="true"></span>
+              <span>{p}</span>
+            </li>
+          ))}
+        </ul>
+      )}
+      <slot />
+    </div>
+    <div class={`reveal ${flip ? 'md:order-1' : ''}`}>
+      <PhoneFrame screen={screen} alt={alt} />
+    </div>
+  </div>
+</section>

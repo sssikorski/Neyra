@@ -1,0 +1,35 @@
+{
+  "seo": {
+    "title": "About Wise Data | OnWise",
+    "description": "OnWise is built by Wise Data Pte. Ltd., Singapore, for founders and teams in Singapore and Southeast Asia."
+  },
+  "hero": {
+    "eyebrow": "About",
+    "title": "Built in Singapore, for companies that run on chat.",
+    "lead": "OnWise is a product of Wise Data Pte. Ltd. We build it for founders, their teams and their partners in Singapore and Southeast Asia, with Indonesia first."
+  },
+  "why": {
+    "title": "Why we build OnWise",
+    "text": "Many companies run sales, finance and operations through chat threads, email and spreadsheets. Promises get lost and follow-ups eat the day. We want one app where agents do the groundwork and people make the calls."
+  },
+  "layers": {
+    "title": "Three layers",
+    "items": [
+      {
+        "t": "OnWise",
+        "d": "The app people use: messenger, assistant, network.",
+        "who": "For people"
+      },
+      {
+        "t": "Wise Office",
+        "d": "Your company's AI office: departments, agents, Company Brain, CRM, storage.",
+        "who": "For companies"
+      },
+      {
+        "t": "Private node",
+        "d": "Hardware in your office where your data stays.",
+        "who": "For Wise Office customers"
+      }
+    ]
+  }
+}
