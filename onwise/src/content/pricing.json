@@ -1,19 +1,29 @@
 {
   "_comment": "All prices live here. Pro price is not final: keep price null to show 'Coming soon'.",
   "defaultCurrency": "SGD",
-  "currencies": ["SGD", "USD"],
+  "currencies": [
+    "SGD",
+    "USD"
+  ],
   "plans": [
     {
       "id": "free",
       "name": "OnWise Free",
-      "summary": "Your assistant and your Company Brain.",
-      "price": { "SGD": "S$0", "USD": "US$0" },
+      "summary": "Your office in one assistant.",
+      "price": {
+        "SGD": "S$0",
+        "USD": "US$0"
+      },
       "period": "",
       "recommended": false,
-      "cta": { "label": "Get OnWise, free", "action": "waitlist" },
+      "cta": {
+        "label": "Get OnWise, free",
+        "action": "waitlist"
+      },
       "features": [
-        "OnWise GPT, the assistant",
-        "Company Brain setup",
+        "OnWise: an assistant that answers, drafts and plans",
+        "Company Brain and Storage",
+        "Documents, Calendar, CRM and Meet",
         "One assistant, no departments",
         "Browse the network",
         "Runs in the Wise Data cloud"
@@ -22,18 +32,21 @@
     {
       "id": "pro",
       "name": "OnWise Pro",
-      "summary": "The full messenger and your AI office.",
+      "summary": "AI departments, a messenger and a network, in one place.",
       "price": null,
       "priceLabel": "Coming soon",
       "period": "",
       "recommended": true,
-      "cta": { "label": "Join the waitlist", "action": "waitlist" },
+      "cta": {
+        "label": "Join the waitlist",
+        "action": "waitlist"
+      },
       "features": [
         "All of OnWise Free",
-        "Full messenger and calls",
-        "AI office: CEO and C-level agents",
-        "Deals inside the chat",
-        "Full member of the network",
+        "AI departments, each with a lead and agents",
+        "Messenger, deals in chat and calls",
+        "Decisions inbox",
+        "Discover and a public Company Brain page",
         "Radar: your agent finds partners",
         "Runs in the Wise Data cloud"
       ]
@@ -42,11 +55,18 @@
       "id": "office",
       "name": "Wise Office",
       "summary": "For companies. Your team, roles and private node.",
-      "price": { "SGD": "S$498", "USD": "US$369" },
+      "price": {
+        "SGD": "S$498",
+        "USD": "US$369"
+      },
       "period": "/ month, unlimited seats",
       "note": "Node hardware and deployment scoped separately.",
       "recommended": false,
-      "cta": { "label": "Book a demo", "action": "link", "href": "/office#demo" },
+      "cta": {
+        "label": "Book a demo",
+        "action": "link",
+        "href": "/office#demo"
+      },
       "features": [
         "All of OnWise Pro",
         "Team account",

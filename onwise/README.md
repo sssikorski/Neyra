@@ -56,19 +56,29 @@ src/pages/api/lead.ts the serverless endpoint
 scripts/              preview server, copy check, screenshots, OG image
 ```
 
+## Design source: OnWise Light
+
+The design system and the screens come from the OnWise Light prototype (artifact YFMLd3Y5trAqrZsgwt8yNG):
+Inter Tight, headlines at weight 600 with -0.045em tracking and a muted #8C919C line, 52px pill buttons,
+24px cards with soft shadows, agent tiles, bottom sheets, and the OnWise mark (`public/brand/`).
+The phone screens in `public/screens/` are screenshots of the running prototype, taken at 390x844 @2x.
+
 ## Real screenshots
 
-Put real app screenshots (390x844 or the same ratio, WebP) here. The build picks them up automatically and drops the HTML placeholder:
+Screens are real prototype screenshots (390x844 @2x, WebP). Replace a file to update it; delete it and the HTML placeholder comes back:
 
 | File | Used on |
 |---|---|
-| `public/screens/chats.webp` | Home hero, Product (Messenger) |
-| `public/screens/office.webp` | Home (AI office), Wise Office |
-| `public/screens/promises.webp` | Home (Promises and meetings) |
-| `public/screens/deal.webp` | Home (Deals), Product (Deals) |
-| `public/screens/network.webp` | Home (Network), Network |
-| `public/screens/gpt.webp` | Product (OnWise GPT) |
-| `public/screens/decisions.webp` | Product (AI office) |
+| `public/screens/chats.webp` | Home hero (chat list, Office folder) |
+| `public/screens/office.webp` | Home (Office), Product (Your organization), Wise Office |
+| `public/screens/promises.webp` | Home (Promises) |
+| `public/screens/deal.webp` | Home and Product (Deal rooms) |
+| `public/screens/network.webp` | Home (Profile and Discover), Network |
+| `public/screens/decisions.webp` | Home (You stay in control), Product (Decisions) |
+| `public/screens/companies.webp` | Product (Chats) |
+| `public/screens/gpt.webp` | Product (OnWise) |
+| `public/screens/discover.webp` | Product (Profile and Discover) |
+| `public/screens/ceo.webp` | spare: CEO agent chat |
 
 Each phone has an "Example: Demo companies and data" caption. Turn it off with `caption={false}` once screens show real data.
 

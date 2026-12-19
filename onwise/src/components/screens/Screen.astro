@@ -8,7 +8,7 @@ import Gpt from './Gpt.astro';
 import Decisions from './Decisions.astro';
 const { id } = Astro.props as { id: string };
 const map = { chats: Chats, office: Office, promises: Promises, deal: Deal, network: Network, gpt: Gpt, decisions: Decisions } as const;
-const C = map[id as keyof typeof map];
+const C = map[id as keyof typeof map] ?? Chats;
 ---
 <div class="scr">
   <div class="scr-status"><span>9:41</span><span class="scr-icons"><i></i><i></i><b></b></span></div>

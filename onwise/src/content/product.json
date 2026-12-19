@@ -1,61 +1,207 @@
 {
-  "seo": { "title": "Product: messenger, OnWise GPT, AI office and deals | OnWise", "description": "One app for chats, your assistant, your AI office and deals with other companies. Agents prepare the work. You approve it." },
-  "hero": { "eyebrow": "Product", "title": "One app. Four jobs.", "lead": "Talk to people and partners, ask your assistant, run your AI office and close deals, in one place." },
+  "seo": {
+    "title": "Product: chats, decisions, OnWise, your organization, deal rooms | OnWise",
+    "description": "One app for chats, your assistant, your AI office and deals with other companies. Agents prepare the work. You approve it."
+  },
+  "hero": {
+    "eyebrow": "Product",
+    "title": "What your company says, decides and signs.",
+    "lead": "Chats, Decisions, OnWise, Your organization and deal rooms, in one app. Here is each part, the way it looks in the app."
+  },
   "betaNote": "Beta means it works today with demo data or a simulated step. We label it so you know what to expect.",
   "sections": [
     {
-      "id": "messenger", "eyebrow": "Messenger", "plan": "Pro", "screen": "chats",
+      "id": "chats",
+      "eyebrow": "Chats",
+      "plan": "Pro",
+      "screen": "companies",
       "title": "Your conversations, one list.",
-      "lead": "People, companies, teams and agents sit in one list, sorted by what you need now.",
-      "alt": "Chats list with agents, team chats and partner companies.",
+      "lead": "Office, Team, People and Companies are folders in one list. Each chat keeps its topics, promises and meetings, and tells you where things stand.",
+      "alt": "A chat with a client company: where things stand, the open deal and a meeting request.",
       "items": [
-        { "t": "One list for people, companies, teams and agents", "s": "live" },
-        { "t": "Topics inside a chat. In agent chats, a topic is a task with a status.", "s": "live" },
-        { "t": "Chat tools for each chat: Topics, Promises, Meetings, Tools, Info", "s": "live" },
-        { "t": "Quiet mode per chat", "s": "live" },
-        { "t": "Promises: a message with a commitment and a date becomes a promise, with reminders", "s": "beta" },
-        { "t": "Meetings: send three free times, the other side picks one", "s": "beta" },
-        { "t": "Email as chats, with drafts prepared by an agent", "s": "beta" },
-        { "t": "Calls with meeting notes: summary, decisions, actions, promises", "s": "beta" }
+        {
+          "t": "One list for people, companies, teams and agents",
+          "s": "live"
+        },
+        {
+          "t": "Topics inside a chat. In agent chats, a topic is a task with a status.",
+          "s": "live"
+        },
+        {
+          "t": "Chat tools for each chat: Topics, Promises, Meetings, Tools, Info",
+          "s": "live"
+        },
+        {
+          "t": "Quiet mode per chat",
+          "s": "live"
+        },
+        {
+          "t": "Promises: a message with a commitment and a date becomes a promise, with reminders",
+          "s": "beta"
+        },
+        {
+          "t": "Meetings: send three free times, the other side picks one",
+          "s": "beta"
+        },
+        {
+          "t": "Email as chats, with drafts prepared by an agent",
+          "s": "beta"
+        },
+        {
+          "t": "Calls with meeting notes: summary, decisions, actions, promises",
+          "s": "beta"
+        }
       ]
     },
     {
-      "id": "gpt", "eyebrow": "OnWise GPT", "plan": "Free and Pro", "screen": "gpt",
+      "id": "decisions",
+      "eyebrow": "Decisions",
+      "plan": "Pro",
+      "screen": "decisions",
+      "title": "What needs your OK, in order.",
+      "lead": "Agents prepare. Decisions shows what is ready, what is at stake and how long it has waited.",
+      "alt": "The Decisions screen: an overnight summary and items to approve, ordered money and risk first.",
+      "items": [
+        {
+          "t": "Decisions: what agents prepared and what needs your OK",
+          "s": "beta"
+        },
+        {
+          "t": "Approve, Challenge this, Hand off or Later on each item",
+          "s": "beta"
+        },
+        {
+          "t": "Overnight: what your agents did while you were away",
+          "s": "beta"
+        },
+        {
+          "t": "Promises: what you owe and what is owed to you, with a nudge",
+          "s": "beta"
+        }
+      ]
+    },
+    {
+      "id": "onwise",
+      "eyebrow": "OnWise",
+      "plan": "Free and Pro",
+      "screen": "gpt",
       "title": "Ask. It answers from your business.",
       "lead": "Your assistant opens with one question: \"What's the move?\"",
-      "alt": "OnWise GPT answering a question with sources and asking before it sends a counter offer.",
+      "alt": "OnWise answering a question about a client renewal, with sources from call notes and a draft.",
       "items": [
-        { "t": "Chat history, voice input, files and photos", "s": "live" },
-        { "t": "Side menu: Company Brain, Storage, Documents, CRM, Meet, Calendar", "s": "live" },
-        { "t": "Answers from your chats, calendar and Company Brain, with sources", "s": "beta" },
-        { "t": "Commands like \"Archive the Sales chat\". It says what it will do and waits for yes.", "s": "beta" },
-        { "t": "Ideas and bugs: a chat with the Wise Data team, with text, voice and screenshots", "s": "beta" }
+        {
+          "t": "Chat history, voice input, files and photos",
+          "s": "live"
+        },
+        {
+          "t": "Side menu: Company Brain, Storage, Documents, CRM, Meet, Calendar",
+          "s": "live"
+        },
+        {
+          "t": "Answers from your chats, calendar and Company Brain, with sources",
+          "s": "beta"
+        },
+        {
+          "t": "Commands like \"Archive the Sales chat\". It says what it will do and waits for yes.",
+          "s": "beta"
+        },
+        {
+          "t": "Ideas and bugs: a chat with the Wise Data team, with text, voice and screenshots",
+          "s": "beta"
+        }
       ]
     },
     {
-      "id": "office", "eyebrow": "AI office", "plan": "Pro and Wise Office", "screen": "decisions",
+      "id": "organization",
+      "eyebrow": "Your organization",
+      "plan": "Pro and Wise Office",
+      "screen": "office",
       "title": "Your departments, as agents.",
-      "lead": "A CEO agent is always on. Switch on C-level agents for the work you have.",
-      "alt": "Decisions screen with an overnight summary and items to approve, challenge, hand off or do later.",
+      "lead": "A CEO agent is always on. Switch on departments for the work you have. Each has a lead and agents.",
+      "alt": "Your organization: departments such as Finance, Operations, Sales and Marketing, each switched on or off.",
       "items": [
-        { "t": "CEO agent, plus Finance, Operations, Sales, Marketing, People, Legal, Client service, IT and security, Content creation", "s": "live" },
-        { "t": "Switch each department on or off in Company Brain", "s": "live" },
-        { "t": "Each department has a chat, commands and a board with numbers", "s": "beta" },
-        { "t": "Ask a department in plain text, from the chat you are in", "s": "beta" },
-        { "t": "Decisions: Approve, Challenge this, Hand off, Later. Plus an overnight summary.", "s": "beta" },
-        { "t": "Agent limits: an agent may settle inside limits you set. Outside them, you decide.", "s": "beta" }
+        {
+          "t": "CEO agent, plus Finance, Operations, Sales, Marketing, People, Legal, Client service, IT and security, Content creation",
+          "s": "live"
+        },
+        {
+          "t": "Switch each department on or off in Company Brain",
+          "s": "live"
+        },
+        {
+          "t": "Each department has a chat, commands and a board with numbers",
+          "s": "beta"
+        },
+        {
+          "t": "Ask a department in plain text, from the chat you are in",
+          "s": "beta"
+        },
+        {
+          "t": "Agent limits: an agent may settle inside limits you set. Outside them, you decide.",
+          "s": "beta"
+        }
       ]
     },
     {
-      "id": "deals", "eyebrow": "Deals", "plan": "Pro", "screen": "deal",
+      "id": "deals",
+      "eyebrow": "Deal rooms",
+      "plan": "Pro",
+      "screen": "deal",
       "title": "The deal lives in the chat.",
-      "lead": "No separate deal page. One card in the conversation with the other company.",
-      "alt": "A deal card in a chat with terms, progress and Accept, Counter and Decline buttons.",
+      "lead": "A deal room opens inside the conversation with the other company: talk, agree terms, sign.",
+      "alt": "A deal room: steps, terms marked Agreed, and agent negotiation inside limits you set.",
       "items": [
-        { "t": "Stages, terms marked Agreed or Open, change requests", "s": "beta" },
-        { "t": "Accept, Counter or Decline from the card", "s": "beta" },
-        { "t": "Templates: supply of goods, project, service, software, referral, reseller, partnership, investment, loan, hire, lease, sponsorship, license and more", "s": "beta" },
-        { "t": "Sign, pay and approve with Face ID", "s": "beta" }
+        {
+          "t": "Stages, terms marked Agreed or Open, change requests",
+          "s": "beta"
+        },
+        {
+          "t": "Accept, Counter or Decline from the card",
+          "s": "beta"
+        },
+        {
+          "t": "Templates: supply of goods, project, service, software, referral, reseller, partnership, investment, loan, hire, lease, sponsorship, license and more",
+          "s": "beta"
+        },
+        {
+          "t": "Sign, pay and approve with Face ID",
+          "s": "beta"
+        },
+        {
+          "t": "Agent negotiation: your agent may settle inside limits you set",
+          "s": "beta"
+        }
+      ]
+    },
+    {
+      "id": "discover",
+      "eyebrow": "Profile and Discover",
+      "plan": "Free and Pro",
+      "screen": "discover",
+      "title": "Find the partners worth your time.",
+      "lead": "Company and person profiles, and a Market view of who fits what you need.",
+      "alt": "Discover: the Market radar showing companies that match, and how many are worth attention today.",
+      "items": [
+        {
+          "t": "Company and person profiles: cover, description, city, team, followers, reviews",
+          "s": "live"
+        },
+        {
+          "t": "Discover: search companies, people, agents and offers",
+          "s": "live"
+        },
+        {
+          "t": "Verified deals: closed in OnWise, or confirmed by the other side",
+          "s": "beta"
+        },
+        {
+          "t": "Reputation and Respect: partners score each other after a deal",
+          "s": "beta"
+        },
+        {
+          "t": "Radar: your agent finds partners and brings matches",
+          "s": "beta"
+        }
       ]
     }
   ],
@@ -64,11 +210,26 @@
     "title": "Tell OnWise about your company once.",
     "lead": "Company Brain holds what your agents need to know.",
     "items": [
-      { "t": "Setup", "d": "Your intent and your story." },
-      { "t": "Office", "d": "Which agents are on." },
-      { "t": "Public", "d": "What the network sees." },
-      { "t": "Storage", "d": "Your files in one place." },
-      { "t": "Learned", "d": "What agents learned from your edits." }
+      {
+        "t": "Setup",
+        "d": "Your intent and your story."
+      },
+      {
+        "t": "Office",
+        "d": "Which agents are on."
+      },
+      {
+        "t": "Public",
+        "d": "What the network sees."
+      },
+      {
+        "t": "Storage",
+        "d": "Your files in one place."
+      },
+      {
+        "t": "Learned",
+        "d": "What agents learned from your edits."
+      }
     ]
   },
   "next": {

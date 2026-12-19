@@ -42,45 +42,45 @@
   },
   "features": [
     {
-      "eyebrow": "AI office",
+      "eyebrow": "Office",
       "title": "Your office, in the chat.",
-      "text": "A CEO agent and C-level agents for finance, operations, sales and marketing work in chats, like colleagues. Switch each one on or off in the Office.",
+      "text": "A CEO agent and your departments sit in the Office folder of your chats. Each department has a lead and agents. Switch them on in Your organization.",
       "points": [
         "CEO agent always on",
-        "Switch departments on in Company Brain",
+        "Finance, Operations, Sales, Marketing and more",
         "Ask a department from the chat you are in"
       ],
       "screen": "office",
       "beta": false
     },
     {
-      "eyebrow": "Promises and meetings",
+      "eyebrow": "Promises",
       "title": "Promises that don't slip.",
-      "text": "When a message holds a commitment and a date, OnWise turns it into a promise, with a reminder. Send three free times and let the other side pick one.",
+      "text": "When a message holds a commitment and a date, OnWise turns it into a promise. You see what you owe and what is owed to you, with a nudge ready to send.",
       "points": [
-        "\"You owe\" and \"they owe\" in one place",
+        "\"You owe\" and \"Owed to you\" in one list",
         "Reminders before the date",
-        "Meetings land in both calendars"
+        "Meeting times that land in both calendars"
       ],
       "screen": "promises",
       "beta": true
     },
     {
-      "eyebrow": "Deals",
+      "eyebrow": "Deal rooms",
       "title": "Close the deal in the chat.",
-      "text": "Terms, steps, signatures and payments sit in one card, inside the conversation with the other company. Accept, counter or decline.",
+      "text": "A deal room opens inside the conversation with the other company. Steps, terms and signatures sit in one place.",
       "points": [
-        "Agreed and open terms side by side",
-        "Templates for supply, service, partnership and more",
+        "Terms marked Agreed or Open",
+        "Your agent may settle inside the limits you set",
         "Face ID to sign and pay"
       ],
       "screen": "deal",
       "beta": true
     },
     {
-      "eyebrow": "Network",
+      "eyebrow": "Profile and Discover",
       "title": "A network of companies that close deals.",
-      "text": "Only companies registered through Wise Office are in it. Profiles show ratings, reviews and deals closed in OnWise.",
+      "text": "Only companies registered through Wise Office are in it. Profiles show the verified badge, deals closed and reputation.",
       "points": [
         "Verified deals on profiles",
         "Reputation from real partners",
@@ -115,7 +115,8 @@
     "link": {
       "label": "Read how security works",
       "href": "/security"
-    }
+    },
+    "screen": "decisions"
   },
   "pricingTeaser": {
     "eyebrow": "Pricing",

@@ -1,11 +1,9 @@
 ---
+// The OnWise mark from the OnWise Light prototype (public/brand/). Dark mark on light, light mark on dark.
 interface Props { class?: string; inverted?: boolean }
 const { class: cls = '', inverted = false } = Astro.props;
 ---
-<span class={`inline-flex items-center gap-2 font-semibold tracking-[-0.03em] text-[19px] ${cls}`}>
-  <svg width="28" height="28" viewBox="0 0 28 28" aria-hidden="true" focusable="false">
-    <rect width="28" height="28" rx="9" fill="#2C55F0" />
-    <path d="M8 10.5c0-1.4 1.1-2.5 2.5-2.5h7c1.4 0 2.5 1.1 2.5 2.5v5c0 1.4-1.1 2.5-2.5 2.5h-4.2L10 20.6V18h0c-1.1-.2-2-1.2-2-2.4v-5.1Z" fill="#fff" />
-  </svg>
+<span class={`inline-flex items-center gap-2 font-semibold tracking-[-0.045em] text-[21px] ${cls}`}>
+  <img src={inverted ? '/brand/mark-light.png' : '/brand/mark-dark.png'} alt="" width="30" height="30" class="h-[30px] w-[30px] object-contain" />
   <span class={inverted ? 'text-white' : 'text-ink'}>OnWise</span>
 </span>

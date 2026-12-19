@@ -5,6 +5,7 @@ import PhoneFrame from '../components/PhoneFrame.astro';
 import StatusTag from '../components/StatusTag.astro';
 import CtaButton from '../components/CtaButton.astro';
 import c from '../content/product.json';
+import type { ScreenId } from '../lib/screens';
 ---
 <Base title={c.seo.title} description={c.seo.description}>
   <PageHeader eyebrow={c.hero.eyebrow} title={c.hero.title} lead={c.hero.lead}>
@@ -27,7 +28,7 @@ import c from '../content/product.json';
           </ul>
         </div>
         <div class={`reveal ${i % 2 ? 'md:order-1' : ''}`}>
-          <PhoneFrame screen={s.screen as 'chats'} alt={s.alt} eager={i === 0} />
+          <PhoneFrame screen={s.screen as ScreenId} alt={s.alt} eager={i === 0} />
         </div>
       </div>
     </section>

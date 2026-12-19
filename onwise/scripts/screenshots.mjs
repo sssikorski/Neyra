@@ -11,6 +11,8 @@ for (const w of widths) {
   const page = await ctx.newPage();
   for (const p of pages) {
     await page.goto(`http://localhost:4321${p}`, { waitUntil: 'networkidle' });
+    for (let y = 0; y < 20000; y += 600) { await page.evaluate((y) => window.scrollTo(0, y), y); await page.waitForTimeout(40); }
+    await page.evaluate(() => window.scrollTo(0, 0)); await page.waitForTimeout(300);
     const overflow = await page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth);
     const name = (p === '/' ? 'home' : p.slice(1).replace(/\//g, '-')) + `-${w}.png`;
     await page.screenshot({ path: `${out}/${name}`, fullPage: true });

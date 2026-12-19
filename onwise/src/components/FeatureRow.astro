@@ -1,11 +1,12 @@
 ---
 import PhoneFrame from './PhoneFrame.astro';
+import type { ScreenId } from '../lib/screens';
 interface Props {
   eyebrow: string;
   title: string;
   text: string;
   points?: string[];
-  screen: 'chats' | 'office' | 'promises' | 'deal' | 'network' | 'gpt' | 'decisions';
+  screen: ScreenId;
   alt: string;
   flip?: boolean;
   beta?: boolean;

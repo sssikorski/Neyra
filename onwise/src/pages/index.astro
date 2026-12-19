@@ -6,25 +6,26 @@ import FeatureRow from '../components/FeatureRow.astro';
 import PricingCards from '../components/PricingCards.astro';
 import home from '../content/home.json';
 import { EVENTS } from '../lib/site';
+import type { ScreenId } from '../lib/screens';
 
 const alts: Record<string, string> = {
-  chats: 'OnWise Chats screen: one list with agents, teams and partner companies.',
-  office: 'Office screen in Company Brain: CEO agent always on, departments switched on or off.',
-  promises: 'A chat with a promise card, a reminder and three meeting times to pick from.',
-  deal: 'A deal card inside a chat: terms marked Agreed or Open, with Accept, Counter and Decline.',
-  network: 'A company profile with a Verified chip, deals closed, reviews and locked blocks.',
+  chats: 'The OnWise chat list: the Office folder with the CEO agent and the Finance, Operations, Sales and Marketing departments.',
+  office: 'Your organization: departments such as Finance, Operations, Sales and Marketing, each switched on or off.',
+  promises: 'Promises: what you owe and what is owed to you, with Nudge buttons.',
+  deal: 'A deal room: steps, terms marked Agreed, and agent negotiation inside limits you set.',
+  network: 'A company profile with the verified badge, deals closed, reputation and followers.',
+  decisions: 'Decisions: an overnight summary and items to approve, ordered money and risk first.',
 };
 const { hero, problem, steps, features, control, pricingTeaser, finalCta } = home;
 ---
 <Base title={home.seo.title} description={home.seo.description}>
   <!-- Hero -->
   <section class="pt-10 pb-16 md:pt-20 md:pb-24" aria-labelledby="hero-h">
-    <div class="container-site grid items-center gap-12 md:grid-cols-[1.1fr_1fr] md:gap-10">
-      <div class="text-center md:text-left">
-        <h1 id="hero-h" class="h-display">{hero.headline}</h1>
-        <p class="mt-4 text-[clamp(1.5rem,4.6vw,2.25rem)] font-semibold tracking-[-0.03em] leading-[1.15] text-ink-2">{hero.sub}</p>
-        <p class="lead mx-auto mt-5 max-w-[32rem] md:mx-0">{hero.line}</p>
-        <div class="mt-8 flex flex-col gap-3 sm:flex-row sm:justify-center md:justify-start">
+    <div class="container-site grid items-center gap-12 md:grid-cols-[1.5fr_1fr] md:gap-12">
+      <div>
+        <h1 id="hero-h" class="h-display">{hero.headline} <span class="h-muted">{hero.sub}</span></h1>
+        <p class="lead mt-5 max-w-[32rem]">{hero.line}</p>
+        <div class="mt-8 flex flex-col gap-3 sm:flex-row">
           <CtaButton label={hero.primary} event={EVENTS.heroCta} />
           <a href="#how" class="btn btn-secondary">{hero.secondary}</a>
         </div>
@@ -67,7 +68,7 @@ const { hero, problem, steps, features, control, pricingTeaser, finalCta } = hom
               )}
               {i === 1 && (
                 <div class="flex items-center gap-3">
-                  <span class="flex h-9 w-9 items-center justify-center rounded-xl bg-accent text-[11px] font-bold text-white">CRO</span>
+                  <span class="agent-tile text-[13px]">CRO</span>
                   <div><p class="font-semibold">Sales is drafting</p><p class="text-[13px] text-ink-2">Counter offer, 1% penalty</p></div>
                 </div>
               )}
@@ -91,7 +92,7 @@ const { hero, problem, steps, features, control, pricingTeaser, finalCta } = hom
       title={f.title}
       text={f.text}
       points={f.points}
-      screen={f.screen as 'office'}
+      screen={f.screen as ScreenId}
       alt={alts[f.screen]}
       flip={i % 2 === 1}
       beta={f.beta}
@@ -101,12 +102,14 @@ const { hero, problem, steps, features, control, pricingTeaser, finalCta } = hom
   <!-- You stay in control (the one dark section) -->
   <section class="dark-section section" aria-labelledby="control-h">
     <div class="container-site">
+      <div class="grid items-center gap-12 md:grid-cols-[1.2fr_1fr]">
+      <div>
       <div class="max-w-2xl reveal">
         <p class="eyebrow text-[#9DB2FF]">{control.eyebrow}</p>
         <h2 id="control-h" class="h-section mt-3">{control.title}</h2>
         <p class="lead mt-4 text-[#C5C9D3]">{control.text}</p>
       </div>
-      <ul class="mt-12 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+      <ul class="mt-10 grid gap-4 sm:grid-cols-2">
         {control.items.map((c) => (
           <li class="reveal rounded-[24px] bg-white/[0.06] p-6 shadow-[inset_0_0_0_1px_rgb(255_255_255/0.08)]">
             <h3 class="text-[19px] tracking-[-0.02em]">{c.title}</h3>
@@ -115,6 +118,9 @@ const { hero, problem, steps, features, control, pricingTeaser, finalCta } = hom
         ))}
       </ul>
       <a href={control.link.href} class="mt-10 inline-flex items-center gap-2 font-semibold text-white hover:text-[#C9D5FF]">{control.link.label} <span aria-hidden="true">→</span></a>
+      </div>
+      <div class="reveal dark-phone"><PhoneFrame screen="decisions" alt={alts.decisions} /></div>
+      </div>
     </div>
   </section>
 
@@ -145,4 +151,7 @@ const { hero, problem, steps, features, control, pricingTeaser, finalCta } = hom
       </div>
     </div>
   </section>
+  <style>
+    .dark-phone :global(p) { color: #C5C9D3; }
+  </style>
 </Base>
