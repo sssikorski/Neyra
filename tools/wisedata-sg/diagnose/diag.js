@@ -80,7 +80,7 @@ document.getElementById('dgPrompt').addEventListener('click',async function(){
   var ok=false;try{await navigator.clipboard.writeText(PROMPT);ok=true}catch(_){}
   if(!ok){var a=document.createElement('textarea');a.value=PROMPT;a.setAttribute('readonly','');a.style.cssText='position:fixed;opacity:0';document.body.appendChild(a);a.select();
     try{ok=document.execCommand('copy')}catch(_){}a.remove()}
-  this.querySelector('span').textContent=ok?'Copied':'Copy failed';var b=this;setTimeout(function(){b.querySelector('span').textContent='Copy prompt for your LLM'},2000)});
+  this.querySelector('span').textContent=ok?'Copied':'Copy failed';var b=this;setTimeout(function(){b.querySelector('span').textContent='Ask your LLM, copy prompt'},2000)});
 
 function teamSize(t){var m=t.match(/(\d[\d,]*)\s*(?:-|to)?\s*(?:\d+\s*)?(?:-?person|people|staff|employees|lawyers|accountants|doctors|members|fte)/i)||t.match(/team of (\d[\d,]*)/i);
   return m?parseInt(m[1].replace(/,/g,''),10):0}

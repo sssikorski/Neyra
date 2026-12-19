@@ -26,7 +26,7 @@
 <link rel="alternate" hreflang="uk-UA" href="https://wisedata.sg/uk/">
 <link rel="alternate" hreflang="ar" href="https://wisedata.sg/ar/">
 <link rel="alternate" hreflang="x-default" href="https://wisedata.sg/">
-<link rel="stylesheet" href="/assets/app.3750835818.css">
+<link rel="stylesheet" href="/assets/app.bab13ba766.css">
 <style>
 .sm .nd.you rect{fill:url(#gYou);stroke:#7B97FF}
 .sm .nd.you.work rect,.sm .nd.you.done rect{fill:url(#gYou)}
@@ -180,6 +180,10 @@
 
 
 
+
+
+
+
 <!-- DG-START -->
 <!-- OPERATIONS DIAGNOSIS -->
 <section class="band bt dg" id="h-diag" aria-labelledby="dgTitle">
@@ -196,7 +200,7 @@
         <div class="dg-field">
           <textarea id="dgText" rows="7" maxlength="4000" aria-label="Describe your company" placeholder="Tell us your team size and what you do, where time is lost, and what you want to achieve."></textarea>
           <div class="dg-tools">
-            <button type="button" class="dg-tool" id="dgPrompt"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V5a1 1 0 0 0-1-1H5a1 1 0 0 0-1 1v10a1 1 0 0 0 1 1h3"/></svg><span>Copy prompt for your LLM</span></button>
+            <button type="button" class="dg-tool" id="dgPrompt"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V5a1 1 0 0 0-1-1H5a1 1 0 0 0-1 1v10a1 1 0 0 0 1 1h3"/></svg><span>Ask your LLM, copy prompt</span></button>
             <button type="button" class="dg-tool dg-ico" id="dgMic" aria-pressed="false" aria-label="Dictate" title="Dictate"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg></button>
             <button type="button" class="dg-send" id="dgRun" aria-label="Get diagnosis" title="Get diagnosis"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5M5 12l7-7 7 7"/></svg></button>
           </div>
@@ -1217,7 +1221,7 @@ document.getElementById('dgPrompt').addEventListener('click',async function(){
   var ok=false;try{await navigator.clipboard.writeText(PROMPT);ok=true}catch(_){}
   if(!ok){var a=document.createElement('textarea');a.value=PROMPT;a.setAttribute('readonly','');a.style.cssText='position:fixed;opacity:0';document.body.appendChild(a);a.select();
     try{ok=document.execCommand('copy')}catch(_){}a.remove()}
-  this.querySelector('span').textContent=ok?'Copied':'Copy failed';var b=this;setTimeout(function(){b.querySelector('span').textContent='Copy prompt for your LLM'},2000)});
+  this.querySelector('span').textContent=ok?'Copied':'Copy failed';var b=this;setTimeout(function(){b.querySelector('span').textContent='Ask your LLM, copy prompt'},2000)});
 
 function teamSize(t){var m=t.match(/(\d[\d,]*)\s*(?:-|to)?\s*(?:\d+\s*)?(?:-?person|people|staff|employees|lawyers|accountants|doctors|members|fte)/i)||t.match(/team of (\d[\d,]*)/i);
   return m?parseInt(m[1].replace(/,/g,''),10):0}
