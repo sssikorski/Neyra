@@ -1,2 +1,6 @@
 # Signing packs with personal data: never commit (public repo)
 wise-pricing/legal/signing/
+
+# Prospect lists (commercial, keep out of the public repo)
+reports/Атакованные компании Сингапур Индонезия.*
+research_notes/Атакованные компании Сингапур Индонезия/
