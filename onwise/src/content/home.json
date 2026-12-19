@@ -1,110 +1,133 @@
 {
   "seo": {
     "title": "OnWise: your business, in one chat",
-    "description": "OnWise is a messenger for companies. Chats, deals and your AI office in one app. Agents prepare the work. You approve it."
+    "description": "One messenger for your team, your clients and an AI office. Agents prepare the work. You make the call."
   },
   "hero": {
+    "eyebrow": "The messenger with an AI office inside",
     "headline": "Your business, in one chat.",
     "sub": "Agents do the work. You make the call.",
-    "line": "Chats, deals and your AI office in one app. Agents prepare the work. You approve it.",
+    "line": "Your team, your clients and an AI office in one messenger. Agents prepare the work while you are away. You come back to decisions, not to threads.",
     "primary": "Get OnWise, free",
     "secondary": "See how it works",
-    "screen": "chats"
-  },
-  "problem": {
-    "title": "Business today lives in threads.",
-    "lines": [
-      "Promises get lost in threads.",
-      "Follow-ups eat your day.",
-      "You can't tell who to trust."
-    ]
-  },
-  "steps": {
-    "eyebrow": "How it works",
-    "title": "Ask. Your office prepares. You approve.",
-    "items": [
+    "cards": [
       {
-        "n": "1",
-        "title": "Tell OnWise what you need",
-        "text": "Type or speak in plain words. \"What's the move on Atlas Freight?\""
+        "who": "Sales agent",
+        "what": "Nusa Studio quote ready",
+        "action": "Approve"
       },
       {
-        "n": "2",
-        "title": "Your office prepares it",
-        "text": "The right department drafts the answer, the numbers or the reply."
+        "who": "Finance agent",
+        "what": "48 payments matched",
+        "action": "Done"
       },
       {
-        "n": "3",
-        "title": "You approve",
-        "text": "Approve it, challenge it or hand it off. Big moves wait for your OK."
+        "who": "Promise",
+        "what": "Rina: numbers by Monday",
+        "action": "Nudge"
       }
     ]
   },
-  "features": [
-    {
-      "eyebrow": "Office",
-      "title": "Your office, in the chat.",
-      "text": "A CEO agent and your departments sit in the Office folder of your chats. Each department has a lead and agents. Switch them on in Your organization.",
-      "points": [
-        "CEO agent always on",
-        "Finance, Operations, Sales, Marketing and more",
-        "Ask a department from the chat you are in"
-      ],
-      "screen": "office",
-      "beta": false
-    },
-    {
-      "eyebrow": "Promises",
-      "title": "Promises that don't slip.",
-      "text": "When a message holds a commitment and a date, OnWise turns it into a promise. You see what you owe and what is owed to you, with a nudge ready to send.",
-      "points": [
-        "\"You owe\" and \"Owed to you\" in one list",
-        "Reminders before the date",
-        "Meeting times that land in both calendars"
-      ],
-      "screen": "promises",
-      "beta": true
-    },
-    {
-      "eyebrow": "Deal rooms",
-      "title": "Close the deal in the chat.",
-      "text": "A deal room opens inside the conversation with the other company. Steps, terms and signatures sit in one place.",
-      "points": [
-        "Terms marked Agreed or Open",
-        "Your agent may settle inside the limits you set",
-        "Face ID to sign and pay"
-      ],
-      "screen": "deal",
-      "beta": true
-    },
-    {
-      "eyebrow": "Profile and Discover",
-      "title": "A network of companies that close deals.",
-      "text": "Only companies registered through Wise Office are in it. Profiles show the verified badge, deals closed and reputation.",
-      "points": [
-        "Verified deals on profiles",
-        "Reputation from real partners",
-        "Radar brings you matches"
-      ],
-      "screen": "network",
-      "beta": true
-    }
-  ],
+  "statement": "Your company already runs on messages. Deals, promises and approvals hide in threads. OnWise turns the conversation into work that moves.",
+  "story": {
+    "eyebrow": "How it works",
+    "title": "One morning with OnWise.",
+    "steps": [
+      {
+        "time": "07:02",
+        "screen": "decisions",
+        "title": "Wake up to what matters.",
+        "text": "Overnight your agents summarized four meetings, found three promises and drafted two replies. It waits in Decisions, money and risk first.",
+        "beta": true
+      },
+      {
+        "time": "07:15",
+        "screen": "gpt",
+        "title": "Ask like you would ask a colleague.",
+        "text": "\"Where are we with Client X?\" OnWise reads your chats, notes and drafts, and answers in two lines with its sources.",
+        "beta": true
+      },
+      {
+        "time": "08:10",
+        "screen": "office",
+        "title": "A department for each job.",
+        "text": "Finance, Operations, Sales and Marketing, each with a lead and agents. Switch on what your company needs. Talk to them like a team.",
+        "beta": false
+      },
+      {
+        "time": "10:20",
+        "screen": "deal",
+        "title": "Close the deal where you talk.",
+        "text": "A deal room opens inside the chat with the other company. Your agent negotiates inside the limits you set, then brings you the result to sign.",
+        "beta": true
+      },
+      {
+        "time": "11:40",
+        "screen": "promises",
+        "title": "Promises that keep themselves.",
+        "text": "A message with a date becomes a promise. See what you owe and what you are owed, and send a nudge with a tap.",
+        "beta": true
+      },
+      {
+        "time": "14:00",
+        "screen": "discover",
+        "title": "Get found by the right companies.",
+        "text": "Discover shows the companies worth your attention today. Profiles show verified deals and reputation from real partners.",
+        "beta": true
+      }
+    ]
+  },
+  "bento": {
+    "eyebrow": "The details",
+    "title": "Small things that give you the day back.",
+    "tiles": [
+      {
+        "id": "brain",
+        "title": "Tell it about your company once.",
+        "text": "Company Brain holds your story, your files and what agents learned from your edits.",
+        "beta": false
+      },
+      {
+        "id": "meet",
+        "title": "Send three times. They pick one.",
+        "text": "Meetings land in both calendars, without the back and forth.",
+        "beta": true
+      },
+      {
+        "id": "calls",
+        "title": "Calls that take their own notes.",
+        "text": "Summary, decisions, actions and promises, in the chat when you hang up.",
+        "beta": true
+      },
+      {
+        "id": "faceid",
+        "title": "Face ID on what matters.",
+        "text": "Signing, paying and approving ask for your face, not a password.",
+        "beta": true
+      },
+      {
+        "id": "quiet",
+        "title": "Quiet when you need it.",
+        "text": "Mute a chat. Agents keep working, you keep your focus.",
+        "beta": false
+      }
+    ]
+  },
   "control": {
     "eyebrow": "You stay in control",
     "title": "Agents draft. You decide.",
-    "text": "OnWise is built so the important calls stay with people.",
+    "text": "OnWise is built so the important calls stay with people. Agents say what they will do, then wait for your yes.",
     "items": [
       {
         "title": "Drafts wait for your OK",
-        "text": "Agents prepare. They say what they will do and wait for yes."
+        "text": "Approve, challenge, hand off or come back later."
       },
       {
         "title": "Limits you set",
-        "text": "An agent can settle inside your limits. Outside them, you decide."
+        "text": "An agent may settle inside your limits. Outside them, it asks."
       },
       {
-        "title": "Face ID on what matters",
+        "title": "Face ID on big moves",
         "text": "Signing, paying and approving ask for Face ID."
       },
       {
@@ -113,10 +136,9 @@
       }
     ],
     "link": {
-      "label": "Read how security works",
+      "label": "How security works",
       "href": "/security"
-    },
-    "screen": "decisions"
+    }
   },
   "pricingTeaser": {
     "eyebrow": "Pricing",
@@ -127,9 +149,9 @@
     }
   },
   "finalCta": {
-    "title": "Start with OnWise Free.",
-    "text": "Your assistant and Company Brain, at no cost. Bring your team in with Wise Office.",
-    "primary": "Start with OnWise Free",
+    "title": "Your office is ready when you are.",
+    "text": "Start with OnWise Free today. Bring your whole team in with Wise Office.",
+    "primary": "Get OnWise, free",
     "secondary": "Book a Wise Office demo"
   }
 }

@@ -1,0 +1,79 @@
+{
+  "_note": "Interactive phone demo. Screens are real screenshots of the OnWise Light prototype (390x844 points, stored at 2x in public/screens). Hotspot rects are in screen points measured in the prototype: [x, y, w, h]. go = target screen, kind = tab | push | back | seg | toast.",
+  "screens": {
+    "chats":     { "bg": "#e9ecf6", "alt": "Chats, Office folder: the CEO agent and the Finance, Operations, Sales and Marketing departments." },
+    "team":      { "bg": "#e9ecf6", "alt": "Chats, Team folder: the Q4 close room and the Finance team." },
+    "people":    { "bg": "#e9ecf6", "alt": "Chats, People folder: direct chats with people." },
+    "companies": { "bg": "#e9ecf6", "alt": "Chats, Companies folder: Client X renewal, Nusa Studio and Tidal Pay." },
+    "calls":     { "bg": "#e9ecf6", "alt": "Calls: incoming, missed and video calls." },
+    "profile":   { "bg": "#e9ecf4", "alt": "The company profile of Wise Data: verified, deals closed, offer replies, reputation and partners." },
+    "ceo":       { "bg": "#ebecf4", "alt": "Chat with the CEO agent: access requests waiting for your Accept or Decline." },
+    "clientx":   { "bg": "#ebecf4", "alt": "The Client X renewal chat: where things stand, the deal and meeting times." },
+    "deal":      { "bg": "#ebecf4", "alt": "A deal room with Nusa Studio: steps, agreed terms and agent negotiation inside your limits." },
+    "promises":  { "bg": "#ebecf4", "alt": "Promises: what you owe and what is owed to you, with Nudge buttons." },
+    "decisions": { "bg": "#ebecf4", "alt": "Decisions: an overnight summary of what your agents did, ordered money and risk first." },
+    "discover":  { "bg": "#f3f5f7", "alt": "Discover: a radar of companies worth your attention today." },
+    "office":    { "bg": "#ebecf4", "alt": "Your organization: departments such as Finance, Operations, Sales and Marketing, each switched on." },
+    "gpt":       { "bg": "#ebecf4", "alt": "OnWise answers where things stand with Client X, with sources." }
+  },
+  "groups": {
+    "tabbar": [
+      { "id": "tab-calls",   "label": "Calls",   "rect": [24, 760, 86, 54],  "go": "calls",   "kind": "tab" },
+      { "id": "tab-chats",   "label": "Chats",   "rect": [110, 760, 86, 54], "go": "chats",   "kind": "tab" },
+      { "id": "tab-onwise",  "label": "OnWise",  "rect": [195, 760, 86, 54], "go": "gpt",     "kind": "tab" },
+      { "id": "tab-profile", "label": "Profile", "rect": [281, 760, 86, 54], "go": "profile", "kind": "tab" }
+    ],
+    "folders": [
+      { "id": "top-decisions", "label": "Decisions",         "rect": [180, 16, 44, 44],  "go": "decisions", "kind": "push" },
+      { "id": "top-org",       "label": "Your organization", "rect": [330, 16, 44, 44],  "go": "office",    "kind": "push" },
+      { "id": "seg-office",    "label": "Office folder",     "rect": [20, 134, 87, 36],  "go": "chats",     "kind": "seg" },
+      { "id": "seg-team",      "label": "Team folder",       "rect": [107, 134, 87, 36], "go": "team",      "kind": "seg" },
+      { "id": "seg-people",    "label": "People folder",     "rect": [194, 134, 87, 36], "go": "people",    "kind": "seg" },
+      { "id": "seg-companies", "label": "Companies folder",  "rect": [281, 134, 87, 36], "go": "companies", "kind": "seg" }
+    ],
+    "back": [
+      { "id": "back", "label": "Back", "rect": [10, 10, 50, 50], "kind": "back" }
+    ]
+  },
+  "hotspots": {
+    "chats":     ["@tabbar", "@folders", { "id": "row-ceo", "label": "Open the CEO agent chat", "rect": [16, 222, 358, 72], "go": "ceo", "kind": "push" }],
+    "team":      ["@tabbar", "@folders"],
+    "people":    ["@tabbar", "@folders"],
+    "companies": ["@tabbar", "@folders",
+      { "id": "row-clientx", "label": "Open Client X renewal", "rect": [16, 222, 358, 86], "go": "clientx", "kind": "push" },
+      { "id": "row-nusa", "label": "Open the Nusa Studio deal room", "rect": [16, 309, 358, 72], "go": "deal", "kind": "push" }],
+    "calls":     ["@tabbar"],
+    "profile":   ["@tabbar", { "id": "discover", "label": "Discover", "rect": [222, 18, 44, 44], "go": "discover", "kind": "push" }],
+    "discover":  ["@tabbar", "@back"],
+    "decisions": ["@tabbar", "@back", { "id": "to-promises", "label": "Promises", "rect": [180, 20, 81, 36], "go": "promises", "kind": "seg" }],
+    "promises":  ["@tabbar", "@back",
+      { "id": "to-decisions", "label": "Decisions", "rect": [99, 20, 81, 36], "go": "decisions", "kind": "seg" },
+      { "id": "nudge", "label": "Nudge Daniel", "rect": [290, 400, 74, 38], "kind": "toast", "toast": "Nudge sent to Daniel" },
+      { "id": "nudge-2", "label": "Nudge Anna", "rect": [290, 469, 74, 38], "kind": "toast", "toast": "Nudge sent to Anna" }],
+    "ceo":       ["@back",
+      { "id": "accept", "label": "Accept Anna's request", "rect": [27, 349, 156, 41], "kind": "toast", "toast": "Anna can now work with Sales" },
+      { "id": "open-team", "label": "Open Team", "rect": [27, 402, 240, 39], "go": "team", "kind": "tab" }],
+    "clientx":   ["@back"],
+    "deal":      ["@back"],
+    "office":    ["@back"],
+    "gpt":       [{ "id": "gpt-menu", "label": "Back to chats", "rect": [12, 10, 52, 52], "go": "chats", "kind": "tab" }]
+  },
+  "tour": [
+    ["chats", "top-decisions"],
+    ["decisions", "to-promises"],
+    ["promises", "nudge"],
+    ["promises", "tab-chats"],
+    ["chats", "seg-companies"],
+    ["companies", "row-nusa"],
+    ["deal", "back"],
+    ["companies", "seg-office"],
+    ["chats", "row-ceo"],
+    ["ceo", "accept"],
+    ["ceo", "back"],
+    ["chats", "tab-onwise"],
+    ["gpt", "gpt-menu"],
+    ["chats", "tab-profile"],
+    ["profile", "discover"],
+    ["discover", "tab-chats"]
+  ]
+}

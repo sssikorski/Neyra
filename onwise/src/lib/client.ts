@@ -1,5 +1,8 @@
 // Small client script shared by all pages. No framework.
 
+import { initAppPhones } from './app-phone';
+import { initStatement, initStory } from './motion';
+
 type PlausibleFn = (event: string, opts?: { props?: Record<string, string> }) => void;
 
 export function track(event: string, props?: Record<string, string>) {
@@ -148,6 +151,9 @@ function initCurrency() {
 }
 
 export function initSite() {
+  initAppPhones();
+  initStatement();
+  initStory();
   initWaitlist();
   initDialogs();
   initEvents();

@@ -1,125 +1,196 @@
 ---
 import Base from '../layouts/Base.astro';
+import AppPhone from '../components/AppPhone.astro';
 import PhoneFrame from '../components/PhoneFrame.astro';
 import CtaButton from '../components/CtaButton.astro';
-import FeatureRow from '../components/FeatureRow.astro';
 import PricingCards from '../components/PricingCards.astro';
 import home from '../content/home.json';
+import app from '../content/app.json';
 import { EVENTS } from '../lib/site';
 import type { ScreenId } from '../lib/screens';
 
-const alts: Record<string, string> = {
-  chats: 'The OnWise chat list: the Office folder with the CEO agent and the Finance, Operations, Sales and Marketing departments.',
-  office: 'Your organization: departments such as Finance, Operations, Sales and Marketing, each switched on or off.',
-  promises: 'Promises: what you owe and what is owed to you, with Nudge buttons.',
-  deal: 'A deal room: steps, terms marked Agreed, and agent negotiation inside limits you set.',
-  network: 'A company profile with the verified badge, deals closed, reputation and followers.',
-  decisions: 'Decisions: an overnight summary and items to approve, ordered money and risk first.',
-};
-const { hero, problem, steps, features, control, pricingTeaser, finalCta } = home;
+const { hero, statement, story, bento, control, pricingTeaser, finalCta } = home;
+const alt = (id: string) => (app.screens as Record<string, { alt: string }>)[id]?.alt ?? '';
+const words = statement.split(' ');
 ---
 <Base title={home.seo.title} description={home.seo.description}>
   <!-- Hero -->
-  <section class="pt-10 pb-16 md:pt-20 md:pb-24" aria-labelledby="hero-h">
-    <div class="container-site grid items-center gap-12 md:grid-cols-[1.5fr_1fr] md:gap-12">
+  <section class="hero relative overflow-hidden pt-8 pb-20 md:pt-16 md:pb-28" aria-labelledby="hero-h">
+    <div class="aurora" aria-hidden="true"><span></span><span></span><span></span></div>
+    <div class="container-site relative grid items-center gap-14 lg:grid-cols-[1.3fr_1fr] lg:gap-6">
       <div>
-        <h1 id="hero-h" class="h-display">{hero.headline} <span class="h-muted">{hero.sub}</span></h1>
-        <p class="lead mt-5 max-w-[32rem]">{hero.line}</p>
-        <div class="mt-8 flex flex-col gap-3 sm:flex-row">
-          <CtaButton label={hero.primary} event={EVENTS.heroCta} />
-          <a href="#how" class="btn btn-secondary">{hero.secondary}</a>
+        <p class="rise hero-pill" style="--i:0"><span class="hero-pill-dot" aria-hidden="true"></span>{hero.eyebrow}</p>
+        <h1 id="hero-h" class="h-hero mt-6">
+          {hero.headline.split(/(?<=,) /).map((l, i) => <span class="rise block" style={`--i:${1 + i * 0.5}`}>{l}</span>)}
+          {hero.sub.split(/(?<=\.) /).map((l, i) => <span class="rise block text-muted" style={`--i:${2 + i * 0.5}`}>{l}</span>)}
+        </h1>
+        <p class="rise lead mt-6 max-w-[34rem]" style="--i:3">{hero.line}</p>
+        <div class="rise mt-9 flex flex-col gap-3 sm:flex-row" style="--i:4">
+          <CtaButton label={hero.primary} event={EVENTS.heroCta} class="btn-shine" />
+          <a href="#how" class="btn btn-secondary">{hero.secondary} <svg aria-hidden="true" viewBox="0 0 16 16" class="h-4 w-4"><path d="M8 3v10m0 0 4-4m-4 4-4-4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
         </div>
       </div>
-      <PhoneFrame screen="chats" alt={alts.chats} eager />
+
+      <div class="hero-phone relative mx-auto w-full max-w-[330px]">
+        <ul class="hero-cards" aria-hidden="true">
+          {hero.cards.map((c, i) => (
+            <li class={`hero-card hero-card-${i}`}>
+              <span class="agent-tile hero-card-tile">
+                {i === 0 && <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 14l5-5 3 3 6-6M12 6h5v5"/></svg>}
+                {i === 1 && <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="10" cy="10" r="7.2"/><path d="M12.4 7.4c-.4-.8-1.3-1.2-2.4-1.2-1.4 0-2.4.7-2.4 1.8 0 2.5 5 1.3 5 3.9 0 1.1-1.1 1.9-2.6 1.9-1.2 0-2.1-.5-2.5-1.3M10 5v1.2M10 13.8V15"/></svg>}
+                {i === 2 && <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="4.5" width="13" height="12" rx="3"/><path d="M3.5 8.5h13M7 3v3M13 3v3M7.5 12.5l1.8 1.6 3.2-3.4"/></svg>}
+              </span>
+              <span class="min-w-0">
+                <span class="block text-[12px] font-semibold text-ink-2">{c.who} <span class="chip chip-example ml-1">Example</span></span>
+                <span class="block truncate text-[14px] font-semibold">{c.what}</span>
+              </span>
+              <span class={`hero-card-action ${c.action === 'Done' ? 'is-done' : ''}`}>{c.action}</span>
+            </li>
+          ))}
+        </ul>
+        <div class="phone-enter"><AppPhone start="chats" eager /></div>
+      </div>
     </div>
   </section>
 
-  <!-- Problem -->
-  <section class="section pt-8 md:pt-10" aria-labelledby="problem-h">
+  <!-- Statement: words light up as you scroll -->
+  <section class="statement-wrap" aria-label="Why OnWise">
     <div class="container-site">
-      <h2 id="problem-h" class="sr-only">{problem.title}</h2>
-      <ul class="mx-auto grid max-w-4xl gap-2 text-center">
-        {problem.lines.map((l, i) => (
-          <li class={`reveal text-[clamp(1.75rem,6vw,3.25rem)] font-semibold tracking-[-0.03em] leading-[1.12] ${i === 2 ? 'text-ink' : 'text-ink-2'}`}>{l}</li>
-        ))}
-      </ul>
+      <p class="statement" data-statement>
+        {words.map((w) => <span class="w">{w} </span>)}
+      </p>
     </div>
   </section>
 
-  <!-- How it works -->
-  <section id="how" class="section scroll-mt-16" aria-labelledby="how-h">
+  <!-- Story: one morning -->
+  <section id="how" class="section scroll-mt-12" aria-labelledby="how-h">
     <div class="container-site">
       <div class="mx-auto max-w-2xl text-center reveal">
-        <p class="eyebrow">{steps.eyebrow}</p>
-        <h2 id="how-h" class="h-section mt-3">{steps.title}</h2>
+        <p class="eyebrow">{story.eyebrow}</p>
+        <h2 id="how-h" class="h-section mt-3">{story.title}</h2>
       </div>
-      <ol class="mt-12 grid gap-4 md:grid-cols-3 md:gap-5">
-        {steps.items.map((s, i) => (
-          <li class="card reveal flex flex-col p-6 md:p-7">
-            <span class="flex h-9 w-9 items-center justify-center rounded-full bg-ink text-[15px] font-semibold text-white">{s.n}</span>
-            <h3 class="h-card mt-5">{s.title}</h3>
-            <p class="mt-2 text-ink-2">{s.text}</p>
-            <div class="mt-6 rounded-[20px] bg-bg p-4 text-[14px]" aria-hidden="true">
-              {i === 0 && (
-                <div class="flex flex-col gap-2">
-                  <span class="self-end rounded-[18px] rounded-br-md bg-ink px-3.5 py-2 text-white">What's the move on Atlas Freight?</span>
-                  <span class="self-start text-[13px] text-ink-2">Atlas Freight is an example company</span>
+
+      <div class="story mt-14 md:mt-20" data-story>
+        <ol class="story-steps">
+          {story.steps.map((s, i) => (
+            <li class="story-step" data-step={s.screen} data-i={i}>
+              <div class="story-copy">
+                <p class="story-time"><span>{s.time}</span>{s.beta && <span class="chip chip-neutral">Beta</span>}</p>
+                <h3 class="story-title">{s.title}</h3>
+                <p class="story-text">{s.text}</p>
+              </div>
+              <div class="story-inline-phone md:hidden">
+                <PhoneFrame screen={s.screen as ScreenId} alt={alt(s.screen)} caption={false} />
+              </div>
+            </li>
+          ))}
+        </ol>
+        <div class="story-sticky hidden md:block">
+          <div class="story-sticky-inner">
+            <AppPhone start="decisions" tour={false} hint={false} />
+            <ol class="story-dots" aria-hidden="true">
+              {story.steps.map((_, i) => <li class={i === 0 ? 'is-on' : ''}></li>)}
+            </ol>
+          </div>
+        </div>
+      </div>
+      <p class="mt-10 text-center text-[13px] text-ink-2"><span class="chip chip-example">Example</span> <span class="ml-1">Real app screens with demo companies and data.</span></p>
+    </div>
+  </section>
+
+  <!-- Bento -->
+  <section class="section pt-6 md:pt-8" aria-labelledby="bento-h">
+    <div class="container-site">
+      <div class="max-w-2xl reveal">
+        <p class="eyebrow">{bento.eyebrow}</p>
+        <h2 id="bento-h" class="h-section mt-3">{bento.title}</h2>
+      </div>
+      <ul class="bento mt-12">
+        {bento.tiles.map((t, i) => (
+          <li class={`bento-tile bento-${t.id} reveal`} style={`--d:${i * 70}ms`}>
+            <div class="bento-visual" aria-hidden="true">
+              {t.id === 'brain' && (
+                <div class="brain">
+                  {['Setup', 'Office', 'Public', 'Storage', 'Learned'].map((b, j) => <span class="brain-chip" style={`--j:${j}`}>{b}</span>)}
+                  <span class="brain-scan"></span>
                 </div>
               )}
-              {i === 1 && (
-                <div class="flex items-center gap-3">
-                  <span class="agent-tile text-[13px]">CRO</span>
-                  <div><p class="font-semibold">Sales is drafting</p><p class="text-[13px] text-ink-2">Counter offer, 1% penalty</p></div>
+              {t.id === 'meet' && (
+                <div class="meet">
+                  <span class="meet-head">Rina picks a time</span>
+                  {['Tue 10:00', 'Tue 15:30', 'Wed 11:00'].map((m, j) => <span class={`meet-slot meet-slot-${j}`}>{m}</span>)}
                 </div>
               )}
-              {i === 2 && (
-                <div class="flex gap-2">
-                  <span class="btn btn-primary btn-sm flex-1">Approve</span>
-                  <span class="btn btn-light btn-sm flex-1">Challenge</span>
+              {t.id === 'calls' && (
+                <div class="calls">
+                  <div class="wave">{Array.from({ length: 22 }).map((_, j) => <span style={`--j:${j}`}></span>)}</div>
+                  <div class="calls-note"><span class="calls-dot"></span>Summary ready · 3 actions</div>
+                </div>
+              )}
+              {t.id === 'faceid' && (
+                <div class="faceid">
+                  <svg viewBox="0 0 64 64" class="faceid-glyph">
+                    <path class="fid-frame" d="M6 20V12a6 6 0 0 1 6-6h8M44 6h8a6 6 0 0 1 6 6v8M58 44v8a6 6 0 0 1-6 6h-8M20 58h-8a6 6 0 0 1-6-6v-8" />
+                    <path class="fid-face" d="M22 24v4M42 24v4M32 24v12h-3M24 42c4.5 4 11.5 4 16 0" />
+                  </svg>
+                  <span class="faceid-ok">Signed</span>
+                </div>
+              )}
+              {t.id === 'quiet' && (
+                <div class="quiet">
+                  <span class="agent-tile">CRO</span>
+                  <span class="min-w-0 flex-1"><span class="block font-semibold">Sales <svg class="quiet-icon" viewBox="0 0 16 16"><path d="M2.5 6h2.2L8 3.2v9.6L4.7 10H2.5z" fill="currentColor"/><path d="m11 6 3 4m0-4-3 4" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/></svg></span><span class="block truncate text-[13px] text-ink-2">Keeps the CRM current</span></span>
+                  <span class="quiet-switch"><span></span></span>
                 </div>
               )}
             </div>
-          </li>
-        ))}
-      </ol>
-    </div>
-  </section>
-
-  <!-- Features -->
-  {features.map((f, i) => (
-    <FeatureRow
-      eyebrow={f.eyebrow}
-      title={f.title}
-      text={f.text}
-      points={f.points}
-      screen={f.screen as ScreenId}
-      alt={alts[f.screen]}
-      flip={i % 2 === 1}
-      beta={f.beta}
-    />
-  ))}
-
-  <!-- You stay in control (the one dark section) -->
-  <section class="dark-section section" aria-labelledby="control-h">
-    <div class="container-site">
-      <div class="grid items-center gap-12 md:grid-cols-[1.2fr_1fr]">
-      <div>
-      <div class="max-w-2xl reveal">
-        <p class="eyebrow text-[#9DB2FF]">{control.eyebrow}</p>
-        <h2 id="control-h" class="h-section mt-3">{control.title}</h2>
-        <p class="lead mt-4 text-[#C5C9D3]">{control.text}</p>
-      </div>
-      <ul class="mt-10 grid gap-4 sm:grid-cols-2">
-        {control.items.map((c) => (
-          <li class="reveal rounded-[24px] bg-white/[0.06] p-6 shadow-[inset_0_0_0_1px_rgb(255_255_255/0.08)]">
-            <h3 class="text-[19px] tracking-[-0.02em]">{c.title}</h3>
-            <p class="mt-2 text-[15px] text-[#C5C9D3]">{c.text}</p>
+            <div class="mt-6">
+              <h3 class="text-[21px] leading-[1.15] tracking-[-0.03em]">{t.title}{t.beta && <span class="chip chip-neutral ml-2 align-middle">Beta</span>}</h3>
+              <p class="mt-2 text-[15px] text-ink-2">{t.text}</p>
+            </div>
           </li>
         ))}
       </ul>
-      <a href={control.link.href} class="mt-10 inline-flex items-center gap-2 font-semibold text-white hover:text-[#C9D5FF]">{control.link.label} <span aria-hidden="true">→</span></a>
+    </div>
+  </section>
+
+  <!-- You stay in control: the one dark section -->
+  <section class="dark-section section overflow-hidden" aria-labelledby="control-h">
+    <div class="container-site grid items-center gap-14 lg:grid-cols-[1.1fr_1fr]">
+      <div>
+        <div class="max-w-xl reveal">
+          <p class="eyebrow text-[#9DB2FF]">{control.eyebrow}</p>
+          <h2 id="control-h" class="h-section mt-3">{control.title}</h2>
+          <p class="lead mt-4 text-[#C5C9D3]">{control.text}</p>
+        </div>
+        <ul class="mt-10 grid gap-3 sm:grid-cols-2">
+          {control.items.map((c, i) => (
+            <li class="reveal rounded-[24px] bg-white/[0.06] p-6 shadow-[inset_0_0_0_1px_rgb(255_255_255/0.08)] transition-colors hover:bg-white/[0.09]" style={`--d:${i * 70}ms`}>
+              <h3 class="text-[18px] tracking-[-0.02em]">{c.title}</h3>
+              <p class="mt-2 text-[15px] text-[#C5C9D3]">{c.text}</p>
+            </li>
+          ))}
+        </ul>
+        <a href={control.link.href} class="link-arrow mt-10 text-white">{control.link.label}</a>
       </div>
-      <div class="reveal dark-phone"><PhoneFrame screen="decisions" alt={alts.decisions} /></div>
+
+      <div class="approve-stage reveal" aria-hidden="true">
+        <div class="approve-glow"></div>
+        {[
+          { src: 'Market, Merak agent', t: 'Merak Capital asks for your data room', d: 'Read-only for 14 days. Seed round, S$2M.', b: 'Share for 14 days' },
+          { src: 'Finance agent', t: 'Approve the Q4 forecast', d: 'Finance prepared it from 48 matched payments.', b: 'Approve' },
+          { src: 'Finance agent', t: 'Pay the Kinto Cloud invoice', d: 'S$4,200, due tomorrow.', b: 'Pay with Face ID' },
+        ].map((c, i) => (
+          <div class={`approve-card approve-card-${i}`}>
+            <p class="text-[12px] font-semibold text-ink-2">{c.src} <span class="chip chip-example ml-1">Example</span></p>
+            <p class="mt-1.5 text-[17px] font-semibold leading-tight tracking-[-0.02em] text-ink">{c.t}</p>
+            <p class="mt-1 text-[14px] text-ink-2">{c.d}</p>
+            <div class="mt-4 flex gap-2">
+              <span class="approve-btn">{c.b}<span class="approve-check">✓</span></span>
+              <span class="approve-ghost">Challenge</span>
+            </div>
+          </div>
+        ))}
       </div>
     </div>
   </section>
@@ -132,7 +203,7 @@ const { hero, problem, steps, features, control, pricingTeaser, finalCta } = hom
           <p class="eyebrow">{pricingTeaser.eyebrow}</p>
           <h2 id="pt-h" class="h-section mt-3">{pricingTeaser.title}</h2>
         </div>
-        <a href={pricingTeaser.link.href} class="inline-flex items-center gap-2 font-semibold text-accent hover:text-accent-deep">{pricingTeaser.link.label} <span aria-hidden="true">→</span></a>
+        <a href={pricingTeaser.link.href} class="link-arrow text-accent">{pricingTeaser.link.label}</a>
       </div>
       <div class="mt-10 reveal"><PricingCards compact /></div>
     </div>
@@ -141,17 +212,18 @@ const { hero, problem, steps, features, control, pricingTeaser, finalCta } = hom
   <!-- Final CTA -->
   <section class="pb-20 md:pb-28" aria-labelledby="final-h">
     <div class="container-site">
-      <div class="reveal rounded-[28px] bg-white px-6 py-14 text-center shadow-soft md:py-20">
-        <h2 id="final-h" class="h-section">{finalCta.title}</h2>
-        <p class="lead mx-auto mt-4 max-w-xl">{finalCta.text}</p>
-        <div class="mt-8 flex flex-col justify-center gap-3 sm:flex-row">
-          <CtaButton label={finalCta.primary} />
-          <a href="/office#demo" class="btn btn-secondary">{finalCta.secondary}</a>
+      <div class="final-cta reveal">
+        <div class="aurora aurora-soft" aria-hidden="true"><span></span><span></span></div>
+        <div class="relative">
+          <img src="/brand/mark-dark.png" alt="" width="56" height="56" class="mx-auto h-14 w-14 final-mark" />
+          <h2 id="final-h" class="h-section mt-6">{finalCta.title}</h2>
+          <p class="lead mx-auto mt-4 max-w-xl">{finalCta.text}</p>
+          <div class="mt-9 flex flex-col justify-center gap-3 sm:flex-row">
+            <CtaButton label={finalCta.primary} class="btn-shine" />
+            <a href="/office#demo" class="btn btn-secondary">{finalCta.secondary}</a>
+          </div>
         </div>
       </div>
     </div>
   </section>
-  <style>
-    .dark-phone :global(p) { color: #C5C9D3; }
-  </style>
 </Base>

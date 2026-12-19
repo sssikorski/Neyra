@@ -1,12 +1,11 @@
 ---
 /**
- * Phone frame with an image slot.
- * Drop a real screenshot at public/screens/<screen>.webp (390x844 or same ratio)
- * and it replaces the HTML placeholder at build time. No code change needed.
+ * A still phone: one real app screen in the titanium Device frame.
+ * Screens live in public/screens/<id>.webp (780x1688, the prototype at 2x).
+ * For a clickable phone use AppPhone.astro.
  */
-import fs from 'node:fs';
-import path from 'node:path';
-import Screen from './screens/Screen.astro';
+import Device from './Device.astro';
+import app from '../content/app.json';
 import type { ScreenId } from '../lib/screens';
 
 interface Props {
@@ -15,35 +14,14 @@ interface Props {
   eager?: boolean;
   caption?: string | false;
   class?: string;
+  dark?: boolean;
 }
-const { screen, alt, eager = false, caption = 'Demo companies and data', class: cls = '' } = Astro.props;
-const file = `/screens/${screen}.webp`;
-const hasImage = fs.existsSync(path.join(process.cwd(), 'public', file));
+const { screen, alt, eager = false, caption = 'Demo companies and data', class: cls = '', dark = false } = Astro.props;
+const bg = (app.screens as Record<string, { bg: string }>)[screen]?.bg ?? '#E9ECF4';
 ---
-<div class={`phone mx-auto w-full max-w-[320px] ${cls}`}>
-  <div class="phone-body">
-    <div class="phone-screen">
-      {hasImage ? (
-        <img src={file} alt={alt} width="390" height="844" loading={eager ? 'eager' : 'lazy'} decoding="async" fetchpriority={eager ? 'high' : undefined} class="h-full w-full object-cover" />
-      ) : (
-        <div role="img" aria-label={alt} class="h-full w-full">
-          <div aria-hidden="true" class="h-full w-full"><Screen id={screen} /></div>
-        </div>
-      )}
-    </div>
-  </div>
-  {caption && <p class="mt-4 text-center text-[13px] text-ink-2"><span class="chip chip-example">Example</span> <span class="ml-1">{caption}</span></p>}
-</div>
-
-<style>
-  /* Same presentation as the screen boards in OnWise Light: a 390x844 screen, 44px corners, hairline ring, soft shadow. */
-  .phone-body {
-    position: relative;
-    aspect-ratio: 390 / 844;
-    border-radius: 11.3% / 5.2%; /* 44px at 390 wide, scales with the frame */
-    overflow: hidden;
-    background: #F4F5F7;
-    box-shadow: 0 0 0 1px #E4E6EB, 0 18px 40px rgb(10 11 15 / 0.10), 0 40px 80px -40px rgb(10 11 15 / 0.18);
-  }
-  .phone-screen { position: absolute; inset: 0; }
-</style>
+<figure class={`phone-still ${cls}`}>
+  <Device bg={bg} dark={dark}>
+    <img src={`/screens/${screen}.webp`} alt={alt} width="390" height="844" loading={eager ? 'eager' : 'lazy'} decoding="async" fetchpriority={eager ? 'high' : undefined} />
+  </Device>
+  {caption && <figcaption class={`mt-5 text-center text-[13px] ${dark ? 'text-[#C5C9D3]' : 'text-ink-2'}`}><span class="chip chip-example">Example</span> <span class="ml-1">{caption}</span></figcaption>}
+</figure>
