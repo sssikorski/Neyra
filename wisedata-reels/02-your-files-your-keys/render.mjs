@@ -1,5 +1,6 @@
 // usage: node render.mjs                 -> out/video_silent.mp4 (1080x1920, 30 fps)
 //        node render.mjs --stills 1,5,9   -> stills/t_<sec>.png
+//        node render.mjs --layout         -> checks every 0.1 s for cropped text/objects, text collisions, text straddling objects
 // Serves ../ (wisedata-reels) over a local HTTP server so the page can load ../brand assets and timeline.json.
 import { createRequire } from 'module';
 const { chromium } = createRequire(import.meta.url)(process.env.PLAYWRIGHT_PATH || '/opt/node-tools/node_modules/playwright');
@@ -12,6 +13,7 @@ const dir = path.dirname(url.fileURLToPath(import.meta.url));
 const root = path.dirname(dir), FPS = 30;
 const args = process.argv.slice(2);
 const stills = args.includes('--stills') ? args[args.indexOf('--stills') + 1] : null;
+const layout = args.includes('--layout');
 
 const MIME = { '.html': 'text/html', '.json': 'application/json', '.png': 'image/png', '.woff2': 'font/woff2' };
 const srv = http.createServer((q, r) => {
@@ -32,7 +34,12 @@ const grab = async t => {
   const d = await p.evaluate(t => { window.draw(t); return document.getElementById('c').toDataURL('image/png'); }, t);
   return Buffer.from(d.split(',')[1], 'base64');
 };
-if (stills) {
+if (layout) {
+  const seen = new Map();
+  for (let t = 0; t < dur; t += .1) for (const m of await p.evaluate(t => window.layoutIssues(t), t)) { if (!seen.has(m)) seen.set(m, []); seen.get(m).push(t.toFixed(1)); }
+  for (const [m, ts] of seen) console.log(`${m}  @ ${ts[0]}–${ts[ts.length - 1]} s (${ts.length} samples)`);
+  console.log(seen.size ? `${seen.size} layout issues` : 'layout clean');
+} else if (stills) {
   fs.mkdirSync(path.join(dir, 'stills'), { recursive: true });
   for (const t of stills.split(',').map(Number)) fs.writeFileSync(path.join(dir, 'stills', `t_${t}.png`), await grab(t));
 } else {

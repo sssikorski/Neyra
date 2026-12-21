@@ -140,8 +140,8 @@ def buzz(length=.35):
 def scan(length):
     n = int(length * SR); t = np.arange(n) / SR
     return fft_filter(rng.standard_normal(n), lo=1500, hi=4000) * (.5 + .5 * np.sin(2 * np.pi * 9 * t)) * np.sin(np.linspace(0, np.pi, n))
-# hook: file + cloud appear, upload whoosh, the key clicks into place next to the file
-place(fx, s("hook1") - .2, pop(1400), .12, -.4); place(fx, s("hook1") - .05, pop(1100), .1, .4)
+# hook: upload whoosh, the key clicks into place next to the file
+# (scene is already on screen at frame 0: no opening pops)
 place(fx, wf("hook1", "upload"), whoosh(1.0), .12, .2)
 place(fx, wf("hook1", "key"), chime(mtof(88), .5), .07, .5); place(fx, wf("hook1", "key") + .05, pop(3200), .07, .5)
 # breach: low hit, red ticks, the file pops open
@@ -160,9 +160,10 @@ ts = wf("seal", "sealed")
 for i in range(20): place(fx, ts + i * .035, chime(mtof(81 + (i % 5) * 2), .25), .025, (i % 4 - 1.5) * .3)
 place(fx, wf("seal", "before") + .1, whoosh(1.2), .12)
 # key: passkey chime, 24 word ticks, key forms, the path to us is refused
-place(fx, wf("key", "passkey"), chime(mtof(86), .6), .06)
+place(fx, s("key") + .45, chime(mtof(86), .6), .06)  # fingerprint appears
 tw = wf("key", "24")
-for i in range(24): place(fx, tw - .25 + i * .022, pop(2600 + (i % 3) * 200), .03, (i % 3 - 1) * .4)
+for i in range(24): place(fx, tw - .05 + i * .025, pop(2600 + (i % 3) * 200), .03, (i % 3 - 1) * .4)
+place(fx, tw + 1.0, chime(mtof(79), .9), .07)  # the words gather into the key
 place(fx, wf("key", "never") - .1, chime(mtof(74), 1.2), .1); place(fx, wf("key", "never") - .05, chime(mtof(81), 1.0), .07)
 place(fx, wf("key", "sent"), buzz(.3), .06, .4)
 # share: colleague's phone, two rings (two chimes), travel whoosh, arrival

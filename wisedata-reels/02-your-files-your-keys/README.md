@@ -37,3 +37,22 @@ ffmpeg -i out/video_silent.mp4 -i out/vo_track.wav -i out/music_sfx.wav -filter_
 
 ## Проверки
 1472 кадра, 49.07 с; −14.0 LUFS, пик −1.3 dBFS; без чёрных кадров (первый кадр уже с контентом) и без зависаний. Субтитры: правило «одна строка или баланс до 70/30», длинные фразы делятся по запятой.
+
+## v2 — motion pass (after review)
+
+Rebuilt the scene with the motion skills in `.claude/skills` (motion-art-direction, animation-principles, javascript-animation).
+
+- **Motion language ("premium tech", calm and sharp):** elements enter on cubic-bezier(.22,1,.36,1) over 0.4 s and exit on (.7,0,.84,0) over 0.3 s; moves use (.65,0,.35,1) over 0.8 s; staggers are 25–60 ms and radiate from the focal point. No overshoot, no random jitter, at most 30 px of travel. One hero per frame. A scene leaves before the next one arrives, and top cards never overlap. The one "wow" moment is the rewind.
+- **Fixes from review:**
+  - Block grid is a clean 4×5, clipped to the screen; columns leave in order.
+  - Fingerprint is a proper ridge print: nested open loops with breaks.
+  - The Wise Data server is large; the phone moves aside for it.
+  - "NEVER SENT / TO US" sits under the server.
+  - Hook composition fills the frame.
+  - No dashed upload trail.
+  - Frame 0 shows the scene.
+- **Layout check:** `node render.mjs --layout` samples every 0.1 s. It reports text that leaves the frame (12 px margin), text-on-text collisions, and text straddling an object's edge. Two hits remain, and both are intended: the document flying into the rack at 1.2 s.
+- QA:
+  - 1472 frames, 49.07 s
+  - −14.0 LUFS, peak −1.4 dBFS
+  - no black or frozen segments
