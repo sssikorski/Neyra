@@ -1,0 +1,179 @@
+[
+ {
+  "at": 2.85,
+  "tap": {
+   "t": "Team",
+   "x": 1
+  }
+ },
+ {
+  "at": 3.75,
+  "tap": {
+   "t": "Companies",
+   "x": 1
+  }
+ },
+ {
+  "at": 5.15,
+  "tap": {
+   "t": "Office",
+   "x": 1
+  }
+ },
+ {
+  "at": 7.75,
+  "tap": {
+   "l": "Decisions",
+   "x": 1
+  }
+ },
+ {
+  "at": 13.6,
+  "scroll": {
+   "dy": 330,
+   "dur": 0.7
+  }
+ },
+ {
+  "at": 17.75,
+  "tap": {
+   "l": "Back",
+   "x": 1
+  }
+ },
+ {
+  "at": 18.25,
+  "tap": {
+   "t": "Companies",
+   "x": 1
+  }
+ },
+ {
+  "at": 18.75,
+  "tap": {
+   "t": "Client X renewal"
+  }
+ },
+ {
+  "at": 22.6,
+  "tap": {
+   "t": "Got it",
+   "x": 1
+  }
+ },
+ {
+  "at": 24.4,
+  "tap": {
+   "t": "Draft",
+   "x": 1
+  }
+ },
+ {
+  "at": 28.55,
+  "tap": {
+   "t": "Review what leaves"
+  }
+ },
+ {
+  "at": 31.9,
+  "tap": {
+   "t": "Share 1 field"
+  }
+ },
+ {
+  "at": 34.6,
+  "tap": {
+   "t": "Send my times"
+  }
+ },
+ {
+  "at": 35.6,
+  "tap": {
+   "t": "11:00",
+   "x": 1
+  }
+ },
+ {
+  "at": 36.0,
+  "tap": {
+   "t": "14:00",
+   "x": 1
+  }
+ },
+ {
+  "at": 36.4,
+  "tap": {
+   "t": "16:00",
+   "x": 1
+  }
+ },
+ {
+  "at": 37.0,
+  "tap": {
+   "t": "Send 3 times"
+  }
+ },
+ {
+  "at": 39.6,
+  "tap": {
+   "l": "Back to chats"
+  }
+ },
+ {
+  "at": 40.15,
+  "tap": {
+   "t": "Nusa Studio"
+  }
+ },
+ {
+  "at": 41.0,
+  "tap": {
+   "t": "Join",
+   "x": 1
+  }
+ },
+ {
+  "at": 44.9,
+  "tap": {
+   "l": "Raise Max discount"
+  }
+ },
+ {
+  "at": 46.85,
+  "tap": {
+   "l": "Back to chats"
+  }
+ },
+ {
+  "at": 47.4,
+  "tap": {
+   "l": "OnWise",
+   "x": 1
+  }
+ },
+ {
+  "at": 48.0,
+  "tap": {
+   "xy": [
+    150,
+    791
+   ]
+  }
+ },
+ {
+  "at": 48.15,
+  "type": "What needs my decision today?",
+  "cps": 30
+ },
+ {
+  "at": 49.45,
+  "key": "Enter"
+ },
+ {
+  "at": 51.6,
+  "tap": {
+   "t": "Do both",
+   "x": 1
+  }
+ }
+]

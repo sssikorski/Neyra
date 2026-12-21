@@ -1,0 +1,486 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8"><title>Wise Data Reel 09 — OnWise</title>
+<style>
+@font-face{font-family:'Inter Tight';font-weight:400 700;src:url(../brand/fonts/inter-tight-1bf6b3.woff2) format('woff2')}
+@font-face{font-family:'IBM Plex Mono';font-weight:500;src:url(../brand/fonts/ibm-plex-mono-a7544c.woff2) format('woff2')}
+html,body{margin:0;background:#F2F3F5}canvas{display:block;width:540px;height:960px}
+</style></head>
+<body><canvas id="c" width="1080" height="1920"></canvas>
+<script type="importmap">{"imports":{"three":"../vendor/three/three.module.js"}}</script>
+<script type="module">
+import * as THREE from 'three';
+
+// Reel 09 — OnWise. Deterministic renderer: draw(t) paints the frame at time t from timeline.json.
+// The phone screen is the real OnWise prototype (the OnWise Light artifact), recorded frame by frame in
+// virtual time by record.mjs (take/f_*.png, 30 fps, 390x844 @2x) and laid onto a 3D phone. Taps from
+// take/events.json are shown as touch ripples. Cards the voiceover talks about lift out of the screen in 3D.
+// DESIGN SYSTEM: the artifact's own — light #F2F3F5, white cards, ink #0A0B0F, blue #2C55F0, greys #5E6370/#8C919C,
+//   Inter Tight. MOTION: enter cubic-bezier(.22,1,.36,1) .4 s, exit (.7,0,.84,0) .3 s, move (.65,0,.35,1) .8 s.
+const W = 1080, H = 1920, CX = 540;
+const INK = '#0A0B0F', BLUE = '#2C55F0', GREY = '#5E6370', GREY2 = '#8C919C', LINE = '#E9EAEE', GREEN = '#13804F';
+const INKV = [10, 11, 15], BLUEV = [44, 85, 240];
+const c = document.getElementById('c'), x = c.getContext('2d');
+let TL, C, DUR, EV;
+const IMG = {};
+
+// ---------- easing & time helpers ----------
+const cl = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v));
+const seg = (t, a, b) => cl((t - a) / (b - a));
+const lerp = (a, b, p) => a + (b - a) * p;
+function bez(x1, y1, x2, y2) {
+  const B = (t, a, b) => 3 * a * t * (1 - t) * (1 - t) + 3 * b * t * t * (1 - t) + t * t * t;
+  return p => { if (p <= 0) return 0; if (p >= 1) return 1; let lo = 0, hi = 1, m = p;
+    for (let i = 0; i < 24; i++) { m = (lo + hi) / 2; if (B(m, x1, x2) < p) lo = m; else hi = m; } return B(m, y1, y2); };
+}
+const EIN = bez(.22, 1, .36, 1), EOUT = bez(.7, 0, .84, 0), EMOVE = bez(.65, 0, .35, 1);
+const enter = (t, t0, d = .4) => EIN(seg(t, t0, t0 + d));
+const leave = (t, t1, d = .3) => 1 - EOUT(seg(t, t1 - d, t1));
+const move = (t, t0, d = .8) => EMOVE(seg(t, t0, t0 + d));
+const vis = (t, t0, t1, di = .4, dout = .3) => Math.min(enter(t, t0, di), leave(t, t1, dout));
+const col = (v, a) => `rgba(${v[0] | 0},${v[1] | 0},${v[2] | 0},${a})`;
+const S = k => C[k].start, E = k => C[k].end;
+function wf(cue, pre, n = 0) { const L = C[cue].words.filter(w => w[0].toLowerCase().replace(/[^a-z0-9'-]/g, '').startsWith(pre)); return (L[n] || L[L.length - 1] || [0, C[cue].start])[1]; }
+function rr(X, Y, w, h, r) { x.beginPath(); x.roundRect(X, Y, w, h, r); }
+function font(size, w, fam = 'Inter Tight') { return `${w} ${size}px "${fam}"`; }
+
+// ---------- layout claims ----------
+let CLAIMS = [];
+function claim(X, Y, w, h, kind, tag, a) {
+  if (a < .35) return;
+  const m = x.getTransform(), pts = [[X, Y], [X + w, Y], [X, Y + h], [X + w, Y + h]].map(([px, py]) => [m.a * px + m.c * py + m.e, m.b * px + m.d * py + m.f]);
+  const xs = pts.map(p => p[0]), ys = pts.map(p => p[1]);
+  CLAIMS.push({ kind, tag, x0: Math.min(...xs), y0: Math.min(...ys), x1: Math.max(...xs), y1: Math.max(...ys) });
+}
+window.layoutIssues = async t => {
+  await draw(t); const out = [], M = 12;
+  const inter = (A, B) => Math.max(0, Math.min(A.x1, B.x1) - Math.max(A.x0, B.x0)) * Math.max(0, Math.min(A.y1, B.y1) - Math.max(A.y0, B.y0));
+  const inside = (A, B) => A.x0 >= B.x0 - 1 && A.x1 <= B.x1 + 1 && A.y0 >= B.y0 - 1 && A.y1 <= B.y1 + 1;
+  for (const A of CLAIMS) if (A.kind === 'text' && (A.x0 < M || A.y0 < M || A.x1 > W - M || A.y1 > H - M)) out.push(`cropped: ${A.tag}`);
+  for (const A of CLAIMS) if (A.kind === 'card' && (A.x0 < 0 || A.y0 < 0 || A.x1 > W || A.y1 > H)) out.push(`cropped: ${A.tag}`);
+  const T = CLAIMS.filter(q => q.kind === 'text'), O = CLAIMS.filter(q => q.kind !== 'text');
+  for (let i = 0; i < T.length; i++) for (let j = i + 1; j < T.length; j++) if (inter(T[i], T[j]) > 4) out.push(`text collision: "${T[i].tag}" x "${T[j].tag}"`);
+  for (const A of T) for (const B of O) if (inter(A, B) > 4 && !inside(A, B)) out.push(`text over object: "${A.tag}" on ${B.tag}`);
+  return out;
+};
+function text(str, X, Y, o = {}) {
+  const a = o.alpha ?? 1; if (a <= .003) return;
+  x.save(); x.globalAlpha = a; x.font = font(o.size || 40, o.weight || 600, o.fam);
+  x.letterSpacing = (o.ls || 0) + 'px'; x.fillStyle = o.color || INK; x.textAlign = o.align || 'center'; x.textBaseline = 'middle';
+  x.fillText(str, X, Y);
+  if (!o.noClaim) { const w = x.measureText(str).width, h = (o.size || 40) * 1.1, al = o.align || 'center'; claim(al === 'left' ? X : al === 'right' ? X - w : X - w / 2, Y - h / 2, w, h, 'text', str, a); }
+  x.restore();
+}
+function markGrad(X, Y, size, a = 1) {      // the OnWise double-loop W, filled with the brand gradient (as in the artifact)
+  if (a <= .003) return;
+  const cv = markGrad.cv || (markGrad.cv = document.createElement('canvas')); cv.width = cv.height = 512; const g = cv.getContext('2d');
+  g.clearRect(0, 0, 512, 512); g.drawImage(IMG.mark, 0, 0, 512, 512); g.globalCompositeOperation = 'source-in';
+  const gr = g.createLinearGradient(80, 0, 432, 512); gr.addColorStop(0, '#6A86FF'); gr.addColorStop(.5, '#2C55F0'); gr.addColorStop(1, '#1230B8'); g.fillStyle = gr; g.fillRect(0, 0, 512, 512); g.globalCompositeOperation = 'source-over';
+  x.save(); x.globalAlpha = a; x.drawImage(cv, X - size / 2, Y - size / 2, size, size); x.restore(); claim(X - size / 2, Y - size / 2, size, size, 'obj', 'mark', a);
+}
+
+// =====================================================================================================
+// 3D: a dark phone whose screen is the recorded prototype. 1 world unit = 100 phone points.
+const GLC = document.createElement('canvas'); GLC.width = W; GLC.height = H;
+const R = new THREE.WebGLRenderer({ canvas: GLC, antialias: true, preserveDrawingBuffer: true, alpha: true, premultipliedAlpha: false });
+R.setPixelRatio(1); R.setSize(W, H, false); R.outputColorSpace = THREE.SRGBColorSpace; R.setClearColor(0x000000, 0);
+const scene = new THREE.Scene();
+const FOV = 24, PH = 8.78, PXU = 1290 / PH;                  // phone ~1290 px tall at rest
+const D0 = (H / PXU) / (2 * Math.tan(FOV / 2 * Math.PI / 180));
+const cam = new THREE.PerspectiveCamera(FOV, W / H, .1, 200); cam.setViewOffset(W, H, 0, -40, W, H);   // world centre 40 px below frame centre
+scene.add(new THREE.AmbientLight(0xffffff, .9));
+const key = new THREE.DirectionalLight(0xffffff, 2.2); key.position.set(-6, 9, 8); scene.add(key);
+const rim = new THREE.DirectionalLight(0xbfd0ff, 1.6); rim.position.set(7, -2, -3); scene.add(rim);
+const fill = new THREE.DirectionalLight(0xffffff, .7); fill.position.set(5, 3, 10); scene.add(fill);
+
+function rrShape(w, h, r) { const s = new THREE.Shape(), X = -w / 2, Y = -h / 2;
+  s.moveTo(X + r, Y); s.lineTo(X + w - r, Y); s.quadraticCurveTo(X + w, Y, X + w, Y + r); s.lineTo(X + w, Y + h - r); s.quadraticCurveTo(X + w, Y + h, X + w - r, Y + h);
+  s.lineTo(X + r, Y + h); s.quadraticCurveTo(X, Y + h, X, Y + h - r); s.lineTo(X, Y + r); s.quadraticCurveTo(X, Y, X + r, Y); return s; }
+function flatUV(geo, w, h, u0 = 0, v0 = 0, u1 = 1, v1 = 1) {   // map a centred w x h shape onto a uv window
+  const p = geo.attributes.position, uv = geo.attributes.uv;
+  for (let i = 0; i < p.count; i++) uv.setXY(i, lerp(u0, u1, p.getX(i) / w + .5), lerp(v0, v1, p.getY(i) / h + .5));
+  uv.needsUpdate = true; return geo;
+}
+function blurRect(w, h, r, blur, a = 1) {   // soft shadow texture
+  const k = 40, cv = document.createElement('canvas'); cv.width = Math.round((w + 2 * blur) * k); cv.height = Math.round((h + 2 * blur) * k); const g = cv.getContext('2d');
+  g.filter = `blur(${blur * k / 2.2}px)`; g.fillStyle = `rgba(10,11,15,${a})`; g.beginPath(); g.roundRect(blur * k, blur * k, w * k, h * k, r * k); g.fill();
+  const tx = new THREE.CanvasTexture(cv); return { tx, w: w + 2 * blur, h: h + 2 * blur };
+}
+const phone = new THREE.Group(); scene.add(phone);
+const SW = 3.9, SH = 8.44;
+{ // body: an extruded rounded slab with a bevelled rim
+  const geo = new THREE.ExtrudeGeometry(rrShape(4.22, PH, .66), { depth: .3, bevelEnabled: true, bevelThickness: .07, bevelSize: .07, bevelSegments: 6, curveSegments: 24 });
+  const body = new THREE.Mesh(geo, new THREE.MeshStandardMaterial({ color: 0x1b1d23, metalness: .55, roughness: .32 })); body.position.z = -.38; phone.add(body);
+  const glass = new THREE.Mesh(new THREE.ShapeGeometry(rrShape(4.2, PH - .02, .64), 24), new THREE.MeshStandardMaterial({ color: 0x050608, metalness: .2, roughness: .12 })); glass.position.z = .0; phone.add(glass);
+  const sh = blurRect(4.3, PH, .7, .9, .55);
+  const shadow = new THREE.Mesh(new THREE.PlaneGeometry(sh.w, sh.h), new THREE.MeshBasicMaterial({ map: sh.tx, transparent: true, depthWrite: false, opacity: .5 }));
+  shadow.position.set(.45, -.55, -1.6); phone.add(shadow); phone.userData.shadow = shadow;
+}
+const SCR = document.createElement('canvas'); SCR.width = 780; SCR.height = 1688; const sx = SCR.getContext('2d');
+const scrTex = new THREE.CanvasTexture(SCR); scrTex.colorSpace = THREE.SRGBColorSpace; scrTex.anisotropy = 8;
+const screen = new THREE.Mesh(flatUV(new THREE.ShapeGeometry(rrShape(SW, SH, .5), 24), SW, SH), new THREE.MeshBasicMaterial({ map: scrTex, toneMapped: false }));
+screen.position.z = .01; phone.add(screen);
+const dim = new THREE.Mesh(new THREE.ShapeGeometry(rrShape(SW, SH, .5), 24), new THREE.MeshBasicMaterial({ color: 0x0a0b0f, transparent: true, opacity: 0, depthWrite: false }));
+dim.position.z = .012; phone.add(dim);
+const P = (px, py) => [px / 100 - SW / 2, SH / 2 - py / 100];   // phone points -> local units
+
+// ---------- the phone appears only where the process itself is the story ----------
+const PHONE_WIN = [[17.95, 33.75], [46.95, 53.2]];
+// ---------- lift-outs: a window of the live screen texture rises off the glass ----------
+const LIFTS = [
+  { k: 'stand', t0: 19.55, t1: 22.45, r: [14, 100, 376, 256] },
+  { k: 'request', t0: 26.75, t1: 28.4, r: [40, 304, 342, 432] },
+  { k: 'q3', t0: 29.6, t1: 31.75, r: [14, 146, 378, 200] },
+  { k: 'clear', t0: 50.1, t1: 53.25, r: [14, 215, 378, 442] }];
+for (const L of LIFTS) {
+  const [x0, y0, x1, y1] = L.r, w = (x1 - x0) / 100, h = (y1 - y0) / 100, [cx, cy] = P((x0 + x1) / 2, (y0 + y1) / 2);
+  L.w = w; L.h = h; L.c = [cx, cy];
+  const geo = flatUV(new THREE.ShapeGeometry(rrShape(w, h, .2), 12), w, h, x0 / 390, 1 - y1 / 844, x1 / 390, 1 - y0 / 844);
+  L.mesh = new THREE.Mesh(geo, new THREE.MeshBasicMaterial({ map: scrTex, toneMapped: false, transparent: true, depthWrite: false })); phone.add(L.mesh);
+  const sh = blurRect(w, h, .2, .45, .9);
+  L.shadow = new THREE.Mesh(new THREE.PlaneGeometry(sh.w, sh.h), new THREE.MeshBasicMaterial({ map: sh.tx, transparent: true, depthWrite: false })); phone.add(L.shadow);
+  const rimCv = document.createElement('canvas'); rimCv.width = Math.round(w * 200); rimCv.height = Math.round(h * 200); const g = rimCv.getContext('2d');
+  g.strokeStyle = 'rgba(44,85,240,.9)'; g.lineWidth = 5; g.beginPath(); g.roundRect(2.5, 2.5, rimCv.width - 5, rimCv.height - 5, 40); g.stroke();
+  L.rim = new THREE.Mesh(new THREE.PlaneGeometry(w, h), new THREE.MeshBasicMaterial({ map: new THREE.CanvasTexture(rimCv), transparent: true, depthWrite: false })); phone.add(L.rim);
+  L.mesh.renderOrder = 12; L.shadow.renderOrder = 11; L.rim.renderOrder = 13;
+}
+dim.renderOrder = 10;
+
+// ---------- painted 3D cards (native OnWise-style elements) ----------
+class Card {
+  constructor(w, h, paint, k = 3) {
+    this.pad = .25; this.w = w; this.h = h; this.paint = paint; this.cv = document.createElement('canvas');
+    this.cv.width = Math.round((w + 2 * this.pad) * 100 * k); this.cv.height = Math.round((h + 2 * this.pad) * 100 * k); this.g = this.cv.getContext('2d'); this.k = k;
+    this.tex = new THREE.CanvasTexture(this.cv); this.tex.colorSpace = THREE.SRGBColorSpace; this.tex.anisotropy = 8;
+    this.mesh = new THREE.Mesh(new THREE.PlaneGeometry(w + 2 * this.pad, h + 2 * this.pad), new THREE.MeshBasicMaterial({ map: this.tex, transparent: true, depthWrite: false, toneMapped: false }));
+    scene.add(this.mesh); this.key = null; this.mesh.renderOrder = 20; this.mesh.visible = false;
+  }
+  draw(st) {
+    const key = JSON.stringify(st); if (key === this.key) return; this.key = key; const g = this.g;
+    g.setTransform(1, 0, 0, 1, 0, 0); g.clearRect(0, 0, this.cv.width, this.cv.height); g.setTransform(this.k, 0, 0, this.k, this.pad * 100 * this.k, this.pad * 100 * this.k);
+    this.paint(g, st, this.w * 100, this.h * 100); this.tex.needsUpdate = true;
+  }
+}
+function gT(g, s, X, Y, size, o = {}) { g.font = font(size, o.w || 600, o.f); g.letterSpacing = (o.ls ?? 0) + 'px'; g.fillStyle = o.c || INK; g.textAlign = o.a || 'left'; g.textBaseline = 'middle'; g.fillText(s, X, Y); }
+function gLock(g, X, Y, s, c) { g.strokeStyle = c; g.fillStyle = c; g.lineWidth = s * .11; g.lineCap = 'round'; g.beginPath(); g.moveTo(X - s * .2, Y - s * .02); g.lineTo(X - s * .2, Y - s * .16); g.arc(X, Y - s * .16, s * .2, Math.PI, 0); g.lineTo(X + s * .2, Y - s * .02); g.stroke(); g.beginPath(); g.roundRect(X - s * .32, Y - s * .04, s * .64, s * .46, s * .08); g.fill(); }
+function gCard(g, w, h, r, fillStyle) { g.save(); g.shadowColor = 'rgba(10,11,15,.14)'; g.shadowBlur = 22; g.shadowOffsetY = 8; g.beginPath(); g.roundRect(0, 0, w, h, r); g.fillStyle = fillStyle; g.fill(); g.restore(); }
+const SEC = ['Messages', 'Calls', 'Deals', 'Documents'].map(name => new Card(4.2, .76, (g, s, w, h) => {
+  gCard(g, w, h, 22, '#FFFFFF'); g.strokeStyle = LINE; g.lineWidth = 1; g.beginPath(); g.roundRect(.5, .5, w - 1, h - 1, 22); g.stroke();
+  g.beginPath(); g.arc(40, h / 2, 22, 0, Math.PI * 2); g.fillStyle = s.on ? '#E8EDFF' : '#F2F3F5'; g.fill(); gLock(g, 40, h / 2 + 2, 28, s.on ? BLUE : GREY2);
+  gT(g, name, 76, h / 2 + 1, 26, { w: 600, ls: -.5 });
+  if (s.on) { g.font = font(17, 600); const tw = g.measureText('Encrypted').width + 30; g.beginPath(); g.roundRect(w - 18 - tw, h / 2 - 17, tw, 34, 17); g.fillStyle = '#E6F4EC'; g.fill(); gT(g, 'Encrypted', w - 18 - tw / 2, h / 2 + 1, 17, { c: GREEN, a: 'center' }); }
+}));
+const PQ = new Card(4.2, 2.0, (g, s, w, h) => {
+  const gr = g.createLinearGradient(0, 0, w, h); gr.addColorStop(0, '#4F70FF'); gr.addColorStop(.55, '#2C55F0'); gr.addColorStop(1, '#1230B8'); gCard(g, w, h, 26, gr);
+  g.beginPath(); g.arc(42, 44, 24, 0, Math.PI * 2); g.fillStyle = 'rgba(255,255,255,.16)'; g.fill(); gLock(g, 42, 46, 30, '#FFFFFF');
+  gT(g, 'Shared files', 80, 45, 26, { c: '#FFFFFF' });
+  gT(g, 'Hybrid post-quantum', 24, 98, 30, { c: '#FFFFFF', w: 700, ls: -.8 }); gT(g, 'encryption', 24, 132, 30, { c: '#FFFFFF', w: 700, ls: -.8 });
+  g.fillStyle = 'rgba(255,255,255,.22)'; g.fillRect(24, 158, w - 48, 1);
+  gT(g, 'X25519 + ML-KEM-768', 24, 180, 17, { f: 'IBM Plex Mono', w: 500, ls: 1, c: 'rgba(255,255,255,.88)' });
+});
+const ICON = new Card(2.6, 2.6, g => { g.save(); g.shadowColor = 'rgba(18,48,184,.3)'; g.shadowBlur = 30; g.shadowOffsetY = 12; g.beginPath(); g.roundRect(0, 0, 260, 260, 60); g.fillStyle = '#000'; g.fill(); g.restore(); g.save(); g.beginPath(); g.roundRect(0, 0, 260, 260, 60); g.clip(); g.drawImage(IMG.icon, 0, 0, 260, 260); g.restore(); });
+// two calendars (yours and Rina's): the picked time lands in both
+const CAL = ['You', 'Rina'].map((who, ci) => new Card(2.95, 3.5, (g, s, w, h) => {
+  gCard(g, w, h, 22, '#FFFFFF');
+  g.beginPath(); g.arc(34, 34, 17, 0, Math.PI * 2); g.fillStyle = ci ? '#F2F3F5' : INK; g.fill(); gT(g, ci ? 'R' : 'Y', 34, 35, 15, { c: ci ? INK : '#FFF', a: 'center', w: 700 });
+  gT(g, who, 60, 28, 19, { w: 700 }); gT(g, 'Tue 22', 60, 48, 14, { w: 500, c: GREY2 });
+  const hrs = ['10:00', '11:00', '12:00', '13:00', '14:00', '15:00', '16:00'], y0 = 82, rh = 36;
+  hrs.forEach((hh, i) => { const y = y0 + i * rh; gT(g, hh, 18, y, 12.5, { w: 500, c: GREY2 }); g.fillStyle = LINE; g.fillRect(64, y, w - 82, 1); });
+  if (s.e > 0) {                    // the event: 14:00, 30 min video call
+    const y = y0 + 4 * rh + 2 - (1 - s.e) * 30; g.globalAlpha = s.e;
+    g.beginPath(); g.roundRect(70, y, w - 92, 50, 10); g.fillStyle = '#E8EDFF'; g.fill(); g.fillStyle = BLUE; g.beginPath(); g.roundRect(70, y, 5, 50, 3); g.fill();
+    gT(g, 'Client X renewal', 84, y + 17, 14, { w: 700 }); gT(g, '14:00 · Video call', 84, y + 35, 12, { w: 500, c: BLUE }); g.globalAlpha = 1;
+  }
+}));
+
+// ---------- UI elements cut from the real prototype screens (390x844 points, frames at 2x) ----------
+// f = the take time of the frame to cut from, or live = [a, b]: the element plays the take from a to b.
+const ELS = [];
+function el(o) { ELS.push(o); return o; }
+const W1 = [16, 0, 374, 0];
+const row = (y0, y1) => [16, y0, 374, y1];
+// INTRO — one messenger: tabs, your team, your clients, then your AI departments
+el({ id: 'tabs', live: [2.2, 5.6], r: [16, 132, 374, 172], t0: 1.75, t1: 7.75, p: [0, 2.95, 0] });
+el({ id: 'team', f: 3.3, r: row(222, 297), t0: 2.85, t1: 5.0, p: [0, 1.55, 0] });
+el({ id: 'cx', f: 5.0, r: row(222, 297), t0: 3.6, t1: 5.0, p: [0, .2, 0] });
+el({ id: 'nusa', f: 5.0, r: row(298, 371), t0: 3.72, t1: 5.0, p: [0, -1.15, 0] });
+el({ id: 'fin', f: 6.8, r: row(298, 370), t0: 5.15, t1: 7.75, p: [0, 1.55, 0], hl: [6.3] });
+el({ id: 'ops', f: 6.8, r: row(371, 442), t0: 5.25, t1: 7.75, p: [0, .2, 0] });
+el({ id: 'sales', f: 6.8, r: row(444, 515), t0: 5.35, t1: 7.75, p: [0, -1.15, 0], hl: [6.95] });
+el({ id: 'mkt', f: 6.8, r: row(517, 588), t0: 5.45, t1: 7.75, p: [0, -2.5, 0] });
+// DECISIONS — the overnight digest builds item by item, then one list, money and risk first
+el({ id: 'dec', f: 9.2, r: [16, 76, 300, 138], t0: 7.95, t1: 13.55, p: [-.3, 3.0, 0] });
+el({ id: 'ovh', f: 9.2, r: row(198, 272), t0: 8.6, t1: 13.6, p: [0, 1.6, 0] });
+el({ id: 'ov1', f: 9.2, r: row(278, 335), t0: 10.3, t1: 13.65, p: [0, .35, .15], hl: [10.45] });
+el({ id: 'ov2', f: 9.2, r: row(340, 398), t0: 11.45, t1: 13.7, p: [0, -.85, .15], hl: [11.6] });
+el({ id: 'ov3', f: 9.2, r: row(404, 458), t0: 12.8, t1: 13.75, p: [0, -2.0, .15], hl: [12.95] });
+el({ id: 'chip', f: 9.2, r: [60, 554, 212, 584], t0: 16.5, t1: 17.95, p: [0, 3.0, .2], K: 1.9, hl: [16.7, 17.25] });
+el({ id: 'merak', f: 9.2, r: row(597, 752), t0: 13.75, t1: 17.95, p: [0, 1.3, .3] });
+el({ id: 'merak2', f: 16.0, r: row(543, 742), t0: 14.6, t1: 17.95, p: [0, -1.65, -.2] });
+// TIMES — Rina asks, you pick three, it lands in both calendars
+el({ id: 'rina', f: 24.9, r: [52, 538, 324, 712], t0: 33.85, t1: 39.6, p: [0, 3.0, 0], K: 1.45 });
+el({ id: 'slots', live: [35.25, 37.2], r: row(350, 450), t0: 34.9, t1: 37.6, p: [0, -.25, .3], K: 1.6 });
+// DEAL — the invitation, the deal card, its terms, the limits for your agent
+el({ id: 'inv', live: [40.2, 41.15], r: [52, 470, 322, 622], t0: 39.9, t1: 41.6, p: [0, .6, .3], K: 1.7 });
+el({ id: 'deal', f: 41.6, r: row(322, 492), t0: 41.35, t1: 46.95, p: [0, 2.75, 0], K: 1.55 });
+el({ id: 'terms', f: 41.6, r: row(496, 600), t0: 42.45, t1: 46.95, p: [0, .45, 0], K: 1.55, hl: [42.6] });
+el({ id: 'nego', live: [44.0, 46.3], r: row(610, 812), t0: 43.85, t1: 46.95, p: [0, -2.15, .35], K: 1.55, hl: [44.1, 45.95] });
+for (const E of ELS) {
+  E.K ??= 1.7; const [x0, y0, x1, y1] = E.r; E.w = x1 - x0; E.h = y1 - y0; E.pad = 26;
+  E.cv = document.createElement('canvas'); E.cv.width = (E.w + 2 * E.pad) * 2; E.cv.height = (E.h + 2 * E.pad) * 2; E.g = E.cv.getContext('2d');
+  E.tex = new THREE.CanvasTexture(E.cv); E.tex.colorSpace = THREE.SRGBColorSpace; E.tex.anisotropy = 8;
+  E.mesh = new THREE.Mesh(new THREE.PlaneGeometry((E.w + 2 * E.pad) / 100 * E.K, (E.h + 2 * E.pad) / 100 * E.K), new THREE.MeshBasicMaterial({ map: E.tex, transparent: true, depthWrite: false, toneMapped: false }));
+  E.mesh.renderOrder = 15; E.mesh.visible = false; scene.add(E.mesh); E.key = null;
+}
+function paintEl(E, img, tt, hl) {
+  const g = E.g, p = E.pad * 2, w = E.w * 2, h = E.h * 2, r = 30;
+  g.setTransform(1, 0, 0, 1, 0, 0); g.clearRect(0, 0, E.cv.width, E.cv.height);
+  g.save(); g.shadowColor = 'rgba(10,11,15,.13)'; g.shadowBlur = 36; g.shadowOffsetY = 12; g.beginPath(); g.roundRect(p, p, w, h, r); g.fillStyle = '#FFFFFF'; g.fill(); g.restore();
+  g.save(); g.beginPath(); g.roundRect(p, p, w, h, r); g.clip();
+  g.drawImage(img, E.r[0] * 2, E.r[1] * 2, w, h, p, p, w, h);
+  g.translate(p - E.r[0] * 2, p - E.r[1] * 2); ripples(g, tt); g.restore();
+  g.lineWidth = 2; g.strokeStyle = 'rgba(10,11,15,.06)'; g.beginPath(); g.roundRect(p + 1, p + 1, w - 2, h - 2, r); g.stroke();
+  if (hl > .01) { g.lineWidth = 6; g.strokeStyle = `rgba(44,85,240,${.9 * hl})`; g.beginPath(); g.roundRect(p + 3, p + 3, w - 6, h - 6, r - 2); g.stroke(); }
+  E.tex.needsUpdate = true;
+}
+async function updateEls(t) {
+  for (const E of ELS) {
+    const a = vis(t, E.t0, E.t1, .7, .45); E.a = a; if (a <= .003) { E.mesh.visible = false; continue; }
+    const tt = E.live ? cl(t, E.live[0], E.live[1]) : E.f, fi = Math.min(LASTF, Math.round(tt * 30));
+    const hl = (E.hl || []).reduce((m, h) => Math.max(m, Math.exp(-Math.max(0, t - h) * 2.2) * (t >= h - .15 ? enter(t, h - .15, .2) : 0)), 0);
+    const key = fi + '|' + (E.live ? tt.toFixed(3) : '') + '|' + hl.toFixed(2);
+    if (key !== E.key) { E.key = key; paintEl(E, await loadFrame(fi), tt, hl); }
+    const i = ELS.indexOf(E), ein = enter(t, E.t0, .7), eout = 1 - leave(t, E.t1, .45), side = i % 2 ? 1 : -1;
+    E.mesh.position.set(E.p[0] + (1 - ein) * side * .5, E.p[1] - (1 - ein) * 1.1 + eout * .7 + Math.sin(t * .6 + i) * .035, E.p[2] - (1 - ein) * 2.6 - eout * 2.2 + hl * .25);
+    E.mesh.rotation.set((1 - ein) * .35 + Math.sin(t * .4 + i * 1.7) * .02, (1 - ein) * side * .45 + Math.sin(t * .33 + i) * .05 - eout * side * .3, 0);
+    E.mesh.scale.setScalar(1 + .035 * hl); E.mesh.material.opacity = cl(a * 1.4); E.mesh.visible = true;
+  }
+}
+
+// ---------- screen texture: recorded frame + touch ripples ----------
+const FRAMES = new Map(); let LASTF = 0;
+function loadFrame(i) {
+  if (FRAMES.has(i)) return FRAMES.get(i);
+  const p = new Promise((ok, no) => { const im = new Image(); im.onload = () => ok(im); im.onerror = no; im.src = `take/f_${String(i).padStart(5, '0')}.png`; });
+  FRAMES.set(i, p); if (FRAMES.size > 40) FRAMES.delete(FRAMES.keys().next().value); return p;
+}
+function ripples(g, t) {     // a finger press: a soft dot, then a blue ring that opens and fades (2x screen coordinates)
+  for (const tp of EV.taps) {
+    const d = t - tp.t; if (d < -.16 || d > .6) continue;
+    const X = tp.x * 2, Y = tp.y * 2, pre = seg(d, -.16, 0), post = seg(d, 0, .6);
+    const dotA = d < 0 ? .22 * EIN(pre) : .22 * (1 - EIN(seg(d, .05, .35)));
+    g.beginPath(); g.arc(X, Y, 30 - 6 * (d < 0 ? pre : 1), 0, Math.PI * 2); g.fillStyle = `rgba(10,11,15,${dotA})`; g.fill();
+    if (d >= 0) { g.beginPath(); g.arc(X, Y, 26 + 70 * EIN(post), 0, Math.PI * 2); g.lineWidth = 4; g.strokeStyle = `rgba(44,85,240,${.55 * (1 - post)})`; g.stroke(); }
+  }
+}
+let SCR_I = -1;
+async function paintScreen(t) {
+  if (!phone.visible) return;
+  const i = Math.max(0, Math.min(LASTF, Math.round(t * 30)));
+  sx.drawImage(await loadFrame(i), 0, 0, 780, 1688); ripples(sx, t); scrTex.needsUpdate = true;
+}
+
+// ---------- choreography ----------
+function liftAmt(t, L) { return vis(t, L.t0, L.t1, .55, .4); }
+function phonePose(t) {
+  let px = 0, py = 0, pz = 0, rx = -.05 + Math.sin(t * .29) * .025, ry = Math.sin(t * .37) * .07, rz = 0, s = 1, dist = D0, vis = false;
+  for (const [a0, b0] of PHONE_WIN) {
+    if (t < a0 - .05 || t > b0 + .05) continue; vis = true;
+    const a = move(t, a0, 1.0), o = EOUT(seg(t, b0 - .75, b0));
+    py += (1 - a) * -10.5 - o * 10.5; rx += (1 - a) * .55 - o * .45; ry += (1 - a) * -.4 + o * .35; rz += (1 - a) * .06;
+  }
+  let lift = 0, fy = 0;
+  for (const L of LIFTS) { const k = liftAmt(t, L); if (k > lift) { lift = k; fy = L.c[1]; } }
+  s = .88; py += .38; dist *= 1 - .08 * lift; py -= (fy - 1) * .14 * lift; ry *= 1 - .6 * lift;
+  const q = seg(t, S('share') - .55, S('share') + .65); ry += .12 * Math.sin(q * Math.PI);
+  return { px, py, pz, rx, ry, rz, s, dist, lift, vis };
+}
+function world(t, p) {
+  phone.position.set(p.px, p.py, p.pz); phone.rotation.set(p.rx, p.ry, p.rz); phone.scale.setScalar(p.s);
+  cam.position.set(Math.sin(t * .21) * .35, Math.cos(t * .17) * .2, p.dist); cam.lookAt(0, 0, 0); cam.updateMatrixWorld();
+  let dimA = 0;
+  for (const L of LIFTS) {
+    const k = p.vis ? liftAmt(t, L) : 0, on = k > .003; L.mesh.visible = L.shadow.visible = L.rim.visible = on; if (!on) continue;
+    dimA = Math.max(dimA, .12 * k);
+    L.mesh.position.set(L.c[0], L.c[1], .02 + .95 * k); L.mesh.scale.setScalar(1 + .03 * k); L.mesh.material.opacity = cl(k * 3);
+    L.rim.position.copy(L.mesh.position); L.rim.position.z += .001; L.rim.scale.copy(L.mesh.scale); L.rim.material.opacity = .55 * k;
+    L.shadow.position.set(L.c[0] + .12 * k, L.c[1] - .3 * k, .015); L.shadow.material.opacity = .32 * k;
+  }
+  dim.material.opacity = dimA;
+  // intro: the app icon
+  { const a = vis(t, .15, 2.35, .7, .5), m = ICON.mesh; m.visible = a > .003; if (m.visible) { ICON.draw({}); const k = enter(t, .15, .9), o = 1 - leave(t, 2.35, .5);
+      m.position.set(0, .4 + (1 - k) * -1.2 + o * 1.2, (1 - k) * -3 - o * 3); m.rotation.set((1 - k) * .5, (1 - k) * -.6 + Math.sin(t * .8) * .06, 0); m.material.opacity = a; } }
+  // times: two calendars; the picked time lands in both
+  CAL.forEach((cd, i) => {
+    const t0 = wf('times', 'one') - .35 + i * .08, a = vis(t, t0, S('deal') - .25, .7, .4), m = cd.mesh; m.visible = a > .003; if (!m.visible) return;
+    const k = enter(t, t0, .7); cd.draw({ e: Math.round(enter(t, wf('times', 'lands') - .1 + i * .18, .45) * 40) / 40 });
+    m.position.set((i ? 1.62 : -1.62) + (1 - k) * (i ? .6 : -.6), -.6 - (1 - k) * 1.0, (1 - k) * -2.5); m.rotation.set((1 - k) * .3, (i ? -.16 : .16) + Math.sin(t * .4 + i) * .03, 0); m.material.opacity = a;
+  });
+  // secure: cards fly forward from depth, centred
+  const tg = [wf('secure', 'messages'), wf('secure', 'calls'), wf('secure', 'deals'), wf('secure', 'documents')], encOn = wf('secure', 'encrypted') - .1;
+  const outS = leave(t, S('result') - .05, .45);
+  SEC.forEach((cd, i) => {
+    const q = enter(t, tg[i] - .3, .8), m = cd.mesh; m.visible = q > .003 && outS > .003; if (!m.visible) return;
+    const on = t >= encOn + i * .1; cd.draw({ on });
+    m.position.set((1 - q) * (i % 2 ? 1 : -1) * 1.2, 3.25 - i * 1.02 - (1 - q) * .8 + (1 - outS) * 1.2, (1 - q) * -4); m.rotation.set((1 - q) * .4, (1 - q) * (i % 2 ? -.5 : .5) + Math.sin(t * .4 + i) * .03, 0);
+    m.scale.setScalar(on ? 1 + .04 * Math.max(0, 1 - (t - encOn - i * .1) / .3) : 1); m.material.opacity = Math.min(cl(q * 1.5), outS);
+  });
+  { const q = enter(t, wf('secure', 'files') - .3, .9), m = PQ.mesh; m.visible = q > .003 && outS > .003;
+    if (m.visible) { PQ.draw({}); m.position.set(0, -1.75 - (1 - q) * 1.0 + (1 - outS) * 1.2, (1 - q) * -4 + .2); m.rotation.set((1 - q) * .45 + Math.sin(t * .5) * .02, Math.sin(t * .37) * .05, 0);
+      const hp = Math.max(0, 1 - Math.abs(t - wf('secure', 'hybrid') - .15) / .35); m.scale.setScalar(1 + .04 * hp); m.material.opacity = Math.min(cl(q * 1.5), outS); } }
+  phone.userData.shadow.material.opacity = .45 * (1 - .4 * p.lift);
+  R.render(scene, cam);
+}
+const _v = new THREE.Vector3();
+function claimMesh(mesh, tag, inset = 0) {
+  if (!mesh.visible) return; const g = mesh.geometry; g.computeBoundingBox(); const b = g.boundingBox; const xs = [], ys = [];
+  for (const X of [b.min.x + inset, b.max.x - inset]) for (const Y of [b.min.y + inset, b.max.y - inset]) { _v.set(X, Y, 0).applyMatrix4(mesh.matrixWorld).project(cam); xs.push((_v.x + 1) / 2 * W); ys.push((1 - _v.y) / 2 * H); }
+  CLAIMS.push({ kind: 'card', tag, x0: Math.min(...xs), y0: Math.min(...ys), x1: Math.max(...xs), y1: Math.max(...ys) });
+}
+function claimWorld() {
+  if (phone.visible && phone.position.y > -3) claimMesh(screen, 'phone');
+  LIFTS.forEach(L => { if (L.mesh.visible && L.mesh.material.opacity > .5) claimMesh(L.mesh, 'lift ' + L.k); });
+  for (const E of ELS) if (E.mesh.visible && E.a > .6) claimMesh(E.mesh, 'el ' + E.id, E.pad / 100 * E.K);
+  for (const [cd, tag] of [...SEC.map((c, i) => [c, 'sec ' + i]), [PQ, 'pq'], [CAL[0], 'cal you'], [CAL[1], 'cal rina'], [ICON, 'icon']])
+    if (cd.mesh.visible && cd.mesh.material.opacity > .6) claimMesh(cd.mesh, tag, cd.pad);
+}
+// ---------- 2D: background, headlines, captions, end cards ----------
+function background(t) {
+  const g = x.createLinearGradient(0, 0, 0, H); g.addColorStop(0, '#F5F6F8'); g.addColorStop(1, '#ECEEF2'); x.fillStyle = g; x.fillRect(0, 0, W, H);
+  const orb = (X, Y, r, a) => { const q = x.createRadialGradient(X, Y, 0, X, Y, r); q.addColorStop(0, col(BLUEV, a)); q.addColorStop(1, col(BLUEV, 0)); x.fillStyle = q; x.fillRect(X - r, Y - r, 2 * r, 2 * r); };
+  orb(820 + Math.sin(t * .2) * 60, 520 + Math.cos(t * .17) * 40, 620, .10); orb(220 + Math.cos(t * .15) * 50, 1450, 560, .06);
+}
+function fades() {   // the page colour closes over the phone's ends so headlines and captions sit on a calm field
+  let g = x.createLinearGradient(0, 1610, 0, 1690); g.addColorStop(0, 'rgba(236,238,242,0)'); g.addColorStop(1, 'rgba(236,238,242,.96)'); x.fillStyle = g; x.fillRect(0, 1610, W, H - 1610);
+  g = x.createLinearGradient(0, 300, 0, 345); g.addColorStop(0, 'rgba(244,245,247,.96)'); g.addColorStop(1, 'rgba(244,245,247,0)'); x.fillStyle = g; x.fillRect(0, 0, W, 345);
+}
+const HEADS = [
+  ['intro', 'OnWise', 'One messenger for people and agents'],
+  ['decisions', 'Decisions', 'Your morning, already sorted'],
+  ['client', 'Client view', 'Where things stand'],
+  ['share', 'Data request', 'You choose what leaves'],
+  ['times', 'Meeting times', 'Booked in both calendars'],
+  ['deal', 'Deal room', 'Terms and limits in one card'],
+  ['ask', 'Ask OnWise', 'Ask what needs you'],
+  ['secure', 'Security', 'Private by design']];
+function headlines(t) {
+  HEADS.forEach(([k, kick, title], i) => {
+    const t0 = i === 0 ? .35 : S(k) - .2, t1 = i < HEADS.length - 1 ? S(HEADS[i + 1][0]) - .25 : S('result') - .2;
+    const a = vis(t, t0, t1, .5, .3); if (a <= .003) return;
+    const dy = (1 - enter(t, t0, .5)) * 22;
+    let size = 64; x.save(); x.letterSpacing = '-1.5px'; while (size > 46) { x.font = font(size, 700); if (x.measureText(title).width <= 960) break; size -= 2; } x.restore();
+    // kicker: the OnWise mark + an uppercase blue label
+    x.save(); x.font = font(26, 700); x.letterSpacing = '4px'; const kw = x.measureText(kick.toUpperCase()).width; x.restore();
+    const msz = 40, X0 = CX - (msz + 14 + kw) / 2;
+    markGrad(X0 + msz / 2, 178 + dy, msz, a);
+    text(kick.toUpperCase(), X0 + msz + 14, 180 + dy, { size: 26, weight: 700, ls: 4, color: BLUE, align: 'left', alpha: a });
+    text(title, CX, 252 + dy * 1.3, { size, weight: 700, ls: -1.5, alpha: a });
+  });
+}
+// captions: user's standing rule — never one or two orphan words on a second line; one line (font may shrink)
+// or two lines balanced to at most 70/30.
+const KEY = /^(OnWise|messenger|agents|AI|list|first|deal|owe|late|reminder|choose|leaves|logged|calendars|limits|card|OK|encrypted|hybrid|postquantum|files)$/i;
+let CHUNKS = null;
+function capFont(size) { x.font = font(size, 600); x.letterSpacing = '-1px'; }
+const wordsW = ws => x.measureText(ws.map(w => w[0]).join(' ')).width;
+function layoutChunk(ws) {
+  const S0 = 54, SMIN = 42, maxW = 960;
+  for (let sz = S0; sz >= SMIN; sz -= 2) { capFont(sz); if (wordsW(ws) <= maxW) return { size: sz, rows: [ws] }; }
+  for (let sz = S0; sz >= SMIN + 4; sz -= 2) {
+    capFont(sz); let best = null;
+    for (let i = 1; i < ws.length; i++) {
+      const A = wordsW(ws.slice(0, i)), B = wordsW(ws.slice(i)), mx = Math.max(A, B), mn = Math.min(A, B);
+      if (mx > maxW || mn / mx < .43) continue;
+      const score = mx - (/[,:;.]$/.test(ws[i - 1][0]) ? 60 : 0);
+      if (!best || score < best.score) best = { score, i };
+    }
+    if (best) return { size: sz, rows: [ws.slice(0, best.i), ws.slice(best.i)] };
+  }
+  return null;
+}
+function splitWords(ws) {
+  let best = -1, bd = 1e9;
+  ws.forEach((w, i) => { if (/[,:;]$/.test(w[0]) && i >= 2 && ws.length - i - 1 >= 2) { const d = Math.abs(i + 1 - ws.length / 2); if (d < bd) { bd = d; best = i; } } });
+  if (best < 0) best = Math.ceil(ws.length / 2) - 1;
+  return [ws.slice(0, best + 1), ws.slice(best + 1)];
+}
+function buildChunks() {
+  CHUNKS = []; x.save();
+  for (const k of ['intro', 'decisions', 'client', 'share', 'times', 'deal', 'ask', 'secure', 'brand']) {
+    const cu = C[k];
+    for (const sg of cu.sentences) {
+      const ws = cu.words.filter(w => w[1] >= sg.start - .001 && w[1] <= sg.end);
+      const place = (part, last) => { const L = layoutChunk(part); if (L) { CHUNKS.push({ k, words: part, ...L, end: last ? sg.end : null }); return; }
+        const [p1, p2] = splitWords(part); place(p1, false); place(p2, last); };
+      if (ws.length > 15) { const [a, b] = splitWords(ws); place(a, false); place(b, true); } else place(ws, true);
+    }
+  }
+  x.restore();
+  CHUNKS.forEach((ch, i) => { const nx = CHUNKS[i + 1]; ch.t0 = i === 0 ? .2 : ch.words[0][1] - .22; ch.t1 = nx ? Math.min(nx.words[0][1] - .22, (ch.end || nx.words[0][1]) + .9) : ch.end + .6;
+    if (ch.k === 'secure' && (!nx || nx.k !== 'secure')) ch.t1 = Math.min(ch.t1, S('result') - .1); });
+}
+function captions(t) {
+  if (!CHUNKS) buildChunks();
+  for (const ch of CHUNKS) {
+    const a = Math.min(enter(t, ch.t0, .25), leave(t, ch.t1, .18)); if (a <= 0) continue;
+    const lh = ch.size * 1.22;
+    x.save(); capFont(ch.size); const sp = x.measureText(' ').width;
+    const yBase = 1772 - (ch.rows.length - 1) * lh, dy = (1 - enter(t, ch.t0, .4)) * 14;
+    ch.rows.forEach((row, ri) => {
+      const ww = row.map(w => x.measureText(w[0]).width), tw = ww.reduce((p, q) => p + q, 0) + sp * (row.length - 1);
+      let X = CX - tw / 2; const Y = yBase + ri * lh + dy;
+      claim(X, Y - ch.size * .55, tw, ch.size * 1.1, 'text', 'caption: ' + row.map(w => w[0]).join(' '), a);
+      row.forEach(([w, wt], j) => {
+        const on = enter(t, wt - .05, .2), kw = KEY.test(w.replace(/[^A-Za-z]/g, ''));
+        x.globalAlpha = a * (.28 + .72 * on); x.fillStyle = kw && on > .5 ? BLUE : INK;
+        x.textAlign = 'left'; x.textBaseline = 'middle'; x.fillText(w, X, Y - 4 * (1 - on)); X += ww[j] + sp;
+      });
+    });
+    x.restore();
+  }
+}
+function result(t) {
+  const t0 = S('result') - .15; if (t < t0 || t > S('brand') + .1) return;
+  const out = leave(t, S('brand') - .02, .35), ws = C.result.words;
+  const mp = enter(t, t0, .6); markGrad(CX, 640 - (1 - mp) * 20, 200 * lerp(.85, 1, mp), mp * out);
+  const L = [['You talk.', 1], ['Your agents talk.', 3], ['Work moves.', 6]];
+  let size = 116; x.save(); x.letterSpacing = '-3px'; while (size > 80) { x.font = font(size, 700); if (x.measureText(L[1][0]).width <= 940) break; size -= 2; } x.restore();
+  L.forEach(([s, wi], i) => {
+    const p = enter(t, ws[Math.min(wi, ws.length - 1)][1] - .12, .45);
+    text(s, CX, 900 + i * size * 1.18 + (1 - p) * 26, { size, weight: 700, ls: -3, alpha: p * out, color: i === 2 ? GREY2 : INK });
+  });
+}
+function brand(t) {
+  const t0 = S('brand') - .05; if (t < t0) return;
+  const p = enter(t, t0, .6);
+  { const sz = 220 * lerp(.9, 1, p), y = 640; x.save(); x.globalAlpha = p; x.shadowColor = 'rgba(18,48,184,.28)'; x.shadowBlur = 50; x.shadowOffsetY = 18;
+    x.beginPath(); x.roundRect(CX - sz / 2, y - sz / 2, sz, sz, sz * .23); x.fillStyle = '#000'; x.fill(); x.clip(); x.shadowColor = 'transparent'; x.drawImage(IMG.icon, CX - sz / 2, y - sz / 2, sz, sz); x.restore(); claim(CX - sz / 2, y - sz / 2, sz, sz, 'obj', 'onwise icon', p); }
+  const la = enter(t, t0 + .3), LW = 620, LH = LW * 162 / 607;
+  if (la > 0) { x.save(); x.globalAlpha = la; x.filter = 'invert(1)'; x.drawImage(IMG.logo, CX - LW / 2, 880 + (1 - la) * 20, LW, LH); x.restore(); claim(CX - LW / 2, 880, LW, LH, 'obj', 'wordmark', la); }
+  const ca = enter(t, wf('brand', 'see') - .1);
+  if (ca > 0) { x.save(); x.globalAlpha = ca; x.fillStyle = LINE; x.fillRect(CX - 30, 1160, 60, 3); x.restore();
+    text('wisedata.sg', CX, 1225 + (1 - ca) * 16, { size: 42, fam: 'IBM Plex Mono', weight: 500, ls: 4, color: BLUE, alpha: ca }); }
+}
+async function draw(t) {
+  CLAIMS = [];
+  const pose = phonePose(t); phone.visible = pose.vis && pose.py > -12;
+  await paintScreen(t); await updateEls(t);
+  world(t, pose);
+  x.setTransform(1, 0, 0, 1, 0, 0); x.globalAlpha = 1; x.globalCompositeOperation = 'source-over'; x.filter = 'none';
+  background(t);
+  x.drawImage(GLC, 0, 0);
+  claimWorld();
+  fades();
+  headlines(t); captions(t); result(t); brand(t);
+}
+window.draw = draw;
+window.ready = (async () => {
+  TL = await (await fetch('timeline.json')).json(); C = TL.cues; DUR = TL.dur; window.DUR = DUR;
+  EV = await (await fetch('take/events.json')).json();
+  LASTF = 1609; while (LASTF > 0 && !(await fetch(`take/f_${String(LASTF).padStart(5, '0')}.png`, { method: 'HEAD' })).ok) LASTF--;
+  const files = { logo: '../brand/logos/logo.png', mark: 'assets/onwise_mark.png', icon: 'assets/onwise_icon.png' };
+  await Promise.all(Object.entries(files).map(([k, f]) => new Promise((ok, no) => { const im = new Image(); im.onload = ok; im.onerror = no; im.src = f; IMG[k] = im; })));
+  await Promise.all(['600 60px "Inter Tight"', '700 60px "Inter Tight"', '500 20px "IBM Plex Mono"'].map(f => document.fonts.load(f)));
+  return DUR;
+})();
+if (!navigator.webdriver) window.ready.then(() => { const s0 = performance.now(); (async function loop() { await draw(((performance.now() - s0) / 1000) % DUR); requestAnimationFrame(loop); })(); });
+</script></body></html>
