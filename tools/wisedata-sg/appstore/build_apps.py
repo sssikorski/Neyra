@@ -41,8 +41,6 @@ def diag_block() -> str:
     swaps = [
         ('class="band bt dg" id="h-diag"', 'class="dg" id="describe"'),
         ('<div class="wrap dg-grid">', '<div class="dg-grid">'),
-        # The store prompt asks the user's LLM for a full operations brief, so the field takes a long paste.
-        ('maxlength="4000"', 'maxlength="30000"'),
     ]
     for a, b in swaps:
         assert a in h, a[:40]

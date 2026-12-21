@@ -1,5 +1,6 @@
 """Insert the workflow check as the second screen of the home page. Run after apply_seo.py, before split_views.py.
 Works on the built single-page index.html; the section carries the home view's markup, so split_views keeps it on / only."""
+import json
 import os
 import re
 
@@ -26,7 +27,8 @@ def apply(text):
     text = text.replace(ANCHOR, read('diag.html') + '\n' + ANCHOR, 1)
     text = text.replace(HERO_LINK, NEW_LINK, 1)
     text = text.replace('</head>', '<style id="dg-css">' + read('diag.css') + '</style>\n</head>', 1)
-    return text.replace('</body>', '<script id="dg-js">' + read('diag.js') + '</script>\n</body>', 1)
+    prompt = 'window.DG_PROMPT=' + json.dumps(read('prompt_brief.txt').strip(), ensure_ascii=False).replace('</', '<\\/') + ';\n'
+    return text.replace('</body>', '<script id="dg-js">' + prompt + read('diag.js') + '</script>\n</body>', 1)
 
 
 if __name__ == '__main__':
