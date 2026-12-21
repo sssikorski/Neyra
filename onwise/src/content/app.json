@@ -124,6 +124,14 @@
    "bg": "#ebecf4",
    "alt": "Your organization with CEO highlights open, Enterprise set: all nine departments.",
    "fxKey": "org-enterprise"
+  },
+  "insights": {
+   "bg": "#f4f5f7",
+   "alt": "Profile insights: profile views, search, potential deals, closed deals, followers and partners over four weeks."
+  },
+  "analytics": {
+   "bg": "#f2f4f7",
+   "alt": "Analytics: person-hours given back this week, tasks done, work done on their own and results by department."
   }
  },
  "hotspots": {
@@ -1221,6 +1229,18 @@
     "toast": "3 deals closed, all Verified"
    },
    {
+    "id": "insights",
+    "label": "Profile insights",
+    "rect": [
+     276,
+     18,
+     44,
+     44
+    ],
+    "kind": "push",
+    "go": "insights"
+   },
+   {
     "id": "offer-replies",
     "label": "Offer replies",
     "rect": [
@@ -1305,6 +1325,18 @@
     ],
     "kind": "push",
     "go": "discover"
+   },
+   {
+    "id": "insights",
+    "label": "Profile insights",
+    "rect": [
+     276,
+     18,
+     44,
+     44
+    ],
+    "kind": "push",
+    "go": "insights"
    },
    {
     "id": "notif",
@@ -2448,6 +2480,18 @@
     "kind": "back"
    },
    {
+    "id": "analytics",
+    "label": "Analytics",
+    "rect": [
+     222,
+     18,
+     44,
+     44
+    ],
+    "kind": "push",
+    "go": "analytics"
+   },
+   {
     "id": "seg-solo",
     "label": "Solo set",
     "rect": [
@@ -2523,6 +2567,18 @@
      50
     ],
     "kind": "back"
+   },
+   {
+    "id": "analytics",
+    "label": "Analytics",
+    "rect": [
+     222,
+     18,
+     44,
+     44
+    ],
+    "kind": "push",
+    "go": "analytics"
    },
    {
     "id": "seg-solo",
@@ -2602,6 +2658,18 @@
     "kind": "back"
    },
    {
+    "id": "analytics",
+    "label": "Analytics",
+    "rect": [
+     222,
+     18,
+     44,
+     44
+    ],
+    "kind": "push",
+    "go": "analytics"
+   },
+   {
     "id": "seg-solo",
     "label": "Solo set",
     "rect": [
@@ -2677,6 +2745,18 @@
      50
     ],
     "kind": "back"
+   },
+   {
+    "id": "analytics",
+    "label": "Analytics",
+    "rect": [
+     222,
+     18,
+     44,
+     44
+    ],
+    "kind": "push",
+    "go": "analytics"
    },
    {
     "id": "seg-solo",
@@ -2780,6 +2860,18 @@
      50
     ],
     "kind": "back"
+   },
+   {
+    "id": "analytics",
+    "label": "Analytics",
+    "rect": [
+     222,
+     18,
+     44,
+     44
+    ],
+    "kind": "push",
+    "go": "analytics"
    },
    {
     "id": "seg-solo",
@@ -2895,6 +2987,18 @@
     "kind": "back"
    },
    {
+    "id": "analytics",
+    "label": "Analytics",
+    "rect": [
+     222,
+     18,
+     44,
+     44
+    ],
+    "kind": "push",
+    "go": "analytics"
+   },
+   {
     "id": "seg-solo",
     "label": "Solo set",
     "rect": [
@@ -3006,6 +3110,18 @@
      50
     ],
     "kind": "back"
+   },
+   {
+    "id": "analytics",
+    "label": "Analytics",
+    "rect": [
+     222,
+     18,
+     44,
+     44
+    ],
+    "kind": "push",
+    "go": "analytics"
    },
    {
     "id": "seg-solo",
@@ -3121,6 +3237,18 @@
     "kind": "back"
    },
    {
+    "id": "analytics",
+    "label": "Analytics",
+    "rect": [
+     222,
+     18,
+     44,
+     44
+    ],
+    "kind": "push",
+    "go": "analytics"
+   },
+   {
     "id": "seg-solo",
     "label": "Solo set",
     "rect": [
@@ -3219,6 +3347,104 @@
     ],
     "kind": "toast",
     "toast": "Goal: S$250k revenue. Sales agent drafted a plan to catch up"
+   }
+  ],
+  "insights": [
+   {
+    "id": "back",
+    "label": "Back",
+    "rect": [
+     10,
+     10,
+     50,
+     50
+    ],
+    "kind": "back"
+   },
+   {
+    "id": "ins-period",
+    "label": "Change period",
+    "rect": [
+     19,
+     75,
+     353,
+     36
+    ],
+    "kind": "toast",
+    "toast": "Period: 4 weeks, compared with the 4 before"
+   },
+   {
+    "id": "ins-deals",
+    "label": "New potential deals",
+    "rect": [
+     16,
+     533,
+     175,
+     101
+    ],
+    "kind": "toast",
+    "toast": "16 companies asked about your offers"
+   },
+   {
+    "id": "ins-tabs",
+    "label": "Reach, Audience, Grow",
+    "rect": [
+     19,
+     758,
+     352,
+     36
+    ],
+    "kind": "toast",
+    "toast": "Audience: who views you, by industry and country"
+   }
+  ],
+  "analytics": [
+   {
+    "id": "back",
+    "label": "Back",
+    "rect": [
+     10,
+     10,
+     50,
+     50
+    ],
+    "kind": "back"
+   },
+   {
+    "id": "an-period",
+    "label": "Week, Month, Year",
+    "rect": [
+     136,
+     77,
+     235,
+     36
+    ],
+    "kind": "toast",
+    "toast": "This month: ~112 person-hours given back"
+   },
+   {
+    "id": "an-hours",
+    "label": "About person-hours",
+    "rect": [
+     32,
+     177,
+     326,
+     44
+    ],
+    "kind": "toast",
+    "toast": "Time your team would have spent on these tasks"
+   },
+   {
+    "id": "an-finance",
+    "label": "Finance department",
+    "rect": [
+     16,
+     575,
+     358,
+     125
+    ],
+    "kind": "toast",
+    "toast": "Finance: 20 tasks, 70% done on its own"
    }
   ]
  },

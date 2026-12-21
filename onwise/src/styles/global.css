@@ -215,10 +215,12 @@ dialog::backdrop { background: rgb(10 11 15 / 0.45); backdrop-filter: blur(4px);
 /* ================= Motion & home ================= */
 @layer components {
   .h-hero { font-size: clamp(2.6rem, 10.4vw, 4.6rem); letter-spacing: -0.05em; line-height: 1.02; }
+  /* room for descenders (g, y) so a line's own layer does not clip them */
+  .h-hero > .block { padding-bottom: .12em; margin-bottom: -.12em; }
   @media (min-width: 1024px) { .h-hero { font-size: clamp(3.3rem, 4.6vw, 4.3rem); } }
 
   .rise { animation: rise 1s var(--ease-sheet) both; animation-delay: calc(var(--i, 0) * 90ms + 80ms); }
-  @keyframes rise { from { opacity: 0; transform: translateY(26px); filter: blur(10px); } to { opacity: 1; transform: none; filter: blur(0); } }
+  @keyframes rise { from { opacity: 0; transform: translateY(26px); filter: blur(10px); } to { opacity: 1; transform: none; filter: none; } }
 
   .hero-pill {
     display: inline-flex; align-items: center; gap: 10px; height: 34px; padding: 0 14px 0 12px; border-radius: 99px;
