@@ -1,0 +1,622 @@
+{
+ "dur": 47.79,
+ "cues": {
+  "hook1": {
+   "start": 0.3,
+   "end": 5.429,
+   "text": "The answers your company needs are scattered across drives, threads, notes and inboxes.",
+   "words": [
+    [
+     "The",
+     0.3
+    ],
+    [
+     "answers",
+     0.544
+    ],
+    [
+     "your",
+     0.984
+    ],
+    [
+     "company",
+     1.277
+    ],
+    [
+     "needs",
+     1.716
+    ],
+    [
+     "are",
+     2.058
+    ],
+    [
+     "scattered",
+     2.302
+    ],
+    [
+     "across",
+     2.839
+    ],
+    [
+     "drives,",
+     3.23
+    ],
+    [
+     "threads,",
+     3.767
+    ],
+    [
+     "notes",
+     4.353
+    ],
+    [
+     "and",
+     4.695
+    ],
+    [
+     "inboxes.",
+     4.939
+    ]
+   ],
+   "sentences": [
+    {
+     "text": "The answers your company needs are scattered across drives, threads, notes and inboxes.",
+     "start": 0.3,
+     "end": 5.379
+    }
+   ]
+  },
+  "hook2": {
+   "start": 5.729,
+   "end": 10.212,
+   "text": "Every app has its own search box, its own menus and its own way of asking.",
+   "words": [
+    [
+     "Every",
+     5.729
+    ],
+    [
+     "app",
+     6.066
+    ],
+    [
+     "has",
+     6.307
+    ],
+    [
+     "its",
+     6.548
+    ],
+    [
+     "own",
+     6.789
+    ],
+    [
+     "search",
+     7.03
+    ],
+    [
+     "box,",
+     7.415
+    ],
+    [
+     "its",
+     7.801
+    ],
+    [
+     "own",
+     8.042
+    ],
+    [
+     "menus",
+     8.283
+    ],
+    [
+     "and",
+     8.62
+    ],
+    [
+     "its",
+     8.861
+    ],
+    [
+     "own",
+     9.102
+    ],
+    [
+     "way",
+     9.343
+    ],
+    [
+     "of",
+     9.584
+    ],
+    [
+     "asking.",
+     9.777
+    ]
+   ],
+   "sentences": [
+    {
+     "text": "Every app has its own search box, its own menus and its own way of asking.",
+     "start": 5.729,
+     "end": 10.162
+    }
+   ]
+  },
+  "turn": {
+   "start": 11.262,
+   "end": 14.462,
+   "text": "Wise Terminal gives your whole office one private line.",
+   "words": [
+    [
+     "Wise",
+     11.262
+    ],
+    [
+     "Terminal",
+     11.557
+    ],
+    [
+     "gives",
+     12.05
+    ],
+    [
+     "your",
+     12.394
+    ],
+    [
+     "whole",
+     12.689
+    ],
+    [
+     "office",
+     13.034
+    ],
+    [
+     "one",
+     13.428
+    ],
+    [
+     "private",
+     13.674
+    ],
+    [
+     "line.",
+     14.117
+    ]
+   ],
+   "sentences": [
+    {
+     "text": "Wise Terminal gives your whole office one private line.",
+     "start": 11.262,
+     "end": 14.412
+    }
+   ]
+  },
+  "ask": {
+   "start": 14.912,
+   "end": 21.75,
+   "text": "Ask what your last three contracts say about renewal, and it answers from your own files, and tells you which model answered.",
+   "words": [
+    [
+     "Ask",
+     14.912
+    ],
+    [
+     "what",
+     15.137
+    ],
+    [
+     "your",
+     15.406
+    ],
+    [
+     "last",
+     15.676
+    ],
+    [
+     "three",
+     15.946
+    ],
+    [
+     "contracts",
+     16.261
+    ],
+    [
+     "say",
+     16.755
+    ],
+    [
+     "about",
+     16.98
+    ],
+    [
+     "renewal,",
+     17.295
+    ],
+    [
+     "and",
+     17.834
+    ],
+    [
+     "it",
+     18.059
+    ],
+    [
+     "answers",
+     18.239
+    ],
+    [
+     "from",
+     18.643
+    ],
+    [
+     "your",
+     18.913
+    ],
+    [
+     "own",
+     19.183
+    ],
+    [
+     "files,",
+     19.407
+    ],
+    [
+     "and",
+     19.857
+    ],
+    [
+     "tells",
+     20.082
+    ],
+    [
+     "you",
+     20.396
+    ],
+    [
+     "which",
+     20.621
+    ],
+    [
+     "model",
+     20.936
+    ],
+    [
+     "answered.",
+     21.25
+    ]
+   ],
+   "sentences": [
+    {
+     "text": "Ask what your last three contracts say about renewal, and it answers from your own files, and tells you which model answered.",
+     "start": 14.912,
+     "end": 21.7
+    }
+   ]
+  },
+  "commands": {
+   "start": 22.2,
+   "end": 30.684,
+   "text": "Type /office, and your agents take the task. /find searches every thread, note and file. /remind runs from your company node.",
+   "words": [
+    [
+     "Type",
+     22.2
+    ],
+    [
+     "/office,",
+     22.507
+    ],
+    [
+     "and",
+     23.07
+    ],
+    [
+     "your",
+     23.326
+    ],
+    [
+     "agents",
+     23.633
+    ],
+    [
+     "take",
+     24.042
+    ],
+    [
+     "the",
+     24.349
+    ],
+    [
+     "task.",
+     24.605
+    ],
+    [
+     "/find",
+     25.192
+    ],
+    [
+     "searches",
+     25.527
+    ],
+    [
+     "every",
+     26.086
+    ],
+    [
+     "thread,",
+     26.478
+    ],
+    [
+     "note",
+     27.093
+    ],
+    [
+     "and",
+     27.428
+    ],
+    [
+     "file.",
+     27.708
+    ],
+    [
+     "/remind",
+     28.323
+    ],
+    [
+     "runs",
+     28.774
+    ],
+    [
+     "from",
+     29.112
+    ],
+    [
+     "your",
+     29.45
+    ],
+    [
+     "company",
+     29.789
+    ],
+    [
+     "node.",
+     30.296
+    ]
+   ],
+   "sentences": [
+    {
+     "text": "Type /office, and your agents take the task.",
+     "start": 22.2,
+     "end": 24.912
+    },
+    {
+     "text": "/find searches every thread, note and file.",
+     "start": 25.192,
+     "end": 28.043
+    },
+    {
+     "text": "/remind runs from your company node.",
+     "start": 28.323,
+     "end": 30.634
+    }
+   ]
+  },
+  "voice": {
+   "start": 31.134,
+   "end": 34.165,
+   "text": "Or just hold to talk, and hear the answer read back.",
+   "words": [
+    [
+     "Or",
+     31.134
+    ],
+    [
+     "just",
+     31.317
+    ],
+    [
+     "hold",
+     31.593
+    ],
+    [
+     "to",
+     31.868
+    ],
+    [
+     "talk,",
+     32.051
+    ],
+    [
+     "and",
+     32.464
+    ],
+    [
+     "hear",
+     32.693
+    ],
+    [
+     "the",
+     32.968
+    ],
+    [
+     "answer",
+     33.198
+    ],
+    [
+     "read",
+     33.565
+    ],
+    [
+     "back.",
+     33.84
+    ]
+   ],
+   "sentences": [
+    {
+     "text": "Or just hold to talk, and hear the answer read back.",
+     "start": 31.134,
+     "end": 34.115
+    }
+   ]
+  },
+  "private": {
+   "start": 34.615,
+   "end": 38.147,
+   "text": "Its memory is indexed on your device and sealed in your vault.",
+   "words": [
+    [
+     "Its",
+     34.615
+    ],
+    [
+     "memory",
+     34.85
+    ],
+    [
+     "is",
+     35.227
+    ],
+    [
+     "indexed",
+     35.415
+    ],
+    [
+     "on",
+     35.838
+    ],
+    [
+     "your",
+     36.027
+    ],
+    [
+     "device",
+     36.309
+    ],
+    [
+     "and",
+     36.685
+    ],
+    [
+     "sealed",
+     36.921
+    ],
+    [
+     "in",
+     37.297
+    ],
+    [
+     "your",
+     37.485
+    ],
+    [
+     "vault.",
+     37.768
+    ]
+   ],
+   "sentences": [
+    {
+     "text": "Its memory is indexed on your device and sealed in your vault.",
+     "start": 34.615,
+     "end": 38.097
+    }
+   ]
+  },
+  "result": {
+   "start": 38.747,
+   "end": 40.439,
+   "text": "One line. Your whole office.",
+   "words": [
+    [
+     "One",
+     38.747
+    ],
+    [
+     "line.",
+     38.969
+    ],
+    [
+     "Your",
+     39.457
+    ],
+    [
+     "whole",
+     39.723
+    ],
+    [
+     "office.",
+     40.034
+    ]
+   ],
+   "sentences": [
+    {
+     "text": "One line. Your whole office.",
+     "start": 38.747,
+     "end": 40.389
+    }
+   ]
+  },
+  "brand": {
+   "start": 40.989,
+   "end": 45.89,
+   "text": "Wise Data. Wisdom that runs. See how it works at wisedata.sg.",
+   "words": [
+    [
+     "Wise",
+     40.989
+    ],
+    [
+     "Data.",
+     41.357
+    ],
+    [
+     "Wisdom",
+     42.033
+    ],
+    [
+     "that",
+     42.524
+    ],
+    [
+     "runs.",
+     42.893
+    ],
+    [
+     "See",
+     43.568
+    ],
+    [
+     "how",
+     43.875
+    ],
+    [
+     "it",
+     44.182
+    ],
+    [
+     "works",
+     44.428
+    ],
+    [
+     "at",
+     44.858
+    ],
+    [
+     "wisedata.sg.",
+     45.103
+    ]
+   ],
+   "sentences": [
+    {
+     "text": "Wise Data. Wisdom that runs. See how it works at wisedata.sg.",
+     "start": 40.989,
+     "end": 45.84
+    }
+   ]
+  },
+  "impact": 10.962
+ }
+}

@@ -1,0 +1,120 @@
+[
+ {
+  "id": "hook1",
+  "file": "vo/00_hook1.wav",
+  "dur": 5.129,
+  "sentences": [
+   {
+    "text": "The answers your company needs are scattered across drives, threads, notes and inboxes.",
+    "start": 0.0,
+    "dur": 5.079
+   }
+  ]
+ },
+ {
+  "id": "hook2",
+  "file": "vo/01_hook2.wav",
+  "dur": 4.483,
+  "sentences": [
+   {
+    "text": "Every app has its own search box, its own menus and its own way of asking.",
+    "start": 0.0,
+    "dur": 4.433
+   }
+  ]
+ },
+ {
+  "id": "turn",
+  "file": "vo/02_turn.wav",
+  "dur": 3.2,
+  "sentences": [
+   {
+    "text": "Wise Terminal gives your whole office one private line.",
+    "start": 0.0,
+    "dur": 3.15
+   }
+  ]
+ },
+ {
+  "id": "ask",
+  "file": "vo/03_ask.wav",
+  "dur": 6.838,
+  "sentences": [
+   {
+    "text": "Ask what your last three contracts say about renewal, and it answers from your own files, and tells you which model answered.",
+    "start": 0.0,
+    "dur": 6.788
+   }
+  ]
+ },
+ {
+  "id": "commands",
+  "file": "vo/04_commands.wav",
+  "dur": 8.484,
+  "sentences": [
+   {
+    "text": "Type /office, and your agents take the task.",
+    "start": 0.0,
+    "dur": 2.712
+   },
+   {
+    "text": "/find searches every thread, note and file.",
+    "start": 2.992,
+    "dur": 2.851
+   },
+   {
+    "text": "/remind runs from your company node.",
+    "start": 6.123,
+    "dur": 2.311
+   }
+  ]
+ },
+ {
+  "id": "voice",
+  "file": "vo/05_voice.wav",
+  "dur": 3.031,
+  "sentences": [
+   {
+    "text": "Or just hold to talk, and hear the answer read back.",
+    "start": 0.0,
+    "dur": 2.981
+   }
+  ]
+ },
+ {
+  "id": "private",
+  "file": "vo/06_private.wav",
+  "dur": 3.532,
+  "sentences": [
+   {
+    "text": "Its memory is indexed on your device and sealed in your vault.",
+    "start": 0.0,
+    "dur": 3.482
+   }
+  ]
+ },
+ {
+  "id": "result",
+  "file": "vo/07_result.wav",
+  "dur": 1.692,
+  "sentences": [
+   {
+    "text": "One line. Your whole office.",
+    "start": 0.0,
+    "dur": 1.642
+   }
+  ]
+ },
+ {
+  "id": "brand",
+  "file": "vo/08_brand.wav",
+  "dur": 4.901,
+  "sentences": [
+   {
+    "text": "Wise Data. Wisdom that runs. See how it works at wisedata.sg.",
+    "start": 0.0,
+    "dur": 4.851
+   }
+  ]
+ }
+]
