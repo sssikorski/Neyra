@@ -1,0 +1,329 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8"><title>WiseData Reel 01 — What Is WiseData?</title>
+<style>html,body{margin:0;background:#000}canvas{display:block;width:540px;height:960px}</style></head>
+<body><canvas id="c" width="1080" height="1920"></canvas>
+<script>
+// Reel 01 — "What Is WiseData?" — deterministic: draw(t) paints frame at time t (seconds).
+const W = 1080, H = 1920, DUR = 24, BLUE = '#2E8CFF';
+const c = document.getElementById('c'), x = c.getContext('2d');
+const CX = 540, CY = 800;                      // company core — the visual anchor of the whole film
+const R = [150, 225, 300, 375];                 // the four layers
+const T0 = 9.2, STEP = 2.2;                     // layer i appears at T0 + i*STEP
+const TI = i => T0 + i * STEP;
+
+// ---------- helpers ----------
+const cl = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v));
+const seg = (t, a, b) => cl((t - a) / (b - a));
+const eio = p => p < .5 ? 4 * p * p * p : 1 - Math.pow(-2 * p + 2, 3) / 2;
+const eo = p => 1 - Math.pow(1 - p, 3);
+const eo5 = p => 1 - Math.pow(1 - p, 5);
+const ei = p => p * p * p;
+const lerp = (a, b, p) => a + (b - a) * p;
+const win = (t, a, b, fi = .5, fo = .5) => Math.min(eo(seg(t, a, a + fi)), 1 - eio(seg(t, b - fo, b)));
+const rgba = (r, g, b, a) => `rgba(${r},${g},${b},${a})`;
+const blue = a => rgba(46, 140, 255, a);
+const white = a => rgba(255, 255, 255, a);
+const mix = (c1, c2, p) => c1.map((v, i) => lerp(v, c2[i], p));
+const css = (v, a) => rgba(v[0] | 0, v[1] | 0, v[2] | 0, a);
+const BLUEV = [46, 140, 255], GREYV = [150, 165, 190];
+
+function font(size, weight = 500, fam = 'Inter') { return `${weight} ${size}px "${fam}"`; }
+function text(str, X, Y, o = {}) {
+  const a = o.alpha ?? 1; if (a <= .002) return;
+  x.save(); x.globalAlpha = a; x.font = font(o.size || 40, o.weight || 500, o.fam || 'Inter');
+  x.letterSpacing = (o.ls || 0) + 'px'; x.fillStyle = o.color || '#fff';
+  x.textAlign = o.align || 'center'; x.textBaseline = 'middle'; x.fillText(str, X, Y); x.restore();
+}
+// centred line made of coloured segments
+function rich(segs, X, Y, o = {}) {
+  const a = o.alpha ?? 1; if (a <= .002) return;
+  x.save(); x.font = font(o.size, o.weight || 600, o.fam || 'Inter Display'); x.letterSpacing = (o.ls ?? -1) + 'px';
+  const ws = segs.map(s => x.measureText(s[0]).width), tot = ws.reduce((p, q) => p + q, 0);
+  let cx = X - tot / 2; x.textAlign = 'left'; x.textBaseline = 'middle'; x.globalAlpha = a;
+  segs.forEach((s, i) => { x.fillStyle = s[1] || '#fff'; x.fillText(s[0], cx, Y); cx += ws[i]; });
+  x.restore();
+}
+// a line that rises + fades in at t0 and fades out at t1
+function line(t, t0, t1, draw, rise = 26) {
+  const a = win(t, t0, t1, .6, .45); if (a <= .002) return;
+  const dy = (1 - eo(seg(t, t0, t0 + .7))) * rise - eio(seg(t, t1 - .45, t1)) * 14;
+  draw(a, dy);
+}
+function rr(X, Y, w, h, r) { x.beginPath(); x.roundRect(X, Y, w, h, r); }
+
+// ---------- background ----------
+function background(t) {
+  x.fillStyle = '#07080A'; x.fillRect(0, 0, W, H);
+  // ambient light around the core grows once the company appears
+  const g0 = .035 + .09 * eo(seg(t, 7.8, 9.5)) - .03 * eio(seg(t, 20.6, 21.6));
+  const cy = lerp(CY, 760, eio(seg(t, 20.6, 21.6)));
+  const g = x.createRadialGradient(CX, cy, 0, CX, cy, 980);
+  g.addColorStop(0, blue(g0)); g.addColorStop(.45, blue(g0 * .25)); g.addColorStop(1, 'rgba(0,0,0,0)');
+  x.fillStyle = g; x.fillRect(0, 0, W, H);
+  // vignette
+  const v = x.createRadialGradient(CX, H / 2, H * .25, CX, H / 2, H * .75);
+  v.addColorStop(0, 'rgba(0,0,0,0)'); v.addColorStop(1, 'rgba(0,0,0,.55)');
+  x.fillStyle = v; x.fillRect(0, 0, W, H);
+}
+
+// ---------- scene 1: hook ----------
+function hook(t) {
+  if (t > 3.3) return;
+  line(t, .25, 3.1, (a, dy) => text('Your company uses AI.', CX, 840 + dy, { size: 62, weight: 600, fam: 'Inter Display', ls: -1, alpha: a, color: white(.92) }));
+  line(t, 1.25, 3.1, (a, dy) => rich([['Does your AI know '], ['your company', BLUE], ['?']], CX, 930 + dy, { size: 62, alpha: a }));
+  // blinking caret before the first line
+  const caret = (Math.floor(t * 2.4) % 2 === 0 ? 1 : 0) * (1 - seg(t, .15, .3));
+  if (caret) { x.fillStyle = BLUE; x.fillRect(CX - 2, 810, 4, 60); }
+}
+
+// ---------- scene 2: the problem ----------
+const CARDS = [
+  { l: 'AI chat', x: 300, y: 560, r: -4, ic: 'chat' },
+  { l: 'Files', x: 775, y: 520, r: 3, ic: 'file' },
+  { l: 'Email', x: 245, y: 815, r: 2, ic: 'mail' },
+  { l: 'Documents', x: 800, y: 835, r: -3, ic: 'doc' },
+  { l: 'Meetings', x: 320, y: 1075, r: 3, ic: 'cam' },
+  { l: 'Notes', x: 760, y: 1105, r: -2, ic: 'note' },
+];
+const LINKS = [[0, 1], [0, 2], [1, 3], [2, 4], [3, 5], [4, 5], [2, 3]];
+const cardT = i => 3.0 + i * .16;
+function icon(kind, X, Y, col) {
+  x.save(); x.translate(X, Y); x.strokeStyle = col; x.lineWidth = 2.4; x.lineJoin = 'round'; x.lineCap = 'round';
+  x.beginPath();
+  if (kind === 'chat') { x.roundRect(-14, -12, 28, 20, 6); x.moveTo(-6, 8); x.lineTo(-10, 14); x.lineTo(0, 8); }
+  if (kind === 'file') { x.moveTo(-10, -14); x.lineTo(4, -14); x.lineTo(11, -7); x.lineTo(11, 14); x.lineTo(-10, 14); x.closePath(); x.moveTo(4, -14); x.lineTo(4, -7); x.lineTo(11, -7); }
+  if (kind === 'mail') { x.roundRect(-14, -10, 28, 20, 3); x.moveTo(-13, -8); x.lineTo(0, 2); x.lineTo(13, -8); }
+  if (kind === 'doc') { x.roundRect(-11, -14, 22, 28, 3); x.moveTo(-5, -6); x.lineTo(5, -6); x.moveTo(-5, 0); x.lineTo(5, 0); x.moveTo(-5, 6); x.lineTo(2, 6); }
+  if (kind === 'cam') { x.roundRect(-15, -9, 20, 18, 4); x.moveTo(6, -3); x.lineTo(14, -8); x.lineTo(14, 8); x.lineTo(6, 3); }
+  if (kind === 'note') { x.roundRect(-12, -13, 24, 26, 4); x.moveTo(-6, -4); x.lineTo(6, -4); x.moveTo(-6, 3); x.lineTo(3, 3); }
+  x.stroke(); x.restore();
+}
+function cardPos(i, t) {
+  const k = CARDS[i];
+  const drift = Math.max(0, t - 3) * 7;                 // tools drift apart
+  const dx = k.x - CX, dy = k.y - CY, d = Math.hypot(dx, dy);
+  let px = k.x + dx / d * drift, py = k.y + dy / d * drift + Math.sin(t * 1.3 + i) * 4;
+  const p = ei(seg(t, 7.0, 7.85));                     // pulled into the company core
+  return { x: lerp(px, CX, p), y: lerp(py, CY, p), p };
+}
+function problem(t) {
+  if (t < 2.9 || t > 8.1) return;
+  // broken connections
+  const la = 1 - seg(t, 6.7, 7.1);
+  LINKS.forEach(([a, b], k) => {
+    const p = eo(seg(t, 4.2 + k * .12, 4.8 + k * .12)) * la; if (p <= 0) return;
+    const A = cardPos(a, t), B = cardPos(b, t);
+    x.save(); x.strokeStyle = white(.22 * p); x.lineWidth = 2; x.setLineDash([5, 9]);
+    const f = .40 * p;
+    x.beginPath(); x.moveTo(A.x, A.y); x.lineTo(lerp(A.x, B.x, f), lerp(A.y, B.y, f));
+    x.moveTo(B.x, B.y); x.lineTo(lerp(B.x, A.x, f), lerp(B.y, A.y, f)); x.stroke(); x.setLineDash([]);
+    // the gap marker
+    const mx = (A.x + B.x) / 2, my = (A.y + B.y) / 2, ma = seg(t, 4.7 + k * .12, 4.9 + k * .12) * la;
+    x.strokeStyle = white(.38 * ma); x.lineWidth = 2;
+    x.beginPath(); x.moveTo(mx - 6, my - 6); x.lineTo(mx + 6, my + 6); x.moveTo(mx + 6, my - 6); x.lineTo(mx - 6, my + 6); x.stroke();
+    x.restore();
+  });
+  // tool cards
+  CARDS.forEach((k, i) => {
+    const ap = eo(seg(t, cardT(i), cardT(i) + .45)); if (ap <= 0) return;
+    const P = cardPos(i, t), s = (.92 + .08 * ap) * (1 - P.p * .96);
+    if (s <= .02) return;
+    const tint = P.p;
+    x.save(); x.translate(P.x, P.y); x.rotate((k.r * (1 - P.p)) * Math.PI / 180); x.scale(s, s);
+    x.globalAlpha = ap;
+    rr(-150, -52, 300, 104, 22); x.fillStyle = css(mix([18, 20, 24], [20, 60, 120], tint), 1); x.fill();
+    x.strokeStyle = css(mix([255, 255, 255], BLUEV, tint), .14 + .6 * tint); x.lineWidth = 2; x.stroke();
+    icon(k.ic, -100, 0, white(.6));
+    text(k.l, -66, 1, { size: 34, weight: 500, align: 'left', color: white(.82) });
+    x.restore();
+  });
+  // narration on screen
+  const out = 7.1;
+  line(t, 4.0, out, (a, dy) => text('Separate tools.', CX, 1310 + dy, { size: 50, weight: 600, fam: 'Inter Display', ls: -.5, alpha: a, color: white(.55) }));
+  line(t, 4.65, out, (a, dy) => text('Separate data.', CX, 1385 + dy, { size: 50, weight: 600, fam: 'Inter Display', ls: -.5, alpha: a, color: white(.7) }));
+  line(t, 5.3, out, (a, dy) => text('No shared context.', CX, 1460 + dy, { size: 50, weight: 600, fam: 'Inter Display', ls: -.5, alpha: a, color: '#fff' }));
+}
+
+// ---------- the company core ----------
+function coreR(t) {
+  if (t < 7.55) return 0;
+  let r = 11 * eo(seg(t, 7.55, 7.9));
+  r = lerp(r, 72, eo5(seg(t, 8.0, 8.9)));
+  r = lerp(r, 15, eio(seg(t, 20.6, 21.6)));
+  return r;
+}
+const centerY = t => lerp(CY, 760, eio(seg(t, 20.6, 21.6)));
+function core(t) {
+  const r = coreR(t); if (r <= 0) return;
+  const cy = centerY(t);
+  // flash at the moment of arrival
+  const flash = Math.max(0, 1 - Math.abs(t - 7.95) / .35);
+  const halo = x.createRadialGradient(CX, cy, 0, CX, cy, r * 3.2 + 60 * flash);
+  halo.addColorStop(0, blue(.35 + .4 * flash)); halo.addColorStop(1, blue(0));
+  x.fillStyle = halo; x.beginPath(); x.arc(CX, cy, r * 3.2 + 60 * flash, 0, Math.PI * 2); x.fill();
+  const g = x.createRadialGradient(CX - r * .3, cy - r * .35, r * .1, CX, cy, r);
+  g.addColorStop(0, '#5AA8FF'); g.addColorStop(1, '#1A5FCC');
+  x.fillStyle = g; x.beginPath(); x.arc(CX, cy, r, 0, Math.PI * 2); x.fill();
+  x.strokeStyle = white(.35); x.lineWidth = 1.5; x.stroke();
+  const ta = win(t, 8.55, 21.0, .5, .4);
+  text('YOUR', CX, cy - 13, { size: 19, weight: 700, ls: 4, alpha: ta, color: '#fff' });
+  text('COMPANY', CX, cy + 14, { size: 19, weight: 700, ls: 4, alpha: ta, color: '#fff' });
+}
+
+// ---------- scene 3: the four layers ----------
+const LAYERS = [
+  { tag: 'RUN', name: 'Infrastructure', d: ['Company-controlled hardware,', 'compute and private models.'], nodes: 3, kind: 'chip', spd: .10 },
+  { tag: 'REMEMBER', name: 'Ghostdrive', d: ['Encrypted company files', 'and approved knowledge.'], nodes: 6, kind: 'file', spd: -.07 },
+  { tag: 'WORK', name: 'Wise Office', d: ['AI agents carry out tasks.', 'Important actions wait for approval.'], nodes: 5, kind: 'agent', spd: .055 },
+  { tag: 'TALK', name: 'OnWise', d: ['People, AI offices and companies', 'in one conversation.'], nodes: 8, kind: 'dot', spd: -.04, pill: 'IN DEVELOPMENT' },
+];
+const EXT = [-150, 162, 36].map(d => d * Math.PI / 180);      // other companies, outside the ring
+const shrink = t => eio(seg(t, 20.6, 21.6));
+const ringR = (i, t) => lerp(R[i], [27, 39, 51, 63][i], shrink(t));
+const detailA = t => 1 - seg(t, 20.45, 20.95);
+
+function rings(t) {
+  const cy = centerY(t), sh = shrink(t);
+  for (let i = 0; i < 4; i++) {
+    const ti = TI(i), p = eio(seg(t, ti, ti + .9)); if (p <= 0) continue;
+    const r = ringR(i, t);
+    const hi = i < 3 ? win(t, ti, TI(i + 1) + .2, .3, .7) : win(t, ti, 18.2, .3, .7);
+    const wave = Math.max(0, 1 - Math.abs(t - (18.15 + i * .16)) / .35);      // result pulse
+    const lit = cl(Math.max(hi, wave) * (1 - sh) + sh);
+    // faint band
+    if (i > 0 && sh < 1) {
+      x.fillStyle = blue(.035 * hi * p * (1 - sh));
+      x.beginPath(); x.arc(CX, cy, r, 0, Math.PI * 2); x.arc(CX, cy, ringR(i - 1, t), 0, Math.PI * 2, true); x.fill();
+    }
+    x.strokeStyle = css(mix(GREYV, BLUEV, lit), lerp(.32, .95, lit) * lerp(1, [1, .85, .7, .55][i], sh));
+    x.lineWidth = lerp(lerp(2, 3, lit), 3, sh);
+    x.beginPath(); x.arc(CX, cy, r, -Math.PI / 2, -Math.PI / 2 + Math.PI * 2 * p); x.stroke();
+    // arc head glow while drawing
+    if (p < 1) {
+      const ang = -Math.PI / 2 + Math.PI * 2 * p, hx = CX + Math.cos(ang) * r, hy = cy + Math.sin(ang) * r;
+      const hg = x.createRadialGradient(hx, hy, 0, hx, hy, 26); hg.addColorStop(0, blue(.9)); hg.addColorStop(1, blue(0));
+      x.fillStyle = hg; x.beginPath(); x.arc(hx, hy, 26, 0, Math.PI * 2); x.fill();
+    }
+    nodes(i, t, cy, r);
+  }
+  // other companies, reachable through the TALK layer
+  const ea = eo(seg(t, TI(3) + 1.0, TI(3) + 1.6)) * detailA(t);
+  if (ea > 0) EXT.forEach((a, k) => {
+    const r0 = R[3], r1 = 445, ax = Math.cos(a), ay = Math.sin(a);
+    x.strokeStyle = blue(.45 * ea); x.lineWidth = 2; x.setLineDash([4, 7]);
+    x.beginPath(); x.moveTo(CX + ax * r0, cy + ay * r0); x.lineTo(CX + ax * r1, cy + ay * r1); x.stroke(); x.setLineDash([]);
+    x.fillStyle = '#0B0E13'; x.strokeStyle = white(.55 * ea); x.lineWidth = 2;
+    x.beginPath(); x.arc(CX + ax * (r1 + 16), cy + ay * (r1 + 16), 16, 0, Math.PI * 2); x.fill(); x.stroke();
+    x.fillStyle = white(.6 * ea); x.beginPath(); x.arc(CX + ax * (r1 + 16), cy + ay * (r1 + 16), 5, 0, Math.PI * 2); x.fill();
+    const q = ((t * .7 + k * .33) % 1);                  // message travelling between offices
+    x.fillStyle = blue(ea * Math.sin(q * Math.PI)); x.beginPath(); x.arc(CX + ax * lerp(r0, r1, q), cy + ay * lerp(r0, r1, q), 4, 0, Math.PI * 2); x.fill();
+  });
+  // layer tags at the top of each ring
+  for (let i = 0; i < 4; i++) {
+    const a = eo(seg(t, TI(i) + .55, TI(i) + 1.0)) * detailA(t); if (a <= 0) continue;
+    const hi = i < 3 ? win(t, TI(i), TI(i + 1) + .2, .3, .7) : win(t, TI(i), 18.2, .3, .7);
+    const y = cy - ringR(i, t);
+    x.save(); x.font = font(17, 700); x.letterSpacing = '3px';
+    const w = x.measureText(LAYERS[i].tag).width + 30; x.globalAlpha = a;
+    rr(CX - w / 2, y - 17, w, 34, 17); x.fillStyle = '#0A0D12'; x.fill();
+    x.strokeStyle = css(mix(GREYV, BLUEV, hi), .5 + .5 * hi); x.lineWidth = 1.5; x.stroke(); x.restore();
+    text(LAYERS[i].tag, CX + 1.5, y + 1, { size: 17, weight: 700, ls: 3, alpha: a, color: css(mix([200, 210, 225], [255, 255, 255], hi), 1) });
+  }
+}
+function nodes(i, t, cy, r) {
+  const L = LAYERS[i], a = eo(seg(t, TI(i) + .6, TI(i) + 1.2)) * detailA(t); if (a <= 0) return;
+  for (let k = 0; k < L.nodes; k++) {
+    const ang = -Math.PI / 2 + (k + .5) / L.nodes * Math.PI * 2 + t * L.spd + i * .4;
+    const nx = CX + Math.cos(ang) * r, ny = cy + Math.sin(ang) * r;
+    x.save(); x.translate(nx, ny); x.globalAlpha = a;
+    if (L.kind === 'chip') { x.rotate(ang); rr(-9, -9, 18, 18, 4); x.fillStyle = '#0D1520'; x.fill(); x.strokeStyle = blue(.9); x.lineWidth = 2; x.stroke(); x.fillStyle = blue(.9); x.fillRect(-3, -3, 6, 6); }
+    if (L.kind === 'file') { x.rotate(ang + Math.PI / 2); rr(-7, -9, 14, 18, 2); x.fillStyle = '#0D1520'; x.fill(); x.strokeStyle = white(.75); x.lineWidth = 1.6; x.stroke(); }
+    if (L.kind === 'agent') {
+      const pulse = .5 + .5 * Math.sin(t * 3 + k * 1.7);
+      x.fillStyle = blue(.18 + .2 * pulse); x.beginPath(); x.arc(0, 0, 15, 0, Math.PI * 2); x.fill();
+      x.fillStyle = '#fff'; x.beginPath(); x.arc(0, 0, 6.5, 0, Math.PI * 2); x.fill();
+    }
+    if (L.kind === 'dot') { x.fillStyle = white(.8); x.beginPath(); x.arc(0, 0, 4.5, 0, Math.PI * 2); x.fill(); }
+    x.restore();
+  }
+}
+// explanation panel below the rings
+function panel(t) {
+  LAYERS.forEach((L, i) => {
+    const t0 = TI(i) + .4, t1 = i < 3 ? TI(i + 1) + .3 : 18.0;
+    line(t, t0, t1, (a, dy) => {
+      text(`0${i + 1}  ·  ${L.tag}`, CX, 1278 + dy, { size: 24, weight: 700, ls: 5, alpha: a, color: BLUE });
+      text(L.name, CX, 1346 + dy, { size: 66, weight: 600, fam: 'Inter Display', ls: -1.5, alpha: a });
+      L.d.forEach((s, j) => text(s, CX, 1420 + j * 46 + dy, { size: 34, weight: 400, alpha: a, color: white(.66) }));
+      if (L.pill) {
+        x.save(); x.globalAlpha = a; x.font = font(18, 700); x.letterSpacing = '3px';
+        const w = x.measureText(L.pill).width + 40; rr(CX - w / 2, 1514 + dy - 19, w, 38, 19);
+        x.strokeStyle = white(.5); x.lineWidth = 1.5; x.stroke(); x.restore();
+        text(L.pill, CX + 1.5, 1514 + dy + 1, { size: 18, weight: 700, ls: 3, alpha: a, color: white(.85) });
+      }
+    }, 22);
+  });
+}
+function headline(t) {
+  line(t, 8.7, 18.0, (a, dy) => {
+    rich([['WiseData builds a private AI']], CX, 270 + dy, { size: 48, alpha: a });
+    rich([['environment around '], ['your company', BLUE], ['.']], CX, 332 + dy, { size: 48, alpha: a });
+  }, 18);
+}
+
+// ---------- scene 4: the result ----------
+function result(t) {
+  if (t < 17.9 || t > 21) return;
+  const cy = centerY(t), a = win(t, 18.0, 20.9, .5, .5);
+  // signals flowing from the company outward through every layer
+  for (let k = 0; k < 14; k++) {
+    const ang = k / 14 * Math.PI * 2 + .2;
+    const q = ((t - 18.0) * .55 + (k * .37) % 1) % 1;
+    const r = lerp(80, R[3], eio(q)), al = a * Math.sin(q * Math.PI) * detailA(t);
+    const px = CX + Math.cos(ang) * r, py = cy + Math.sin(ang) * r;
+    const g = x.createRadialGradient(px, py, 0, px, py, 14); g.addColorStop(0, blue(.95 * al)); g.addColorStop(1, blue(0));
+    x.fillStyle = g; x.beginPath(); x.arc(px, py, 14, 0, Math.PI * 2); x.fill();
+    x.fillStyle = white(al); x.beginPath(); x.arc(px, py, 3, 0, Math.PI * 2); x.fill();
+  }
+  line(t, 18.3, 20.75, (al, dy) => text('Four layers.', CX, 1330 + dy, { size: 68, weight: 600, fam: 'Inter Display', ls: -1.5, alpha: al, color: white(.7) }));
+  line(t, 18.85, 20.75, (al, dy) => rich([['One private '], ['ecosystem.', BLUE]], CX, 1415 + dy, { size: 68, alpha: al, ls: -1.5 }));
+}
+
+// ---------- scene 5: brand ----------
+function brand(t) {
+  if (t < 21) return;
+  line(t, 21.25, 99, (a, dy) => text('WiseData', CX, 985 + dy, { size: 112, weight: 600, fam: 'Inter Display', ls: -3, alpha: a }), 30);
+  line(t, 21.8, 99, (a, dy) => text('Private AI, built around your company.', CX, 1075 + dy, { size: 38, weight: 400, alpha: a, color: white(.68) }), 20);
+  line(t, 22.35, 99, (a, dy) => {
+    x.save(); x.globalAlpha = a; x.fillStyle = blue(.6); x.fillRect(CX - 24, 1158 + dy, 48, 2); x.restore();
+    text('wisedata.sg', CX, 1205 + dy, { size: 32, weight: 600, ls: 4, alpha: a, color: BLUE });
+  }, 16);
+}
+
+// subtle grain to avoid banding in dark gradients
+let grain = null;
+function makeGrain() {
+  const g = document.createElement('canvas'); g.width = g.height = 256; const gx = g.getContext('2d');
+  const d = gx.createImageData(256, 256); let s = 12345;
+  for (let i = 0; i < d.data.length; i += 4) { s = (s * 1103515245 + 12345) & 0x7fffffff; const v = s % 256; d.data[i] = d.data[i + 1] = d.data[i + 2] = v; d.data[i + 3] = 10; }
+  gx.putImageData(d, 0, 0); grain = g;
+}
+function draw(t) {
+  if (!grain) makeGrain();
+  x.setTransform(1, 0, 0, 1, 0, 0); x.globalAlpha = 1;
+  background(t);
+  // very slow camera push for life, released for the brand end card
+  const z = 1 + .035 * eio(seg(t, 0, 20.6)) - .035 * eio(seg(t, 20.6, 21.6));
+  x.save(); x.translate(CX, CY); x.scale(z, z); x.translate(-CX, -CY);
+  problem(t); rings(t); result(t); core(t);
+  x.restore();
+  hook(t); headline(t); panel(t); brand(t);
+  x.save(); x.globalCompositeOperation = 'overlay'; const o = Math.floor(t * 30) % 4;
+  x.fillStyle = x.createPattern(grain, 'repeat'); x.translate(o * 61, o * 37); x.fillRect(-256, -256, W + 512, H + 512); x.restore();
+}
+window.draw = draw; window.DUR = DUR;
+window.ready = document.fonts.load('600 60px "Inter Display"').then(() => Promise.all([
+  document.fonts.load('400 30px Inter'), document.fonts.load('500 30px Inter'), document.fonts.load('600 30px Inter'), document.fonts.load('700 30px Inter')]));
+// preview mode: open in a browser to watch it play
+if (!navigator.webdriver) { const s = performance.now(); (function loop() { draw(((performance.now() - s) / 1000) % DUR); requestAnimationFrame(loop); })(); }
+</script></body></html>
