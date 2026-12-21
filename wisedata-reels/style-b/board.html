@@ -1,0 +1,44 @@
+<!DOCTYPE html><html><head><meta charset="utf-8"><style>
+@font-face{font-family:'Inter Tight';font-weight:400 700;src:url(../brand/fonts/inter-tight-1bf6b3.woff2) format('woff2')}
+@font-face{font-family:'IBM Plex Sans';font-weight:400 600;src:url(../brand/fonts/ibm-plex-sans-a68a20.woff2) format('woff2')}
+@font-face{font-family:'IBM Plex Mono';font-weight:500;src:url(../brand/fonts/ibm-plex-mono-a7544c.woff2) format('woff2')}
+body{margin:0;background:#000}</style></head><body><canvas id="c" width="1080" height="1920"></canvas><script>
+// Style B "Electric Paper": paper + ink + electric blue. Flat, hairline grid, no glow, no grain.
+const W=1080,H=1920,PAPER='#F2F3F7',INK='#0A0E19',EL='#013FFD',BLUE='#2C55F0',MUT='#6B7287',LIVE='#12A150',AMB='#C98112';
+const c=document.getElementById('c'),x=c.getContext('2d');
+const T=(s,X,Y,o={})=>{x.save();x.font=`${o.w||600} ${o.s||40}px "${o.f||'Inter Tight'}"`;x.letterSpacing=(o.ls??0)+'px';x.fillStyle=o.c||INK;x.textAlign=o.a||'left';x.textBaseline=o.b||'alphabetic';x.fillText(s,X,Y);const w=x.measureText(s).width;x.restore();return w;};
+const R=(X,Y,w,h,r,f,s,lw=2)=>{x.beginPath();x.roundRect(X,Y,w,h,r);if(f){x.fillStyle=f;x.fill();}if(s){x.strokeStyle=s;x.lineWidth=lw;x.stroke();}};
+function grid(col){x.save();x.strokeStyle=col;x.lineWidth=1;for(let i=1;i<6;i++){x.beginPath();x.moveTo(i*180,0);x.lineTo(i*180,H);x.stroke();}x.beginPath();x.moveTo(0,200);x.lineTo(W,200);x.moveTo(0,1720);x.lineTo(W,1720);x.stroke();x.restore();}
+function chrome(dark,idx,lbl){const c1=dark?'rgba(255,255,255,.75)':INK;T('WISE DATA',72,140,{f:'IBM Plex Mono',w:500,s:22,ls:4,c:c1});T(idx,W-72,140,{f:'IBM Plex Mono',w:500,s:22,ls:4,c:c1,a:'right'});T(lbl,72,1790,{f:'IBM Plex Mono',w:500,s:20,ls:4,c:dark?'rgba(255,255,255,.6)':MUT});}
+function cap(words,hi,Y,dark){ // caption: ink type, key word on a blue marker block
+ x.save();x.font='600 56px "Inter Tight"';x.letterSpacing='-1px';const sp=x.measureText(' ').width;let tw=words.reduce((a,w)=>a+x.measureText(w).width,0)+sp*(words.length-1);let X=(W-tw)/2;
+ words.forEach((w,i)=>{const ww=x.measureText(w).width;if(i===hi){x.fillStyle=dark?'#fff':EL;x.fillRect(X-8,Y-48,ww+16,64);}x.fillStyle=i===hi?(dark?EL:'#fff'):(dark?'#fff':INK);x.fillText(w,X,Y);X+=ww+sp;});x.restore();}
+const F=[
+()=>{ // 1. hook: editorial type on paper
+ x.fillStyle=PAPER;x.fillRect(0,0,W,H);grid('rgba(10,14,25,.07)');chrome(false,'07 / ONE TASK','HOOK · 0:02');
+ T('16:00',72,620,{s:300,w:600,ls:-12});T('Client update due',76,730,{s:64,w:600,ls:-1.5});T('by 18:00',76,810,{s:64,w:600,ls:-1.5,c:EL});
+ const items=['Read the bundle','Build the chronology','Draft the update','Check it'];items.forEach((s,i)=>{const Y=990+i*110;x.fillStyle=INK;x.fillRect(72,Y-2,936,2);T(String(i+1).padStart(2,'0'),72,Y+64,{f:'IBM Plex Mono',w:500,s:24,ls:2,c:MUT});T(s,180,Y+66,{s:48,w:500,ls:-1});T('YOU',1008,Y+64,{f:'IBM Plex Mono',w:500,s:22,ls:3,c:'#C2334D',a:'right'});});
+ cap(['Somebody','has','to','do','all','of','it.'],0,1620,false);},
+()=>{ // 2. the turn: electric blue flood, agents as a plan
+ x.fillStyle=EL;x.fillRect(0,0,W,H);grid('rgba(255,255,255,.12)');chrome(true,'07 / ONE TASK','PLAN · 0:12');
+ T('One task.',72,470,{s:150,w:600,ls:-6,c:'#fff'});T('Five steps.',72,620,{s:150,w:600,ls:-6,c:'rgba(255,255,255,.45)'});
+ const S=[['Research the background','RESEARCHER',1],['Build the chronology','RESEARCHER',1],['Draft the client update','WRITER',.6],['Review the draft','REVIEWER',0],['Assemble the update','OFFICE',0]];
+ S.forEach(([s,r,p],i)=>{const Y=760+i*150;R(72,Y,936,124,20,'rgba(255,255,255,'+(p>0?'.14':'.06')+')','rgba(255,255,255,.35)');T(s,112,Y+58,{s:42,w:600,ls:-.8,c:'#fff'});T(r,112,Y+98,{f:'IBM Plex Mono',w:500,s:20,ls:3,c:'rgba(255,255,255,.7)'});
+  x.fillStyle='rgba(255,255,255,.2)';x.fillRect(720,Y+84,250,6);x.fillStyle='#fff';x.fillRect(720,Y+84,250*p,6);T(p===1?'DONE':p>0?'WORKING':'NEXT',970,Y+58,{f:'IBM Plex Mono',w:500,s:20,ls:3,c:'#fff',a:'right'});});
+ cap(['They','work','two','at','a','time.'],2,1620,true);},
+()=>{ // 3. the reviewer: score card on paper, one bold number
+ x.fillStyle=PAPER;x.fillRect(0,0,W,H);grid('rgba(10,14,25,.07)');chrome(false,'07 / ONE TASK','REVIEW · 0:31');
+ T('REVIEWER SCORE',72,420,{f:'IBM Plex Mono',w:500,s:24,ls:4,c:MUT});T('78',60,720,{s:340,w:600,ls:-16,c:'#C2334D'});T('/100',470,720,{s:80,w:500,ls:-2,c:MUT});
+ x.fillStyle=INK;x.fillRect(72,800,936,2);T('Below 85: redone before you see it.',72,880,{s:46,w:600,ls:-1});
+ R(72,960,936,170,24,'#fff','rgba(10,14,25,.15)');T('Draft v2',112,1030,{s:44,w:600,ls:-1});T('REDONE · SCORE 91',112,1084,{f:'IBM Plex Mono',w:500,s:22,ls:3,c:LIVE});R(820,1000,148,90,45,EL);T('91',894,1060,{s:44,w:600,c:'#fff',a:'center'});
+ R(72,1170,936,120,24,null,AMB,2.5);T('Send to the client',112,1242,{s:40,w:600,ls:-.8});T('WAITS FOR YOU',968,1240,{f:'IBM Plex Mono',w:500,s:22,ls:3,c:AMB,a:'right'});
+ cap(['Nothing','is','sent','without','your','yes.'],5,1620,false);},
+()=>{ // 4. terminal / meet look: ink frame, mono prompt, blue cursor
+ x.fillStyle=INK;x.fillRect(0,0,W,H);grid('rgba(255,255,255,.06)');chrome(true,'08 / TERMINAL','COMMAND · 0:18');
+ T('Your office,',72,470,{s:120,w:600,ls:-5,c:'#fff'});T('at a prompt.',72,600,{s:120,w:600,ls:-5,c:BLUE});
+ const L=[['/office','Draft the renewal summary'],['/find','renewal notice'],['/remind','Friday 9:00 board pack'],['/send','@anna.lee the draft']];
+ L.forEach(([c1,a],i)=>{const Y=760+i*130;x.fillStyle='rgba(255,255,255,.12)';x.fillRect(72,Y,936,1);T(c1,72,Y+80,{f:'IBM Plex Mono',w:500,s:44,c:'#7B97FF'});T(a,330,Y+80,{f:'IBM Plex Sans',w:400,s:38,c:'#fff'});});
+ x.fillStyle=EL;x.fillRect(72,1330,22,56);T('ANSWERED ON · PRIVATE MODEL · THIS DEVICE',72,1460,{f:'IBM Plex Mono',w:500,s:20,ls:3,c:'rgba(255,255,255,.6)'});
+ cap(['One','line.','Your','whole','office.'],1,1620,true);}];
+document.fonts.load('600 40px "Inter Tight"').then(()=>Promise.all([document.fonts.load('500 20px "IBM Plex Mono"'),document.fonts.load('400 30px "IBM Plex Sans"')])).then(()=>{window.F=F;window.ok=1;});
+</script></body></html>
