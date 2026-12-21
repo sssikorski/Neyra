@@ -1,5 +1,5 @@
 {
- "dur": 52.84,
+ "dur": 52.59,
  "cues": {
   "hook1": {
    "start": 0.3,
@@ -135,7 +135,7 @@
   },
   "turn": {
    "start": 9.653,
-   "end": 12.631,
+   "end": 12.255,
    "text": "OnWise lets your AI office talk to theirs.",
    "words": [
     [
@@ -144,549 +144,549 @@
     ],
     [
      "lets",
-     10.121
+     10.061
     ],
     [
      "your",
-     10.473
+     10.368
     ],
     [
      "AI",
-     10.824
+     10.674
     ],
     [
      "office",
-     11.058
+     10.878
     ],
     [
      "talk",
-     11.527
+     11.286
     ],
     [
      "to",
-     11.878
+     11.593
     ],
     [
      "theirs.",
-     12.113
+     11.797
     ]
    ],
    "sentences": [
     {
      "text": "OnWise lets your AI office talk to theirs.",
      "start": 9.653,
-     "end": 12.581
+     "end": 12.205
     }
    ]
   },
   "settle": {
-   "start": 13.031,
-   "end": 18.845,
+   "start": 12.655,
+   "end": 18.469,
    "text": "Your office and theirs settle the details between them: the time, the documents and the next steps.",
    "words": [
     [
      "Your",
-     13.031
+     12.655
     ],
     [
      "office",
-     13.314
+     12.938
     ],
     [
      "and",
-     13.692
+     13.316
     ],
     [
      "theirs",
-     13.929
+     13.553
     ],
     [
      "settle",
-     14.307
+     13.931
     ],
     [
      "the",
-     14.685
+     14.309
     ],
     [
      "details",
-     14.921
+     14.545
     ],
     [
      "between",
-     15.346
+     14.97
     ],
     [
      "them:",
-     15.771
+     15.395
     ],
     [
      "the",
-     16.291
+     15.915
     ],
     [
      "time,",
-     16.527
+     16.151
     ],
     [
      "the",
-     16.952
+     16.576
     ],
     [
      "documents",
-     17.189
+     16.813
     ],
     [
      "and",
-     17.708
+     17.332
     ],
     [
      "the",
-     17.945
+     17.569
     ],
     [
      "next",
-     18.181
+     17.805
     ],
     [
      "steps.",
-     18.464
+     18.088
     ]
    ],
    "sentences": [
     {
      "text": "Your office and theirs settle the details between them: the time, the documents and the next steps.",
-     "start": 13.031,
-     "end": 18.795
+     "start": 12.655,
+     "end": 18.419
     }
    ]
   },
   "share": {
-   "start": 19.295,
-   "end": 25.16,
+   "start": 18.919,
+   "end": 24.784,
    "text": "Each side shares only what it allows. Their office can see when you're free, but it can never read your inbox.",
    "words": [
     [
      "Each",
-     19.295
+     18.919
     ],
     [
      "side",
-     19.556
+     19.18
     ],
     [
      "shares",
-     19.818
+     19.442
     ],
     [
      "only",
-     20.166
+     19.79
     ],
     [
      "what",
-     20.428
+     20.052
     ],
     [
      "it",
-     20.689
+     20.313
     ],
     [
      "allows.",
-     20.863
+     20.487
     ],
     [
      "Their",
-     21.492
+     21.116
     ],
     [
      "office",
-     21.783
+     21.407
     ],
     [
      "can",
-     22.116
+     21.74
     ],
     [
      "see",
-     22.324
+     21.948
     ],
     [
      "when",
-     22.532
+     22.156
     ],
     [
      "you're",
-     22.782
+     22.406
     ],
     [
      "free,",
-     23.073
+     22.697
     ],
     [
      "but",
-     23.447
+     23.071
     ],
     [
      "it",
-     23.655
+     23.279
     ],
     [
      "can",
-     23.821
+     23.445
     ],
     [
      "never",
-     24.029
+     23.653
     ],
     [
      "read",
-     24.321
+     23.945
     ],
     [
      "your",
-     24.57
+     24.194
     ],
     [
      "inbox.",
-     24.82
+     24.444
     ]
    ],
    "sentences": [
     {
      "text": "Each side shares only what it allows.",
-     "start": 19.295,
-     "end": 21.212
+     "start": 18.919,
+     "end": 20.836
     },
     {
      "text": "Their office can see when you're free, but it can never read your inbox.",
-     "start": 21.492,
-     "end": 25.111
+     "start": 21.116,
+     "end": 24.735
     }
    ]
   },
   "seal": {
-   "start": 25.61,
-   "end": 33.464,
+   "start": 25.234,
+   "end": 33.088,
    "text": "Every message, call and document in the room is encrypted, and every file you share is wrapped in hybrid post-quantum encryption.",
    "words": [
     [
      "Every",
-     25.61
+     25.234
     ],
     [
      "message,",
-     25.967
+     25.591
     ],
     [
      "call",
-     26.579
+     26.203
     ],
     [
      "and",
-     26.885
+     26.509
     ],
     [
      "document",
-     27.14
+     26.764
     ],
     [
      "in",
-     27.65
+     27.274
     ],
     [
      "the",
-     27.854
+     27.478
     ],
     [
      "room",
-     28.109
+     27.733
     ],
     [
      "is",
-     28.415
+     28.039
     ],
     [
      "encrypted,",
-     28.619
+     28.243
     ],
     [
      "and",
-     29.333
+     28.957
     ],
     [
      "every",
-     29.589
+     29.213
     ],
     [
      "file",
-     29.946
+     29.57
     ],
     [
      "you",
-     30.252
+     29.876
     ],
     [
      "share",
-     30.507
+     30.131
     ],
     [
      "is",
-     30.864
+     30.488
     ],
     [
      "wrapped",
-     31.068
+     30.692
     ],
     [
      "in",
-     31.527
+     31.151
     ],
     [
      "hybrid",
-     31.731
+     31.355
     ],
     [
      "post-quantum",
-     32.139
+     31.763
     ],
     [
      "encryption.",
-     32.802
+     32.426
     ]
    ],
    "sentences": [
     {
      "text": "Every message, call and document in the room is encrypted, and every file you share is wrapped in hybrid post-quantum encryption.",
-     "start": 25.61,
-     "end": 33.414
+     "start": 25.234,
+     "end": 33.038
     }
    ]
   },
   "room": {
-   "start": 33.914,
-   "end": 38.717,
+   "start": 33.538,
+   "end": 38.341,
    "text": "It all happens in one deal room, from the first introduction to the final signature.",
    "words": [
     [
      "It",
-     33.914
+     33.538
     ],
     [
      "all",
-     34.102
+     33.726
     ],
     [
      "happens",
-     34.338
+     33.962
     ],
     [
      "in",
-     34.761
+     34.385
     ],
     [
      "one",
-     34.949
+     34.573
     ],
     [
      "deal",
-     35.185
+     34.809
     ],
     [
      "room,",
-     35.467
+     35.091
     ],
     [
      "from",
-     35.89
+     35.514
     ],
     [
      "the",
-     36.173
+     35.797
     ],
     [
      "first",
-     36.408
+     36.032
     ],
     [
      "introduction",
-     36.738
+     36.362
     ],
     [
      "to",
-     37.396
+     37.02
     ],
     [
      "the",
-     37.585
+     37.209
     ],
     [
      "final",
-     37.82
+     37.444
     ],
     [
      "signature.",
-     38.149
+     37.773
     ]
    ],
    "sentences": [
     {
      "text": "It all happens in one deal room, from the first introduction to the final signature.",
-     "start": 33.914,
-     "end": 38.667
+     "start": 33.538,
+     "end": 38.291
     }
    ]
   },
   "decide": {
-   "start": 39.117,
-   "end": 42.494,
+   "start": 38.741,
+   "end": 42.118,
    "text": "And nothing is agreed or paid until a person approves it.",
    "words": [
     [
      "And",
-     39.117
+     38.741
     ],
     [
      "nothing",
-     39.362
+     38.986
     ],
     [
      "is",
-     39.802
+     39.426
     ],
     [
      "agreed",
-     39.998
+     39.622
     ],
     [
      "or",
-     40.389
+     40.013
     ],
     [
      "paid",
-     40.585
+     40.209
     ],
     [
      "until",
-     40.878
+     40.502
     ],
     [
      "a",
-     41.221
+     40.845
     ],
     [
      "person",
-     41.368
+     40.992
     ],
     [
      "approves",
-     41.759
+     41.383
     ],
     [
      "it.",
-     42.248
+     41.872
     ]
    ],
    "sentences": [
     {
      "text": "And nothing is agreed or paid until a person approves it.",
-     "start": 39.117,
-     "end": 42.444
+     "start": 38.741,
+     "end": 42.068
     }
    ]
   },
   "result": {
-   "start": 43.094,
-   "end": 45.811,
+   "start": 42.718,
+   "end": 45.56,
    "text": "Two companies. Two AI offices. One deal.",
    "words": [
     [
      "Two",
-     43.094
+     42.718
     ],
     [
      "companies.",
-     43.336
+     42.972
     ],
     [
      "Two",
-     44.112
+     43.784
     ],
     [
      "AI",
-     44.355
+     44.038
     ],
     [
      "offices.",
-     44.549
+     44.241
     ],
     [
      "One",
-     45.228
+     44.952
     ],
     [
      "deal.",
-     45.47
+     45.205
     ]
    ],
    "sentences": [
     {
      "text": "Two companies. Two AI offices. One deal.",
-     "start": 43.094,
-     "end": 45.761
+     "start": 42.718,
+     "end": 45.51
     }
    ]
   },
   "brand": {
-   "start": 46.361,
-   "end": 50.945,
+   "start": 46.11,
+   "end": 50.694,
    "text": "OnWise by Wise Data. See how it works at wisedata.sg.",
    "words": [
     [
      "OnWise",
-     46.361
+     46.11
     ],
     [
      "by",
-     46.911
+     46.66
     ],
     [
      "Wise",
-     47.185
+     46.934
     ],
     [
      "Data.",
-     47.598
+     47.347
     ],
     [
      "See",
-     48.353
+     48.102
     ],
     [
      "how",
-     48.697
+     48.446
     ],
     [
      "it",
-     49.04
+     48.789
     ],
     [
      "works",
-     49.315
+     49.064
     ],
     [
      "at",
-     49.796
+     49.545
     ],
     [
      "wisedata.sg.",
-     50.071
+     49.82
     ]
    ],
    "sentences": [
     {
      "text": "OnWise by Wise Data. See how it works at wisedata.sg.",
-     "start": 46.361,
-     "end": 50.895
+     "start": 46.11,
+     "end": 50.644
     }
    ]
   },

@@ -1,5 +1,5 @@
 {
- "dur": 59.11,
+ "dur": 58.51,
  "cues": {
   "hook1": {
    "start": 0.3,
@@ -65,7 +65,7 @@
   },
   "hook2": {
    "start": 4.645,
-   "end": 13.887,
+   "end": 13.669,
    "text": "Nearly four in ten AI conversations at work contain sensitive data, and a public chatbot processes all of it on someone else's servers.",
    "words": [
     [
@@ -74,671 +74,671 @@
     ],
     [
      "four",
-     5.107
+     5.097
     ],
     [
      "in",
-     5.454
+     5.435
     ],
     [
      "ten",
-     5.686
+     5.661
     ],
     [
      "AI",
-     5.975
+     5.943
     ],
     [
      "conversations",
-     6.206
+     6.169
     ],
     [
      "at",
-     7.073
+     7.015
     ],
     [
      "work",
-     7.304
+     7.241
     ],
     [
      "contain",
-     7.651
+     7.58
     ],
     [
      "sensitive",
-     8.171
+     8.088
     ],
     [
      "data,",
-     8.807
+     8.709
     ],
     [
      "and",
-     9.328
+     9.217
     ],
     [
      "a",
-     9.617
+     9.499
     ],
     [
      "public",
-     9.79
+     9.668
     ],
     [
      "chatbot",
-     10.253
+     10.12
     ],
     [
      "processes",
-     10.773
+     10.628
     ],
     [
      "all",
-     11.409
+     11.249
     ],
     [
      "of",
-     11.698
+     11.531
     ],
     [
      "it",
-     11.929
+     11.756
     ],
     [
      "on",
-     12.16
+     11.982
     ],
     [
      "someone",
-     12.392
+     12.208
     ],
     [
      "else's",
-     12.912
+     12.716
     ],
     [
      "servers.",
-     13.317
+     13.111
     ]
    ],
    "sentences": [
     {
      "text": "Nearly four in ten AI conversations at work contain sensitive data, and a public chatbot processes all of it on someone else's servers.",
      "start": 4.645,
-     "end": 13.837
+     "end": 13.619
     }
    ]
   },
   "turn": {
-   "start": 14.937,
-   "end": 18.218,
+   "start": 14.719,
+   "end": 17.785,
    "text": "With Wise Data, your AI runs on hardware you own.",
    "words": [
     [
      "With",
-     14.937
+     14.719
     ],
     [
      "Wise",
-     15.255
+     15.016
     ],
     [
      "Data,",
-     15.573
+     15.312
     ],
     [
      "your",
-     16.049
+     15.757
     ],
     [
      "AI",
-     16.367
+     16.054
     ],
     [
      "runs",
-     16.579
+     16.252
     ],
     [
      "on",
-     16.897
+     16.548
     ],
     [
      "hardware",
-     17.109
+     16.746
     ],
     [
      "you",
-     17.638
+     17.241
     ],
     [
      "own.",
-     17.903
+     17.488
     ]
    ],
    "sentences": [
     {
      "text": "With Wise Data, your AI runs on hardware you own.",
-     "start": 14.937,
-     "end": 18.168
+     "start": 14.719,
+     "end": 17.735
     }
    ]
   },
   "scale": {
-   "start": 18.618,
-   "end": 22.648,
+   "start": 18.185,
+   "end": 22.215,
    "text": "Start with a Mac mini on a desk. Grow into a server room when you need it.",
    "words": [
     [
      "Start",
-     18.618
+     18.185
     ],
     [
      "with",
-     18.922
+     18.489
     ],
     [
      "a",
-     19.183
+     18.75
     ],
     [
      "Mac",
-     19.313
+     18.88
     ],
     [
      "mini",
-     19.53
+     19.097
     ],
     [
      "on",
-     19.791
+     19.358
     ],
     [
      "a",
-     19.965
+     19.532
     ],
     [
      "desk.",
-     20.095
+     19.662
     ],
     [
      "Grow",
-     20.636
+     20.203
     ],
     [
      "into",
-     20.871
+     20.438
     ],
     [
      "a",
-     21.107
+     20.674
     ],
     [
      "server",
-     21.225
+     20.792
     ],
     [
      "room",
-     21.539
+     21.106
     ],
     [
      "when",
-     21.774
+     21.341
     ],
     [
      "you",
-     22.009
+     21.576
     ],
     [
      "need",
-     22.206
+     21.773
     ],
     [
      "it.",
-     22.441
+     22.008
     ]
    ],
    "sentences": [
     {
      "text": "Start with a Mac mini on a desk.",
-     "start": 18.618,
-     "end": 20.356
+     "start": 18.185,
+     "end": 19.923
     },
     {
      "text": "Grow into a server room when you need it.",
-     "start": 20.636,
-     "end": 22.598
+     "start": 20.203,
+     "end": 22.165
     }
    ]
   },
   "usecase": {
-   "start": 23.098,
-   "end": 32.086,
+   "start": 22.665,
+   "end": 31.653,
    "text": "Take month-end. Your finance agent matches every invoice against the ledger, flags what doesn't fit, and drafts the payments for a person to approve.",
    "words": [
     [
      "Take",
-     23.098
+     22.665
     ],
     [
      "month-end.",
-     23.453
+     23.02
     ],
     [
      "Your",
-     24.324
+     23.891
     ],
     [
      "finance",
-     24.617
+     24.184
     ],
     [
      "agent",
-     25.056
+     24.623
     ],
     [
      "matches",
-     25.398
+     24.965
     ],
     [
      "every",
-     25.837
+     25.404
     ],
     [
      "invoice",
-     26.179
+     25.746
     ],
     [
      "against",
-     26.618
+     26.185
     ],
     [
      "the",
-     27.057
+     26.624
     ],
     [
      "ledger,",
-     27.301
+     26.868
     ],
     [
      "flags",
-     27.838
+     27.405
     ],
     [
      "what",
-     28.18
+     27.747
     ],
     [
      "doesn't",
-     28.473
+     28.04
     ],
     [
      "fit,",
-     28.863
+     28.43
     ],
     [
      "and",
-     29.254
+     28.821
     ],
     [
      "drafts",
-     29.498
+     29.065
     ],
     [
      "the",
-     29.888
+     29.455
     ],
     [
      "payments",
-     30.132
+     29.699
     ],
     [
      "for",
-     30.621
+     30.188
     ],
     [
      "a",
-     30.865
+     30.432
     ],
     [
      "person",
-     31.011
+     30.578
     ],
     [
      "to",
-     31.401
+     30.968
     ],
     [
      "approve.",
-     31.597
+     31.164
     ]
    ],
    "sentences": [
     {
      "text": "Take month-end.",
-     "start": 23.098,
-     "end": 24.044
+     "start": 22.665,
+     "end": 23.611
     },
     {
      "text": "Your finance agent matches every invoice against the ledger, flags what doesn't fit, and drafts the payments for a person to approve.",
-     "start": 24.324,
-     "end": 32.036
+     "start": 23.891,
+     "end": 31.603
     }
    ]
   },
   "private": {
-   "start": 32.536,
-   "end": 41.131,
+   "start": 32.103,
+   "end": 40.456,
    "text": "Supplier prices and bank details stay encrypted on your own machines, and no outside AI sees them unless you connect one yourself.",
    "words": [
     [
      "Supplier",
-     32.536
+     32.103
     ],
     [
      "prices",
-     33.091
+     32.642
     ],
     [
      "and",
-     33.535
+     33.073
     ],
     [
      "bank",
-     33.812
+     33.343
     ],
     [
      "details",
-     34.145
+     33.667
     ],
     [
      "stay",
-     34.645
+     34.152
     ],
     [
      "encrypted",
-     34.977
+     34.475
     ],
     [
      "on",
-     35.588
+     35.068
     ],
     [
      "your",
-     35.81
+     35.284
     ],
     [
      "own",
-     36.143
+     35.608
     ],
     [
      "machines,",
-     36.42
+     35.877
     ],
     [
      "and",
-     37.141
+     36.578
     ],
     [
      "no",
-     37.419
+     36.848
     ],
     [
      "outside",
-     37.641
+     37.063
     ],
     [
      "AI",
-     38.14
+     37.548
     ],
     [
      "sees",
-     38.362
+     37.764
     ],
     [
      "them",
-     38.695
+     38.088
     ],
     [
      "unless",
-     39.028
+     38.411
     ],
     [
      "you",
-     39.472
+     38.842
     ],
     [
      "connect",
-     39.749
+     39.112
     ],
     [
      "one",
-     40.249
+     39.597
     ],
     [
      "yourself.",
-     40.526
+     39.867
     ]
    ],
    "sentences": [
     {
      "text": "Supplier prices and bank details stay encrypted on your own machines, and no outside AI sees them unless you connect one yourself.",
-     "start": 32.536,
-     "end": 41.081
+     "start": 32.103,
+     "end": 40.406
     }
    ]
   },
   "offline": {
-   "start": 41.631,
-   "end": 44.455,
+   "start": 40.956,
+   "end": 43.78,
    "text": "Unplug the internet, and your agents keep working.",
    "words": [
     [
      "Unplug",
-     41.631
+     40.956
     ],
     [
      "the",
-     42.001
+     41.326
     ],
     [
      "internet,",
-     42.232
+     41.557
     ],
     [
      "and",
-     42.833
+     42.158
     ],
     [
      "your",
-     43.064
+     42.389
     ],
     [
      "agents",
-     43.342
+     42.667
     ],
     [
      "keep",
-     43.712
+     43.037
     ],
     [
      "working.",
-     43.989
+     43.314
     ]
    ],
    "sentences": [
     {
      "text": "Unplug the internet, and your agents keep working.",
-     "start": 41.631,
-     "end": 44.405
+     "start": 40.956,
+     "end": 43.73
     }
    ]
   },
   "team": {
-   "start": 45.005,
-   "end": 49.097,
+   "start": 44.33,
+   "end": 48.422,
    "text": "Our team in Singapore sets it up, moves your files and trains your people.",
    "words": [
     [
      "Our",
-     45.005
+     44.33
     ],
     [
      "team",
-     45.23
+     44.555
     ],
     [
      "in",
-     45.499
+     44.824
     ],
     [
      "Singapore",
-     45.679
+     45.004
     ],
     [
      "sets",
-     46.173
+     45.498
     ],
     [
      "it",
-     46.442
+     45.767
     ],
     [
      "up,",
-     46.622
+     45.947
     ],
     [
      "moves",
-     46.936
+     46.261
     ],
     [
      "your",
-     47.251
+     46.576
     ],
     [
      "files",
-     47.52
+     46.845
     ],
     [
      "and",
-     47.834
+     47.159
     ],
     [
      "trains",
-     48.059
+     47.384
     ],
     [
      "your",
-     48.418
+     47.743
     ],
     [
      "people.",
-     48.688
+     48.013
     ]
    ],
    "sentences": [
     {
      "text": "Our team in Singapore sets it up, moves your files and trains your people.",
-     "start": 45.005,
-     "end": 49.047
+     "start": 44.33,
+     "end": 48.372
     }
    ]
   },
   "result": {
-   "start": 49.697,
-   "end": 51.762,
+   "start": 49.022,
+   "end": 51.157,
    "text": "Your AI. Your hardware. Your rules.",
    "words": [
     [
      "Your",
-     49.697
+     49.022
     ],
     [
      "AI.",
-     49.944
+     49.277
     ],
     [
      "Your",
-     50.314
+     49.66
     ],
     [
      "hardware.",
-     50.561
+     49.916
     ],
     [
      "Your",
-     51.177
+     50.554
     ],
     [
      "rules.",
-     51.424
+     50.809
     ]
    ],
    "sentences": [
     {
      "text": "Your AI. Your hardware. Your rules.",
-     "start": 49.697,
-     "end": 51.712
+     "start": 49.022,
+     "end": 51.107
     }
    ]
   },
   "brand": {
-   "start": 52.312,
-   "end": 57.213,
+   "start": 51.707,
+   "end": 56.608,
    "text": "Wise Data. Wisdom that runs. See how it works at wisedata.sg.",
    "words": [
     [
      "Wise",
-     52.312
+     51.707
     ],
     [
      "Data.",
-     52.68
+     52.075
     ],
     [
      "Wisdom",
-     53.356
+     52.751
     ],
     [
      "that",
-     53.847
+     53.242
     ],
     [
      "runs.",
-     54.216
+     53.611
     ],
     [
      "See",
-     54.891
+     54.286
     ],
     [
      "how",
-     55.198
+     54.593
     ],
     [
      "it",
-     55.505
+     54.9
     ],
     [
      "works",
-     55.751
+     55.146
     ],
     [
      "at",
-     56.181
+     55.576
     ],
     [
      "wisedata.sg.",
-     56.426
+     55.821
     ]
    ],
    "sentences": [
     {
      "text": "Wise Data. Wisdom that runs. See how it works at wisedata.sg.",
-     "start": 52.312,
-     "end": 57.163
+     "start": 51.707,
+     "end": 56.558
     }
    ]
   },
-  "impact": 14.637
+  "impact": 14.419
  }
 }

@@ -9,14 +9,14 @@ from kokoro_onnx import Kokoro
 SCRIPT = {
  "hook1": [("Closing one deal with a partner still means a long chain of emails, calls and attachments.", None)],
  "hook2": [("And every step waits for someone to find the time.", None)],
- "turn": [("OnWise lets your AI office talk to theirs.", "On Wise lets your A.I. office talk to theirs.")],
+ "turn": [("OnWise lets your AI office talk to theirs.", "On Wise lets your AI office talk to theirs.")],
  "settle": [("Your office and theirs settle the details between them: the time, the documents and the next steps.", None)],
  "share": [("Each side shares only what it allows.", None),
            ("Their office can see when you're free, but it can never read your inbox.", None)],
  "seal": [("Every message, call and document in the room is encrypted, and every file you share is wrapped in hybrid post-quantum encryption.", None)],
  "room": [("It all happens in one deal room, from the first introduction to the final signature.", None)],
  "decide": [("And nothing is agreed or paid until a person approves it.", None)],
- "result": [("Two companies. Two AI offices. One deal.", "Two companies. Two A.I. offices. One deal.")],
+ "result": [("Two companies. Two AI offices. One deal.", "Two companies. Two AI offices. One deal.")],
  "brand": [("OnWise by Wise Data. See how it works at wisedata.sg.", "On Wise, by Wise Data. See how it works, at wise data dot S G.")],
 }
 PAUSE = .28   # between sentences inside one cue

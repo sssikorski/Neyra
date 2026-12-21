@@ -26,12 +26,12 @@
  {
   "id": "turn",
   "file": "vo/02_turn.wav",
-  "dur": 2.978,
+  "dur": 2.602,
   "sentences": [
    {
     "text": "OnWise lets your AI office talk to theirs.",
     "start": 0.0,
-    "dur": 2.928
+    "dur": 2.552
    }
   ]
  },
@@ -103,12 +103,12 @@
  {
   "id": "result",
   "file": "vo/08_result.wav",
-  "dur": 2.717,
+  "dur": 2.842,
   "sentences": [
    {
     "text": "Two companies. Two AI offices. One deal.",
     "start": 0.0,
-    "dur": 2.667
+    "dur": 2.792
    }
   ]
  },

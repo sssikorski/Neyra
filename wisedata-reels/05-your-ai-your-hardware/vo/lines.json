@@ -14,24 +14,24 @@
  {
   "id": "hook2",
   "file": "vo/01_hook2.wav",
-  "dur": 9.242,
+  "dur": 9.024,
   "sentences": [
    {
     "text": "Nearly four in ten AI conversations at work contain sensitive data, and a public chatbot processes all of it on someone else's servers.",
     "start": 0.0,
-    "dur": 9.192
+    "dur": 8.974
    }
   ]
  },
  {
   "id": "turn",
   "file": "vo/02_turn.wav",
-  "dur": 3.281,
+  "dur": 3.066,
   "sentences": [
    {
     "text": "With Wise Data, your AI runs on hardware you own.",
     "start": 0.0,
-    "dur": 3.231
+    "dur": 3.016
    }
   ]
  },
@@ -72,12 +72,12 @@
  {
   "id": "private",
   "file": "vo/05_private.wav",
-  "dur": 8.595,
+  "dur": 8.353,
   "sentences": [
    {
     "text": "Supplier prices and bank details stay encrypted on your own machines, and no outside AI sees them unless you connect one yourself.",
     "start": 0.0,
-    "dur": 8.545
+    "dur": 8.303
    }
   ]
  },
@@ -108,12 +108,12 @@
  {
   "id": "result",
   "file": "vo/08_result.wav",
-  "dur": 2.065,
+  "dur": 2.135,
   "sentences": [
    {
     "text": "Your AI. Your hardware. Your rules.",
     "start": 0.0,
-    "dur": 2.015
+    "dur": 2.085
    }
   ]
  },

@@ -10,16 +10,16 @@ from kokoro_onnx import Kokoro
 SCRIPT = {
  "hook1": [("Somewhere in your company, someone just pasted a contract into a chatbot.", None)],
  "hook2": [("Nearly four in ten AI conversations at work contain sensitive data, and a public chatbot processes all of it on someone else's servers.",
-            "Nearly four in ten A.I. conversations at work contain sensitive data, and a public chatbot processes all of it on someone else's servers.")],
- "turn": [("With Wise Data, your AI runs on hardware you own.", "With Wise Data, your A.I. runs on hardware you own.")],
+            "Nearly four in ten AI conversations at work contain sensitive data, and a public chatbot processes all of it on someone else's servers.")],
+ "turn": [("With Wise Data, your AI runs on hardware you own.", "With Wise Data, your AI runs on hardware you own.")],
  "scale": [("Start with a Mac mini on a desk.", None), ("Grow into a server room when you need it.", None)],
  "usecase": [("Take month-end.", None),
              ("Your finance agent matches every invoice against the ledger, flags what doesn't fit, and drafts the payments for a person to approve.", None)],
  "private": [("Supplier prices and bank details stay encrypted on your own machines, and no outside AI sees them unless you connect one yourself.",
-              "Supplier prices and bank details stay encrypted on your own machines, and no outside A.I. sees them unless you connect one yourself.")],
+              "Supplier prices and bank details stay encrypted on your own machines, and no outside AI sees them unless you connect one yourself.")],
  "offline": [("Unplug the internet, and your agents keep working.", None)],   # confirmed by the user, 21 Dec 2026
  "team": [("Our team in Singapore sets it up, moves your files and trains your people.", None)],
- "result": [("Your AI. Your hardware. Your rules.", "Your A.I. Your hardware. Your rules.")],
+ "result": [("Your AI. Your hardware. Your rules.", "Your AI Your hardware. Your rules.")],
  "brand": [("Wise Data. Wisdom that runs. See how it works at wisedata.sg.", "Wise Data. Wisdom that runs. See how it works, at wise data dot S G.")],
 }
 PAUSE = .28   # between sentences inside one cue
