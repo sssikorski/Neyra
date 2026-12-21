@@ -19,7 +19,7 @@ SCRIPT = {
               "Supplier prices and bank details stay encrypted on your own machines, and no outside AI sees them unless you connect one yourself.")],
  "offline": [("Unplug the internet, and your agents keep working.", None)],   # confirmed by the user, 21 Dec 2026
  "team": [("Our team in Singapore sets it up, moves your files and trains your people.", None)],
- "result": [("Your AI. Your hardware. Your rules.", "Your AI Your hardware. Your rules.")],
+ "result": [("Your AI. Your hardware. Your rules.", "Your AI. Your hardware. Your rules.")],
  "brand": [("Wise Data. Wisdom that runs. See how it works at wisedata.sg.", "Wise Data. Wisdom that runs. See how it works, at wise data dot S G.")],
 }
 PAUSE = .28   # between sentences inside one cue

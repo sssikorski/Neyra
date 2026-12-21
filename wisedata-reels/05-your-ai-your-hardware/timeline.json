@@ -1,5 +1,5 @@
 {
- "dur": 58.51,
+ "dur": 58.62,
  "cues": {
   "hook1": {
    "start": 0.3,
@@ -645,7 +645,7 @@
   },
   "result": {
    "start": 49.022,
-   "end": 51.157,
+   "end": 51.274,
    "text": "Your AI. Your hardware. Your rules.",
    "words": [
     [
@@ -654,88 +654,88 @@
     ],
     [
      "AI.",
-     49.277
+     49.292
     ],
     [
      "Your",
-     49.66
+     49.696
     ],
     [
      "hardware.",
-     49.916
+     49.966
     ],
     [
      "Your",
-     50.554
+     50.64
     ],
     [
      "rules.",
-     50.809
+     50.909
     ]
    ],
    "sentences": [
     {
      "text": "Your AI. Your hardware. Your rules.",
      "start": 49.022,
-     "end": 51.107
+     "end": 51.224
     }
    ]
   },
   "brand": {
-   "start": 51.707,
-   "end": 56.608,
+   "start": 51.824,
+   "end": 56.725,
    "text": "Wise Data. Wisdom that runs. See how it works at wisedata.sg.",
    "words": [
     [
      "Wise",
-     51.707
+     51.824
     ],
     [
      "Data.",
-     52.075
+     52.192
     ],
     [
      "Wisdom",
-     52.751
+     52.868
     ],
     [
      "that",
-     53.242
+     53.359
     ],
     [
      "runs.",
-     53.611
+     53.728
     ],
     [
      "See",
-     54.286
+     54.403
     ],
     [
      "how",
-     54.593
+     54.71
     ],
     [
      "it",
-     54.9
+     55.017
     ],
     [
      "works",
-     55.146
+     55.263
     ],
     [
      "at",
-     55.576
+     55.693
     ],
     [
      "wisedata.sg.",
-     55.821
+     55.938
     ]
    ],
    "sentences": [
     {
      "text": "Wise Data. Wisdom that runs. See how it works at wisedata.sg.",
-     "start": 51.707,
-     "end": 56.558
+     "start": 51.824,
+     "end": 56.675
     }
    ]
   },

@@ -45,11 +45,11 @@ On screen only: "Hybrid post-quantum encryption for anything you share".
 
 ## Build
 
-Same pipeline as Reel 04. The mix adds `alimiter=limit=0.82` after loudnorm to hold the peak at −1.5 dBFS.
+Same pipeline as Reel 04. The mix adds `alimiter=limit=0.76` after loudnorm to hold the peak at or below −1.5 dBFS.
 
 ## QA
 
-- 1773 frames, 59.1 s
-- −14.0 LUFS, peak −1.5 dBFS
+- 58.6 s
+- −14.0 LUFS, peak −2.0 dBFS
 - no black or frozen segments
 - layout check clean

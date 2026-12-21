@@ -1,0 +1,146 @@
+[
+ {
+  "id": "hook1",
+  "file": "vo/00_hook1.wav",
+  "dur": 7.112,
+  "sentences": [
+   {
+    "text": "Gartner expects more than four in ten agentic AI projects to be cancelled by the end of 2027.",
+    "start": 0.0,
+    "dur": 7.062
+   }
+  ]
+ },
+ {
+  "id": "hook2",
+  "file": "vo/01_hook2.wav",
+  "dur": 5.669,
+  "sentences": [
+   {
+    "text": "Costs climb, the value stays unclear, and nobody sets the rules for what the agents may do.",
+    "start": 0.0,
+    "dur": 5.619
+   }
+  ]
+ },
+ {
+  "id": "turn",
+  "file": "vo/02_turn.wav",
+  "dur": 2.432,
+  "sentences": [
+   {
+    "text": "With Wise Data, setting it up is our job.",
+    "start": 0.0,
+    "dur": 2.382
+   }
+  ]
+ },
+ {
+  "id": "scope",
+  "file": "vo/03_scope.wav",
+  "dur": 6.216,
+  "sentences": [
+   {
+    "text": "Before anything is installed, we agree with you which work the agents take on, and how the results will be measured.",
+    "start": 0.0,
+    "dur": 6.166
+   }
+  ]
+ },
+ {
+  "id": "install",
+  "file": "vo/04_install.wav",
+  "dur": 3.884,
+  "sentences": [
+   {
+    "text": "Then our team installs your hardware, connects every device and tests it.",
+    "start": 0.0,
+    "dur": 3.834
+   }
+  ]
+ },
+ {
+  "id": "move",
+  "file": "vo/05_move.wav",
+  "dur": 5.599,
+  "sentences": [
+   {
+    "text": "We move your files from the shared drives, and every one is encrypted on your devices before it moves.",
+    "start": 0.0,
+    "dur": 5.549
+   }
+  ]
+ },
+ {
+  "id": "rules",
+  "file": "vo/06_rules.wav",
+  "dur": 4.956,
+  "sentences": [
+   {
+    "text": "We set the approval rules, so payments and anything that matters wait for the right person.",
+    "start": 0.0,
+    "dur": 4.906
+   }
+  ]
+ },
+ {
+  "id": "train",
+  "file": "vo/07_train.wav",
+  "dur": 3.147,
+  "sentences": [
+   {
+    "text": "And we train your teams, so from day one they know what to ask.",
+    "start": 0.0,
+    "dur": 3.097
+   }
+  ]
+ },
+ {
+  "id": "support",
+  "file": "vo/08_support.wav",
+  "dur": 6.736,
+  "sentences": [
+   {
+    "text": "After that, you have one point of contact, a support team in Singapore, and help mapping your setup to PDPA.",
+    "start": 0.0,
+    "dur": 6.686
+   }
+  ]
+ },
+ {
+  "id": "price",
+  "file": "vo/09_price.wav",
+  "dur": 4.003,
+  "sentences": [
+   {
+    "text": "Your compute is yours, so the price stays flat, with no token bills.",
+    "start": 0.0,
+    "dur": 3.953
+   }
+  ]
+ },
+ {
+  "id": "result",
+  "file": "vo/10_result.wav",
+  "dur": 1.849,
+  "sentences": [
+   {
+    "text": "Set up by us. Run by you.",
+    "start": 0.0,
+    "dur": 1.799
+   }
+  ]
+ },
+ {
+  "id": "brand",
+  "file": "vo/11_brand.wav",
+  "dur": 4.901,
+  "sentences": [
+   {
+    "text": "Wise Data. Wisdom that runs. See how it works at wisedata.sg.",
+    "start": 0.0,
+    "dur": 4.851
+   }
+  ]
+ }
+]

@@ -108,12 +108,12 @@
  {
   "id": "result",
   "file": "vo/08_result.wav",
-  "dur": 2.135,
+  "dur": 2.252,
   "sentences": [
    {
     "text": "Your AI. Your hardware. Your rules.",
     "start": 0.0,
-    "dur": 2.085
+    "dur": 2.202
    }
   ]
  },

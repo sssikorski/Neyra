@@ -1,0 +1,882 @@
+{
+ "dur": 64.1,
+ "cues": {
+  "hook1": {
+   "start": 0.3,
+   "end": 7.412,
+   "text": "Gartner expects more than four in ten agentic AI projects to be cancelled by the end of 2027.",
+   "words": [
+    [
+     "Gartner",
+     0.3
+    ],
+    [
+     "expects",
+     0.873
+    ],
+    [
+     "more",
+     1.445
+    ],
+    [
+     "than",
+     1.827
+    ],
+    [
+     "four",
+     2.209
+    ],
+    [
+     "in",
+     2.59
+    ],
+    [
+     "ten",
+     2.845
+    ],
+    [
+     "agentic",
+     3.163
+    ],
+    [
+     "AI",
+     3.736
+    ],
+    [
+     "projects",
+     3.99
+    ],
+    [
+     "to",
+     4.626
+    ],
+    [
+     "be",
+     4.881
+    ],
+    [
+     "cancelled",
+     5.135
+    ],
+    [
+     "by",
+     5.835
+    ],
+    [
+     "the",
+     6.09
+    ],
+    [
+     "end",
+     6.408
+    ],
+    [
+     "of",
+     6.726
+    ],
+    [
+     "2027.",
+     6.98
+    ]
+   ],
+   "sentences": [
+    {
+     "text": "Gartner expects more than four in ten agentic AI projects to be cancelled by the end of 2027.",
+     "start": 0.3,
+     "end": 7.362
+    }
+   ]
+  },
+  "hook2": {
+   "start": 7.712,
+   "end": 13.381,
+   "text": "Costs climb, the value stays unclear, and nobody sets the rules for what the agents may do.",
+   "words": [
+    [
+     "Costs",
+     7.712
+    ],
+    [
+     "climb,",
+     8.063
+    ],
+    [
+     "the",
+     8.565
+    ],
+    [
+     "value",
+     8.816
+    ],
+    [
+     "stays",
+     9.167
+    ],
+    [
+     "unclear,",
+     9.518
+    ],
+    [
+     "and",
+     10.12
+    ],
+    [
+     "nobody",
+     10.371
+    ],
+    [
+     "sets",
+     10.772
+    ],
+    [
+     "the",
+     11.073
+    ],
+    [
+     "rules",
+     11.324
+    ],
+    [
+     "for",
+     11.675
+    ],
+    [
+     "what",
+     11.926
+    ],
+    [
+     "the",
+     12.227
+    ],
+    [
+     "agents",
+     12.478
+    ],
+    [
+     "may",
+     12.879
+    ],
+    [
+     "do.",
+     13.13
+    ]
+   ],
+   "sentences": [
+    {
+     "text": "Costs climb, the value stays unclear, and nobody sets the rules for what the agents may do.",
+     "start": 7.712,
+     "end": 13.331
+    }
+   ]
+  },
+  "turn": {
+   "start": 14.431,
+   "end": 16.863,
+   "text": "With Wise Data, setting it up is our job.",
+   "words": [
+    [
+     "With",
+     14.431
+    ],
+    [
+     "Wise",
+     14.706
+    ],
+    [
+     "Data,",
+     14.981
+    ],
+    [
+     "setting",
+     15.393
+    ],
+    [
+     "it",
+     15.805
+    ],
+    [
+     "up",
+     15.988
+    ],
+    [
+     "is",
+     16.172
+    ],
+    [
+     "our",
+     16.355
+    ],
+    [
+     "job.",
+     16.584
+    ]
+   ],
+   "sentences": [
+    {
+     "text": "With Wise Data, setting it up is our job.",
+     "start": 14.431,
+     "end": 16.813
+    }
+   ]
+  },
+  "scope": {
+   "start": 17.263,
+   "end": 23.479,
+   "text": "Before anything is installed, we agree with you which work the agents take on, and how the results will be measured.",
+   "words": [
+    [
+     "Before",
+     17.263
+    ],
+    [
+     "anything",
+     17.613
+    ],
+    [
+     "is",
+     18.05
+    ],
+    [
+     "installed,",
+     18.225
+    ],
+    [
+     "we",
+     18.837
+    ],
+    [
+     "agree",
+     19.012
+    ],
+    [
+     "with",
+     19.318
+    ],
+    [
+     "you",
+     19.581
+    ],
+    [
+     "which",
+     19.799
+    ],
+    [
+     "work",
+     20.105
+    ],
+    [
+     "the",
+     20.368
+    ],
+    [
+     "agents",
+     20.587
+    ],
+    [
+     "take",
+     20.936
+    ],
+    [
+     "on,",
+     21.199
+    ],
+    [
+     "and",
+     21.505
+    ],
+    [
+     "how",
+     21.724
+    ],
+    [
+     "the",
+     21.942
+    ],
+    [
+     "results",
+     22.161
+    ],
+    [
+     "will",
+     22.554
+    ],
+    [
+     "be",
+     22.817
+    ],
+    [
+     "measured.",
+     22.992
+    ]
+   ],
+   "sentences": [
+    {
+     "text": "Before anything is installed, we agree with you which work the agents take on, and how the results will be measured.",
+     "start": 17.263,
+     "end": 23.429
+    }
+   ]
+  },
+  "install": {
+   "start": 23.879,
+   "end": 27.763,
+   "text": "Then our team installs your hardware, connects every device and tests it.",
+   "words": [
+    [
+     "Then",
+     23.879
+    ],
+    [
+     "our",
+     24.143
+    ],
+    [
+     "team",
+     24.364
+    ],
+    [
+     "installs",
+     24.628
+    ],
+    [
+     "your",
+     25.069
+    ],
+    [
+     "hardware,",
+     25.333
+    ],
+    [
+     "connects",
+     25.906
+    ],
+    [
+     "every",
+     26.347
+    ],
+    [
+     "device",
+     26.655
+    ],
+    [
+     "and",
+     27.008
+    ],
+    [
+     "tests",
+     27.228
+    ],
+    [
+     "it.",
+     27.537
+    ]
+   ],
+   "sentences": [
+    {
+     "text": "Then our team installs your hardware, connects every device and tests it.",
+     "start": 23.879,
+     "end": 27.713
+    }
+   ]
+  },
+  "move": {
+   "start": 28.163,
+   "end": 33.762,
+   "text": "We move your files from the shared drives, and every one is encrypted on your devices before it moves.",
+   "words": [
+    [
+     "We",
+     28.163
+    ],
+    [
+     "move",
+     28.343
+    ],
+    [
+     "your",
+     28.614
+    ],
+    [
+     "files",
+     28.885
+    ],
+    [
+     "from",
+     29.201
+    ],
+    [
+     "the",
+     29.471
+    ],
+    [
+     "shared",
+     29.697
+    ],
+    [
+     "drives,",
+     30.058
+    ],
+    [
+     "and",
+     30.554
+    ],
+    [
+     "every",
+     30.78
+    ],
+    [
+     "one",
+     31.095
+    ],
+    [
+     "is",
+     31.321
+    ],
+    [
+     "encrypted",
+     31.501
+    ],
+    [
+     "on",
+     31.998
+    ],
+    [
+     "your",
+     32.178
+    ],
+    [
+     "devices",
+     32.449
+    ],
+    [
+     "before",
+     32.855
+    ],
+    [
+     "it",
+     33.216
+    ],
+    [
+     "moves.",
+     33.396
+    ]
+   ],
+   "sentences": [
+    {
+     "text": "We move your files from the shared drives, and every one is encrypted on your devices before it moves.",
+     "start": 28.163,
+     "end": 33.712
+    }
+   ]
+  },
+  "rules": {
+   "start": 34.162,
+   "end": 39.118,
+   "text": "We set the approval rules, so payments and anything that matters wait for the right person.",
+   "words": [
+    [
+     "We",
+     34.162
+    ],
+    [
+     "set",
+     34.342
+    ],
+    [
+     "the",
+     34.567
+    ],
+    [
+     "approval",
+     34.792
+    ],
+    [
+     "rules,",
+     35.242
+    ],
+    [
+     "so",
+     35.692
+    ],
+    [
+     "payments",
+     35.872
+    ],
+    [
+     "and",
+     36.322
+    ],
+    [
+     "anything",
+     36.547
+    ],
+    [
+     "that",
+     36.998
+    ],
+    [
+     "matters",
+     37.268
+    ],
+    [
+     "wait",
+     37.673
+    ],
+    [
+     "for",
+     37.943
+    ],
+    [
+     "the",
+     38.168
+    ],
+    [
+     "right",
+     38.393
+    ],
+    [
+     "person.",
+     38.708
+    ]
+   ],
+   "sentences": [
+    {
+     "text": "We set the approval rules, so payments and anything that matters wait for the right person.",
+     "start": 34.162,
+     "end": 39.068
+    }
+   ]
+  },
+  "train": {
+   "start": 39.518,
+   "end": 42.665,
+   "text": "And we train your teams, so from day one they know what to ask.",
+   "words": [
+    [
+     "And",
+     39.518
+    ],
+    [
+     "we",
+     39.714
+    ],
+    [
+     "train",
+     39.871
+    ],
+    [
+     "your",
+     40.145
+    ],
+    [
+     "teams,",
+     40.38
+    ],
+    [
+     "so",
+     40.772
+    ],
+    [
+     "from",
+     40.929
+    ],
+    [
+     "day",
+     41.165
+    ],
+    [
+     "one",
+     41.361
+    ],
+    [
+     "they",
+     41.557
+    ],
+    [
+     "know",
+     41.792
+    ],
+    [
+     "what",
+     42.027
+    ],
+    [
+     "to",
+     42.262
+    ],
+    [
+     "ask.",
+     42.419
+    ]
+   ],
+   "sentences": [
+    {
+     "text": "And we train your teams, so from day one they know what to ask.",
+     "start": 39.518,
+     "end": 42.615
+    }
+   ]
+  },
+  "support": {
+   "start": 43.115,
+   "end": 49.851,
+   "text": "After that, you have one point of contact, a support team in Singapore, and help mapping your setup to PDPA.",
+   "words": [
+    [
+     "After",
+     43.115
+    ],
+    [
+     "that,",
+     43.464
+    ],
+    [
+     "you",
+     43.913
+    ],
+    [
+     "have",
+     44.163
+    ],
+    [
+     "one",
+     44.462
+    ],
+    [
+     "point",
+     44.712
+    ],
+    [
+     "of",
+     45.061
+    ],
+    [
+     "contact,",
+     45.261
+    ],
+    [
+     "a",
+     45.859
+    ],
+    [
+     "support",
+     46.009
+    ],
+    [
+     "team",
+     46.458
+    ],
+    [
+     "in",
+     46.757
+    ],
+    [
+     "Singapore,",
+     46.957
+    ],
+    [
+     "and",
+     47.655
+    ],
+    [
+     "help",
+     47.905
+    ],
+    [
+     "mapping",
+     48.204
+    ],
+    [
+     "your",
+     48.653
+    ],
+    [
+     "setup",
+     48.953
+    ],
+    [
+     "to",
+     49.302
+    ],
+    [
+     "PDPA.",
+     49.502
+    ]
+   ],
+   "sentences": [
+    {
+     "text": "After that, you have one point of contact, a support team in Singapore, and help mapping your setup to PDPA.",
+     "start": 43.115,
+     "end": 49.801
+    }
+   ]
+  },
+  "price": {
+   "start": 50.301,
+   "end": 54.304,
+   "text": "Your compute is yours, so the price stays flat, with no token bills.",
+   "words": [
+    [
+     "Your",
+     50.301
+    ],
+    [
+     "compute",
+     50.58
+    ],
+    [
+     "is",
+     50.999
+    ],
+    [
+     "yours,",
+     51.185
+    ],
+    [
+     "so",
+     51.65
+    ],
+    [
+     "the",
+     51.836
+    ],
+    [
+     "price",
+     52.068
+    ],
+    [
+     "stays",
+     52.394
+    ],
+    [
+     "flat,",
+     52.719
+    ],
+    [
+     "with",
+     53.138
+    ],
+    [
+     "no",
+     53.417
+    ],
+    [
+     "token",
+     53.603
+    ],
+    [
+     "bills.",
+     53.928
+    ]
+   ],
+   "sentences": [
+    {
+     "text": "Your compute is yours, so the price stays flat, with no token bills.",
+     "start": 50.301,
+     "end": 54.254
+    }
+   ]
+  },
+  "result": {
+   "start": 54.904,
+   "end": 56.753,
+   "text": "Set up by us. Run by you.",
+   "words": [
+    [
+     "Set",
+     54.904
+    ],
+    [
+     "up",
+     55.154
+    ],
+    [
+     "by",
+     55.354
+    ],
+    [
+     "us.",
+     55.554
+    ],
+    [
+     "Run",
+     56.003
+    ],
+    [
+     "by",
+     56.253
+    ],
+    [
+     "you.",
+     56.453
+    ]
+   ],
+   "sentences": [
+    {
+     "text": "Set up by us. Run by you.",
+     "start": 54.904,
+     "end": 56.703
+    }
+   ]
+  },
+  "brand": {
+   "start": 57.303,
+   "end": 62.204,
+   "text": "Wise Data. Wisdom that runs. See how it works at wisedata.sg.",
+   "words": [
+    [
+     "Wise",
+     57.303
+    ],
+    [
+     "Data.",
+     57.671
+    ],
+    [
+     "Wisdom",
+     58.347
+    ],
+    [
+     "that",
+     58.838
+    ],
+    [
+     "runs.",
+     59.207
+    ],
+    [
+     "See",
+     59.882
+    ],
+    [
+     "how",
+     60.189
+    ],
+    [
+     "it",
+     60.496
+    ],
+    [
+     "works",
+     60.742
+    ],
+    [
+     "at",
+     61.172
+    ],
+    [
+     "wisedata.sg.",
+     61.417
+    ]
+   ],
+   "sentences": [
+    {
+     "text": "Wise Data. Wisdom that runs. See how it works at wisedata.sg.",
+     "start": 57.303,
+     "end": 62.154
+    }
+   ]
+  },
+  "impact": 14.131
+ }
+}
