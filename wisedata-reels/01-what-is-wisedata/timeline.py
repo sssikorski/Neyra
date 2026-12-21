@@ -4,8 +4,8 @@ import json, re, os, numpy as np, soundfile as sf
 
 lines = {l["id"]: l for l in json.load(open("vo/lines.json"))}
 # gap BEFORE each line (seconds); the collapse transition lives before "idea"
-GAP = {"hook1": .35, "hook2": .2, "problem": .45, "idea": 1.15, "run": .5, "remember": .35,
-       "work": .35, "talk": .35, "result": .55, "brand": .5}
+GAP = {"hook1": .35, "hook2": .25, "problem": .5, "idea": 1.15, "run": .45, "remember": .4,
+       "work": .4, "talk": .4, "result": .55, "brand": .55}
 ORDER = list(GAP)
 TAIL = 1.7
 
@@ -13,13 +13,17 @@ t, cues = 0.0, {}
 for k in ORDER:
     t += GAP[k]
     d = lines[k]["dur"]
-    # approximate word timings: weight = letters + pause after punctuation
-    words = lines[k]["text"].split()
-    w = [len(re.sub(r"[^A-Za-z0-9]", "", x)) + 2 + (5 if x[-1] in ".:?" else 3 if x[-1] == "," else 0) for x in words]
-    tot, acc, wt = sum(w), 0, []
-    for x, wi in zip(words, w):
-        wt.append([x, round(t + d * acc / tot, 3)]); acc += wi
-    cues[k] = {"start": round(t, 3), "end": round(t + d, 3), "text": lines[k]["text"], "words": wt}
+    # approximate word timings inside each sentence: weight = letters + pause after punctuation
+    wt, sents = [], []
+    for sg in lines[k]["sentences"]:
+        words = sg["text"].split(); s0 = t + sg["start"]
+        w = [len(re.sub(r"[^A-Za-z0-9]", "", x)) + 2 + (5 if x[-1] in ".:?" else 3 if x[-1] == "," else 0) for x in words]
+        w[-1] = max(1, w[-1] - 5)
+        tot, acc = sum(w), 0
+        for x, wi in zip(words, w):
+            wt.append([x, round(s0 + sg["dur"] * acc / tot, 3)]); acc += wi
+        sents.append({"text": sg["text"], "start": round(s0, 3), "end": round(s0 + sg["dur"], 3)})
+    cues[k] = {"start": round(t, 3), "end": round(t + d, 3), "text": " ".join(x["text"] for x in sents), "words": wt, "sentences": sents}
     t += d
 cues["impact"] = round(cues["idea"]["start"] - .3, 3)       # moment the tools collapse into the company
 DUR = round(t + TAIL, 2)

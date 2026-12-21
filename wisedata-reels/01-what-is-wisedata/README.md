@@ -1,6 +1,6 @@
-# Reel 01 — What Is Wise Data? (v2: voiceover + music + brand system)
+# Reel 01 — What Is Wise Data? (v3: rewritten copy, voiceover, music, brand system)
 
-**Формат:** WISE DATA EXPLAINED · Instagram Reels · 9:16 · ~40 s
+**Формат:** WISE DATA EXPLAINED · Instagram Reels · 9:16 · ~61 s
 **Файл:** `WiseData_Reel01_What-Is-WiseData_1080x1920.mp4`
 
 ## Что изменилось в v2
@@ -9,33 +9,34 @@
 - Фирменный стиль wisedata.sg: цвета (`#05070D`, `#2C55F0`, `#7B97FF`, `#013FFD`), шрифты Inter Tight / IBM Plex Sans / IBM Plex Mono, логотипы Wise Data, Ghostdrive, Wise Office, OnWise (`../brand/`).
 - Насыщенный визуал: камера (наезды на каждый слой), частицы с параллаксом, свет и bloom, ударная волна, финальная «башня» из четырёх слоёв, световой блик по логотипу.
 
-## Сценарий (озвучка = субтитры)
+## Сценарий v3 (озвучка = субтитры)
+Стиль: связная история с продающей интонацией (как кейноут), без рубленых фраз. Все продукты подаются как готовые (по словам заказчика, 21.12.2026).
+
 | Время | Сцена | Текст |
 |---|---|---|
-| 0.4–4.6 | Hook: 12 AI-окон, затем в каждом «?» | Your company already uses AI. But does your AI actually know your company? |
-| 5.1–8.3 | Problem: 6 инструментов, связи рвутся (красные ×) | Separate tools. Separate data. No shared context. |
-| 8.3–9.2 | Всё втягивается в точку, вспышка, ударная волна, дроп | — |
-| 9.5–13.0 | Ядро «YOUR COMPANY», лучи | Wise Data builds agentic intelligence around your company. |
-| 13.5–16.6 | RUN · Your hardware: чипы, вычисления текут в ядро | It runs on your hardware: compute and models you own. |
-| 16.9–21.4 | REMEMBER · Ghostdrive Enterprise: файлы прилетают и «запираются» | Ghostdrive Enterprise keeps company files and knowledge under defined access. |
-| 21.8–27.6 | WORK · Wise Office: задача переходит от агента к агенту → WAITING FOR A PERSON → APPROVED BY A PERSON | In Wise Office, AI agents prepare the work. Sending, sharing and payments wait for a person. |
-| 27.9–32.3 | TALK · OnWise (IN DEVELOPMENT): сообщения к офисам других компаний | And OnWise, now in development, connects communication and coordination. |
-| 32.8–36.1 | Кольца превращаются в стек из 4 слоёв, слои подсвечиваются по словам | Run. Remember. Work. Talk. One private environment. |
-| 36.6–40.3 | Иконка Wise Data, логотип WISEDATA / WISDOM THAT RUNS, wisedata.sg | (голос) Wise Data. Wisdom that runs. |
+| 0.4–5.3 | Hook: 12 AI-окон → в каждом «?» | Your company already uses AI. But here’s the thing: it has no idea who you are. |
+| 5.8–13.2 | Problem: карточки загораются, когда их называют; на «starts from zero» связи рвутся | Your chats live in one tool, your files in another, your email somewhere else. So every time you ask, your AI starts from zero. |
+| 13.2–14.1 | Всё втягивается в точку, вспышка, дроп | — |
+| 14.4–20.3 | Ядро «YOUR COMPANY» | We turned that around. Wise Data builds the intelligence around your company, not the other way round. |
+| 20.7–25.8 | RUN · Your hardware | It starts on your own hardware: your compute, your models, running on infrastructure you own. |
+| 26.2–33.9 | REMEMBER · Ghostdrive Enterprise: файлы прилетают, замки закрываются на «open only to…» | Ghostdrive Enterprise becomes your company’s memory. Every file and every piece of knowledge, open only to the people you choose. |
+| 34.3–44.4 | WORK · Wise Office: задача идёт по агентам на «research / write / prepare», одобрение на «approves» | Then Wise Office puts that knowledge to work. AI agents research, write and prepare everything for you, and nothing is sent, shared or paid until a person approves it. |
+| 44.8–51.5 | TALK · OnWise: офисы других компаний, сообщения | And OnWise connects it all: your people, your AI office, and every company you work with, in one conversation. |
+| 52.0–56.9 | Стек из 4 слоёв | Run. Remember. Work. Talk. Four layers, working as one private intelligence. |
+| 57.5–61.3 | Иконка, логотип, wisedata.sg | Wise Data. Wisdom that runs. |
 
-## Проверка фактов (по wisedata.sg, 21.12.2026)
-- Слои и подписи — как на главной: Run / Your hardware («Deployment, compute and models you own»), Remember / Ghostdrive Enterprise («Company files and knowledge, under defined access»), Work / Wise Office, Talk / OnWise («Business communication and coordination. In development»).
-- «Sending, sharing, payments and other set actions wait for a person» — с главной страницы.
-- Заголовок «Agentic intelligence, built around your company» и слоган «Wisdom that runs» — с сайта.
-- Не используем «post-quantum», «unhackable», цифры, клиентов, выдуманный UI.
+## Проверка фактов
+- Подписи слоёв и «Wisdom that runs» — с wisedata.sg; «nothing is sent, shared or paid until a person approves it» — по «Sending, sharing, payments … wait for a person».
+- OnWise подан как готовый продукт по указанию заказчика (на сайте на 21.12.2026 ещё стоит «In development» — стоит обновить сайт).
+- Нет «post-quantum», «unhackable», цифр, клиентов, выдуманного UI.
 
 ## Технический отчёт
 | Параметр | Значение |
 |---|---|
-| Разрешение / FPS | 1080 × 1920, 30 fps (1208 кадров) |
-| Длительность | 40.27 s |
+| Разрешение / FPS | 1080 × 1920, 30 fps (1839 кадров) |
+| Длительность | 61.3 s |
 | Видео | H.264 High, yuv420p, CRF 16 |
-| Аудио | AAC 192 kbps, 48 kHz stereo, −14.0 LUFS, true peak −1.45 dB |
+| Аудио | AAC 192 kbps, 48 kHz stereo, −13.9 LUFS, true peak −1.47 dB |
 | QA | blackdetect / freezedetect — 0; тексты в safe-зоне (y 230–1580) |
 
 ## Пересборка

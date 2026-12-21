@@ -2,7 +2,7 @@
 100 BPM, D minor, progression Dm – Bb – F – C. The beat grid is anchored to the 'impact' cue so the drop lands
 exactly when the tools collapse into the company. Music is ducked under the voiceover.
 Output: out/music_sfx.wav"""
-import json, numpy as np, soundfile as sf
+import json, re, numpy as np, soundfile as sf
 
 TL = json.load(open("timeline.json")); C = TL["cues"]; DUR = TL["dur"]
 SR = 48000; N = int(DUR * SR); T = np.arange(N) / SR
@@ -10,6 +10,9 @@ rng = np.random.default_rng(11)
 BPM = 100; BEAT = 60 / BPM; BAR = 4 * BEAT
 IMP = C["impact"]; END = C["brand"]["start"] - .05            # beat stops when the brand appears
 
+def wf(cue, pre, n=0):
+    L = [w[1] for w in C[cue]["words"] if re.sub(r"[^a-z']", "", w[0].lower()).startswith(pre)]
+    return L[min(n, len(L) - 1)] if L else C[cue]["start"]
 def s(name): return C[name]["start"]
 def e(name): return C[name]["end"]
 def bars_from(t0, t1):                                     # bar start times on the grid anchored at IMP
@@ -135,7 +138,9 @@ def whoosh(length):
 for i in range(12): place(fx, s("hook1") + .1 + i * .13, pop(1500 + (i * 233) % 900), .11, np.sin(i * 2.1) * .6)
 # problem: cards + broken links (warn ticks)
 for i in range(6): place(fx, s("problem") - .35 + i * .1, pop(900 + i * 80), .12, (-1) ** i * .5)
-for i in range(7): place(fx, s("problem") + .9 + i * .11, pop(520), .08, rng.uniform(-.5, .5))
+for i, w in enumerate(["chats", "files", "email"]): place(fx, wf("problem", w), pop(2400 + i * 200), .08, (-.5, .5, -.5)[i])
+brk = C["problem"]["sentences"][1]["start"] + .2
+for i in range(7): place(fx, brk + i * .07, pop(520), .08, rng.uniform(-.5, .5))
 # collapse: riser into the impact + boom
 place(fx, IMP - 1.6, riser(1.6), .22)
 place(fx, IMP, boom(), .55)
@@ -145,11 +150,11 @@ for i, name in enumerate(["run", "remember", "work", "talk"]):
     place(fx, s(name) - .05, chime(mtof([62, 65, 69, 74][i]), 1.2), .1, (-.2, .2, -.1, .1)[i])
     place(fx, s(name) + .45, pop(2600), .08)
 # work: task hand-offs + approval ding (scene shows "waiting for a person" then approved)
-for i in range(4): place(fx, s("work") + .9 + i * .45, pop(2200 - i * 150), .06, .3)
-ap = C["work"]["end"] - .9
+for i, w in enumerate(["research", "write", "prepare", "everything"]): place(fx, wf("work", w), pop(2200 - i * 150), .06, .3)
+ap = wf("work", "approves")
 place(fx, ap, chime(mtof(81), .6), .08); place(fx, ap + .09, chime(mtof(86), .8), .08)
 # talk: messages to other companies
-for i in range(5): place(fx, s("talk") + 1.0 + i * .5, pop(1700 + 200 * (i % 2)), .06, (-.6, .6, -.4, .5, -.2)[i])
+for i in range(5): place(fx, wf("talk", "people") + .3 + i * .55, pop(1700 + 200 * (i % 2)), .06, (-.6, .6, -.4, .5, -.2)[i])
 # result: whoosh into the stacked layers, ticks on Run / Remember / Work / Talk
 place(fx, s("result") - .7, whoosh(1.0), .14)
 for w in C["result"]["words"][:4]: place(fx, w[1], pop(3000), .07)

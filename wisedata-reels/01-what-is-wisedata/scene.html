@@ -128,8 +128,8 @@ function hook(t) {
 
 // ---------- problem: separate tools, separate data, no shared context ----------
 const CARDS = [
-  { l: 'Chat', x: 300, y: 560, r: -4, ic: 'chat' }, { l: 'Files', x: 775, y: 520, r: 3, ic: 'file' },
-  { l: 'Email', x: 245, y: 830, r: 2, ic: 'mail' }, { l: 'Docs', x: 805, y: 850, r: -3, ic: 'doc' },
+  { l: 'Chat', x: 300, y: 560, r: -4, ic: 'chat', w: 'chats' }, { l: 'Files', x: 775, y: 520, r: 3, ic: 'file', w: 'files' },
+  { l: 'Email', x: 245, y: 830, r: 2, ic: 'mail', w: 'email' }, { l: 'Docs', x: 805, y: 850, r: -3, ic: 'doc' },
   { l: 'Meetings', x: 320, y: 1100, r: 3, ic: 'cam' }, { l: 'Notes', x: 760, y: 1125, r: -2, ic: 'note' }];
 const LINKS = [[0, 1], [0, 2], [1, 3], [2, 4], [3, 5], [4, 5], [2, 3]];
 function glyph(kind, X, Y, colr) {
@@ -150,10 +150,11 @@ function cardPos(i, t, lag = 0) {
   const p = ei(seg(t - lag, E('problem') - .05, IMP));
   return { x: lerp(px, CX, p), y: lerp(py, CY, p), p };
 }
+function wf(cue, pre, n = 0) { const L = C[cue].words.filter(w => w[0].toLowerCase().replace(/[^a-z']/g, '').startsWith(pre)); return (L[n] || L[L.length - 1] || [0, C[cue].start])[1]; }
 function wordT(cue, idx) { return C[cue].words[Math.min(idx, C[cue].words.length - 1)][1]; }
 function problem(t) {
   if (t < P0() - .1 || t > IMP + .1) return;
-  const brk = wordT('problem', 6);                          // "No shared context."
+  const brk = C.problem.sentences[1].start + .2;            // "...your AI starts from zero."
   const la = 1 - seg(t, E('problem') - .2, E('problem') + .15);
   LINKS.forEach(([a, b], k) => {
     const p = eo(seg(t, P0() + .5 + k * .08, P0() + 1.0 + k * .08)) * la; if (p <= 0) return;
@@ -173,7 +174,9 @@ function problem(t) {
       const s = (.9 + .1 * eback(seg(t, t0, t0 + .5))) * (1 - P.p * .97); if (s <= .02) continue;
       x.save(); x.translate(P.x, P.y); x.rotate(k.r * (1 - P.p) * Math.PI / 180); x.scale(s, s); x.globalAlpha = ap * (g ? .18 / g : 1);
       rr(-150, -54, 300, 108, 22); x.fillStyle = col(mixv([10, 14, 25], BLUEV, P.p), 1); x.fill();
-      x.strokeStyle = col(mixv(LINEV, HIV, P.p), .35 + .6 * P.p); x.lineWidth = 2; x.stroke();
+      const nm = k.w ? win(t, wf('problem', k.w) - .05, wf('problem', k.w) + 1.0, .15, .5) : 0;
+      if (nm > 0 && !g) { x.shadowColor = col(BLUEV, .9 * nm); x.shadowBlur = 30 * nm; }
+      x.strokeStyle = col(mixv(LINEV, HIV, Math.max(P.p, nm)), .35 + .6 * Math.max(P.p, nm)); x.lineWidth = 2 + nm; x.stroke(); x.shadowBlur = 0;
       if (!g) { glyph(k.ic, -104, 0, wh(.75)); text(k.l, -70, 1, { size: 36, weight: 500, align: 'left', color: wh(.9) }); }
       x.restore();
     }
@@ -219,7 +222,7 @@ const LAYERS = [
   { key: 'run', tag: 'RUN', name: 'Your hardware', img: 'wd', nodes: 3, kind: 'chip', spd: .10 },
   { key: 'remember', tag: 'REMEMBER', name: 'Ghostdrive Enterprise', img: 'gd', nodes: 6, kind: 'file', spd: -.07 },
   { key: 'work', tag: 'WORK', name: 'Wise Office', img: 'office', nodes: 5, kind: 'agent', spd: 0 },
-  { key: 'talk', tag: 'TALK', name: 'OnWise', img: 'onwise', nodes: 8, kind: 'dot', spd: -.04, pill: 'IN DEVELOPMENT' }];
+  { key: 'talk', tag: 'TALK', name: 'OnWise', img: 'onwise', nodes: 8, kind: 'dot', spd: -.04 }];
 const EXT = [-148, 160, 34].map(d => d * Math.PI / 180);
 const plateK = t => eio(seg(t, S('result') - .45, S('result') + .55));
 const brandK = t => eio(seg(t, S('brand') - .3, S('brand') + .4));
@@ -304,7 +307,7 @@ function nodes(i, t, G) {
       nx = lerp(ox, nx, fl); ny = lerp(oy, ny, fl); x.globalAlpha = a * seg(t, t0, t0 + .2);
       x.translate(nx, ny); x.rotate((ang + Math.PI / 2) * (1 - G.k));
       rr(-10, -13, 20, 26, 3); x.fillStyle = PANEL2; x.fill(); x.strokeStyle = wh(.85); x.lineWidth = 1.8; x.stroke();
-      const lk = eback(seg(t, t0 + .7, t0 + 1.0)) * (1 - G.k);       // lock = defined access
+      const tl = Math.max(t0 + .7, C.remember.sentences[1].start + .3 + k * .12), lk = eback(seg(t, tl, tl + .3)) * (1 - G.k);       // lock = defined access
       if (lk > 0) { x.scale(lk, lk); x.translate(13, 10); rr(-7, -4, 14, 11, 2); x.fillStyle = BLUE; x.fill(); x.strokeStyle = BLUEHI; x.lineWidth = 2; x.beginPath(); x.arc(0, -4, 4.5, Math.PI, 0); x.stroke(); }
     }
     if (L.kind === 'agent') { const pulse = .5 + .5 * Math.sin(t * 3 + k * 1.7); x.translate(nx, ny);
@@ -317,21 +320,21 @@ function nodes(i, t, G) {
 // WORK: a task is handed from agent to agent, then waits for a person
 function workFlow(t, G, at, a) {
   const fa = a * (1 - G.k) * (1 - seg(t, S('talk') + .3, S('talk') + .8)); if (fa <= 0) return;
-  const t0 = S('work') + .9, ap = E('work') - .9;
+  const HO = [wf('work', 'research'), wf('work', 'write'), wf('work', 'prepare'), wf('work', 'everything')], t0 = HO[0], ap = wf('work', 'approves');
   const gate = [CX, G.cy + G.ry + 70];
   let tok = null;
   for (let i = 0; i < 4; i++) {
-    const q = seg(t, t0 + i * .45, t0 + i * .45 + .4);
-    if (t >= t0 + i * .45 && (t < t0 + (i + 1) * .45 || i === 3)) {
+    const q = seg(t, HO[i], HO[i] + .4);
+    if (t >= HO[i] && (i === 3 || t < HO[i + 1])) {
       const [ax, ay, aa] = at(i), [, , ab] = at(i + 1);
       const ang = lerp(aa, ab, eio(q)); tok = [CX + Math.cos(ang) * G.rx, G.cy + Math.sin(ang) * G.ry];
     }
   }
-  const [lx, ly] = at(4), tg = eio(seg(t, t0 + 4 * .45, t0 + 4 * .45 + .5));
-  if (t >= t0 + 4 * .45) tok = [lerp(lx, gate[0], tg), lerp(ly, gate[1] - 34, tg)];
+  const tgo = wf('work', 'nothing'), [lx, ly] = at(4), tg = eio(seg(t, tgo, tgo + .5));
+  if (t >= tgo) tok = [lerp(lx, gate[0], tg), lerp(ly, gate[1] - 34, tg)];
   if (tok) { glowDot(tok[0], tok[1], 30, HIV, fa); x.fillStyle = FG; x.save(); x.translate(tok[0], tok[1]); x.rotate(Math.PI / 4); x.fillRect(-6, -6, 12, 12); x.restore(); }
   // approval gate
-  const ga = fa * eo(seg(t, t0 + 1.4, t0 + 1.9)); if (ga <= 0) return;
+  const ga = fa * eo(seg(t, wf('work', 'nothing') - .3, wf('work', 'nothing') + .2)); if (ga <= 0) return;
   const ok = seg(t, ap, ap + .25), label = ok > .5 ? 'APPROVED BY A PERSON' : 'WAITING FOR A PERSON';
   x.save(); x.globalAlpha = ga; x.font = font(20, 500, 'IBM Plex Mono'); x.letterSpacing = '2px';
   const w = x.measureText(label).width + 84, s = 1 + .08 * Math.sin(ok * Math.PI);
@@ -345,7 +348,7 @@ function workFlow(t, G, at, a) {
 }
 // TALK: other companies' AI offices and messages travelling between them
 function externals(t) {
-  const G = ringGeom(3, t), ea = eo(seg(t, S('talk') + .6, S('talk') + 1.2)) * (1 - seg(t, S('result') - .5, S('result'))); if (ea <= 0) return;
+  const G = ringGeom(3, t), ea = eo(seg(t, wf('talk', 'people') - .2, wf('talk', 'people') + .4)) * (1 - seg(t, S('result') - .5, S('result'))); if (ea <= 0) return;
   EXT.forEach((a, k) => {
     const ax = Math.cos(a), ay = Math.sin(a), r0 = G.rx, r1 = 470, ex = CX + ax * (r1 + 30), ey = G.cy + ay * (r1 + 30);
     x.strokeStyle = col(HIV, .5 * ea); x.lineWidth = 2; x.setLineDash([5, 8]); x.beginPath(); x.moveTo(CX + ax * r0, G.cy + ay * r0); x.lineTo(CX + ax * r1, G.cy + ay * r1); x.stroke(); x.setLineDash([]);
@@ -354,7 +357,7 @@ function externals(t) {
     x.fillStyle = col(HIV, ea); x.beginPath(); x.arc(ex, ey, 7, 0, Math.PI * 2); x.fill();
   });
   for (let i = 0; i < 5; i++) {               // message bubbles
-    const t0 = S('talk') + 1.0 + i * .5, q = seg(t, t0, t0 + .9); if (q <= 0 || q >= 1) continue;
+    const t0 = wf('talk', 'people') + .3 + i * .55, q = seg(t, t0, t0 + .9); if (q <= 0 || q >= 1) continue;
     const a = EXT[i % 3], dir = i % 2 ? 1 : -1, r = dir > 0 ? lerp(G.rx, 470, eio(q)) : lerp(470, G.rx, eio(q));
     const bx = CX + Math.cos(a) * r, by = G.cy + Math.sin(a) * r, al = ea * Math.sin(q * Math.PI);
     x.save(); x.globalAlpha = al; x.translate(bx, by); rr(-24, -15, 48, 30, 12); x.fillStyle = dir > 0 ? BLUE : PANEL2; x.fill(); x.strokeStyle = BLUEHI; x.lineWidth = 1.5; x.stroke();
@@ -364,7 +367,7 @@ function externals(t) {
 
 // ---------- top card: which product we are talking about ----------
 function topCard(t) {
-  const cards = [{ k: 'idea', img: 'wd', over: 'WISE DATA', name: 'Agentic intelligence', t1: S('run') - .1 }]
+  const cards = [{ k: 'idea', img: 'wd', over: 'WISE DATA', name: 'Built around your company', t1: S('run') - .1 }]
     .concat(LAYERS.map((L, i) => ({ k: L.key, img: L.img, over: `LAYER 0${i + 1} · ${L.tag}`, name: L.name, pill: L.pill, t1: i < 3 ? S(LAYERS[i + 1].key) - .1 : S('result') - .2 })));
   for (const cd of cards) {
     const t0 = S(cd.k) - .15, a = win(t, t0, cd.t1, .45, .3); if (a <= 0) continue;
@@ -383,23 +386,43 @@ function topCard(t) {
 }
 
 // ---------- kinetic captions (synced to the voiceover) ----------
-const KEY = /^(company|Wise|Data|Ghostdrive|Enterprise|Office|OnWise|hardware|person|environment|private|agentic|intelligence|AI)/;
-function captions(t) {
+const KEY = /^(company|Wise|Data|Ghostdrive|Enterprise|Office|OnWise|hardware|memory|person|approves|private|intelligence|AI|own|zero)/;
+let CHUNKS = null;
+function buildChunks() {
+  CHUNKS = [];
   for (const k of ['hook1', 'hook2', 'problem', 'idea', 'run', 'remember', 'work', 'talk', 'result']) {
-    const cu = C[k], nxt = { hook1: 'hook2', hook2: 'problem', problem: 'idea', idea: 'run', run: 'remember', remember: 'work', work: 'talk', talk: 'result', result: 'brand' }[k];
-    const t0 = cu.start - .25, t1 = Math.min(cu.end + .5, S(nxt) - .05), a = win(t, t0, t1, .25, .25); if (a <= 0) continue;
-    const big = k === 'hook1' || k === 'hook2';
-    const size = big ? 76 : 52, lh = size * 1.18, maxW = big ? 900 : 930;
+    const cu = C[k];
+    for (const sg of cu.sentences) {
+      const ws = cu.words.filter(w => w[1] >= sg.start - .001 && w[1] <= sg.end);
+      const split = ws => {                     // whole sentence if short, else split once at the comma/colon nearest the middle
+        if (ws.length <= 13) return [ws];
+        let best = -1, bd = 1e9;
+        ws.forEach((w, i) => { if (/[,:]$/.test(w[0]) && i >= 3 && ws.length - i - 1 >= 3) { const d = Math.abs(i + 1 - ws.length / 2); if (d < bd) { bd = d; best = i; } } });
+        if (best < 0) best = Math.floor(ws.length / 2) - 1;
+        return [...split(ws.slice(0, best + 1)), ...split(ws.slice(best + 1))];
+      };
+      const parts = split(ws);
+      parts.forEach((p, i) => CHUNKS.push({ k, words: p, end: i === parts.length - 1 ? sg.end : null }));
+    }
+  }
+  CHUNKS.forEach((ch, i) => { const nx = CHUNKS[i + 1]; ch.t0 = ch.words[0][1] - .22; ch.t1 = nx ? Math.min(nx.words[0][1] - .22, (ch.end || nx.words[0][1]) + .9) : ch.end + .6; });
+}
+function captions(t) {
+  if (!CHUNKS) buildChunks();
+  for (const ch of CHUNKS) {
+    const a = win(t, ch.t0, ch.t1, .2, .18); if (a <= 0) continue;
+    const big = ch.k === 'hook1' || ch.k === 'hook2';
+    const size = big ? 74 : 54, lh = size * 1.18, maxW = big ? 900 : 920;
     x.save(); x.font = font(size, 600, 'Inter Tight'); x.letterSpacing = '-1px';
     const sp = x.measureText(' ').width, rows = [[]]; let rw = 0;
-    for (const [w, wt] of cu.words) { const ww = x.measureText(w).width; if (rw + ww > maxW && rows[rows.length - 1].length) { rows.push([]); rw = 0; } rows[rows.length - 1].push([w, wt, ww]); rw += ww + sp; }
-    const yBase = big ? (k === 'hook1' ? 860 : 860) : 1560 - (rows.length - 1) * lh;
-    const dy = (1 - eo(seg(t, t0, t0 + .45))) * 22;
+    for (const [w, wt] of ch.words) { const ww = x.measureText(w).width; if (rw + ww > maxW && rows[rows.length - 1].length) { rows.push([]); rw = 0; } rows[rows.length - 1].push([w, wt, ww]); rw += ww + sp; }
+    const yBase = big ? 880 - (rows.length - 1) * lh / 2 : 1540 - (rows.length - 1) * lh;
+    const dy = (1 - eo(seg(t, ch.t0, ch.t0 + .4))) * 18;
     rows.forEach((row, ri) => {
       const tw = row.reduce((s2, w) => s2 + w[2], 0) + sp * (row.length - 1); let X = CX - tw / 2; const Y = yBase + ri * lh + dy;
       for (const [w, wt, ww] of row) {
         const on = seg(t, wt - .05, wt + .12), kw = KEY.test(w.replace(/[^A-Za-z]/g, ''));
-        x.globalAlpha = a * (.28 + .72 * on);
+        x.globalAlpha = a * (.32 + .68 * on);
         x.fillStyle = kw && on > 0 ? `rgba(${lerp(238, 123, on) | 0},${lerp(241, 151, on) | 0},255,1)` : FG;
         x.shadowColor = kw ? col(BLUEV, .8 * on) : 'transparent'; x.shadowBlur = kw ? 26 : 0;
         x.textAlign = 'left'; x.textBaseline = 'middle'; x.fillText(w, X, Y - 6 * (1 - on)); X += ww + sp;
