@@ -38,10 +38,12 @@ import c from '../content/office.json';
           <CurrencyToggle dark />
         </div>
         <p class="mt-6 flex flex-wrap items-baseline gap-x-2">
-          <span class="text-[44px] font-semibold tracking-[-0.03em]" data-price data-sgd={c.price.SGD} data-usd={c.price.USD}>{c.price.SGD}</span>
+          <span class="text-[#C5C9D3]">{c.price.from}</span>
+          <span class="text-[44px] font-semibold tracking-[-0.03em]" data-price data-sgd={c.price.SGD} data-usd={c.price.USD}>{c.price.USD}</span>
           <span class="text-[#C5C9D3]">{c.price.period}</span>
         </p>
         <p class="mt-2 text-[15px] text-[#C5C9D3]">{c.node.note}</p>
+        <a href="/pricing#wise-office" class="link-arrow mt-6 text-white">See all Wise Office plans</a>
       </div>
     </div>
   </section>

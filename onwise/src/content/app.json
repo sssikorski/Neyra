@@ -83,23 +83,47 @@
   },
   "office": {
    "bg": "#ebecf4",
-   "alt": "Your organization, Team set: Finance, Operations, Sales and Marketing switched on."
+   "alt": "Your organization, Team set: Finance, Operations, Sales and Marketing switched on.",
+   "fxKey": "office"
   },
   "org-solo": {
    "bg": "#ebecf4",
-   "alt": "Your organization, Solo set: Finance and Sales on."
+   "alt": "Your organization, Solo set: Finance and Sales on.",
+   "fxKey": "org-solo"
   },
   "org-business": {
    "bg": "#ebecf4",
-   "alt": "Your organization, Business set: six departments."
+   "alt": "Your organization, Business set: six departments.",
+   "fxKey": "org-business"
   },
   "org-enterprise": {
    "bg": "#ebecf4",
-   "alt": "Your organization, Enterprise set: all nine departments."
+   "alt": "Your organization, Enterprise set: all nine departments.",
+   "fxKey": "org-enterprise"
   },
   "gpt": {
    "bg": "#ebecf4",
    "alt": "OnWise answers where things stand with Client X, with sources."
+  },
+  "office-hl": {
+   "bg": "#ebecf4",
+   "alt": "Your organization with CEO highlights open, Team set: Finance, Operations, Sales and Marketing switched on.",
+   "fxKey": "office"
+  },
+  "org-solo-hl": {
+   "bg": "#ebecf4",
+   "alt": "Your organization with CEO highlights open, Solo set: Finance and Sales on.",
+   "fxKey": "org-solo"
+  },
+  "org-business-hl": {
+   "bg": "#ebecf4",
+   "alt": "Your organization with CEO highlights open, Business set: six departments.",
+   "fxKey": "org-business"
+  },
+  "org-enterprise-hl": {
+   "bg": "#ebecf4",
+   "alt": "Your organization with CEO highlights open, Enterprise set: all nine departments.",
+   "fxKey": "org-enterprise"
   }
  },
  "hotspots": {
@@ -2473,15 +2497,19 @@
    },
    {
     "id": "org-highlights",
-    "label": "CEO highlights",
+    "label": "Open CEO highlights",
     "rect": [
      32,
      90,
      326,
      46
     ],
-    "kind": "toast",
-    "toast": "3 new highlights from your CEO agent"
+    "kind": "expand",
+    "go": "office-hl",
+    "split": [
+     140,
+     266
+    ]
    }
   ],
   "org-solo": [
@@ -2546,15 +2574,19 @@
    },
    {
     "id": "org-highlights",
-    "label": "CEO highlights",
+    "label": "Open CEO highlights",
     "rect": [
      32,
      90,
      326,
      46
     ],
-    "kind": "toast",
-    "toast": "3 new highlights from your CEO agent"
+    "kind": "expand",
+    "go": "org-solo-hl",
+    "split": [
+     140,
+     266
+    ]
    }
   ],
   "org-business": [
@@ -2619,15 +2651,19 @@
    },
    {
     "id": "org-highlights",
-    "label": "CEO highlights",
+    "label": "Open CEO highlights",
     "rect": [
      32,
      90,
      326,
      46
     ],
-    "kind": "toast",
-    "toast": "3 new highlights from your CEO agent"
+    "kind": "expand",
+    "go": "org-business-hl",
+    "split": [
+     140,
+     266
+    ]
    }
   ],
   "org-enterprise": [
@@ -2692,15 +2728,19 @@
    },
    {
     "id": "org-highlights",
-    "label": "CEO highlights",
+    "label": "Open CEO highlights",
     "rect": [
      32,
      90,
      326,
      46
     ],
-    "kind": "toast",
-    "toast": "3 new highlights from your CEO agent"
+    "kind": "expand",
+    "go": "org-enterprise-hl",
+    "split": [
+     140,
+     266
+    ]
    }
   ],
   "gpt": [
@@ -2727,6 +2767,458 @@
     ],
     "kind": "toast",
     "toast": "Type or speak. Use / for commands"
+   }
+  ],
+  "office-hl": [
+   {
+    "id": "back",
+    "label": "Back",
+    "rect": [
+     10,
+     10,
+     50,
+     50
+    ],
+    "kind": "back"
+   },
+   {
+    "id": "seg-solo",
+    "label": "Solo set",
+    "rect": [
+     16,
+     474,
+     175,
+     58
+    ],
+    "kind": "seg",
+    "go": "org-solo-hl"
+   },
+   {
+    "id": "seg-teamset",
+    "label": "Team set",
+    "rect": [
+     199,
+     474,
+     175,
+     58
+    ],
+    "kind": "seg",
+    "go": "office-hl"
+   },
+   {
+    "id": "seg-business",
+    "label": "Business set",
+    "rect": [
+     16,
+     540,
+     175,
+     58
+    ],
+    "kind": "seg",
+    "go": "org-business-hl"
+   },
+   {
+    "id": "seg-enterprise",
+    "label": "Enterprise set",
+    "rect": [
+     199,
+     540,
+     175,
+     58
+    ],
+    "kind": "seg",
+    "go": "org-enterprise-hl"
+   },
+   {
+    "id": "org-highlights",
+    "label": "Close CEO highlights",
+    "rect": [
+     32,
+     90,
+     326,
+     46
+    ],
+    "kind": "collapse",
+    "go": "office",
+    "split": [
+     140,
+     266
+    ]
+   },
+   {
+    "id": "hl-decisions",
+    "label": "24 decisions wait for you",
+    "rect": [
+     32,
+     148,
+     326,
+     81
+    ],
+    "kind": "push",
+    "go": "decisions"
+   },
+   {
+    "id": "hl-deals",
+    "label": "Client X asks to change the plan",
+    "rect": [
+     32,
+     235,
+     326,
+     81
+    ],
+    "kind": "push",
+    "go": "clientx"
+   },
+   {
+    "id": "hl-goals",
+    "label": "Revenue goal",
+    "rect": [
+     32,
+     321,
+     326,
+     81
+    ],
+    "kind": "toast",
+    "toast": "Goal: S$250k revenue. Sales agent drafted a plan to catch up"
+   }
+  ],
+  "org-solo-hl": [
+   {
+    "id": "back",
+    "label": "Back",
+    "rect": [
+     10,
+     10,
+     50,
+     50
+    ],
+    "kind": "back"
+   },
+   {
+    "id": "seg-solo",
+    "label": "Solo set",
+    "rect": [
+     16,
+     474,
+     175,
+     58
+    ],
+    "kind": "seg",
+    "go": "org-solo-hl"
+   },
+   {
+    "id": "seg-teamset",
+    "label": "Team set",
+    "rect": [
+     199,
+     474,
+     175,
+     58
+    ],
+    "kind": "seg",
+    "go": "office-hl"
+   },
+   {
+    "id": "seg-business",
+    "label": "Business set",
+    "rect": [
+     16,
+     540,
+     175,
+     58
+    ],
+    "kind": "seg",
+    "go": "org-business-hl"
+   },
+   {
+    "id": "seg-enterprise",
+    "label": "Enterprise set",
+    "rect": [
+     199,
+     540,
+     175,
+     58
+    ],
+    "kind": "seg",
+    "go": "org-enterprise-hl"
+   },
+   {
+    "id": "org-highlights",
+    "label": "Close CEO highlights",
+    "rect": [
+     32,
+     90,
+     326,
+     46
+    ],
+    "kind": "collapse",
+    "go": "org-solo",
+    "split": [
+     140,
+     266
+    ]
+   },
+   {
+    "id": "hl-decisions",
+    "label": "24 decisions wait for you",
+    "rect": [
+     32,
+     148,
+     326,
+     81
+    ],
+    "kind": "push",
+    "go": "decisions"
+   },
+   {
+    "id": "hl-deals",
+    "label": "Client X asks to change the plan",
+    "rect": [
+     32,
+     235,
+     326,
+     81
+    ],
+    "kind": "push",
+    "go": "clientx"
+   },
+   {
+    "id": "hl-goals",
+    "label": "Revenue goal",
+    "rect": [
+     32,
+     321,
+     326,
+     81
+    ],
+    "kind": "toast",
+    "toast": "Goal: S$250k revenue. Sales agent drafted a plan to catch up"
+   }
+  ],
+  "org-business-hl": [
+   {
+    "id": "back",
+    "label": "Back",
+    "rect": [
+     10,
+     10,
+     50,
+     50
+    ],
+    "kind": "back"
+   },
+   {
+    "id": "seg-solo",
+    "label": "Solo set",
+    "rect": [
+     16,
+     474,
+     175,
+     58
+    ],
+    "kind": "seg",
+    "go": "org-solo-hl"
+   },
+   {
+    "id": "seg-teamset",
+    "label": "Team set",
+    "rect": [
+     199,
+     474,
+     175,
+     58
+    ],
+    "kind": "seg",
+    "go": "office-hl"
+   },
+   {
+    "id": "seg-business",
+    "label": "Business set",
+    "rect": [
+     16,
+     540,
+     175,
+     58
+    ],
+    "kind": "seg",
+    "go": "org-business-hl"
+   },
+   {
+    "id": "seg-enterprise",
+    "label": "Enterprise set",
+    "rect": [
+     199,
+     540,
+     175,
+     58
+    ],
+    "kind": "seg",
+    "go": "org-enterprise-hl"
+   },
+   {
+    "id": "org-highlights",
+    "label": "Close CEO highlights",
+    "rect": [
+     32,
+     90,
+     326,
+     46
+    ],
+    "kind": "collapse",
+    "go": "org-business",
+    "split": [
+     140,
+     266
+    ]
+   },
+   {
+    "id": "hl-decisions",
+    "label": "24 decisions wait for you",
+    "rect": [
+     32,
+     148,
+     326,
+     81
+    ],
+    "kind": "push",
+    "go": "decisions"
+   },
+   {
+    "id": "hl-deals",
+    "label": "Client X asks to change the plan",
+    "rect": [
+     32,
+     235,
+     326,
+     81
+    ],
+    "kind": "push",
+    "go": "clientx"
+   },
+   {
+    "id": "hl-goals",
+    "label": "Revenue goal",
+    "rect": [
+     32,
+     321,
+     326,
+     81
+    ],
+    "kind": "toast",
+    "toast": "Goal: S$250k revenue. Sales agent drafted a plan to catch up"
+   }
+  ],
+  "org-enterprise-hl": [
+   {
+    "id": "back",
+    "label": "Back",
+    "rect": [
+     10,
+     10,
+     50,
+     50
+    ],
+    "kind": "back"
+   },
+   {
+    "id": "seg-solo",
+    "label": "Solo set",
+    "rect": [
+     16,
+     474,
+     175,
+     58
+    ],
+    "kind": "seg",
+    "go": "org-solo-hl"
+   },
+   {
+    "id": "seg-teamset",
+    "label": "Team set",
+    "rect": [
+     199,
+     474,
+     175,
+     58
+    ],
+    "kind": "seg",
+    "go": "office-hl"
+   },
+   {
+    "id": "seg-business",
+    "label": "Business set",
+    "rect": [
+     16,
+     540,
+     175,
+     58
+    ],
+    "kind": "seg",
+    "go": "org-business-hl"
+   },
+   {
+    "id": "seg-enterprise",
+    "label": "Enterprise set",
+    "rect": [
+     199,
+     540,
+     175,
+     58
+    ],
+    "kind": "seg",
+    "go": "org-enterprise-hl"
+   },
+   {
+    "id": "org-highlights",
+    "label": "Close CEO highlights",
+    "rect": [
+     32,
+     90,
+     326,
+     46
+    ],
+    "kind": "collapse",
+    "go": "org-enterprise",
+    "split": [
+     140,
+     266
+    ]
+   },
+   {
+    "id": "hl-decisions",
+    "label": "24 decisions wait for you",
+    "rect": [
+     32,
+     148,
+     326,
+     81
+    ],
+    "kind": "push",
+    "go": "decisions"
+   },
+   {
+    "id": "hl-deals",
+    "label": "Client X asks to change the plan",
+    "rect": [
+     32,
+     235,
+     326,
+     81
+    ],
+    "kind": "push",
+    "go": "clientx"
+   },
+   {
+    "id": "hl-goals",
+    "label": "Revenue goal",
+    "rect": [
+     32,
+     321,
+     326,
+     81
+    ],
+    "kind": "toast",
+    "toast": "Goal: S$250k revenue. Sales agent drafted a plan to catch up"
    }
   ]
  },
@@ -3056,6 +3548,126 @@
     "toastOn": "Marketing is on. Its agents start work.",
     "toastOff": "Marketing is off. Its agents pause."
    }
+  ],
+  "office-hl": [
+   {
+    "type": "switch",
+    "id": "sw-finance",
+    "label": "Finance department",
+    "rect": [
+     132,
+     653,
+     44,
+     26
+    ],
+    "on": true,
+    "toastOn": "Finance is on. Its agents start work.",
+    "toastOff": "Finance is off. Its agents pause."
+   },
+   {
+    "type": "switch",
+    "id": "sw-operations",
+    "label": "Operations department",
+    "rect": [
+     316,
+     653,
+     44,
+     26
+    ],
+    "on": true,
+    "toastOn": "Operations is on. Its agents start work.",
+    "toastOff": "Operations is off. Its agents pause."
+   }
+  ],
+  "org-solo-hl": [
+   {
+    "type": "switch",
+    "id": "sw-finance",
+    "label": "Finance department",
+    "rect": [
+     132,
+     653,
+     44,
+     26
+    ],
+    "on": true,
+    "toastOn": "Finance is on. Its agents start work.",
+    "toastOff": "Finance is off. Its agents pause."
+   },
+   {
+    "type": "switch",
+    "id": "sw-operations",
+    "label": "Operations department",
+    "rect": [
+     316,
+     653,
+     44,
+     26
+    ],
+    "on": false,
+    "toastOn": "Operations is on. Its agents start work.",
+    "toastOff": "Operations is off. Its agents pause."
+   }
+  ],
+  "org-business-hl": [
+   {
+    "type": "switch",
+    "id": "sw-finance",
+    "label": "Finance department",
+    "rect": [
+     132,
+     653,
+     44,
+     26
+    ],
+    "on": true,
+    "toastOn": "Finance is on. Its agents start work.",
+    "toastOff": "Finance is off. Its agents pause."
+   },
+   {
+    "type": "switch",
+    "id": "sw-operations",
+    "label": "Operations department",
+    "rect": [
+     316,
+     653,
+     44,
+     26
+    ],
+    "on": true,
+    "toastOn": "Operations is on. Its agents start work.",
+    "toastOff": "Operations is off. Its agents pause."
+   }
+  ],
+  "org-enterprise-hl": [
+   {
+    "type": "switch",
+    "id": "sw-finance",
+    "label": "Finance department",
+    "rect": [
+     132,
+     653,
+     44,
+     26
+    ],
+    "on": true,
+    "toastOn": "Finance is on. Its agents start work.",
+    "toastOff": "Finance is off. Its agents pause."
+   },
+   {
+    "type": "switch",
+    "id": "sw-operations",
+    "label": "Operations department",
+    "rect": [
+     316,
+     653,
+     44,
+     26
+    ],
+    "on": true,
+    "toastOn": "Operations is on. Its agents start work.",
+    "toastOff": "Operations is off. Its agents pause."
+   }
   ]
  },
  "tour": [
@@ -3106,6 +3718,14 @@
   [
    "companies",
    "top-org"
+  ],
+  [
+   "office",
+   "org-highlights"
+  ],
+  [
+   "office-hl",
+   "org-highlights"
   ],
   [
    "office",

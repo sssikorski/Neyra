@@ -1,14 +1,15 @@
 // Interactive phone demo: hotspots over real app screens, iOS-like transitions, a self-running tour.
 
-type Kind = 'tab' | 'push' | 'back' | 'seg' | 'toast';
-interface Hot { id: string; label: string; rect: [number, number, number, number]; go?: string; kind: Kind; toast?: string }
+type Kind = 'tab' | 'push' | 'back' | 'seg' | 'toast' | 'expand' | 'collapse';
+// expand/collapse: the screen opens a block in place. split = [y where it opens, height it adds].
+interface Hot { id: string; label: string; rect: [number, number, number, number]; go?: string; kind: Kind; toast?: string; split?: [number, number] }
 type Rect = [number, number, number, number];
 interface FxSwitch { type: 'switch'; id: string; label: string; rect: Rect; on: boolean; toastOn: string; toastOff: string }
 interface FxStepper { type: 'stepper'; id: string; label: string; value: Rect; minus: Rect; plus: Rect; values: string[]; index: number; bg: string; toast: string }
 interface FxRadar { type: 'radar'; cx: number; cy: number; r: number }
 type Fx = FxSwitch | FxStepper | FxRadar;
 interface Config {
-  screens: Record<string, { bg: string; alt: string }>;
+  screens: Record<string, { bg: string; alt: string; fxKey?: string }>;
   hotspots: Record<string, Hot[]>;
   fx: Record<string, Fx[]>;
   tour: [string, string][];
@@ -38,7 +39,7 @@ function initPhone(root: HTMLElement) {
   let current = cfg.start;
   let stack: string[] = [cfg.start];
   let busy = false;
-  let pending: [string, Kind] | null = null;
+  let pending: [string, Kind, [number, number]?] | null = null;
 
   const pct = (v: number, of: number) => `${(v / of) * 100}%`;
 
@@ -74,7 +75,7 @@ function initPhone(root: HTMLElement) {
         r.innerHTML = '<span class="fx-radar-sweep"></span><span class="fx-radar-ring"></span><span class="fx-radar-ring fx-radar-ring-2"></span>';
         layer.appendChild(r);
       } else if (f.type === 'switch') {
-        const key = `${id}:${f.id}`;
+        const key = `${cfg.screens[id]?.fxKey || id}:${f.id}`;
         const b = document.createElement('button');
         b.type = 'button';
         b.className = 'fx-switch';
@@ -92,7 +93,7 @@ function initPhone(root: HTMLElement) {
         });
         layer.appendChild(b);
       } else if (f.type === 'stepper') {
-        const key = `${id}:${f.id}`;
+        const key = `${cfg.screens[id]?.fxKey || id}:${f.id}`;
         const idx = () => (fxState.has(key) ? (fxState.get(key) as number) : f.index);
         const val = document.createElement('span');
         val.className = 'fx-value';
@@ -143,15 +144,15 @@ function initPhone(root: HTMLElement) {
     toastTimer = window.setTimeout(() => toast.classList.remove('is-on'), 1900);
   }
 
-  async function go(id: string, kind: Kind = 'tab') {
+  async function go(id: string, kind: Kind = 'tab', split?: [number, number]) {
     if (!cfg.screens[id]) return;
-    if (busy) { pending = [id, kind]; return; }
+    if (busy) { pending = [id, kind, split]; return; }
     if (id === current && kind !== 'back') return;
     busy = true;
     const old = stage.querySelector<HTMLElement>('.app-layer.is-current')!;
     const { layer, img } = layerFor(id);
     try { await img.decode(); } catch { /* show anyway */ }
-    if (kind === 'push') old.after(layer); else if (kind === 'back') old.before(layer); else old.after(layer);
+    if (kind === 'back' || kind === 'expand') old.before(layer); else old.after(layer);
     layer.classList.add('is-current');
     old.classList.remove('is-current');
     screenEl.style.setProperty('--screen-bg', cfg.screens[id].bg);
@@ -161,7 +162,18 @@ function initPhone(root: HTMLElement) {
     if (motion) {
       const d = kind === 'seg' ? 260 : kind === 'tab' ? 320 : 480;
       let a: Animation;
-      if (kind === 'push') {
+      if ((kind === 'expand' || kind === 'collapse') && split) {
+        // The lower part of the screen slides down to make room (or back up to close it).
+        const top = pct(split[0], H);
+        const dy = pct(split[1], H);
+        const mover = kind === 'expand' ? old : layer;
+        mover.style.clipPath = `inset(${top} 0 0 0)`;
+        const frames = [{ transform: 'translateY(0)' }, { transform: `translateY(${dy})` }];
+        a = mover.animate(kind === 'expand' ? frames : frames.reverse(), { duration: 440, easing: EASE, fill: kind === 'expand' ? 'forwards' : 'none' });
+        if (kind === 'expand') layer.animate([{ opacity: 0.4 }, { opacity: 1 }], { duration: 300, easing: 'ease-out' });
+        await a.finished.catch(() => undefined);
+        layer.style.clipPath = '';
+      } else if (kind === 'push') {
         layer.style.boxShadow = '-12px 0 32px rgb(10 11 15 / .12)';
         old.animate([{ transform: 'translateX(0)', filter: 'brightness(1)' }, { transform: 'translateX(-28%)', filter: 'brightness(.92)' }], { duration: d, easing: EASE, fill: 'forwards' });
         a = layer.animate([{ transform: 'translateX(100%)' }, { transform: 'translateX(0)' }], { duration: d, easing: EASE });
@@ -177,7 +189,7 @@ function initPhone(root: HTMLElement) {
     }
     old.remove();
     busy = false;
-    if (pending) { const [pid, pk] = pending; pending = null; go(pid, pk); }
+    if (pending) { const [pid, pk, ps] = pending; pending = null; go(pid, pk, ps); }
   }
 
   function act(h: Hot) {
@@ -190,7 +202,8 @@ function initPhone(root: HTMLElement) {
     if (h.kind === 'tab') stack = [h.go!];
     else if (h.kind === 'seg') stack[stack.length - 1] = h.go!;
     else if (h.kind === 'push') stack.push(h.go!);
-    return go(h.go!, h.kind);
+    else stack[stack.length - 1] = h.go!;
+    return go(h.go!, h.kind, h.split);
   }
 
   // --- Tour -------------------------------------------------------------

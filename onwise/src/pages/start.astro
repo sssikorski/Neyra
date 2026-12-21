@@ -5,11 +5,11 @@ import LeadForm from '../components/LeadForm.astro';
 const steps = [
   { t: 'Book a Wise Office demo', d: 'Tell us about your company and team. A person from Wise Data replies to set a time.' },
   { t: 'We set up your office', d: 'Your company, roles and AI departments, set up with you. On our cloud or on a private node.' },
-  { t: 'Your team gets OnWise', d: 'Each person on your team joins with OnWise included, and can upgrade to OnWise Pro in the app.' },
+  { t: 'Your team gets OnWise', d: 'Each person signs in with their work email and picks OnWise Free or OnWise Pro.' },
 ];
 ---
-<Base title="How to get OnWise | OnWise" description="OnWise comes with Wise Office. Book a demo, we set up your office, and your whole team gets OnWise.">
-  <PageHeader eyebrow="Get OnWise" title="OnWise comes with Wise Office." lead="There is no free sign-up. Your company gets Wise Office, and your whole team gets OnWise." />
+<Base title="How to get OnWise | OnWise" description="OnWise is for teams on Wise Office. On Wise Office already? Sign in with your work email. New? Book a demo.">
+  <PageHeader eyebrow="Get OnWise" title="OnWise is for teams on Wise Office." lead="Your company joins Wise Office once. Then each person picks OnWise Free or OnWise Pro." />
 
   <section class="pb-16 md:pb-24" aria-label="Book a demo">
     <div class="container-site grid gap-6 md:grid-cols-[1fr_1.4fr]">
@@ -35,7 +35,8 @@ const steps = [
     <div class="container-site">
       <div class="card p-7 text-center md:p-10">
         <h2 id="signin-h" class="text-[26px]">Sign in</h2>
-        <p class="mx-auto mt-2 max-w-lg text-ink-2">Already on Wise Office? Sign in from the OnWise app on your iPhone with the account your company set up.</p>
+        <p class="mx-auto mt-2 max-w-lg text-ink-2">Already on Wise Office? Sign in with the work email your company set up, then install OnWise on your iPhone.</p>
+        <a href="/start" class="btn btn-primary mt-6" data-get-onwise data-plan="OnWise">Sign in to OnWise</a>
       </div>
     </div>
   </section>

@@ -8,7 +8,7 @@
     "email": "hello@onwise.ai"
   },
   "signup": {
-    "_comment": "OnWise comes only with Wise Office: the 'Get Wise Office' buttons lead to the demo form. Set signInUrl when the app's web sign-in exists.",
+    "_comment": "Get OnWise buttons open a dialog that asks about Wise Office first. Set signInUrl to send the sign-in step to the app's web sign-in; empty means the email goes to /api/lead (kind signin).",
     "mode": "link",
     "url": "/office#demo",
     "signInUrl": ""

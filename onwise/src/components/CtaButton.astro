@@ -1,21 +1,22 @@
 ---
 /**
- * "Get Wise Office" button. OnWise comes only with Wise Office, so it leads
- * to the demo form (site.json signup.url). Waitlist mode is kept for later use.
+ * "Get OnWise" button. OnWise is for teams on Wise Office, so it opens the
+ * Get OnWise dialog (asks about Wise Office first). Without JS it goes to /start.
  */
-import { signupHref, isWaitlist } from '../lib/site';
 interface Props {
   label?: string;
+  plan?: string;
   variant?: 'primary' | 'secondary' | 'accent' | 'light';
   size?: 'md' | 'sm';
   event?: string;
   class?: string;
 }
-const { label = 'Get Wise Office', variant = 'primary', size = 'md', event, class: cls = '' } = Astro.props;
+const { label = 'Get OnWise', plan = 'OnWise', variant = 'primary', size = 'md', event, class: cls = '' } = Astro.props;
 ---
 <a
-  href={signupHref()}
+  href="/start"
   class={`btn btn-${variant} ${size === 'sm' ? 'btn-sm' : ''} ${cls}`}
-  data-waitlist={isWaitlist ? '' : undefined}
+  data-get-onwise
+  data-plan={plan}
   data-event={event}
 >{label}</a>

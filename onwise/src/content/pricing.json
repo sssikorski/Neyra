@@ -1,111 +1,166 @@
 {
-  "_comment": "All prices live here. OnWise comes only with Wise Office. OnWise Pro is billed by Apple in US dollars (App Store shows the local price).",
-  "defaultCurrency": "SGD",
-  "currencies": [
-    "SGD",
-    "USD"
-  ],
+ "_comment": "All prices live here. OnWise Free and Pro are for teams on Wise Office: the Get OnWise dialog asks first. Pro is billed by Apple. Wise Office plans sit in office.plans.",
+ "defaultCurrency": "USD",
+ "currencies": [
+  "USD",
+  "SGD"
+ ],
+ "plans": [
+  {
+   "id": "free",
+   "name": "OnWise Free",
+   "summary": "Your office in one assistant.",
+   "price": {
+    "USD": "US$0",
+    "SGD": "S$0"
+   },
+   "period": "/ month per person",
+   "note": "For teams on Wise Office.",
+   "recommended": false,
+   "cta": {
+    "label": "Get OnWise",
+    "plan": "OnWise Free",
+    "style": "secondary"
+   },
+   "features": [
+    "OnWise: an assistant that answers, drafts and plans",
+    "Company Brain and Storage",
+    "Documents, Calendar, CRM and Meet",
+    "Browse the network",
+    "Runs in the Wise Data cloud, encrypted"
+   ]
+  },
+  {
+   "id": "pro",
+   "name": "OnWise Pro",
+   "badge": "Most teams",
+   "summary": "AI departments, the messenger and the network, in one place.",
+   "price": {
+    "USD": "US$9.99",
+    "SGD": "US$9.99"
+   },
+   "period": "/ month per person",
+   "note": "Billed by Apple in your local currency.",
+   "recommended": true,
+   "cta": {
+    "label": "Get OnWise Pro",
+    "plan": "OnWise Pro",
+    "style": "primary"
+   },
+   "features": [
+    "All of OnWise Free",
+    "AI departments, each with a lead and agents",
+    "Encrypted messenger, deals in chat and calls",
+    "Decisions inbox",
+    "Discover, Radar and a public Company Brain page",
+    "Runs in the Wise Data cloud, encrypted"
+   ]
+  }
+ ],
+ "office": {
+  "eyebrow": "Wise Office",
+  "title": "OnWise runs on Wise Office.",
+  "lead": "Wise Office is the company account behind OnWise: AI agents, encrypted files, signatures and meetings, set up with the Wise Data team. One monthly price per company, not per person. Then each person picks OnWise Free or Pro.",
   "plans": [
-    {
-      "id": "office",
-      "name": "Wise Office",
-      "badge": "Start here",
-      "summary": "Your company on OnWise. The way in for your whole team.",
-      "price": {
-        "SGD": "S$498",
-        "USD": "US$369"
-      },
-      "period": "/ month, unlimited seats",
-      "note": "Node hardware and deployment scoped separately.",
-      "recommended": true,
-      "cta": {
-        "label": "Book a demo",
-        "href": "/office#demo",
-        "style": "primary"
-      },
-      "features": [
-        "OnWise for each person on your team",
-        "Team account with roles: Founder, CEO, C-level, Employee",
-        "Your company joins the OnWise network",
-        "CRM and storage",
-        "Setup with the Wise Data team",
-        "Option: private node in your office"
-      ]
+   {
+    "id": "team",
+    "name": "Team",
+    "summary": "Small firms and family offices. Up to 25 people.",
+    "price": {
+     "USD": "US$990",
+     "SGD": "S$1,337"
     },
-    {
-      "id": "onwise",
-      "name": "OnWise",
-      "badge": "Included",
-      "summary": "Your office in one assistant.",
-      "price": null,
-      "priceLabel": "Included",
-      "period": "with Wise Office",
-      "recommended": false,
-      "cta": {
-        "label": "Get Wise Office",
-        "href": "/office#demo",
-        "style": "secondary"
-      },
-      "features": [
-        "OnWise: an assistant that answers, drafts and plans",
-        "Company Brain and Storage",
-        "Documents, Calendar, CRM and Meet",
-        "One assistant, no departments",
-        "Browse the network",
-        "Runs in the Wise Data cloud, encrypted"
-      ]
+    "period": "/ month",
+    "note": "Billed yearly",
+    "features": [
+     "All Wise Office apps and agents",
+     "AI on hardware your company controls",
+     "Encrypted on each device"
+    ]
+   },
+   {
+    "id": "business",
+    "name": "Business",
+    "summary": "Law firms, clinics, growing companies. Up to 100 people.",
+    "price": {
+     "USD": "US$2,900",
+     "SGD": "S$3,915"
     },
-    {
-      "id": "pro",
-      "name": "OnWise Pro",
-      "summary": "AI departments, the messenger and the network, in one place.",
-      "price": {
-        "SGD": "US$9.99",
-        "USD": "US$9.99"
-      },
-      "period": "/ month per person",
-      "note": "Billed by Apple. Upgrade in the app.",
-      "recommended": false,
-      "cta": {
-        "label": "Get Wise Office",
-        "href": "/office#demo",
-        "style": "secondary"
-      },
-      "features": [
-        "All of OnWise",
-        "AI departments, each with a lead and agents",
-        "Messenger, deals in chat and calls",
-        "Decisions inbox",
-        "Discover and a public Company Brain page",
-        "Radar: your agent finds partners",
-        "Runs in the Wise Data cloud, encrypted"
-      ]
-    }
+    "period": "/ month",
+    "note": "Billed yearly",
+    "features": [
+     "All Wise Office apps and agents",
+     "AI on hardware your company controls",
+     "Encrypted on each device"
+    ]
+   },
+   {
+    "id": "enterprise",
+    "name": "Enterprise",
+    "summary": "Corporates and regulated mid-market. Up to 500 people.",
+    "price": {
+     "USD": "US$9,900",
+     "SGD": "S$13,365"
+    },
+    "period": "/ month",
+    "note": "Billed yearly",
+    "features": [
+     "Your own nodes and models",
+     "A security briefing for your IT",
+     "Encrypted on each device"
+    ]
+   },
+   {
+    "id": "sovereign",
+    "name": "Sovereign",
+    "summary": "Banks, government, large groups.",
+    "price": {
+     "USD": "US$40,000",
+     "SGD": "S$54,000"
+    },
+    "period": "/ month and up",
+    "note": "By order form",
+    "features": [
+     "Isolated deployment",
+     "Own terms and DPA",
+     "All of Enterprise"
+    ]
+   }
   ],
-  "faq": [
-    {
-      "q": "Can I start with OnWise on its own?",
-      "a": "No. OnWise comes with Wise Office. Your company gets Wise Office, and each person on your team gets OnWise. There is no free sign-up."
-    },
-    {
-      "q": "How do I get OnWise?",
-      "a": "Book a Wise Office demo. The Wise Data team sets up your office with you, then invites your team into OnWise."
-    },
-    {
-      "q": "What does OnWise Pro add?",
-      "a": "AI departments with a lead and agents, the full messenger with deals in chat and calls, the Decisions inbox, Discover and Radar. US$9.99 a month per person."
-    },
-    {
-      "q": "Why is Pro priced in US dollars?",
-      "a": "Pro is billed by Apple in the App Store. Apple shows the price in your local currency when you upgrade."
-    },
-    {
-      "q": "Where does my data live?",
-      "a": "OnWise and Pro run in the Wise Data cloud, encrypted. Wise Office on a private node keeps your data inside your company. See Security for details."
-    },
-    {
-      "q": "Is the node hardware included in the Wise Office price?",
-      "a": "No. Node hardware and deployment are scoped separately, based on your team and setup. Book a demo to talk it through."
-    }
-  ]
+  "cta": {
+   "label": "Book a Wise Office demo",
+   "href": "/office#demo"
+  },
+  "footnote": "Prices from wisedata.sg, billed yearly in Singapore dollars; US dollar prices at US$1 = S$1.35. Hardware, deployment work and outside AI providers you connect are costed separately and stated before you commit."
+ },
+ "faq": [
+  {
+   "q": "Who can use OnWise?",
+   "a": "Teams on Wise Office. Your company joins Wise Office once, then each person signs in to OnWise with their work email and picks Free or Pro."
+  },
+  {
+   "q": "We are on Wise Office. How do we start?",
+   "a": "Tap Get OnWise, choose that you are on Wise Office and sign in with your work email. Then install OnWise on your iPhone."
+  },
+  {
+   "q": "We are not on Wise Office yet.",
+   "a": "Book a Wise Office demo. The Wise Data team sets up your office with you and invites your team into OnWise."
+  },
+  {
+   "q": "What does OnWise Pro add?",
+   "a": "AI departments with a lead and agents, the encrypted messenger with deals in chat and calls, the Decisions inbox, Discover and Radar."
+  },
+  {
+   "q": "Why is Pro priced in US dollars?",
+   "a": "Pro is billed by Apple in the App Store. Apple shows the price in your local currency when you upgrade."
+  },
+  {
+   "q": "How is Wise Office priced?",
+   "a": "One monthly price per company, not per person, billed yearly. Team covers up to 25 people, Business up to 100, Enterprise up to 500. Hardware and deployment work are stated before you commit."
+  },
+  {
+   "q": "Where does my data live?",
+   "a": "OnWise runs in the Wise Data cloud, encrypted. With Wise Office on your own hardware, your data stays inside your company. See Security for details."
+  }
+ ]
 }

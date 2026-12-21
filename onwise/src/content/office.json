@@ -1,20 +1,54 @@
 {
-  "seo": { "title": "Wise Office: your company's AI office | OnWise", "description": "Wise Office gives your team OnWise with roles, CRM, storage and setup by Wise Data. S$498 a month, unlimited seats. Book a demo." },
-  "hero": { "eyebrow": "Wise Office", "title": "Your company's AI office.", "lead": "Bring your whole team into OnWise. Agents for each department, roles for each person, set up with you by Wise Data." },
-  "features": [
-    { "t": "Team account", "d": "One account for your company, with unlimited seats." },
-    { "t": "Roles", "d": "Founder, CEO, C-level and Employee. Each person sees what fits their role." },
-    { "t": "Your departments, as agents", "d": "A CEO agent and C-level agents for finance, operations, sales and more." },
-    { "t": "CRM and storage", "d": "Contacts, deals and files in the same place as your chats." },
-    { "t": "Setup by Wise Data", "d": "We set up Company Brain and your office with you." },
-    { "t": "Your place in the network", "d": "Registering through Wise Office puts your company in the OnWise network." }
-  ],
-  "node": {
-    "eyebrow": "Private node",
-    "title": "Keep your data inside your company.",
-    "text": "With a private node, the hardware sits in your office and your data stays there. Without one, Wise Office runs in the Wise Data cloud.",
-    "note": "Node hardware and deployment scoped separately."
+ "seo": {
+  "title": "Wise Office: your company's AI office | OnWise",
+  "description": "Wise Office is the company account behind OnWise: AI agents, encrypted files and setup by Wise Data. One price per company, from US$990 a month. Book a demo."
+ },
+ "hero": {
+  "eyebrow": "Wise Office",
+  "title": "Your company's AI office.",
+  "lead": "Bring your whole team into OnWise. Agents for each department, roles for each person, set up with you by Wise Data."
+ },
+ "features": [
+  {
+   "t": "Team account",
+   "d": "One account for your company, priced per company, not per person."
   },
-  "price": { "title": "One price for the whole team.", "SGD": "S$498", "USD": "US$369", "period": "/ month, unlimited seats" },
-  "demo": { "title": "Book a demo", "lead": "Tell us about your team. A person from Wise Data will reply to set a time. No credit card." }
+  {
+   "t": "Roles",
+   "d": "Founder, CEO, C-level and Employee. Each person sees what fits their role."
+  },
+  {
+   "t": "Your departments, as agents",
+   "d": "A CEO agent and C-level agents for finance, operations, sales and more."
+  },
+  {
+   "t": "CRM and storage",
+   "d": "Contacts, deals and files in the same place as your chats."
+  },
+  {
+   "t": "Setup by Wise Data",
+   "d": "We set up Company Brain and your office with you."
+  },
+  {
+   "t": "Your place in the network",
+   "d": "Registering through Wise Office puts your company in the OnWise network."
+  }
+ ],
+ "node": {
+  "eyebrow": "Private node",
+  "title": "Keep your data inside your company.",
+  "text": "With a private node, the hardware sits in your office and your data stays there. Without one, Wise Office runs in the Wise Data cloud.",
+  "note": "Node hardware and deployment scoped separately."
+ },
+ "price": {
+  "title": "One price per company, not per person.",
+  "SGD": "S$1,337",
+  "USD": "US$990",
+  "period": "/ month, Team plan, up to 25 people",
+  "from": "From"
+ },
+ "demo": {
+  "title": "Book a demo",
+  "lead": "Tell us about your team. A person from Wise Data will reply to set a time. No credit card."
+ }
 }

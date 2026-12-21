@@ -30,34 +30,72 @@ export function initStatement() {
 export function initStory() {
   const story = document.querySelector<HTMLElement>('[data-story]');
   if (!story) return;
+  const STEP_MS = 3000;
+  story.style.setProperty('--story-ms', `${STEP_MS}ms`);
   const steps = Array.from(story.querySelectorAll<HTMLElement>('[data-step]'));
+  const bars = Array.from(story.querySelectorAll<HTMLElement>('.story-bars span'));
   const phone = story.querySelector<HTMLElement & { __app?: PhoneApi }>('[data-app-phone]');
-  const dots = Array.from(story.querySelectorAll<HTMLElement>('.story-dots li'));
-  let active = -1;
+  const pauseBtn = story.querySelector<HTMLButtonElement>('[data-story-pause]');
+  let active = 0;
+  let timer = 0;
+  let visible = false;
+  let paused = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  let holdUntil = 0;
+
+  const restart = (el: Element | undefined) => {
+    if (!el) return;
+    el.classList.remove('is-on');
+    void (el as HTMLElement).offsetWidth;
+    el.classList.add('is-on');
+  };
   const setActive = (i: number) => {
-    if (i === active) return;
-    active = i;
-    steps.forEach((s, j) => s.classList.toggle('is-on', j === i));
-    dots.forEach((d, j) => d.classList.toggle('is-on', j === i));
-    phone?.__app?.go(steps[i].dataset.step!, 'seg');
+    active = (i + steps.length) % steps.length;
+    steps.forEach((s, j) => {
+      s.classList.toggle('is-on', j === active);
+      s.querySelector('.story-head')?.setAttribute('aria-expanded', String(j === active));
+    });
+    bars.forEach((b, j) => { b.classList.remove('is-on'); b.classList.toggle('is-done', j < active); });
+    restart(steps[active]);
+    restart(bars[active]);
+    phone?.__app?.go(steps[active].dataset.step!, 'seg');
   };
-  // Desktop: steps scroll past a sticky phone. Phones: steps are a swipe
-  // carousel under one phone, so there is a single phone on the page.
-  const list = story.querySelector<HTMLElement>('.story-steps');
-  const mobile = window.matchMedia('(max-width: 767px)');
-  let io: IntersectionObserver | null = null;
-  const observe = () => {
-    io?.disconnect();
-    io = new IntersectionObserver((entries) => {
-      for (const e of entries) if (e.isIntersecting) setActive(Number((e.target as HTMLElement).dataset.i));
-    }, mobile.matches ? { root: list, threshold: 0.6 } : { rootMargin: '-45% 0px -45% 0px' });
-    steps.forEach((s) => io!.observe(s));
+  const running = () => visible && !paused && !document.hidden && Date.now() >= holdUntil;
+  const syncPaused = () => story.classList.toggle('is-paused', !running());
+  const schedule = (ms = STEP_MS) => {
+    clearTimeout(timer);
+    syncPaused();
+    if (!visible || paused || document.hidden) return;
+    timer = window.setTimeout(() => {
+      if (running()) setActive(active + 1);
+      schedule(running() ? STEP_MS : 500);
+    }, ms);
   };
-  observe();
-  mobile.addEventListener('change', observe);
-  steps.forEach((s) => s.addEventListener('click', () => {
-    if (mobile.matches && list) list.scrollTo({ left: s.offsetLeft - (list.clientWidth - s.clientWidth) / 2, behavior: 'smooth' });
+
+  steps.forEach((s, i) => s.querySelector('.story-head')?.addEventListener('click', () => {
+    setActive(i);
+    schedule();
   }));
-  steps[0]?.classList.add('is-on');
+  bars.forEach((b, j) => b.addEventListener('click', () => { setActive(j); schedule(); }));
+  // Swipe the step card on phones.
+  const list = story.querySelector<HTMLElement>('.story-steps');
+  let x0 = 0;
+  list?.addEventListener('pointerdown', (e) => { x0 = e.clientX; });
+  list?.addEventListener('pointerup', (e) => {
+    const dx = e.clientX - x0;
+    if (Math.abs(dx) > 40) { setActive(active + (dx < 0 ? 1 : -1)); schedule(); }
+  });
+  // Tapping the phone holds the story so the visitor can look around.
+  phone?.addEventListener('pointerdown', () => { holdUntil = Date.now() + 10000; syncPaused(); schedule(10000); });
+  pauseBtn?.addEventListener('click', () => {
+    paused = !paused;
+    pauseBtn.setAttribute('aria-pressed', String(paused));
+    pauseBtn.querySelector('.sr-only')!.textContent = paused ? 'Play' : 'Pause';
+    schedule();
+  });
+  if (paused) pauseBtn?.setAttribute('aria-pressed', 'true');
+  new IntersectionObserver((entries) => {
+    for (const e of entries) { visible = e.isIntersecting; schedule(); }
+  }, { threshold: 0.4 }).observe(story);
+  document.addEventListener('visibilitychange', () => schedule());
 }
 

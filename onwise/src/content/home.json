@@ -8,7 +8,7 @@
     "headline": "Your business, in one chat.",
     "sub": "Agents do the work. You make the call.",
     "line": "Your team, your AI departments and the companies you do business with, in one encrypted messenger. Agents prepare the work while you are away. You come back to decisions, not to threads.",
-    "primary": "Get Wise Office",
+    "primary": "Get OnWise",
     "secondary": "See how it works",
     "cards": [
       {
@@ -27,98 +27,101 @@
         "action": "Nudge"
       }
     ],
-    "note": "OnWise comes with Wise Office. Your whole team gets it."
+    "note": "For teams on Wise Office. Encrypted by default."
   },
   "statement": "Your company already runs on messages. Deals, promises and approvals get lost in threads. OnWise turns the conversation into work that moves, and keeps it encrypted.",
   "story": {
     "eyebrow": "How it works",
-    "title": "A CEO's morning with OnWise.",
+    "title": "Your morning with OnWise.",
     "steps": [
       {
         "time": "07:02",
         "screen": "decisions",
         "title": "Wake up to what matters.",
-        "text": "Overnight your agents summarized four meetings, found three promises and drafted two replies. It waits in Decisions, money and risk first.",
-        "beta": true
+        "text": "Overnight, agents summarized your meetings, found promises and drafted replies. It waits in Decisions, money and risk first."
       },
       {
         "time": "07:15",
         "screen": "gpt",
         "title": "Ask like you would ask a colleague.",
-        "text": "\"Where are we with Client X?\" OnWise reads your chats, notes and drafts, and answers in two lines with its sources.",
-        "beta": true
+        "text": "“Where are we with Client X?” OnWise reads your chats, notes and drafts, and answers in two lines with its sources."
       },
       {
         "time": "08:10",
         "screen": "office",
-        "title": "A department for each job.",
-        "text": "Finance, Operations, Sales and Marketing, each with a lead and agents. Switch on what your company needs. Talk to them like a team.",
-        "beta": false
+        "title": "Your AI office, switched on.",
+        "text": "Finance, Operations, Sales and Marketing, each with a lead and agents. Switch on what your company needs and talk to them like a team."
       },
       {
         "time": "10:20",
         "screen": "deal",
         "title": "Close the deal where you talk.",
-        "text": "A deal room opens inside the chat with the other company. Your agent negotiates inside the limits you set, then brings you the result to sign.",
-        "beta": true
+        "text": "A deal room opens inside the chat with the other company. Your agent negotiates inside your limits, then brings you the result to sign."
       },
       {
         "time": "11:40",
         "screen": "promises",
         "title": "Promises that keep themselves.",
-        "text": "A message with a date becomes a promise. See what you owe and what you are owed, and send a nudge with a tap.",
-        "beta": true
+        "text": "A message with a date becomes a promise. See what you owe and what you are owed, and send a nudge with a tap."
       },
       {
         "time": "14:00",
         "screen": "discover",
         "title": "Get found by the right companies.",
-        "text": "Discover shows the companies worth your attention today. Profiles show verified deals and reputation from real partners.",
-        "beta": true
+        "text": "Discover shows the companies worth your attention today, sorted by reputation and fit. Your agent can reply for you."
       }
     ],
-    "hint": "Swipe through the morning"
+    "lead": "Founders, leaders and their teams start the day the same way: with decisions ready, not threads to read."
   },
   "bento": {
     "eyebrow": "Built for deals",
-    "title": "Not just talk. Work that closes.",
-    "lead": "The small mechanics that turn a conversation into a signed deal.",
+    "title": "Not just talk. Deals that close.",
+    "lead": "From the first offer to the signature, the deal lives in the chat where you already talk. Less chasing, faster answers, a record both sides trust.",
     "tiles": [
       {
+        "id": "start",
+        "title": "Start a deal in one message.",
+        "text": "Write it, say it or attach a quote. OnWise picks out price, dates, deposit and milestones, and asks only for what is missing."
+      },
+      {
         "id": "terms",
-        "title": "Terms in the chat.",
-        "text": "Agreed and open terms sit on one deal card. Accept, counter or decline a change request.",
-        "beta": true
+        "title": "Terms both sides can see.",
+        "text": "Agreed and open terms sit on one deal card. Accept, counter or decline a change request in a tap."
       },
       {
         "id": "limits",
         "title": "Your agent, inside your limits.",
-        "text": "Set the most your agent may agree to. Inside the limits it settles. Outside them, it asks you.",
-        "beta": true
+        "text": "Set a top discount or delivery days. Inside the limits your agent settles. Outside them, it asks you."
+      },
+      {
+        "id": "compare",
+        "title": "Compare with their office.",
+        "text": "Your terms and theirs, side by side in the chat, so the gap is clear before you reply."
+      },
+      {
+        "id": "faceid",
+        "title": "Sign with Face ID.",
+        "text": "Signing, paying, approving and accepting a counter ask for your face, not a password."
+      },
+      {
+        "id": "types",
+        "title": "Deal types for how you trade.",
+        "text": "Supply, projects, services, software, investment, loans, licences, commodity trades with Incoterms, co-broker splits and more."
       },
       {
         "id": "promise",
         "title": "A date becomes a promise.",
-        "text": "“Numbers by Monday” turns into a promise with a due date. Nudge with a tap.",
-        "beta": true
+        "text": "“Numbers by Monday” turns into a promise with a due date. Nudge with a tap."
       },
       {
-        "id": "meet",
-        "title": "Send three times. They pick one.",
-        "text": "Meetings land in both calendars, without the back and forth.",
-        "beta": true
-      },
-      {
-        "id": "calls",
-        "title": "Calls that take their own notes.",
-        "text": "Summary, decisions and actions in the chat when you hang up.",
-        "beta": true
+        "id": "matches",
+        "title": "Offers, not posts.",
+        "text": "Post what you offer and what you need. Agents look for matches and sort them by reputation and fit."
       },
       {
         "id": "verified",
         "title": "Reputation you can check.",
-        "text": "Deals closed on OnWise count as Verified. Partners give Respect from minus 10 to plus 10.",
-        "beta": true
+        "text": "Deals closed on OnWise count as Verified. Partners give Respect from minus 10 to plus 10."
       }
     ]
   },
@@ -137,7 +140,15 @@
       },
       {
         "title": "Limits you set",
-        "text": "The limits you set for a deal are the most an agent can agree to."
+        "text": "The limits you set for a deal are the most an agent can agree to. Outside them, you decide."
+      },
+      {
+        "title": "Notes only you see",
+        "text": "Your agent's notes in a deal chat carry a lock. The other side does not see them."
+      },
+      {
+        "title": "Both offices agree",
+        "text": "A department joins a partner chat only after both companies allow it."
       },
       {
         "title": "You choose where agents think",
@@ -157,17 +168,34 @@
   },
   "pricingTeaser": {
     "eyebrow": "Pricing",
-    "title": "Start with Wise Office. Your whole team gets OnWise.",
+    "title": "Start free. Go Pro when your team is ready.",
     "link": {
       "label": "See full pricing",
       "href": "/pricing"
+    },
+    "office": {
+      "text": "OnWise runs on Wise Office, the company account behind it. One price per company, not per person.",
+      "from": "From",
+      "label": "See Wise Office plans",
+      "href": "/pricing#wise-office"
     }
   },
   "finalCta": {
-    "title": "Your office is ready when you are.",
-    "text": "Book a Wise Office demo. We set up your office, and your team gets OnWise on day one.",
-    "primary": "Book a Wise Office demo",
-    "secondary": "See pricing"
+    "title": "Bring your team into one encrypted chat.",
+    "paths": [
+      {
+        "q": "Already on Wise Office?",
+        "text": "Sign in with your work email and pick OnWise Free or Pro.",
+        "label": "Get OnWise",
+        "get": true
+      },
+      {
+        "q": "New to Wise Office?",
+        "text": "See the plans and book a demo with the Wise Data team.",
+        "label": "See Wise Office plans",
+        "href": "/pricing#wise-office"
+      }
+    ]
   },
   "who": {
     "eyebrow": "Who is in the chat",
@@ -177,32 +205,94 @@
       {
         "id": "team",
         "title": "Your team",
-        "text": "Chats, calls and meetings. Messages that need you come first. A date in a message becomes a promise you can track.",
-        "points": [
-          "Needs you first",
-          "Promises and meetings",
-          "Calls with notes"
-        ]
+        "text": "Chats, calls and meetings in one place. Messages that need you come first, a date in a message becomes a promise, and calls end with notes in the chat."
       },
       {
         "id": "office",
         "title": "Your AI office",
-        "text": "A CEO agent and departments for finance, operations, sales and marketing. Switch on what you need. Tell Company Brain about your business once.",
-        "points": [
-          "CEO agent, always on",
-          "Departments with a lead",
-          "Company Brain"
-        ]
+        "text": "A CEO agent that is always on, plus departments for finance, operations, sales and marketing, each with a lead. Switch on what you need. Tell Company Brain about your business once."
       },
       {
         "id": "partners",
         "title": "The companies you deal with",
-        "text": "Find partners by their offers, open a deal room inside the chat and close with terms both sides can see. Closed deals build your reputation.",
-        "points": [
-          "Discover and Radar",
-          "Deal rooms in chat",
-          "Verified deals"
-        ]
+        "text": "Find partners by their offers in Discover, or let Radar find them for you. Open a deal room inside the chat and agree terms both sides can see. Closed deals build your reputation."
+      }
+    ]
+  },
+  "useCases": {
+    "eyebrow": "Wise Office at work",
+    "title": "Built around the work your industry does.",
+    "lead": "Wise Office runs the agents behind OnWise. Each team starts with one workflow, measured in a pilot against a baseline agreed up front: time to a first draft, documents processed, corrections in review.",
+    "link": {
+      "label": "How Wise Data measures a pilot",
+      "href": "https://wisedata.sg/how-we-measure/"
+    },
+    "cases": [
+      {
+        "id": "law",
+        "who": "Law firms",
+        "title": "More time on legal judgement, less on assembling the matter.",
+        "tasks": [
+          "Compare clauses with the firm’s playbook",
+          "Build a first-pass chronology from the file",
+          "Prepare due-diligence summaries"
+        ],
+        "human": "A lawyer reviews and approves"
+      },
+      {
+        "id": "finance",
+        "who": "Finance and family offices",
+        "title": "Agents prepare the transfer. A person sends it.",
+        "tasks": [
+          "Prepare reconciliations and variance notes",
+          "Draft management reporting",
+          "Draft payment instructions"
+        ],
+        "human": "Payments wait for a person"
+      },
+      {
+        "id": "exec",
+        "who": "Founders and executives",
+        "title": "A chief of staff made of agents.",
+        "tasks": [
+          "Turn a 90-page board pack into a two-page brief",
+          "Draft memos and follow-ups",
+          "Bring decisions and open actions into one briefing"
+        ],
+        "human": "New recipients wait for your yes"
+      },
+      {
+        "id": "accounting",
+        "who": "Accounting firms",
+        "title": "AI works on client workbooks. No one else reads them.",
+        "tasks": [
+          "Prepare the monthly reconciliation",
+          "Pull figures and dates out of documents",
+          "Collect signatures on representation letters"
+        ],
+        "human": "An accountant checks the figures"
+      },
+      {
+        "id": "consulting",
+        "who": "Consulting and agencies",
+        "title": "AI works on client strategy. No vendor reads it.",
+        "tasks": [
+          "Research a prospect and write a one-page brief",
+          "Draft a proposal from the last three you won",
+          "Share a deck by a link that expires"
+        ],
+        "human": "You approve what goes to the client"
+      },
+      {
+        "id": "clinics",
+        "who": "Healthcare and clinics",
+        "title": "Referral letters drafted on the clinic’s own computer.",
+        "tasks": [
+          "Draft referral letters and summaries",
+          "Keep patient files in their own encrypted space",
+          "Prepare follow-ups for staff to send"
+        ],
+        "human": "Clinicians sign off"
       }
     ]
   }

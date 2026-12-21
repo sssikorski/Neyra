@@ -10,27 +10,77 @@ export function track(event: string, props?: Record<string, string>) {
   if (typeof p === 'function') p(event, props ? { props } : undefined);
 }
 
-function initWaitlist() {
-  const dialog = document.getElementById('waitlist-dialog') as HTMLDialogElement | null;
+// "Get OnWise" dialog: asks whether the company is on Wise Office first.
+function initGetDialog() {
+  const dialog = document.getElementById('get-dialog') as HTMLDialogElement | null;
   if (!dialog || typeof dialog.showModal !== 'function') return; // fallback: links go to /start
   let opener: HTMLElement | null = null;
+  const back = dialog.querySelector<HTMLButtonElement>('[data-get-back]')!;
+  const planChip = dialog.querySelector<HTMLElement>('[data-get-plan]')!;
+  const planInput = dialog.querySelector<HTMLInputElement>('[data-get-plan-input]')!;
+  const show = (view: string) => {
+    dialog.querySelectorAll<HTMLElement>('.get-view').forEach((v) => (v.hidden = v.dataset.view !== view));
+    back.hidden = view === 'ask';
+    const focus = dialog.querySelector<HTMLElement>(`[data-view="${view}"] input:not([type=hidden]):not([tabindex="-1"]), [data-view="${view}"] .get-choice`);
+    focus?.focus();
+    track('Get OnWise', { step: view });
+  };
 
   document.addEventListener('click', (e) => {
-    const trigger = (e.target as HTMLElement).closest<HTMLElement>('[data-waitlist]');
+    const trigger = (e.target as HTMLElement).closest<HTMLElement>('[data-get-onwise]');
     if (!trigger) return;
     e.preventDefault();
     opener = trigger;
-    // close any other open dialog (e.g. the network "join" sheet)
+    const plan = trigger.dataset.plan || 'OnWise';
+    planChip.textContent = plan;
+    planInput.value = plan;
     document.querySelectorAll<HTMLDialogElement>('dialog[open]').forEach((d) => d !== dialog && d.close());
+    const form = dialog.querySelector<HTMLFormElement>('[data-get-signin]')!;
+    form.classList.remove('hidden');
+    dialog.querySelector('.get-done')!.classList.add('hidden');
     dialog.showModal();
-    dialog.querySelector<HTMLInputElement>('input[name="name"]')?.focus();
+    show('ask');
   });
 
   dialog.addEventListener('click', (e) => {
     const t = e.target as HTMLElement;
-    if (t === dialog || t.closest('[data-close]')) dialog.close();
+    if (t === dialog || t.closest('[data-close]')) return dialog.close();
+    if (t.closest('[data-close-nav]')) return dialog.close();
+    if (t.closest('[data-get-back]')) return show('ask');
+    const go = t.closest<HTMLElement>('[data-go]');
+    if (go) show(go.dataset.go!);
   });
   dialog.addEventListener('close', () => opener?.focus());
+
+  const form = dialog.querySelector<HTMLFormElement>('[data-get-signin]')!;
+  const err = form.querySelector<HTMLElement>('.form-error')!;
+  form.addEventListener('submit', async (e) => {
+    e.preventDefault();
+    err.classList.add('hidden');
+    const problem = validate(form);
+    if (problem) { err.textContent = 'Please enter your work email.'; err.classList.remove('hidden'); return; }
+    const data = Object.fromEntries(new FormData(form).entries()) as Record<string, string>;
+    const signInUrl = dialog.dataset.signinUrl;
+    if (signInUrl) {
+      location.href = `${signInUrl}${signInUrl.includes('?') ? '&' : '?'}email=${encodeURIComponent(data.email)}`;
+      return;
+    }
+    const btn = form.querySelector<HTMLButtonElement>('button[type="submit"]')!;
+    btn.disabled = true;
+    try {
+      const res = await fetch(form.action, { method: 'POST', headers: { 'content-type': 'application/json', accept: 'application/json' }, body: JSON.stringify(data) });
+      const json = await res.json().catch(() => ({}));
+      if (!res.ok || !json.ok) throw new Error(json.error || 'Could not send. Please try again.');
+      track('Sign In Sent', { plan: data.plan });
+      form.classList.add('hidden');
+      dialog.querySelector('.get-done')!.classList.remove('hidden');
+    } catch (ex) {
+      err.textContent = ex instanceof Error ? ex.message : 'Could not send. Please try again.';
+      err.classList.remove('hidden');
+    } finally {
+      btn.disabled = false;
+    }
+  });
 }
 
 function initDialogs() {
@@ -44,7 +94,7 @@ function initDialogs() {
       d.showModal();
     }
   });
-  document.querySelectorAll<HTMLDialogElement>('dialog:not(#waitlist-dialog)').forEach((d) => {
+  document.querySelectorAll<HTMLDialogElement>('dialog:not(#get-dialog)').forEach((d) => {
     d.addEventListener('click', (e) => {
       const t = e.target as HTMLElement;
       if (t === d || t.closest('[data-close]')) d.close();
@@ -154,7 +204,7 @@ export function initSite() {
   initAppPhones();
   initStatement();
   initStory();
-  initWaitlist();
+  initGetDialog();
   initDialogs();
   initEvents();
   initForms();

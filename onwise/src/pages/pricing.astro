@@ -2,16 +2,32 @@
 import Base from '../layouts/Base.astro';
 import PageHeader from '../components/PageHeader.astro';
 import PricingCards from '../components/PricingCards.astro';
+import OfficePlans from '../components/OfficePlans.astro';
 import CurrencyToggle from '../components/CurrencyToggle.astro';
 import pricing from '../content/pricing.json';
 ---
-<Base title="Pricing: Wise Office, OnWise and OnWise Pro | OnWise" description="OnWise comes with Wise Office: S$498 a month for the whole team, unlimited seats. OnWise Pro is US$9.99 a month per person.">
-  <PageHeader eyebrow="Pricing" title="One office. Your whole team on OnWise." lead="OnWise comes with Wise Office. Your company pays one price, with unlimited seats. Each person can go Pro in the app.">
+<Base title="Pricing: OnWise Free and OnWise Pro | OnWise" description="OnWise Free and OnWise Pro (US$9.99 a month per person) for teams on Wise Office, the company account behind OnWise.">
+  <PageHeader eyebrow="Pricing" title="Simple plans for each person." lead="OnWise Free or OnWise Pro, for teams on Wise Office. Start free and go Pro in the app when you want AI departments and deals in chat.">
     <div class="mt-8 flex justify-center"><CurrencyToggle /></div>
   </PageHeader>
 
   <section class="pb-16 md:pb-24" aria-label="Plans">
     <div class="container-site"><PricingCards level={2} /></div>
+  </section>
+
+  <section id="wise-office" class="section scroll-mt-16 pt-0 md:pt-0" aria-labelledby="wo-h">
+    <div class="container-site">
+      <div class="reveal">
+        <p class="eyebrow">{pricing.office.eyebrow}</p>
+        <h2 id="wo-h" class="h-section mt-3">{pricing.office.title}</h2>
+        <p class="lead mt-4 max-w-2xl">{pricing.office.lead}</p>
+      </div>
+      <div class="reveal mt-8"><OfficePlans /></div>
+      <div class="reveal mt-6 flex flex-col gap-3 sm:flex-row">
+        <a href={pricing.office.cta.href} class="btn btn-primary">{pricing.office.cta.label}</a>
+        <a href="/office" class="btn btn-secondary">About Wise Office</a>
+      </div>
+    </div>
   </section>
 
   <section class="section pt-4 md:pt-8" aria-labelledby="faq-h">

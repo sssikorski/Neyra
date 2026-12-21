@@ -3,10 +3,12 @@ import Base from '../layouts/Base.astro';
 import AppPhone from '../components/AppPhone.astro';
 import CtaButton from '../components/CtaButton.astro';
 import PricingCards from '../components/PricingCards.astro';
+import CurrencyToggle from '../components/CurrencyToggle.astro';
+import pricing from '../content/pricing.json';
 import home from '../content/home.json';
 import { EVENTS } from '../lib/site';
 
-const { hero, statement, who, story, bento, control, pricingTeaser, finalCta } = home;
+const { hero, statement, who, story, bento, control, pricingTeaser, useCases, finalCta } = home;
 const words = statement.split(' ');
 ---
 <Base title={home.seo.title} description={home.seo.description}>
@@ -69,7 +71,7 @@ const words = statement.split(' ');
       </div>
       <ul class="mt-12 grid gap-4 md:grid-cols-3">
         {who.cols.map((c, i) => (
-          <li class={`who-card reveal ${c.id === 'partners' ? 'is-new' : ''}`} style={`--d:${i * 80}ms`}>
+          <li class="who-card reveal" style={`--d:${i * 80}ms`}>
             <div class="who-visual" aria-hidden="true">
               {c.id === 'team' && (
                 <div class="who-bubbles">
@@ -94,43 +96,42 @@ const words = statement.split(' ');
               <h3 class="text-[22px] leading-[1.15] tracking-[-0.03em]">{c.title}</h3>
               <p class="mt-2 text-[15px] text-ink-2">{c.text}</p>
             </div>
-            <ul class="mt-5 flex flex-wrap gap-2">
-              {c.points.map((pt) => <li class="chip chip-neutral">{pt}</li>)}
-            </ul>
           </li>
         ))}
       </ul>
     </div>
   </section>
 
-  <!-- Story: a CEO's morning -->
+  <!-- Story: your morning. Steps switch on their own; tap one to jump to it. -->
   <section id="how" class="section scroll-mt-12" aria-labelledby="how-h">
     <div class="container-site">
       <div class="mx-auto max-w-2xl text-center reveal">
         <p class="eyebrow">{story.eyebrow}</p>
         <h2 id="how-h" class="h-section mt-3">{story.title}</h2>
-        <p class="mt-3 text-[14px] text-ink-2 md:hidden">{story.hint}</p>
+        <p class="lead mt-4">{story.lead}</p>
       </div>
 
-      <div class="story mt-14 md:mt-20" data-story>
-        <ol class="story-steps">
-          {story.steps.map((s, i) => (
-            <li class="story-step" data-step={s.screen} data-i={i}>
-              <div class="story-copy">
-                <p class="story-time"><span>{s.time}</span>{s.beta && <span class="chip chip-neutral">Beta</span>}</p>
-                <h3 class="story-title">{s.title}</h3>
-                <p class="story-text">{s.text}</p>
-              </div>
-            </li>
-          ))}
-        </ol>
-        <div class="story-sticky">
-          <div class="story-sticky-inner">
-            <AppPhone start="decisions" tour={false} hint={false} />
-            <ol class="story-dots" aria-hidden="true">
-              {story.steps.map((_, i) => <li class={i === 0 ? 'is-on' : ''}></li>)}
-            </ol>
+      <div class="story mt-12 md:mt-16" data-story>
+        <div class="story-phone">
+          <AppPhone start="decisions" tour={false} hint={false} />
+        </div>
+        <div class="story-panel">
+          <div class="story-bars" aria-hidden="true">
+            {story.steps.map((_, i) => <span class={i === 0 ? 'is-on' : ''}><i></i></span>)}
           </div>
+          <ol class="story-steps">
+            {story.steps.map((s, i) => (
+              <li class={`story-step ${i === 0 ? 'is-on' : ''}`} data-step={s.screen} data-i={i}>
+                <button type="button" class="story-head" aria-expanded={i === 0 ? 'true' : 'false'}>
+                  <span class="story-time">{s.time}</span>
+                  <span class="story-title">{s.title}</span>
+                </button>
+                <div class="story-body"><p class="story-text">{s.text}</p></div>
+                <span class="story-progress" aria-hidden="true"><i></i></span>
+              </li>
+            ))}
+          </ol>
+          <button type="button" class="story-pause" data-story-pause aria-pressed="false"><span class="sr-only">Pause</span><svg aria-hidden="true" viewBox="0 0 16 16" class="i-pause"><rect x="4" y="3" width="3" height="10" rx="1"/><rect x="9" y="3" width="3" height="10" rx="1"/></svg><svg aria-hidden="true" viewBox="0 0 16 16" class="i-play"><path d="M5 3.3v9.4c0 .6.7 1 1.2.6l7-4.7c.4-.3.4-.9 0-1.2l-7-4.7C5.7 2.3 5 2.7 5 3.3Z"/></svg></button>
         </div>
       </div>
       <p class="mt-10 text-center text-[13px] text-ink-2"><span class="chip chip-example">Example</span> <span class="ml-1">Real app screens with demo companies and data.</span></p>
@@ -170,16 +171,45 @@ const words = statement.split(' ');
                   <span class="promise-chip">Promise · Rina · Mon</span>
                 </div>
               )}
-              {t.id === 'meet' && (
-                <div class="meet">
-                  <span class="meet-head">Rina picks a time</span>
-                  {['Tue 10:00', 'Tue 15:30', 'Wed 11:00'].map((m, j) => <span class={`meet-slot meet-slot-${j}`}>{m}</span>)}
+              {t.id === 'start' && (
+                <div class="text-center">
+                  <span class="bubble">Design sprint for Nusa, S$14k, 4 weeks, half upfront</span>
+                  <div class="parse">{['Price S$14k', '4 weeks', '50% deposit', 'Project'].map((x, j) => <span class="parse-chip" style={`--j:${j}`}>{x}</span>)}</div>
                 </div>
               )}
-              {t.id === 'calls' && (
-                <div class="calls">
-                  <div class="wave">{Array.from({ length: 22 }).map((_, j) => <span style={`--j:${j}`}></span>)}</div>
-                  <div class="calls-note"><span class="calls-dot"></span>Summary ready · 3 actions</div>
+              {t.id === 'compare' && (
+                <div class="mini">
+                  <p class="mini-head"><span>Terms compared</span><span class="chip chip-example">Example</span></p>
+                  <div class="cmp"><span></span><span class="cmp-h">You</span><span class="cmp-h">Them</span></div>
+                  <div class="cmp"><span>Price</span><span>S$14k</span><span>S$14k</span></div>
+                  <div class="cmp"><span>Delivery</span><span>14 days</span><span class="cmp-gap">21 days</span></div>
+                  <div class="cmp"><span>Deposit</span><span>50%</span><span>50%</span></div>
+                </div>
+              )}
+              {t.id === 'faceid' && (
+                <div class="faceid">
+                  <svg viewBox="0 0 64 64" class="faceid-glyph">
+                    <path class="fid-frame" d="M6 20V12a6 6 0 0 1 6-6h8M44 6h8a6 6 0 0 1 6 6v8M58 44v8a6 6 0 0 1-6 6h-8M20 58h-8a6 6 0 0 1-6-6v-8" />
+                    <path class="fid-face" d="M22 24v4M42 24v4M32 24v12h-3M24 42c4.5 4 11.5 4 16 0" />
+                  </svg>
+                  <span class="faceid-ok">Signed</span>
+                </div>
+              )}
+              {t.id === 'types' && (
+                <div class="types">
+                  {[0, 1].map((r) => (
+                    <div class={`types-row types-row-${r}`}>
+                      {[...Array(2)].flatMap(() => (r === 0 ? ['Supply of goods', 'Project', 'Monthly service', 'Software', 'Partnership', 'Reseller'] : ['Investment', 'Loan', 'Licence', 'Commodity trade', 'Co-broker split', 'Co-investment'])).map((x) => <span class="types-chip">{x}</span>)}
+                    </div>
+                  ))}
+                </div>
+              )}
+              {t.id === 'matches' && (
+                <div class="mini">
+                  <p class="mini-head"><span>New matches</span><span class="chip chip-example">Example</span></p>
+                  {[['Kawan Logistics', 'Freight, SEA', 92], ['Tidal Foods', 'Wholesale buyer', 87], ['Merak Capital', 'Seed investor', 81]].map(([n, d, m], j) => (
+                    <div class="mini-row match" style={`--j:${j}`}><span><b class="font-semibold">{n}</b> <span class="text-ink-2">· {d}</span></span><span class="match-n">{m}</span></div>
+                  ))}
                 </div>
               )}
               {t.id === 'verified' && (
@@ -191,7 +221,7 @@ const words = statement.split(' ');
               )}
             </div>
             <div class="mt-6">
-              <h3 class="text-[21px] leading-[1.15] tracking-[-0.03em]">{t.title}{t.beta && <span class="chip chip-neutral ml-2 align-middle">Beta</span>}</h3>
+              <h3 class="text-[21px] leading-[1.15] tracking-[-0.03em]">{t.title}</h3>
               <p class="mt-2 text-[15px] text-ink-2">{t.text}</p>
             </div>
           </li>
@@ -257,11 +287,46 @@ const words = statement.split(' ');
         </div>
         <a href={pricingTeaser.link.href} class="link-arrow text-accent">{pricingTeaser.link.label}</a>
       </div>
-      <div class="mt-10 reveal"><PricingCards compact /></div>
+      <div class="mt-8 flex justify-center reveal"><CurrencyToggle /></div>
+      <div class="mt-6 reveal"><PricingCards compact /></div>
+      <div class="office-strip reveal mx-auto mt-4 max-w-4xl">
+        <span class="agent-tile shrink-0" aria-hidden="true">WO</span>
+        <p class="min-w-0 flex-1 text-[15px]"><span class="font-semibold">{pricingTeaser.office.text}</span> <span class="text-ink-2">{pricingTeaser.office.from} <span data-price data-usd={pricing.office.plans[0].price.USD} data-sgd={pricing.office.plans[0].price.SGD}>{pricing.office.plans[0].price.USD}</span> {pricing.office.plans[0].period}, billed yearly.</span></p>
+        <a href={pricingTeaser.office.href} class="link-arrow shrink-0 text-accent">{pricingTeaser.office.label}</a>
+      </div>
     </div>
   </section>
 
-  <!-- Final CTA -->
+  <!-- Use cases: Wise Office by industry (from wisedata.sg) -->
+  <section class="section pt-4 md:pt-8" aria-labelledby="uc-h">
+    <div class="container-site">
+      <div class="max-w-3xl reveal">
+        <p class="eyebrow">{useCases.eyebrow}</p>
+        <h2 id="uc-h" class="h-section mt-3">{useCases.title}</h2>
+        <p class="lead mt-4">{useCases.lead}</p>
+        <a href={useCases.link.href} class="link-arrow mt-5 text-accent" rel="noopener">{useCases.link.label}</a>
+      </div>
+      <ul class="uc-grid mt-10">
+        {useCases.cases.map((c, i) => (
+          <li class="uc-card reveal" style={`--d:${(i % 3) * 70}ms`}>
+            <p class="eyebrow">{c.who}</p>
+            <h3 class="mt-3 text-[21px] leading-[1.15] tracking-[-0.03em]">{c.title}</h3>
+            <ul class="mt-5 space-y-2.5 text-[15px]">
+              {c.tasks.map((t) => (
+                <li class="flex gap-2.5">
+                  <svg class="mt-[3px] shrink-0" width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="8" fill="#E6ECFE"/><path d="M4.8 8.2l2.1 2.1 4.3-4.5" stroke="#2C55F0" stroke-width="1.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                  <span>{t}</span>
+                </li>
+              ))}
+            </ul>
+            <p class="uc-human"><svg aria-hidden="true" viewBox="0 0 16 16" class="h-4 w-4"><circle cx="8" cy="5.5" r="2.6" fill="currentColor"/><path d="M3 13.5c.6-2.6 2.6-4 5-4s4.4 1.4 5 4" fill="currentColor"/></svg>{c.human}</p>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </section>
+
+  <!-- Final CTA: two ways in -->
   <section class="pb-20 md:pb-28" aria-labelledby="final-h">
     <div class="container-site">
       <div class="final-cta reveal">
@@ -269,10 +334,16 @@ const words = statement.split(' ');
         <div class="relative">
           <img src="/brand/mark-dark.png" alt="" width="56" height="56" class="mx-auto h-14 w-14 final-mark" />
           <h2 id="final-h" class="h-section mt-6">{finalCta.title}</h2>
-          <p class="lead mx-auto mt-4 max-w-xl">{finalCta.text}</p>
-          <div class="mt-9 flex flex-col justify-center gap-3 sm:flex-row">
-            <CtaButton label={finalCta.primary} class="btn-shine" />
-            <a href="/pricing" class="btn btn-secondary">{finalCta.secondary}</a>
+          <div class="mx-auto mt-10 grid max-w-3xl gap-3 text-left sm:grid-cols-2">
+            {finalCta.paths.map((p, i) => (
+              <div class="final-path">
+                <h3 class="text-[20px] tracking-[-0.02em]">{p.q}</h3>
+                <p class="mt-1.5 text-[15px] text-ink-2">{p.text}</p>
+                <div class="mt-5">
+                  {p.get ? <CtaButton label={p.label} class="btn-shine w-full" /> : <a href={p.href} class="btn btn-secondary w-full">{p.label}</a>}
+                </div>
+              </div>
+            ))}
           </div>
         </div>
       </div>

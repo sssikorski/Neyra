@@ -2,8 +2,7 @@
 import '../styles/global.css';
 import Nav from '../components/Nav.astro';
 import Footer from '../components/Footer.astro';
-import WaitlistDialog from '../components/WaitlistDialog.astro';
-import { isWaitlist } from '../lib/site';
+import GetOnWiseDialog from '../components/GetOnWiseDialog.astro';
 
 interface Props {
   title: string;
@@ -56,7 +55,7 @@ const plausibleSrc = import.meta.env.PUBLIC_PLAUSIBLE_SRC || 'https://plausible.
       <slot />
     </main>
     <Footer />
-    {isWaitlist && <WaitlistDialog />}
+    <GetOnWiseDialog />
     <script>
       import { initSite } from '../lib/client';
       initSite();

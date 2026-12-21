@@ -13,7 +13,7 @@ import c from '../content/network.json';
       <ul class="grid gap-4">
         {c.points.map((p) => (
           <li class="card reveal p-6">
-            <h2 class="flex items-center gap-2 text-[20px] tracking-[-0.02em]">{p.t}{p.beta && <span class="chip chip-neutral">Beta</span>}</h2>
+            <h2 class="flex items-center gap-2 text-[20px] tracking-[-0.02em]">{p.t}</h2>
             <p class="mt-1.5 text-ink-2">{p.d}</p>
           </li>
         ))}

@@ -17,7 +17,7 @@ const { eyebrow, title, text, points = [], screen, alt, flip = false, beta = fal
 <section class="section" id={id} aria-labelledby={id ? `${id}-h` : undefined}>
   <div class="container-site grid items-center gap-12 md:grid-cols-2 md:gap-16">
     <div class={`reveal ${flip ? 'md:order-2' : ''}`}>
-      <p class="eyebrow flex items-center gap-2">{eyebrow}{beta && <span class="chip chip-neutral">Beta</span>}</p>
+      <p class="eyebrow flex items-center gap-2">{eyebrow}</p>
       <h2 id={id ? `${id}-h` : undefined} class="h-section mt-3">{title}</h2>
       <p class="lead mt-4 max-w-[30rem]">{text}</p>
       {points.length > 0 && (

@@ -36,7 +36,7 @@ import { site } from '../lib/site';
     <div class="container-site grid gap-10 md:grid-cols-[1fr_1.6fr]">
       <h2 id="agents-h" class="h-section reveal">What agents can do</h2>
       <ul class="grid gap-4 sm:grid-cols-2">
-        {c.agents.map((a) => <li class="card reveal p-6"><h3 class="flex items-center gap-2 text-[19px] tracking-[-0.02em]">{a.t}{a.beta && <span class="chip chip-neutral">Beta</span>}</h3><p class="mt-1.5 text-ink-2">{a.d}</p></li>)}
+        {c.agents.map((a) => <li class="card reveal p-6"><h3 class="flex items-center gap-2 text-[19px] tracking-[-0.02em]">{a.t}</h3><p class="mt-1.5 text-ink-2">{a.d}</p></li>)}
       </ul>
     </div>
   </section>
