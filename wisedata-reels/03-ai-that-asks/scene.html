@@ -1,0 +1,572 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8"><title>Wise Data Reel 03 — AI That Asks Before It Acts</title>
+<style>
+@font-face{font-family:'Inter Tight';font-weight:400 700;src:url(../brand/fonts/inter-tight-1bf6b3.woff2) format('woff2')}
+@font-face{font-family:'IBM Plex Sans';font-weight:400 600;src:url(../brand/fonts/ibm-plex-sans-a68a20.woff2) format('woff2')}
+@font-face{font-family:'IBM Plex Mono';font-weight:400;src:url(../brand/fonts/ibm-plex-mono-d196e8.woff2) format('woff2')}
+@font-face{font-family:'IBM Plex Mono';font-weight:500;src:url(../brand/fonts/ibm-plex-mono-a7544c.woff2) format('woff2')}
+html,body{margin:0;background:#000}canvas{display:block;width:540px;height:960px}
+</style></head>
+<body><canvas id="c" width="1080" height="1920"></canvas>
+<script>
+// Reel 03 — AI That Asks Before It Acts. Deterministic renderer: draw(t) paints the frame at time t from timeline.json.
+//
+// MOTION LANGUAGE (from the motion-art-direction / animation-principles skills; "Premium tech", calm-sharp):
+//   enter  = cubic-bezier(.22,1,.36,1), 0.4 s      exit = cubic-bezier(.7,0,.84,0), 0.3 s
+//   move   = cubic-bezier(.65,0,.35,1), 0.8 s      stagger 40–60 ms, radiating from the focal point
+//   no overshoot, no random jitter, travel on enter <= 30 px, one hero per frame,
+//   a scene's elements leave before the next scene's elements arrive. One "wow" moment: the rewind.
+// LAYOUT: every text box and key object is claimed; node render.mjs --layout reports text that collides,
+//   straddles an object's edge, or leaves the frame.
+const W = 1080, H = 1920;
+const INK = '#05070D', PANEL = '#0A0E19', PANEL2 = '#0E1324', BLUE = '#2C55F0', BLUEHI = '#7B97FF', FG = '#EEF1FA', MUTED = '#8C94AB', WARN = '#E2677A';
+const BLUEV = [44, 85, 240], HIV = [123, 151, 255], LINEV = [132, 156, 255], ELECV = [1, 63, 253], WARNV = [226, 103, 122], FGV = [238, 241, 250], LIVEV = [43, 213, 118];
+const c = document.getElementById('c'), x = c.getContext('2d');
+const CX = 540, CY = 860;
+let TL, C, DUR, IMP, BEAT = .6;
+const IMG = {};
+
+// ---------- easing & time helpers ----------
+const cl = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v));
+const seg = (t, a, b) => cl((t - a) / (b - a));
+const lerp = (a, b, p) => a + (b - a) * p;
+function bez(x1, y1, x2, y2) {
+  const B = (t, a, b) => 3 * a * t * (1 - t) * (1 - t) + 3 * b * t * t * (1 - t) + t * t * t;
+  return p => { if (p <= 0) return 0; if (p >= 1) return 1; let lo = 0, hi = 1, m = p;
+    for (let i = 0; i < 24; i++) { m = (lo + hi) / 2; if (B(m, x1, x2) < p) lo = m; else hi = m; } return B(m, y1, y2); };
+}
+const EIN = bez(.22, 1, .36, 1), EOUT = bez(.7, 0, .84, 0), EMOVE = bez(.65, 0, .35, 1);
+const enter = (t, t0, d = .4) => EIN(seg(t, t0, t0 + d));            // 0 -> 1
+const leave = (t, t1, d = .3) => 1 - EOUT(seg(t, t1 - d, t1));        // 1 -> 0, finished at t1
+const move = (t, t0, d = .8) => EMOVE(seg(t, t0, t0 + d));
+const vis = (t, t0, t1, di = .4, dout = .3) => Math.min(enter(t, t0, di), leave(t, t1, dout));
+const col = (v, a) => `rgba(${v[0] | 0},${v[1] | 0},${v[2] | 0},${a})`;
+const mixv = (p, q, k) => p.map((v, i) => lerp(v, q[i], k));
+const S = k => C[k].start, E = k => C[k].end;
+const hash = n => { const s = Math.sin(n * 127.1 + 311.7) * 43758.5453; return s - Math.floor(s); };
+const HEX = '0123456789abcdef';
+const hex = (i, n) => { let s = ''; for (let j = 0; j < n; j++) s += HEX[Math.floor(hash(i * 31 + j * 7.3) * 16)]; return s; };
+function wf(cue, pre, n = 0) { const L = C[cue].words.filter(w => w[0].toLowerCase().replace(/[^a-z0-9']/g, '').startsWith(pre)); return (L[n] || L[L.length - 1] || [0, C[cue].start])[1]; }
+function rr(X, Y, w, h, r) { x.beginPath(); x.roundRect(X, Y, w, h, r); }
+function font(size, w, fam) { return `${w} ${size}px "${fam}"`; }
+
+// ---------- layout claims ----------
+let CLAIMS = [];
+function claim(X, Y, w, h, kind, tag, a) {               // box in current transform -> screen space
+  if (a < .35) return;
+  const m = x.getTransform(), pts = [[X, Y], [X + w, Y], [X, Y + h], [X + w, Y + h]].map(([px, py]) => [m.a * px + m.c * py + m.e, m.b * px + m.d * py + m.f]);
+  const xs = pts.map(p => p[0]), ys = pts.map(p => p[1]);
+  CLAIMS.push({ kind, tag, x0: Math.min(...xs), y0: Math.min(...ys), x1: Math.max(...xs), y1: Math.max(...ys) });
+}
+window.layoutIssues = t => {
+  draw(t); const out = [], M = 12;
+  const inter = (A, B) => Math.max(0, Math.min(A.x1, B.x1) - Math.max(A.x0, B.x0)) * Math.max(0, Math.min(A.y1, B.y1) - Math.max(A.y0, B.y0));
+  const inside = (A, B) => A.x0 >= B.x0 - 1 && A.x1 <= B.x1 + 1 && A.y0 >= B.y0 - 1 && A.y1 <= B.y1 + 1;
+  for (const A of CLAIMS) if (A.x0 < M || A.y0 < M || A.x1 > W - M || A.y1 > H - M) out.push(`cropped: ${A.tag}`);
+  const T = CLAIMS.filter(q => q.kind === 'text'), O = CLAIMS.filter(q => q.kind === 'obj');
+  for (let i = 0; i < T.length; i++) for (let j = i + 1; j < T.length; j++) if (inter(T[i], T[j]) > 4) out.push(`text collision: "${T[i].tag}" x "${T[j].tag}"`);
+  for (const A of T) for (const B of O) if (inter(A, B) > 4 && !inside(A, B)) out.push(`text straddles object: "${A.tag}" on ${B.tag}`);
+  return out;
+};
+
+function text(str, X, Y, o = {}) {
+  const a = o.alpha ?? 1; if (a <= .003) return;
+  x.save(); x.globalAlpha = a; x.font = font(o.size || 40, o.weight || 500, o.fam || 'IBM Plex Sans');
+  x.letterSpacing = (o.ls || 0) + 'px'; x.fillStyle = o.color || FG; x.textAlign = o.align || 'center'; x.textBaseline = 'middle';
+  if (o.glow) { x.shadowColor = o.glow; x.shadowBlur = o.glowR || 24; }
+  x.fillText(str, X, Y);
+  if (!o.noClaim) { const w = x.measureText(str).width, h = (o.size || 40) * 1.1, al = o.align || 'center'; claim(al === 'left' ? X : al === 'right' ? X - w : X - w / 2, Y - h / 2, w, h, 'text', str, a); }
+  x.restore();
+}
+function glowDot(X, Y, r, v, a) {
+  if (a <= .003) return;
+  const g = x.createRadialGradient(X, Y, 0, X, Y, r); g.addColorStop(0, col(v, a)); g.addColorStop(1, col(v, 0));
+  x.fillStyle = g; x.beginPath(); x.arc(X, Y, r, 0, Math.PI * 2); x.fill();
+}
+function icon(img, X, Y, size, a = 1, tag = 'icon') {
+  if (a <= .003) return; x.save(); x.globalAlpha = a; x.drawImage(img, X - size / 2, Y - size / 2, size, size); claim(X - size / 2, Y - size / 2, size, size, 'obj', tag, a); x.restore();
+}
+function pill(str, X, Y, a, v = HIV, size = 20) {
+  if (a <= .003) return;
+  x.save(); x.globalAlpha = a; x.font = font(size, 500, 'IBM Plex Mono'); x.letterSpacing = '3px';
+  const w = x.measureText(str).width + 40, h = size * 2;
+  rr(X - w / 2, Y - h / 2, w, h, h / 2); x.fillStyle = col(v === WARNV ? WARNV : BLUEV, .18); x.fill(); x.strokeStyle = col(v, .9); x.lineWidth = 1.5; x.stroke();
+  x.fillStyle = col(v, 1); x.textAlign = 'center'; x.textBaseline = 'middle'; x.fillText(str, X + 1.5, Y + 1);
+  claim(X - w / 2, Y - h / 2, w, h, 'text', str, a); x.restore();
+}
+function kickPulse(t) {
+  if (t < IMP - .01 || t > S('brand')) return 0;
+  const ph = ((t - IMP) % BEAT + BEAT) % BEAT; return Math.exp(-ph * 9);
+}
+
+// ---------- glyphs ----------
+function keyGlyph(X, Y, sz, v, a, rot = -.18) {
+  if (a <= .003 || sz < 1) return;
+  x.save(); x.translate(X, Y); x.rotate(rot); x.globalAlpha = a; x.strokeStyle = col(v, 1); x.lineWidth = sz * .1; x.lineCap = 'round'; x.lineJoin = 'round';
+  x.shadowColor = col(v, .8); x.shadowBlur = sz * .25;
+  const r = sz * .2, bx = -sz * .28;
+  x.beginPath(); x.arc(bx, 0, r, 0, Math.PI * 2); x.stroke();
+  x.beginPath(); x.moveTo(bx + r, 0); x.lineTo(sz * .48, 0); x.moveTo(sz * .38, 0); x.lineTo(sz * .38, sz * .17); x.moveTo(sz * .24, 0); x.lineTo(sz * .24, sz * .13); x.stroke();
+  claim(-sz * .5, -sz * .26, sz, sz * .48, 'obj', 'key', a);
+  x.restore();
+}
+function lockGlyph(X, Y, sz, v, a) {
+  if (a <= .003) return;
+  x.save(); x.translate(X, Y); x.globalAlpha = a; x.strokeStyle = col(v, 1); x.fillStyle = col(v, .22); x.lineWidth = sz * .09; x.lineCap = 'round';
+  x.beginPath(); x.moveTo(-sz * .2, -sz * .02); x.lineTo(-sz * .2, -sz * .16); x.arc(0, -sz * .16, sz * .2, Math.PI, 0); x.lineTo(sz * .2, -sz * .02); x.stroke();
+  rr(-sz * .32, -sz * .04, sz * .64, sz * .48, sz * .08); x.fill(); x.stroke();
+  claim(-sz * .34, -sz * .4, sz * .68, sz * .86, 'obj', 'lock', a); x.restore();
+}
+function cursor(X, Y, a) {
+  if (a <= .003) return;
+  x.save(); x.translate(X, Y); x.globalAlpha = a; x.shadowColor = col(WARNV, .9); x.shadowBlur = 24;
+  x.beginPath(); x.moveTo(0, 0); x.lineTo(0, 44); x.lineTo(12, 33); x.lineTo(22, 54); x.lineTo(30, 50); x.lineTo(20, 30); x.lineTo(36, 30); x.closePath();
+  x.fillStyle = WARN; x.fill(); x.restore();
+}
+
+// ---------- camera (slow push only) ----------
+function camZ(t) {
+  const K = [[0, 1], [IMP - .6, 1.04], [IMP - .02, 1.08], [IMP + .8, 1], [S('ask') - .3, 1], [S('ask') + .6, 1.025], [S('money') - .3, 1.025], [S('money') + .5, 1], [S('stop') - .2, 1], [wf('stop', 'halts'), 1.03], [S('result') - .2, 1], [DUR, 1]];
+  for (let i = 0; i < K.length - 1; i++) if (t <= K[i + 1][0]) return lerp(K[i][1], K[i + 1][1], EMOVE(seg(t, K[i][0], K[i + 1][0])));
+  return 1;
+}
+const AMBER = '#F2B45A', AMBERV = [242, 180, 90];
+
+// ---------- background ----------
+const DUST = Array.from({ length: 110 }, (_, i) => ({ x: hash(i) * W, y: hash(i + 99) * H, d: .3 + hash(i + 7) * .7, s: hash(i + 3) }));
+function background(t) {
+  x.fillStyle = INK; x.fillRect(0, 0, W, H);
+  const on = enter(t, IMP - .2, 1.4), red = vis(t, wf('hook1', 'decisions') - .3, wf('hook2', 'one'), .5, .6);
+  const amb = vis(t, wf('ask', 'paying'), S('yes') + .3, .5, .5), stp = vis(t, wf('stop', 'halts'), S('result') - .1, .3, .4);
+  const blobs = [[300 + Math.sin(t * .21) * 100, 520 + Math.cos(t * .17) * 80, 700, mixv(mixv(ELECV, WARNV, red * .5 + stp * .4), AMBERV, amb * .35), .10 + .07 * on],
+  [820 + Math.cos(t * .19) * 90, 1250 + Math.sin(t * .23) * 100, 760, BLUEV, .08 + .06 * on],
+  [CX, CY, 620, HIV, .03 + .06 * on + .02 * kickPulse(t)]];
+  for (const [bx, by, br, v, a] of blobs) glowDot(bx, by, br, v, a);
+  const ga = on * leave(t, S('brand') + .2, .6) * .8;
+  if (ga > 0) {
+    x.save(); const hz = 1180; x.lineWidth = 1.5;
+    const vg = x.createLinearGradient(0, hz, 0, H); vg.addColorStop(0, col(LINEV, 0)); vg.addColorStop(1, col(LINEV, .12 * ga)); x.strokeStyle = vg;
+    for (let i = -12; i <= 12; i++) { x.beginPath(); x.moveTo(CX + i * 18, hz); x.lineTo(CX + i * 260, H); x.stroke(); }
+    const off = (t * .3) % 1;
+    for (let j = 0; j < 14; j++) { const p = (j + off) / 14, y = hz + Math.pow(p, 2.2) * (H - hz); x.strokeStyle = col(LINEV, .1 * ga * p * p); x.beginPath(); x.moveTo(0, y); x.lineTo(W, y); x.stroke(); }
+    x.restore();
+  }
+  const z = camZ(t), burst = seg(t, IMP, IMP + 1.4);
+  for (const p of DUST) {
+    let px = p.x + Math.sin(t * .3 + p.s * 9) * 16 * p.d, py = (p.y - t * 16 * p.d + H * 10) % H;
+    const zz = 1 + (z - 1) * p.d; px = CX + (px - CX) * zz; py = CY + (py - CY) * zz;
+    if (burst > 0 && burst < 1) { const dx = px - CX, dy = py - CY, d = Math.hypot(dx, dy) + 1; const push = EIN(burst) * 140 * p.d; px += dx / d * push; py += dy / d * push; }
+    const a = (.16 + .45 * p.d) * (.6 + .4 * Math.sin(t * 1.6 + p.s * 30)) * (.5 + .5 * on);
+    x.fillStyle = col(mixv(HIV, FGV, p.s), a * .65); x.beginPath(); x.arc(px, py, .8 + 1.6 * p.d, 0, Math.PI * 2); x.fill();
+  }
+}
+
+// ---------- glyphs ----------
+function building(X, Y, s, a, o = {}) {        // a company: one office block, windows lit by state
+  if (a <= .003) return;
+  const w = 150, h = 190, red = o.red || 0, gov = o.gov || 0, dim = o.dim || 0;
+  x.save(); x.translate(X, Y); x.scale(s, s); x.globalAlpha = a * (1 - .55 * dim);
+  const edge = mixv(mixv(LINEV, WARNV, red), HIV, gov);
+  rr(-w / 2, -h / 2, w, h, 14); x.fillStyle = col(mixv([10, 14, 25], gov > .5 ? BLUEV : WARNV, .18 * Math.max(red, gov)), 1); x.fill();
+  x.strokeStyle = col(edge, .45 + .45 * Math.max(red, gov)); x.lineWidth = 2.5; x.stroke();
+  for (let r = 0; r < 4; r++) for (let c = 0; c < 3; c++) {
+    const on = hash(r * 7 + c * 3 + (o.i || 0) * 13) > .35;
+    rr(-w / 2 + 22 + c * 40, -h / 2 + 22 + r * 34, 26, 20, 4);
+    x.fillStyle = col(mixv(mixv(LINEV, WARNV, red), HIV, gov), on ? .25 + .5 * Math.max(red, gov) : .12); x.fill();
+  }
+  rr(-14, h / 2 - 34, 28, 34, 4); x.fillStyle = col(edge, .3); x.fill();
+  claim(-w / 2, -h / 2, w, h, 'obj', 'company', a);
+  x.restore();
+  if (red > .01) {                              // an agent acting alone: a red spark above the roof
+    x.save(); x.globalAlpha = a * red * (1 - gov); x.fillStyle = WARN; x.shadowColor = col(WARNV, .9); x.shadowBlur = 18;
+    x.beginPath(); x.arc(X, Y - h / 2 * s - 26, 9, 0, Math.PI * 2); x.fill(); x.restore();
+  }
+  if (gov > .01) {                              // governed: a shield badge
+    x.save(); x.translate(X, Y - h / 2 * s - 30); x.globalAlpha = a * gov; x.strokeStyle = BLUEHI; x.fillStyle = col(BLUEV, .4); x.lineWidth = 3;
+    x.beginPath(); x.moveTo(0, -22); x.lineTo(19, -14); x.lineTo(17, 6); x.quadraticCurveTo(12, 18, 0, 24); x.quadraticCurveTo(-12, 18, -17, 6); x.lineTo(-19, -14); x.closePath(); x.fill(); x.stroke();
+    x.beginPath(); x.moveTo(-7, 1); x.lineTo(-1, 7); x.lineTo(9, -5); x.stroke(); x.restore();
+  }
+}
+function statusIcon(X, Y, kind, a, t, k = 0) {   // kind: run | done | wait | ok | stop
+  if (a <= .003) return;
+  x.save(); x.translate(X, Y); x.globalAlpha = a; x.lineWidth = 4; x.lineCap = 'round'; x.lineJoin = 'round';
+  const v = kind === 'queue' ? LINEV : kind === 'wait' ? AMBERV : kind === 'stop' ? WARNV : kind === 'run' ? HIV : kind === 'ok' ? HIV : LIVEV;
+  x.beginPath(); x.arc(0, 0, 24, 0, Math.PI * 2); x.fillStyle = col(v, kind === 'queue' ? .06 : .14); x.fill(); if (kind === 'queue') x.globalAlpha = a * .45;
+  x.strokeStyle = col(v, 1);
+  if (kind === 'run') { const a0 = t * 5 + k; x.beginPath(); x.arc(0, 0, 24, a0, a0 + 4.2); x.stroke(); }
+  else { x.strokeStyle = col(v, .9); x.beginPath(); x.arc(0, 0, 24, 0, Math.PI * 2); x.stroke(); x.strokeStyle = col(v, 1); }
+  if (kind === 'done' || kind === 'ok') { x.beginPath(); x.moveTo(-10, 1); x.lineTo(-3, 8); x.lineTo(11, -7); x.stroke(); }
+  if (kind === 'wait') { x.fillStyle = col(v, 1); x.fillRect(-9, -10, 6, 20); x.fillRect(3, -10, 6, 20); }
+  if (kind === 'stop') { x.fillStyle = col(v, 1); x.fillRect(-9, -9, 18, 18); }
+  x.restore();
+}
+function toggle(X, Y, on, a, v = BLUEV) {        // on: 0..1 knob position
+  if (a <= .003) return;
+  x.save(); x.globalAlpha = a; rr(X - 40, Y - 22, 80, 44, 22); x.fillStyle = col(mixv([24, 30, 48], v, on), .9); x.fill(); x.strokeStyle = col(LINEV, .4); x.lineWidth = 1.5; x.stroke();
+  x.fillStyle = FG; x.beginPath(); x.arc(X - 18 + 36 * on, Y, 17, 0, Math.PI * 2); x.fill();
+  claim(X - 40, Y - 22, 80, 44, 'obj', 'toggle', a); x.restore();
+}
+
+// ---------- 1. hook: the number is the hero; the companies it counts stand under it ----------
+const BLD = Array.from({ length: 10 }, (_, i) => ({ x: 156 + (i % 5) * 192, y: 905 + Math.floor(i / 5) * 280 }));
+const REDS = [0, 3, 6, 9], GOVS = [2, 7];
+function hook(t) {
+  if (t > IMP + .05) return;
+  const tF = wf('hook1', 'four'), tD = wf('hook1', 'decisions'), tO = wf('hook2', 'one'), sw = wf('hook2', 'only');
+  const rw = EOUT(seg(t, IMP - .55, IMP)), fade = 1 - seg(t, IMP - .2, IMP);
+  // the number: 40% counts up, then hands over to 21%
+  const n1 = Math.round(40 * EIN(seg(t, tF - .1, tF + 1.1))), a1 = leave(t, sw - .05, .3) * fade;
+  const n2 = Math.round(21 * EIN(seg(t, sw + .1, sw + 1.0))), a2 = enter(t, sw + .05, .4) * fade * (1 - rw);
+  const NY = 470;
+  x.save(); x.font = font(250, 600, 'Inter Tight'); x.letterSpacing = '-8px'; x.restore();
+  if (a1 > 0) {
+    text(`${n1}%`, CX, NY + (1 - leave(t, sw - .05, .3)) * -30, { size: 250, fam: 'Inter Tight', weight: 600, ls: -8, color: WARN, alpha: a1, glow: col(WARNV, .6), glowR: 40, noClaim: true });
+    claim(CX - 250, NY - 130, 500, 260, 'text', '40%', a1);
+    text('LET AI DECIDE WITHOUT A PERSON', CX, NY + 160, { size: 24, fam: 'IBM Plex Mono', weight: 500, ls: 4, color: FG, alpha: a1 * enter(t, tF + .3) });
+  }
+  if (a2 > 0) {
+    text(`${n2}%`, CX, NY + (1 - enter(t, sw + .05, .4)) * 30, { size: 250, fam: 'Inter Tight', weight: 600, ls: -8, color: BLUEHI, alpha: a2, glow: col(BLUEV, .7), glowR: 40, noClaim: true });
+    claim(CX - 250, NY - 130, 500, 260, 'text', '21%', a2);
+    text('CAN GOVERN THEIR AGENTS', CX, NY + 160, { size: 24, fam: 'IBM Plex Mono', weight: 500, ls: 4, color: FG, alpha: a2 * enter(t, sw + .4) });
+  }
+  // ten companies; four act alone, then two are governed
+  for (let i = 0; i < 10; i++) {
+    const B = BLD[i], ri = REDS.indexOf(i), gi = GOVS.indexOf(i);
+    const ent = 1;                                   // on screen from frame 0
+    const red = ri >= 0 ? enter(t, tD - .3 + ri * .1, .3) * (1 - enter(t, tO - .1, .4)) : 0;
+    const gov = gi >= 0 ? enter(t, tO + .15 + gi * .12, .4) : 0, dim = gi < 0 ? enter(t, tO, .4) : 0;
+    const px = lerp(B.x, CX, rw), py = lerp(B.y + (1 - ent) * 24, 880, rw);
+    building(px, py, lerp(1, .2, rw), ent * fade, { red, gov, dim, i });
+  }
+  text('SOURCE: DELOITTE, 2026', CX, 1345, { size: 18, fam: 'IBM Plex Mono', weight: 500, ls: 3, color: MUTED, alpha: enter(t, tF + .6) * fade * (1 - rw) });
+}
+
+// ---------- the stage: one Wise Agents panel, from the turn to the title ----------
+const ST = { x: 90, y: 470, w: 900, h: 830 };
+const ROWY = i => ST.y + 136 + i * 148, RH = 132;
+function stageAlpha(t) { return enter(t, IMP - .05, .5) * leave(t, S('result') - .15, .35); }
+function stageStatus(t) {   // one status pill at a time, exit -> enter
+  const tW = wf('ask', 'paying') + .3, tY = wf('yes', 'approve') + .1, tSt = wf('stop', 'halts');
+  return [['WORKING', LIVEV, IMP + .4, tW - .05], ['WAITING FOR YOU', AMBERV, tW, tY - .05], ['APPROVED', HIV, tY, S('money') - .15],
+  ['PERMISSIONS', HIV, S('money') - .1, S('stop') - .15], ['RUNNING', LIVEV, S('stop') - .1, tSt - .05], ['ALL STOPPED', WARNV, tSt, S('result') - .15]];
+}
+function stage(t) {
+  const sa = stageAlpha(t); if (sa <= 0) return;
+  const g = EIN(seg(t, IMP - .05, IMP + .55)), sc = lerp(.3, 1, g) * lerp(1, .97, 1 - leave(t, S('result') - .15, .35));
+  const tSt = wf('stop', 'halts'), stopped = enter(t, tSt, .3);
+  x.save(); x.translate(CX, ST.y + ST.h / 2); x.scale(sc, sc); x.translate(-CX, -(ST.y + ST.h / 2)); x.globalAlpha = sa;
+  x.shadowColor = col(BLUEV, .35); x.shadowBlur = 60;
+  rr(ST.x, ST.y, ST.w, ST.h, 40); x.fillStyle = PANEL; x.fill(); x.shadowBlur = 0;
+  x.strokeStyle = col(mixv(HIV, WARNV, stopped), .55); x.lineWidth = 2.5; x.stroke();
+  claim(ST.x, ST.y, ST.w, ST.h, 'obj', 'wise agents panel', sa);
+  x.beginPath(); x.moveTo(ST.x + 30, ST.y + 104); x.lineTo(ST.x + ST.w - 30, ST.y + 104); x.strokeStyle = col(LINEV, .18); x.lineWidth = 1.5; x.stroke();
+  x.restore();
+  // header
+  const ha = sa * enter(t, IMP + .25);
+  x.save(); x.translate(CX, ST.y + ST.h / 2); x.scale(sc, sc); x.translate(-CX, -(ST.y + ST.h / 2));
+  icon(IMG.office, ST.x + 66, ST.y + 52, 60, ha, 'panel icon');
+  text('Wise Agents', ST.x + 112, ST.y + 54, { size: 40, fam: 'Inter Tight', weight: 600, ls: -1, align: 'left', alpha: ha });
+  for (const [lbl, v, t0, t1] of stageStatus(t)) {
+    const a = vis(t, t0, t1, .35, .2) * ha; if (a <= 0) continue;
+    x.save(); x.font = font(18, 500, 'IBM Plex Mono'); x.letterSpacing = '3px'; const w = x.measureText(lbl).width + 64; x.restore();
+    const X1 = ST.x + ST.w - 30, X0 = X1 - w, Y = ST.y + 52;
+    x.save(); x.globalAlpha = a; rr(X0, Y - 20, w, 40, 20); x.fillStyle = col(v, .14); x.fill(); x.strokeStyle = col(v, .8); x.lineWidth = 1.5; x.stroke();
+    x.fillStyle = col(v, 1); x.beginPath(); x.arc(X0 + 24, Y, 6, 0, Math.PI * 2); x.fill(); x.restore();
+    text(lbl, X0 + 42, Y + 1, { size: 18, fam: 'IBM Plex Mono', weight: 500, ls: 3, align: 'left', color: col(v, 1), alpha: a });
+  }
+  tasks(t, sa); perms(t, sa); agents(t, sa);
+  x.restore();
+}
+function row(i, a, dy, o) {                      // one list row inside the panel
+  const Y = ROWY(i) + dy, X0 = ST.x + 28, w = ST.w - 56;
+  x.save(); x.globalAlpha = a; rr(X0, Y, w, RH, 22); x.fillStyle = col(o.fill || [14, 19, 36], 1); x.fill();
+  x.strokeStyle = col(o.edge || LINEV, o.edgeA ?? .22); x.lineWidth = o.edgeW || 1.5; x.stroke(); x.restore();
+  claim(X0, Y, w, RH, 'obj', 'row ' + o.title, a);
+  return { X0, Y, w };
+}
+// ---------- pane A: tasks (turn → yes) ----------
+const TASKS = [['Research suppliers', '3 sources · from your Drive', 'research'], ['Draft variance notes', 'Q1 workbook · 6 notes', 'draft'], ['Reconcile March ledger', '412 lines matched', 'reconcile'], ['Pay Acme Supplies', 'S$12,400 · new recipient', null]];   // example data
+function tasks(t, sa) {
+  const t0 = IMP + .45, out = S('money') - .1;
+  if (t < t0 - .1 || t > out + .1) return;
+  const tPay = wf('ask', 'paying'), tWait = wf('ask', 'waits'), tY = wf('yes', 'approve') + .1;
+  for (let i = 0; i < 4; i++) {
+    const tin = t0 + i * .06;
+    const ga = enter(t, tin, .4) * (1 - EOUT(seg(t, out - .3 + i * .04, out + i * .04))) * sa;
+    if (ga <= 0) continue;
+    const dy = (1 - enter(t, tin, .4)) * 24 - EOUT(seg(t, out - .3 + i * .04, out + i * .04)) * 40;
+    const [title, sub, w] = TASKS[i];
+    let p, kind;
+    if (i < 3) { const ts = wf('work', w); p = EMOVE(seg(t, ts - .2, ts + 1.6)); kind = p >= 1 ? 'done' : 'run'; }
+    else { p = lerp(0, .62, EMOVE(seg(t, tPay - .3, tPay + .3))) + .38 * EMOVE(seg(t, tY + .2, tY + 1.1)); kind = t >= tY ? (p >= 1 ? 'ok' : 'run') : t >= tPay + .3 ? 'wait' : t >= tPay - .3 ? 'run' : 'queue'; }
+    const waitK = i === 3 ? vis(t, tPay + .3, tY + .1, .3, .3) : 0;
+    const R = row(i, ga, dy, { title, edge: waitK > 0 ? mixv(LINEV, AMBERV, waitK) : LINEV, edgeA: .22 + .6 * waitK, edgeW: 1.5 + 1.5 * waitK, fill: mixv([14, 19, 36], AMBERV, .08 * waitK) });
+    statusIcon(R.X0 + 56, R.Y + RH / 2 - 6, kind, ga, t, i);
+    text(title, R.X0 + 104, R.Y + 44, { size: 36, fam: 'Inter Tight', weight: 600, ls: -.5, align: 'left', alpha: ga });
+    const subA = i === 3 ? leave(t, tY + .3, .2) : 1;
+    text(sub, R.X0 + 104, R.Y + 88, { size: 21, fam: 'IBM Plex Mono', weight: 500, ls: 1, align: 'left', color: MUTED, alpha: ga * subA });
+    if (i === 3) text('Approved by you · 14:02', R.X0 + 104, R.Y + 88, { size: 21, fam: 'IBM Plex Mono', weight: 500, ls: 1, align: 'left', color: BLUEHI, alpha: ga * enter(t, tY + .32, .3) });
+    // progress
+    x.save(); x.globalAlpha = ga; rr(R.X0 + 104, R.Y + RH - 18, R.w - 140, 5, 2.5); x.fillStyle = col(LINEV, .12); x.fill();
+    rr(R.X0 + 104, R.Y + RH - 18, (R.w - 140) * p, 5, 2.5); x.fillStyle = col(kind === 'wait' ? AMBERV : kind === 'done' ? LIVEV : HIV, .9); x.fill(); x.restore();
+  }
+  // the decision, inside the panel under the waiting row
+  const da = vis(t, tWait - .15, out - .25, .4, .3) * sa;
+  if (da > 0) {
+    const Y = ROWY(3) + RH + 26, X0 = ST.x + 28, bw = (ST.w - 56 - 20) / 2, dy = (1 - enter(t, tWait - .15, .4)) * 20;
+    const tap = enter(t, tY, .25);
+    x.save(); x.globalAlpha = da; rr(X0, Y + dy, bw, 72, 20); x.fillStyle = col([20, 26, 44], 1); x.fill(); x.strokeStyle = col(LINEV, .35); x.lineWidth = 1.5; x.stroke();
+    rr(X0 + bw + 20, Y + dy, bw, 72, 20); x.fillStyle = col(mixv([20, 26, 44], BLUEV, .35 + .65 * tap), 1); x.fill(); x.strokeStyle = col(HIV, .7); x.stroke(); x.restore();
+    claim(X0, Y + dy, ST.w - 56, 72, 'obj', 'buttons', da);
+    text('Reject', X0 + bw / 2, Y + dy + 36, { size: 28, fam: 'Inter Tight', weight: 600, color: MUTED, alpha: da });
+    text('Approve', X0 + bw * 1.5 + 20, Y + dy + 36, { size: 28, fam: 'Inter Tight', weight: 600, alpha: da });
+    const rp = seg(t, tY, tY + .7);
+    if (rp > 0 && rp < 1) { x.save(); x.globalAlpha = da * (1 - rp); x.strokeStyle = FG; x.lineWidth = 3; x.beginPath(); x.arc(X0 + bw * 1.5 + 20, Y + dy + 36, 20 + EIN(rp) * 120, 0, Math.PI * 2); x.stroke(); x.restore(); }
+  }
+}
+// ---------- pane B: permissions (money) ----------
+const PERMS = [['Research and drafts', 'Always allow', 1], ['Sending to someone new', 'Ask each time', 0], ['Signing in', 'Ask each time', 0], ['Payments', 'Never automatic', 0]];
+function perms(t, sa) {
+  const t0 = S('money') - .05, out = S('stop') - .15;
+  if (t < t0 - .1 || t > out + .1) return;
+  const tA = wf('money', 'always'), tTap = wf('money', 'allow') + .1, tPay = wf('money', 'pay');
+  for (let i = 0; i < 4; i++) {
+    const ga = enter(t, t0 + i * .05, .4) * leave(t, out, .3) * sa; if (ga <= 0) continue;
+    const dy = (1 - enter(t, t0 + i * .05, .4)) * 24;
+    const lockK = i === 3 ? enter(t, tTap + .15, .3) : 0;
+    const R = row(i, ga, dy, { title: PERMS[i][0], edge: mixv(LINEV, WARNV, lockK), edgeA: .22 + .5 * lockK, edgeW: 1.5 + lockK });
+    text(PERMS[i][0], R.X0 + 40, R.Y + 48, { size: 36, fam: 'Inter Tight', weight: 600, ls: -.5, align: 'left', alpha: ga });
+    text(PERMS[i][1], R.X0 + 40, R.Y + 90, { size: 20, fam: 'IBM Plex Mono', weight: 500, ls: 1, align: 'left', color: i === 3 ? WARN : i === 0 ? BLUEHI : MUTED, alpha: ga });
+    let on = PERMS[i][2];
+    if (i === 3) on = .35 * Math.sin(Math.PI * seg(t, tTap, tTap + .45));     // tries to move, returns
+    toggle(R.X0 + R.w - 70, R.Y + RH / 2, on, ga, i === 3 ? WARNV : BLUEV);
+    if (i === 3) lockGlyph(R.X0 + R.w - 150, R.Y + RH / 2 + 4, 44, WARNV, ga * enter(t, tA - .1, .3));
+  }
+  // the hand reaches for the payments switch
+  const ca = vis(t, tA - .3, tTap + .7, .3, .3) * sa;
+  if (ca > 0) { const p = move(t, tA - .3, .5), R3 = ROWY(3); const tx = ST.x + ST.w - 28 - 70 + 6, ty = R3 + RH / 2 + 6; tapHand(lerp(tx + 160, tx, p), lerp(ty + 260, ty, p), ca, seg(t, tTap - .05, tTap + .1) * (1 - seg(t, tTap + .15, tTap + .35))); }
+  pillBelow('NO SETTING TURNS THIS OFF FOR MONEY', vis(t, tPay - .1, out, .4, .3) * sa, WARNV);
+}
+function tapHand(X, Y, a, press) {               // a fingertip marker (no cursor arrow in an app)
+  if (a <= .003) return;
+  x.save(); x.globalAlpha = a; x.fillStyle = col(FGV, .9); x.shadowColor = 'rgba(0,0,0,.5)'; x.shadowBlur = 20;
+  x.beginPath(); x.arc(X, Y, 26 * (1 - .15 * press), 0, Math.PI * 2); x.fill();
+  x.shadowBlur = 0; x.strokeStyle = col(HIV, .8 * a); x.lineWidth = 3; x.beginPath(); x.arc(X, Y, 34 + 10 * press, 0, Math.PI * 2); x.stroke(); x.restore();
+}
+function pillBelow(str, a, v) { pill(str, CX, ST.y + ST.h + 70, a, v, 19); }
+// ---------- pane C: running agents and the Stop key ----------
+const AGENTS = [['Finance agent', 'reconciling April'], ['Legal agent', 'reviewing 14 contracts'], ['Operations agent', 'sorting requests'], ['Sales agent', 'drafting follow-ups']];
+function agents(t, sa) {
+  const t0 = S('stop') - .1, out = S('result') - .15;
+  if (t < t0 - .1 || t > out + .1) return;
+  const tSt = wf('stop', 'halts'), st = enter(t, tSt, .3);
+  for (let i = 0; i < 4; i++) {
+    const ga = enter(t, t0 + i * .05, .4) * sa; if (ga <= 0) continue;
+    const dy = (1 - enter(t, t0 + i * .05, .4)) * 24;
+    const R = row(i, ga * (1 - .35 * st), dy, { title: AGENTS[i][0], edge: mixv(LINEV, WARNV, st), edgeA: .22 + .3 * st });
+    const tf = Math.min(t, tSt);                                   // everything freezes at the press
+    statusIcon(R.X0 + 56, R.Y + RH / 2 - 6, t >= tSt ? 'stop' : 'run', ga, tf, i * 1.3);
+    text(AGENTS[i][0], R.X0 + 104, R.Y + 44, { size: 36, fam: 'Inter Tight', weight: 600, ls: -.5, align: 'left', alpha: ga * (1 - .35 * st) });
+    text(st > .5 ? 'stopped' : AGENTS[i][1], R.X0 + 104, R.Y + 88, { size: 21, fam: 'IBM Plex Mono', weight: 500, ls: 1, align: 'left', color: st > .5 ? WARN : MUTED, alpha: ga });
+    const p = .15 + .7 * ((tf - t0) * (.12 + .05 * i) + hash(i) * .5) % .85;
+    x.save(); x.globalAlpha = ga; rr(R.X0 + 104, R.Y + RH - 18, R.w - 140, 5, 2.5); x.fillStyle = col(LINEV, .12); x.fill();
+    rr(R.X0 + 104, R.Y + RH - 18, (R.w - 140) * p, 5, 2.5); x.fillStyle = col(mixv(HIV, WARNV, st), .9); x.fill(); x.restore();
+  }
+  // the Stop key, under the panel
+  const ka = enter(t, S('stop') + .25, .4) * sa, Y = ST.y + ST.h + 105, press = seg(t, tSt - .12, tSt) * (1 - seg(t, tSt, tSt + .25));
+  if (ka > 0) {
+    const r = 74 * (1 - .06 * press);
+    x.save(); x.globalAlpha = ka; x.shadowColor = col(WARNV, .7); x.shadowBlur = 40 + 30 * st;
+    x.beginPath(); x.arc(CX, Y + (1 - ka) * 20, r, 0, Math.PI * 2); x.fillStyle = col(mixv([60, 18, 28], WARNV, .55 + .45 * st), 1); x.fill();
+    x.shadowBlur = 0; x.strokeStyle = col(WARNV, 1); x.lineWidth = 3; x.stroke(); x.restore();
+    claim(CX - 74, Y - 74, 148, 148, 'obj', 'stop key', ka);
+    text('STOP', CX, Y + (1 - ka) * 20 + 2, { size: 34, fam: 'Inter Tight', weight: 700, ls: 2, alpha: ka });
+    const rp = seg(t, tSt, tSt + 1.0);
+    if (rp > 0 && rp < 1) { x.save(); x.globalAlpha = (1 - rp) * .7; x.strokeStyle = WARN; x.lineWidth = 3; x.beginPath(); x.arc(CX, Y, 80 + EIN(rp) * 600, 0, Math.PI * 2); x.stroke(); x.restore(); }
+  }
+}
+// ---------- below the panel: the four gates (ask) and the record (yes) ----------
+function below(t) {
+  const sa = stageAlpha(t); if (sa <= 0) return;
+  const gates = [['PAYING', 'paying'], ['NEW RECIPIENT', 'someone'], ['SIGN-IN', 'signing'], ['DELETION', 'deleting']];
+  const ga0 = leave(t, S('yes') - .1, .3) * sa;
+  if (ga0 > 0) {
+    x.save(); x.font = font(18, 500, 'IBM Plex Mono'); x.letterSpacing = '3px'; const ws = gates.map(g => x.measureText(g[0]).width + 40); x.restore();
+    const gap = 16, tot = ws.reduce((p, q) => p + q, 0) + gap * 3; let X = CX - tot / 2;
+    gates.forEach(([lbl, w], i) => { const a = enter(t, wf('ask', w) - .1, .35) * ga0; pill(lbl, X + ws[i] / 2, ST.y + ST.h + 70 + (1 - enter(t, wf('ask', w) - .1, .35)) * 16, a, AMBERV, 18); X += ws[i] + gap; });
+  }
+  const LOG = [['14:01', 'Agent drafted the payment', 'step'], ['14:02', 'Approved by you', 'approval'], ['14:02', 'Payment sent · recorded', 'recorded']];
+  const la = leave(t, S('money') - .15, .3) * sa;
+  LOG.forEach(([tm, s, w], i) => {
+    const a = enter(t, wf('yes', w) - .1, .35) * la; if (a <= 0) return;
+    const Y = ST.y + ST.h + 50 + i * 44 + (1 - enter(t, wf('yes', w) - .1, .35)) * 14;
+    text(tm, CX - 300, Y, { size: 21, fam: 'IBM Plex Mono', weight: 500, ls: 1, align: 'left', color: BLUEHI, alpha: a });
+    text(s, CX - 200, Y, { size: 21, fam: 'IBM Plex Mono', weight: 500, ls: 1, align: 'left', color: i === 1 ? FG : MUTED, alpha: a });
+  });
+}
+
+// ---------- result: the title ----------
+function result(t) {
+  const t0 = S('result') - .1; if (t < t0 || t > S('brand') + .1) return;
+  const out = leave(t, S('brand') - .02, .3), ws = C.result.words;
+  const lines = [['Smart', 'acts.'], ['Wise', 'asks.']];
+  let wi = 0;
+  x.save(); x.font = font(150, 600, 'Inter Tight'); x.letterSpacing = '-4px'; const sp = x.measureText(' ').width; x.restore();
+  lines.forEach((ln, li) => {
+    x.save(); x.font = font(150, 600, 'Inter Tight'); x.letterSpacing = '-4px'; const ww = ln.map(w => x.measureText(w).width); x.restore();
+    let X = CX - (ww[0] + ww[1] + sp) / 2; const Y = 800 + li * 180;
+    ln.forEach((w, j) => {
+      const p = enter(t, ws[wi++][1] - .12, .4), hi = li === 1;
+      text(w, X, Y + (1 - p) * 30, { size: 150, fam: 'Inter Tight', weight: 600, ls: -4, align: 'left', alpha: p * out * (li === 0 ? .75 : 1), color: hi ? BLUEHI : FG, glow: hi ? col(BLUEV, .9) : null, glowR: 40 });
+      X += ww[j] + sp;
+    });
+  });
+}
+
+// ---------- top card ----------
+function topCard(t) {
+  const cards = [
+    { t0: -1, t1: IMP - .35, img: null, over: 'AGENTIC AI TODAY', name: 'Who checks the agents?' },
+    { t0: S('turn') - .05, t1: S('work') - .12, img: 'office', over: 'WISE OFFICE', name: 'Your best new hire' },
+    { t0: S('work') - .05, t1: S('ask') - .12, img: 'office', over: 'WISE AGENTS', name: 'The routine, done' },
+    { t0: S('ask') - .05, t1: S('yes') - .12, img: 'office', over: 'ASKS BEFORE IT ACTS', name: 'It waits for a person' },
+    { t0: S('yes') - .05, t1: S('money') - .12, img: 'office', over: 'YOUR CALL', name: 'Every step recorded' },
+    { t0: S('money') - .05, t1: S('stop') - .12, img: 'office', over: 'PERMISSIONS', name: 'Money always asks' },
+    { t0: S('stop') - .05, t1: S('result') - .25, img: 'office', over: 'ONE KEY', name: 'Stop halts them all' }];
+  for (const cd of cards) {
+    const a = vis(t, cd.t0, cd.t1, .4, .25); if (a <= 0) continue;
+    const y = cd.img ? 290 : 200, yy = y + (1 - enter(t, cd.t0)) * 24;
+    x.save(); x.font = font(58, 600, 'Inter Tight'); x.letterSpacing = '-1px'; const nw = x.measureText(cd.name).width; x.restore();
+    const isz = cd.img ? 104 : 0, gap = cd.img ? 28 : 0, X0 = CX - (isz + gap + nw) / 2;
+    if (cd.img) { x.save(); x.shadowColor = col(BLUEV, .6 * a); x.shadowBlur = 40; icon(IMG[cd.img], X0 + isz / 2, yy, isz, a, 'card icon'); x.restore(); }
+    text(cd.over, X0 + isz + gap, yy - 36, { size: 22, fam: 'IBM Plex Mono', weight: 500, ls: 4, align: 'left', color: cd.img ? BLUEHI : MUTED, alpha: a });
+    text(cd.name, X0 + isz + gap, yy + 18, { size: 58, fam: 'Inter Tight', weight: 600, ls: -1, align: 'left', alpha: a });
+  }
+}
+// ---------- kinetic captions ----------
+const KEY = /^(Four|ten|one|five|Wise|Office|Data|agents|hire|person|approve|recorded|Stop|asks|wisedatasg)$/;
+const RED = /^(without|pay|wrong)$/;
+let CHUNKS = null;
+// Caption rule (user's standing rule): never one or two orphan words on a second line —
+// one line (font may shrink) or two lines balanced to at most 70/30; long sentences split at the comma nearest the middle.
+function capFont(size) { x.font = font(size, 600, 'Inter Tight'); x.letterSpacing = '-1px'; }
+const wordsW = ws => x.measureText(ws.map(w => w[0]).join(' ')).width;
+function layoutChunk(ws, big) {
+  const S0 = big ? 66 : 54, SMIN = big ? 52 : 42, maxW = 940;
+  for (let sz = S0; sz >= SMIN; sz -= 2) { capFont(sz); if (wordsW(ws) <= maxW) return { size: sz, rows: [ws] }; }
+  for (let sz = S0; sz >= SMIN + 4; sz -= 2) {
+    capFont(sz); let best = null;
+    for (let i = 1; i < ws.length; i++) {
+      const A = wordsW(ws.slice(0, i)), B = wordsW(ws.slice(i)), mx = Math.max(A, B), mn = Math.min(A, B);
+      if (mx > maxW || mn / mx < .43) continue;
+      const score = mx - (/[,:;.]$/.test(ws[i - 1][0]) ? 60 : 0);
+      if (!best || score < best.score) best = { score, i };
+    }
+    if (best) return { size: sz, rows: [ws.slice(0, best.i), ws.slice(best.i)] };
+  }
+  return null;
+}
+function splitWords(ws) {
+  let best = -1, bd = 1e9;
+  ws.forEach((w, i) => { if (/[,:;]$/.test(w[0]) && i >= 2 && ws.length - i - 1 >= 2) { const d = Math.abs(i + 1 - ws.length / 2); if (d < bd) { bd = d; best = i; } } });
+  if (best < 0) best = Math.ceil(ws.length / 2) - 1;
+  return [ws.slice(0, best + 1), ws.slice(best + 1)];
+}
+function buildChunks() {
+  CHUNKS = []; x.save();
+  for (const k of ['hook1', 'hook2', 'turn', 'work', 'ask', 'yes', 'money', 'stop', 'brand']) {
+    const cu = C[k], big = k === 'hook1' || k === 'hook2' || k === 'turn';
+    for (const sg of cu.sentences) {
+      const ws = cu.words.filter(w => w[1] >= sg.start - .001 && w[1] <= sg.end);
+      const place = (part, last) => { const L = layoutChunk(part, big); if (L) { CHUNKS.push({ k, big, words: part, ...L, end: last ? sg.end : null }); return; }
+        const [p1, p2] = splitWords(part); place(p1, false); place(p2, last); };
+      if (!big && ws.length > 12) { const [a, b] = splitWords(ws); place(a, false); place(b, true); } else place(ws, true);
+    }
+  }
+  x.restore();
+  CHUNKS.forEach((ch, i) => { const nx = CHUNKS[i + 1]; ch.t0 = i === 0 ? -1 : ch.words[0][1] - .22; ch.t1 = nx ? Math.min(nx.words[0][1] - .22, (ch.end || nx.words[0][1]) + .9) : ch.end + .6; });
+}
+function captions(t) {
+  if (!CHUNKS) buildChunks();
+  for (const ch of CHUNKS) {
+    const a = Math.min(enter(t, ch.t0, .25), leave(t, ch.t1, .18)); if (a <= 0) continue;
+    const lh = ch.size * 1.2;
+    x.save(); capFont(ch.size); const sp = x.measureText(' ').width;
+    const yBase = 1600 - (ch.rows.length - 1) * lh, dy = (1 - enter(t, ch.t0, .4)) * 16;
+    ch.rows.forEach((row, ri) => {
+      const ww = row.map(w => x.measureText(w[0]).width), tw = ww.reduce((p, q) => p + q, 0) + sp * (row.length - 1);
+      let X = CX - tw / 2; const Y = yBase + ri * lh + dy;
+      claim(X, Y - ch.size * .55, tw, ch.size * 1.1, 'text', 'caption: ' + row.map(w => w[0]).join(' '), a);
+      row.forEach(([w, wt], j) => {
+        const on = enter(t, wt - .05, .2), bare = w.replace(/[^A-Za-z0-9]/g, ''), kw = KEY.test(bare), rd = RED.test(bare);
+        x.globalAlpha = a * (.32 + .68 * on);
+        x.fillStyle = (kw || rd) && on > 0 ? col(mixv(FGV, rd ? WARNV : HIV, on), 1) : FG;
+        x.shadowColor = kw || rd ? col(rd ? WARNV : BLUEV, .8 * on) : 'transparent'; x.shadowBlur = kw || rd ? 26 : 0;
+        x.textAlign = 'left'; x.textBaseline = 'middle'; x.fillText(w, X, Y - 5 * (1 - on)); X += ww[j] + sp;
+      });
+    });
+    x.restore();
+  }
+}
+
+// ---------- 9. brand end card ----------
+function brand(t) {
+  const t0 = S('brand') - .05; if (t < t0) return;
+  const p = enter(t, t0, .6), y = 620;
+  glowDot(CX, y, 420, BLUEV, .3 * p);
+  const sw = seg(t, t0, t0 + 1.0); if (sw < 1) { x.strokeStyle = col(HIV, (1 - sw) * .6); x.lineWidth = 3; x.beginPath(); x.arc(CX, y, 150 + EIN(sw) * 560, 0, Math.PI * 2); x.stroke(); }
+  const size = 260 * lerp(.88, 1, p);
+  x.save(); x.shadowColor = col(BLUEV, .9); x.shadowBlur = 80; icon(IMG.office, CX, y, size, p, 'brand icon'); x.restore();
+  const q = seg(t, t0 + .7, t0 + 1.5);
+  if (q > 0 && q < 1) { x.save(); rr(CX - size / 2 + 8, y - size / 2 + 8, size - 16, size - 16, size * .22); x.clip(); x.globalCompositeOperation = 'lighter';
+    const sx_ = lerp(CX - size, CX + size, EMOVE(q)), g = x.createLinearGradient(sx_ - 80, y - 80, sx_ + 80, y + 80);
+    g.addColorStop(0, 'rgba(255,255,255,0)'); g.addColorStop(.5, 'rgba(255,255,255,.3)'); g.addColorStop(1, 'rgba(255,255,255,0)'); x.fillStyle = g; x.fillRect(CX - size, y - size, size * 2, size * 2); x.restore(); }
+  const na = enter(t, t0 + .3);
+  text('Wise Office', CX, 850 + (1 - na) * 20, { size: 76, fam: 'Inter Tight', weight: 600, ls: -2, alpha: na });
+  const la = enter(t, t0 + .65), LW = 520, LH = LW * 162 / 607;
+  if (la > 0) { text('BY', CX, 945, { size: 20, fam: 'IBM Plex Mono', weight: 500, ls: 5, color: MUTED, alpha: la });
+    x.save(); x.globalAlpha = la; x.drawImage(IMG.logo, CX - LW / 2, 985 + (1 - la) * 20, LW, LH); claim(CX - LW / 2, 985, LW, LH, 'obj', 'wordmark', la); x.restore(); }
+  const ca = enter(t, wf('brand', 'see') - .1);
+  if (ca > 0) { x.save(); x.globalAlpha = ca; x.fillStyle = col(LINEV, .6); x.fillRect(CX - 30, 1185, 60, 2); x.restore();
+    text('wisedata.sg', CX, 1250 + (1 - ca) * 16, { size: 40, fam: 'IBM Plex Mono', weight: 500, ls: 5, color: BLUEHI, alpha: ca, glow: col(BLUEV, .8), glowR: 20 }); }
+}
+
+// ---------- post: bloom + vignette + grain ----------
+const small = document.createElement('canvas'); small.width = 270; small.height = 480; const sx = small.getContext('2d');
+let grain = null;
+function makeGrain() {
+  const g = document.createElement('canvas'); g.width = g.height = 256; const gx = g.getContext('2d'); const d = gx.createImageData(256, 256); let s = 12345;
+  for (let i = 0; i < d.data.length; i += 4) { s = (s * 1103515245 + 12345) & 0x7fffffff; d.data[i] = d.data[i + 1] = d.data[i + 2] = s % 256; d.data[i + 3] = 12; }
+  gx.putImageData(d, 0, 0); grain = g;
+}
+function post(t) {
+  sx.clearRect(0, 0, 270, 480); sx.filter = 'blur(7px) brightness(1.4)'; sx.drawImage(c, 0, 0, 270, 480); sx.filter = 'none';
+  x.save(); x.globalCompositeOperation = 'screen'; x.globalAlpha = .32; x.drawImage(small, 0, 0, W, H); x.restore();
+  const v = x.createRadialGradient(CX, H / 2, H * .3, CX, H / 2, H * .78); v.addColorStop(0, 'rgba(0,0,0,0)'); v.addColorStop(1, 'rgba(0,0,0,.6)'); x.fillStyle = v; x.fillRect(0, 0, W, H);
+  x.save(); x.globalCompositeOperation = 'overlay'; const o = Math.floor(t * 30) % 5; x.fillStyle = x.createPattern(grain, 'repeat'); x.translate(o * 61, o * 37); x.fillRect(-256, -256, W + 512, H + 512); x.restore();
+  const f = Math.max(0, 1 - Math.abs(t - IMP) / .12) * .4; if (f > 0) { x.fillStyle = `rgba(200,215,255,${f})`; x.fillRect(0, 0, W, H); }
+  const br = wf('stop', 'halts'), rf = Math.max(0, 1 - Math.abs(t - br) / .1) * .14; if (rf > 0) { x.fillStyle = `rgba(226,103,122,${rf})`; x.fillRect(0, 0, W, H); }
+}
+
+function draw(t) {
+  if (!grain) makeGrain();
+  CLAIMS = [];
+  x.setTransform(1, 0, 0, 1, 0, 0); x.globalAlpha = 1; x.globalCompositeOperation = 'source-over'; x.filter = 'none';
+  background(t);
+  const z = camZ(t);
+  x.save(); x.translate(CX, CY); x.scale(z, z); x.translate(-CX, -CY);
+  hook(t); stage(t); below(t);
+  x.restore();
+  result(t); topCard(t); captions(t); brand(t);
+  post(t);
+}
+window.draw = draw;
+window.ready = (async () => {
+  TL = await (await fetch('timeline.json')).json(); C = TL.cues; DUR = TL.dur; IMP = C.impact; window.DUR = DUR;
+  const files = { wd: 'lg-wd', gd: 'lg-gd', office: 'lg-office', logo: 'logo' };
+  await Promise.all(Object.entries(files).map(([k, f]) => new Promise((ok, no) => { const im = new Image(); im.onload = ok; im.onerror = no; im.src = `../brand/logos/${f}.png`; IMG[k] = im; })));
+  await Promise.all(['600 60px "Inter Tight"', '500 30px "IBM Plex Sans"', '400 30px "IBM Plex Sans"', '500 20px "IBM Plex Mono"', '400 20px "IBM Plex Mono"'].map(f => document.fonts.load(f)));
+  return DUR;
+})();
+if (!navigator.webdriver) window.ready.then(() => { const s0 = performance.now(); (function loop() { draw(((performance.now() - s0) / 1000) % DUR); requestAnimationFrame(loop); })(); });
+</script></body></html>

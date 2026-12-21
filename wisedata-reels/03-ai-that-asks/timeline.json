@@ -1,0 +1,626 @@
+{
+ "dur": 48.16,
+ "cues": {
+  "hook1": {
+   "start": 0.3,
+   "end": 5.32,
+   "text": "Four in ten companies already let AI make decisions without a person's approval.",
+   "words": [
+    [
+     "Four",
+     0.3
+    ],
+    [
+     "in",
+     0.624
+    ],
+    [
+     "ten",
+     0.84
+    ],
+    [
+     "companies",
+     1.11
+    ],
+    [
+     "already",
+     1.705
+    ],
+    [
+     "let",
+     2.191
+    ],
+    [
+     "AI",
+     2.461
+    ],
+    [
+     "make",
+     2.677
+    ],
+    [
+     "decisions",
+     3.001
+    ],
+    [
+     "without",
+     3.595
+    ],
+    [
+     "a",
+     4.082
+    ],
+    [
+     "person's",
+     4.244
+    ],
+    [
+     "approval.",
+     4.73
+    ]
+   ],
+   "sentences": [
+    {
+     "text": "Four in ten companies already let AI make decisions without a person's approval.",
+     "start": 0.3,
+     "end": 5.27
+    }
+   ]
+  },
+  "hook2": {
+   "start": 5.62,
+   "end": 9.08,
+   "text": "Only one in five has a mature way to govern those agents.",
+   "words": [
+    [
+     "Only",
+     5.62
+    ],
+    [
+     "one",
+     5.917
+    ],
+    [
+     "in",
+     6.164
+    ],
+    [
+     "five",
+     6.361
+    ],
+    [
+     "has",
+     6.658
+    ],
+    [
+     "a",
+     6.905
+    ],
+    [
+     "mature",
+     7.053
+    ],
+    [
+     "way",
+     7.449
+    ],
+    [
+     "to",
+     7.696
+    ],
+    [
+     "govern",
+     7.893
+    ],
+    [
+     "those",
+     8.289
+    ],
+    [
+     "agents.",
+     8.635
+    ]
+   ],
+   "sentences": [
+    {
+     "text": "Only one in five has a mature way to govern those agents.",
+     "start": 5.62,
+     "end": 9.03
+    }
+   ]
+  },
+  "turn": {
+   "start": 10.13,
+   "end": 12.486,
+   "text": "Wise Office works like your best new hire.",
+   "words": [
+    [
+     "Wise",
+     10.13
+    ],
+    [
+     "Office",
+     10.407
+    ],
+    [
+     "works",
+     10.776
+    ],
+    [
+     "like",
+     11.099
+    ],
+    [
+     "your",
+     11.375
+    ],
+    [
+     "best",
+     11.652
+    ],
+    [
+     "new",
+     11.929
+    ],
+    [
+     "hire.",
+     12.159
+    ]
+   ],
+   "sentences": [
+    {
+     "text": "Wise Office works like your best new hire.",
+     "start": 10.13,
+     "end": 12.436
+    }
+   ]
+  },
+  "work": {
+   "start": 12.886,
+   "end": 19.202,
+   "text": "Its agents research, draft and reconcile from your company's files, and the routine work simply gets done.",
+   "words": [
+    [
+     "Its",
+     12.886
+    ],
+    [
+     "agents",
+     13.135
+    ],
+    [
+     "research,",
+     13.532
+    ],
+    [
+     "draft",
+     14.179
+    ],
+    [
+     "and",
+     14.527
+    ],
+    [
+     "reconcile",
+     14.776
+    ],
+    [
+     "from",
+     15.323
+    ],
+    [
+     "your",
+     15.621
+    ],
+    [
+     "company's",
+     15.92
+    ],
+    [
+     "files,",
+     16.417
+    ],
+    [
+     "and",
+     16.914
+    ],
+    [
+     "the",
+     17.163
+    ],
+    [
+     "routine",
+     17.411
+    ],
+    [
+     "work",
+     17.859
+    ],
+    [
+     "simply",
+     18.157
+    ],
+    [
+     "gets",
+     18.555
+    ],
+    [
+     "done.",
+     18.854
+    ]
+   ],
+   "sentences": [
+    {
+     "text": "Its agents research, draft and reconcile from your company's files, and the routine work simply gets done.",
+     "start": 12.886,
+     "end": 19.152
+    }
+   ]
+  },
+  "ask": {
+   "start": 19.652,
+   "end": 24.762,
+   "text": "But paying, sending to someone new, signing in or deleting always waits for a person.",
+   "words": [
+    [
+     "But",
+     19.652
+    ],
+    [
+     "paying,",
+     19.895
+    ],
+    [
+     "sending",
+     20.43
+    ],
+    [
+     "to",
+     20.868
+    ],
+    [
+     "someone",
+     21.063
+    ],
+    [
+     "new,",
+     21.501
+    ],
+    [
+     "signing",
+     21.89
+    ],
+    [
+     "in",
+     22.328
+    ],
+    [
+     "or",
+     22.523
+    ],
+    [
+     "deleting",
+     22.717
+    ],
+    [
+     "always",
+     23.204
+    ],
+    [
+     "waits",
+     23.593
+    ],
+    [
+     "for",
+     23.934
+    ],
+    [
+     "a",
+     24.177
+    ],
+    [
+     "person.",
+     24.323
+    ]
+   ],
+   "sentences": [
+    {
+     "text": "But paying, sending to someone new, signing in or deleting always waits for a person.",
+     "start": 19.652,
+     "end": 24.712
+    }
+   ]
+  },
+  "yes": {
+   "start": 25.312,
+   "end": 29.651,
+   "text": "You approve it in one tap, and every step and every approval is recorded.",
+   "words": [
+    [
+     "You",
+     25.312
+    ],
+    [
+     "approve",
+     25.553
+    ],
+    [
+     "it",
+     25.987
+    ],
+    [
+     "in",
+     26.179
+    ],
+    [
+     "one",
+     26.372
+    ],
+    [
+     "tap,",
+     26.613
+    ],
+    [
+     "and",
+     26.999
+    ],
+    [
+     "every",
+     27.24
+    ],
+    [
+     "step",
+     27.577
+    ],
+    [
+     "and",
+     27.866
+    ],
+    [
+     "every",
+     28.107
+    ],
+    [
+     "approval",
+     28.444
+    ],
+    [
+     "is",
+     28.926
+    ],
+    [
+     "recorded.",
+     29.119
+    ]
+   ],
+   "sentences": [
+    {
+     "text": "You approve it in one tap, and every step and every approval is recorded.",
+     "start": 25.312,
+     "end": 29.601
+    }
+   ]
+  },
+  "money": {
+   "start": 30.151,
+   "end": 34.162,
+   "text": "No setting, not even always allow, lets an agent pay on its own.",
+   "words": [
+    [
+     "No",
+     30.151
+    ],
+    [
+     "setting,",
+     30.347
+    ],
+    [
+     "not",
+     30.933
+    ],
+    [
+     "even",
+     31.178
+    ],
+    [
+     "always",
+     31.471
+    ],
+    [
+     "allow,",
+     31.863
+    ],
+    [
+     "lets",
+     32.352
+    ],
+    [
+     "an",
+     32.645
+    ],
+    [
+     "agent",
+     32.841
+    ],
+    [
+     "pay",
+     33.183
+    ],
+    [
+     "on",
+     33.427
+    ],
+    [
+     "its",
+     33.623
+    ],
+    [
+     "own.",
+     33.867
+    ]
+   ],
+   "sentences": [
+    {
+     "text": "No setting, not even always allow, lets an agent pay on its own.",
+     "start": 30.151,
+     "end": 34.112
+    }
+   ]
+  },
+  "stop": {
+   "start": 34.662,
+   "end": 38.628,
+   "text": "And if anything looks wrong, one Stop key halts every agent at once.",
+   "words": [
+    [
+     "And",
+     34.662
+    ],
+    [
+     "if",
+     34.898
+    ],
+    [
+     "anything",
+     35.087
+    ],
+    [
+     "looks",
+     35.558
+    ],
+    [
+     "wrong,",
+     35.889
+    ],
+    [
+     "one",
+     36.361
+    ],
+    [
+     "Stop",
+     36.596
+    ],
+    [
+     "key",
+     36.879
+    ],
+    [
+     "halts",
+     37.115
+    ],
+    [
+     "every",
+     37.446
+    ],
+    [
+     "agent",
+     37.776
+    ],
+    [
+     "at",
+     38.106
+    ],
+    [
+     "once.",
+     38.295
+    ]
+   ],
+   "sentences": [
+    {
+     "text": "And if anything looks wrong, one Stop key halts every agent at once.",
+     "start": 34.662,
+     "end": 38.578
+    }
+   ]
+  },
+  "result": {
+   "start": 39.228,
+   "end": 40.964,
+   "text": "Smart acts. Wise asks.",
+   "words": [
+    [
+     "Smart",
+     39.228
+    ],
+    [
+     "acts.",
+     39.621
+    ],
+    [
+     "Wise",
+     40.24
+    ],
+    [
+     "asks.",
+     40.577
+    ]
+   ],
+   "sentences": [
+    {
+     "text": "Smart acts. Wise asks.",
+     "start": 39.228,
+     "end": 40.914
+    }
+   ]
+  },
+  "brand": {
+   "start": 41.514,
+   "end": 46.265,
+   "text": "Wise Office by Wise Data. See how it works at wisedata.sg.",
+   "words": [
+    [
+     "Wise",
+     41.514
+    ],
+    [
+     "Office",
+     41.906
+    ],
+    [
+     "by",
+     42.428
+    ],
+    [
+     "Wise",
+     42.689
+    ],
+    [
+     "Data.",
+     43.081
+    ],
+    [
+     "See",
+     43.799
+    ],
+    [
+     "how",
+     44.126
+    ],
+    [
+     "it",
+     44.452
+    ],
+    [
+     "works",
+     44.713
+    ],
+    [
+     "at",
+     45.17
+    ],
+    [
+     "wisedata.sg.",
+     45.431
+    ]
+   ],
+   "sentences": [
+    {
+     "text": "Wise Office by Wise Data. See how it works at wisedata.sg.",
+     "start": 41.514,
+     "end": 46.215
+    }
+   ]
+  },
+  "impact": 9.83
+ }
+}
