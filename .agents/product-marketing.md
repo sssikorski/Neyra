@@ -338,6 +338,8 @@ OnWise Free — US$0 через Wise Office, OnWise Pro — US$9.99/мес. Об
 
 | Date | Learning | Evidence | Applies to | Status |
 |---|---|---|---|---|
+| 2026-12-21 | Сценарий каждого ролика сначала идёт на утверждение: текст, самооценка, ожидаемый эффект на аудиторию, риски и варианты | Указание пользователя (Reel 04) | Reels | active |
+| 2026-12-21 | В каждом ролике, где данные переходят между сторонами, есть строка про шифрование. OnWise: «every message, call and document in the room is encrypted» (со слов пользователя). PQ — только «every file you share is wrapped in hybrid post-quantum encryption» | Указание пользователя (Reel 04); сайт OnWise: «Files and room memory are encrypted on your devices» | Reels, тексты | active |
 | 2026-12-21 | Reels держим в 40–50 с и заканчиваем устным призывом с адресом сайта | Разбор Reel 01 скиллами copy-editing и social (68 с, без CTA); Reel 02 сделан по этому правилу. Данных удержания пока нет | Reels | watch |
 | 2026-12-21 | Первый кадр ролика уже содержит объект и заголовок, без тёмного вступления | QA Reel 02: blackdetect нашёл 0.43 с темноты в начале | видео | active |
 | 2026-12-21 | Пост-квантовость подаём точно: “post-quantum encryption built in”, “designed for the post-quantum transition”, но не «fully» | Trust Center + запрос пользователя усилить PQ (Reel 01 v4) | все тексты | active |

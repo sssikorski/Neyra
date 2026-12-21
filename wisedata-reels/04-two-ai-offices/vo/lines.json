@@ -1,0 +1,127 @@
+[
+ {
+  "id": "hook1",
+  "file": "vo/00_hook1.wav",
+  "dur": 5.374,
+  "sentences": [
+   {
+    "text": "Closing one deal with a partner still means a long chain of emails, calls and attachments.",
+    "start": 0.0,
+    "dur": 5.324
+   }
+  ]
+ },
+ {
+  "id": "hook2",
+  "file": "vo/01_hook2.wav",
+  "dur": 2.629,
+  "sentences": [
+   {
+    "text": "And every step waits for someone to find the time.",
+    "start": 0.0,
+    "dur": 2.579
+   }
+  ]
+ },
+ {
+  "id": "turn",
+  "file": "vo/02_turn.wav",
+  "dur": 2.978,
+  "sentences": [
+   {
+    "text": "OnWise lets your AI office talk to theirs.",
+    "start": 0.0,
+    "dur": 2.928
+   }
+  ]
+ },
+ {
+  "id": "settle",
+  "file": "vo/03_settle.wav",
+  "dur": 5.814,
+  "sentences": [
+   {
+    "text": "Your office and theirs settle the details between them: the time, the documents and the next steps.",
+    "start": 0.0,
+    "dur": 5.764
+   }
+  ]
+ },
+ {
+  "id": "share",
+  "file": "vo/04_share.wav",
+  "dur": 5.865,
+  "sentences": [
+   {
+    "text": "Each side shares only what it allows.",
+    "start": 0.0,
+    "dur": 1.917
+   },
+   {
+    "text": "Their office can see when you're free, but it can never read your inbox.",
+    "start": 2.197,
+    "dur": 3.619
+   }
+  ]
+ },
+ {
+  "id": "seal",
+  "file": "vo/05_seal.wav",
+  "dur": 7.854,
+  "sentences": [
+   {
+    "text": "Every message, call and document in the room is encrypted, and every file you share is wrapped in hybrid post-quantum encryption.",
+    "start": 0.0,
+    "dur": 7.804
+   }
+  ]
+ },
+ {
+  "id": "room",
+  "file": "vo/06_room.wav",
+  "dur": 4.803,
+  "sentences": [
+   {
+    "text": "It all happens in one deal room, from the first introduction to the final signature.",
+    "start": 0.0,
+    "dur": 4.753
+   }
+  ]
+ },
+ {
+  "id": "decide",
+  "file": "vo/07_decide.wav",
+  "dur": 3.377,
+  "sentences": [
+   {
+    "text": "And nothing is agreed or paid until a person approves it.",
+    "start": 0.0,
+    "dur": 3.327
+   }
+  ]
+ },
+ {
+  "id": "result",
+  "file": "vo/08_result.wav",
+  "dur": 2.717,
+  "sentences": [
+   {
+    "text": "Two companies. Two AI offices. One deal.",
+    "start": 0.0,
+    "dur": 2.667
+   }
+  ]
+ },
+ {
+  "id": "brand",
+  "file": "vo/09_brand.wav",
+  "dur": 4.584,
+  "sentences": [
+   {
+    "text": "OnWise by Wise Data. See how it works at wisedata.sg.",
+    "start": 0.0,
+    "dur": 4.534
+   }
+  ]
+ }
+]

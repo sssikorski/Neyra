@@ -1,0 +1,695 @@
+{
+ "dur": 52.84,
+ "cues": {
+  "hook1": {
+   "start": 0.3,
+   "end": 5.674,
+   "text": "Closing one deal with a partner still means a long chain of emails, calls and attachments.",
+   "words": [
+    [
+     "Closing",
+     0.3
+    ],
+    [
+     "one",
+     0.744
+    ],
+    [
+     "deal",
+     0.99
+    ],
+    [
+     "with",
+     1.286
+    ],
+    [
+     "a",
+     1.582
+    ],
+    [
+     "partner",
+     1.73
+    ],
+    [
+     "still",
+     2.173
+    ],
+    [
+     "means",
+     2.518
+    ],
+    [
+     "a",
+     2.863
+    ],
+    [
+     "long",
+     3.011
+    ],
+    [
+     "chain",
+     3.307
+    ],
+    [
+     "of",
+     3.652
+    ],
+    [
+     "emails,",
+     3.849
+    ],
+    [
+     "calls",
+     4.392
+    ],
+    [
+     "and",
+     4.737
+    ],
+    [
+     "attachments.",
+     4.983
+    ]
+   ],
+   "sentences": [
+    {
+     "text": "Closing one deal with a partner still means a long chain of emails, calls and attachments.",
+     "start": 0.3,
+     "end": 5.624
+    }
+   ]
+  },
+  "hook2": {
+   "start": 5.974,
+   "end": 8.603,
+   "text": "And every step waits for someone to find the time.",
+   "words": [
+    [
+     "And",
+     5.974
+    ],
+    [
+     "every",
+     6.189
+    ],
+    [
+     "step",
+     6.49
+    ],
+    [
+     "waits",
+     6.748
+    ],
+    [
+     "for",
+     7.049
+    ],
+    [
+     "someone",
+     7.263
+    ],
+    [
+     "to",
+     7.65
+    ],
+    [
+     "find",
+     7.822
+    ],
+    [
+     "the",
+     8.08
+    ],
+    [
+     "time.",
+     8.295
+    ]
+   ],
+   "sentences": [
+    {
+     "text": "And every step waits for someone to find the time.",
+     "start": 5.974,
+     "end": 8.553
+    }
+   ]
+  },
+  "turn": {
+   "start": 9.653,
+   "end": 12.631,
+   "text": "OnWise lets your AI office talk to theirs.",
+   "words": [
+    [
+     "OnWise",
+     9.653
+    ],
+    [
+     "lets",
+     10.121
+    ],
+    [
+     "your",
+     10.473
+    ],
+    [
+     "AI",
+     10.824
+    ],
+    [
+     "office",
+     11.058
+    ],
+    [
+     "talk",
+     11.527
+    ],
+    [
+     "to",
+     11.878
+    ],
+    [
+     "theirs.",
+     12.113
+    ]
+   ],
+   "sentences": [
+    {
+     "text": "OnWise lets your AI office talk to theirs.",
+     "start": 9.653,
+     "end": 12.581
+    }
+   ]
+  },
+  "settle": {
+   "start": 13.031,
+   "end": 18.845,
+   "text": "Your office and theirs settle the details between them: the time, the documents and the next steps.",
+   "words": [
+    [
+     "Your",
+     13.031
+    ],
+    [
+     "office",
+     13.314
+    ],
+    [
+     "and",
+     13.692
+    ],
+    [
+     "theirs",
+     13.929
+    ],
+    [
+     "settle",
+     14.307
+    ],
+    [
+     "the",
+     14.685
+    ],
+    [
+     "details",
+     14.921
+    ],
+    [
+     "between",
+     15.346
+    ],
+    [
+     "them:",
+     15.771
+    ],
+    [
+     "the",
+     16.291
+    ],
+    [
+     "time,",
+     16.527
+    ],
+    [
+     "the",
+     16.952
+    ],
+    [
+     "documents",
+     17.189
+    ],
+    [
+     "and",
+     17.708
+    ],
+    [
+     "the",
+     17.945
+    ],
+    [
+     "next",
+     18.181
+    ],
+    [
+     "steps.",
+     18.464
+    ]
+   ],
+   "sentences": [
+    {
+     "text": "Your office and theirs settle the details between them: the time, the documents and the next steps.",
+     "start": 13.031,
+     "end": 18.795
+    }
+   ]
+  },
+  "share": {
+   "start": 19.295,
+   "end": 25.16,
+   "text": "Each side shares only what it allows. Their office can see when you're free, but it can never read your inbox.",
+   "words": [
+    [
+     "Each",
+     19.295
+    ],
+    [
+     "side",
+     19.556
+    ],
+    [
+     "shares",
+     19.818
+    ],
+    [
+     "only",
+     20.166
+    ],
+    [
+     "what",
+     20.428
+    ],
+    [
+     "it",
+     20.689
+    ],
+    [
+     "allows.",
+     20.863
+    ],
+    [
+     "Their",
+     21.492
+    ],
+    [
+     "office",
+     21.783
+    ],
+    [
+     "can",
+     22.116
+    ],
+    [
+     "see",
+     22.324
+    ],
+    [
+     "when",
+     22.532
+    ],
+    [
+     "you're",
+     22.782
+    ],
+    [
+     "free,",
+     23.073
+    ],
+    [
+     "but",
+     23.447
+    ],
+    [
+     "it",
+     23.655
+    ],
+    [
+     "can",
+     23.821
+    ],
+    [
+     "never",
+     24.029
+    ],
+    [
+     "read",
+     24.321
+    ],
+    [
+     "your",
+     24.57
+    ],
+    [
+     "inbox.",
+     24.82
+    ]
+   ],
+   "sentences": [
+    {
+     "text": "Each side shares only what it allows.",
+     "start": 19.295,
+     "end": 21.212
+    },
+    {
+     "text": "Their office can see when you're free, but it can never read your inbox.",
+     "start": 21.492,
+     "end": 25.111
+    }
+   ]
+  },
+  "seal": {
+   "start": 25.61,
+   "end": 33.464,
+   "text": "Every message, call and document in the room is encrypted, and every file you share is wrapped in hybrid post-quantum encryption.",
+   "words": [
+    [
+     "Every",
+     25.61
+    ],
+    [
+     "message,",
+     25.967
+    ],
+    [
+     "call",
+     26.579
+    ],
+    [
+     "and",
+     26.885
+    ],
+    [
+     "document",
+     27.14
+    ],
+    [
+     "in",
+     27.65
+    ],
+    [
+     "the",
+     27.854
+    ],
+    [
+     "room",
+     28.109
+    ],
+    [
+     "is",
+     28.415
+    ],
+    [
+     "encrypted,",
+     28.619
+    ],
+    [
+     "and",
+     29.333
+    ],
+    [
+     "every",
+     29.589
+    ],
+    [
+     "file",
+     29.946
+    ],
+    [
+     "you",
+     30.252
+    ],
+    [
+     "share",
+     30.507
+    ],
+    [
+     "is",
+     30.864
+    ],
+    [
+     "wrapped",
+     31.068
+    ],
+    [
+     "in",
+     31.527
+    ],
+    [
+     "hybrid",
+     31.731
+    ],
+    [
+     "post-quantum",
+     32.139
+    ],
+    [
+     "encryption.",
+     32.802
+    ]
+   ],
+   "sentences": [
+    {
+     "text": "Every message, call and document in the room is encrypted, and every file you share is wrapped in hybrid post-quantum encryption.",
+     "start": 25.61,
+     "end": 33.414
+    }
+   ]
+  },
+  "room": {
+   "start": 33.914,
+   "end": 38.717,
+   "text": "It all happens in one deal room, from the first introduction to the final signature.",
+   "words": [
+    [
+     "It",
+     33.914
+    ],
+    [
+     "all",
+     34.102
+    ],
+    [
+     "happens",
+     34.338
+    ],
+    [
+     "in",
+     34.761
+    ],
+    [
+     "one",
+     34.949
+    ],
+    [
+     "deal",
+     35.185
+    ],
+    [
+     "room,",
+     35.467
+    ],
+    [
+     "from",
+     35.89
+    ],
+    [
+     "the",
+     36.173
+    ],
+    [
+     "first",
+     36.408
+    ],
+    [
+     "introduction",
+     36.738
+    ],
+    [
+     "to",
+     37.396
+    ],
+    [
+     "the",
+     37.585
+    ],
+    [
+     "final",
+     37.82
+    ],
+    [
+     "signature.",
+     38.149
+    ]
+   ],
+   "sentences": [
+    {
+     "text": "It all happens in one deal room, from the first introduction to the final signature.",
+     "start": 33.914,
+     "end": 38.667
+    }
+   ]
+  },
+  "decide": {
+   "start": 39.117,
+   "end": 42.494,
+   "text": "And nothing is agreed or paid until a person approves it.",
+   "words": [
+    [
+     "And",
+     39.117
+    ],
+    [
+     "nothing",
+     39.362
+    ],
+    [
+     "is",
+     39.802
+    ],
+    [
+     "agreed",
+     39.998
+    ],
+    [
+     "or",
+     40.389
+    ],
+    [
+     "paid",
+     40.585
+    ],
+    [
+     "until",
+     40.878
+    ],
+    [
+     "a",
+     41.221
+    ],
+    [
+     "person",
+     41.368
+    ],
+    [
+     "approves",
+     41.759
+    ],
+    [
+     "it.",
+     42.248
+    ]
+   ],
+   "sentences": [
+    {
+     "text": "And nothing is agreed or paid until a person approves it.",
+     "start": 39.117,
+     "end": 42.444
+    }
+   ]
+  },
+  "result": {
+   "start": 43.094,
+   "end": 45.811,
+   "text": "Two companies. Two AI offices. One deal.",
+   "words": [
+    [
+     "Two",
+     43.094
+    ],
+    [
+     "companies.",
+     43.336
+    ],
+    [
+     "Two",
+     44.112
+    ],
+    [
+     "AI",
+     44.355
+    ],
+    [
+     "offices.",
+     44.549
+    ],
+    [
+     "One",
+     45.228
+    ],
+    [
+     "deal.",
+     45.47
+    ]
+   ],
+   "sentences": [
+    {
+     "text": "Two companies. Two AI offices. One deal.",
+     "start": 43.094,
+     "end": 45.761
+    }
+   ]
+  },
+  "brand": {
+   "start": 46.361,
+   "end": 50.945,
+   "text": "OnWise by Wise Data. See how it works at wisedata.sg.",
+   "words": [
+    [
+     "OnWise",
+     46.361
+    ],
+    [
+     "by",
+     46.911
+    ],
+    [
+     "Wise",
+     47.185
+    ],
+    [
+     "Data.",
+     47.598
+    ],
+    [
+     "See",
+     48.353
+    ],
+    [
+     "how",
+     48.697
+    ],
+    [
+     "it",
+     49.04
+    ],
+    [
+     "works",
+     49.315
+    ],
+    [
+     "at",
+     49.796
+    ],
+    [
+     "wisedata.sg.",
+     50.071
+    ]
+   ],
+   "sentences": [
+    {
+     "text": "OnWise by Wise Data. See how it works at wisedata.sg.",
+     "start": 46.361,
+     "end": 50.895
+    }
+   ]
+  },
+  "impact": 9.353
+ }
+}
