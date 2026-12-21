@@ -8,44 +8,103 @@
     "email": "hello@onwise.ai"
   },
   "signup": {
-    "_comment": "mode 'waitlist' opens the waitlist form. Switch to 'link' and set url when public sign-up opens.",
-    "mode": "waitlist",
-    "url": "",
+    "_comment": "OnWise comes only with Wise Office: the 'Get Wise Office' buttons lead to the demo form. Set signInUrl when the app's web sign-in exists.",
+    "mode": "link",
+    "url": "/office#demo",
     "signInUrl": ""
   },
   "nav": [
-    { "label": "Product", "href": "/product" },
-    { "label": "Network", "href": "/network" },
-    { "label": "Pricing", "href": "/pricing" },
-    { "label": "Wise Office", "href": "/office" }
+    {
+      "label": "Product",
+      "href": "/product"
+    },
+    {
+      "label": "Network",
+      "href": "/network"
+    },
+    {
+      "label": "Pricing",
+      "href": "/pricing"
+    },
+    {
+      "label": "Wise Office",
+      "href": "/office"
+    }
   ],
   "footer": [
     {
       "title": "Product",
       "links": [
-        { "label": "Overview", "href": "/product" },
-        { "label": "Network", "href": "/network" },
-        { "label": "Pricing", "href": "/pricing" },
-        { "label": "Wise Office", "href": "/office" }
+        {
+          "label": "Overview",
+          "href": "/product"
+        },
+        {
+          "label": "Network",
+          "href": "/network"
+        },
+        {
+          "label": "Pricing",
+          "href": "/pricing"
+        },
+        {
+          "label": "Wise Office",
+          "href": "/office"
+        }
       ]
     },
     {
       "title": "Company",
       "links": [
-        { "label": "About", "href": "/about" },
-        { "label": "Security", "href": "/security" },
-        { "label": "Get started", "href": "/start" }
+        {
+          "label": "About",
+          "href": "/about"
+        },
+        {
+          "label": "Security",
+          "href": "/security"
+        },
+        {
+          "label": "How to get OnWise",
+          "href": "/start"
+        }
       ]
     },
     {
       "title": "Legal",
       "links": [
-        { "label": "Terms", "href": "/terms" },
-        { "label": "Privacy", "href": "/privacy" }
+        {
+          "label": "Terms",
+          "href": "/terms"
+        },
+        {
+          "label": "Privacy",
+          "href": "/privacy"
+        }
       ]
     }
   ],
-  "countries": ["Singapore", "Indonesia", "Malaysia", "Thailand", "Vietnam", "Philippines", "Other"],
-  "roles": ["Founder", "CEO", "C-level", "Employee", "Partner or supplier", "Other"],
-  "teamSizes": ["1-10", "11-50", "51-200", "201+"]
+  "countries": [
+    "Singapore",
+    "Indonesia",
+    "Malaysia",
+    "Thailand",
+    "Vietnam",
+    "Philippines",
+    "Other"
+  ],
+  "roles": [
+    "Founder",
+    "CEO",
+    "C-level",
+    "Employee",
+    "Partner or supplier",
+    "Other"
+  ],
+  "teamSizes": [
+    "1-10",
+    "11-50",
+    "51-200",
+    "201+"
+  ]
 }

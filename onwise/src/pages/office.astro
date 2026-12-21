@@ -1,7 +1,7 @@
 ---
 import Base from '../layouts/Base.astro';
 import PageHeader from '../components/PageHeader.astro';
-import PhoneFrame from '../components/PhoneFrame.astro';
+import AppPhone from '../components/AppPhone.astro';
 import LeadForm from '../components/LeadForm.astro';
 import CurrencyToggle from '../components/CurrencyToggle.astro';
 import c from '../content/office.json';
@@ -16,7 +16,7 @@ import c from '../content/office.json';
 
   <section class="pb-16 md:pb-24" aria-label="What Wise Office includes">
     <div class="container-site grid items-center gap-12 md:grid-cols-[1fr_1.2fr] md:gap-16">
-      <div class="reveal"><PhoneFrame screen="office" alt="Office screen in Company Brain: CEO agent always on, departments switched on or off." eager /></div>
+      <div class="reveal"><AppPhone start="office" tour={false} eager /></div>
       <ul class="grid gap-4 sm:grid-cols-2">
         {c.features.map((f) => (
           <li class="card reveal p-6"><h2 class="text-[20px] tracking-[-0.02em]">{f.t}</h2><p class="mt-1.5 text-[15px] text-ink-2">{f.d}</p></li>

@@ -70,6 +70,9 @@ const { bg = '#E9ECF4', class: cls = '', dark = false } = Astro.props;
     aspect-ratio: 390 / 891;
     overflow: hidden;
     border-radius: 13.4% / 5.9%;
+    /* Clip children that run their own transforms, so the bottom corners stay round. */
+    clip-path: inset(0 round 13.4% / 5.9%);
+    -webkit-mask-image: -webkit-radial-gradient(white, black);
     background: var(--screen-bg, #E9ECF4);
     isolation: isolate;
     transform: translateZ(0);

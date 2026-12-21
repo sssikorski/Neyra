@@ -1,14 +1,14 @@
 {
   "seo": {
-    "title": "OnWise: your business, in one chat",
-    "description": "One messenger for your team, your clients and an AI office. Agents prepare the work. You make the call."
+    "title": "OnWise: the encrypted messenger with an AI office inside",
+    "description": "One encrypted messenger for your team, your AI departments and the companies you do business with. Agents prepare the work. You make the call. Comes with Wise Office."
   },
   "hero": {
-    "eyebrow": "The messenger with an AI office inside",
+    "eyebrow": "The encrypted messenger with an AI office inside",
     "headline": "Your business, in one chat.",
     "sub": "Agents do the work. You make the call.",
-    "line": "Your team, your clients and an AI office in one messenger. Agents prepare the work while you are away. You come back to decisions, not to threads.",
-    "primary": "Get OnWise, free",
+    "line": "Your team, your AI departments and the companies you do business with, in one encrypted messenger. Agents prepare the work while you are away. You come back to decisions, not to threads.",
+    "primary": "Get Wise Office",
     "secondary": "See how it works",
     "cards": [
       {
@@ -26,12 +26,13 @@
         "what": "Rina: numbers by Monday",
         "action": "Nudge"
       }
-    ]
+    ],
+    "note": "OnWise comes with Wise Office. Your whole team gets it."
   },
-  "statement": "Your company already runs on messages. Deals, promises and approvals hide in threads. OnWise turns the conversation into work that moves.",
+  "statement": "Your company already runs on messages. Deals, promises and approvals get lost in threads. OnWise turns the conversation into work that moves, and keeps it encrypted.",
   "story": {
     "eyebrow": "How it works",
-    "title": "One morning with OnWise.",
+    "title": "A CEO's morning with OnWise.",
     "steps": [
       {
         "time": "07:02",
@@ -75,17 +76,31 @@
         "text": "Discover shows the companies worth your attention today. Profiles show verified deals and reputation from real partners.",
         "beta": true
       }
-    ]
+    ],
+    "hint": "Swipe through the morning"
   },
   "bento": {
-    "eyebrow": "The details",
-    "title": "Small things that give you the day back.",
+    "eyebrow": "Built for deals",
+    "title": "Not just talk. Work that closes.",
+    "lead": "The small mechanics that turn a conversation into a signed deal.",
     "tiles": [
       {
-        "id": "brain",
-        "title": "Tell it about your company once.",
-        "text": "Company Brain holds your story, your files and what agents learned from your edits.",
-        "beta": false
+        "id": "terms",
+        "title": "Terms in the chat.",
+        "text": "Agreed and open terms sit on one deal card. Accept, counter or decline a change request.",
+        "beta": true
+      },
+      {
+        "id": "limits",
+        "title": "Your agent, inside your limits.",
+        "text": "Set the most your agent may agree to. Inside the limits it settles. Outside them, it asks you.",
+        "beta": true
+      },
+      {
+        "id": "promise",
+        "title": "A date becomes a promise.",
+        "text": "“Numbers by Monday” turns into a promise with a due date. Nudge with a tap.",
+        "beta": true
       },
       {
         "id": "meet",
@@ -96,53 +111,53 @@
       {
         "id": "calls",
         "title": "Calls that take their own notes.",
-        "text": "Summary, decisions, actions and promises, in the chat when you hang up.",
+        "text": "Summary, decisions and actions in the chat when you hang up.",
         "beta": true
       },
       {
-        "id": "faceid",
-        "title": "Face ID on what matters.",
-        "text": "Signing, paying and approving ask for your face, not a password.",
+        "id": "verified",
+        "title": "Reputation you can check.",
+        "text": "Deals closed on OnWise count as Verified. Partners give Respect from minus 10 to plus 10.",
         "beta": true
-      },
-      {
-        "id": "quiet",
-        "title": "Quiet when you need it.",
-        "text": "Mute a chat. Agents keep working, you keep your focus.",
-        "beta": false
       }
     ]
   },
   "control": {
-    "eyebrow": "You stay in control",
-    "title": "Agents draft. You decide.",
+    "eyebrow": "Encrypted. In your control.",
+    "title": "Agents prepare. You decide.",
     "text": "OnWise is built so the important calls stay with people. Agents say what they will do, then wait for your yes.",
     "items": [
       {
-        "title": "Drafts wait for your OK",
-        "text": "Approve, challenge, hand off or come back later."
+        "title": "Encrypted and private by default",
+        "text": "Files and Company Brain items are encrypted. Agents read only what you allow, within their role."
+      },
+      {
+        "title": "No signing or paying alone",
+        "text": "Agents do not sign, pay or share confidential files without your approval. Big moves ask for Face ID."
       },
       {
         "title": "Limits you set",
-        "text": "An agent may settle inside your limits. Outside them, it asks."
+        "text": "The limits you set for a deal are the most an agent can agree to."
       },
       {
-        "title": "Face ID on big moves",
-        "text": "Signing, paying and approving ask for Face ID."
-      },
-      {
-        "title": "Privacy, plan by plan",
-        "text": "Free and Pro run in the Wise Data cloud. Wise Office on a private node keeps data inside your company."
+        "title": "You choose where agents think",
+        "text": "Your node, an approved provider or a mix. Block personal data from model calls and read the log."
       }
     ],
     "link": {
       "label": "How security works",
       "href": "/security"
-    }
+    },
+    "limitsTitle": "What OnWise does not do",
+    "limits": [
+      "Confirm deals with companies outside OnWise",
+      "Move money on its own",
+      "Send meeting notes without your review"
+    ]
   },
   "pricingTeaser": {
     "eyebrow": "Pricing",
-    "title": "Start free. Grow into your office.",
+    "title": "Start with Wise Office. Your whole team gets OnWise.",
     "link": {
       "label": "See full pricing",
       "href": "/pricing"
@@ -150,8 +165,45 @@
   },
   "finalCta": {
     "title": "Your office is ready when you are.",
-    "text": "Start with OnWise Free today. Bring your whole team in with Wise Office.",
-    "primary": "Get OnWise, free",
-    "secondary": "Book a Wise Office demo"
+    "text": "Book a Wise Office demo. We set up your office, and your team gets OnWise on day one.",
+    "primary": "Book a Wise Office demo",
+    "secondary": "See pricing"
+  },
+  "who": {
+    "eyebrow": "Who is in the chat",
+    "title": "Other messengers stop at your team. OnWise does not.",
+    "lead": "Work chat tools connect the people inside your company. Deals happen with the people outside it. OnWise puts both sides, and the agents that do the groundwork, in one encrypted place.",
+    "cols": [
+      {
+        "id": "team",
+        "title": "Your team",
+        "text": "Chats, calls and meetings. Messages that need you come first. A date in a message becomes a promise you can track.",
+        "points": [
+          "Needs you first",
+          "Promises and meetings",
+          "Calls with notes"
+        ]
+      },
+      {
+        "id": "office",
+        "title": "Your AI office",
+        "text": "A CEO agent and departments for finance, operations, sales and marketing. Switch on what you need. Tell Company Brain about your business once.",
+        "points": [
+          "CEO agent, always on",
+          "Departments with a lead",
+          "Company Brain"
+        ]
+      },
+      {
+        "id": "partners",
+        "title": "The companies you deal with",
+        "text": "Find partners by their offers, open a deal room inside the chat and close with terms both sides can see. Closed deals build your reputation.",
+        "points": [
+          "Discover and Radar",
+          "Deal rooms in chat",
+          "Verified deals"
+        ]
+      }
+    ]
   }
 }

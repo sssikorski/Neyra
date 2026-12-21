@@ -83,7 +83,7 @@
     {
       "id": "onwise",
       "eyebrow": "OnWise",
-      "plan": "Free and Pro",
+      "plan": "OnWise and Pro",
       "screen": "gpt",
       "title": "Ask. It answers from your business.",
       "lead": "Your assistant starts with one question: \"What's the move?\" It answers from your chats, calendar and Company Brain, with sources.",
@@ -176,7 +176,7 @@
     {
       "id": "discover",
       "eyebrow": "Profile and Discover",
-      "plan": "Free and Pro",
+      "plan": "OnWise and Pro",
       "screen": "discover",
       "title": "Find partners worth your time.",
       "lead": "Profiles show verified deals and reputation from real partners. Discover shows who fits what you need today.",

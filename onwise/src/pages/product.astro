@@ -1,11 +1,10 @@
 ---
 import Base from '../layouts/Base.astro';
 import PageHeader from '../components/PageHeader.astro';
-import PhoneFrame from '../components/PhoneFrame.astro';
+import AppPhone from '../components/AppPhone.astro';
 import StatusTag from '../components/StatusTag.astro';
 import CtaButton from '../components/CtaButton.astro';
 import c from '../content/product.json';
-import type { ScreenId } from '../lib/screens';
 ---
 <Base title={c.seo.title} description={c.seo.description}>
   <PageHeader eyebrow={c.hero.eyebrow} title={c.hero.title} lead={c.hero.lead}>
@@ -13,6 +12,11 @@ import type { ScreenId } from '../lib/screens';
       {c.sections.map((s) => <a href={`#${s.id}`} class="btn btn-secondary btn-sm">{s.eyebrow}</a>)}
     </nav>
   </PageHeader>
+
+  <!-- Phones get one interactive phone here instead of one per section. -->
+  <div class="container-site md:hidden">
+    <div class="mx-auto max-w-[270px] pb-4"><AppPhone start="chats" eager /></div>
+  </div>
 
   {c.sections.map((s, i) => (
     <section id={s.id} class="section scroll-mt-16" aria-labelledby={`${s.id}-h`}>
@@ -27,8 +31,8 @@ import type { ScreenId } from '../lib/screens';
             ))}
           </ul>
         </div>
-        <div class={`reveal ${i % 2 ? 'md:order-1' : ''}`}>
-          <PhoneFrame screen={s.screen as ScreenId} alt={s.alt} eager={i === 0} />
+        <div class={`reveal hidden md:block ${i % 2 ? 'md:order-1' : ''}`}>
+          <div class="mx-auto max-w-[330px]"><AppPhone start={s.screen as 'chats'} tour={false} hint={i === 0} /></div>
         </div>
       </div>
     </section>
@@ -64,7 +68,7 @@ import type { ScreenId } from '../lib/screens';
           <p class="mt-2 text-ink-2">{c.betaNote}</p>
         </div>
         <div class="flex flex-col gap-3 sm:flex-row">
-          <CtaButton label="Get OnWise, free" />
+          <CtaButton />
           <a href="/pricing" class="btn btn-secondary">See pricing</a>
         </div>
       </div>

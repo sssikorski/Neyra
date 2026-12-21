@@ -1,7 +1,7 @@
 ---
 import Base from '../layouts/Base.astro';
 import PageHeader from '../components/PageHeader.astro';
-import PhoneFrame from '../components/PhoneFrame.astro';
+import AppPhone from '../components/AppPhone.astro';
 import CtaButton from '../components/CtaButton.astro';
 import c from '../content/network.json';
 ---
@@ -18,7 +18,7 @@ import c from '../content/network.json';
           </li>
         ))}
       </ul>
-      <div class="reveal"><PhoneFrame screen="profile" alt="A company profile with a Verified chip, deals closed, reviews and locked blocks." /></div>
+      <div class="reveal"><AppPhone start="discover" tour={false} /></div>
     </div>
   </section>
 
@@ -69,7 +69,7 @@ import c from '../content/network.json';
       <h2 id="join-h" class="mt-4 text-[26px]">{c.sheet.title}</h2>
       <p class="mt-2 text-ink-2">{c.sheet.text}</p>
       <div class="mt-6 grid gap-3">
-        <CtaButton label="Get OnWise, free" />
+        <CtaButton />
         <a href="/office" class="btn btn-secondary">About Wise Office</a>
         <button type="button" class="btn btn-light" data-close>Not now</button>
       </div>

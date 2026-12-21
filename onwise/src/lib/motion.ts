@@ -41,10 +41,23 @@ export function initStory() {
     dots.forEach((d, j) => d.classList.toggle('is-on', j === i));
     phone?.__app?.go(steps[i].dataset.step!, 'seg');
   };
-  const io = new IntersectionObserver((entries) => {
-    for (const e of entries) if (e.isIntersecting) setActive(Number((e.target as HTMLElement).dataset.i));
-  }, { rootMargin: '-45% 0px -45% 0px' });
-  steps.forEach((s) => io.observe(s));
+  // Desktop: steps scroll past a sticky phone. Phones: steps are a swipe
+  // carousel under one phone, so there is a single phone on the page.
+  const list = story.querySelector<HTMLElement>('.story-steps');
+  const mobile = window.matchMedia('(max-width: 767px)');
+  let io: IntersectionObserver | null = null;
+  const observe = () => {
+    io?.disconnect();
+    io = new IntersectionObserver((entries) => {
+      for (const e of entries) if (e.isIntersecting) setActive(Number((e.target as HTMLElement).dataset.i));
+    }, mobile.matches ? { root: list, threshold: 0.6 } : { rootMargin: '-45% 0px -45% 0px' });
+    steps.forEach((s) => io!.observe(s));
+  };
+  observe();
+  mobile.addEventListener('change', observe);
+  steps.forEach((s) => s.addEventListener('click', () => {
+    if (mobile.matches && list) list.scrollTo({ left: s.offsetLeft - (list.clientWidth - s.clientWidth) / 2, behavior: 'smooth' });
+  }));
   steps[0]?.classList.add('is-on');
 }
 

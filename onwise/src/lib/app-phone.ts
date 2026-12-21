@@ -2,9 +2,15 @@
 
 type Kind = 'tab' | 'push' | 'back' | 'seg' | 'toast';
 interface Hot { id: string; label: string; rect: [number, number, number, number]; go?: string; kind: Kind; toast?: string }
+type Rect = [number, number, number, number];
+interface FxSwitch { type: 'switch'; id: string; label: string; rect: Rect; on: boolean; toastOn: string; toastOff: string }
+interface FxStepper { type: 'stepper'; id: string; label: string; value: Rect; minus: Rect; plus: Rect; values: string[]; index: number; bg: string; toast: string }
+interface FxRadar { type: 'radar'; cx: number; cy: number; r: number }
+type Fx = FxSwitch | FxStepper | FxRadar;
 interface Config {
   screens: Record<string, { bg: string; alt: string }>;
   hotspots: Record<string, Hot[]>;
+  fx: Record<string, Fx[]>;
   tour: [string, string][];
   start: string;
 }
@@ -54,6 +60,68 @@ function initPhone(root: HTMLElement) {
     }
   }
 
+  // Live overlays drawn over a screenshot: switches, steppers and the radar.
+  const fxState = new Map<string, boolean | number>();
+  const place = (el: HTMLElement, [x, y, w, hh]: Rect) => Object.assign(el.style, { left: pct(x, W), top: pct(y, H), width: pct(w, W), height: pct(hh, H) });
+
+  function buildFx(layer: HTMLElement, id: string) {
+    for (const f of cfg.fx?.[id] || []) {
+      if (f.type === 'radar') {
+        const r = document.createElement('div');
+        r.className = 'fx-radar';
+        r.setAttribute('aria-hidden', 'true');
+        place(r, [f.cx - f.r, f.cy - f.r, f.r * 2, f.r * 2]);
+        r.innerHTML = '<span class="fx-radar-sweep"></span><span class="fx-radar-ring"></span><span class="fx-radar-ring fx-radar-ring-2"></span>';
+        layer.appendChild(r);
+      } else if (f.type === 'switch') {
+        const key = `${id}:${f.id}`;
+        const b = document.createElement('button');
+        b.type = 'button';
+        b.className = 'fx-switch';
+        b.dataset.fx = f.id;
+        b.setAttribute('role', 'switch');
+        b.setAttribute('aria-label', f.label);
+        const on = () => (fxState.has(key) ? (fxState.get(key) as boolean) : f.on);
+        const paint = () => b.setAttribute('aria-checked', String(on()));
+        paint();
+        place(b, f.rect);
+        b.addEventListener('click', () => {
+          fxState.set(key, !on());
+          paint();
+          showToast(on() ? f.toastOn : f.toastOff);
+        });
+        layer.appendChild(b);
+      } else if (f.type === 'stepper') {
+        const key = `${id}:${f.id}`;
+        const idx = () => (fxState.has(key) ? (fxState.get(key) as number) : f.index);
+        const val = document.createElement('span');
+        val.className = 'fx-value';
+        val.style.background = f.bg;
+        val.setAttribute('aria-live', 'polite');
+        place(val, f.value);
+        const paint = () => { val.textContent = f.values[idx()]; };
+        paint();
+        layer.appendChild(val);
+        for (const dir of ['minus', 'plus'] as const) {
+          const b = document.createElement('button');
+          b.type = 'button';
+          b.className = 'fx-step';
+          b.dataset.fx = `${f.id}:${dir}`;
+          b.setAttribute('aria-label', `${dir === 'plus' ? 'Raise' : 'Lower'} ${f.label}`);
+          place(b, f[dir]);
+          b.addEventListener('click', () => {
+            const n = Math.max(0, Math.min(f.values.length - 1, idx() + (dir === 'plus' ? 1 : -1)));
+            fxState.set(key, n);
+            paint();
+            val.animate?.([{ transform: 'scale(1.18)' }, { transform: 'scale(1)' }], { duration: 260, easing: 'ease-out' });
+            showToast(f.toast.replace('{v}', f.values[n]));
+          });
+          layer.appendChild(b);
+        }
+      }
+    }
+  }
+
   function layerFor(id: string) {
     const layer = document.createElement('div');
     layer.className = 'app-layer';
@@ -63,6 +131,7 @@ function initPhone(root: HTMLElement) {
     img.alt = cfg.screens[id]?.alt || '';
     img.decoding = 'async';
     layer.appendChild(img);
+    buildFx(layer, id);
     return { layer, img };
   }
 
@@ -154,8 +223,22 @@ function initPhone(root: HTMLElement) {
       go(screen, 'seg');
       return schedule(700);
     }
-    const h = (cfg.hotspots[current] || []).find((x) => x.id === hotId);
     step++;
+    if (hotId.startsWith('switch:') || hotId.startsWith('stepper:')) {
+      const [, fid, dir] = hotId.split(':');
+      const el = stage.querySelector<HTMLElement>(`.app-layer.is-current [data-fx="${dir ? `${fid}:${dir}` : fid}"]`);
+      if (!el) return schedule(300);
+      const sr = stage.getBoundingClientRect();
+      const er = el.getBoundingClientRect();
+      tap.style.left = `${((er.left + er.width / 2 - sr.left) / sr.width) * 100}%`;
+      tap.style.top = `${((er.top + er.height / 2 - sr.top) / sr.height) * 100}%`;
+      tap.classList.remove('is-on');
+      void tap.offsetWidth;
+      tap.classList.add('is-on');
+      window.setTimeout(() => el.click(), 260);
+      return schedule(2400);
+    }
+    const h = (cfg.hotspots[current] || []).find((x) => x.id === hotId);
     if (!h) return schedule(300);
     showTap(h);
     window.setTimeout(() => act(h), 260);
@@ -193,6 +276,8 @@ function initPhone(root: HTMLElement) {
   io.observe(root);
   document.addEventListener('visibilitychange', () => { if (!document.hidden && visible) schedule(1200); });
 
+  const first = stage.querySelector<HTMLElement>('.app-layer.is-current');
+  if (first) buildFx(first, cfg.start);
   renderHotspots();
   (root as HTMLElement & { __app?: PhoneApi }).__app = {
     go: (id, kind = 'seg') => { stack = [id]; go(id, kind); },

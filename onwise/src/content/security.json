@@ -2,7 +2,7 @@
   "seo": { "title": "Security: where your data lives | OnWise", "description": "Where OnWise data lives on each plan, who can see what, and how agents ask before they act." },
   "hero": { "eyebrow": "Security", "title": "Where your data lives, plan by plan.", "lead": "Agents read business data, so you should know where it sits and who can see it." },
   "plans": [
-    { "plan": "OnWise Free", "where": "Wise Data cloud", "d": "Your data is stored and processed in the Wise Data cloud." },
+    { "plan": "OnWise", "where": "Wise Data cloud", "d": "Your data is stored and processed in the Wise Data cloud." },
     { "plan": "OnWise Pro", "where": "Wise Data cloud", "d": "Your data is stored and processed in the Wise Data cloud." },
     { "plan": "Wise Office", "where": "Wise Data cloud", "d": "Without a private node, Wise Office also runs in the Wise Data cloud." },
     { "plan": "Wise Office on a private node", "where": "Inside your company", "d": "The node is hardware in your office. Your data stays inside your company.", "private": true }
