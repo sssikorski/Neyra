@@ -1,4 +1,5 @@
 ---
+import UseCases from '../components/UseCases.astro';
 /**
  * Wise Office: the company account behind OnWise. Content follows wisedata.sg/apps
  * (plans, apps, use cases, order), in this site's style. Copy lives in office.json.
@@ -151,43 +152,7 @@ const first = c.apps.groups[0].items[0];
     </div>
   </section>
 
-  <!-- Use cases with published results -->
-  <section class="section pt-4 md:pt-8" aria-labelledby="cases-h">
-    <div class="container-site" data-cases>
-      <div class="max-w-2xl reveal">
-        <p class="eyebrow">{c.cases.eyebrow}</p>
-        <h2 id="cases-h" class="h-section mt-3">{c.cases.title}</h2>
-        <p class="lead mt-4">{c.cases.lead}</p>
-      </div>
-      <div class="cases-tabs mt-8 reveal" role="tablist" aria-label="Use cases">
-        {c.cases.items.map((u, i) => <button type="button" role="tab" class="btn btn-sm cases-tab" data-case={u.id} aria-selected={i === 0 ? 'true' : 'false'} aria-controls={`case-${u.id}`}>{u.tab}</button>)}
-      </div>
-      <div class="mt-6 reveal">
-        {c.cases.items.map((u, i) => (
-          <article id={`case-${u.id}`} role="tabpanel" class="case-panel" data-case-panel={u.id} hidden={i !== 0}>
-            <div class="case-main">
-              <p class="eyebrow">{u.who}</p>
-              <h3 class="mt-3 text-[clamp(1.5rem,2.6vw,2rem)] leading-[1.1] tracking-[-0.035em]">{u.title}</h3>
-              <p class="mt-4 text-[15px] text-ink-2"><span class="font-semibold text-ink">The task. </span>{u.task}</p>
-              <ol class="case-steps mt-6">
-                {u.steps.map((s, j) => (
-                  <li style={`--j:${j}`}><span class="case-n">{j + 1}</span><span><span class="font-semibold">{s.t}</span><span class="block text-[14px] text-ink-2">{s.d}</span></span></li>
-                ))}
-              </ol>
-            </div>
-            <div class="case-result">
-              <p class="text-[13px] font-semibold uppercase tracking-[0.08em] text-[#9DB2FF]">Result</p>
-              <p class="case-num">{u.result}</p>
-              <p class="mt-2 text-[15px] text-[#C5C9D3]">{u.resultText}</p>
-              <p class="mt-6 text-[13px] font-semibold uppercase tracking-[0.08em] text-[#9DB2FF]">What it changed</p>
-              <p class="mt-2 text-[15px] text-white">{u.changed}</p>
-            </div>
-          </article>
-        ))}
-      </div>
-      <p class="mt-5 text-[13px] text-ink-2">{c.cases.note} <a href="https://wisedata.sg/how-we-measure/" class="font-semibold text-accent" rel="noopener">How a pilot is measured</a></p>
-    </div>
-  </section>
+  <UseCases cases={c.cases} />
 
   <!-- Order -->
   <section id="order" class="section scroll-mt-16" aria-labelledby="order-h">

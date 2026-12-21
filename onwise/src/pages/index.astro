@@ -1,4 +1,6 @@
 ---
+import UseCases from '../components/UseCases.astro';
+import office from '../content/office.json';
 import Base from '../layouts/Base.astro';
 import AppPhone from '../components/AppPhone.astro';
 import CtaButton from '../components/CtaButton.astro';
@@ -7,7 +9,7 @@ import CurrencyToggle from '../components/CurrencyToggle.astro';
 import home from '../content/home.json';
 import { EVENTS } from '../lib/site';
 
-const { hero, statement, who, story, bento, control, pricingTeaser, useCases, finalCta } = home;
+const { hero, statement, who, story, bento, control, pricingTeaser, finalCta } = home;
 const words = statement.split(' ');
 ---
 <Base title={home.seo.title} description={home.seo.description}>
@@ -288,44 +290,12 @@ const words = statement.split(' ');
       </div>
       <div class="mt-8 flex justify-center reveal"><CurrencyToggle /></div>
       <div class="mt-6 reveal"><PricingCards compact /></div>
-      <a href="/office" class="office-strip reveal mx-auto mt-4 max-w-4xl">
-        <img src="/brand/wise-office.webp" alt="" width="44" height="44" class="h-11 w-11 shrink-0" />
-        <p class="min-w-0 flex-1 text-[15px]"><span class="font-semibold">{pricingTeaser.office.text}</span></p>
-        <span class="link-arrow shrink-0 text-accent">{pricingTeaser.office.label}</span>
-      </a>
     </div>
   </section>
 
-  <!-- Use cases: Wise Office by industry (from wisedata.sg) -->
-  <section class="section pt-4 md:pt-8" aria-labelledby="uc-h">
-    <div class="container-site">
-      <div class="max-w-3xl reveal">
-        <p class="eyebrow">{useCases.eyebrow}</p>
-        <h2 id="uc-h" class="h-section mt-3">{useCases.title}</h2>
-        <p class="lead mt-4">{useCases.lead}</p>
-        <a href={useCases.link.href} class="link-arrow mt-5 text-accent" rel="noopener">{useCases.link.label}</a>
-      </div>
-      <ul class="uc-grid mt-10">
-        {useCases.cases.map((c, i) => (
-          <li class="uc-card reveal" style={`--d:${(i % 3) * 70}ms`}>
-            <p class="eyebrow">{c.who}</p>
-            <h3 class="mt-3 text-[21px] leading-[1.15] tracking-[-0.03em]">{c.title}</h3>
-            <ul class="mt-5 space-y-2.5 text-[15px]">
-              {c.tasks.map((t) => (
-                <li class="flex gap-2.5">
-                  <svg class="mt-[3px] shrink-0" width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="8" fill="#E6ECFE"/><path d="M4.8 8.2l2.1 2.1 4.3-4.5" stroke="#2C55F0" stroke-width="1.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>
-                  <span>{t}</span>
-                </li>
-              ))}
-            </ul>
-            <p class="uc-human"><svg aria-hidden="true" viewBox="0 0 16 16" class="h-4 w-4"><circle cx="8" cy="5.5" r="2.6" fill="currentColor"/><path d="M3 13.5c.6-2.6 2.6-4 5-4s4.4 1.4 5 4" fill="currentColor"/></svg>{c.human}</p>
-          </li>
-        ))}
-      </ul>
-    </div>
-  </section>
+  <UseCases cases={office.cases} eyebrow="Wise Office at work" idPrefix="home-" />
 
-  <!-- Final CTA: two ways in -->
+  <!-- Final CTA: one button, the dialog asks the rest -->
   <section class="pb-20 md:pb-28" aria-labelledby="final-h">
     <div class="container-site">
       <div class="final-cta reveal">
@@ -333,17 +303,9 @@ const words = statement.split(' ');
         <div class="relative">
           <img src="/brand/mark-dark.png" alt="" width="56" height="56" class="mx-auto h-14 w-14 final-mark" />
           <h2 id="final-h" class="h-section mt-6">{finalCta.title}</h2>
-          <div class="mx-auto mt-10 grid max-w-3xl gap-3 text-left sm:grid-cols-2">
-            {finalCta.paths.map((p, i) => (
-              <div class="final-path">
-                <h3 class="text-[20px] tracking-[-0.02em]">{p.q}</h3>
-                <p class="mt-1.5 text-[15px] text-ink-2">{p.text}</p>
-                <div class="mt-5">
-                  {p.get ? <CtaButton label={p.label} class="btn-shine w-full" /> : <a href={p.href} class="btn btn-secondary w-full">{p.label}</a>}
-                </div>
-              </div>
-            ))}
-          </div>
+          <p class="lead mx-auto mt-4 max-w-xl">{finalCta.lead}</p>
+          <div class="mt-9 flex justify-center"><CtaButton label={finalCta.label} class="btn-shine min-w-[240px] min-h-[56px] text-[17px]" /></div>
+          <p class="mt-4 text-[14px] text-ink-2">{finalCta.note}</p>
         </div>
       </div>
     </div>

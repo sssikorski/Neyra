@@ -532,22 +532,6 @@ dialog::backdrop { background: rgb(10 11 15 / 0.45); backdrop-filter: blur(4px);
   .case-panel:not([hidden]) .case-num { animation: num-in .7s var(--ease-spring) both .15s; }
   @keyframes num-in { from { opacity: 0; transform: translateY(14px) scale(.96); } to { opacity: 1; transform: none; } }
 
-  .uc-grid { display: grid; gap: 16px; }
-  @media (min-width: 768px) { .uc-grid { grid-template-columns: repeat(2, 1fr); } }
-  @media (min-width: 1024px) { .uc-grid { grid-template-columns: repeat(3, 1fr); } }
-  .uc-card { display: flex; flex-direction: column; padding: 26px; border-radius: 28px; background: #fff; box-shadow: var(--shadow-soft); transition: transform .5s var(--ease-spring), box-shadow .3s ease; }
-  .uc-card:hover { transform: translateY(-4px); box-shadow: var(--shadow-lift); }
-  .uc-human { margin-top: auto; padding-top: 22px; display: flex; align-items: center; gap: 8px; font-size: 14px; font-weight: 600; color: var(--color-ink); }
-  .uc-human svg { color: var(--color-accent); }
-  @media (max-width: 767px) {
-    .uc-grid { display: flex; overflow-x: auto; scroll-snap-type: x mandatory; margin-inline: -20px; padding: 4px 20px 16px; scrollbar-width: none; }
-    .uc-grid::-webkit-scrollbar { display: none; }
-    .uc-card { flex: 0 0 84%; scroll-snap-align: center; }
-    .uc-grid .reveal { opacity: 1; transform: none; filter: none; }
-  }
-  .office-strip { display: flex; flex-wrap: wrap; align-items: center; gap: 14px 18px; padding: 18px 22px; border-radius: 24px; background: #fff; box-shadow: var(--shadow-soft); }
-  .final-path { display: flex; flex-direction: column; padding: 22px; border-radius: 24px; background: #F4F5F7; }
-  .final-path > div:last-child { margin-top: auto; padding-top: 20px; }
   /* Final CTA */
   .final-cta { position: relative; overflow: hidden; border-radius: 36px; background: #fff; padding: 64px 24px; text-align: center; box-shadow: var(--shadow-soft); }
   @media (min-width: 768px) { .final-cta { padding: 96px 48px; } }

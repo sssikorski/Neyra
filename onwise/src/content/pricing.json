@@ -8,7 +8,7 @@
  "plans": [
   {
    "id": "free",
-   "name": "OnWise Free",
+   "name": "Free",
    "summary": "Your office in one assistant.",
    "price": {
     "USD": "US$0",
@@ -19,7 +19,7 @@
    "recommended": false,
    "cta": {
     "label": "Get OnWise",
-    "plan": "OnWise Free",
+    "plan": "Free",
     "style": "secondary"
    },
    "features": [
@@ -32,7 +32,7 @@
   },
   {
    "id": "pro",
-   "name": "OnWise Pro",
+   "name": "Pro",
    "badge": "Most teams",
    "summary": "AI departments, the messenger and the network, in one place.",
    "price": {
@@ -43,12 +43,12 @@
    "note": "Billed by Apple in your local currency.",
    "recommended": true,
    "cta": {
-    "label": "Get OnWise Pro",
-    "plan": "OnWise Pro",
+    "label": "Get Pro",
+    "plan": "Pro",
     "style": "primary"
    },
    "features": [
-    "All of OnWise Free",
+    "All of Free",
     "AI departments, each with a lead and agents",
     "Encrypted messenger, deals in chat and calls",
     "Decisions inbox",

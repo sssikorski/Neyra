@@ -172,29 +172,13 @@
     "link": {
       "label": "See full pricing",
       "href": "/pricing"
-    },
-    "office": {
-      "text": "OnWise runs on Wise Office, your company’s private AI office. One price per company, not per person.",
-      "label": "See Wise Office",
-      "href": "/office"
     }
   },
   "finalCta": {
     "title": "Bring your team into one encrypted chat.",
-    "paths": [
-      {
-        "q": "Already on Wise Office?",
-        "text": "Sign in with your work email and pick OnWise Free or Pro.",
-        "label": "Get OnWise",
-        "get": true
-      },
-      {
-        "q": "New to Wise Office?",
-        "text": "Your company’s private AI office, with OnWise included for the whole team.",
-        "label": "See Wise Office",
-        "href": "/office"
-      }
-    ]
+    "lead": "Your team, your AI office and the companies you deal with, in one place. Start with one tap and we take it from there.",
+    "label": "Get OnWise",
+    "note": "On Wise Office? Sign in with your work email. Not yet? We show you how to get it."
   },
   "who": {
     "eyebrow": "Who is in the chat",
@@ -215,83 +199,6 @@
         "id": "partners",
         "title": "The companies you deal with",
         "text": "Find partners by their offers in Discover, or let Radar find them for you. Open a deal room inside the chat and agree terms both sides can see. Closed deals build your reputation."
-      }
-    ]
-  },
-  "useCases": {
-    "eyebrow": "Wise Office at work",
-    "title": "Built around the work your industry does.",
-    "lead": "Wise Office runs the agents behind OnWise. Each team starts with one workflow, measured in a pilot against a baseline agreed up front: time to a first draft, documents processed, corrections in review.",
-    "link": {
-      "label": "How Wise Data measures a pilot",
-      "href": "https://wisedata.sg/how-we-measure/"
-    },
-    "cases": [
-      {
-        "id": "law",
-        "who": "Law firms",
-        "title": "More time on legal judgement, less on assembling the matter.",
-        "tasks": [
-          "Compare clauses with the firm’s playbook",
-          "Build a first-pass chronology from the file",
-          "Prepare due-diligence summaries"
-        ],
-        "human": "A lawyer reviews and approves"
-      },
-      {
-        "id": "finance",
-        "who": "Finance and family offices",
-        "title": "Agents prepare the transfer. A person sends it.",
-        "tasks": [
-          "Prepare reconciliations and variance notes",
-          "Draft management reporting",
-          "Draft payment instructions"
-        ],
-        "human": "Payments wait for a person"
-      },
-      {
-        "id": "exec",
-        "who": "Founders and executives",
-        "title": "A chief of staff made of agents.",
-        "tasks": [
-          "Turn a 90-page board pack into a two-page brief",
-          "Draft memos and follow-ups",
-          "Bring decisions and open actions into one briefing"
-        ],
-        "human": "New recipients wait for your yes"
-      },
-      {
-        "id": "accounting",
-        "who": "Accounting firms",
-        "title": "AI works on client workbooks. No one else reads them.",
-        "tasks": [
-          "Prepare the monthly reconciliation",
-          "Pull figures and dates out of documents",
-          "Collect signatures on representation letters"
-        ],
-        "human": "An accountant checks the figures"
-      },
-      {
-        "id": "consulting",
-        "who": "Consulting and agencies",
-        "title": "AI works on client strategy. No vendor reads it.",
-        "tasks": [
-          "Research a prospect and write a one-page brief",
-          "Draft a proposal from the last three you won",
-          "Share a deck by a link that expires"
-        ],
-        "human": "You approve what goes to the client"
-      },
-      {
-        "id": "clinics",
-        "who": "Healthcare and clinics",
-        "title": "Referral letters drafted on the clinic’s own computer.",
-        "tasks": [
-          "Draft referral letters and summaries",
-          "Keep patient files in their own encrypted space",
-          "Prepare follow-ups for staff to send"
-        ],
-        "human": "Clinicians sign off"
       }
     ]
   }
