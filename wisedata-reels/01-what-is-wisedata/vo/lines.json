@@ -2,123 +2,118 @@
  {
   "id": "hook1",
   "file": "vo/00_hook1.wav",
-  "dur": 2.029,
+  "dur": 5.566,
   "sentences": [
    {
-    "text": "Your company already uses AI.",
+    "text": "57% of employees have already pasted confidential data into public AI.",
     "start": 0.0,
-    "dur": 1.979
+    "dur": 5.516
    }
   ]
  },
  {
   "id": "hook2",
   "file": "vo/01_hook2.wav",
-  "dur": 2.651,
+  "dur": 3.32,
   "sentences": [
    {
-    "text": "But here’s the thing: it has no idea who you are.",
+    "text": "Your contracts and your clients, on someone else’s servers.",
     "start": 0.0,
-    "dur": 2.601
+    "dur": 3.27
    }
   ]
  },
  {
   "id": "problem",
   "file": "vo/02_problem.wav",
-  "dur": 7.455,
+  "dur": 8.364,
   "sentences": [
    {
-    "text": "Your chats live in one tool, your files in another, your email somewhere else.",
+    "text": "Every new tool adds another company holding your files, and the keys to them.",
     "start": 0.0,
-    "dur": 4.156
+    "dur": 4.227
    },
    {
-    "text": "So every time you ask, your AI starts from zero.",
-    "start": 4.436,
-    "dur": 2.969
+    "text": "And the average data breach now costs nearly $5 million.",
+    "start": 4.507,
+    "dur": 3.807
    }
   ]
  },
  {
   "id": "idea",
   "file": "vo/03_idea.wav",
-  "dur": 5.874,
+  "dur": 6.131,
   "sentences": [
    {
-    "text": "We turned that around.",
+    "text": "Wise Data changes the deal.",
     "start": 0.0,
-    "dur": 1.107
+    "dur": 1.656
    },
    {
-    "text": "Wise Data builds the intelligence around your company, not the other way round.",
-    "start": 1.387,
-    "dur": 4.437
+    "text": "You get AI that truly knows your business, without giving your business away.",
+    "start": 1.936,
+    "dur": 4.145
    }
   ]
  },
  {
   "id": "run",
   "file": "vo/04_run.wav",
-  "dur": 5.058,
+  "dur": 3.812,
   "sentences": [
    {
-    "text": "It starts on your own hardware: your compute, your models, running on infrastructure you own.",
+    "text": "It runs on your own hardware, so your prompts never have to leave the building.",
     "start": 0.0,
-    "dur": 5.008
+    "dur": 3.762
    }
   ]
  },
  {
   "id": "remember",
   "file": "vo/05_remember.wav",
-  "dur": 7.749,
+  "dur": 10.677,
   "sentences": [
    {
-    "text": "Ghostdrive Enterprise becomes your company’s memory.",
+    "text": "Ghostdrive Enterprise seals every file on your device, with post-quantum encryption built in.",
     "start": 0.0,
-    "dur": 2.978
+    "dur": 5.712
    },
    {
-    "text": "Every file and every piece of knowledge, open only to the people you choose.",
-    "start": 3.258,
-    "dur": 4.441
+    "text": "We never hold your keys, so even a breached server reveals nothing but ciphertext.",
+    "start": 5.992,
+    "dur": 4.636
    }
   ]
  },
  {
   "id": "work",
   "file": "vo/06_work.wav",
-  "dur": 10.031,
+  "dur": 7.894,
   "sentences": [
    {
-    "text": "Then Wise Office puts that knowledge to work.",
+    "text": "In Wise Office, agents do the work, a reviewer scores it, and payments, new recipients and deletions always wait for a person.",
     "start": 0.0,
-    "dur": 2.244
-   },
-   {
-    "text": "AI agents research, write and prepare everything for you, and nothing is sent, shared or paid until a person approves it.",
-    "start": 2.524,
-    "dur": 7.456
+    "dur": 7.844
    }
   ]
  },
  {
   "id": "talk",
   "file": "vo/07_talk.wav",
-  "dur": 6.737,
+  "dur": 7.776,
   "sentences": [
    {
-    "text": "And OnWise connects it all: your people, your AI office, and every company you work with, in one conversation.",
+    "text": "And OnWise brings your people, your AI office and your partners into one conversation, where nothing is paid until you approve it.",
     "start": 0.0,
-    "dur": 6.687
+    "dur": 7.726
    }
   ]
  },
  {
   "id": "result",
   "file": "vo/08_result.wav",
-  "dur": 4.896,
+  "dur": 5.704,
   "sentences": [
    {
     "text": "Run. Remember. Work. Talk.",
@@ -126,9 +121,9 @@
     "dur": 1.738
    },
    {
-    "text": "Four layers, working as one private intelligence.",
+    "text": "One private AI office, at one price for your whole company.",
     "start": 2.018,
-    "dur": 2.828
+    "dur": 3.636
    }
   ]
  },

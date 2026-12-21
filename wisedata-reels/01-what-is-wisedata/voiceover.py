@@ -8,20 +8,20 @@ from kokoro_onnx import Kokoro
 # Script v3 — one story: the problem, the turn, how it works, the payoff.
 # Each cue drives one scene. (shown text, spoken text) — spoken text only adjusts pronunciation.
 SCRIPT = {
- "hook1": [("Your company already uses AI.", None)],
- "hook2": [("But here’s the thing: it has no idea who you are.", "But here's the thing: it has no idea who you are.")],
- "problem": [("Your chats live in one tool, your files in another, your email somewhere else.", None),
-             ("So every time you ask, your AI starts from zero.", None)],
- "idea": [("We turned that around.", None),
-          ("Wise Data builds the intelligence around your company, not the other way round.", "Wise Data builds the intelligence around your company, not the other way round.")],
- "run": [("It starts on your own hardware: your compute, your models, running on infrastructure you own.", None)],
- "remember": [("Ghostdrive Enterprise becomes your company’s memory.", "Ghost drive Enterprise becomes your company's memory."),
-              ("Every file and every piece of knowledge, open only to the people you choose.", None)],
- "work": [("Then Wise Office puts that knowledge to work.", None),
-          ("AI agents research, write and prepare everything for you, and nothing is sent, shared or paid until a person approves it.", None)],
- "talk": [("And OnWise connects it all: your people, your AI office, and every company you work with, in one conversation.", "And On Wise connects it all: your people, your AI office, and every company you work with, in one conversation.")],
+ # v4 — stronger: the real risk (data already leaving), the cost, then the turn; security told precisely (see README).
+ "hook1": [("57% of employees have already pasted confidential data into public AI.", "Fifty-seven percent of employees have already pasted confidential data into public AI.")],
+ "hook2": [("Your contracts and your clients, on someone else’s servers.", "Your contracts and your clients, on someone else's servers.")],
+ "problem": [("Every new tool adds another company holding your files, and the keys to them.", None),
+             ("And the average data breach now costs nearly $5 million.", "And the average data breach now costs nearly five million dollars.")],
+ "idea": [("Wise Data changes the deal.", "Wise Data changes the deal."),
+          ("You get AI that truly knows your business, without giving your business away.", None)],
+ "run": [("It runs on your own hardware, so your prompts never have to leave the building.", None)],
+ "remember": [("Ghostdrive Enterprise seals every file on your device, with post-quantum encryption built in.", "Ghost drive Enterprise seals every file on your device, with post-quantum encryption built in."),
+              ("We never hold your keys, so even a breached server reveals nothing but ciphertext.", "We never hold your keys, so even a breached server reveals nothing but cipher text.")],
+ "work": [("In Wise Office, agents do the work, a reviewer scores it, and payments, new recipients and deletions always wait for a person.", None)],
+ "talk": [("And OnWise brings your people, your AI office and your partners into one conversation, where nothing is paid until you approve it.", "And On Wise brings your people, your AI office and your partners into one conversation, where nothing is paid until you approve it.")],
  "result": [("Run. Remember. Work. Talk.", None),
-            ("Four layers, working as one private intelligence.", None)],
+            ("One private AI office, at one price for your whole company.", None)],
  "brand": [("Wise Data. Wisdom that runs.", "Wise Data. Wisdom that runs.")],
 }
 PAUSE = .28   # between sentences inside one cue

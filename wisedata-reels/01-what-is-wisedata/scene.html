@@ -104,15 +104,24 @@ const PANELS = Array.from({ length: 12 }, (_, i) => {
   const top = i < 6, k = top ? i : i - 6;
   return { x: 200 + (k % 3) * 340 + (hash(i) - .5) * 60, y: (top ? 380 : 1260) + Math.floor(k / 3) * 230 + (hash(i + 4) - .5) * 60, z: .7 + hash(i + 9) * .3, r: (hash(i + 2) - .5) * 10 };
 });
+function stat(t, t0, t1, value, label, src, y, fmt, size = 210) {
+  const a = win(t, t0, t1, .35, .45); if (a <= 0) return;
+  const p = eo(seg(t, t0, t0 + 1.0)), v = fmt(value * p);
+  glowDot(CX, y, 330, [5, 7, 13], .9 * a);
+  text(v, CX, y + (1 - eo(seg(t, t0, t0 + .5))) * 30, { size, fam: 'Inter Tight', weight: 600, ls: -6, alpha: a, glow: col(BLUEV, .9), glowR: 50 });
+  text(label, CX, y + size * .66, { size: 24, fam: 'IBM Plex Mono', weight: 500, ls: 4, color: BLUEHI, alpha: a * eo(seg(t, t0 + .3, t0 + .8)) });
+  text(src, CX, y + size * .66 + 40, { size: 18, fam: 'IBM Plex Mono', weight: 500, ls: 2, color: MUTED, alpha: a * .8 * eo(seg(t, t0 + .5, t0 + 1)) });
+}
 function hook(t) {
   if (t > S('problem') + .4) return;
   const out = 1 - eio(seg(t, S('problem') - .4, S('problem') + .3));
-  const q = seg(t, S('hook2') + .2, S('hook2') + .7);       // tools turn into question marks
+  const q = seg(t, S('hook2') + .9, S('hook2') + 1.4);      // the tools now hold your data: chats turn into question marks
   PANELS.forEach((P, i) => {
     const t0 = S('hook1') + .1 + i * .13, a = eo(seg(t, t0, t0 + .35)) * out; if (a <= 0) return;
     const sc = P.z * (.6 + .4 * eback(seg(t, t0, t0 + .45)));
     const fy = Math.sin(t * 1.1 + i) * 8;
-    x.save(); x.translate(P.x, P.y + fy); x.rotate(P.r * Math.PI / 180); x.scale(sc, sc); x.globalAlpha = a * (.55 + .45 * P.z);
+    const dim = i < 6 ? 1 - .75 * win(t, S('hook1') + .2, S('problem') - .3, .4, .4) : 1;
+    x.save(); x.translate(P.x, P.y + fy); x.rotate(P.r * Math.PI / 180); x.scale(sc, sc); x.globalAlpha = a * (.55 + .45 * P.z) * dim;
     rr(-150, -90, 300, 180, 22); x.fillStyle = PANEL; x.fill(); x.strokeStyle = col(LINEV, .32); x.lineWidth = 2; x.stroke();
     for (let d = 0; d < 3; d++) { x.fillStyle = wh(.25); x.beginPath(); x.arc(-122 + d * 16, -66, 4, 0, Math.PI * 2); x.fill(); }
     text('AI', 112, -66, { size: 18, fam: 'IBM Plex Mono', weight: 500, color: BLUEHI, ls: 2, alpha: 1 });
@@ -122,15 +131,16 @@ function hook(t) {
     rr(-60, 10, 182, 26, 13); x.fillStyle = wh(.12); x.fill();
     for (let d = 0; d < 3; d++) { const b = .4 + .6 * Math.max(0, Math.sin(t * 7 - d * .9 + i)); x.fillStyle = wh(.5 * b); x.beginPath(); x.arc(-108 + d * 16, 60, 5, 0, Math.PI * 2); x.fill(); }
     x.restore();
-    if (q > 0) text('?', P.x, P.y + fy + 6, { size: 96 * sc, weight: 600, fam: 'Inter Tight', color: MUTED, alpha: q * a });
+    if (q > 0) text('?', P.x, P.y + fy + 6, { size: 96 * sc, weight: 600, fam: 'Inter Tight', color: MUTED, alpha: q * a * dim });
   });
+  stat(t, S('hook1') + .1, S('problem') - .2, 57, 'OF EMPLOYEES PUT CONFIDENTIAL DATA INTO PUBLIC AI', 'TELUS DIGITAL SURVEY, 2025', 520, v => Math.round(v) + '%');
 }
 
 // ---------- problem: separate tools, separate data, no shared context ----------
 const CARDS = [
-  { l: 'Chat', x: 300, y: 560, r: -4, ic: 'chat', w: 'chats' }, { l: 'Files', x: 775, y: 520, r: 3, ic: 'file', w: 'files' },
-  { l: 'Email', x: 245, y: 830, r: 2, ic: 'mail', w: 'email' }, { l: 'Docs', x: 805, y: 850, r: -3, ic: 'doc' },
-  { l: 'Meetings', x: 320, y: 1100, r: 3, ic: 'cam' }, { l: 'Notes', x: 760, y: 1125, r: -2, ic: 'note' }];
+  { l: 'Chat', x: 300, y: 680, r: -4, ic: 'chat' }, { l: 'Files', x: 775, y: 660, r: 3, ic: 'file' },
+  { l: 'Email', x: 245, y: 910, r: 2, ic: 'mail' }, { l: 'Docs', x: 805, y: 930, r: -3, ic: 'doc' },
+  { l: 'Meetings', x: 320, y: 1150, r: 3, ic: 'cam' }, { l: 'Notes', x: 760, y: 1170, r: -2, ic: 'note' }];
 const LINKS = [[0, 1], [0, 2], [1, 3], [2, 4], [3, 5], [4, 5], [2, 3]];
 function glyph(kind, X, Y, colr) {
   x.save(); x.translate(X, Y); x.strokeStyle = colr; x.lineWidth = 2.6; x.lineJoin = 'round'; x.lineCap = 'round'; x.beginPath();
@@ -154,7 +164,7 @@ function wf(cue, pre, n = 0) { const L = C[cue].words.filter(w => w[0].toLowerCa
 function wordT(cue, idx) { return C[cue].words[Math.min(idx, C[cue].words.length - 1)][1]; }
 function problem(t) {
   if (t < P0() - .1 || t > IMP + .1) return;
-  const brk = C.problem.sentences[1].start + .2;            // "...your AI starts from zero."
+  const brk = C.problem.sentences[1].start + .2;            // "...the average data breach..."
   const la = 1 - seg(t, E('problem') - .2, E('problem') + .15);
   LINKS.forEach(([a, b], k) => {
     const p = eo(seg(t, P0() + .5 + k * .08, P0() + 1.0 + k * .08)) * la; if (p <= 0) return;
@@ -166,6 +176,14 @@ function problem(t) {
       x.beginPath(); x.moveTo(mx - s, my - s); x.lineTo(mx + s, my + s); x.moveTo(mx + s, my - s); x.lineTo(mx - s, my + s); x.stroke(); }
     x.restore();
   });
+  // every tool hands your keys to another company: keys fly off to the top and dissolve
+  const kt = wf('problem', 'keys');
+  CARDS.forEach((k, i) => {
+    const t0 = kt - .4 + i * .07, p = seg(t, t0, t0 + 1.1); if (p <= 0 || p >= 1) return;
+    const P = cardPos(i, t), ky = lerp(P.y - 70, 250, eio(p)), kx = lerp(P.x + 110, CX + (i - 2.5) * 40, eio(p)), al = Math.sin(p * Math.PI) * la;
+    x.save(); x.translate(kx, ky); x.rotate(-.6 + p * 1.2); x.globalAlpha = al; x.strokeStyle = BLUEHI; x.lineWidth = 3; x.shadowColor = col(BLUEV, .9); x.shadowBlur = 16;
+    x.beginPath(); x.arc(-12, 0, 9, 0, Math.PI * 2); x.moveTo(-3, 0); x.lineTo(18, 0); x.moveTo(12, 0); x.lineTo(12, 7); x.moveTo(17, 0); x.lineTo(17, 6); x.stroke(); x.restore();
+  });
   CARDS.forEach((k, i) => {
     const t0 = P0() + i * .1, ap = eo(seg(t, t0, t0 + .4)); if (ap <= 0) return;
     // motion trail while being pulled in
@@ -174,7 +192,7 @@ function problem(t) {
       const s = (.9 + .1 * eback(seg(t, t0, t0 + .5))) * (1 - P.p * .97); if (s <= .02) continue;
       x.save(); x.translate(P.x, P.y); x.rotate(k.r * (1 - P.p) * Math.PI / 180); x.scale(s, s); x.globalAlpha = ap * (g ? .18 / g : 1);
       rr(-150, -54, 300, 108, 22); x.fillStyle = col(mixv([10, 14, 25], BLUEV, P.p), 1); x.fill();
-      const nm = k.w ? win(t, wf('problem', k.w) - .05, wf('problem', k.w) + 1.0, .15, .5) : 0;
+      const nm = win(t, kt - .3 + i * .07, kt + .6 + i * .07, .1, .4) * .8;
       if (nm > 0 && !g) { x.shadowColor = col(BLUEV, .9 * nm); x.shadowBlur = 30 * nm; }
       x.strokeStyle = col(mixv(LINEV, HIV, Math.max(P.p, nm)), .35 + .6 * Math.max(P.p, nm)); x.lineWidth = 2 + nm; x.stroke(); x.shadowBlur = 0;
       if (!g) { glyph(k.ic, -104, 0, wh(.75)); text(k.l, -70, 1, { size: 36, weight: 500, align: 'left', color: wh(.9) }); }
@@ -219,9 +237,9 @@ function shockwave(t) {
 
 // ---------- the four layers ----------
 const LAYERS = [
-  { key: 'run', tag: 'RUN', name: 'Your hardware', img: 'wd', nodes: 3, kind: 'chip', spd: .10 },
-  { key: 'remember', tag: 'REMEMBER', name: 'Ghostdrive Enterprise', img: 'gd', nodes: 6, kind: 'file', spd: -.07 },
-  { key: 'work', tag: 'WORK', name: 'Wise Office', img: 'office', nodes: 5, kind: 'agent', spd: 0 },
+  { key: 'run', tag: 'RUN', name: 'Your hardware', img: 'wd', nodes: 3, kind: 'chip', spd: .10, pill: 'ON YOUR PREMISES' },
+  { key: 'remember', tag: 'REMEMBER', name: 'Ghostdrive Enterprise', img: 'gd', nodes: 6, kind: 'file', spd: -.07, pill: 'POST-QUANTUM  ·  ZERO-KNOWLEDGE' },
+  { key: 'work', tag: 'WORK', name: 'Wise Office', img: 'office', nodes: 5, kind: 'agent', spd: 0, pill: 'HUMAN APPROVAL BUILT IN' },
   { key: 'talk', tag: 'TALK', name: 'OnWise', img: 'onwise', nodes: 8, kind: 'dot', spd: -.04 }];
 const EXT = [-148, 160, 34].map(d => d * Math.PI / 180);
 const plateK = t => eio(seg(t, S('result') - .45, S('result') + .55));
@@ -263,7 +281,7 @@ function layers(t) {
     if (p < 1) { const a = -Math.PI / 2 + Math.PI * 2 * p; glowDot(CX + Math.cos(a) * G.rx, G.cy + Math.sin(a) * G.ry, 40, HIV, .95); }
     nodes(i, t, G);
   }
-  externals(t);
+  externals(t); cipherRing(t);
   // product icons sitting on top of each ring (flat view)
   for (let i = 0; i < 4; i++) {
     const L = LAYERS[i], a = eo(seg(t, S(L.key) + .35, S(L.key) + .8)) * (1 - seg(t, S('result') - .5, S('result') - .1)); if (a <= 0) continue;
@@ -286,6 +304,17 @@ function beam(t, k) {
   glowDot(CX, (top + bot) / 2, 160, BLUEV, .25 * a);
   for (let j = 0; j < 4; j++) { const q = ((t * .8 + j / 4) % 1); glowDot(CX, lerp(bot, top, q), 22, HIV, a * Math.sin(q * Math.PI)); }
 }
+function cipherRing(t) {
+  const t0 = wf('remember', 'ciphertext') - .3, a = win(t, t0, S('talk') + .3, .5, .6) * (1 - plateK(t)); if (a <= 0) return;
+  const G = ringGeom(1, t), r = G.rx + 34, n = 64;
+  x.save(); x.font = font(17, 500, 'IBM Plex Mono'); x.textAlign = 'center'; x.textBaseline = 'middle';
+  for (let i = 0; i < n; i++) {
+    const ang = i / n * Math.PI * 2 - t * .12, ch = '0123456789abcdef'[Math.floor(hash(i + Math.floor(t * 12) * 7) * 16)];
+    x.globalAlpha = a * (.35 + .5 * hash(i * 3 + Math.floor(t * 6)));
+    x.fillStyle = BLUEHI; x.fillText(ch, CX + Math.cos(ang) * r, G.cy + Math.sin(ang) * r);
+  }
+  x.restore();
+}
 function nodes(i, t, G) {
   const L = LAYERS[i], a = eo(seg(t, S(L.key) + .3, S(L.key) + .9)); if (a <= 0) return;
   const at = (k) => { const ang = -Math.PI / 2 + (k + .5) / L.nodes * Math.PI * 2 + t * L.spd + i * .4; return [CX + Math.cos(ang) * G.rx, G.cy + Math.sin(ang) * G.ry, ang]; };
@@ -307,7 +336,7 @@ function nodes(i, t, G) {
       nx = lerp(ox, nx, fl); ny = lerp(oy, ny, fl); x.globalAlpha = a * seg(t, t0, t0 + .2);
       x.translate(nx, ny); x.rotate((ang + Math.PI / 2) * (1 - G.k));
       rr(-10, -13, 20, 26, 3); x.fillStyle = PANEL2; x.fill(); x.strokeStyle = wh(.85); x.lineWidth = 1.8; x.stroke();
-      const tl = Math.max(t0 + .7, C.remember.sentences[1].start + .3 + k * .12), lk = eback(seg(t, tl, tl + .3)) * (1 - G.k);       // lock = defined access
+      const tl = Math.max(t0 + .7, wf('remember', 'postquantum') + k * .1), lk = eback(seg(t, tl, tl + .3)) * (1 - G.k);       // lock = defined access
       if (lk > 0) { x.scale(lk, lk); x.translate(13, 10); rr(-7, -4, 14, 11, 2); x.fillStyle = BLUE; x.fill(); x.strokeStyle = BLUEHI; x.lineWidth = 2; x.beginPath(); x.arc(0, -4, 4.5, Math.PI, 0); x.stroke(); }
     }
     if (L.kind === 'agent') { const pulse = .5 + .5 * Math.sin(t * 3 + k * 1.7); x.translate(nx, ny);
@@ -320,7 +349,7 @@ function nodes(i, t, G) {
 // WORK: a task is handed from agent to agent, then waits for a person
 function workFlow(t, G, at, a) {
   const fa = a * (1 - G.k) * (1 - seg(t, S('talk') + .3, S('talk') + .8)); if (fa <= 0) return;
-  const HO = [wf('work', 'research'), wf('work', 'write'), wf('work', 'prepare'), wf('work', 'everything')], t0 = HO[0], ap = wf('work', 'approves');
+  const HO = [wf('work', 'agents'), wf('work', 'do'), wf('work', 'reviewer'), wf('work', 'scores')], t0 = HO[0], ap = wf('work', 'person') + .1;
   const gate = [CX, G.cy + G.ry + 70];
   let tok = null;
   for (let i = 0; i < 4; i++) {
@@ -330,11 +359,17 @@ function workFlow(t, G, at, a) {
       const ang = lerp(aa, ab, eio(q)); tok = [CX + Math.cos(ang) * G.rx, G.cy + Math.sin(ang) * G.ry];
     }
   }
-  const tgo = wf('work', 'nothing'), [lx, ly] = at(4), tg = eio(seg(t, tgo, tgo + .5));
+  const tgo = wf('work', 'payments'), [lx, ly] = at(4), tg = eio(seg(t, tgo, tgo + .5));
   if (t >= tgo) tok = [lerp(lx, gate[0], tg), lerp(ly, gate[1] - 34, tg)];
   if (tok) { glowDot(tok[0], tok[1], 30, HIV, fa); x.fillStyle = FG; x.save(); x.translate(tok[0], tok[1]); x.rotate(Math.PI / 4); x.fillRect(-6, -6, 12, 12); x.restore(); }
   // approval gate
-  const ga = fa * eo(seg(t, wf('work', 'nothing') - .3, wf('work', 'nothing') + .2)); if (ga <= 0) return;
+  // reviewer score
+  const rs = wf('work', 'scores'), ra = fa * win(t, rs - .1, wf('work', 'payments') + .3, .3, .3);
+  if (ra > 0) { const [rx, ry] = at(2), sc = Math.round(lerp(40, 91, eo(seg(t, rs, rs + .8))));
+    x.save(); x.globalAlpha = ra; x.font = font(19, 500, 'IBM Plex Mono'); x.letterSpacing = '2px'; const lbl = `REVIEW  ${sc}/100`, w = x.measureText(lbl).width + 36;
+    rr(rx - w - 20, ry - 20, w, 40, 20); x.fillStyle = PANEL; x.fill(); x.strokeStyle = sc >= 85 ? LIVE : BLUEHI; x.lineWidth = 1.5; x.stroke();
+    x.fillStyle = sc >= 85 ? LIVE : BLUEHI; x.textAlign = 'center'; x.textBaseline = 'middle'; x.fillText(lbl, rx - w / 2 - 20, ry + 1); x.restore(); }
+  const ga = fa * eo(seg(t, wf('work', 'payments') - .3, wf('work', 'payments') + .2)); if (ga <= 0) return;
   const ok = seg(t, ap, ap + .25), label = ok > .5 ? 'APPROVED BY A PERSON' : 'WAITING FOR A PERSON';
   x.save(); x.globalAlpha = ga; x.font = font(20, 500, 'IBM Plex Mono'); x.letterSpacing = '2px';
   const w = x.measureText(label).width + 84, s = 1 + .08 * Math.sin(ok * Math.PI);
@@ -348,7 +383,7 @@ function workFlow(t, G, at, a) {
 }
 // TALK: other companies' AI offices and messages travelling between them
 function externals(t) {
-  const G = ringGeom(3, t), ea = eo(seg(t, wf('talk', 'people') - .2, wf('talk', 'people') + .4)) * (1 - seg(t, S('result') - .5, S('result'))); if (ea <= 0) return;
+  const G = ringGeom(3, t), ea = eo(seg(t, wf('talk', 'partners') - .2, wf('talk', 'partners') + .4)) * (1 - seg(t, S('result') - .5, S('result'))); if (ea <= 0) return;
   EXT.forEach((a, k) => {
     const ax = Math.cos(a), ay = Math.sin(a), r0 = G.rx, r1 = 470, ex = CX + ax * (r1 + 30), ey = G.cy + ay * (r1 + 30);
     x.strokeStyle = col(HIV, .5 * ea); x.lineWidth = 2; x.setLineDash([5, 8]); x.beginPath(); x.moveTo(CX + ax * r0, G.cy + ay * r0); x.lineTo(CX + ax * r1, G.cy + ay * r1); x.stroke(); x.setLineDash([]);
@@ -357,7 +392,7 @@ function externals(t) {
     x.fillStyle = col(HIV, ea); x.beginPath(); x.arc(ex, ey, 7, 0, Math.PI * 2); x.fill();
   });
   for (let i = 0; i < 5; i++) {               // message bubbles
-    const t0 = wf('talk', 'people') + .3 + i * .55, q = seg(t, t0, t0 + .9); if (q <= 0 || q >= 1) continue;
+    const t0 = wf('talk', 'partners') + .2 + i * .6, q = seg(t, t0, t0 + .9); if (q <= 0 || q >= 1) continue;
     const a = EXT[i % 3], dir = i % 2 ? 1 : -1, r = dir > 0 ? lerp(G.rx, 470, eio(q)) : lerp(470, G.rx, eio(q));
     const bx = CX + Math.cos(a) * r, by = G.cy + Math.sin(a) * r, al = ea * Math.sin(q * Math.PI);
     x.save(); x.globalAlpha = al; x.translate(bx, by); rr(-24, -15, 48, 30, 12); x.fillStyle = dir > 0 ? BLUE : PANEL2; x.fill(); x.strokeStyle = BLUEHI; x.lineWidth = 1.5; x.stroke();
@@ -367,7 +402,7 @@ function externals(t) {
 
 // ---------- top card: which product we are talking about ----------
 function topCard(t) {
-  const cards = [{ k: 'idea', img: 'wd', over: 'WISE DATA', name: 'Built around your company', t1: S('run') - .1 }]
+  const cards = [{ k: 'idea', img: 'wd', over: 'WISE DATA', name: 'AI that knows your business', t1: S('run') - .1 }]
     .concat(LAYERS.map((L, i) => ({ k: L.key, img: L.img, over: `LAYER 0${i + 1} · ${L.tag}`, name: L.name, pill: L.pill, t1: i < 3 ? S(LAYERS[i + 1].key) - .1 : S('result') - .2 })));
   for (const cd of cards) {
     const t0 = S(cd.k) - .15, a = win(t, t0, cd.t1, .45, .3); if (a <= 0) continue;
@@ -379,54 +414,73 @@ function topCard(t) {
     text(cd.name, X0 + isz + gap, y + 18, { size: 58, fam: 'Inter Tight', weight: 600, ls: -1, align: 'left', alpha: a });
     if (cd.pill) {
       x.save(); x.globalAlpha = a; x.font = font(18, 500, 'IBM Plex Mono'); x.letterSpacing = '3px';
-      const w = x.measureText(cd.pill).width + 36; rr(CX - w / 2, y + 74, w, 36, 18); x.strokeStyle = col([226, 103, 122], .9); x.lineWidth = 1.5; x.stroke();
-      x.fillStyle = WARN; x.textAlign = 'center'; x.textBaseline = 'middle'; x.fillText(cd.pill, CX + 1.5, y + 93); x.restore();
+      const w = x.measureText(cd.pill).width + 36; rr(CX - w / 2, y + 74, w, 36, 18); x.fillStyle = col(BLUEV, .18); x.fill(); x.strokeStyle = col(HIV, .9); x.lineWidth = 1.5; x.stroke();
+      x.fillStyle = BLUEHI; x.textAlign = 'center'; x.textBaseline = 'middle'; x.fillText(cd.pill, CX + 1.5, y + 93); x.restore();
     }
   }
 }
 
 // ---------- kinetic captions (synced to the voiceover) ----------
-const KEY = /^(company|Wise|Data|Ghostdrive|Enterprise|Office|OnWise|hardware|memory|person|approves|private|intelligence|AI|own|zero)/;
+const KEY = /^(57|confidential|company|Wise|Data|Ghostdrive|Enterprise|Office|OnWise|hardware|person|private|postquantum|ciphertext|keys|5|million|approve|AI)/;
 let CHUNKS = null;
+// Caption rule: never leave one or two orphan words on a second line.
+// 1) one line, shrinking the font down to a minimum; 2) else two lines balanced to at most 70/30 by width;
+// 3) else split the phrase into two captions (at the punctuation nearest the middle) and try again.
+function capFont(size) { x.font = font(size, 600, 'Inter Tight'); x.letterSpacing = '-1px'; }
+const wordsW = ws => x.measureText(ws.map(w => w[0]).join(' ')).width;
+function layoutChunk(ws, big) {
+  const S0 = big ? 74 : 52, SMIN = big ? 58 : 42, maxW = big ? 920 : 940;
+  for (let sz = S0; sz >= SMIN; sz -= 2) { capFont(sz); if (wordsW(ws) <= maxW) return { size: sz, rows: [ws] }; }
+  for (let sz = S0; sz >= SMIN + 4; sz -= 2) {
+    capFont(sz); let best = null;
+    for (let i = 1; i < ws.length; i++) {
+      const A = wordsW(ws.slice(0, i)), B = wordsW(ws.slice(i)), mx = Math.max(A, B), mn = Math.min(A, B);
+      if (mx > maxW || mn / mx < .43) continue;
+      const score = mx - (/[,:;.]$/.test(ws[i - 1][0]) ? 60 : 0);
+      if (!best || score < best.score) best = { score, i };
+    }
+    if (best) return { size: sz, rows: [ws.slice(0, best.i), ws.slice(best.i)] };
+  }
+  return null;
+}
+function splitWords(ws) {
+  let best = -1, bd = 1e9;
+  ws.forEach((w, i) => { if (/[,:;]$/.test(w[0]) && i >= 2 && ws.length - i - 1 >= 2) { const d = Math.abs(i + 1 - ws.length / 2); if (d < bd) { bd = d; best = i; } } });
+  if (best < 0) best = Math.ceil(ws.length / 2) - 1;
+  return [ws.slice(0, best + 1), ws.slice(best + 1)];
+}
 function buildChunks() {
-  CHUNKS = [];
+  CHUNKS = []; x.save();
   for (const k of ['hook1', 'hook2', 'problem', 'idea', 'run', 'remember', 'work', 'talk', 'result']) {
-    const cu = C[k];
+    const cu = C[k], big = k === 'hook1' || k === 'hook2';
     for (const sg of cu.sentences) {
       const ws = cu.words.filter(w => w[1] >= sg.start - .001 && w[1] <= sg.end);
-      const split = ws => {                     // whole sentence if short, else split once at the comma/colon nearest the middle
-        if (ws.length <= 13) return [ws];
-        let best = -1, bd = 1e9;
-        ws.forEach((w, i) => { if (/[,:]$/.test(w[0]) && i >= 3 && ws.length - i - 1 >= 3) { const d = Math.abs(i + 1 - ws.length / 2); if (d < bd) { bd = d; best = i; } } });
-        if (best < 0) best = Math.floor(ws.length / 2) - 1;
-        return [...split(ws.slice(0, best + 1)), ...split(ws.slice(best + 1))];
-      };
-      const parts = split(ws);
-      parts.forEach((p, i) => CHUNKS.push({ k, words: p, end: i === parts.length - 1 ? sg.end : null }));
+      const place = (part, last) => { const L = layoutChunk(part, big); if (L) { CHUNKS.push({ k, big, words: part, ...L, end: last ? sg.end : null }); return; }
+        const [p1, p2] = splitWords(part); place(p1, false); place(p2, last); };
+      place(ws, true);
     }
   }
+  x.restore();
   CHUNKS.forEach((ch, i) => { const nx = CHUNKS[i + 1]; ch.t0 = ch.words[0][1] - .22; ch.t1 = nx ? Math.min(nx.words[0][1] - .22, (ch.end || nx.words[0][1]) + .9) : ch.end + .6; });
 }
 function captions(t) {
   if (!CHUNKS) buildChunks();
   for (const ch of CHUNKS) {
     const a = win(t, ch.t0, ch.t1, .2, .18); if (a <= 0) continue;
-    const big = ch.k === 'hook1' || ch.k === 'hook2';
-    const size = big ? 74 : 54, lh = size * 1.18, maxW = big ? 900 : 920;
-    x.save(); x.font = font(size, 600, 'Inter Tight'); x.letterSpacing = '-1px';
-    const sp = x.measureText(' ').width, rows = [[]]; let rw = 0;
-    for (const [w, wt] of ch.words) { const ww = x.measureText(w).width; if (rw + ww > maxW && rows[rows.length - 1].length) { rows.push([]); rw = 0; } rows[rows.length - 1].push([w, wt, ww]); rw += ww + sp; }
-    const yBase = big ? 880 - (rows.length - 1) * lh / 2 : 1540 - (rows.length - 1) * lh;
+    const lh = ch.size * 1.2;
+    x.save(); capFont(ch.size); const sp = x.measureText(' ').width;
+    const yBase = ch.big ? 900 - (ch.rows.length - 1) * lh / 2 : 1540 - (ch.rows.length - 1) * lh;
     const dy = (1 - eo(seg(t, ch.t0, ch.t0 + .4))) * 18;
-    rows.forEach((row, ri) => {
-      const tw = row.reduce((s2, w) => s2 + w[2], 0) + sp * (row.length - 1); let X = CX - tw / 2; const Y = yBase + ri * lh + dy;
-      for (const [w, wt, ww] of row) {
-        const on = seg(t, wt - .05, wt + .12), kw = KEY.test(w.replace(/[^A-Za-z]/g, ''));
+    ch.rows.forEach((row, ri) => {
+      const ww = row.map(w => x.measureText(w[0]).width), tw = ww.reduce((p, q) => p + q, 0) + sp * (row.length - 1);
+      let X = CX - tw / 2; const Y = yBase + ri * lh + dy;
+      row.forEach(([w, wt], j) => {
+        const on = seg(t, wt - .05, wt + .12), kw = KEY.test(w.replace(/[^A-Za-z0-9]/g, ''));
         x.globalAlpha = a * (.32 + .68 * on);
         x.fillStyle = kw && on > 0 ? `rgba(${lerp(238, 123, on) | 0},${lerp(241, 151, on) | 0},255,1)` : FG;
         x.shadowColor = kw ? col(BLUEV, .8 * on) : 'transparent'; x.shadowBlur = kw ? 26 : 0;
-        x.textAlign = 'left'; x.textBaseline = 'middle'; x.fillText(w, X, Y - 6 * (1 - on)); X += ww + sp;
-      }
+        x.textAlign = 'left'; x.textBaseline = 'middle'; x.fillText(w, X, Y - 6 * (1 - on)); X += ww[j] + sp;
+      });
     });
     x.restore();
   }
@@ -482,6 +536,7 @@ function draw(t) {
   x.save(); x.translate(CX, CY); x.scale(z, z); x.translate(-CX, -CY);
   hook(t); problem(t); shockwave(t); layers(t); core(t);
   x.restore();
+  if (t > P0() && t < IMP + .2) stat(t, C.problem.sentences[1].start - .1, E('problem') + .1, 4.99, 'AVERAGE COST OF A DATA BREACH', 'IBM COST OF A DATA BREACH REPORT, 2026', 300, v => '$' + v.toFixed(2) + 'M', 160);
   topCard(t); captions(t); brand(t);
   post(t);
 }
@@ -490,7 +545,7 @@ window.ready = (async () => {
   TL = await (await fetch('timeline.json')).json(); C = TL.cues; DUR = TL.dur; IMP = C.impact; window.DUR = DUR;
   const files = { wd: 'lg-wd', gd: 'lg-gd', office: 'lg-office', onwise: 'wlogo', logo: 'logo' };
   await Promise.all(Object.entries(files).map(([k, f]) => new Promise((ok, no) => { const im = new Image(); im.onload = ok; im.onerror = no; im.src = `../brand/logos/${f}.png`; IMG[k] = im; })));
-  await Promise.all(['600 60px "Inter Tight"', '500 30px "IBM Plex Sans"', '400 30px "IBM Plex Sans"', '500 20px "IBM Plex Mono"'].map(f => document.fonts.load(f)));
+  await Promise.all(['600 60px "Inter Tight"', '500 30px "IBM Plex Sans"', '400 30px "IBM Plex Sans"', '500 20px "IBM Plex Mono"', '400 20px "IBM Plex Mono"'].map(f => document.fonts.load(f)));
   return DUR;
 })();
 if (!navigator.webdriver) window.ready.then(() => { const s0 = performance.now(); (function loop() { draw(((performance.now() - s0) / 1000) % DUR); requestAnimationFrame(loop); })(); });

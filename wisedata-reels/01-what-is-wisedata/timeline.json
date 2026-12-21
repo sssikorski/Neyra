@@ -1,795 +1,838 @@
 {
- "dur": 61.3,
+ "dur": 68.06,
  "cues": {
   "hook1": {
    "start": 0.35,
-   "end": 2.379,
-   "text": "Your company already uses AI.",
+   "end": 5.916,
+   "text": "57% of employees have already pasted confidential data into public AI.",
    "words": [
     [
-     "Your",
+     "57%",
      0.35
     ],
     [
-     "company",
-     0.699
+     "of",
+     0.626
+    ],
+    [
+     "employees",
+     0.902
+    ],
+    [
+     "have",
+     1.66
     ],
     [
      "already",
-     1.223
+     2.074
     ],
     [
-     "uses",
-     1.747
+     "pasted",
+     2.694
+    ],
+    [
+     "confidential",
+     3.246
+    ],
+    [
+     "data",
+     4.211
+    ],
+    [
+     "into",
+     4.625
+    ],
+    [
+     "public",
+     5.039
     ],
     [
      "AI.",
-     2.096
+     5.59
     ]
    ],
    "sentences": [
     {
-     "text": "Your company already uses AI.",
+     "text": "57% of employees have already pasted confidential data into public AI.",
      "start": 0.35,
-     "end": 2.329
+     "end": 5.866
     }
    ]
   },
   "hook2": {
-   "start": 2.629,
-   "end": 5.28,
-   "text": "But here\u2019s the thing: it has no idea who you are.",
+   "start": 6.166,
+   "end": 9.486,
+   "text": "Your contracts and your clients, on someone else\u2019s servers.",
    "words": [
     [
-     "But",
-     2.629
+     "Your",
+     6.166
     ],
     [
-     "here\u2019s",
-     2.835
+     "contracts",
+     6.45
     ],
     [
-     "the",
-     3.124
+     "and",
+     6.972
     ],
     [
-     "thing:",
-     3.331
+     "your",
+     7.209
     ],
     [
-     "it",
-     3.826
+     "clients,",
+     7.493
     ],
     [
-     "has",
-     3.991
+     "on",
+     8.062
     ],
     [
-     "no",
-     4.198
+     "someone",
+     8.251
     ],
     [
-     "idea",
-     4.363
+     "else\u2019s",
+     8.678
     ],
     [
-     "who",
-     4.611
-    ],
-    [
-     "you",
-     4.817
-    ],
-    [
-     "are.",
-     5.024
+     "servers.",
+     9.009
     ]
    ],
    "sentences": [
     {
-     "text": "But here\u2019s the thing: it has no idea who you are.",
-     "start": 2.629,
-     "end": 5.23
+     "text": "Your contracts and your clients, on someone else\u2019s servers.",
+     "start": 6.166,
+     "end": 9.436
     }
    ]
   },
   "problem": {
-   "start": 5.78,
-   "end": 13.235,
-   "text": "Your chats live in one tool, your files in another, your email somewhere else. So every time you ask, your AI starts from zero.",
+   "start": 9.986,
+   "end": 18.35,
+   "text": "Every new tool adds another company holding your files, and the keys to them. And the average data breach now costs nearly $5 million.",
    "words": [
     [
-     "Your",
-     5.78
+     "Every",
+     9.986
     ],
     [
-     "chats",
-     6.04
+     "new",
+     10.304
     ],
     [
-     "live",
-     6.343
+     "tool",
+     10.531
     ],
     [
-     "in",
-     6.603
+     "adds",
+     10.804
     ],
     [
-     "one",
-     6.776
+     "another",
+     11.077
     ],
     [
-     "tool,",
-     6.992
+     "company",
+     11.486
     ],
     [
-     "your",
-     7.382
-    ],
-    [
-     "files",
-     7.642
-    ],
-    [
-     "in",
-     7.945
-    ],
-    [
-     "another,",
-     8.118
+     "holding",
+     11.895
     ],
     [
      "your",
-     8.637
+     12.304
     ],
     [
-     "email",
-     8.897
+     "files,",
+     12.577
     ],
     [
-     "somewhere",
-     9.2
+     "and",
+     13.031
     ],
     [
-     "else.",
-     9.676
+     "the",
+     13.259
     ],
     [
-     "So",
-     10.216
+     "keys",
+     13.486
     ],
     [
-     "every",
-     10.414
+     "to",
+     13.758
     ],
     [
-     "time",
-     10.76
+     "them.",
+     13.94
     ],
     [
-     "you",
-     11.057
+     "And",
+     14.493
     ],
     [
-     "ask,",
-     11.305
+     "the",
+     14.786
     ],
     [
-     "your",
-     11.7
+     "average",
+     15.079
     ],
     [
-     "AI",
-     11.997
+     "data",
+     15.606
     ],
     [
-     "starts",
-     12.195
+     "breach",
+     15.957
     ],
     [
-     "from",
-     12.591
+     "now",
+     16.426
     ],
     [
-     "zero.",
-     12.888
+     "costs",
+     16.719
+    ],
+    [
+     "nearly",
+     17.129
+    ],
+    [
+     "$5",
+     17.597
+    ],
+    [
+     "million.",
+     17.773
     ]
    ],
    "sentences": [
     {
-     "text": "Your chats live in one tool, your files in another, your email somewhere else.",
-     "start": 5.78,
-     "end": 9.936
+     "text": "Every new tool adds another company holding your files, and the keys to them.",
+     "start": 9.986,
+     "end": 14.213
     },
     {
-     "text": "So every time you ask, your AI starts from zero.",
-     "start": 10.216,
-     "end": 13.185
+     "text": "And the average data breach now costs nearly $5 million.",
+     "start": 14.493,
+     "end": 18.3
     }
    ]
   },
   "idea": {
-   "start": 14.385,
-   "end": 20.259,
-   "text": "We turned that around. Wise Data builds the intelligence around your company, not the other way round.",
+   "start": 19.5,
+   "end": 25.631,
+   "text": "Wise Data changes the deal. You get AI that truly knows your business, without giving your business away.",
    "words": [
     [
-     "We",
-     14.385
-    ],
-    [
-     "turned",
-     14.555
-    ],
-    [
-     "that",
-     14.896
-    ],
-    [
-     "around.",
-     15.151
-    ],
-    [
      "Wise",
-     15.772
+     19.5
     ],
     [
      "Data",
-     16.055
+     19.811
     ],
     [
-     "builds",
-     16.338
+     "changes",
+     20.121
     ],
     [
      "the",
-     16.716
+     20.587
     ],
     [
-     "intelligence",
-     16.952
+     "deal.",
+     20.846
     ],
     [
-     "around",
-     17.613
+     "You",
+     21.436
+    ],
+    [
+     "get",
+     21.661
+    ],
+    [
+     "AI",
+     21.887
+    ],
+    [
+     "that",
+     22.067
+    ],
+    [
+     "truly",
+     22.337
+    ],
+    [
+     "knows",
+     22.652
     ],
     [
      "your",
-     17.991
+     22.968
     ],
     [
-     "company,",
-     18.274
+     "business,",
+     23.238
     ],
     [
-     "not",
-     18.84
+     "without",
+     23.824
     ],
     [
-     "the",
-     19.076
+     "giving",
+     24.229
     ],
     [
-     "other",
-     19.312
+     "your",
+     24.59
     ],
     [
-     "way",
-     19.643
+     "business",
+     24.86
     ],
     [
-     "round.",
-     19.879
+     "away.",
+     25.311
     ]
    ],
    "sentences": [
     {
-     "text": "We turned that around.",
-     "start": 14.385,
-     "end": 15.492
+     "text": "Wise Data changes the deal.",
+     "start": 19.5,
+     "end": 21.156
     },
     {
-     "text": "Wise Data builds the intelligence around your company, not the other way round.",
-     "start": 15.772,
-     "end": 20.209
+     "text": "You get AI that truly knows your business, without giving your business away.",
+     "start": 21.436,
+     "end": 25.581
     }
    ]
   },
   "run": {
-   "start": 20.709,
-   "end": 25.767,
-   "text": "It starts on your own hardware: your compute, your models, running on infrastructure you own.",
+   "start": 26.081,
+   "end": 29.893,
+   "text": "It runs on your own hardware, so your prompts never have to leave the building.",
    "words": [
     [
      "It",
-     20.709
+     26.081
     ],
     [
-     "starts",
-     20.882
+     "runs",
+     26.238
     ],
     [
      "on",
-     21.227
+     26.473
     ],
     [
      "your",
-     21.4
+     26.63
     ],
     [
      "own",
-     21.659
+     26.865
     ],
     [
-     "hardware:",
-     21.875
+     "hardware,",
+     27.061
     ],
     [
-     "your",
-     22.522
-    ],
-    [
-     "compute,",
-     22.781
+     "so",
+     27.57
     ],
     [
      "your",
-     23.299
+     27.727
     ],
     [
-     "models,",
-     23.558
+     "prompts",
+     27.962
     ],
     [
-     "running",
-     24.033
+     "never",
+     28.315
     ],
     [
-     "on",
-     24.422
+     "have",
+     28.589
     ],
     [
-     "infrastructure",
-     24.595
+     "to",
+     28.824
     ],
     [
-     "you",
-     25.285
+     "leave",
+     28.981
     ],
     [
-     "own.",
-     25.501
+     "the",
+     29.255
+    ],
+    [
+     "building.",
+     29.451
     ]
    ],
    "sentences": [
     {
-     "text": "It starts on your own hardware: your compute, your models, running on infrastructure you own.",
-     "start": 20.709,
-     "end": 25.717
+     "text": "It runs on your own hardware, so your prompts never have to leave the building.",
+     "start": 26.081,
+     "end": 29.843
     }
    ]
   },
   "remember": {
-   "start": 26.167,
-   "end": 33.916,
-   "text": "Ghostdrive Enterprise becomes your company\u2019s memory. Every file and every piece of knowledge, open only to the people you choose.",
+   "start": 30.293,
+   "end": 40.97,
+   "text": "Ghostdrive Enterprise seals every file on your device, with post-quantum encryption built in. We never hold your keys, so even a breached server reveals nothing but ciphertext.",
    "words": [
     [
      "Ghostdrive",
-     26.167
+     30.293
     ],
     [
      "Enterprise",
-     26.794
+     30.934
     ],
     [
-     "becomes",
-     27.421
-    ],
-    [
-     "your",
-     27.891
-    ],
-    [
-     "company\u2019s",
-     28.205
-    ],
-    [
-     "memory.",
-     28.727
-    ],
-    [
-     "Every",
-     29.425
-    ],
-    [
-     "file",
-     29.763
-    ],
-    [
-     "and",
-     30.053
+     "seals",
+     31.574
     ],
     [
      "every",
-     30.294
+     31.948
     ],
     [
-     "piece",
-     30.632
+     "file",
+     32.322
     ],
     [
-     "of",
-     30.97
+     "on",
+     32.642
     ],
     [
-     "knowledge,",
-     31.163
+     "your",
+     32.855
     ],
     [
-     "open",
-     31.839
+     "device,",
+     33.176
     ],
     [
-     "only",
-     32.128
+     "with",
+     33.763
     ],
     [
-     "to",
-     32.418
+     "post-quantum",
+     34.083
     ],
     [
-     "the",
-     32.611
+     "encryption",
+     34.777
     ],
     [
-     "people",
-     32.852
+     "built",
+     35.418
     ],
     [
-     "you",
-     33.238
+     "in.",
+     35.791
     ],
     [
-     "choose.",
-     33.48
+     "We",
+     36.285
+    ],
+    [
+     "never",
+     36.474
+    ],
+    [
+     "hold",
+     36.805
+    ],
+    [
+     "your",
+     37.089
+    ],
+    [
+     "keys,",
+     37.373
+    ],
+    [
+     "so",
+     37.799
+    ],
+    [
+     "even",
+     37.988
+    ],
+    [
+     "a",
+     38.272
+    ],
+    [
+     "breached",
+     38.414
+    ],
+    [
+     "server",
+     38.887
+    ],
+    [
+     "reveals",
+     39.265
+    ],
+    [
+     "nothing",
+     39.691
+    ],
+    [
+     "but",
+     40.117
+    ],
+    [
+     "ciphertext.",
+     40.353
     ]
    ],
    "sentences": [
     {
-     "text": "Ghostdrive Enterprise becomes your company\u2019s memory.",
-     "start": 26.167,
-     "end": 29.145
+     "text": "Ghostdrive Enterprise seals every file on your device, with post-quantum encryption built in.",
+     "start": 30.293,
+     "end": 36.005
     },
     {
-     "text": "Every file and every piece of knowledge, open only to the people you choose.",
-     "start": 29.425,
-     "end": 33.866
+     "text": "We never hold your keys, so even a breached server reveals nothing but ciphertext.",
+     "start": 36.285,
+     "end": 40.921
     }
    ]
   },
   "work": {
-   "start": 34.316,
-   "end": 44.347,
-   "text": "Then Wise Office puts that knowledge to work. AI agents research, write and prepare everything for you, and nothing is sent, shared or paid until a person approves it.",
+   "start": 41.37,
+   "end": 49.264,
+   "text": "In Wise Office, agents do the work, a reviewer scores it, and payments, new recipients and deletions always wait for a person.",
    "words": [
     [
-     "Then",
-     34.316
+     "In",
+     41.37
     ],
     [
      "Wise",
-     34.57
+     41.571
     ],
     [
-     "Office",
-     34.824
-    ],
-    [
-     "puts",
-     35.163
-    ],
-    [
-     "that",
-     35.417
-    ],
-    [
-     "knowledge",
-     35.671
-    ],
-    [
-     "to",
-     36.137
-    ],
-    [
-     "work.",
-     36.306
-    ],
-    [
-     "AI",
-     36.84
+     "Office,",
+     41.873
     ],
     [
      "agents",
-     37.042
+     42.426
     ],
     [
-     "research,",
-     37.445
+     "do",
+     42.828
     ],
     [
-     "write",
-     38.099
+     "the",
+     43.029
     ],
     [
-     "and",
-     38.452
-    ],
-    [
-     "prepare",
-     38.704
-    ],
-    [
-     "everything",
-     39.157
-    ],
-    [
-     "for",
-     39.762
-    ],
-    [
-     "you,",
-     40.014
-    ],
-    [
-     "and",
-     40.417
-    ],
-    [
-     "nothing",
-     40.669
-    ],
-    [
-     "is",
-     41.122
-    ],
-    [
-     "sent,",
-     41.324
-    ],
-    [
-     "shared",
-     41.777
-    ],
-    [
-     "or",
-     42.18
-    ],
-    [
-     "paid",
-     42.382
-    ],
-    [
-     "until",
-     42.684
+     "work,",
+     43.281
     ],
     [
      "a",
-     43.037
+     43.733
     ],
     [
-     "person",
-     43.188
+     "reviewer",
+     43.884
     ],
     [
-     "approves",
-     43.591
+     "scores",
+     44.387
     ],
     [
-     "it.",
-     44.094
+     "it,",
+     44.789
+    ],
+    [
+     "and",
+     45.141
+    ],
+    [
+     "payments,",
+     45.393
+    ],
+    [
+     "new",
+     46.046
+    ],
+    [
+     "recipients",
+     46.298
+    ],
+    [
+     "and",
+     46.901
+    ],
+    [
+     "deletions",
+     47.152
+    ],
+    [
+     "always",
+     47.706
+    ],
+    [
+     "wait",
+     48.108
+    ],
+    [
+     "for",
+     48.409
+    ],
+    [
+     "a",
+     48.661
+    ],
+    [
+     "person.",
+     48.812
     ]
    ],
    "sentences": [
     {
-     "text": "Then Wise Office puts that knowledge to work.",
-     "start": 34.316,
-     "end": 36.56
-    },
-    {
-     "text": "AI agents research, write and prepare everything for you, and nothing is sent, shared or paid until a person approves it.",
-     "start": 36.84,
-     "end": 44.296
+     "text": "In Wise Office, agents do the work, a reviewer scores it, and payments, new recipients and deletions always wait for a person.",
+     "start": 41.37,
+     "end": 49.214
     }
    ]
   },
   "talk": {
-   "start": 44.747,
-   "end": 51.484,
-   "text": "And OnWise connects it all: your people, your AI office, and every company you work with, in one conversation.",
+   "start": 49.664,
+   "end": 57.44,
+   "text": "And OnWise brings your people, your AI office and your partners into one conversation, where nothing is paid until you approve it.",
    "words": [
     [
      "And",
-     44.747
+     49.664
     ],
     [
      "OnWise",
-     44.988
+     49.912
     ],
     [
-     "connects",
-     45.372
-    ],
-    [
-     "it",
-     45.853
-    ],
-    [
-     "all:",
-     46.046
+     "brings",
+     50.308
     ],
     [
      "your",
-     46.527
+     50.704
     ],
     [
      "people,",
-     46.816
+     51.001
     ],
     [
      "your",
-     47.345
+     51.546
     ],
     [
      "AI",
-     47.633
+     51.843
     ],
     [
-     "office,",
-     47.826
+     "office",
+     52.041
     ],
     [
      "and",
-     48.355
+     52.437
     ],
     [
-     "every",
-     48.596
+     "your",
+     52.685
     ],
     [
-     "company",
-     48.932
+     "partners",
+     52.982
     ],
     [
-     "you",
-     49.365
-    ],
-    [
-     "work",
-     49.606
-    ],
-    [
-     "with,",
-     49.895
-    ],
-    [
-     "in",
-     50.328
+     "into",
+     53.477
     ],
     [
      "one",
-     50.52
+     53.775
     ],
     [
-     "conversation.",
-     50.76
+     "conversation,",
+     54.022
+    ],
+    [
+     "where",
+     54.864
+    ],
+    [
+     "nothing",
+     55.211
+    ],
+    [
+     "is",
+     55.657
+    ],
+    [
+     "paid",
+     55.855
+    ],
+    [
+     "until",
+     56.152
+    ],
+    [
+     "you",
+     56.499
+    ],
+    [
+     "approve",
+     56.746
+    ],
+    [
+     "it.",
+     57.192
     ]
    ],
    "sentences": [
     {
-     "text": "And OnWise connects it all: your people, your AI office, and every company you work with, in one conversation.",
-     "start": 44.747,
-     "end": 51.434
+     "text": "And OnWise brings your people, your AI office and your partners into one conversation, where nothing is paid until you approve it.",
+     "start": 49.664,
+     "end": 57.39
     }
    ]
   },
   "result": {
-   "start": 52.034,
-   "end": 56.93,
-   "text": "Run. Remember. Work. Talk. Four layers, working as one private intelligence.",
+   "start": 57.99,
+   "end": 63.694,
+   "text": "Run. Remember. Work. Talk. One private AI office, at one price for your whole company.",
    "words": [
     [
      "Run.",
-     52.034
+     57.99
     ],
     [
      "Remember.",
-     52.448
+     58.404
     ],
     [
      "Work.",
-     53.069
+     59.025
     ],
     [
      "Talk.",
-     53.524
+     59.48
     ],
     [
-     "Four",
-     54.052
-    ],
-    [
-     "layers,",
-     54.345
-    ],
-    [
-     "working",
-     54.881
-    ],
-    [
-     "as",
-     55.32
-    ],
-    [
-     "one",
-     55.515
+     "One",
+     60.008
     ],
     [
      "private",
-     55.759
+     60.26
     ],
     [
-     "intelligence.",
-     56.197
+     "AI",
+     60.715
+    ],
+    [
+     "office,",
+     60.917
+    ],
+    [
+     "at",
+     61.472
+    ],
+    [
+     "one",
+     61.674
+    ],
+    [
+     "price",
+     61.927
+    ],
+    [
+     "for",
+     62.28
+    ],
+    [
+     "your",
+     62.533
+    ],
+    [
+     "whole",
+     62.836
+    ],
+    [
+     "company.",
+     63.189
     ]
    ],
    "sentences": [
     {
      "text": "Run. Remember. Work. Talk.",
-     "start": 52.034,
-     "end": 53.772
+     "start": 57.99,
+     "end": 59.728
     },
     {
-     "text": "Four layers, working as one private intelligence.",
-     "start": 54.052,
-     "end": 56.88
+     "text": "One private AI office, at one price for your whole company.",
+     "start": 60.008,
+     "end": 63.644
     }
    ]
   },
   "brand": {
-   "start": 57.48,
-   "end": 59.601,
+   "start": 64.244,
+   "end": 66.365,
    "text": "Wise Data. Wisdom that runs.",
    "words": [
     [
      "Wise",
-     57.48
+     64.244
     ],
     [
      "Data.",
-     57.816
+     64.58
     ],
     [
      "Wisdom",
-     58.432
+     65.196
     ],
     [
      "that",
-     58.879
+     65.643
     ],
     [
      "runs.",
-     59.215
+     65.979
     ]
    ],
    "sentences": [
     {
      "text": "Wise Data. Wisdom that runs.",
-     "start": 57.48,
-     "end": 59.551
+     "start": 64.244,
+     "end": 66.315
     }
    ]
   },
-  "impact": 14.085
+  "impact": 19.2
  }
 }

@@ -1,6 +1,6 @@
-# Reel 01 — What Is Wise Data? (v3: rewritten copy, voiceover, music, brand system)
+# Reel 01 — What Is Wise Data? (v4: stronger security story, market stats, caption rule)
 
-**Формат:** WISE DATA EXPLAINED · Instagram Reels · 9:16 · ~61 s
+**Формат:** WISE DATA EXPLAINED · Instagram Reels · 9:16 · ~68 s
 **Файл:** `WiseData_Reel01_What-Is-WiseData_1080x1920.mp4`
 
 ## Что изменилось в v2
@@ -9,34 +9,41 @@
 - Фирменный стиль wisedata.sg: цвета (`#05070D`, `#2C55F0`, `#7B97FF`, `#013FFD`), шрифты Inter Tight / IBM Plex Sans / IBM Plex Mono, логотипы Wise Data, Ghostdrive, Wise Office, OnWise (`../brand/`).
 - Насыщенный визуал: камера (наезды на каждый слой), частицы с параллаксом, свет и bloom, ударная волна, финальная «башня» из четырёх слоёв, световой блик по логотипу.
 
-## Сценарий v3 (озвучка = субтитры)
-Стиль: связная история с продающей интонацией (как кейноут), без рубленых фраз. Все продукты подаются как готовые (по словам заказчика, 21.12.2026).
+## Сценарий v4 (озвучка = субтитры)
+Драматургия: реальный риск (данные уже утекают) → цена утечки → поворот («changes the deal») → четыре слоя → одна цена. Безопасность сформулирована проверяемо (по Trust Center и Security wisedata.sg).
 
 | Время | Сцена | Текст |
 |---|---|---|
-| 0.4–5.3 | Hook: 12 AI-окон → в каждом «?» | Your company already uses AI. But here’s the thing: it has no idea who you are. |
-| 5.8–13.2 | Problem: карточки загораются, когда их называют; на «starts from zero» связи рвутся | Your chats live in one tool, your files in another, your email somewhere else. So every time you ask, your AI starts from zero. |
-| 13.2–14.1 | Всё втягивается в точку, вспышка, дроп | — |
-| 14.4–20.3 | Ядро «YOUR COMPANY» | We turned that around. Wise Data builds the intelligence around your company, not the other way round. |
-| 20.7–25.8 | RUN · Your hardware | It starts on your own hardware: your compute, your models, running on infrastructure you own. |
-| 26.2–33.9 | REMEMBER · Ghostdrive Enterprise: файлы прилетают, замки закрываются на «open only to…» | Ghostdrive Enterprise becomes your company’s memory. Every file and every piece of knowledge, open only to the people you choose. |
-| 34.3–44.4 | WORK · Wise Office: задача идёт по агентам на «research / write / prepare», одобрение на «approves» | Then Wise Office puts that knowledge to work. AI agents research, write and prepare everything for you, and nothing is sent, shared or paid until a person approves it. |
-| 44.8–51.5 | TALK · OnWise: офисы других компаний, сообщения | And OnWise connects it all: your people, your AI office, and every company you work with, in one conversation. |
-| 52.0–56.9 | Стек из 4 слоёв | Run. Remember. Work. Talk. Four layers, working as one private intelligence. |
-| 57.5–61.3 | Иконка, логотип, wisedata.sg | Wise Data. Wisdom that runs. |
+| 0.4–9.5 | Цифра 57% (источник в кадре), AI-окна → «?» | 57% of employees have already pasted confidential data into public AI. Your contracts and your clients, on someone else’s servers. |
+| 10.0–18.4 | Ключи улетают от каждого инструмента; связи рвутся; $4.99M | Every new tool adds another company holding your files, and the keys to them. And the average data breach now costs nearly $5 million. |
+| 18.4–19.2 | Сборка в точку, вспышка, дроп | — |
+| 19.5–25.6 | Ядро «YOUR COMPANY» | Wise Data changes the deal. You get AI that truly knows your business, without giving your business away. |
+| 26.1–29.9 | RUN · Your hardware · ON YOUR PREMISES | It runs on your own hardware, so your prompts never have to leave the building. |
+| 30.3–41.0 | REMEMBER · Ghostdrive Enterprise · POST-QUANTUM · ZERO-KNOWLEDGE; замки на «post-quantum», кольцо шифротекста на «ciphertext» | Ghostdrive Enterprise seals every file on your device, with post-quantum encryption built in. We never hold your keys, so even a breached server reveals nothing but ciphertext. |
+| 41.4–49.3 | WORK · Wise Office · HUMAN APPROVAL BUILT IN; задача по агентам, REVIEW-оценка, WAITING → APPROVED BY A PERSON | In Wise Office, agents do the work, a reviewer scores it, and payments, new recipients and deletions always wait for a person. |
+| 49.7–57.4 | TALK · OnWise; офисы партнёров, сообщения | And OnWise brings your people, your AI office and your partners into one conversation, where nothing is paid until you approve it. |
+| 58.0–63.7 | Стек из 4 слоёв | Run. Remember. Work. Talk. One private AI office, at one price for your whole company. |
+| 64.2–68.1 | Иконка, логотип, wisedata.sg | Wise Data. Wisdom that runs. |
 
-## Проверка фактов
-- Подписи слоёв и «Wisdom that runs» — с wisedata.sg; «nothing is sent, shared or paid until a person approves it» — по «Sending, sharing, payments … wait for a person».
-- OnWise подан как готовый продукт по указанию заказчика (на сайте на 21.12.2026 ещё стоит «In development» — стоит обновить сайт).
-- Нет «post-quantum», «unhackable», цифр, клиентов, выдуманного UI.
+## Источники цифр и формулировок
+- 57% — TELUS Digital, опрос 1 000 сотрудников компаний 5 000+ человек в США, 2025 (из питч-дека). Источник показан в кадре.
+- $4.99M — IBM Cost of a Data Breach Report 2026. Источник показан в кадре.
+- «Seals every file on your device» — AES-256-GCM на устройстве (Office security). «Post-quantum encryption built in» — гибрид X25519 + ML-KEM-768 для шеринга и почты, ML-DSA-65 для подписей реестра (Trust, Office security, питч-дек). Слова «quantum-proof» и «fully post-quantum» не используются.
+- «We never hold your keys… only ciphertext» — Trust Center, питч-дек («If our servers are breached, attackers get only ciphertext»).
+- Ревьюер и порог 85/100, одобрение платежей, новых получателей, удалений — страница Agents. Оценка «REVIEW 91/100» в кадре — иллюстрация.
+- «One price for your whole company» — Pricing.
+- OnWise подан как готовый продукт (по словам заказчика от 21.12.2026).
+
+## Правило субтитров
+Фраза — в одну строку (шрифт уменьшается до минимума 42 px); если не помещается — две строки с балансом не хуже 70/30; если и так не помещается — фраза делится на две по знаку препинания ближе к середине.
 
 ## Технический отчёт
 | Параметр | Значение |
 |---|---|
-| Разрешение / FPS | 1080 × 1920, 30 fps (1839 кадров) |
-| Длительность | 61.3 s |
+| Разрешение / FPS | 1080 × 1920, 30 fps (2042 кадра) |
+| Длительность | 68.1 s |
 | Видео | H.264 High, yuv420p, CRF 16 |
-| Аудио | AAC 192 kbps, 48 kHz stereo, −13.9 LUFS, true peak −1.47 dB |
+| Аудио | AAC 192 kbps, 48 kHz stereo, −13.8 LUFS, true peak −1.42 dB |
 | QA | blackdetect / freezedetect — 0; тексты в safe-зоне (y 230–1580) |
 
 ## Пересборка
