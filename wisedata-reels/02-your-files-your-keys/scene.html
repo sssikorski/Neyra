@@ -1,0 +1,524 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8"><title>Wise Data Reel 02 — Your Files. Your Keys.</title>
+<style>
+@font-face{font-family:'Inter Tight';font-weight:400 700;src:url(../brand/fonts/inter-tight-1bf6b3.woff2) format('woff2')}
+@font-face{font-family:'IBM Plex Sans';font-weight:400 600;src:url(../brand/fonts/ibm-plex-sans-a68a20.woff2) format('woff2')}
+@font-face{font-family:'IBM Plex Mono';font-weight:400;src:url(../brand/fonts/ibm-plex-mono-d196e8.woff2) format('woff2')}
+@font-face{font-family:'IBM Plex Mono';font-weight:500;src:url(../brand/fonts/ibm-plex-mono-a7544c.woff2) format('woff2')}
+html,body{margin:0;background:#000}canvas{display:block;width:540px;height:960px}
+</style></head>
+<body><canvas id="c" width="1080" height="1920"></canvas>
+<script>
+// Deterministic renderer: draw(t) paints the frame at time t. All timing comes from timeline.json (voiceover cues).
+// Story: a typical cloud keeps your file and its key together -> breach -> rewind -> Wise Office: sealed on your device,
+// key made on your device and never sent to us, hybrid post-quantum key wrapping when you share, only ciphertext on our side.
+const W = 1080, H = 1920;
+const INK = '#05070D', PANEL = '#0A0E19', PANEL2 = '#0E1324', BLUE = '#2C55F0', BLUEHI = '#7B97FF', FG = '#EEF1FA', MUTED = '#8C94AB', WARN = '#E2677A', LIVE = '#2BD576';
+const BLUEV = [44, 85, 240], HIV = [123, 151, 255], LINEV = [132, 156, 255], ELECV = [1, 63, 253], WARNV = [226, 103, 122], FGV = [238, 241, 250];
+const c = document.getElementById('c'), x = c.getContext('2d');
+const CX = 540, CY = 860, STY = 860;
+let TL, C, DUR, IMP, BEAT = .6;
+const IMG = {};
+
+// ---------- helpers ----------
+const cl = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v));
+const seg = (t, a, b) => cl((t - a) / (b - a));
+const eio = p => p < .5 ? 4 * p * p * p : 1 - Math.pow(-2 * p + 2, 3) / 2;
+const eo = p => 1 - Math.pow(1 - p, 3);
+const eback = p => { const s = 1.7; return 1 + (s + 1) * Math.pow(p - 1, 3) + s * Math.pow(p - 1, 2); };
+const lerp = (a, b, p) => a + (b - a) * p;
+const win = (t, a, b, fi = .4, fo = .4) => Math.min(eo(seg(t, a, a + fi)), 1 - eio(seg(t, b - fo, b)));
+const col = (v, a) => `rgba(${v[0] | 0},${v[1] | 0},${v[2] | 0},${a})`;
+const mixv = (p, q, k) => p.map((v, i) => lerp(v, q[i], k));
+const S = k => C[k].start, E = k => C[k].end;
+const hash = n => { const s = Math.sin(n * 127.1 + 311.7) * 43758.5453; return s - Math.floor(s); };
+const HEX = '0123456789abcdef';
+const hex = (i, n) => { let s = ''; for (let j = 0; j < n; j++) s += HEX[Math.floor(hash(i * 31 + j * 7.3) * 16)]; return s; };
+function wf(cue, pre, n = 0) { const L = C[cue].words.filter(w => w[0].toLowerCase().replace(/[^a-z0-9']/g, '').startsWith(pre)); return (L[n] || L[L.length - 1] || [0, C[cue].start])[1]; }
+function rr(X, Y, w, h, r) { x.beginPath(); x.roundRect(X, Y, w, h, r); }
+function font(size, w, fam) { return `${w} ${size}px "${fam}"`; }
+function text(str, X, Y, o = {}) {
+  const a = o.alpha ?? 1; if (a <= .003) return;
+  x.save(); x.globalAlpha = a; x.font = font(o.size || 40, o.weight || 500, o.fam || 'IBM Plex Sans');
+  x.letterSpacing = (o.ls || 0) + 'px'; x.fillStyle = o.color || FG; x.textAlign = o.align || 'center'; x.textBaseline = 'middle';
+  if (o.glow) { x.shadowColor = o.glow; x.shadowBlur = o.glowR || 24; }
+  x.fillText(str, X, Y); x.restore();
+}
+function glowDot(X, Y, r, v, a) {
+  if (a <= .003) return;
+  const g = x.createRadialGradient(X, Y, 0, X, Y, r); g.addColorStop(0, col(v, a)); g.addColorStop(1, col(v, 0));
+  x.fillStyle = g; x.beginPath(); x.arc(X, Y, r, 0, Math.PI * 2); x.fill();
+}
+function icon(img, X, Y, size, a = 1) {
+  if (a <= .003) return; x.save(); x.globalAlpha = a; x.drawImage(img, X - size / 2, Y - size / 2, size, size); x.restore();
+}
+function pill(str, X, Y, a, v = HIV, size = 20) {
+  if (a <= .003) return;
+  x.save(); x.globalAlpha = a; x.font = font(size, 500, 'IBM Plex Mono'); x.letterSpacing = '3px';
+  const w = x.measureText(str).width + 40, h = size * 2;
+  rr(X - w / 2, Y - h / 2, w, h, h / 2); x.fillStyle = col(v === WARNV ? WARNV : BLUEV, .18); x.fill(); x.strokeStyle = col(v, .9); x.lineWidth = 1.5; x.stroke();
+  x.fillStyle = col(v, 1); x.textAlign = 'center'; x.textBaseline = 'middle'; x.fillText(str, X + 1.5, Y + 1); x.restore();
+}
+function kickPulse(t) {
+  if (t < IMP - .01 || t > S('brand')) return 0;
+  const ph = ((t - IMP) % BEAT + BEAT) % BEAT; return Math.exp(-ph * 9);
+}
+
+// ---------- glyphs ----------
+function keyGlyph(X, Y, sz, v, a, rot = 0) {
+  if (a <= .003 || sz < 1) return;
+  x.save(); x.translate(X, Y); x.rotate(rot); x.globalAlpha = a; x.strokeStyle = col(v, 1); x.lineWidth = sz * .1; x.lineCap = 'round'; x.lineJoin = 'round';
+  x.shadowColor = col(v, .8); x.shadowBlur = sz * .3;
+  const r = sz * .2, bx = -sz * .3;
+  x.beginPath(); x.arc(bx, 0, r, 0, Math.PI * 2); x.stroke();
+  x.beginPath(); x.moveTo(bx + r, 0); x.lineTo(sz * .48, 0); x.moveTo(sz * .36, 0); x.lineTo(sz * .36, sz * .16); x.moveTo(sz * .22, 0); x.lineTo(sz * .22, sz * .12); x.stroke();
+  x.restore();
+}
+function lockGlyph(X, Y, sz, v, a, open = 0) {
+  if (a <= .003) return;
+  x.save(); x.translate(X, Y); x.globalAlpha = a; x.strokeStyle = col(v, 1); x.fillStyle = col(v, .22); x.lineWidth = sz * .1; x.lineCap = 'round';
+  x.beginPath(); x.arc(0, -sz * .12 - open * sz * .18, sz * .22, Math.PI, 0); x.lineTo(sz * .22, -sz * .02 - open * sz * .18); x.moveTo(-sz * .22, -sz * .12 - open * sz * .18); x.lineTo(-sz * .22, -sz * .02); x.stroke();
+  rr(-sz * .34, -sz * .04, sz * .68, sz * .5, sz * .08); x.fill(); x.stroke(); x.restore();
+}
+function docCard(X, Y, s, a, o = {}) {
+  if (a <= .003 || s <= .01) return;
+  const w = 200, h = 260, rd = o.read || 0;
+  x.save(); x.translate(X, Y); x.rotate(o.rot || 0); x.scale(s, s); x.globalAlpha = a;
+  x.beginPath(); x.moveTo(-w / 2 + 18, -h / 2); x.lineTo(w / 2 - 40, -h / 2); x.lineTo(w / 2, -h / 2 + 40); x.lineTo(w / 2, h / 2 - 18);
+  x.quadraticCurveTo(w / 2, h / 2, w / 2 - 18, h / 2); x.lineTo(-w / 2 + 18, h / 2); x.quadraticCurveTo(-w / 2, h / 2, -w / 2, h / 2 - 18);
+  x.lineTo(-w / 2, -h / 2 + 18); x.quadraticCurveTo(-w / 2, -h / 2, -w / 2 + 18, -h / 2); x.closePath();
+  x.fillStyle = PANEL2; x.fill(); x.strokeStyle = col(mixv(LINEV, WARNV, rd), .45 + .4 * rd); x.lineWidth = 2.5; x.stroke();
+  x.beginPath(); x.moveTo(w / 2 - 40, -h / 2); x.lineTo(w / 2 - 40, -h / 2 + 40); x.lineTo(w / 2, -h / 2 + 40); x.strokeStyle = col(LINEV, .4); x.stroke();
+  text('CONTRACT.PDF', -w / 2 + 22, -h / 2 + 30, { size: 15, fam: 'IBM Plex Mono', weight: 500, ls: 1.5, align: 'left', color: BLUEHI });
+  for (let i = 0; i < 7; i++) { const lw = [150, 130, 156, 110, 146, 92, 120][i]; rr(-w / 2 + 22, -h / 2 + 66 + i * 24, lw, 9, 4.5); x.fillStyle = rd > 0 ? col(mixv(FGV, WARNV, rd), .3 + .45 * rd) : col(FGV, .2); x.fill(); }
+  if (o.stamp) { x.save(); x.rotate(-.18); x.globalAlpha = a * o.stamp; rr(-80, 62, 160, 34, 6); x.strokeStyle = col(WARNV, .9); x.lineWidth = 2; x.stroke();
+    text('CONFIDENTIAL', 0, 80, { size: 15, fam: 'IBM Plex Mono', weight: 500, ls: 2, color: WARN }); x.restore(); }
+  x.restore();
+}
+// server rack; o.warn = red tint, o.hex = hex rows in the units, o.label above
+function rack(X, Y, s, a, o = {}) {
+  if (a <= .003 || s <= .01) return;
+  const w = 280, h = 330, wv = o.warn || 0, hx = o.hex || 0, tint = mixv(LINEV, WARNV, wv);
+  x.save(); x.translate(X + (o.shake || 0), Y); x.scale(s, s); x.globalAlpha = a;
+  rr(-w / 2, -h / 2, w, h, 22); x.fillStyle = PANEL; x.fill(); x.strokeStyle = col(tint, .45 + .45 * wv); x.lineWidth = 2.5; x.stroke();
+  for (let u = 0; u < 4; u++) {
+    const uy = -h / 2 + 18 + u * 76;
+    rr(-w / 2 + 16, uy, w - 32, 62, 12); x.fillStyle = PANEL2; x.fill(); x.strokeStyle = col(tint, .25); x.lineWidth = 1.5; x.stroke();
+    for (let d = 0; d < 3; d++) { const on = .4 + .6 * Math.max(0, Math.sin((o.t || 0) * 5 + u * 1.7 + d)); x.fillStyle = col(wv > .5 ? WARNV : [43, 213, 118], .3 + .6 * on); x.beginPath(); x.arc(-w / 2 + 38 + d * 18, uy + 31, 4.5, 0, Math.PI * 2); x.fill(); }
+    if (hx > 0) {
+      const shift = Math.floor((o.t || 0) * 8) + u * 5;
+      text(hex(shift, 9), w / 2 - 34, uy + 31, { size: 19, fam: 'IBM Plex Mono', weight: 500, ls: 1, align: 'right', color: BLUEHI, alpha: hx * (.75 + .25 * (o.glow || 0)), glow: o.glow ? col(BLUEV, .9) : null });
+    } else for (let l = 0; l < 2; l++) { rr(-w / 2 + 100, uy + 20 + l * 16, 130 - l * 30, 7, 3.5); x.fillStyle = col(tint, .22); x.fill(); }
+  }
+  if (o.crack) { x.strokeStyle = col(WARNV, o.crack); x.lineWidth = 3; x.beginPath(); x.moveTo(40, -h / 2); x.lineTo(10, -60); x.lineTo(52, -10); x.lineTo(6, 60); x.lineTo(30, h / 2); x.stroke(); }
+  x.restore();
+  if (o.label) text(o.label, X, Y - h / 2 * s - 34, { size: 22, fam: 'IBM Plex Mono', weight: 500, ls: 4, color: wv > .5 ? WARN : BLUEHI, alpha: a });
+}
+function phone(X, Y, s, a, label, la = 1) {
+  if (a <= .003 || s <= .01) return;
+  x.save(); x.translate(X, Y); x.scale(s, s); x.globalAlpha = a;
+  x.shadowColor = col(BLUEV, .5); x.shadowBlur = 60;
+  rr(-200, -360, 400, 720, 58); x.fillStyle = PANEL; x.fill(); x.shadowBlur = 0;
+  x.strokeStyle = col(HIV, .7); x.lineWidth = 3; x.stroke();
+  rr(-184, -344, 368, 688, 46); x.fillStyle = '#070A14'; x.fill(); x.strokeStyle = col(LINEV, .2); x.lineWidth = 1.5; x.stroke();
+  rr(-46, -330, 92, 22, 11); x.fillStyle = '#000'; x.fill();
+  x.restore();
+  if (label) text(label, X, Y + 410 * s, { size: 22, fam: 'IBM Plex Mono', weight: 500, ls: 4, color: BLUEHI, alpha: a * la });
+}
+function cursor(X, Y, a) {
+  if (a <= .003) return;
+  x.save(); x.translate(X, Y); x.globalAlpha = a; x.shadowColor = col(WARNV, .9); x.shadowBlur = 24;
+  x.beginPath(); x.moveTo(0, 0); x.lineTo(0, 44); x.lineTo(12, 33); x.lineTo(22, 54); x.lineTo(30, 50); x.lineTo(20, 30); x.lineTo(36, 30); x.closePath();
+  x.fillStyle = WARN; x.fill(); x.restore();
+}
+
+// ---------- camera ----------
+function camZ(t) {
+  const K = [[0, 1], [IMP - .6, 1.06], [IMP - .02, 1.16], [IMP + .7, 1], [S('share') - .2, 1], [S('share') + .8, 1.03], [S('cipher'), 1.03], [S('cipher') + .8, 1], [DUR, 1]];
+  for (let i = 0; i < K.length - 1; i++) if (t <= K[i + 1][0]) return lerp(K[i][1], K[i + 1][1], eio(seg(t, K[i][0], K[i + 1][0])));
+  return 1;
+}
+
+// ---------- background ----------
+const DUST = Array.from({ length: 140 }, (_, i) => ({ x: hash(i) * W, y: hash(i + 99) * H, d: .3 + hash(i + 7) * .7, s: hash(i + 3) }));
+function background(t) {
+  x.fillStyle = INK; x.fillRect(0, 0, W, H);
+  const on = eo(seg(t, IMP - .2, IMP + 1.5)), red = win(t, wf('hook2', 'breached') - .2, IMP - .2, .3, .5);
+  const blobs = [[300 + Math.sin(t * .21) * 120, 520 + Math.cos(t * .17) * 90, 700, mixv(ELECV, WARNV, red * .6), .10 + .08 * on],
+  [820 + Math.cos(t * .19) * 110, 1250 + Math.sin(t * .23) * 120, 760, BLUEV, .08 + .07 * on],
+  [CX, CY, 620, mixv(HIV, WARNV, red), .03 + .07 * on + .05 * red + .03 * kickPulse(t)]];
+  for (const [bx, by, br, v, a] of blobs) glowDot(bx, by, br, v, a);
+  const ga = on * (1 - seg(t, S('brand') - .2, S('brand') + .6)) * .9;
+  if (ga > 0) {
+    x.save(); const hz = 1180; x.lineWidth = 1.5;
+    const vg = x.createLinearGradient(0, hz, 0, H); vg.addColorStop(0, col(LINEV, 0)); vg.addColorStop(1, col(LINEV, .14 * ga));
+    x.strokeStyle = vg;
+    for (let i = -12; i <= 12; i++) { x.beginPath(); x.moveTo(CX + i * 18, hz); x.lineTo(CX + i * 260, H); x.stroke(); }
+    const off = (t * .35) % 1;
+    for (let j = 0; j < 14; j++) { const p = (j + off) / 14, y = hz + Math.pow(p, 2.2) * (H - hz); x.strokeStyle = col(LINEV, .12 * ga * p * p); x.beginPath(); x.moveTo(0, y); x.lineTo(W, y); x.stroke(); }
+    x.restore();
+  }
+  const z = camZ(t), kp = kickPulse(t), burst = seg(t, IMP, IMP + 1.4);
+  for (const p of DUST) {
+    let px = p.x + Math.sin(t * .3 + p.s * 9) * 20 * p.d, py = (p.y - t * 18 * p.d + H * 10) % H;
+    const zz = 1 + (z - 1) * p.d; px = CX + (px - CX) * zz; py = CY + (py - CY) * zz;
+    if (burst > 0 && burst < 1) { const dx = px - CX, dy = py - CY, d = Math.hypot(dx, dy) + 1; const push = eo(burst) * 160 * p.d; px += dx / d * push; py += dy / d * push; }
+    const a = (.18 + .5 * p.d) * (.6 + .4 * Math.sin(t * 2 + p.s * 30)) * (.5 + .5 * on + .4 * kp);
+    x.fillStyle = col(mixv(HIV, FGV, p.s), a * .7); x.beginPath(); x.arc(px, py, .8 + 1.8 * p.d, 0, Math.PI * 2); x.fill();
+  }
+}
+
+// ---------- hook: the typical cloud keeps the file and its key together; a breach opens it ----------
+const SX = 700, SY = 780, HS = 1.2;   // hook group is drawn 20% larger around the stage centre
+function hook(t) {
+  if (t > IMP + .05) return;
+  const T0 = S('hook1') - .3, tUp = wf('hook1', 'upload'), tKey = wf('hook1', 'key'), tBr = wf('hook2', 'breached'), tFi = wf('hook2', 'files');
+  const rw = eio(seg(t, IMP - .55, IMP)), shrink = lerp(1, .05, rw), fade = 1 - seg(t, IMP - .2, IMP);
+  x.save(); x.translate(CX, STY); x.scale(shrink * HS, shrink * HS); x.rotate(-rw * .6); x.translate(-CX, -STY);
+  const warn = eo(seg(t, tBr - .1, tBr + .3)), shake = Math.sin(t * 70) * 9 * (seg(t, tBr - .05, tBr) * (1 - seg(t, tBr, tBr + .6)));
+  const ra = eo(seg(t, T0 + .2, T0 + .6)) * fade;
+  rack(SX, SY, .9 + .1 * eback(seg(t, T0 + .2, T0 + .7)), ra, { t, warn, shake, crack: warn * .9, label: warn > .5 ? 'BREACHED' : 'THEIR CLOUD' });
+  // the key hangs next to the file, inside the vendor's cloud
+  const ka = eo(seg(t, tKey - .15, tKey + .25)) * fade;
+  const carry = eio(seg(t, tBr + .55, tFi + .1));               // intruder takes the key to the file
+  const kx0 = SX + 168, ky0 = SY - 40 + Math.sin(t * 2.2) * 6;
+  const docOut = eio(seg(t, tFi - .1, tFi + .55));
+  const dX = lerp(SX - 30, 360, docOut), dY = lerp(SY + 10, 1010, docOut);
+  const kx = lerp(kx0, dX + 70, carry), ky = lerp(ky0, dY - 120, carry);
+  if (ka > 0) {
+    if (carry < .05) { x.strokeStyle = col(LINEV, .4 * ka); x.lineWidth = 2; x.setLineDash([5, 6]); x.beginPath(); x.moveTo(SX + 126, SY - 80); x.lineTo(kx, ky - 14); x.stroke(); x.setLineDash([]); }
+    keyGlyph(kx, ky, 96 * (.7 + .3 * eback(seg(t, tKey - .15, tKey + .3))), mixv(HIV, WARNV, warn), ka, Math.sin(t * 2.2) * .12 + carry * .5);
+  }
+  // the file: on the desk -> uploaded into the cloud -> opened after the breach
+  const da = eo(seg(t, T0 + .05, T0 + .4)) * fade, up = eio(seg(t, tUp + .05, tUp + .95));
+  let px, py, ps;
+  if (docOut <= 0) { const bx = lerp(lerp(300, 380, up), lerp(380, SX - 30, up), up), by = lerp(lerp(1060, 600, up), lerp(600, SY + 10, up), up); px = bx; py = by; ps = lerp(1.05, .36, up); }
+  else { px = dX; py = dY; ps = lerp(.36, 1.15, docOut); }
+  if (up > 0 && up < 1) { x.strokeStyle = col(HIV, .35 * da); x.lineWidth = 2; x.setLineDash([4, 8]); x.beginPath(); x.moveTo(300, 1060); x.quadraticCurveTo(380, 600, px, py); x.stroke(); x.setLineDash([]); }
+  docCard(px, py, ps * (up <= 0 ? (.8 + .2 * eback(seg(t, T0 + .05, T0 + .5))) : 1), da, { stamp: 1, read: docOut, rot: docOut * -.06 });
+  if (docOut > .3) pill('READABLE', dX, dY + 190, eo(seg(t, tFi + .2, tFi + .6)) * fade, WARNV);
+  // intruder
+  const ia = win(t, tBr - .05, IMP - .3, .2, .3) * fade;
+  if (ia > 0) { const p = eio(seg(t, tBr, tBr + .55)); const cx0 = lerp(1120, kx0 + 10, p), cy0 = lerp(1220, ky0 + 8, p); cursor(carry > 0 ? kx + 10 : cx0, carry > 0 ? ky + 8 : cy0, ia); }
+  pill('FILE AND KEY IN ONE PLACE', SX - 30, SY + 225, win(t, tKey + .1, tBr - .1, .3, .3) * fade);
+  x.restore();
+}
+
+// ---------- your device: the file stays, is cut into blocks and sealed ----------
+const BC = 4, BR = 5, BW = 220 / BC, BH = 286 / BR;
+function phoneState(t) {           // position + scale of the user's phone
+  const mv = eio(seg(t, S('share') - .2, S('share') + .6));
+  return { X: lerp(CX, 290, mv), Y: STY, s: lerp(1, .78, mv) * (.6 + .4 * eback(seg(t, IMP + .05, IMP + .75))), a: eo(seg(t, IMP, IMP + .3)) * (1 - seg(t, S('cipher') - .35, S('cipher') + .15)) };
+}
+function device(t) {
+  if (t < IMP || t > S('cipher') + .2) return;
+  const P = phoneState(t);
+  const lab = t < wf('seal', 'sealed') - .1 ? 'YOUR DEVICE' : t < S('share') ? 'AES-256-GCM · ON YOUR DEVICE' : 'YOU';
+  const la = t < S('share') ? 1 : eo(seg(t, S('share') + .4, S('share') + .8));
+  phone(P.X, P.Y, P.s, P.a, lab, la * (lab.startsWith('AES') ? eo(seg(t, wf('seal', 'sealed') - .1, wf('seal', 'sealed') + .3)) : 1));
+  const tCut = wf('seal', 'cut'), tSeal = wf('seal', 'sealed'), tGo = wf('seal', 'before');
+  // the contract, whole, until it is cut
+  const cut = eo(seg(t, tCut - .05, tCut + .35));
+  docCard(P.X, P.Y, 1.1 * P.s * (.7 + .3 * eback(seg(t, IMP + .35, IMP + .9))), eo(seg(t, IMP + .35, IMP + .7)) * (1 - cut) * P.a, { stamp: 1 });
+  // blocks
+  if (cut > 0 && t < S('key') + .4) {
+    for (let i = 0; i < BC * BR; i++) {
+      const cx_ = i % BC, cy_ = Math.floor(i / BC);
+      const gap = 12 * eo(seg(t, tCut, tCut + .5));
+      let bx = P.X + (cx_ - (BC - 1) / 2) * (BW + gap) + (hash(i) - .5) * gap * .6, by = P.Y + (cy_ - (BR - 1) / 2) * (BH + gap) + (hash(i + 5) - .5) * gap * .6;
+      const sl = eo(seg(t, tSeal + i * .035, tSeal + i * .035 + .25));
+      const go = eio(seg(t, tGo + .1 + (i % 7) * .05 + cy_ * .03, tGo + .9 + (i % 7) * .05 + cy_ * .03));
+      by = lerp(by, -140 - hash(i + 9) * 200, go); bx = lerp(bx, bx + (hash(i + 3) - .5) * 300, go);
+      const a = cut * P.a * (1 - seg(go, .7, 1));
+      if (a <= 0) continue;
+      x.save(); x.globalAlpha = a;
+      rr(bx - BW / 2, by - BH / 2, BW - 2, BH - 2, 8); x.fillStyle = sl > 0 ? col(mixv([14, 19, 36], BLUEV, .4 * sl), 1) : PANEL2; x.fill();
+      x.strokeStyle = col(sl > 0 ? HIV : LINEV, .3 + .6 * sl); x.lineWidth = 1.5; x.stroke();
+      if (sl > 0) { x.shadowColor = col(BLUEV, .9 * sl); x.shadowBlur = 18; }
+      x.restore();
+      if (sl < 1) { x.save(); x.globalAlpha = a * (1 - sl); rr(bx - BW / 2 + 8, by - 4, BW * (.4 + .4 * hash(i + 2)), 7, 3.5); x.fillStyle = col(FGV, .25); x.fill(); x.restore(); }
+      if (sl > 0) text(hex(i, 2), bx - 1, by, { size: 17, fam: 'IBM Plex Mono', weight: 500, color: FG, alpha: a * sl, glow: col(BLUEV, .9), glowR: 14 });
+    }
+  }
+}
+
+// ---------- your key: made on the device from a passkey or 24 words; never sent to us ----------
+const WORDS = 'amber orbit cedar lunar pixel harbor velvet summit falcon prism tundra mosaic quartz ember willow nectar canyon bramble cobalt meadow zenith lantern glacier ripple'.split(' ');
+function keyScene(t) {
+  if (t < S('key') - .2 || t > S('cipher') + .2) return;
+  const P = phoneState(t), tPass = wf('key', 'passkey'), tW = wf('key', '24'), tNever = wf('key', 'never');
+  // passkey: fingerprint arcs
+  const fa = win(t, tPass - .15, tW + .2, .3, .3) * P.a;
+  if (fa > 0) { x.save(); x.globalAlpha = fa; x.strokeStyle = col(HIV, .9); x.lineWidth = 4; x.lineCap = 'round'; x.shadowColor = col(BLUEV, .9); x.shadowBlur = 20;
+    for (let r = 0; r < 5; r++) { const rad = 22 + r * 18, sp = .5 + r * .08; x.beginPath(); x.arc(P.X, P.Y + 10, rad, Math.PI * (1 + sp * .3), Math.PI * (2 - sp * .3) + (r % 2) * .4); x.stroke(); }
+    x.restore(); text('PASSKEY', P.X, P.Y + 150, { size: 20, fam: 'IBM Plex Mono', weight: 500, ls: 4, color: BLUEHI, alpha: fa }); }
+  // 24 recovery words, then they fold into the key
+  const conv = eio(seg(t, tW + .75, tNever - .05));
+  if (t > tW - .3 && conv < 1) {
+    for (let i = 0; i < 24; i++) {
+      const col_ = i % 3, row = Math.floor(i / 3);
+      const a = eo(seg(t, tW - .25 + i * .022, tW - .05 + i * .022)) * (1 - conv) * P.a; if (a <= 0) continue;
+      const wx = lerp(P.X + (col_ - 1) * 114, P.X, conv), wy = lerp(P.Y - 150 + row * 44, P.Y, conv), sc = 1 - conv * .8;
+      x.save(); x.globalAlpha = a; x.translate(wx, wy); x.scale(sc, sc); rr(-52, -16, 104, 32, 16); x.fillStyle = col(BLUEV, .2); x.fill(); x.strokeStyle = col(HIV, .6); x.lineWidth = 1.2; x.stroke(); x.restore();
+      text(`${String(i + 1).padStart(2, '0')} ${WORDS[i]}`, wx, wy + 1, { size: 13 * sc, fam: 'IBM Plex Mono', weight: 500, color: FG, alpha: a });
+    }
+  }
+  // the key, living on the device (and travelling with the phone)
+  const kf = eback(seg(t, tNever - .25, tNever + .3));
+  const ka = eo(seg(t, tNever - .25, tNever)) * P.a;
+  if (ka > 0) { glowDot(P.X, P.Y, 170 * P.s, BLUEV, .35 * ka); keyGlyph(P.X, P.Y, 170 * P.s * kf, HIV, ka, -.2); }
+  // ... and the path to Wise Data is blocked
+  const ra = win(t, tNever - .2, S('share') + .1, .35, .3);
+  if (ra > 0) {
+    const RX = 880, RY = 560;
+    rack(RX, RY, .42, ra * .9, { t, hex: 0 });
+    icon(IMG.wd, RX, RY - 115, 56, ra);
+    const p = eo(seg(t, tNever, tNever + .5)), mx = lerp(P.X + 60, RX - 70, .55), my = lerp(P.Y - 90, RY + 40, .55);
+    x.save(); x.globalAlpha = ra; x.strokeStyle = col(LINEV, .6); x.lineWidth = 3; x.setLineDash([8, 9]); x.lineDashOffset = -t * 30;
+    x.beginPath(); x.moveTo(P.X + 60, P.Y - 90); x.lineTo(lerp(P.X + 60, mx, p), lerp(P.Y - 90, my, p)); x.stroke(); x.setLineDash([]);
+    const ba = eback(seg(t, wf('key', 'sent') - .1, wf('key', 'sent') + .3));
+    if (ba > 0) { x.translate(mx, my); x.scale(ba, ba); x.beginPath(); x.arc(0, 0, 30, 0, Math.PI * 2); x.fillStyle = INK; x.fill(); x.strokeStyle = WARN; x.lineWidth = 4; x.stroke();
+      x.beginPath(); x.moveTo(-11, -11); x.lineTo(11, 11); x.moveTo(11, -11); x.lineTo(-11, 11); x.stroke(); }
+    x.restore();
+    text('NEVER SENT TO US', mx + 4, my + 62, { size: 20, fam: 'IBM Plex Mono', weight: 500, ls: 3, color: WARN, alpha: ra * eo(seg(t, wf('key', 'sent'), wf('key', 'sent') + .4)) });
+  }
+}
+
+// ---------- sharing: the key travels wrapped in X25519 + ML-KEM-768; a harvested copy stays sealed ----------
+const P2X = 800;
+function share(t) {
+  if (t < S('share') - .1 || t > S('cipher') + .2) return;
+  const out = 1 - seg(t, S('cipher') - .35, S('cipher') + .15);
+  const tK = wf('share', 'key'), tWr = wf('share', 'wrapped'), tHy = wf('share', 'hybrid'), tEn = wf('share', 'encryption'), tSt = wf('share', 'stolen'), tDe = wf('share', 'decrypted'), tTo = wf('share', 'tomorrow');
+  const p2a = eo(seg(t, S('share') + .15, S('share') + .55)) * out;
+  phone(P2X, STY, .78 * (.7 + .3 * eback(seg(t, S('share') + .15, S('share') + .65))), p2a, 'COLLEAGUE');
+  const P = phoneState(t);
+  // the wrapped key: rises from your phone, gets two rings, crosses to your colleague
+  const rise = eio(seg(t, tK - .1, tK + .5)), cross = eio(seg(t, tEn + .1, tEn + 1.0));
+  const MX = 545, MY = STY - 170;
+  const ex = cross > 0 ? lerp(MX, P2X, cross) : lerp(P.X, MX, rise), ey = cross > 0 ? lerp(MY, STY, cross) : lerp(P.Y, MY, rise);
+  const ea = eo(seg(t, tK - .1, tK + .2)) * out, es = lerp(1, .8, cross);
+  const r1 = eback(seg(t, tWr - .1, tWr + .35)), r2 = eback(seg(t, tHy - .1, tHy + .35));
+  function wrapped(X, Y, s, a, v, scan = 0, rot = 0) {
+    if (a <= .003) return;
+    glowDot(X, Y, 120 * s, v === WARNV ? WARNV : BLUEV, .25 * a);
+    keyGlyph(X, Y, 84 * s, v === WARNV ? WARNV : HIV, a, -.2);
+    if (r1 > 0) { x.save(); x.globalAlpha = a; x.strokeStyle = col(v, .95); x.lineWidth = 4; x.beginPath(); x.arc(X, Y, 64 * s * r1, 0, Math.PI * 2); x.stroke(); x.restore(); }
+    if (r2 > 0) { x.save(); x.globalAlpha = a; x.strokeStyle = col(v === WARNV ? WARNV : ELECV.map(q => q + 60), .95); x.lineWidth = 5; x.setLineDash([16, 8]); x.lineDashOffset = -t * 40 - rot;
+      x.beginPath(); x.arc(X, Y, 92 * s * r2, 0, Math.PI * 2); x.stroke(); x.setLineDash([]); x.restore(); }
+    if (scan > 0) { x.save(); x.globalAlpha = a * scan; x.strokeStyle = WARN; x.lineWidth = 6; x.lineCap = 'round'; const a0 = t * 7; x.beginPath(); x.arc(X, Y, 112 * s, a0, a0 + 1.1); x.stroke(); x.restore(); }
+  }
+  const arrive = seg(t, tEn + .9, tEn + 1.1);
+  if (cross < 1) wrapped(ex, ey, es, ea, HIV);
+  else { const k = eo(arrive); glowDot(P2X, STY, 140, BLUEV, .35 * k * out); keyGlyph(P2X, STY, 132, HIV, k * out, -.2); }
+  // ring labels while the key is in the middle
+  const la = win(t, tWr - .05, tEn + .4, .3, .3) * out;
+  text('X25519', MX, MY - 66 - 40, { size: 19, fam: 'IBM Plex Mono', weight: 500, ls: 2, color: FG, alpha: la });
+  text('ML-KEM-768', MX, MY + 92 + 34, { size: 19, fam: 'IBM Plex Mono', weight: 500, ls: 2, color: BLUEHI, alpha: la * eo(seg(t, tHy, tHy + .3)) });
+  // harvest now, decrypt later: a copy is taken in transit and attacked
+  const ga = eo(seg(t, tSt - .15, tSt + .25)) * out;
+  if (ga > 0) {
+    const HY = 1310, fall = eio(seg(t, tSt - .1, tSt + .6)), GX = MX, GY = lerp(MY, HY, fall);
+    const scan = win(t, tDe - .1, tTo + .6, .2, .3), held = eo(seg(t, tTo + .35, tTo + .75));
+    x.save(); x.globalAlpha = ga; rr(GX - 170, HY - 105, 340, 210, 28); x.strokeStyle = col(WARNV, .7); x.lineWidth = 2; x.setLineDash([10, 8]); x.stroke(); x.setLineDash([]); x.restore();
+    wrapped(GX, GY, .9, ga * .9, held > .5 ? HIV : WARNV, scan, 30);
+    if (held > 0) { x.save(); x.globalAlpha = held * (1 - seg(t, tTo + .75, tTo + 1.4)); x.strokeStyle = col(HIV, 1); x.lineWidth = 3; x.beginPath(); x.arc(GX, GY, 100 + 80 * eo(seg(t, tTo + .35, tTo + 1.1)), 0, Math.PI * 2); x.stroke(); x.restore(); }
+    text(held > .5 ? 'BOTH LAYERS MUST BREAK' : 'HARVEST NOW, DECRYPT LATER', GX, HY + 135, { size: 20, fam: 'IBM Plex Mono', weight: 500, ls: 3, color: held > .5 ? BLUEHI : WARN, alpha: ga * (held > .5 ? held : 1) });
+  }
+}
+
+// ---------- our servers: only ciphertext ----------
+function servers(t) {
+  if (t < S('cipher') - .3 || t > S('result') + .1) return;
+  const a = eo(seg(t, S('cipher') - .2, S('cipher') + .3)) * (1 - seg(t, S('result') - .4, S('result')));
+  const ownK = eio(seg(t, S('own') - .1, S('own') + .6));
+  const tCt = wf('cipher', 'ciphertext'), s2 = C.cipher.sentences[1].start;
+  const RY = lerp(800, 600, ownK), rs = lerp(1.1, .62, ownK) * (.8 + .2 * eback(seg(t, S('cipher') - .2, S('cipher') + .4)));
+  // an intruder tries again and finds only ciphertext
+  const hit = seg(t, s2 + .35, s2 + .5) * (1 - seg(t, s2 + .5, s2 + 1.0));
+  rack(CX, RY, rs, a * lerp(1, .55, ownK), { t, hex: eo(seg(t, S('cipher'), S('cipher') + .5)), glow: eo(seg(t, tCt - .1, tCt + .3)), warn: hit * .8, shake: Math.sin(t * 70) * 6 * hit, label: ownK < .5 ? 'WISE DATA SERVERS' : '' });
+  const ia = win(t, s2 - .1, s2 + 1.4, .2, .3) * (1 - ownK);
+  if (ia > 0) { const p = eio(seg(t, s2 - .1, s2 + .45)), back = eio(seg(t, s2 + .55, s2 + 1.3)); cursor(lerp(lerp(1120, CX + 160, p), 1180, back), lerp(lerp(1150, RY + 40, p), 1240, back), ia); }
+  pill('NO ACCOUNTS TO SEARCH', CX, 1150, win(t, wf('cipher', 'accounts') - .1, S('own') + .2, .3, .3) * a);
+  pill('NO KEYS TO HAND OVER', CX, 1225, win(t, wf('cipher', 'keys') - .1, S('own') + .2, .3, .3) * a);
+  // not even we can open them
+  const la = eo(seg(t, S('own'), S('own') + .5)) * a;
+  if (la > 0) { lockGlyph(CX, RY + 140 * rs + 50, 64, WARNV, la); text('WISE DATA CANNOT OPEN THEM', CX, RY + 140 * rs + 120, { size: 20, fam: 'IBM Plex Mono', weight: 500, ls: 3, color: WARN, alpha: la }); }
+  // only you can
+  const tOn = wf('own', 'only'), ka = eo(seg(t, tOn - .15, tOn + .2)) * a;
+  if (ka > 0) {
+    const kz = eback(seg(t, tOn - .15, tOn + .45)), Y = 1130;
+    glowDot(CX, Y, 260, BLUEV, .4 * ka); keyGlyph(CX, Y, 230 * kz, HIV, ka, -.2);
+    const sw = seg(t, tOn, tOn + 1.0); if (sw < 1) { x.strokeStyle = col(HIV, (1 - sw) * .7 * ka); x.lineWidth = 3; x.beginPath(); x.arc(CX, Y, 90 + eo(sw) * 420, 0, Math.PI * 2); x.stroke(); }
+    text('ONLY YOU', CX, Y + 150, { size: 26, fam: 'IBM Plex Mono', weight: 500, ls: 6, color: BLUEHI, alpha: ka * eo(seg(t, tOn + .2, tOn + .6)) });
+  }
+}
+
+// ---------- result: the title ----------
+function result(t) {
+  const t0 = S('result') - .1; if (t < t0 || t > S('brand') + .1) return;
+  const out = 1 - eio(seg(t, S('brand') - .25, S('brand') + .05)), ws = C.result.words;
+  const lines = [['Your', 'files.'], ['Your', 'keys.']];
+  let wi = 0;
+  lines.forEach((ln, li) => {
+    x.save(); x.font = font(150, 600, 'Inter Tight'); x.letterSpacing = '-4px'; const sp = x.measureText(' ').width, tw = ln.reduce((p, w) => p + x.measureText(w).width, 0) + sp; x.restore();
+    let X = CX - tw / 2; const Y = 790 + li * 180;
+    ln.forEach((w, j) => {
+      const wt = ws[wi++][1], p = eo(seg(t, wt - .12, wt + .25)), hi = j === 1;
+      x.save(); x.font = font(150, 600, 'Inter Tight'); x.letterSpacing = '-4px'; const ww = x.measureText(w).width; x.restore();
+      text(w, X, Y + (1 - p) * 40, { size: 150, fam: 'Inter Tight', weight: 600, ls: -4, align: 'left', alpha: p * out, color: hi ? BLUEHI : FG, glow: hi ? col(BLUEV, .9) : null, glowR: 40 });
+      X += ww + sp;
+    });
+  });
+}
+
+// ---------- top card: what we are looking at ----------
+function topCard(t) {
+  const cards = [
+    { k: 'hook1', t0: 0, img: null, over: 'A TYPICAL CLOUD', name: 'Your file, and its key', t1: IMP - .3 },
+    { k: 'turn', img: 'office', over: 'WISE OFFICE', name: 'The other way round', t1: S('seal') - .1 },
+    { k: 'seal', img: 'office', over: 'WISE OFFICE · DRIVE', name: 'Sealed on your device', t1: S('key') - .1 },
+    { k: 'key', img: 'gd', over: 'GHOSTDRIVE ENGINE', name: 'Your key stays with you', t1: S('share') - .1 },
+    { k: 'share', img: 'gd', over: 'SHARING', name: 'Hybrid post-quantum', pill: 'X25519 + ML-KEM-768 · NIST FIPS 203', t1: S('cipher') - .1 },
+    { k: 'cipher', img: 'wd', over: 'WISE DATA', name: 'We hold no keys', t1: S('own') - .1 }];
+  for (const cd of cards) {
+    const t0 = cd.t0 ?? S(cd.k) - .15, a = win(t, t0, cd.t1, .45, .3); if (a <= 0) continue;
+    const dy = (1 - eo(seg(t, t0, t0 + .6))) * 30, y = 290 + dy;
+    x.save(); x.font = font(58, 600, 'Inter Tight'); x.letterSpacing = '-1px'; const nw = x.measureText(cd.name).width; x.restore();
+    const isz = cd.img ? 104 : 0, gap = cd.img ? 28 : 0, tw = isz + gap + nw, X0 = CX - tw / 2;
+    if (cd.img) { x.save(); x.shadowColor = col(BLUEV, .6 * a); x.shadowBlur = 40; icon(IMG[cd.img], X0 + isz / 2, y, isz * (.8 + .2 * eback(seg(t, t0, t0 + .6))), a); x.restore(); }
+    text(cd.over, X0 + isz + gap, y - 36, { size: 22, fam: 'IBM Plex Mono', weight: 500, ls: 4, align: 'left', color: cd.img ? BLUEHI : MUTED, alpha: a });
+    text(cd.name, X0 + isz + gap, y + 18, { size: 58, fam: 'Inter Tight', weight: 600, ls: -1, align: 'left', alpha: a });
+    if (cd.pill) pill(cd.pill, CX, y + 98, a * eo(seg(t, wf('share', 'postquantum') - .1, wf('share', 'postquantum') + .3)), HIV, 18);
+  }
+}
+
+// ---------- kinetic captions (synced to the voiceover) ----------
+const KEY = /^(clouds|key|keys|Wise|Office|Data|blocks|sealed|device|passkey|24|words|never|hybrid|postquantum|ciphertext|accounts|Only|wisedatasg)$/;
+const RED = /^(breached|stolen|decrypted)$/;
+let CHUNKS = null;
+// Caption rule: never leave one or two orphan words on a second line.
+// 1) one line, shrinking the font down to a minimum; 2) else two lines balanced to at most 70/30 by width;
+// 3) else split the phrase into two captions (at the punctuation nearest the middle) and try again.
+function capFont(size) { x.font = font(size, 600, 'Inter Tight'); x.letterSpacing = '-1px'; }
+const wordsW = ws => x.measureText(ws.map(w => w[0]).join(' ')).width;
+function layoutChunk(ws, big) {
+  const S0 = big ? 66 : 54, SMIN = big ? 52 : 42, maxW = 940;
+  for (let sz = S0; sz >= SMIN; sz -= 2) { capFont(sz); if (wordsW(ws) <= maxW) return { size: sz, rows: [ws] }; }
+  for (let sz = S0; sz >= SMIN + 4; sz -= 2) {
+    capFont(sz); let best = null;
+    for (let i = 1; i < ws.length; i++) {
+      const A = wordsW(ws.slice(0, i)), B = wordsW(ws.slice(i)), mx = Math.max(A, B), mn = Math.min(A, B);
+      if (mx > maxW || mn / mx < .43) continue;
+      const score = mx - (/[,:;.]$/.test(ws[i - 1][0]) ? 60 : 0);
+      if (!best || score < best.score) best = { score, i };
+    }
+    if (best) return { size: sz, rows: [ws.slice(0, best.i), ws.slice(best.i)] };
+  }
+  return null;
+}
+function splitWords(ws) {
+  let best = -1, bd = 1e9;
+  ws.forEach((w, i) => { if (/[,:;]$/.test(w[0]) && i >= 2 && ws.length - i - 1 >= 2) { const d = Math.abs(i + 1 - ws.length / 2); if (d < bd) { bd = d; best = i; } } });
+  if (best < 0) best = Math.ceil(ws.length / 2) - 1;
+  return [ws.slice(0, best + 1), ws.slice(best + 1)];
+}
+function buildChunks() {
+  CHUNKS = []; x.save();
+  for (const k of ['hook1', 'hook2', 'turn', 'seal', 'key', 'share', 'cipher', 'own', 'brand']) {
+    const cu = C[k], big = k === 'hook1' || k === 'hook2' || k === 'turn';
+    for (const sg of cu.sentences) {
+      const ws = cu.words.filter(w => w[1] >= sg.start - .001 && w[1] <= sg.end);
+      const place = (part, last) => { const L = layoutChunk(part, big); if (L) { CHUNKS.push({ k, big, words: part, ...L, end: last ? sg.end : null }); return; }
+        const [p1, p2] = splitWords(part); place(p1, false); place(p2, last); };
+      // long sentences: split at the comma nearest the middle first, so a phrase never breaks mid-thought
+      if (!big && ws.length > 12) { const [a, b] = splitWords(ws); place(a, false); place(b, true); } else place(ws, true);
+    }
+  }
+  x.restore();
+  CHUNKS.forEach((ch, i) => { const nx = CHUNKS[i + 1]; ch.t0 = ch.words[0][1] - .22; ch.t1 = nx ? Math.min(nx.words[0][1] - .22, (ch.end || nx.words[0][1]) + .9) : ch.end + .6; });
+}
+function captions(t) {
+  if (!CHUNKS) buildChunks();
+  for (const ch of CHUNKS) {
+    const a = win(t, ch.t0, ch.t1, .2, .18); if (a <= 0) continue;
+    const lh = ch.size * 1.2;
+    x.save(); capFont(ch.size); const sp = x.measureText(' ').width;
+    const yBase = 1600 - (ch.rows.length - 1) * lh;
+    const dy = (1 - eo(seg(t, ch.t0, ch.t0 + .4))) * 18;
+    ch.rows.forEach((row, ri) => {
+      const ww = row.map(w => x.measureText(w[0]).width), tw = ww.reduce((p, q) => p + q, 0) + sp * (row.length - 1);
+      let X = CX - tw / 2; const Y = yBase + ri * lh + dy;
+      row.forEach(([w, wt], j) => {
+        const on = seg(t, wt - .05, wt + .12), bare = w.replace(/[^A-Za-z0-9]/g, ''), kw = KEY.test(bare), rd = RED.test(bare);
+        x.globalAlpha = a * (.32 + .68 * on);
+        x.fillStyle = (kw || rd) && on > 0 ? col(mixv(FGV, rd ? WARNV : [123, 151, 255], on), 1) : FG;
+        x.shadowColor = kw || rd ? col(rd ? WARNV : BLUEV, .8 * on) : 'transparent'; x.shadowBlur = kw || rd ? 26 : 0;
+        x.textAlign = 'left'; x.textBaseline = 'middle'; x.fillText(w, X, Y - 6 * (1 - on)); X += ww[j] + sp;
+      });
+    });
+    x.restore();
+  }
+}
+
+// ---------- brand end card ----------
+function brand(t) {
+  const t0 = S('brand') - .05; if (t < t0) return;
+  const p = seg(t, t0, t0 + .7), s = eback(p), y = 620;
+  glowDot(CX, y, 420, BLUEV, .32 * eo(p));
+  const sw = seg(t, t0, t0 + 1.0); if (sw < 1) { x.strokeStyle = col(HIV, (1 - sw) * .7); x.lineWidth = 3; x.beginPath(); x.arc(CX, y, 140 + eo(sw) * 600, 0, Math.PI * 2); x.stroke(); }
+  const size = 260 * s;
+  if (size > 1) {
+    x.save(); x.shadowColor = col(BLUEV, .9); x.shadowBlur = 80; icon(IMG.office, CX, y, size, cl(p * 2)); x.restore();
+    const q = seg(t, t0 + .7, t0 + 1.5);
+    if (q > 0 && q < 1) { x.save(); rr(CX - size / 2 + 8, y - size / 2 + 8, size - 16, size - 16, size * .22); x.clip(); x.globalCompositeOperation = 'lighter';
+      const sx_ = lerp(CX - size, CX + size, q), g = x.createLinearGradient(sx_ - 80, y - 80, sx_ + 80, y + 80);
+      g.addColorStop(0, 'rgba(255,255,255,0)'); g.addColorStop(.5, 'rgba(255,255,255,.35)'); g.addColorStop(1, 'rgba(255,255,255,0)'); x.fillStyle = g; x.fillRect(CX - size, y - size, size * 2, size * 2); x.restore(); }
+  }
+  const na = eo(seg(t, t0 + .3, t0 + .8));
+  text('Wise Office', CX, 850 + (1 - na) * 20, { size: 76, fam: 'Inter Tight', weight: 600, ls: -2, alpha: na });
+  const la = eo(seg(t, t0 + .7, t0 + 1.2)), LW = 520, LH = LW * 162 / 607;
+  if (la > 0) { text('BY', CX, 945, { size: 20, fam: 'IBM Plex Mono', weight: 500, ls: 5, color: MUTED, alpha: la }); x.save(); x.globalAlpha = la; x.drawImage(IMG.logo, CX - LW / 2, 980 + (1 - la) * 20, LW, LH); x.restore(); }
+  const ca = eo(seg(t, wf('brand', 'see') - .1, wf('brand', 'see') + .4));
+  if (ca > 0) { x.save(); x.globalAlpha = ca; x.fillStyle = col(LINEV, .6); x.fillRect(CX - 30, 1185, 60, 2); x.restore();
+    text('wisedata.sg', CX, 1250 + (1 - ca) * 16, { size: 40, fam: 'IBM Plex Mono', weight: 500, ls: 5, color: BLUEHI, alpha: ca, glow: col(BLUEV, .8), glowR: 20 }); }
+}
+
+// ---------- post: bloom + grain ----------
+const small = document.createElement('canvas'); small.width = 270; small.height = 480; const sx = small.getContext('2d');
+let grain = null;
+function makeGrain() {
+  const g = document.createElement('canvas'); g.width = g.height = 256; const gx = g.getContext('2d'); const d = gx.createImageData(256, 256); let s = 12345;
+  for (let i = 0; i < d.data.length; i += 4) { s = (s * 1103515245 + 12345) & 0x7fffffff; d.data[i] = d.data[i + 1] = d.data[i + 2] = s % 256; d.data[i + 3] = 12; }
+  gx.putImageData(d, 0, 0); grain = g;
+}
+function post(t) {
+  sx.clearRect(0, 0, 270, 480); sx.filter = 'blur(7px) brightness(1.4)'; sx.drawImage(c, 0, 0, 270, 480); sx.filter = 'none';
+  x.save(); x.globalCompositeOperation = 'screen'; x.globalAlpha = .34; x.drawImage(small, 0, 0, W, H); x.restore();
+  const v = x.createRadialGradient(CX, H / 2, H * .3, CX, H / 2, H * .78); v.addColorStop(0, 'rgba(0,0,0,0)'); v.addColorStop(1, 'rgba(0,0,0,.6)'); x.fillStyle = v; x.fillRect(0, 0, W, H);
+  x.save(); x.globalCompositeOperation = 'overlay'; const o = Math.floor(t * 30) % 5; x.fillStyle = x.createPattern(grain, 'repeat'); x.translate(o * 61, o * 37); x.fillRect(-256, -256, W + 512, H + 512); x.restore();
+  const f = Math.max(0, 1 - Math.abs(t - IMP) / .12) * .4; if (f > 0) { x.fillStyle = `rgba(200,215,255,${f})`; x.fillRect(0, 0, W, H); }
+  const br = wf('hook2', 'breached'), rf = Math.max(0, 1 - Math.abs(t - br) / .1) * .18; if (rf > 0) { x.fillStyle = `rgba(226,103,122,${rf})`; x.fillRect(0, 0, W, H); }
+}
+
+function draw(t) {
+  if (!grain) makeGrain();
+  x.setTransform(1, 0, 0, 1, 0, 0); x.globalAlpha = 1; x.globalCompositeOperation = 'source-over'; x.filter = 'none';
+  background(t);
+  const z = camZ(t);
+  x.save(); x.translate(CX, CY); x.scale(z, z); x.translate(-CX, -CY);
+  hook(t); device(t); keyScene(t); share(t); servers(t);
+  x.restore();
+  result(t); topCard(t); captions(t); brand(t);
+  post(t);
+}
+window.draw = draw;
+window.ready = (async () => {
+  TL = await (await fetch('timeline.json')).json(); C = TL.cues; DUR = TL.dur; IMP = C.impact; window.DUR = DUR;
+  const files = { wd: 'lg-wd', gd: 'lg-gd', office: 'lg-office', logo: 'logo' };
+  await Promise.all(Object.entries(files).map(([k, f]) => new Promise((ok, no) => { const im = new Image(); im.onload = ok; im.onerror = no; im.src = `../brand/logos/${f}.png`; IMG[k] = im; })));
+  await Promise.all(['600 60px "Inter Tight"', '500 30px "IBM Plex Sans"', '400 30px "IBM Plex Sans"', '500 20px "IBM Plex Mono"', '400 20px "IBM Plex Mono"'].map(f => document.fonts.load(f)));
+  return DUR;
+})();
+if (!navigator.webdriver) window.ready.then(() => { const s0 = performance.now(); (function loop() { draw(((performance.now() - s0) / 1000) % DUR); requestAnimationFrame(loop); })(); });
+</script></body></html>

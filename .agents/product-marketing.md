@@ -1,6 +1,6 @@
 # Product Marketing Context — Wise Data
 
-**Document version:** v1
+**Document version:** v2
 **Last updated:** 2026-12-21
 **Язык:** повествование на русском; готовые формулировки для роликов и страниц — на английском, их можно копировать в скрипт.
 
@@ -338,6 +338,8 @@ OnWise Free — US$0 через Wise Office, OnWise Pro — US$9.99/мес. Об
 
 | Date | Learning | Evidence | Applies to | Status |
 |---|---|---|---|---|
+| 2026-12-21 | Reels держим в 40–50 с и заканчиваем устным призывом с адресом сайта | Разбор Reel 01 скиллами copy-editing и social (68 с, без CTA); Reel 02 сделан по этому правилу. Данных удержания пока нет | Reels | watch |
+| 2026-12-21 | Первый кадр ролика уже содержит объект и заголовок, без тёмного вступления | QA Reel 02: blackdetect нашёл 0.43 с темноты в начале | видео | active |
 | 2026-12-21 | Пост-квантовость подаём точно: “post-quantum encryption built in”, “designed for the post-quantum transition”, но не «fully» | Trust Center + запрос пользователя усилить PQ (Reel 01 v4) | все тексты | active |
 | 2026-12-21 | Рыночные средние (IBM, TELUS, Deloitte) даём как факт о рынке с источником, а не как результаты Wise Data | Сайт: “We do not yet publish customer results” | Reels, ads, сайт | active |
 | 2026-12-21 | Никаких одиночных слов на второй строке субтитров: одна строка или баланс до 70/30 | Указание пользователя (Reel 01 v4) | видео, дизайн | active |
@@ -358,4 +360,5 @@ OnWise Free — US$0 через Wise Office, OnWise Pro — US$9.99/мес. Об
 
 ## Changelog
 *Newest first.*
+- v2 (2026-12-21) — Learnings: длина Reels и CTA (watch), первый кадр без темноты. После Reel 02.
 - v1 (2026-12-21) — Initial context: позиционирование, аудитория, конкуренты, отличия, возражения, голос, доказательства и карта формулировок. Собрано из wisedata.sg, справочника по конкурентам, pitch deck и рыночного отчёта по агентам.

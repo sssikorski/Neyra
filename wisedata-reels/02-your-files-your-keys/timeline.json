@@ -1,0 +1,707 @@
+{
+ "dur": 49.06,
+ "cues": {
+  "hook1": {
+   "start": 0.3,
+   "end": 4.959,
+   "text": "When you upload a file to most clouds, the company that stores it keeps the key as well.",
+   "words": [
+    [
+     "When",
+     0.3
+    ],
+    [
+     "you",
+     0.556
+    ],
+    [
+     "upload",
+     0.769
+    ],
+    [
+     "a",
+     1.111
+    ],
+    [
+     "file",
+     1.239
+    ],
+    [
+     "to",
+     1.495
+    ],
+    [
+     "most",
+     1.666
+    ],
+    [
+     "clouds,",
+     1.922
+    ],
+    [
+     "the",
+     2.391
+    ],
+    [
+     "company",
+     2.604
+    ],
+    [
+     "that",
+     2.989
+    ],
+    [
+     "stores",
+     3.245
+    ],
+    [
+     "it",
+     3.586
+    ],
+    [
+     "keeps",
+     3.757
+    ],
+    [
+     "the",
+     4.055
+    ],
+    [
+     "key",
+     4.269
+    ],
+    [
+     "as",
+     4.482
+    ],
+    [
+     "well.",
+     4.653
+    ]
+   ],
+   "sentences": [
+    {
+     "text": "When you upload a file to most clouds, the company that stores it keeps the key as well.",
+     "start": 0.3,
+     "end": 4.909
+    }
+   ]
+  },
+  "hook2": {
+   "start": 5.209,
+   "end": 8.122,
+   "text": "So if their servers are breached, your files can be too.",
+   "words": [
+    [
+     "So",
+     5.209
+    ],
+    [
+     "if",
+     5.375
+    ],
+    [
+     "their",
+     5.541
+    ],
+    [
+     "servers",
+     5.831
+    ],
+    [
+     "are",
+     6.205
+    ],
+    [
+     "breached,",
+     6.412
+    ],
+    [
+     "your",
+     6.952
+    ],
+    [
+     "files",
+     7.201
+    ],
+    [
+     "can",
+     7.491
+    ],
+    [
+     "be",
+     7.699
+    ],
+    [
+     "too.",
+     7.865
+    ]
+   ],
+   "sentences": [
+    {
+     "text": "So if their servers are breached, your files can be too.",
+     "start": 5.209,
+     "end": 8.072
+    }
+   ]
+  },
+  "turn": {
+   "start": 9.172,
+   "end": 11.216,
+   "text": "Wise Office works the other way round.",
+   "words": [
+    [
+     "Wise",
+     9.172
+    ],
+    [
+     "Office",
+     9.438
+    ],
+    [
+     "works",
+     9.792
+    ],
+    [
+     "the",
+     10.103
+    ],
+    [
+     "other",
+     10.324
+    ],
+    [
+     "way",
+     10.634
+    ],
+    [
+     "round.",
+     10.856
+    ]
+   ],
+   "sentences": [
+    {
+     "text": "Wise Office works the other way round.",
+     "start": 9.172,
+     "end": 11.166
+    }
+   ]
+  },
+  "seal": {
+   "start": 11.616,
+   "end": 16.231,
+   "text": "Every file is cut into blocks and sealed on your device, before it goes anywhere.",
+   "words": [
+    [
+     "Every",
+     11.616
+    ],
+    [
+     "file",
+     11.942
+    ],
+    [
+     "is",
+     12.222
+    ],
+    [
+     "cut",
+     12.408
+    ],
+    [
+     "into",
+     12.641
+    ],
+    [
+     "blocks",
+     12.92
+    ],
+    [
+     "and",
+     13.293
+    ],
+    [
+     "sealed",
+     13.526
+    ],
+    [
+     "on",
+     13.899
+    ],
+    [
+     "your",
+     14.085
+    ],
+    [
+     "device,",
+     14.364
+    ],
+    [
+     "before",
+     14.877
+    ],
+    [
+     "it",
+     15.249
+    ],
+    [
+     "goes",
+     15.436
+    ],
+    [
+     "anywhere.",
+     15.715
+    ]
+   ],
+   "sentences": [
+    {
+     "text": "Every file is cut into blocks and sealed on your device, before it goes anywhere.",
+     "start": 11.616,
+     "end": 16.181
+    }
+   ]
+  },
+  "key": {
+   "start": 16.581,
+   "end": 22.346,
+   "text": "The key is made on your device too, from your passkey or 24 words, and it is never sent to us.",
+   "words": [
+    [
+     "The",
+     16.581
+    ],
+    [
+     "key",
+     16.821
+    ],
+    [
+     "is",
+     17.061
+    ],
+    [
+     "made",
+     17.253
+    ],
+    [
+     "on",
+     17.542
+    ],
+    [
+     "your",
+     17.734
+    ],
+    [
+     "device",
+     18.022
+    ],
+    [
+     "too,",
+     18.406
+    ],
+    [
+     "from",
+     18.79
+    ],
+    [
+     "your",
+     19.078
+    ],
+    [
+     "passkey",
+     19.366
+    ],
+    [
+     "or",
+     19.799
+    ],
+    [
+     "24",
+     19.991
+    ],
+    [
+     "words,",
+     20.183
+    ],
+    [
+     "and",
+     20.663
+    ],
+    [
+     "it",
+     20.903
+    ],
+    [
+     "is",
+     21.095
+    ],
+    [
+     "never",
+     21.287
+    ],
+    [
+     "sent",
+     21.624
+    ],
+    [
+     "to",
+     21.912
+    ],
+    [
+     "us.",
+     22.104
+    ]
+   ],
+   "sentences": [
+    {
+     "text": "The key is made on your device too, from your passkey or 24 words, and it is never sent to us.",
+     "start": 16.581,
+     "end": 22.296
+    }
+   ]
+  },
+  "share": {
+   "start": 22.696,
+   "end": 30.333,
+   "text": "When you share a file, its key is wrapped in hybrid post-quantum encryption, because data stolen today could be decrypted tomorrow.",
+   "words": [
+    [
+     "When",
+     22.696
+    ],
+    [
+     "you",
+     22.99
+    ],
+    [
+     "share",
+     23.234
+    ],
+    [
+     "a",
+     23.577
+    ],
+    [
+     "file,",
+     23.724
+    ],
+    [
+     "its",
+     24.164
+    ],
+    [
+     "key",
+     24.409
+    ],
+    [
+     "is",
+     24.654
+    ],
+    [
+     "wrapped",
+     24.85
+    ],
+    [
+     "in",
+     25.29
+    ],
+    [
+     "hybrid",
+     25.486
+    ],
+    [
+     "post-quantum",
+     25.878
+    ],
+    [
+     "encryption,",
+     26.514
+    ],
+    [
+     "because",
+     27.248
+    ],
+    [
+     "data",
+     27.689
+    ],
+    [
+     "stolen",
+     27.982
+    ],
+    [
+     "today",
+     28.374
+    ],
+    [
+     "could",
+     28.717
+    ],
+    [
+     "be",
+     29.059
+    ],
+    [
+     "decrypted",
+     29.255
+    ],
+    [
+     "tomorrow.",
+     29.794
+    ]
+   ],
+   "sentences": [
+    {
+     "text": "When you share a file, its key is wrapped in hybrid post-quantum encryption, because data stolen today could be decrypted tomorrow.",
+     "start": 22.696,
+     "end": 30.283
+    }
+   ]
+  },
+  "cipher": {
+   "start": 30.783,
+   "end": 36.982,
+   "text": "So all we ever hold of your files is ciphertext. There are no accounts to search, and no keys to hand over.",
+   "words": [
+    [
+     "So",
+     30.783
+    ],
+    [
+     "all",
+     30.975
+    ],
+    [
+     "we",
+     31.215
+    ],
+    [
+     "ever",
+     31.407
+    ],
+    [
+     "hold",
+     31.694
+    ],
+    [
+     "of",
+     31.982
+    ],
+    [
+     "your",
+     32.174
+    ],
+    [
+     "files",
+     32.462
+    ],
+    [
+     "is",
+     32.798
+    ],
+    [
+     "ciphertext.",
+     32.989
+    ],
+    [
+     "There",
+     33.845
+    ],
+    [
+     "are",
+     34.145
+    ],
+    [
+     "no",
+     34.36
+    ],
+    [
+     "accounts",
+     34.531
+    ],
+    [
+     "to",
+     34.96
+    ],
+    [
+     "search,",
+     35.131
+    ],
+    [
+     "and",
+     35.603
+    ],
+    [
+     "no",
+     35.817
+    ],
+    [
+     "keys",
+     35.989
+    ],
+    [
+     "to",
+     36.246
+    ],
+    [
+     "hand",
+     36.418
+    ],
+    [
+     "over.",
+     36.675
+    ]
+   ],
+   "sentences": [
+    {
+     "text": "So all we ever hold of your files is ciphertext.",
+     "start": 30.783,
+     "end": 33.565
+    },
+    {
+     "text": "There are no accounts to search, and no keys to hand over.",
+     "start": 33.845,
+     "end": 36.932
+    }
+   ]
+  },
+  "own": {
+   "start": 37.482,
+   "end": 39.931,
+   "text": "Not even we can open them. Only you can.",
+   "words": [
+    [
+     "Not",
+     37.482
+    ],
+    [
+     "even",
+     37.708
+    ],
+    [
+     "we",
+     37.98
+    ],
+    [
+     "can",
+     38.161
+    ],
+    [
+     "open",
+     38.387
+    ],
+    [
+     "them.",
+     38.658
+    ],
+    [
+     "Only",
+     39.156
+    ],
+    [
+     "you",
+     39.428
+    ],
+    [
+     "can.",
+     39.654
+    ]
+   ],
+   "sentences": [
+    {
+     "text": "Not even we can open them. Only you can.",
+     "start": 37.482,
+     "end": 39.88
+    }
+   ]
+  },
+  "result": {
+   "start": 40.481,
+   "end": 41.906,
+   "text": "Your files. Your keys.",
+   "words": [
+    [
+     "Your",
+     40.481
+    ],
+    [
+     "files.",
+     40.756
+    ],
+    [
+     "Your",
+     41.306
+    ],
+    [
+     "keys.",
+     41.581
+    ]
+   ],
+   "sentences": [
+    {
+     "text": "Your files. Your keys.",
+     "start": 40.481,
+     "end": 41.856
+    }
+   ]
+  },
+  "brand": {
+   "start": 42.406,
+   "end": 47.157,
+   "text": "Wise Office by Wise Data. See how it works at wisedata.sg.",
+   "words": [
+    [
+     "Wise",
+     42.406
+    ],
+    [
+     "Office",
+     42.798
+    ],
+    [
+     "by",
+     43.32
+    ],
+    [
+     "Wise",
+     43.581
+    ],
+    [
+     "Data.",
+     43.973
+    ],
+    [
+     "See",
+     44.691
+    ],
+    [
+     "how",
+     45.018
+    ],
+    [
+     "it",
+     45.344
+    ],
+    [
+     "works",
+     45.605
+    ],
+    [
+     "at",
+     46.062
+    ],
+    [
+     "wisedata.sg.",
+     46.323
+    ]
+   ],
+   "sentences": [
+    {
+     "text": "Wise Office by Wise Data. See how it works at wisedata.sg.",
+     "start": 42.406,
+     "end": 47.107
+    }
+   ]
+  },
+  "impact": 8.872
+ }
+}

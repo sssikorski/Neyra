@@ -1,0 +1,127 @@
+[
+ {
+  "id": "hook1",
+  "file": "vo/00_hook1.wav",
+  "dur": 4.659,
+  "sentences": [
+   {
+    "text": "When you upload a file to most clouds, the company that stores it keeps the key as well.",
+    "start": 0.0,
+    "dur": 4.609
+   }
+  ]
+ },
+ {
+  "id": "hook2",
+  "file": "vo/01_hook2.wav",
+  "dur": 2.913,
+  "sentences": [
+   {
+    "text": "So if their servers are breached, your files can be too.",
+    "start": 0.0,
+    "dur": 2.863
+   }
+  ]
+ },
+ {
+  "id": "turn",
+  "file": "vo/02_turn.wav",
+  "dur": 2.044,
+  "sentences": [
+   {
+    "text": "Wise Office works the other way round.",
+    "start": 0.0,
+    "dur": 1.994
+   }
+  ]
+ },
+ {
+  "id": "seal",
+  "file": "vo/03_seal.wav",
+  "dur": 4.615,
+  "sentences": [
+   {
+    "text": "Every file is cut into blocks and sealed on your device, before it goes anywhere.",
+    "start": 0.0,
+    "dur": 4.565
+   }
+  ]
+ },
+ {
+  "id": "key",
+  "file": "vo/04_key.wav",
+  "dur": 5.765,
+  "sentences": [
+   {
+    "text": "The key is made on your device too, from your passkey or 24 words, and it is never sent to us.",
+    "start": 0.0,
+    "dur": 5.715
+   }
+  ]
+ },
+ {
+  "id": "share",
+  "file": "vo/05_share.wav",
+  "dur": 7.637,
+  "sentences": [
+   {
+    "text": "When you share a file, its key is wrapped in hybrid post-quantum encryption, because data stolen today could be decrypted tomorrow.",
+    "start": 0.0,
+    "dur": 7.587
+   }
+  ]
+ },
+ {
+  "id": "cipher",
+  "file": "vo/06_cipher.wav",
+  "dur": 6.199,
+  "sentences": [
+   {
+    "text": "So all we ever hold of your files is ciphertext.",
+    "start": 0.0,
+    "dur": 2.782
+   },
+   {
+    "text": "There are no accounts to search, and no keys to hand over.",
+    "start": 3.062,
+    "dur": 3.087
+   }
+  ]
+ },
+ {
+  "id": "own",
+  "file": "vo/07_own.wav",
+  "dur": 2.449,
+  "sentences": [
+   {
+    "text": "Not even we can open them. Only you can.",
+    "start": 0.0,
+    "dur": 2.398
+   }
+  ]
+ },
+ {
+  "id": "result",
+  "file": "vo/08_result.wav",
+  "dur": 1.425,
+  "sentences": [
+   {
+    "text": "Your files. Your keys.",
+    "start": 0.0,
+    "dur": 1.375
+   }
+  ]
+ },
+ {
+  "id": "brand",
+  "file": "vo/09_brand.wav",
+  "dur": 4.751,
+  "sentences": [
+   {
+    "text": "Wise Office by Wise Data. See how it works at wisedata.sg.",
+    "start": 0.0,
+    "dur": 4.701
+   }
+  ]
+ }
+]
