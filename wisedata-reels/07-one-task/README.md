@@ -1,3 +1,4 @@
+> Status: style B was rejected by the client; the reel was rebuilt in ../07-one-task-3d.
 # Reel 07 — One Task. Five Steps.
 
 Wise Office agents. The first reel in **style B "Electric Paper"**. The script was approved by the user on 21 Dec 2026.

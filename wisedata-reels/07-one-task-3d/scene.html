@@ -1,0 +1,646 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8"><title>Wise Data Reel 07 — One Task. Five Steps. (3D)</title>
+<style>
+@font-face{font-family:'Inter Tight';font-weight:400 700;src:url(../brand/fonts/inter-tight-1bf6b3.woff2) format('woff2')}
+@font-face{font-family:'IBM Plex Sans';font-weight:400 600;src:url(../brand/fonts/ibm-plex-sans-a68a20.woff2) format('woff2')}
+@font-face{font-family:'IBM Plex Mono';font-weight:400;src:url(../brand/fonts/ibm-plex-mono-d196e8.woff2) format('woff2')}
+@font-face{font-family:'IBM Plex Mono';font-weight:500;src:url(../brand/fonts/ibm-plex-mono-a7544c.woff2) format('woff2')}
+html,body{margin:0;background:#000}canvas{display:block;width:540px;height:960px}
+</style></head>
+<body><canvas id="c" width="1080" height="1920"></canvas>
+<script type="importmap">{"imports":{"three":"../vendor/three/three.module.js"}}</script>
+<script type="module">
+import * as THREE from 'three';
+import { EffectComposer } from '../vendor/three/addons/postprocessing/EffectComposer.js';
+import { RenderPass } from '../vendor/three/addons/postprocessing/RenderPass.js';
+import { UnrealBloomPass } from '../vendor/three/addons/postprocessing/UnrealBloomPass.js';
+import { OutputPass } from '../vendor/three/addons/postprocessing/OutputPass.js';
+
+// Reel 07 (3D) — We Set It Up. Deterministic renderer: draw(t) paints the frame at time t from timeline.json.
+//
+// MOTION LANGUAGE (from the motion-art-direction / animation-principles skills; "Premium tech", calm-sharp):
+//   enter  = cubic-bezier(.22,1,.36,1), 0.4 s      exit = cubic-bezier(.7,0,.84,0), 0.3 s
+//   move   = cubic-bezier(.65,0,.35,1), 0.8 s      stagger 40–60 ms, radiating from the focal point
+//   no overshoot, no random jitter, travel on enter <= 30 px, one hero per frame,
+//   a scene's elements leave before the next scene's elements arrive. One "wow" moment: the rewind.
+// LAYOUT: every text box and key object is claimed; node render.mjs --layout reports text that collides,
+//   straddles an object's edge, or leaves the frame.
+const W = 1080, H = 1920;
+const INK = '#05070D', PANEL = '#0A0E19', PANEL2 = '#0E1324', BLUE = '#2C55F0', BLUEHI = '#7B97FF', FG = '#EEF1FA', MUTED = '#8C94AB', WARN = '#E2677A';
+const BLUEV = [44, 85, 240], HIV = [123, 151, 255], LINEV = [132, 156, 255], ELECV = [1, 63, 253], WARNV = [226, 103, 122], FGV = [238, 241, 250], LIVEV = [43, 213, 118];
+const c = document.getElementById('c'), x = c.getContext('2d');
+const CX = 540, CY = 860;
+let TL, C, DUR, IMP, BEAT = .6;
+const IMG = {};
+
+// ---------- easing & time helpers ----------
+const cl = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v));
+const seg = (t, a, b) => cl((t - a) / (b - a));
+const lerp = (a, b, p) => a + (b - a) * p;
+function bez(x1, y1, x2, y2) {
+  const B = (t, a, b) => 3 * a * t * (1 - t) * (1 - t) + 3 * b * t * t * (1 - t) + t * t * t;
+  return p => { if (p <= 0) return 0; if (p >= 1) return 1; let lo = 0, hi = 1, m = p;
+    for (let i = 0; i < 24; i++) { m = (lo + hi) / 2; if (B(m, x1, x2) < p) lo = m; else hi = m; } return B(m, y1, y2); };
+}
+const EIN = bez(.22, 1, .36, 1), EOUT = bez(.7, 0, .84, 0), EMOVE = bez(.65, 0, .35, 1);
+const enter = (t, t0, d = .4) => EIN(seg(t, t0, t0 + d));            // 0 -> 1
+const leave = (t, t1, d = .3) => 1 - EOUT(seg(t, t1 - d, t1));        // 1 -> 0, finished at t1
+const move = (t, t0, d = .8) => EMOVE(seg(t, t0, t0 + d));
+const vis = (t, t0, t1, di = .4, dout = .3) => Math.min(enter(t, t0, di), leave(t, t1, dout));
+const col = (v, a) => `rgba(${v[0] | 0},${v[1] | 0},${v[2] | 0},${a})`;
+const mixv = (p, q, k) => p.map((v, i) => lerp(v, q[i], k));
+const S = k => C[k].start, E = k => C[k].end;
+const hash = n => { const s = Math.sin(n * 127.1 + 311.7) * 43758.5453; return s - Math.floor(s); };
+const HEX = '0123456789abcdef';
+const hex = (i, n) => { let s = ''; for (let j = 0; j < n; j++) s += HEX[Math.floor(hash(i * 31 + j * 7.3) * 16)]; return s; };
+function wf(cue, pre, n = 0) { const L = C[cue].words.filter(w => w[0].toLowerCase().replace(/[^a-z0-9']/g, '').startsWith(pre)); return (L[n] || L[L.length - 1] || [0, C[cue].start])[1]; }
+function rr(X, Y, w, h, r) { x.beginPath(); x.roundRect(X, Y, w, h, r); }
+function font(size, w, fam) { return `${w} ${size}px "${fam}"`; }
+
+// ---------- layout claims ----------
+let CLAIMS = [];
+function claim(X, Y, w, h, kind, tag, a) {               // box in current transform -> screen space
+  if (a < .35) return;
+  const m = x.getTransform(), pts = [[X, Y], [X + w, Y], [X, Y + h], [X + w, Y + h]].map(([px, py]) => [m.a * px + m.c * py + m.e, m.b * px + m.d * py + m.f]);
+  const xs = pts.map(p => p[0]), ys = pts.map(p => p[1]);
+  CLAIMS.push({ kind, tag, x0: Math.min(...xs), y0: Math.min(...ys), x1: Math.max(...xs), y1: Math.max(...ys) });
+}
+window.layoutIssues = t => {
+  draw(t); const out = [], M = 12;
+  const inter = (A, B) => Math.max(0, Math.min(A.x1, B.x1) - Math.max(A.x0, B.x0)) * Math.max(0, Math.min(A.y1, B.y1) - Math.max(A.y0, B.y0));
+  const inside = (A, B) => A.x0 >= B.x0 - 1 && A.x1 <= B.x1 + 1 && A.y0 >= B.y0 - 1 && A.y1 <= B.y1 + 1;
+  for (const A of CLAIMS) if (A.x0 < M || A.y0 < M || A.x1 > W - M || A.y1 > H - M) out.push(`cropped: ${A.tag}`);
+  const T = CLAIMS.filter(q => q.kind === 'text'), O = CLAIMS.filter(q => q.kind === 'obj');
+  for (let i = 0; i < T.length; i++) for (let j = i + 1; j < T.length; j++) if (inter(T[i], T[j]) > 4) out.push(`text collision: "${T[i].tag}" x "${T[j].tag}"`);
+  for (const A of T) for (const B of O) if (inter(A, B) > 4 && !inside(A, B)) out.push(`text straddles object: "${A.tag}" on ${B.tag}`);
+  return out;
+};
+
+function text(str, X, Y, o = {}) {
+  const a = o.alpha ?? 1; if (a <= .003) return;
+  x.save(); x.globalAlpha = a; x.font = font(o.size || 40, o.weight || 500, o.fam || 'IBM Plex Sans');
+  x.letterSpacing = (o.ls || 0) + 'px'; x.fillStyle = o.color || FG; x.textAlign = o.align || 'center'; x.textBaseline = 'middle';
+  if (o.glow) { x.shadowColor = o.glow; x.shadowBlur = o.glowR || 24; }
+  x.fillText(str, X, Y);
+  if (!o.noClaim) { const w = x.measureText(str).width, h = (o.size || 40) * 1.1, al = o.align || 'center'; claim(al === 'left' ? X : al === 'right' ? X - w : X - w / 2, Y - h / 2, w, h, 'text', str, a); }
+  x.restore();
+}
+function glowDot(X, Y, r, v, a) {
+  if (a <= .003) return;
+  const g = x.createRadialGradient(X, Y, 0, X, Y, r); g.addColorStop(0, col(v, a)); g.addColorStop(1, col(v, 0));
+  x.fillStyle = g; x.beginPath(); x.arc(X, Y, r, 0, Math.PI * 2); x.fill();
+}
+function icon(img, X, Y, size, a = 1, tag = 'icon') {
+  if (a <= .003) return; x.save(); x.globalAlpha = a; x.drawImage(img, X - size / 2, Y - size / 2, size, size); claim(X - size / 2, Y - size / 2, size, size, 'obj', tag, a); x.restore();
+}
+function pill(str, X, Y, a, v = HIV, size = 20) {
+  if (a <= .003) return;
+  x.save(); x.globalAlpha = a; x.font = font(size, 500, 'IBM Plex Mono'); x.letterSpacing = '3px';
+  const w = x.measureText(str).width + 40, h = size * 2;
+  rr(X - w / 2, Y - h / 2, w, h, h / 2); x.fillStyle = col(v === WARNV ? WARNV : BLUEV, .18); x.fill(); x.strokeStyle = col(v, .9); x.lineWidth = 1.5; x.stroke();
+  x.fillStyle = col(v, 1); x.textAlign = 'center'; x.textBaseline = 'middle'; x.fillText(str, X + 1.5, Y + 1);
+  claim(X - w / 2, Y - h / 2, w, h, 'text', str, a); x.restore();
+}
+function kickPulse(t) {
+  if (t < IMP - .01 || t > S('brand')) return 0;
+  const ph = ((t - IMP) % BEAT + BEAT) % BEAT; return Math.exp(-ph * 9);
+}
+
+// ---------- glyphs ----------
+function keyGlyph(X, Y, sz, v, a, rot = -.18) {
+  if (a <= .003 || sz < 1) return;
+  x.save(); x.translate(X, Y); x.rotate(rot); x.globalAlpha = a; x.strokeStyle = col(v, 1); x.lineWidth = sz * .1; x.lineCap = 'round'; x.lineJoin = 'round';
+  x.shadowColor = col(v, .8); x.shadowBlur = sz * .25;
+  const r = sz * .2, bx = -sz * .28;
+  x.beginPath(); x.arc(bx, 0, r, 0, Math.PI * 2); x.stroke();
+  x.beginPath(); x.moveTo(bx + r, 0); x.lineTo(sz * .48, 0); x.moveTo(sz * .38, 0); x.lineTo(sz * .38, sz * .17); x.moveTo(sz * .24, 0); x.lineTo(sz * .24, sz * .13); x.stroke();
+  claim(-sz * .5, -sz * .26, sz, sz * .48, 'obj', 'key', a);
+  x.restore();
+}
+function lockGlyph(X, Y, sz, v, a) {
+  if (a <= .003) return;
+  x.save(); x.translate(X, Y); x.globalAlpha = a; x.strokeStyle = col(v, 1); x.fillStyle = col(v, .22); x.lineWidth = sz * .09; x.lineCap = 'round';
+  x.beginPath(); x.moveTo(-sz * .2, -sz * .02); x.lineTo(-sz * .2, -sz * .16); x.arc(0, -sz * .16, sz * .2, Math.PI, 0); x.lineTo(sz * .2, -sz * .02); x.stroke();
+  rr(-sz * .32, -sz * .04, sz * .64, sz * .48, sz * .08); x.fill(); x.stroke();
+  claim(-sz * .34, -sz * .4, sz * .68, sz * .86, 'obj', 'lock', a); x.restore();
+}
+function cursor(X, Y, a) {
+  if (a <= .003) return;
+  x.save(); x.translate(X, Y); x.globalAlpha = a; x.shadowColor = col(WARNV, .9); x.shadowBlur = 24;
+  x.beginPath(); x.moveTo(0, 0); x.lineTo(0, 44); x.lineTo(12, 33); x.lineTo(22, 54); x.lineTo(30, 50); x.lineTo(20, 30); x.lineTo(36, 30); x.closePath();
+  x.fillStyle = WARN; x.fill(); x.restore();
+}
+
+const AMBER = '#F2B45A', AMBERV = [242, 180, 90];
+// =====================================================================================================
+// 3D WORLD (three.js). Everything is a pure function of t: transforms, opacities and textures are set
+// from the timeline each frame, nothing accumulates, so any frame can be rendered on its own.
+// Depth language: fog for distance, HDR emissive accents for bloom (UI text stays below the bloom
+// threshold so it stays crisp), a slow orbiting camera with one punch-in at the rewind.
+// =====================================================================================================
+const GLC = document.createElement('canvas'); GLC.width = W; GLC.height = H;
+const R = new THREE.WebGLRenderer({ canvas: GLC, antialias: true, preserveDrawingBuffer: true, alpha: false });
+R.setPixelRatio(1); R.setSize(W, H, false); R.outputColorSpace = THREE.SRGBColorSpace; R.toneMapping = THREE.NoToneMapping;
+const scene = new THREE.Scene(); scene.background = new THREE.Color(INK); scene.fog = new THREE.FogExp2(INK, .055);
+const cam = new THREE.PerspectiveCamera(34, W / H, .1, 200); cam.setViewOffset(W, H, 0, 55, W, H);   // world centre sits 55 px above the frame centre
+const composer = new EffectComposer(R);
+composer.addPass(new RenderPass(scene, cam));
+const bloom = new UnrealBloomPass(new THREE.Vector2(W / 2, H / 2), .55, .45, 1.0); composer.addPass(bloom);   // only HDR (>1) colours bloom
+composer.addPass(new OutputPass());
+const V3 = (a, b, c) => new THREE.Vector3(a, b, c);
+const hdr = (r, g, b) => new THREE.Color().setRGB(r, g, b);
+const BLUE_HDR = (k = 1) => hdr(.35 * k, .55 * k, 2.4 * k), LIVE_HDR = (k = 1) => hdr(.3 * k, 1.9 * k, .8 * k), WARN_HDR = (k = 1) => hdr(2.0 * k, .5 * k, .6 * k), AMBER_HDR = (k = 1) => hdr(2.0 * k, 1.3 * k, .4 * k);
+function basic(color, o = {}) { return new THREE.MeshBasicMaterial({ color, transparent: true, depthWrite: false, toneMapped: false, fog: true, ...o }); }
+function add(o, parent = scene) { parent.add(o); return o; }
+function show(o, a) { o.visible = a > .003; o.traverse(m => { if (m.material) { m.material.opacity = a * (m.userData.baseA ?? 1); } }); }
+
+// ---------- canvas-textured cards. Design units: 100 = 1 world unit. ----------
+const CARDS = [];
+class Card {
+  constructor(w, h, paint, ppu = 420, parent = scene) {
+    this.w = w; this.h = h; this.paint = paint; this.cv = document.createElement('canvas');
+    this.cv.width = Math.round(w * ppu); this.cv.height = Math.round(h * ppu); this.g = this.cv.getContext('2d'); this.k = ppu / 100;
+    this.tex = new THREE.CanvasTexture(this.cv); this.tex.colorSpace = THREE.SRGBColorSpace; this.tex.anisotropy = 8;
+    this.mat = new THREE.MeshBasicMaterial({ map: this.tex, transparent: true, depthWrite: false, toneMapped: false, side: THREE.DoubleSide, fog: true });
+    this.mesh = new THREE.Mesh(new THREE.PlaneGeometry(w, h), this.mat); parent.add(this.mesh); this.key = null; CARDS.push(this);
+  }
+  draw(state) {     // repaint only when the state changes
+    const key = JSON.stringify(state); if (key === this.key) return; this.key = key;
+    const g = this.g; g.setTransform(1, 0, 0, 1, 0, 0); g.clearRect(0, 0, this.cv.width, this.cv.height); g.setTransform(this.k, 0, 0, this.k, 0, 0);
+    this.paint(g, state, this.w * 100, this.h * 100); this.tex.needsUpdate = true;
+  }
+}
+// 2D painting helpers for card textures
+function gRR(g, X, Y, w, h, r) { g.beginPath(); g.roundRect(X, Y, w, h, r); }
+function gT(g, s, X, Y, size, o = {}) {
+  g.font = `${o.w || 600} ${size}px "${o.f || 'Inter Tight'}"`; g.letterSpacing = (o.ls ?? 0) + 'px'; g.fillStyle = o.c || FG;
+  g.textAlign = o.a || 'left'; g.textBaseline = 'middle'; g.globalAlpha = o.al ?? 1; g.fillText(s, X, Y); const w = g.measureText(s).width; g.globalAlpha = 1; return w;
+}
+function glass(g, w, h, r = 9, o = {}) {      // the premium card: deep glass, a hairline rim, a top sheen
+  gRR(g, 1, 1, w - 2, h - 2, r); const gr = g.createLinearGradient(0, 0, 0, h); gr.addColorStop(0, o.top || 'rgba(22,30,58,.94)'); gr.addColorStop(1, o.bot || 'rgba(9,13,26,.94)'); g.fillStyle = gr; g.fill();
+  g.lineWidth = o.lw || .7; g.strokeStyle = o.rim || 'rgba(123,151,255,.55)'; g.stroke();
+  const sh = g.createLinearGradient(0, 0, w, 0); sh.addColorStop(0, 'rgba(255,255,255,0)'); sh.addColorStop(.5, 'rgba(190,205,255,.35)'); sh.addColorStop(1, 'rgba(255,255,255,0)');
+  g.fillStyle = sh; g.fillRect(r, 1.2, w - 2 * r, .5);
+}
+function gTick(g, X, Y, r, c = '#2BD576') { g.beginPath(); g.arc(X, Y, r, 0, Math.PI * 2); g.fillStyle = c + '33'; g.fill(); g.lineWidth = r * .16; g.strokeStyle = c; g.stroke(); g.lineCap = 'round'; g.lineJoin = 'round'; g.beginPath(); g.moveTo(X - r * .4, Y); g.lineTo(X - r * .12, Y + r * .3); g.lineTo(X + r * .42, Y - r * .3); g.stroke(); }
+function gLock(g, X, Y, s, c) { g.strokeStyle = c; g.fillStyle = c; g.lineWidth = s * .1; g.lineCap = 'round'; g.beginPath(); g.moveTo(X - s * .2, Y - s * .02); g.lineTo(X - s * .2, Y - s * .16); g.arc(X, Y - s * .16, s * .2, Math.PI, 0); g.lineTo(X + s * .2, Y - s * .02); g.stroke(); gRR(g, X - s * .32, Y - s * .04, s * .64, s * .48, s * .08); g.fill(); }
+
+// ---------- environment: floor grid, nebula, dust, light tunnel ----------
+const env = new THREE.Group(); scene.add(env);
+{ // floor: a fading perspective grid far below
+  const cv = document.createElement('canvas'); cv.width = cv.height = 1024; const g = cv.getContext('2d');
+  g.strokeStyle = 'rgba(132,156,255,.55)'; g.lineWidth = 2; for (let i = 0; i <= 32; i++) { const p = i * 32; g.beginPath(); g.moveTo(p, 0); g.lineTo(p, 1024); g.moveTo(0, p); g.lineTo(1024, p); g.stroke(); }
+  const tx = new THREE.CanvasTexture(cv); tx.wrapS = tx.wrapT = THREE.RepeatWrapping; tx.repeat.set(6, 6); tx.anisotropy = 8;
+  const floor = add(new THREE.Mesh(new THREE.PlaneGeometry(120, 120), basic(0xffffff, { map: tx, opacity: .07 })), env); floor.rotation.x = -Math.PI / 2; floor.position.y = -3.4; floor.userData.baseA = .07; env.userData.floor = floor;
+}
+const halo = (() => { const cv = document.createElement('canvas'); cv.width = cv.height = 256; const g = cv.getContext('2d'); const gr = g.createRadialGradient(128, 128, 0, 128, 128, 128); gr.addColorStop(0, 'rgba(255,255,255,1)'); gr.addColorStop(.35, 'rgba(255,255,255,.35)'); gr.addColorStop(1, 'rgba(255,255,255,0)'); g.fillStyle = gr; g.fillRect(0, 0, 256, 256); return new THREE.CanvasTexture(cv); })();
+function glow(size, color, parent = scene) { const m = new THREE.Mesh(new THREE.PlaneGeometry(size, size), basic(color, { map: halo, blending: THREE.AdditiveBlending, fog: false })); parent.add(m); return m; }
+const nebA = glow(40, hdr(.012, .03, .14), env); nebA.position.set(-6, 4, -22);
+const nebB = glow(46, hdr(.008, .02, .1), env); nebB.position.set(8, -3, -26);
+const dust = (() => {
+  const n = 700, pos = new Float32Array(n * 3); for (let i = 0; i < n; i++) { pos[i * 3] = (hash(i) - .5) * 30; pos[i * 3 + 1] = (hash(i + 77) - .5) * 18; pos[i * 3 + 2] = -hash(i + 33) * 30 + 8; }
+  const geo = new THREE.BufferGeometry(); geo.setAttribute('position', new THREE.BufferAttribute(pos, 3));
+  const p = new THREE.Points(geo, new THREE.PointsMaterial({ size: .05, map: halo, transparent: true, depthWrite: false, blending: THREE.AdditiveBlending, color: hdr(.45, .55, 1.0), opacity: .55, toneMapped: false })); env.add(p); return p;
+})();
+const tunnel = new THREE.Group(); scene.add(tunnel);
+for (let i = 0; i < 14; i++) { const r = add(new THREE.Mesh(new THREE.TorusGeometry(2.6, .012, 8, 160), basic(BLUE_HDR(.42))), tunnel); r.position.z = -i * 3.2; }
+
+// ---------- HOOK: the bundle (a spiral tower of pages), the 16:00 clock, four tasks that are all yours ----------
+const PAGEV = [0, 1, 2].map(v => new Card(1.3, 1.7, (g, s, w, h) => {
+  glass(g, w, h, 5, { top: 'rgba(30,38,66,.92)', bot: 'rgba(14,19,36,.92)', rim: 'rgba(160,178,255,.45)' });
+  gT(g, ['MASTER SERVICES AGREEMENT', 'CORRESPONDENCE', 'EXHIBIT B · TIMELINE'][v], 10, 14, 5.6, { f: 'IBM Plex Mono', w: 500, ls: .8, c: '#AFC0FF' });
+  for (let i = 0; i < 15; i++) { g.fillStyle = `rgba(220,228,255,${i % 5 === 0 ? .32 : .14})`; g.fillRect(10, 26 + i * 9, [100, 92, 104, 80, 96][(i + v) % 5], 2.6); }
+}, 300));
+PAGEV.forEach(c => { c.mesh.visible = false; c.draw({}); });
+const PAGES = Array.from({ length: 34 }, (_, i) => { const m = new THREE.Mesh(PAGEV[0].mesh.geometry, PAGEV[i % 3].mat.clone()); m.material.map = PAGEV[i % 3].tex; scene.add(m); return m; });
+const clockCard = new Card(2.5, 1.12, (g, s, w, h) => {
+  glass(g, w, h, 9);
+  gT(g, s.time, 14, 42, 46, { ls: -2.4 });
+  gT(g, 'CLIENT UPDATE', 236, 30, 6.2, { f: 'IBM Plex Mono', w: 500, ls: 1.2, c: '#8C94AB', a: 'right' });
+  gT(g, 'DUE 18:00', 236, 44, 9, { f: 'IBM Plex Mono', w: 500, ls: 1, c: s.due ? '#E2677A' : '#8C94AB', a: 'right', al: s.dueA });
+  g.fillStyle = 'rgba(132,156,255,.18)'; g.fillRect(14, 88, 222, 4); g.fillStyle = '#E2677A'; g.fillRect(14, 88, 222 * s.left, 4);
+  gT(g, '2 H LEFT', 14, 101, 5.6, { f: 'IBM Plex Mono', w: 500, ls: 1.2, c: '#E2677A', al: s.dueA });
+});
+const TODO = [['Read the bundle', 'read'], ['Build the timeline', 'build'], ['Write the update', 'write'], ['Check it', 'check']];
+const todoCards = TODO.map(([s]) => new Card(2.1, .4, (g, st, w, h) => {
+  glass(g, w, h, 8, { rim: 'rgba(226,103,122,.55)' });
+  gT(g, s, 12, h / 2 + .5, 13, { w: 600, ls: -.3 });
+  gT(g, 'YOU', w - 12, h / 2 + .5, 7.5, { f: 'IBM Plex Mono', w: 500, ls: 1.6, c: '#E2677A', a: 'right' });
+}));
+todoCards.forEach(c => c.draw({}));
+const flash = glow(3, hdr(2.5, 3, 6)); flash.renderOrder = 50;
+
+function hook3d(t) {
+  const rw = EOUT(seg(t, IMP - .55, IMP)), gone = t > IMP + .02;
+  // the tower of pages, turning slowly; on the rewind it spirals into a point
+  PAGES.forEach((m, i) => {
+    const th = i * .5 + t * .22, r = 1.25 * (1 - rw), y = (-1.55 + i * .095) * (1 - rw);
+    m.position.set(Math.sin(th) * r, y + .1, Math.cos(th) * r - .6 - 1.2 * (1 - rw));
+    m.rotation.set(0, th + Math.PI / 2 * .9, 0); m.scale.setScalar(lerp(1, .05, rw));
+    show(m, gone ? 0 : (i === 0 ? 1 : 1) * (.35 + .65 * (i / PAGES.length)) * (1 - seg(rw, .8, 1)));
+  });
+  // the clock
+  const tC = wf('hook1', 'client'), tS = wf('hook1', 'six');
+  const ca = (gone ? 0 : 1) * (1 - seg(rw, .7, 1));
+  clockCard.draw({ time: '16:00', due: t > tS - .2, dueA: +enter(t, tC - .2, .35).toFixed(2), left: +lerp(1, .82, seg(t, tC, IMP)).toFixed(3) });
+  clockCard.mesh.position.set(0, lerp(1.5, 0, rw), lerp(.2, 0, rw)); clockCard.mesh.scale.setScalar(lerp(1, .05, rw));
+  clockCard.mesh.quaternion.copy(cam.quaternion); show(clockCard.mesh, ca);
+  // four tasks orbit the tower, every one of them marked YOU
+  todoCards.forEach((c, i) => {
+    const t0 = wf('hook2', TODO[i][1]) - .15, a = enter(t, t0, .4) * (gone ? 0 : 1) * (1 - seg(rw, .7, 1));
+    const th = -.4 + i * .24 + (t - 3.6) * .03, R0 = lerp(1.4, 0, rw) + (1 - enter(t, t0, .5)) * .6;
+    c.mesh.position.set(Math.sin(th) * R0 + .12 * (1 - rw), lerp(.35 - i * .5, 0, rw), Math.cos(th) * R0 - .6);
+    c.mesh.quaternion.copy(cam.quaternion); c.mesh.scale.setScalar(lerp(.88, .05, rw)); show(c.mesh, a);
+  });
+  // the flash at the moment of the rewind
+  const f = Math.max(0, 1 - Math.abs(t - IMP) / .25); flash.position.set(0, 0, 0); flash.scale.setScalar(.5 + 3 * f); flash.quaternion.copy(cam.quaternion); show(flash, f);
+}
+
+// ---------- TURN + PLAN + PARALLEL: one task becomes five steps, each with its agent ----------
+const TASK = 'Prepare the client update for the Tan matter';
+const taskCard = new Card(3.1, .78, (g, s, w, h) => {
+  glass(g, w, h, 10, { rim: 'rgba(123,151,255,.8)', lw: 1 });
+  gT(g, s.head ? 'TASK · TAN MATTER' : 'NEW TASK', 14, 17, 6.2, { f: 'IBM Plex Mono', w: 500, ls: 1.4, c: '#7B97FF' });
+  const tw = gT(g, s.txt, 14, 47, 12.5, { f: 'IBM Plex Sans', w: 500 });
+  if (s.cur) { g.fillStyle = '#7B97FF'; g.fillRect(16 + tw, 39, 1.4, 16); }
+}, 440);
+const STEP = [['Research the background', 'RESEARCHER'], ['Build the chronology', 'RESEARCHER'], ['Draft the client update', 'WRITER'], ['Review the draft', 'REVIEWER'], ['Assemble the update', 'OFFICE']];
+const stepCards = STEP.map(([s, role], i) => new Card(2.9, .5, (g, st, w, h) => {
+  glass(g, w, h, 8, { rim: st.work ? 'rgba(123,151,255,.95)' : 'rgba(123,151,255,.45)', lw: st.work ? 1 : .7, top: st.work ? 'rgba(30,44,96,.95)' : undefined });
+  gT(g, String(i + 1).padStart(2, '0'), 11, 19, 6.4, { f: 'IBM Plex Mono', w: 500, ls: .6, c: '#7B97FF' });
+  gT(g, s, 26, 19, 13.5, { w: 600, ls: -.3 });
+  gT(g, role, 26, 37, 6.6, { f: 'IBM Plex Mono', w: 500, ls: 1.2, c: '#8C94AB', al: st.role });
+  g.fillStyle = 'rgba(132,156,255,.18)'; g.fillRect(170, 34, 78, 2.6); g.fillStyle = st.p >= 1 ? '#2BD576' : '#7B97FF'; g.fillRect(170, 34, 78 * st.p, 2.6);
+  gT(g, st.p >= 1 ? 'DONE' : st.work ? 'WORKING' : 'NEXT', 248, 19, 5.8, { f: 'IBM Plex Mono', w: 500, ls: 1.2, c: st.p >= 1 ? '#2BD576' : st.work ? '#EEF1FA' : '#8C94AB', a: 'right', al: st.role });
+}));
+const orbs = STEP.map(() => { const g = new THREE.Group(); scene.add(g);
+  const core = add(new THREE.Mesh(new THREE.SphereGeometry(.06, 24, 16), basic(BLUE_HDR(1.0))), g);
+  const ring = add(new THREE.Mesh(new THREE.TorusGeometry(.15, .007, 8, 64), basic(BLUE_HDR(1.1))), g);
+  const gl = glow(.6, hdr(.06, .1, .45), g); g.userData = { core, ring, gl }; return g; });
+const beams = [0, 1].map(() => { const m = add(new THREE.Mesh(new THREE.CylinderGeometry(.006, .006, 1, 6, 1, true), basic(BLUE_HDR(.9)))); return m; });
+const sparks = Array.from({ length: 10 }, () => add(new THREE.Mesh(new THREE.SphereGeometry(.022, 10, 8), basic(BLUE_HDR(1.3)))));
+const STEPX = 0, stepY = i => 1.02 - i * .58, stepZ = i => -.18 * (i - 2) * (i - 2) * .5;
+function orbPos(i) { return V3(STEPX + 1.25, stepY(i) + .01, stepZ(i) + .12); }
+function beam(m, a, b) { const d = b.clone().sub(a), L = d.length(); m.position.copy(a).add(b).multiplyScalar(.5); m.scale.set(1, L, 1); m.quaternion.setFromUnitVectors(V3(0, 1, 0), d.normalize()); }
+function plan3d(t) {
+  const on = t > IMP - .05 && t < S('review') + .4;
+  const tOne = wf('turn', 'one'), tPlan = wf('plan', 'plan'), tAg = wf('plan', 'agent');
+  const tR = wf('parallel', 'researchers'), tC = wf('parallel', 'chronology'), tWr = wf('parallel', 'writer');
+  const out = S('review') - .3, outP = move(t, out - .1, .6);            // the column slides away left, into depth
+  // the task card: typed, then rises to become the header of the plan
+  const n = Math.floor(TASK.length * seg(t, IMP + .35, S('turn') + 1.6)), up = move(t, tPlan - .35, .7);
+  taskCard.draw({ txt: TASK.slice(0, n), cur: (Math.floor(t * 2.2) % 2 === 0 || n < TASK.length) && up < .5, head: up > .5 });
+  const ta = on ? enter(t, IMP + .05, .5) * (1 - outP) : 0;
+  taskCard.mesh.position.set(lerp(0, -.0, up) - outP * 3, lerp(.15, 1.76, up), lerp(0, -.3, up) - outP * 3);
+  taskCard.mesh.scale.setScalar(lerp(lerp(.7, 1, enter(t, IMP + .05, .6)), .78, up)); taskCard.mesh.rotation.set(0, lerp(0, .12, up), 0); show(taskCard.mesh, ta);
+  // five steps are dealt out of it: they flip down from the header into a curved column
+  const prog = [EMOVE(seg(t, tR - .1, tC + .2)), EMOVE(seg(t, tR - .1, tC + .5)), EMOVE(seg(t, tWr - .1, S('review') - .4)), 0, 0];
+  stepCards.forEach((c, i) => {
+    const t0 = tPlan - .1 + i * .07, p = move(t, t0, .7), a = on ? enter(t, t0, .3) * (1 - outP) : 0;
+    const work = prog[i] > 0 && prog[i] < 1;
+    c.draw({ p: +prog[i].toFixed(3), work, role: +enter(t, tAg - .2 + i * .05, .35).toFixed(2) });
+    c.mesh.position.set(lerp(0, STEPX, p) - outP * (3 + i * .2), lerp(2.25, stepY(i), p), lerp(-.3, stepZ(i), p) - outP * (3 + i * .3));
+    c.mesh.rotation.set(lerp(-Math.PI / 2, 0, p), lerp(.12, .16, p), 0); c.mesh.scale.setScalar(lerp(.6, 1, p)); show(c.mesh, a);
+  });
+  // an agent arrives for each step, out of the depth; working agents pulse and their ring spins
+  orbs.forEach((o, i) => {
+    const ta0 = tAg - .3 + i * .08, p = move(t, ta0, .8), a = on ? enter(t, ta0, .3) * (1 - outP) : 0;
+    const from = V3(-2 + i, 3 - i * .5, -9), to = orbPos(i);
+    o.position.copy(from.lerp(to, p)); o.position.x -= outP * (3 + i * .2); o.position.z -= outP * (3 + i * .3);
+    const work = prog[i] > 0 && prog[i] < 1, pu = work ? .5 + .5 * Math.sin(t * 9 + i) : 0;
+    o.userData.core.scale.setScalar(1 + .25 * pu); o.userData.ring.rotation.set(t * 2 + i, t * 1.3, 0); o.userData.gl.quaternion.copy(cam.quaternion);
+    o.userData.core.material.color.copy(prog[i] >= 1 ? LIVE_HDR(.9) : BLUE_HDR(.8 + .7 * pu));
+    show(o, a);
+  });
+  // when the research is done, its results stream into the writer
+  const ba = on ? enter(t, tC + .3, .4) * leave(t, S('review') - .4, .3) : 0;
+  beams.forEach((b, j) => { beam(b, orbPos(j), orbPos(2)); show(b, ba * .8); });
+  sparks.forEach((s, k) => { const j = k % 2, ph = (t * .9 + k * .21) % 1; s.position.copy(orbPos(j).lerp(orbPos(2), ph)); show(s, ba * Math.sin(Math.PI * ph)); });
+}
+
+// ---------- REVIEW: the draft is scored 78, flipped, redone, scored 91 ----------
+const draftFront = new Card(1.55, 1.95, (g, s, w, h) => paintDraft(g, w, h, 'Draft v1', s));
+const draftBack = new Card(1.55, 1.95, (g, s, w, h) => paintDraft(g, w, h, 'Draft v2', s));
+function paintDraft(g, w, h, name, s) {
+  glass(g, w, h, 7, { rim: 'rgba(160,178,255,.6)' });
+  gT(g, 'CLIENT UPDATE · TAN MATTER', 11, 15, 5.4, { f: 'IBM Plex Mono', w: 500, ls: 1, c: '#7B97FF' });
+  gT(g, name, 11, 33, 15, { ls: -.4 });
+  for (let i = 0; i < 12; i++) { g.fillStyle = `rgba(220,228,255,${i % 4 === 0 ? .3 : .13})`; g.fillRect(11, 52 + i * 11, [130, 120, 134, 100][i % 4], 3); }
+  if (s.mark) { g.strokeStyle = name === 'Draft v1' ? 'rgba(226,103,122,.85)' : 'rgba(43,213,118,.85)'; g.lineWidth = 1.2; gRR(g, 9, 100, 136, 26, 4); g.stroke(); }
+}
+draftFront.mat.side = THREE.FrontSide; draftBack.mat.side = THREE.FrontSide;
+const draft = new THREE.Group(); scene.add(draft); draft.add(draftFront.mesh); draft.add(draftBack.mesh); draftBack.mesh.rotation.y = Math.PI;
+const scoreGrp = new THREE.Group(); scene.add(scoreGrp);
+const track = add(new THREE.Mesh(new THREE.TorusGeometry(.52, .022, 10, 160), basic(hdr(.2, .25, .45))), scoreGrp);
+let arcMesh = add(new THREE.Mesh(new THREE.TorusGeometry(.52, .034, 12, 160, .01), basic(WARN_HDR(1))), scoreGrp); let arcVal = -1;
+const thr = add(new THREE.Mesh(new THREE.BoxGeometry(.03, .16, .03), basic(hdr(1.0, 1.0, 1.0))), scoreGrp);
+const scoreCard = new Card(.8, .62, (g, s, w, h) => {
+  gT(g, String(s.v), w / 2, 26, 30, { a: 'center', ls: -1.2, c: s.v >= 85 ? '#EEF1FA' : '#F08A98' });
+  gT(g, '/ 100', w / 2, 46, 6.5, { f: 'IBM Plex Mono', w: 500, ls: 1, c: '#8C94AB', a: 'center' });
+  gT(g, s.v >= 85 ? 'PASSES' : 'BELOW 85', w / 2, 56, 5.6, { f: 'IBM Plex Mono', w: 500, ls: 1.2, c: s.v >= 85 ? '#2BD576' : '#E2677A', a: 'center' });
+}, 520);
+scoreGrp.add(scoreCard.mesh);
+function review3d(t) {
+  const t0 = S('review') - .35, out = S('private') - .25; const on = t > t0 && t < out + .5;
+  const tS = wf('review', 'scores'), tR = wf('review', 'redone'), tSee = wf('review', 'see');
+  const a = on ? enter(t, t0, .5) * leave(t, out, .4) : 0, gone = move(t, out - .3, .6);
+  const flip = move(t, tR - .05, .9);
+  draftFront.draw({ mark: t > tS + .7 }); draftBack.draw({ mark: t > tR + 1.2 });
+  draft.position.set(-gone * 2, lerp(.85, .88, enter(t, t0, .6)) + gone * .4, lerp(-1.5, 0, enter(t, t0, .7)) - gone * 4);
+  draft.rotation.set(-.04, lerp(-.25, 0, enter(t, t0, .8)) + flip * Math.PI, 0); show(draft, a);
+  // the ring: 78 in red; after the redo it refills to 91 and turns blue
+  const v = t < tR ? 78 * EMOVE(seg(t, tS - .1, tS + .8)) : lerp(78, 91, EMOVE(seg(t, tR + .5, tR + 1.3)));
+  const vr = Math.round(v * 2) / 2;
+  if (vr !== arcVal) { arcVal = vr; arcMesh.geometry.dispose(); arcMesh.geometry = new THREE.TorusGeometry(.52, .034, 12, 160, Math.max(.01, Math.PI * 2 * vr / 100)); }
+  arcMesh.material.color.copy(t < tR ? WARN_HDR(.9) : BLUE_HDR(1.5)); arcMesh.rotation.set(0, Math.PI, Math.PI / 2);
+  thr.position.set(Math.cos(Math.PI / 2 - Math.PI * 2 * .85) * .52, Math.sin(Math.PI / 2 - Math.PI * 2 * .85) * .52, 0); thr.rotation.z = -Math.PI * 2 * .85;
+  scoreCard.draw({ v: Math.round(v) }); scoreCard.mesh.position.set(0, 0, .02);
+  scoreGrp.position.set(gone * 2, -.72 - gone * .4, lerp(-1.5, .2, enter(t, t0 + .1, .7)) - gone * 4); scoreGrp.rotation.set(0, lerp(.3, 0, enter(t, t0 + .1, .8)), 0); show(scoreGrp, a);
+}
+
+// ---------- PRIVATE: the whole office inside your own device; nine files sealed as blocks ----------
+const box = new THREE.Group(); scene.add(box);
+const BW = 2.9, BH = 1.9, BD = 1.9;
+const boxEdges = [];
+{ const hx = BW / 2, hy = BH / 2, hz = BD / 2, P = [];
+  for (const sy of [-1, 1]) for (const sz of [-1, 1]) P.push([V3(-hx, sy * hy, sz * hz), V3(hx, sy * hy, sz * hz)]);
+  for (const sx of [-1, 1]) for (const sz of [-1, 1]) P.push([V3(sx * hx, -hy, sz * hz), V3(sx * hx, hy, sz * hz)]);
+  for (const sx of [-1, 1]) for (const sy of [-1, 1]) P.push([V3(sx * hx, sy * hy, -hz), V3(sx * hx, sy * hy, hz)]);
+  P.forEach(([a, b]) => { const m = add(new THREE.Mesh(new THREE.CylinderGeometry(.008, .008, 1, 6, 1, true), basic(BLUE_HDR(.85))), box); beam(m, a, b); m.userData.ab = [a, b]; boxEdges.push(m); });
+  const fill = add(new THREE.Mesh(new THREE.BoxGeometry(BW, BH, BD), basic(hdr(.1, .16, .45), { opacity: .06, side: THREE.BackSide })), box); fill.userData.baseA = .06;
+}
+const fileFront = new Card(.42, .54, (g, s, w, h) => { glass(g, w, h, 4, { rim: 'rgba(200,210,255,.6)' }); for (let i = 0; i < 6; i++) { g.fillStyle = 'rgba(220,228,255,.25)'; g.fillRect(7, 10 + i * 6.5, [28, 24, 26, 20, 27, 16][i], 2); } });
+fileFront.mesh.visible = false; fileFront.draw({});
+const cubeTex = new Card(.5, .5, (g, s, w, h) => {
+  gRR(g, 0, 0, w, h, 4); g.fillStyle = 'rgba(8,20,70,.92)'; g.fill(); g.strokeStyle = 'rgba(123,151,255,.9)'; g.lineWidth = 1.2; g.stroke();
+  g.font = '500 4.6px "IBM Plex Mono"'; g.fillStyle = 'rgba(123,151,255,.55)'; for (let r = 0; r < 8; r++) g.fillText(hex(r * 3 + s.k, 12), 4, 7 + r * 5.6);
+  gLock(g, w / 2, h / 2 + 2, 20, '#EEF1FA');
+}, 360);
+cubeTex.mesh.visible = false; cubeTex.draw({ k: 0 });
+const FILES = Array.from({ length: 9 }, (_, i) => {
+  const f = new THREE.Mesh(fileFront.mesh.geometry, fileFront.mat.clone()); box.add(f);
+  const c = new THREE.Mesh(new THREE.BoxGeometry(.42, .42, .42), new THREE.MeshBasicMaterial({ map: cubeTex.tex, transparent: true, depthWrite: true, toneMapped: false, fog: true })); box.add(c);
+  return { f, c };
+});
+const modelCard = new Card(2.6, .36, (g, s, w, h) => {
+  glass(g, w, h, 18, { rim: 'rgba(123,151,255,.7)' });
+  g.beginPath(); g.arc(16, h / 2, 3.2, 0, Math.PI * 2); g.fillStyle = '#2BD576'; g.fill();
+  gT(g, 'PRIVATE MODEL · THIS DEVICE', 28, h / 2 + .4, 8.2, { f: 'IBM Plex Mono', w: 500, ls: 1.6, c: '#EEF1FA' });
+});
+const aesCard = new Card(2.8, .26, (g, s, w, h) => gT(g, 'AES-256-GCM · ENCRYPTED ON YOUR DEVICE', w / 2, h / 2 + .4, 7.4, { f: 'IBM Plex Mono', w: 500, ls: 1.6, c: '#AFC0FF', a: 'center' }));
+modelCard.draw({}); aesCard.draw({});
+function private3d(t) {
+  const t0 = S('private') - .3, out = S('ready') - .25, on = t > t0 - .1 && t < out + .5;
+  const tCh = wf('private', 'choose'), tF = wf('private', 'files'), tE = wf('private', 'encrypted');
+  const a = on ? enter(t, t0, .5) * leave(t, out, .4) : 0, gone = move(t, out - .35, .7);
+  box.position.set(0, .25 + gone * 0, -gone * 6); box.rotation.set(.12, -.55 + (t - t0) * .16, 0); show(box, a);
+  // the edges draw themselves on
+  boxEdges.forEach((m, i) => { const p = EMOVE(seg(t, t0 + i * .03, t0 + .5 + i * .03)); const [A, B] = m.userData.ab; beam(m, A, A.clone().lerp(B, Math.max(.001, p))); });
+  FILES.forEach(({ f, c }, i) => {
+    const cx = (i % 3 - 1) * .78, cy = (1 - Math.floor(i / 3)) * .55, fa = enter(t, t0 + .6 + i * .06, .35), sealed = enter(t, tE - .1 + i * .07, .3);
+    f.position.set(cx, cy, 0); f.rotation.set(0, sealed * Math.PI / 2, 0); show(f, a * fa * (1 - seg(sealed, 0, .5)));
+    c.position.set(cx, cy, 0); c.scale.setScalar(lerp(.2, 1, EIN(sealed))); c.rotation.set(.35, t * .35 + (1 - EIN(sealed)) * 1.5, 0); show(c, a * seg(sealed, .3, .8));
+  });
+  modelCard.mesh.position.set(0, 1.62, -gone * 6); modelCard.mesh.quaternion.copy(cam.quaternion); show(modelCard.mesh, a * enter(t, tCh - .3, .4));
+  aesCard.mesh.position.set(0, -1.2, -gone * 6); aesCard.mesh.quaternion.copy(cam.quaternion); show(aesCard.mesh, a * enter(t, tE + .4, .4));
+}
+
+// ---------- READY: the update is ready; sending it to the client waits at a gate for your yes ----------
+const readyDoc = new Card(2.7, .95, (g, s, w, h) => {
+  glass(g, w, h, 9);
+  gT(g, 'READY FOR YOU', 14, 17, 6, { f: 'IBM Plex Mono', w: 500, ls: 1.4, c: '#2BD576' });
+  gT(g, 'Client update · Tan matter', 14, 39, 14, { ls: -.3 });
+  gT(g, 'Saved to Drive · nothing has been sent', 14, 60, 8.5, { f: 'IBM Plex Sans', w: 500, c: '#8C94AB', al: s.n });
+  for (let i = 0; i < 3; i++) { g.fillStyle = 'rgba(220,228,255,.14)'; g.fillRect(14, 72 + i * 6.5, [210, 180, 230][i], 2.2); }
+});
+const approve = new Card(2.7, .92, (g, s, w, h) => {
+  glass(g, w, h, 9, { rim: s.yes ? 'rgba(43,213,118,.9)' : 'rgba(242,180,90,.85)', lw: 1 });
+  gT(g, s.yes ? 'APPROVED BY YOU' : 'WAITS FOR YOU', 14, 16, 6, { f: 'IBM Plex Mono', w: 500, ls: 1.4, c: s.yes ? '#2BD576' : '#F2B45A' });
+  gT(g, 'Send the client update to the client', 14, 36, 11.5, { ls: -.25 });
+  gRR(g, 14, 54, 66, 26, 13); g.strokeStyle = 'rgba(238,241,250,.35)'; g.lineWidth = .8; g.stroke(); gT(g, 'Reject', 47, 67.5, 9, { a: 'center' });
+  gRR(g, 90, 54, 84, 26, 13); g.fillStyle = s.yes ? '#2BD576' : '#2C55F0'; g.fill(); gT(g, s.yes ? 'Approved' : 'Approve', 132, 67.5, 9, { a: 'center' });
+});
+const envl = new Card(.62, .42, (g, s, w, h) => { glass(g, w, h, 5, { rim: 'rgba(242,180,90,.8)' }); g.strokeStyle = 'rgba(242,180,90,.9)'; g.lineWidth = 1.2; g.beginPath(); g.moveTo(6, 7); g.lineTo(w / 2, 24); g.lineTo(w - 6, 7); g.stroke(); });
+envl.draw({});
+const gate = add(new THREE.Mesh(new THREE.PlaneGeometry(.035, .8), basic(AMBER_HDR(1.3))));
+const clientCard = new Card(.9, .26, (g, s, w, h) => gT(g, 'CLIENT', w / 2, h / 2 + .4, 8, { f: 'IBM Plex Mono', w: 500, ls: 2, c: '#8C94AB', a: 'center' }));
+clientCard.draw({});
+const tapRing = add(new THREE.Mesh(new THREE.RingGeometry(.16, .175, 64), basic(BLUE_HDR(1.6))));
+function ready3d(t) {
+  const t0 = S('ready') - .3, out = S('result') - .3, on = t > t0 - .1 && t < out + .5;
+  const tN = wf('ready', 'nothing'), tW = wf('ready', 'writing'), tY = wf('ready', 'yes');
+  const a = on ? enter(t, t0, .5) * leave(t, out, .4) : 0, yes = t > tY + .4;
+  readyDoc.draw({ n: +enter(t, tN - .2, .35).toFixed(2) });
+  readyDoc.mesh.position.set(0, lerp(1.0, 1.25, enter(t, t0, .7)), lerp(-1.5, 0, enter(t, t0, .7))); readyDoc.mesh.rotation.set(0, lerp(-.3, -.06, enter(t, t0, .8)), 0); show(readyDoc.mesh, a);
+  const aa = a * enter(t, tW - .25, .4);
+  approve.draw({ yes }); approve.mesh.position.set(0, lerp(-.4, .02, enter(t, tW - .25, .6)), lerp(-1, .1, enter(t, tW - .25, .6))); approve.mesh.rotation.set(lerp(-.5, 0, enter(t, tW - .25, .7)), -.06, 0); show(approve.mesh, aa);
+  // the envelope waits at the gate; after the yes the gate opens and it leaves for the client
+  const go = move(t, tY + .5, 1.0);
+  envl.mesh.position.set(lerp(-.75, 2.4, go), -.95 + Math.sin(t * 2) * .02, lerp(.2, -5, go * go)); envl.mesh.rotation.set(0, -.06, 0); show(envl.mesh, aa * (1 - seg(go, .7, 1)));
+  gate.position.set(.25, -.95, .2); gate.rotation.set(0, -.06, 0); gate.material.color.copy(yes ? LIVE_HDR(.75) : AMBER_HDR(.7)); show(gate, aa * (1 - seg(go, .2, .6)));
+  clientCard.mesh.position.set(1.0, -.95, .2); clientCard.mesh.rotation.set(0, -.06, 0); show(clientCard.mesh, aa * (1 - seg(go, .5, 1)) );
+  const tp = seg(t, tY + .2, tY + .75); tapRing.position.set(.42 * -.0 + (132 - 135) / 100, approve.mesh.position.y - .21, approve.mesh.position.z + .01);
+  tapRing.position.x = -1.35 + 1.32; tapRing.scale.setScalar(1 + EIN(tp) * 2.2); tapRing.rotation.copy(approve.mesh.rotation); show(tapRing, aa * (tp > 0 && tp < 1 ? 1 - tp : 0));
+}
+
+// ---------- camera: a slow orbit, one punch-in at the rewind, then a move per scene ----------
+function camPose(t) {
+  const P = [
+    [-1, V3(-1.5, 1.3, 10.6), V3(.05, .2, -.6)],
+    [IMP - .7, V3(1.3, 1.0, 10.6), V3(.05, .2, -.6)],
+    [IMP, V3(0, .2, 6.5), V3(0, .1, 0)],
+    [IMP + .9, V3(0, .15, 9.4), V3(0, .2, 0)],
+    [S('plan') - .2, V3(0, .2, 9.6), V3(0, .3, 0)],
+    [S('plan') + 1.4, V3(2.6, 1.0, 9.6), V3(.1, .35, 0)],
+    [S('parallel') - .1, V3(2.4, .9, 9.6), V3(.1, .35, 0)],
+    [S('parallel') + 1.4, V3(1.9, 1.2, 9.9), V3(.1, .4, 0)],
+    [S('review') - .4, V3(2.0, 1.15, 9.9), V3(.1, .4, 0)],
+    [S('review') + .8, V3(-.7, .3, 9.2), V3(0, .25, 0)],
+    [S('private') - .4, V3(.6, .25, 9.4), V3(0, .25, 0)],
+    [S('private') + 1.0, V3(0, 2.5, 10.6), V3(0, .25, 0)],
+    [S('ready') - .4, V3(-.4, 2.0, 10.8), V3(0, .25, 0)],
+    [S('ready') + .9, V3(.45, .35, 9.2), V3(0, .3, 0)],
+    [S('result') - .4, V3(.3, .3, 9.3), V3(0, .3, 0)],
+    [S('result') + .8, V3(0, 0, 7), V3(0, 0, -20)],
+    [DUR, V3(0, 0, -16), V3(0, 0, -40)]];
+  let i = 0; while (i < P.length - 2 && t > P[i + 1][0]) i++;
+  const [t0, p0, q0] = P[i], [t1, p1, q1] = P[i + 1], k = i >= P.length - 2 ? seg(t, t0, t1) : EMOVE(seg(t, t0, t1));
+  const pos = p0.clone().lerp(p1, k), tgt = q0.clone().lerp(q1, k);
+  pos.x += Math.sin(t * .31) * .12; pos.y += Math.cos(t * .23) * .08;
+  return { pos, tgt };
+}
+function world(t) {
+  const { pos, tgt } = camPose(t); cam.position.copy(pos); cam.lookAt(tgt); cam.updateMatrixWorld();
+  nebA.quaternion.copy(cam.quaternion); nebB.quaternion.copy(cam.quaternion);
+  dust.rotation.y = t * .01; dust.position.y = Math.sin(t * .1) * .3;
+  env.userData.floor.material.opacity = .07 * (1 - seg(t, S('result') - .4, S('result') + .6));
+  const ta = enter(t, S('result') - .2, .8) * leave(t, DUR - .2, .8); tunnel.position.z = 4; tunnel.children.forEach((r, i) => { r.material.opacity = ta * (1 - i / 14); });
+  tunnel.visible = ta > .003;
+  hook3d(t); plan3d(t); review3d(t); private3d(t); ready3d(t);
+  bloom.strength = .55 + .6 * Math.max(0, 1 - Math.abs(t - IMP) / .4);
+  composer.render();
+}
+// project a mesh's rectangle to screen space and claim it for the layout check
+const _v = new THREE.Vector3();
+function claim3d(mesh, tag) {
+  if (!mesh.visible) return; let a = 1; mesh.traverse(m => { if (m.material) a = Math.min(a, m.material.opacity); }); if (a < .35) return;
+  const g = mesh.geometry; if (!g) return; g.computeBoundingBox(); const b = g.boundingBox; const xs = [], ys = [];
+  for (const X of [b.min.x, b.max.x]) for (const Y of [b.min.y, b.max.y]) for (const Z of [b.min.z, b.max.z]) { _v.set(X, Y, Z).applyMatrix4(mesh.matrixWorld).project(cam); xs.push((_v.x + 1) / 2 * W); ys.push((1 - _v.y) / 2 * H); }
+  CLAIMS.push({ kind: 'obj', tag, x0: Math.min(...xs), y0: Math.min(...ys), x1: Math.max(...xs), y1: Math.max(...ys) });
+}
+function claimWorld() {
+  [[clockCard.mesh, 'clock'], ...todoCards.map((c, i) => [c.mesh, 'todo ' + i]), [taskCard.mesh, 'task'], ...stepCards.map((c, i) => [c.mesh, 'step ' + i]),
+   [draftFront.mesh, 'draft'], [scoreCard.mesh, 'score'], [modelCard.mesh, 'model'], [aesCard.mesh, 'aes'], [readyDoc.mesh, 'ready doc'], [approve.mesh, 'approve'], [envl.mesh, 'envelope']]
+    .forEach(([m, tag]) => claim3d(m, tag));
+}
+// ---------- top card ----------
+function topCard(t) {
+  const cards = [
+    { t0: -1, t1: IMP - .35, img: null, over: 'TODAY, 16:00', name: 'Due by six', y: 200 },
+    { t0: S('turn') - .05, t1: S('plan') - .12, img: 'office', over: 'WISE OFFICE', name: 'One task' },
+    { t0: S('plan') - .05, t1: S('parallel') - .12, img: 'office', over: 'THE PLAN', name: 'Up to six steps' },
+    { t0: S('parallel') - .05, t1: S('review') - .12, img: 'office', over: 'AGENTS', name: 'Two at a time' },
+    { t0: S('review') - .05, t1: S('private') - .12, img: 'office', over: 'REVIEWER', name: 'Below 85 is redone' },
+    { t0: S('private') - .05, t1: S('ready') - .12, img: 'gd', over: 'PRIVATE', name: 'Your model, your devices' },
+    { t0: S('ready') - .05, t1: S('result') - .25, img: 'office', over: 'NOTHING SENT', name: 'Ready for you' }];
+  for (const cd of cards) {
+    const a = vis(t, cd.t0, cd.t1, .4, .25); if (a <= 0) continue;
+    const y = cd.y || 250, yy = y + (1 - enter(t, cd.t0)) * 24;
+    x.save(); x.font = font(54, 600, 'Inter Tight'); x.letterSpacing = '-1px'; const nw = x.measureText(cd.name).width; x.restore();
+    const isz = cd.img ? 96 : 0, gap = cd.img ? 26 : 0, X0 = CX - (isz + gap + nw) / 2;
+    if (cd.img) { x.save(); x.shadowColor = col(BLUEV, .6 * a); x.shadowBlur = 40; icon(IMG[cd.img], X0 + isz / 2, yy, isz, a, 'card icon'); x.restore(); }
+    text(cd.over, X0 + isz + gap, yy - 34, { size: 21, fam: 'IBM Plex Mono', weight: 500, ls: 4, align: 'left', color: cd.img ? BLUEHI : MUTED, alpha: a });
+    text(cd.name, X0 + isz + gap, yy + 16, { size: 54, fam: 'Inter Tight', weight: 600, ls: -1, align: 'left', alpha: a });
+  }
+}
+// ---------- kinetic captions ----------
+const KEY = /^(one|task|plan|steps|two|reviewer|85|redone|private|model|encrypted|devices|nothing|yes|Wise|Office|wisedatasg)$/;
+const RED = /^(six|Someone)$/;
+let CHUNKS = null;
+// Caption rule (user's standing rule): never one or two orphan words on a second line —
+// one line (font may shrink) or two lines balanced to at most 70/30; long sentences split at the comma nearest the middle.
+function capFont(size) { x.font = font(size, 600, 'Inter Tight'); x.letterSpacing = '-1px'; }
+const wordsW = ws => x.measureText(ws.map(w => w[0]).join(' ')).width;
+function layoutChunk(ws, big) {
+  const S0 = big ? 66 : 54, SMIN = big ? 52 : 42, maxW = 940;
+  for (let sz = S0; sz >= SMIN; sz -= 2) { capFont(sz); if (wordsW(ws) <= maxW) return { size: sz, rows: [ws] }; }
+  for (let sz = S0; sz >= SMIN + 4; sz -= 2) {
+    capFont(sz); let best = null;
+    for (let i = 1; i < ws.length; i++) {
+      const A = wordsW(ws.slice(0, i)), B = wordsW(ws.slice(i)), mx = Math.max(A, B), mn = Math.min(A, B);
+      if (mx > maxW || mn / mx < .43) continue;
+      const score = mx - (/[,:;.]$/.test(ws[i - 1][0]) ? 60 : 0);
+      if (!best || score < best.score) best = { score, i };
+    }
+    if (best) return { size: sz, rows: [ws.slice(0, best.i), ws.slice(best.i)] };
+  }
+  return null;
+}
+function splitWords(ws) {
+  let best = -1, bd = 1e9;
+  ws.forEach((w, i) => { if (/[,:;]$/.test(w[0]) && i >= 2 && ws.length - i - 1 >= 2) { const d = Math.abs(i + 1 - ws.length / 2); if (d < bd) { bd = d; best = i; } } });
+  if (best < 0) best = Math.ceil(ws.length / 2) - 1;
+  return [ws.slice(0, best + 1), ws.slice(best + 1)];
+}
+function buildChunks() {
+  CHUNKS = []; x.save();
+  for (const k of ['hook1', 'hook2', 'turn', 'plan', 'parallel', 'review', 'private', 'ready', 'brand']) {
+    const cu = C[k], big = k === 'turn';   // hook1 is long: normal size keeps it in one balanced chunk
+    for (const sg of cu.sentences) {
+      const ws = cu.words.filter(w => w[1] >= sg.start - .001 && w[1] <= sg.end);
+      const place = (part, last) => { const L = layoutChunk(part, big); if (L) { CHUNKS.push({ k, big, words: part, ...L, end: last ? sg.end : null }); return; }
+        const [p1, p2] = splitWords(part); place(p1, false); place(p2, last); };
+      if (!big && ws.length > 16) { const [a, b] = splitWords(ws); place(a, false); place(b, true); } else place(ws, true);
+    }
+  }
+  x.restore();
+  CHUNKS.forEach((ch, i) => { const nx = CHUNKS[i + 1]; ch.t0 = i === 0 ? -1 : ch.words[0][1] - .22; ch.t1 = nx ? Math.min(nx.words[0][1] - .22, (ch.end || nx.words[0][1]) + .9) : ch.end + .6; });
+}
+function captions(t) {
+  if (!CHUNKS) buildChunks();
+  for (const ch of CHUNKS) {
+    const a = Math.min(enter(t, ch.t0, .25), leave(t, ch.t1, .18)); if (a <= 0) continue;
+    const lh = ch.size * 1.2;
+    x.save(); capFont(ch.size); const sp = x.measureText(' ').width;
+    const yBase = 1600 - (ch.rows.length - 1) * lh, dy = (1 - enter(t, ch.t0, .4)) * 16;
+    ch.rows.forEach((row, ri) => {
+      const ww = row.map(w => x.measureText(w[0]).width), tw = ww.reduce((p, q) => p + q, 0) + sp * (row.length - 1);
+      let X = CX - tw / 2; const Y = yBase + ri * lh + dy;
+      claim(X, Y - ch.size * .55, tw, ch.size * 1.1, 'text', 'caption: ' + row.map(w => w[0]).join(' '), a);
+      row.forEach(([w, wt], j) => {
+        const on = enter(t, wt - .05, .2), bare = w.replace(/[^A-Za-z0-9]/g, ''), kw = KEY.test(bare), rd = ch.k.startsWith('hook') && RED.test(bare);
+        x.globalAlpha = a * (.32 + .68 * on);
+        x.fillStyle = (kw || rd) && on > 0 ? col(mixv(FGV, rd ? WARNV : HIV, on), 1) : FG;
+        x.shadowColor = kw || rd ? col(rd ? WARNV : BLUEV, .8 * on) : 'transparent'; x.shadowBlur = kw || rd ? 26 : 0;
+        x.textAlign = 'left'; x.textBaseline = 'middle'; x.fillText(w, X, Y - 5 * (1 - on)); X += ww[j] + sp;
+      });
+    });
+    x.restore();
+  }
+}
+
+// ---------- 9. brand end card ----------
+function brand(t) {
+  const t0 = S('brand') - .05; if (t < t0) return;
+  const p = enter(t, t0, .6), y = 620;
+  glowDot(CX, y, 420, BLUEV, .3 * p);
+  const sw = seg(t, t0, t0 + 1.0); if (sw < 1) { x.strokeStyle = col(HIV, (1 - sw) * .6); x.lineWidth = 3; x.beginPath(); x.arc(CX, y, 150 + EIN(sw) * 560, 0, Math.PI * 2); x.stroke(); }
+  const size = 260 * lerp(.88, 1, p);
+  x.save(); x.shadowColor = col(BLUEV, .9); x.shadowBlur = 80; icon(IMG.wd, CX, y, size, p, 'brand icon'); x.restore();
+  const q = seg(t, t0 + .7, t0 + 1.5);
+  if (q > 0 && q < 1) { x.save(); rr(CX - size / 2 + 8, y - size / 2 + 8, size - 16, size - 16, size * .22); x.clip(); x.globalCompositeOperation = 'lighter';
+    const sx_ = lerp(CX - size, CX + size, EMOVE(q)), g = x.createLinearGradient(sx_ - 80, y - 80, sx_ + 80, y + 80);
+    g.addColorStop(0, 'rgba(255,255,255,0)'); g.addColorStop(.5, 'rgba(255,255,255,.3)'); g.addColorStop(1, 'rgba(255,255,255,0)'); x.fillStyle = g; x.fillRect(CX - size, y - size, size * 2, size * 2); x.restore(); }
+  const na = enter(t, t0 + .3);
+  const la = enter(t, t0 + .3), LW = 640, LH = LW * 162 / 607;
+  if (la > 0) {   // Wise Data: the wordmark carries 'Wisdom that runs'
+    x.save(); x.globalAlpha = la; x.drawImage(IMG.logo, CX - LW / 2, 900 + (1 - la) * 20, LW, LH); claim(CX - LW / 2, 900, LW, LH, 'obj', 'wordmark', la); x.restore(); }
+  const ca = enter(t, wf('brand', 'see') - .1);
+  if (ca > 0) { x.save(); x.globalAlpha = ca; x.fillStyle = col(LINEV, .6); x.fillRect(CX - 30, 1185, 60, 2); x.restore();
+    text('wisedata.sg', CX, 1250 + (1 - ca) * 16, { size: 40, fam: 'IBM Plex Mono', weight: 500, ls: 5, color: BLUEHI, alpha: ca, glow: col(BLUEV, .8), glowR: 20 }); }
+}
+
+// ---------- result (overlay type over the light tunnel) ----------
+function result(t) {
+  const t0 = S('result') - .1; if (t < t0 || t > S('brand') + .1) return;
+  const out = leave(t, S('brand') - .02, .3), ws = C.result.words;
+  const L = [['One task.', 0], ['Five steps.', 2], ['One yes from you.', 4]];
+  let size = 124; x.save(); x.letterSpacing = '-3px'; while (size > 80) { x.font = font(size, 600, 'Inter Tight'); if (x.measureText(L[2][0]).width <= 940) break; size -= 2; } x.restore();
+  L.forEach(([s, wi], i) => {
+    const p = enter(t, ws[Math.min(wi, ws.length - 1)][1] - .12, .4), hi = i === 2;
+    text(s, CX, 700 + i * size * 1.22 + (1 - p) * 30, { size, fam: 'Inter Tight', weight: 600, ls: -3, alpha: p * out * (hi ? 1 : .8), color: hi ? BLUEHI : FG, glow: hi ? col(BLUEV, .9) : null, glowR: 40 });
+  });
+}
+// ---------- post: vignette + grain + the rewind flash (bloom is done in 3D) ----------
+let grain = null;
+function makeGrain() {
+  const g = document.createElement('canvas'); g.width = g.height = 256; const gx = g.getContext('2d'); const d = gx.createImageData(256, 256); let s = 12345;
+  for (let i = 0; i < d.data.length; i += 4) { s = (s * 1103515245 + 12345) & 0x7fffffff; d.data[i] = d.data[i + 1] = d.data[i + 2] = s % 256; d.data[i + 3] = 12; }
+  gx.putImageData(d, 0, 0); grain = g;
+}
+function post(t) {
+  const v = x.createRadialGradient(CX, H / 2, H * .3, CX, H / 2, H * .78); v.addColorStop(0, 'rgba(0,0,0,0)'); v.addColorStop(1, 'rgba(0,0,0,.55)'); x.fillStyle = v; x.fillRect(0, 0, W, H);
+  x.save(); x.globalCompositeOperation = 'overlay'; const o = Math.floor(t * 30) % 5; x.fillStyle = x.createPattern(grain, 'repeat'); x.translate(o * 61, o * 37); x.fillRect(-256, -256, W + 512, H + 512); x.restore();
+  const f = Math.max(0, 1 - Math.abs(t - IMP) / .12) * .35; if (f > 0) { x.fillStyle = `rgba(200,215,255,${f})`; x.fillRect(0, 0, W, H); }
+}
+function draw(t) {
+  if (!grain) makeGrain();
+  CLAIMS = [];
+  world(t);
+  x.setTransform(1, 0, 0, 1, 0, 0); x.globalAlpha = 1; x.globalCompositeOperation = 'source-over'; x.filter = 'none';
+  x.drawImage(GLC, 0, 0);
+  claimWorld();
+  result(t); topCard(t); captions(t); brand(t);
+  post(t);
+}
+window.draw = draw;
+window.ready = (async () => {
+  TL = await (await fetch('timeline.json')).json(); C = TL.cues; DUR = TL.dur; IMP = C.impact; window.DUR = DUR; BEAT = .6;
+  const files = { wd: 'lg-wd', gd: 'lg-gd', office: 'lg-office', logo: 'logo' };
+  await Promise.all(Object.entries(files).map(([k, f]) => new Promise((ok, no) => { const im = new Image(); im.onload = ok; im.onerror = no; im.src = `../brand/logos/${f}.png`; IMG[k] = im; })));
+  await Promise.all(['600 60px "Inter Tight"', '500 30px "IBM Plex Sans"', '400 30px "IBM Plex Sans"', '500 20px "IBM Plex Mono"', '400 20px "IBM Plex Mono"'].map(f => document.fonts.load(f)));
+  CARDS.forEach(c => { if (c.key !== null) { const st = JSON.parse(c.key); c.key = null; c.draw(st); } });
+  return DUR;
+})();
+if (!navigator.webdriver) window.ready.then(() => { const s0 = performance.now(); (function loop() { draw(((performance.now() - s0) / 1000) % DUR); requestAnimationFrame(loop); })(); });
+</script></body></html>
