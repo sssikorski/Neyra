@@ -3,7 +3,7 @@
  * One form component for both leads:
  *  - kind="waitlist": name, email, company, country, role
  *  - kind="demo":     name, email, company, team size, country, what you want agents to do
- * Posts JSON to /api/lead (no-JS fallback: regular POST, the endpoint redirects back).
+ * Sent from the browser to Web3Forms (see sendLead in src/lib/client.ts).
  * Includes a honeypot field ("website") for spam.
  */
 import { site, EVENTS } from '../lib/site';

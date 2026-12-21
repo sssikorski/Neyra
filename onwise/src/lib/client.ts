@@ -3,6 +3,33 @@
 import { initAppPhones } from './app-phone';
 import { initOffice, initStatement, initStory } from './motion';
 
+import { validateLead } from './lead';
+
+const WEB3FORMS_KEY = import.meta.env.PUBLIC_WEB3FORMS_KEY as string | undefined;
+const SUBJECTS: Record<string, string> = {
+  demo: 'OnWise: talk to us', order: 'OnWise: Wise Office order', signin: 'OnWise: sign-in request', waitlist: 'OnWise: waitlist',
+};
+
+/**
+ * Sends a form. With PUBLIC_WEB3FORMS_KEY set (production), it posts to
+ * Web3Forms, which emails the lead. Without it (local preview), it posts to
+ * the preview server's /api/lead stub.
+ */
+async function sendLead(data: Record<string, string>): Promise<void> {
+  const v = validateLead(data);
+  if (!v.ok) throw new Error(v.error);
+  if (v.spam) return;
+  const lead = v.lead;
+  const fail = 'Could not send. Please try again, or write to hello@onwise.ai.';
+  const url = WEB3FORMS_KEY ? 'https://api.web3forms.com/submit' : '/api/lead';
+  const body = WEB3FORMS_KEY
+    ? { access_key: WEB3FORMS_KEY, subject: SUBJECTS[lead.kind] || 'OnWise: new lead', from_name: 'onwise.ai', botcheck: '', ...lead }
+    : { ...lead };
+  const res = await fetch(url, { method: 'POST', headers: { 'content-type': 'application/json', accept: 'application/json' }, body: JSON.stringify(body) }).catch(() => null);
+  const json = res ? await res.json().catch(() => ({})) : {};
+  if (!res || !res.ok || !(json.ok || json.success)) throw new Error(fail);
+}
+
 type PlausibleFn = (event: string, opts?: { props?: Record<string, string> }) => void;
 
 export function track(event: string, props?: Record<string, string>) {
@@ -68,9 +95,7 @@ function initGetDialog() {
     const btn = form.querySelector<HTMLButtonElement>('button[type="submit"]')!;
     btn.disabled = true;
     try {
-      const res = await fetch(form.action, { method: 'POST', headers: { 'content-type': 'application/json', accept: 'application/json' }, body: JSON.stringify(data) });
-      const json = await res.json().catch(() => ({}));
-      if (!res.ok || !json.ok) throw new Error(json.error || 'Could not send. Please try again.');
+      await sendLead({ kind: 'signin', ...data });
       track('Sign In Sent', { plan: data.plan });
       form.classList.add('hidden');
       dialog.querySelector('.get-done')!.classList.remove('hidden');
@@ -143,14 +168,8 @@ function initForms() {
       const label = btn.textContent;
       btn.textContent = 'Sending...';
       try {
-        const data = Object.fromEntries(new FormData(form).entries());
-        const res = await fetch(form.action, {
-          method: 'POST',
-          headers: { 'content-type': 'application/json', accept: 'application/json' },
-          body: JSON.stringify(data),
-        });
-        const json = await res.json().catch(() => ({}));
-        if (!res.ok || !json.ok) throw new Error(json.error || 'Could not send. Please try again.');
+        const data = Object.fromEntries(new FormData(form).entries()) as Record<string, string>;
+        await sendLead(data);
         track(form.dataset.event!);
         form.classList.add('hidden');
         form.nextElementSibling?.classList.remove('hidden');
