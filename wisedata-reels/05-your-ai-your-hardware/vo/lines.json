@@ -1,0 +1,132 @@
+[
+ {
+  "id": "hook1",
+  "file": "vo/00_hook1.wav",
+  "dur": 4.045,
+  "sentences": [
+   {
+    "text": "Somewhere in your company, someone just pasted a contract into a chatbot.",
+    "start": 0.0,
+    "dur": 3.995
+   }
+  ]
+ },
+ {
+  "id": "hook2",
+  "file": "vo/01_hook2.wav",
+  "dur": 9.242,
+  "sentences": [
+   {
+    "text": "Nearly four in ten AI conversations at work contain sensitive data, and a public chatbot processes all of it on someone else's servers.",
+    "start": 0.0,
+    "dur": 9.192
+   }
+  ]
+ },
+ {
+  "id": "turn",
+  "file": "vo/02_turn.wav",
+  "dur": 3.281,
+  "sentences": [
+   {
+    "text": "With Wise Data, your AI runs on hardware you own.",
+    "start": 0.0,
+    "dur": 3.231
+   }
+  ]
+ },
+ {
+  "id": "scale",
+  "file": "vo/03_scale.wav",
+  "dur": 4.03,
+  "sentences": [
+   {
+    "text": "Start with a Mac mini on a desk.",
+    "start": 0.0,
+    "dur": 1.738
+   },
+   {
+    "text": "Grow into a server room when you need it.",
+    "start": 2.018,
+    "dur": 1.962
+   }
+  ]
+ },
+ {
+  "id": "usecase",
+  "file": "vo/04_usecase.wav",
+  "dur": 8.988,
+  "sentences": [
+   {
+    "text": "Take month-end.",
+    "start": 0.0,
+    "dur": 0.946
+   },
+   {
+    "text": "Your finance agent matches every invoice against the ledger, flags what doesn't fit, and drafts the payments for a person to approve.",
+    "start": 1.226,
+    "dur": 7.712
+   }
+  ]
+ },
+ {
+  "id": "private",
+  "file": "vo/05_private.wav",
+  "dur": 8.595,
+  "sentences": [
+   {
+    "text": "Supplier prices and bank details stay encrypted on your own machines, and no outside AI sees them unless you connect one yourself.",
+    "start": 0.0,
+    "dur": 8.545
+   }
+  ]
+ },
+ {
+  "id": "offline",
+  "file": "vo/06_offline.wav",
+  "dur": 2.824,
+  "sentences": [
+   {
+    "text": "Unplug the internet, and your agents keep working.",
+    "start": 0.0,
+    "dur": 2.774
+   }
+  ]
+ },
+ {
+  "id": "team",
+  "file": "vo/07_team.wav",
+  "dur": 4.092,
+  "sentences": [
+   {
+    "text": "Our team in Singapore sets it up, moves your files and trains your people.",
+    "start": 0.0,
+    "dur": 4.042
+   }
+  ]
+ },
+ {
+  "id": "result",
+  "file": "vo/08_result.wav",
+  "dur": 2.065,
+  "sentences": [
+   {
+    "text": "Your AI. Your hardware. Your rules.",
+    "start": 0.0,
+    "dur": 2.015
+   }
+  ]
+ },
+ {
+  "id": "brand",
+  "file": "vo/09_brand.wav",
+  "dur": 4.901,
+  "sentences": [
+   {
+    "text": "Wise Data. Wisdom that runs. See how it works at wisedata.sg.",
+    "start": 0.0,
+    "dur": 4.851
+   }
+  ]
+ }
+]

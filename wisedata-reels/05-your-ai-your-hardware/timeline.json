@@ -1,0 +1,744 @@
+{
+ "dur": 59.11,
+ "cues": {
+  "hook1": {
+   "start": 0.3,
+   "end": 4.345,
+   "text": "Somewhere in your company, someone just pasted a contract into a chatbot.",
+   "words": [
+    [
+     "Somewhere",
+     0.3
+    ],
+    [
+     "in",
+     0.805
+    ],
+    [
+     "your",
+     0.989
+    ],
+    [
+     "company,",
+     1.264
+    ],
+    [
+     "someone",
+     1.815
+    ],
+    [
+     "just",
+     2.229
+    ],
+    [
+     "pasted",
+     2.504
+    ],
+    [
+     "a",
+     2.871
+    ],
+    [
+     "contract",
+     3.009
+    ],
+    [
+     "into",
+     3.468
+    ],
+    [
+     "a",
+     3.744
+    ],
+    [
+     "chatbot.",
+     3.882
+    ]
+   ],
+   "sentences": [
+    {
+     "text": "Somewhere in your company, someone just pasted a contract into a chatbot.",
+     "start": 0.3,
+     "end": 4.295
+    }
+   ]
+  },
+  "hook2": {
+   "start": 4.645,
+   "end": 13.887,
+   "text": "Nearly four in ten AI conversations at work contain sensitive data, and a public chatbot processes all of it on someone else's servers.",
+   "words": [
+    [
+     "Nearly",
+     4.645
+    ],
+    [
+     "four",
+     5.107
+    ],
+    [
+     "in",
+     5.454
+    ],
+    [
+     "ten",
+     5.686
+    ],
+    [
+     "AI",
+     5.975
+    ],
+    [
+     "conversations",
+     6.206
+    ],
+    [
+     "at",
+     7.073
+    ],
+    [
+     "work",
+     7.304
+    ],
+    [
+     "contain",
+     7.651
+    ],
+    [
+     "sensitive",
+     8.171
+    ],
+    [
+     "data,",
+     8.807
+    ],
+    [
+     "and",
+     9.328
+    ],
+    [
+     "a",
+     9.617
+    ],
+    [
+     "public",
+     9.79
+    ],
+    [
+     "chatbot",
+     10.253
+    ],
+    [
+     "processes",
+     10.773
+    ],
+    [
+     "all",
+     11.409
+    ],
+    [
+     "of",
+     11.698
+    ],
+    [
+     "it",
+     11.929
+    ],
+    [
+     "on",
+     12.16
+    ],
+    [
+     "someone",
+     12.392
+    ],
+    [
+     "else's",
+     12.912
+    ],
+    [
+     "servers.",
+     13.317
+    ]
+   ],
+   "sentences": [
+    {
+     "text": "Nearly four in ten AI conversations at work contain sensitive data, and a public chatbot processes all of it on someone else's servers.",
+     "start": 4.645,
+     "end": 13.837
+    }
+   ]
+  },
+  "turn": {
+   "start": 14.937,
+   "end": 18.218,
+   "text": "With Wise Data, your AI runs on hardware you own.",
+   "words": [
+    [
+     "With",
+     14.937
+    ],
+    [
+     "Wise",
+     15.255
+    ],
+    [
+     "Data,",
+     15.573
+    ],
+    [
+     "your",
+     16.049
+    ],
+    [
+     "AI",
+     16.367
+    ],
+    [
+     "runs",
+     16.579
+    ],
+    [
+     "on",
+     16.897
+    ],
+    [
+     "hardware",
+     17.109
+    ],
+    [
+     "you",
+     17.638
+    ],
+    [
+     "own.",
+     17.903
+    ]
+   ],
+   "sentences": [
+    {
+     "text": "With Wise Data, your AI runs on hardware you own.",
+     "start": 14.937,
+     "end": 18.168
+    }
+   ]
+  },
+  "scale": {
+   "start": 18.618,
+   "end": 22.648,
+   "text": "Start with a Mac mini on a desk. Grow into a server room when you need it.",
+   "words": [
+    [
+     "Start",
+     18.618
+    ],
+    [
+     "with",
+     18.922
+    ],
+    [
+     "a",
+     19.183
+    ],
+    [
+     "Mac",
+     19.313
+    ],
+    [
+     "mini",
+     19.53
+    ],
+    [
+     "on",
+     19.791
+    ],
+    [
+     "a",
+     19.965
+    ],
+    [
+     "desk.",
+     20.095
+    ],
+    [
+     "Grow",
+     20.636
+    ],
+    [
+     "into",
+     20.871
+    ],
+    [
+     "a",
+     21.107
+    ],
+    [
+     "server",
+     21.225
+    ],
+    [
+     "room",
+     21.539
+    ],
+    [
+     "when",
+     21.774
+    ],
+    [
+     "you",
+     22.009
+    ],
+    [
+     "need",
+     22.206
+    ],
+    [
+     "it.",
+     22.441
+    ]
+   ],
+   "sentences": [
+    {
+     "text": "Start with a Mac mini on a desk.",
+     "start": 18.618,
+     "end": 20.356
+    },
+    {
+     "text": "Grow into a server room when you need it.",
+     "start": 20.636,
+     "end": 22.598
+    }
+   ]
+  },
+  "usecase": {
+   "start": 23.098,
+   "end": 32.086,
+   "text": "Take month-end. Your finance agent matches every invoice against the ledger, flags what doesn't fit, and drafts the payments for a person to approve.",
+   "words": [
+    [
+     "Take",
+     23.098
+    ],
+    [
+     "month-end.",
+     23.453
+    ],
+    [
+     "Your",
+     24.324
+    ],
+    [
+     "finance",
+     24.617
+    ],
+    [
+     "agent",
+     25.056
+    ],
+    [
+     "matches",
+     25.398
+    ],
+    [
+     "every",
+     25.837
+    ],
+    [
+     "invoice",
+     26.179
+    ],
+    [
+     "against",
+     26.618
+    ],
+    [
+     "the",
+     27.057
+    ],
+    [
+     "ledger,",
+     27.301
+    ],
+    [
+     "flags",
+     27.838
+    ],
+    [
+     "what",
+     28.18
+    ],
+    [
+     "doesn't",
+     28.473
+    ],
+    [
+     "fit,",
+     28.863
+    ],
+    [
+     "and",
+     29.254
+    ],
+    [
+     "drafts",
+     29.498
+    ],
+    [
+     "the",
+     29.888
+    ],
+    [
+     "payments",
+     30.132
+    ],
+    [
+     "for",
+     30.621
+    ],
+    [
+     "a",
+     30.865
+    ],
+    [
+     "person",
+     31.011
+    ],
+    [
+     "to",
+     31.401
+    ],
+    [
+     "approve.",
+     31.597
+    ]
+   ],
+   "sentences": [
+    {
+     "text": "Take month-end.",
+     "start": 23.098,
+     "end": 24.044
+    },
+    {
+     "text": "Your finance agent matches every invoice against the ledger, flags what doesn't fit, and drafts the payments for a person to approve.",
+     "start": 24.324,
+     "end": 32.036
+    }
+   ]
+  },
+  "private": {
+   "start": 32.536,
+   "end": 41.131,
+   "text": "Supplier prices and bank details stay encrypted on your own machines, and no outside AI sees them unless you connect one yourself.",
+   "words": [
+    [
+     "Supplier",
+     32.536
+    ],
+    [
+     "prices",
+     33.091
+    ],
+    [
+     "and",
+     33.535
+    ],
+    [
+     "bank",
+     33.812
+    ],
+    [
+     "details",
+     34.145
+    ],
+    [
+     "stay",
+     34.645
+    ],
+    [
+     "encrypted",
+     34.977
+    ],
+    [
+     "on",
+     35.588
+    ],
+    [
+     "your",
+     35.81
+    ],
+    [
+     "own",
+     36.143
+    ],
+    [
+     "machines,",
+     36.42
+    ],
+    [
+     "and",
+     37.141
+    ],
+    [
+     "no",
+     37.419
+    ],
+    [
+     "outside",
+     37.641
+    ],
+    [
+     "AI",
+     38.14
+    ],
+    [
+     "sees",
+     38.362
+    ],
+    [
+     "them",
+     38.695
+    ],
+    [
+     "unless",
+     39.028
+    ],
+    [
+     "you",
+     39.472
+    ],
+    [
+     "connect",
+     39.749
+    ],
+    [
+     "one",
+     40.249
+    ],
+    [
+     "yourself.",
+     40.526
+    ]
+   ],
+   "sentences": [
+    {
+     "text": "Supplier prices and bank details stay encrypted on your own machines, and no outside AI sees them unless you connect one yourself.",
+     "start": 32.536,
+     "end": 41.081
+    }
+   ]
+  },
+  "offline": {
+   "start": 41.631,
+   "end": 44.455,
+   "text": "Unplug the internet, and your agents keep working.",
+   "words": [
+    [
+     "Unplug",
+     41.631
+    ],
+    [
+     "the",
+     42.001
+    ],
+    [
+     "internet,",
+     42.232
+    ],
+    [
+     "and",
+     42.833
+    ],
+    [
+     "your",
+     43.064
+    ],
+    [
+     "agents",
+     43.342
+    ],
+    [
+     "keep",
+     43.712
+    ],
+    [
+     "working.",
+     43.989
+    ]
+   ],
+   "sentences": [
+    {
+     "text": "Unplug the internet, and your agents keep working.",
+     "start": 41.631,
+     "end": 44.405
+    }
+   ]
+  },
+  "team": {
+   "start": 45.005,
+   "end": 49.097,
+   "text": "Our team in Singapore sets it up, moves your files and trains your people.",
+   "words": [
+    [
+     "Our",
+     45.005
+    ],
+    [
+     "team",
+     45.23
+    ],
+    [
+     "in",
+     45.499
+    ],
+    [
+     "Singapore",
+     45.679
+    ],
+    [
+     "sets",
+     46.173
+    ],
+    [
+     "it",
+     46.442
+    ],
+    [
+     "up,",
+     46.622
+    ],
+    [
+     "moves",
+     46.936
+    ],
+    [
+     "your",
+     47.251
+    ],
+    [
+     "files",
+     47.52
+    ],
+    [
+     "and",
+     47.834
+    ],
+    [
+     "trains",
+     48.059
+    ],
+    [
+     "your",
+     48.418
+    ],
+    [
+     "people.",
+     48.688
+    ]
+   ],
+   "sentences": [
+    {
+     "text": "Our team in Singapore sets it up, moves your files and trains your people.",
+     "start": 45.005,
+     "end": 49.047
+    }
+   ]
+  },
+  "result": {
+   "start": 49.697,
+   "end": 51.762,
+   "text": "Your AI. Your hardware. Your rules.",
+   "words": [
+    [
+     "Your",
+     49.697
+    ],
+    [
+     "AI.",
+     49.944
+    ],
+    [
+     "Your",
+     50.314
+    ],
+    [
+     "hardware.",
+     50.561
+    ],
+    [
+     "Your",
+     51.177
+    ],
+    [
+     "rules.",
+     51.424
+    ]
+   ],
+   "sentences": [
+    {
+     "text": "Your AI. Your hardware. Your rules.",
+     "start": 49.697,
+     "end": 51.712
+    }
+   ]
+  },
+  "brand": {
+   "start": 52.312,
+   "end": 57.213,
+   "text": "Wise Data. Wisdom that runs. See how it works at wisedata.sg.",
+   "words": [
+    [
+     "Wise",
+     52.312
+    ],
+    [
+     "Data.",
+     52.68
+    ],
+    [
+     "Wisdom",
+     53.356
+    ],
+    [
+     "that",
+     53.847
+    ],
+    [
+     "runs.",
+     54.216
+    ],
+    [
+     "See",
+     54.891
+    ],
+    [
+     "how",
+     55.198
+    ],
+    [
+     "it",
+     55.505
+    ],
+    [
+     "works",
+     55.751
+    ],
+    [
+     "at",
+     56.181
+    ],
+    [
+     "wisedata.sg.",
+     56.426
+    ]
+   ],
+   "sentences": [
+    {
+     "text": "Wise Data. Wisdom that runs. See how it works at wisedata.sg.",
+     "start": 52.312,
+     "end": 57.163
+    }
+   ]
+  },
+  "impact": 14.637
+ }
+}
