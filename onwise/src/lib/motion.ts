@@ -114,8 +114,8 @@ export function initOffice() {
       }
     }));
   };
-  tabs(document.querySelector('[data-apps]'), '[data-app]', 'app', 'data-panel');
-  tabs(document.querySelector('[data-cases]'), '[data-case]', 'case', 'data-case-panel');
+  document.querySelectorAll('[data-apps]').forEach((r) => tabs(r, '[data-app]', 'app', 'data-panel'));
+  document.querySelectorAll('[data-cases]').forEach((r) => tabs(r, '[data-case]', 'case', 'data-case-panel'));
   document.addEventListener('click', (e) => {
     const b = (e.target as HTMLElement).closest<HTMLElement>('[data-order-plan]');
     if (!b) return;
