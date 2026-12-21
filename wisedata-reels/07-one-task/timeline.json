@@ -1,0 +1,742 @@
+{
+ "dur": 52.89,
+ "cues": {
+  "hook1": {
+   "start": 0.3,
+   "end": 3.351,
+   "text": "It's four o'clock, and the client update is due by six.",
+   "words": [
+    [
+     "It's",
+     0.3
+    ],
+    [
+     "four",
+     0.527
+    ],
+    [
+     "o'clock,",
+     0.8
+    ],
+    [
+     "and",
+     1.3
+    ],
+    [
+     "the",
+     1.528
+    ],
+    [
+     "client",
+     1.755
+    ],
+    [
+     "update",
+     2.119
+    ],
+    [
+     "is",
+     2.483
+    ],
+    [
+     "due",
+     2.664
+    ],
+    [
+     "by",
+     2.892
+    ],
+    [
+     "six.",
+     3.074
+    ]
+   ],
+   "sentences": [
+    {
+     "text": "It's four o'clock, and the client update is due by six.",
+     "start": 0.3,
+     "end": 3.301
+    }
+   ]
+  },
+  "hook2": {
+   "start": 3.651,
+   "end": 8.052,
+   "text": "Someone has to read the bundle, build the timeline, write the update and check it.",
+   "words": [
+    [
+     "Someone",
+     3.651
+    ],
+    [
+     "has",
+     4.039
+    ],
+    [
+     "to",
+     4.254
+    ],
+    [
+     "read",
+     4.426
+    ],
+    [
+     "the",
+     4.685
+    ],
+    [
+     "bundle,",
+     4.9
+    ],
+    [
+     "build",
+     5.374
+    ],
+    [
+     "the",
+     5.676
+    ],
+    [
+     "timeline,",
+     5.891
+    ],
+    [
+     "write",
+     6.451
+    ],
+    [
+     "the",
+     6.753
+    ],
+    [
+     "update",
+     6.968
+    ],
+    [
+     "and",
+     7.313
+    ],
+    [
+     "check",
+     7.528
+    ],
+    [
+     "it.",
+     7.83
+    ]
+   ],
+   "sentences": [
+    {
+     "text": "Someone has to read the bundle, build the timeline, write the update and check it.",
+     "start": 3.651,
+     "end": 8.002
+    }
+   ]
+  },
+  "turn": {
+   "start": 8.952,
+   "end": 11.227,
+   "text": "In Wise Office, you give it one task.",
+   "words": [
+    [
+     "In",
+     8.952
+    ],
+    [
+     "Wise",
+     9.141
+    ],
+    [
+     "Office,",
+     9.425
+    ],
+    [
+     "you",
+     9.946
+    ],
+    [
+     "give",
+     10.183
+    ],
+    [
+     "it",
+     10.467
+    ],
+    [
+     "one",
+     10.656
+    ],
+    [
+     "task.",
+     10.893
+    ]
+   ],
+   "sentences": [
+    {
+     "text": "In Wise Office, you give it one task.",
+     "start": 8.952,
+     "end": 11.177
+    }
+   ]
+  },
+  "plan": {
+   "start": 11.627,
+   "end": 17.481,
+   "text": "The office turns it into a plan of up to six steps, and hands each one to the agent best suited to it.",
+   "words": [
+    [
+     "The",
+     11.627
+    ],
+    [
+     "office",
+     11.856
+    ],
+    [
+     "turns",
+     12.221
+    ],
+    [
+     "it",
+     12.541
+    ],
+    [
+     "into",
+     12.724
+    ],
+    [
+     "a",
+     12.998
+    ],
+    [
+     "plan",
+     13.135
+    ],
+    [
+     "of",
+     13.409
+    ],
+    [
+     "up",
+     13.592
+    ],
+    [
+     "to",
+     13.775
+    ],
+    [
+     "six",
+     13.958
+    ],
+    [
+     "steps,",
+     14.186
+    ],
+    [
+     "and",
+     14.643
+    ],
+    [
+     "hands",
+     14.872
+    ],
+    [
+     "each",
+     15.192
+    ],
+    [
+     "one",
+     15.466
+    ],
+    [
+     "to",
+     15.694
+    ],
+    [
+     "the",
+     15.877
+    ],
+    [
+     "agent",
+     16.106
+    ],
+    [
+     "best",
+     16.426
+    ],
+    [
+     "suited",
+     16.7
+    ],
+    [
+     "to",
+     17.065
+    ],
+    [
+     "it.",
+     17.248
+    ]
+   ],
+   "sentences": [
+    {
+     "text": "The office turns it into a plan of up to six steps, and hands each one to the agent best suited to it.",
+     "start": 11.627,
+     "end": 17.431
+    }
+   ]
+  },
+  "parallel": {
+   "start": 17.881,
+   "end": 24.455,
+   "text": "They work two at a time: researchers read the background and build the chronology, while a writer drafts the update.",
+   "words": [
+    [
+     "They",
+     17.881
+    ],
+    [
+     "work",
+     18.157
+    ],
+    [
+     "two",
+     18.432
+    ],
+    [
+     "at",
+     18.662
+    ],
+    [
+     "a",
+     18.846
+    ],
+    [
+     "time:",
+     18.984
+    ],
+    [
+     "researchers",
+     19.489
+    ],
+    [
+     "read",
+     20.086
+    ],
+    [
+     "the",
+     20.362
+    ],
+    [
+     "background",
+     20.592
+    ],
+    [
+     "and",
+     21.143
+    ],
+    [
+     "build",
+     21.373
+    ],
+    [
+     "the",
+     21.694
+    ],
+    [
+     "chronology,",
+     21.924
+    ],
+    [
+     "while",
+     22.613
+    ],
+    [
+     "a",
+     22.935
+    ],
+    [
+     "writer",
+     23.073
+    ],
+    [
+     "drafts",
+     23.44
+    ],
+    [
+     "the",
+     23.808
+    ],
+    [
+     "update.",
+     24.037
+    ]
+   ],
+   "sentences": [
+    {
+     "text": "They work two at a time: researchers read the background and build the chronology, while a writer drafts the update.",
+     "start": 17.881,
+     "end": 24.405
+    }
+   ]
+  },
+  "review": {
+   "start": 24.905,
+   "end": 31.367,
+   "text": "Then a reviewer scores the draft, and anything below 85 out of 100 is redone before you ever see it.",
+   "words": [
+    [
+     "Then",
+     24.905
+    ],
+    [
+     "a",
+     25.22
+    ],
+    [
+     "reviewer",
+     25.378
+    ],
+    [
+     "scores",
+     25.904
+    ],
+    [
+     "the",
+     26.324
+    ],
+    [
+     "draft,",
+     26.587
+    ],
+    [
+     "and",
+     27.112
+    ],
+    [
+     "anything",
+     27.375
+    ],
+    [
+     "below",
+     27.901
+    ],
+    [
+     "85",
+     28.269
+    ],
+    [
+     "out",
+     28.479
+    ],
+    [
+     "of",
+     28.742
+    ],
+    [
+     "100",
+     28.952
+    ],
+    [
+     "is",
+     29.215
+    ],
+    [
+     "redone",
+     29.425
+    ],
+    [
+     "before",
+     29.845
+    ],
+    [
+     "you",
+     30.266
+    ],
+    [
+     "ever",
+     30.529
+    ],
+    [
+     "see",
+     30.844
+    ],
+    [
+     "it.",
+     31.107
+    ]
+   ],
+   "sentences": [
+    {
+     "text": "Then a reviewer scores the draft, and anything below 85 out of 100 is redone before you ever see it.",
+     "start": 24.905,
+     "end": 31.317
+    }
+   ]
+  },
+  "private": {
+   "start": 31.817,
+   "end": 37.061,
+   "text": "All of it runs on a private model you choose, on files encrypted on your own devices.",
+   "words": [
+    [
+     "All",
+     31.817
+    ],
+    [
+     "of",
+     32.067
+    ],
+    [
+     "it",
+     32.266
+    ],
+    [
+     "runs",
+     32.466
+    ],
+    [
+     "on",
+     32.766
+    ],
+    [
+     "a",
+     32.966
+    ],
+    [
+     "private",
+     33.115
+    ],
+    [
+     "model",
+     33.565
+    ],
+    [
+     "you",
+     33.915
+    ],
+    [
+     "choose,",
+     34.164
+    ],
+    [
+     "on",
+     34.714
+    ],
+    [
+     "files",
+     34.913
+    ],
+    [
+     "encrypted",
+     35.263
+    ],
+    [
+     "on",
+     35.812
+    ],
+    [
+     "your",
+     36.012
+    ],
+    [
+     "own",
+     36.312
+    ],
+    [
+     "devices.",
+     36.562
+    ]
+   ],
+   "sentences": [
+    {
+     "text": "All of it runs on a private model you choose, on files encrypted on your own devices.",
+     "start": 31.817,
+     "end": 37.011
+    }
+   ]
+  },
+  "ready": {
+   "start": 37.511,
+   "end": 42.222,
+   "text": "When it's ready, nothing has been sent, because writing to the client waits for your yes.",
+   "words": [
+    [
+     "When",
+     37.511
+    ],
+    [
+     "it's",
+     37.77
+    ],
+    [
+     "ready,",
+     37.986
+    ],
+    [
+     "nothing",
+     38.417
+    ],
+    [
+     "has",
+     38.806
+    ],
+    [
+     "been",
+     39.022
+    ],
+    [
+     "sent,",
+     39.28
+    ],
+    [
+     "because",
+     39.669
+    ],
+    [
+     "writing",
+     40.057
+    ],
+    [
+     "to",
+     40.446
+    ],
+    [
+     "the",
+     40.618
+    ],
+    [
+     "client",
+     40.834
+    ],
+    [
+     "waits",
+     41.179
+    ],
+    [
+     "for",
+     41.481
+    ],
+    [
+     "your",
+     41.697
+    ],
+    [
+     "yes.",
+     41.956
+    ]
+   ],
+   "sentences": [
+    {
+     "text": "When it's ready, nothing has been sent, because writing to the client waits for your yes.",
+     "start": 37.511,
+     "end": 42.172
+    }
+   ]
+  },
+  "result": {
+   "start": 42.822,
+   "end": 45.538,
+   "text": "One task. Five steps. One yes from you.",
+   "words": [
+    [
+     "One",
+     42.822
+    ],
+    [
+     "task.",
+     43.064
+    ],
+    [
+     "Five",
+     43.598
+    ],
+    [
+     "steps.",
+     43.888
+    ],
+    [
+     "One",
+     44.47
+    ],
+    [
+     "yes",
+     44.712
+    ],
+    [
+     "from",
+     44.955
+    ],
+    [
+     "you.",
+     45.246
+    ]
+   ],
+   "sentences": [
+    {
+     "text": "One task. Five steps. One yes from you.",
+     "start": 42.822,
+     "end": 45.488
+    }
+   ]
+  },
+  "brand": {
+   "start": 46.088,
+   "end": 50.989,
+   "text": "Wise Data. Wisdom that runs. See how it works at wisedata.sg.",
+   "words": [
+    [
+     "Wise",
+     46.088
+    ],
+    [
+     "Data.",
+     46.456
+    ],
+    [
+     "Wisdom",
+     47.132
+    ],
+    [
+     "that",
+     47.623
+    ],
+    [
+     "runs.",
+     47.992
+    ],
+    [
+     "See",
+     48.667
+    ],
+    [
+     "how",
+     48.974
+    ],
+    [
+     "it",
+     49.281
+    ],
+    [
+     "works",
+     49.527
+    ],
+    [
+     "at",
+     49.957
+    ],
+    [
+     "wisedata.sg.",
+     50.202
+    ]
+   ],
+   "sentences": [
+    {
+     "text": "Wise Data. Wisdom that runs. See how it works at wisedata.sg.",
+     "start": 46.088,
+     "end": 50.939
+    }
+   ]
+  },
+  "impact": 8.652
+ }
+}

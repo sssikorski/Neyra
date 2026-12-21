@@ -1,0 +1,122 @@
+[
+ {
+  "id": "hook1",
+  "file": "vo/00_hook1.wav",
+  "dur": 3.051,
+  "sentences": [
+   {
+    "text": "It's four o'clock, and the client update is due by six.",
+    "start": 0.0,
+    "dur": 3.001
+   }
+  ]
+ },
+ {
+  "id": "hook2",
+  "file": "vo/01_hook2.wav",
+  "dur": 4.401,
+  "sentences": [
+   {
+    "text": "Someone has to read the bundle, build the timeline, write the update and check it.",
+    "start": 0.0,
+    "dur": 4.351
+   }
+  ]
+ },
+ {
+  "id": "turn",
+  "file": "vo/02_turn.wav",
+  "dur": 2.275,
+  "sentences": [
+   {
+    "text": "In Wise Office, you give it one task.",
+    "start": 0.0,
+    "dur": 2.225
+   }
+  ]
+ },
+ {
+  "id": "plan",
+  "file": "vo/03_plan.wav",
+  "dur": 5.854,
+  "sentences": [
+   {
+    "text": "The office turns it into a plan of up to six steps, and hands each one to the agent best suited to it.",
+    "start": 0.0,
+    "dur": 5.804
+   }
+  ]
+ },
+ {
+  "id": "parallel",
+  "file": "vo/04_parallel.wav",
+  "dur": 6.574,
+  "sentences": [
+   {
+    "text": "They work two at a time: researchers read the background and build the chronology, while a writer drafts the update.",
+    "start": 0.0,
+    "dur": 6.524
+   }
+  ]
+ },
+ {
+  "id": "review",
+  "file": "vo/05_review.wav",
+  "dur": 6.462,
+  "sentences": [
+   {
+    "text": "Then a reviewer scores the draft, and anything below 85 out of 100 is redone before you ever see it.",
+    "start": 0.0,
+    "dur": 6.412
+   }
+  ]
+ },
+ {
+  "id": "private",
+  "file": "vo/06_private.wav",
+  "dur": 5.244,
+  "sentences": [
+   {
+    "text": "All of it runs on a private model you choose, on files encrypted on your own devices.",
+    "start": 0.0,
+    "dur": 5.194
+   }
+  ]
+ },
+ {
+  "id": "ready",
+  "file": "vo/07_ready.wav",
+  "dur": 4.711,
+  "sentences": [
+   {
+    "text": "When it's ready, nothing has been sent, because writing to the client waits for your yes.",
+    "start": 0.0,
+    "dur": 4.661
+   }
+  ]
+ },
+ {
+  "id": "result",
+  "file": "vo/08_result.wav",
+  "dur": 2.716,
+  "sentences": [
+   {
+    "text": "One task. Five steps. One yes from you.",
+    "start": 0.0,
+    "dur": 2.666
+   }
+  ]
+ },
+ {
+  "id": "brand",
+  "file": "vo/09_brand.wav",
+  "dur": 4.901,
+  "sentences": [
+   {
+    "text": "Wise Data. Wisdom that runs. See how it works at wisedata.sg.",
+    "start": 0.0,
+    "dur": 4.851
+   }
+  ]
+ }
+]
