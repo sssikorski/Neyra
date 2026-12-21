@@ -1,7 +1,7 @@
 // Lead validation, shared by the API route and the local preview server.
 // Plain TypeScript (no Astro imports) so Node can load it directly.
 
-export type LeadKind = 'waitlist' | 'demo' | 'signin';
+export type LeadKind = 'waitlist' | 'demo' | 'signin' | 'order';
 
 export interface Lead {
   kind: LeadKind;
@@ -13,6 +13,8 @@ export interface Lead {
   teamSize?: string;
   goal?: string;
   plan?: string;
+  people?: string;
+  about?: string;
 }
 
 export type LeadResult =
@@ -21,7 +23,7 @@ export type LeadResult =
   | { ok: false; error: string; fields?: string[] };
 
 const LIMITS: Record<string, number> = {
-  name: 120, email: 200, company: 160, country: 80, role: 80, teamSize: 20, goal: 2000, plan: 40,
+  name: 120, email: 200, company: 160, country: 80, role: 80, teamSize: 20, goal: 2000, plan: 40, people: 20, about: 2000,
 };
 
 const EMAIL = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
@@ -34,13 +36,15 @@ export function validateLead(input: Record<string, unknown>): LeadResult {
   // Honeypot: real people leave "website" empty. Pretend success for bots.
   if (typeof input.website === 'string' && input.website.trim() !== '') return { ok: true, spam: true };
 
-  const kind = input.kind === 'demo' || input.kind === 'waitlist' || input.kind === 'signin' ? input.kind : null;
+  const kind = input.kind === 'demo' || input.kind === 'waitlist' || input.kind === 'signin' || input.kind === 'order' ? input.kind : null;
   if (!kind) return { ok: false, error: 'Unknown form.' };
 
   const required = kind === 'demo'
     ? ['name', 'email', 'company', 'teamSize', 'country', 'goal']
     : kind === 'signin'
       ? ['email']
+      : kind === 'order'
+        ? ['plan', 'name', 'email', 'company']
       : ['name', 'email', 'company', 'country', 'role'];
 
   const lead: Record<string, string> = {};

@@ -2,11 +2,9 @@
 /**
  * "Get OnWise": OnWise is for teams on Wise Office, so the dialog asks first.
  *  - Yes: sign in with a work email (posts kind "signin" to /api/lead, or goes to signInUrl when set).
- *  - Not yet: shows Wise Office plans and the way to a demo.
+ *  - Not yet: introduces Wise Office and links to its page and order form.
  * Opened by any [data-get-onwise] link (data-plan names the plan). Without JS the links go to /start.
  */
-import OfficePlans from './OfficePlans.astro';
-import pricing from '../content/pricing.json';
 import { site } from '../lib/site';
 ---
 <dialog id="get-dialog" class="get-dialog m-auto w-[min(520px,calc(100vw-24px))] rounded-[28px] bg-white p-0 text-ink shadow-lift" aria-labelledby="get-title" data-signin-url={site.signup.signInUrl}>
@@ -32,8 +30,8 @@ import { site } from '../lib/site';
           <svg class="get-chev" viewBox="0 0 16 16" aria-hidden="true"><path d="m6 3 5 5-5 5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
         </button>
         <button type="button" class="get-choice" data-go="office">
-          <span class="get-choice-icon is-new" aria-hidden="true"><svg viewBox="0 0 20 20"><path d="M10 4v12M4 10h12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></span>
-          <span class="min-w-0 flex-1"><span class="block font-semibold">Not yet</span><span class="block text-[14px] text-ink-2">See Wise Office plans and book a demo.</span></span>
+          <img src="/brand/wise-office.webp" alt="" width="44" height="44" class="get-choice-logo" />
+          <span class="min-w-0 flex-1"><span class="block font-semibold">Not yet</span><span class="block text-[14px] text-ink-2">Get Wise Office for your company.</span></span>
           <svg class="get-chev" viewBox="0 0 16 16" aria-hidden="true"><path d="m6 3 5 5-5 5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
         </button>
       </div>
@@ -53,7 +51,7 @@ import { site } from '../lib/site';
         <div class="hp" aria-hidden="true"><label for="get-website">Website</label><input id="get-website" name="website" tabindex="-1" autocomplete="off" /></div>
         <p class="form-error hidden text-[14px] font-medium text-error" role="alert"></p>
         <button type="submit" class="btn btn-primary w-full">Continue</button>
-        <p class="text-center text-[13px] text-ink-2">Not on Wise Office yet? <button type="button" class="font-semibold text-accent" data-go="office">See plans</button></p>
+        <p class="text-center text-[13px] text-ink-2">Not on Wise Office yet? <button type="button" class="font-semibold text-accent" data-go="office">Get Wise Office</button></p>
       </form>
       <div class="get-done hidden py-4 text-center" role="status">
         <p class="chip chip-live mx-auto">Sent</p>
@@ -64,12 +62,17 @@ import { site } from '../lib/site';
 
     <!-- 3. Not on Wise Office yet -->
     <section class="get-view" data-view="office" hidden>
-      <h2 class="mt-5 text-[28px] leading-tight tracking-[-0.03em]">Start with Wise Office.</h2>
-      <p class="mt-2 text-ink-2">{pricing.office.lead}</p>
-      <div class="mt-5"><OfficePlans compact level={3} /></div>
+      <img src="/brand/wise-office.webp" alt="Wise Office" width="72" height="72" class="mt-5 h-[72px] w-[72px] drop-shadow-[0_12px_24px_rgb(10_11_15_/_0.25)]" />
+      <h2 class="mt-5 text-[28px] leading-tight tracking-[-0.03em]">OnWise runs on Wise Office.</h2>
+      <p class="mt-2 text-ink-2">Wise Office is your company’s private AI office: agents, encrypted files, documents, signatures and meetings, set up with the Wise Data team. OnWise comes free with it, for each person on your team.</p>
+      <ul class="mt-5 grid gap-2 text-[15px]">
+        <li class="flex gap-2.5"><svg class="mt-[3px] shrink-0" width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="8" fill="#E6ECFE"/><path d="M4.8 8.2l2.1 2.1 4.3-4.5" stroke="#2C55F0" stroke-width="1.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>One price per company, not per person</li>
+        <li class="flex gap-2.5"><svg class="mt-[3px] shrink-0" width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="8" fill="#E6ECFE"/><path d="M4.8 8.2l2.1 2.1 4.3-4.5" stroke="#2C55F0" stroke-width="1.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>16 apps and agents, encrypted on your devices</li>
+        <li class="flex gap-2.5"><svg class="mt-[3px] shrink-0" width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="8" fill="#E6ECFE"/><path d="M4.8 8.2l2.1 2.1 4.3-4.5" stroke="#2C55F0" stroke-width="1.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>OnWise Free for your team, Pro in the app</li>
+      </ul>
       <div class="mt-6 grid gap-3 sm:grid-cols-2">
-        <a href={pricing.office.cta.href} class="btn btn-primary" data-close-nav>Book a demo</a>
-        <a href="/pricing#wise-office" class="btn btn-secondary" data-close-nav>Compare plans</a>
+        <a href="/office#order" class="btn btn-primary" data-close-nav>Get Wise Office</a>
+        <a href="/office" class="btn btn-secondary" data-close-nav>See Wise Office</a>
       </div>
     </section>
   </div>
@@ -87,7 +90,7 @@ import { site } from '../lib/site';
   .get-choice:hover { background: #ECEEF2; }
   .get-choice:active { transform: scale(.985); }
   .get-choice-icon { display: grid; place-items: center; width: 44px; height: 44px; flex: none; border-radius: 14px; background: var(--color-ink); color: #fff; }
-  .get-choice-icon.is-new { background: var(--color-accent); }
+  .get-choice-logo { width: 44px; height: 44px; flex: none; border-radius: 12px; }
   .get-choice-icon svg { width: 20px; height: 20px; }
   .get-chev { width: 16px; height: 16px; color: var(--color-ink-2); flex: none; }
   .get-back[hidden] { display: none; }

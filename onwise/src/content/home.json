@@ -174,10 +174,9 @@
       "href": "/pricing"
     },
     "office": {
-      "text": "OnWise runs on Wise Office, the company account behind it. One price per company, not per person.",
-      "from": "From",
-      "label": "See Wise Office plans",
-      "href": "/pricing#wise-office"
+      "text": "OnWise runs on Wise Office, your company’s private AI office. One price per company, not per person.",
+      "label": "See Wise Office",
+      "href": "/office"
     }
   },
   "finalCta": {
@@ -191,9 +190,9 @@
       },
       {
         "q": "New to Wise Office?",
-        "text": "See the plans and book a demo with the Wise Data team.",
-        "label": "See Wise Office plans",
-        "href": "/pricing#wise-office"
+        "text": "Your company’s private AI office, with OnWise included for the whole team.",
+        "label": "See Wise Office",
+        "href": "/office"
       }
     ]
   },

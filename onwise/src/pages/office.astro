@@ -1,68 +1,256 @@
 ---
+/**
+ * Wise Office: the company account behind OnWise. Content follows wisedata.sg/apps
+ * (plans, apps, use cases, order), in this site's style. Copy lives in office.json.
+ */
 import Base from '../layouts/Base.astro';
-import PageHeader from '../components/PageHeader.astro';
 import AppPhone from '../components/AppPhone.astro';
-import LeadForm from '../components/LeadForm.astro';
+import AppIcon from '../components/AppIcon.astro';
 import CurrencyToggle from '../components/CurrencyToggle.astro';
 import c from '../content/office.json';
+import pricing from '../content/pricing.json';
+import { site } from '../lib/site';
+
+const def = pricing.defaultCurrency as 'USD' | 'SGD';
+const first = c.apps.groups[0].items[0];
 ---
 <Base title={c.seo.title} description={c.seo.description}>
-  <PageHeader eyebrow={c.hero.eyebrow} title={c.hero.title} lead={c.hero.lead}>
-    <div class="mt-8 flex flex-col justify-center gap-3 sm:flex-row">
-      <a href="#demo" class="btn btn-primary">Book a demo</a>
-      <a href="/pricing" class="btn btn-secondary">See pricing</a>
-    </div>
-  </PageHeader>
-
-  <section class="pb-16 md:pb-24" aria-label="What Wise Office includes">
-    <div class="container-site grid items-center gap-12 md:grid-cols-[1fr_1.2fr] md:gap-16">
-      <div class="reveal"><AppPhone start="office" tour={false} eager /></div>
-      <ul class="grid gap-4 sm:grid-cols-2">
-        {c.features.map((f) => (
-          <li class="card reveal p-6"><h2 class="text-[20px] tracking-[-0.02em]">{f.t}</h2><p class="mt-1.5 text-[15px] text-ink-2">{f.d}</p></li>
+  <!-- Hero -->
+  <section class="relative overflow-hidden pt-12 pb-16 md:pt-20 md:pb-24" aria-labelledby="wo-h">
+    <div class="aurora" aria-hidden="true"><span></span><span></span><span></span></div>
+    <div class="container-site relative text-center">
+      <img src="/brand/wise-office.webp" alt="Wise Office" width="96" height="96" class="rise wo-logo mx-auto h-24 w-24" style="--i:0" />
+      <p class="rise eyebrow mt-6" style="--i:0.5">{c.hero.eyebrow}</p>
+      <h1 id="wo-h" class="rise h-hero mx-auto mt-4 max-w-4xl" style="--i:1">{c.hero.title}</h1>
+      <p class="rise mx-auto mt-5 max-w-2xl text-[clamp(1.15rem,2vw,1.4rem)] font-semibold tracking-[-0.02em]" style="--i:1.5">{c.hero.sub}</p>
+      <p class="rise lead mx-auto mt-4 max-w-2xl" style="--i:2">{c.hero.lead}</p>
+      <div class="rise mt-9 flex flex-col justify-center gap-3 sm:flex-row" style="--i:2.5">
+        <a href="#order" class="btn btn-primary btn-shine">{c.hero.primary}</a>
+        <a href="#plans" class="btn btn-secondary">{c.hero.secondary}</a>
+      </div>
+      <ul class="mx-auto mt-14 grid max-w-5xl gap-3 text-left md:grid-cols-3">
+        {c.hero.points.map((p, i) => (
+          <li class="card reveal p-6" style={`--d:${i * 70}ms`}>
+            <h2 class="text-[18px] tracking-[-0.02em]">{p.t}</h2>
+            <p class="mt-1.5 text-[15px] text-ink-2">{p.d}</p>
+          </li>
         ))}
       </ul>
     </div>
   </section>
 
-  <section class="dark-section section" aria-labelledby="node-h">
-    <div class="container-site grid gap-10 md:grid-cols-2 md:items-center">
-      <div class="reveal">
-        <p class="eyebrow text-[#9DB2FF]">{c.node.eyebrow}</p>
-        <h2 id="node-h" class="h-section mt-3">{c.node.title}</h2>
-        <p class="lead mt-4 text-[#C5C9D3]">{c.node.text}</p>
-      </div>
-      <div class="reveal rounded-[28px] bg-white/[0.06] p-7 shadow-[inset_0_0_0_1px_rgb(255_255_255/0.08)] md:p-9">
-        <div class="flex flex-wrap items-center justify-between gap-4">
-          <h2 class="text-[22px]">{c.price.title}</h2>
-          <CurrencyToggle dark />
+  <!-- Plans -->
+  <section id="plans" class="section scroll-mt-16 pt-6 md:pt-10" aria-labelledby="plans-h">
+    <div class="container-site">
+      <div class="flex flex-col gap-6 md:flex-row md:items-end md:justify-between reveal">
+        <div class="max-w-2xl">
+          <p class="eyebrow">{c.plans.eyebrow}</p>
+          <h2 id="plans-h" class="h-section mt-3">{c.plans.title}</h2>
+          <p class="lead mt-4">{c.plans.lead}</p>
         </div>
-        <p class="mt-6 flex flex-wrap items-baseline gap-x-2">
-          <span class="text-[#C5C9D3]">{c.price.from}</span>
-          <span class="text-[44px] font-semibold tracking-[-0.03em]" data-price data-sgd={c.price.SGD} data-usd={c.price.USD}>{c.price.USD}</span>
-          <span class="text-[#C5C9D3]">{c.price.period}</span>
-        </p>
-        <p class="mt-2 text-[15px] text-[#C5C9D3]">{c.node.note}</p>
-        <a href="/pricing#wise-office" class="link-arrow mt-6 text-white">See all Wise Office plans</a>
+        <CurrencyToggle />
+      </div>
+      <div class="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+        {c.plans.items.map((p, i) => (
+          <article class={`card reveal flex flex-col p-6 ${p.featured ? 'ring-2 ring-accent' : ''}`} style={`--d:${i * 70}ms`}>
+            <div class="flex items-center justify-between gap-2">
+              <h3 class="text-[22px]">{p.name}</h3>
+              {p.featured && <span class="chip chip-accent">Popular</span>}
+            </div>
+            <p class="mt-1 min-h-[44px] text-[14px] text-ink-2">{p.who}</p>
+            <p class="mt-4 flex flex-wrap items-baseline gap-x-1.5">
+              <span class="text-[32px] font-semibold tracking-[-0.04em]" data-price data-usd={p.price.USD} data-sgd={p.price.SGD}>{p.price[def]}</span>
+              <span class="text-[14px] text-ink-2">{p.period}</span>
+            </p>
+            <p class="text-[13px] text-ink-2">{p.billing}</p>
+            <ul class="mt-5 space-y-2 text-[14px]">
+              {p.facts.map((f) => (
+                <li class="flex gap-2.5">
+                  <svg class="mt-[3px] shrink-0" width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="8" fill="#E6ECFE"/><path d="M4.8 8.2l2.1 2.1 4.3-4.5" stroke="#2C55F0" stroke-width="1.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                  <span>{f}</span>
+                </li>
+              ))}
+            </ul>
+            <p class="mt-4 text-[14px] text-ink-2">{p.note}</p>
+            <div class="mt-auto pt-6">
+              <a href="#order" class={`btn ${p.featured ? 'btn-primary' : 'btn-secondary'} w-full`} data-order-plan={p.id}>Get {p.name}</a>
+            </div>
+          </article>
+        ))}
+      </div>
+      <p class="mt-5 text-[13px] text-ink-2">{c.plans.footnote}</p>
+    </div>
+  </section>
+
+  <!-- Apps: pick one to read about it -->
+  <section class="section pt-4 md:pt-8" aria-labelledby="apps-h">
+    <div class="container-site" data-apps>
+      <div class="max-w-2xl reveal">
+        <p class="eyebrow">{c.apps.eyebrow}</p>
+        <h2 id="apps-h" class="h-section mt-3">{c.apps.title}</h2>
+        <p class="lead mt-4">{c.apps.lead}</p>
+      </div>
+      <div class="apps mt-10 reveal">
+        <div class="apps-list">
+          {c.apps.groups.map((g) => (
+            <div class="apps-group">
+              <p class="apps-group-h">
+                {g.id === 'office' ? <img src="/brand/wise-office.webp" alt="" width="22" height="22" class="h-[22px] w-[22px] rounded-[6px]" /> : <img src="/brand/mark-dark.png" alt="" width="22" height="22" class="h-[22px] w-[22px]" />}
+                <span class="font-semibold">{g.name}</span><span class="text-ink-2">{g.items.length} apps · {g.sub}</span>
+              </p>
+              <div class="apps-grid" role="tablist" aria-label={`${g.name} apps`}>
+                {g.items.map((a) => (
+                  <button type="button" role="tab" class="app-tile" data-app={a.id} aria-selected={a.id === first.id ? 'true' : 'false'} aria-controls={`app-${a.id}`}>
+                    <span class={`app-tile-icon ${g.id === 'onwise' ? 'is-onwise' : ''}`}><AppIcon id={a.id} class="h-[22px] w-[22px]" /></span>
+                    <span class="app-tile-name">{a.name}</span>
+                    {a.badge && <span class="app-tile-badge">{a.badge}</span>}
+                  </button>
+                ))}
+              </div>
+            </div>
+          ))}
+        </div>
+        <div class="apps-detail">
+          {c.apps.groups.flatMap((g) => g.items.map((a) => (
+            <article id={`app-${a.id}`} role="tabpanel" class="app-panel" data-panel={a.id} hidden={a.id !== first.id}>
+              <div class="flex items-center gap-3">
+                <span class={`app-tile-icon is-lg ${g.id === 'onwise' ? 'is-onwise' : ''}`}><AppIcon id={a.id} class="h-7 w-7" /></span>
+                <div>
+                  <p class="text-[13px] font-semibold text-ink-2">{g.name}{a.badge && ` · ${a.badge}`}</p>
+                  <h3 class="text-[24px] tracking-[-0.03em]">{a.name}</h3>
+                </div>
+              </div>
+              <p class="mt-5 text-[22px] font-semibold leading-tight tracking-[-0.03em]">{a.tag}</p>
+              <p class="mt-3 text-[15px] text-ink-2">{a.text}</p>
+              <ul class="mt-6 grid gap-3">
+                {a.hl.map((h) => (
+                  <li class="app-hl"><p class="font-semibold">{h.t}</p><p class="mt-0.5 text-[14px] text-ink-2">{h.d}</p></li>
+                ))}
+              </ul>
+              <p class="mt-6 text-[13px] text-ink-2">{g.id === 'office' ? (a.badge ? 'Included in the Enterprise and Sovereign plans.' : 'Included in each Wise Office plan.') : (a.badge ? 'Comes with OnWise Pro, US$9.99 a month billed by Apple.' : 'Included free in OnWise with each Wise Office plan.')}</p>
+            </article>
+          )))}
+        </div>
       </div>
     </div>
   </section>
 
-  <section id="demo" class="section scroll-mt-16" aria-labelledby="demo-h">
+  <!-- OnWise is included -->
+  <section class="section pt-4 md:pt-8" aria-labelledby="inc-h">
+    <div class="container-site grid items-center gap-12 md:grid-cols-[1.1fr_1fr] md:gap-16">
+      <div class="reveal">
+        <p class="eyebrow">OnWise included</p>
+        <h2 id="inc-h" class="h-section mt-3">Your office meets the companies you work with.</h2>
+        <p class="lead mt-4">Wise Office is where your business works. OnWise is the encrypted messenger where your office meets clients, partners and other companies’ offices. Each person on your team gets OnWise Free, and can go Pro in the app.</p>
+        <div class="mt-8 flex flex-col gap-3 sm:flex-row">
+          <a href="/" class="btn btn-secondary">See OnWise</a>
+          <a href="/pricing" class="link-arrow self-center text-accent">OnWise Free and Pro</a>
+        </div>
+      </div>
+      <div class="reveal mx-auto w-full max-w-[300px]"><AppPhone start="office" tour={false} /></div>
+    </div>
+  </section>
+
+  <!-- Use cases with published results -->
+  <section class="section pt-4 md:pt-8" aria-labelledby="cases-h">
+    <div class="container-site" data-cases>
+      <div class="max-w-2xl reveal">
+        <p class="eyebrow">{c.cases.eyebrow}</p>
+        <h2 id="cases-h" class="h-section mt-3">{c.cases.title}</h2>
+        <p class="lead mt-4">{c.cases.lead}</p>
+      </div>
+      <div class="cases-tabs mt-8 reveal" role="tablist" aria-label="Use cases">
+        {c.cases.items.map((u, i) => <button type="button" role="tab" class="btn btn-sm cases-tab" data-case={u.id} aria-selected={i === 0 ? 'true' : 'false'} aria-controls={`case-${u.id}`}>{u.tab}</button>)}
+      </div>
+      <div class="mt-6 reveal">
+        {c.cases.items.map((u, i) => (
+          <article id={`case-${u.id}`} role="tabpanel" class="case-panel" data-case-panel={u.id} hidden={i !== 0}>
+            <div class="case-main">
+              <p class="eyebrow">{u.who}</p>
+              <h3 class="mt-3 text-[clamp(1.5rem,2.6vw,2rem)] leading-[1.1] tracking-[-0.035em]">{u.title}</h3>
+              <p class="mt-4 text-[15px] text-ink-2"><span class="font-semibold text-ink">The task. </span>{u.task}</p>
+              <ol class="case-steps mt-6">
+                {u.steps.map((s, j) => (
+                  <li style={`--j:${j}`}><span class="case-n">{j + 1}</span><span><span class="font-semibold">{s.t}</span><span class="block text-[14px] text-ink-2">{s.d}</span></span></li>
+                ))}
+              </ol>
+            </div>
+            <div class="case-result">
+              <p class="text-[13px] font-semibold uppercase tracking-[0.08em] text-[#9DB2FF]">Result</p>
+              <p class="case-num">{u.result}</p>
+              <p class="mt-2 text-[15px] text-[#C5C9D3]">{u.resultText}</p>
+              <p class="mt-6 text-[13px] font-semibold uppercase tracking-[0.08em] text-[#9DB2FF]">What it changed</p>
+              <p class="mt-2 text-[15px] text-white">{u.changed}</p>
+            </div>
+          </article>
+        ))}
+      </div>
+      <p class="mt-5 text-[13px] text-ink-2">{c.cases.note} <a href="https://wisedata.sg/how-we-measure/" class="font-semibold text-accent" rel="noopener">How a pilot is measured</a></p>
+    </div>
+  </section>
+
+  <!-- Order -->
+  <section id="order" class="section scroll-mt-16" aria-labelledby="order-h">
     <div class="container-site max-w-3xl">
       <div class="text-center">
-        <h2 id="demo-h" class="h-section">{c.demo.title}</h2>
-        <p class="lead mx-auto mt-4 max-w-xl">{c.demo.lead}</p>
+        <img src="/brand/wise-office.webp" alt="" width="56" height="56" class="mx-auto h-14 w-14" />
+        <p class="eyebrow mt-5">{c.order.eyebrow}</p>
+        <h2 id="order-h" class="h-section mt-3">{c.order.title}</h2>
+        <p class="lead mx-auto mt-4 max-w-xl">{c.order.lead}</p>
       </div>
       <div class="card mt-10 p-6 md:p-9">
-        <LeadForm kind="demo" id="demo" />
+        <form class="lead-form grid gap-4" method="post" action="/api/lead" data-lead-form data-kind="order" data-event="Order Sent" novalidate>
+          <input type="hidden" name="kind" value="order" />
+          <fieldset>
+            <legend class="label">Plan</legend>
+            <div class="order-plans">
+              {c.plans.items.map((p, i) => (
+                <label class="order-plan">
+                  <input type="radio" name="plan" value={p.name} data-plan-id={p.id} checked={i === 0} required />
+                  <span class="font-semibold">{p.name}</span>
+                  <span class="text-[13px] text-ink-2"><span data-price data-usd={p.price.USD} data-sgd={p.price.SGD}>{p.price[def]}</span> {p.period}</span>
+                </label>
+              ))}
+            </div>
+          </fieldset>
+          <div class="grid gap-4 sm:grid-cols-2">
+            <div><label class="label" for="order-name">Name</label><input class="field" id="order-name" name="name" autocomplete="name" required maxlength="120" /></div>
+            <div><label class="label" for="order-email">Work email</label><input class="field" id="order-email" name="email" type="email" autocomplete="email" required maxlength="200" /></div>
+            <div><label class="label" for="order-company">Company</label><input class="field" id="order-company" name="company" autocomplete="organization" required maxlength="160" /></div>
+            <div><label class="label" for="order-people">People <span class="font-normal text-ink-2">(optional)</span></label><input class="field" id="order-people" name="people" inputmode="numeric" maxlength="20" /></div>
+          </div>
+          <div><label class="label" for="order-about">About your office <span class="font-normal text-ink-2">(optional)</span></label><textarea class="field min-h-[100px] resize-y" id="order-about" name="about" maxlength="2000" placeholder="For example: a 20-person law firm, we want agents to prepare chronologies."></textarea></div>
+          <div class="hp" aria-hidden="true"><label for="order-website">Website</label><input id="order-website" name="website" tabindex="-1" autocomplete="off" /></div>
+          <p class="form-error hidden text-[14px] font-medium text-error" role="alert"></p>
+          <div class="flex flex-col-reverse gap-3 sm:flex-row sm:items-center sm:justify-between">
+            <p class="text-[13px] text-ink-2">We use your details only to reply about Wise Office.</p>
+            <button type="submit" class="btn btn-primary">{c.order.submit}</button>
+          </div>
+        </form>
+        <div class="form-done hidden py-6 text-center" role="status">
+          <p class="chip chip-live mx-auto">Sent</p>
+          <p class="mt-3 text-[22px] font-semibold tracking-[-0.03em]">{c.order.done}</p>
+          <p class="mt-1 text-ink-2">{c.order.doneSub}</p>
+        </div>
       </div>
+      <p class="mt-5 text-center text-[13px] text-ink-2">Questions first? Write to <a class="font-semibold text-accent" href={`mailto:${site.company.email}`}>{site.company.email}</a>.</p>
     </div>
   </section>
   <script is:inline>
     if (location.search.includes('sent=1')) {
-      var f = document.querySelector('#demo form[data-lead-form]');
+      var f = document.querySelector('form[data-kind="order"]');
       if (f) { f.classList.add('hidden'); f.nextElementSibling.classList.remove('hidden'); }
     }
   </script>
 </Base>
+
+<style>
+  .wo-logo { filter: drop-shadow(0 18px 30px rgb(10 11 15 / .25)); animation: float 6s ease-in-out infinite; }
+  .hp { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
+  .order-plans { display: grid; gap: 8px; grid-template-columns: repeat(2, 1fr); margin-top: 6px; }
+  @media (min-width: 640px) { .order-plans { grid-template-columns: repeat(4, 1fr); } }
+  .order-plan { position: relative; display: grid; gap: 2px; padding: 12px 14px; border-radius: 16px; background: #F4F5F7; cursor: pointer; box-shadow: inset 0 0 0 1.5px transparent; transition: box-shadow .2s, background-color .2s; }
+  .order-plan input { position: absolute; opacity: 0; pointer-events: none; }
+  .order-plan:has(input:checked) { background: #fff; box-shadow: inset 0 0 0 2px var(--color-accent); }
+  .order-plan:has(input:focus-visible) { outline: 2px solid var(--color-accent); outline-offset: 2px; }
+</style>

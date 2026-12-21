@@ -2,7 +2,6 @@
 import Base from '../layouts/Base.astro';
 import PageHeader from '../components/PageHeader.astro';
 import PricingCards from '../components/PricingCards.astro';
-import OfficePlans from '../components/OfficePlans.astro';
 import CurrencyToggle from '../components/CurrencyToggle.astro';
 import pricing from '../content/pricing.json';
 ---
@@ -15,18 +14,13 @@ import pricing from '../content/pricing.json';
     <div class="container-site"><PricingCards level={2} /></div>
   </section>
 
-  <section id="wise-office" class="section scroll-mt-16 pt-0 md:pt-0" aria-labelledby="wo-h">
-    <div class="container-site">
-      <div class="reveal">
-        <p class="eyebrow">{pricing.office.eyebrow}</p>
-        <h2 id="wo-h" class="h-section mt-3">{pricing.office.title}</h2>
-        <p class="lead mt-4 max-w-2xl">{pricing.office.lead}</p>
-      </div>
-      <div class="reveal mt-8"><OfficePlans /></div>
-      <div class="reveal mt-6 flex flex-col gap-3 sm:flex-row">
-        <a href={pricing.office.cta.href} class="btn btn-primary">{pricing.office.cta.label}</a>
-        <a href="/office" class="btn btn-secondary">About Wise Office</a>
-      </div>
+  <section class="pb-12 md:pb-16" aria-label="Wise Office">
+    <div class="container-site max-w-4xl">
+      <a href="/office" class="office-strip reveal">
+        <img src="/brand/wise-office.webp" alt="" width="44" height="44" class="h-11 w-11 shrink-0" />
+        <p class="min-w-0 flex-1 text-[15px]"><span class="font-semibold">OnWise runs on Wise Office.</span> <span class="text-ink-2">Your company joins once, then each person picks OnWise Free or Pro.</span></p>
+        <span class="link-arrow shrink-0 text-accent">See Wise Office</span>
+      </a>
     </div>
   </section>
 

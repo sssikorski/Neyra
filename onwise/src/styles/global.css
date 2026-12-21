@@ -493,6 +493,45 @@ dialog::backdrop { background: rgb(10 11 15 / 0.45); backdrop-filter: blur(4px);
   @keyframes check { 0%, 16% { width: 0; } 18%, 28% { width: 12px; } 30%, 100% { width: 0; } }
   .approve-ghost { height: 40px; padding: 0 16px; display: inline-flex; align-items: center; border-radius: 20px; background: #F1F3F7; color: var(--color-ink); font-size: 14px; font-weight: 600; }
 
+  /* Wise Office apps: tiles on the left, the chosen app on the right */
+  .apps { display: grid; gap: 20px; }
+  @media (min-width: 1024px) { .apps { grid-template-columns: 1.15fr 1fr; gap: 28px; align-items: start; } .apps-detail { position: sticky; top: 88px; } }
+  .apps-group + .apps-group { margin-top: 22px; }
+  .apps-group-h { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; font-size: 14px; margin-bottom: 10px; }
+  .apps-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; }
+  @media (min-width: 640px) { .apps-grid { grid-template-columns: repeat(4, 1fr); } }
+  .app-tile { position: relative; display: grid; justify-items: center; gap: 8px; padding: 14px 6px 12px; border-radius: 20px; background: #fff; box-shadow: var(--shadow-soft); cursor: pointer; -webkit-tap-highlight-color: transparent; transition: transform .35s var(--ease-spring), box-shadow .25s; }
+  .app-tile:hover { transform: translateY(-2px); }
+  .app-tile[aria-selected="true"] { box-shadow: 0 0 0 2px var(--color-accent), var(--shadow-soft); }
+  .app-tile-icon { display: grid; place-items: center; width: 44px; height: 44px; border-radius: 13px; background: linear-gradient(160deg, #1B1F2A, #0A0B0F); color: #DDE4FF; box-shadow: inset 0 1px 0 rgb(255 255 255 / .12); }
+  .app-tile-icon.is-onwise { background: linear-gradient(160deg, #3D66FF, #2C55F0); color: #fff; }
+  .app-tile-icon.is-lg { width: 56px; height: 56px; border-radius: 16px; }
+  .app-tile-name { font-size: 12.5px; font-weight: 600; line-height: 1.15; text-align: center; }
+  @media (max-width: 639px) { .app-tile-badge { position: static !important; margin-top: -2px; } }
+  .app-tile-badge { position: absolute; top: 6px; right: 6px; font-size: 9.5px; font-weight: 800; padding: 1px 6px; border-radius: 99px; background: rgb(44 85 240 / .1); color: var(--color-accent); }
+  .apps-detail { border-radius: 28px; background: #fff; padding: 26px; box-shadow: var(--shadow-soft); }
+  .app-panel:not([hidden]) { animation: view-in .4s var(--ease-sheet); }
+  @keyframes view-in { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
+  .app-hl { padding: 14px 16px; border-radius: 16px; background: #F4F5F7; }
+  /* Wise Office use cases */
+  .cases-tabs { display: flex; gap: 8px; overflow-x: auto; scrollbar-width: none; margin-inline: -20px; padding: 2px 20px; }
+  .cases-tabs::-webkit-scrollbar { display: none; }
+  .cases-tab { flex: none; background: #fff; box-shadow: inset 0 0 0 1px var(--color-line); color: var(--color-ink); }
+  .cases-tab[aria-selected="true"] { background: var(--color-ink); color: #fff; box-shadow: none; }
+  .case-panel { display: grid; gap: 16px; }
+  .case-panel:not([hidden]) { animation: view-in .45s var(--ease-sheet); }
+  @media (min-width: 900px) { .case-panel { grid-template-columns: 1.4fr 1fr; } }
+  .case-main { border-radius: 28px; background: #fff; padding: 28px; box-shadow: var(--shadow-soft); }
+  .case-steps { display: grid; gap: 12px; }
+  @media (min-width: 640px) { .case-steps { grid-template-columns: repeat(2, 1fr); } }
+  .case-steps li { display: flex; gap: 12px; }
+  .case-panel:not([hidden]) .case-steps li { animation: view-in .5s var(--ease-sheet) both; animation-delay: calc(var(--j) * 80ms + 120ms); }
+  .case-n { display: grid; place-items: center; width: 28px; height: 28px; flex: none; border-radius: 50%; background: rgb(44 85 240 / .1); color: var(--color-accent); font-size: 13px; font-weight: 800; }
+  .case-result { position: relative; overflow: hidden; border-radius: 28px; padding: 28px; background: radial-gradient(90% 70% at 100% 0%, rgb(44 85 240 / .45), transparent 70%), #0A0B0F; color: #fff; }
+  .case-num { margin-top: 8px; font-size: clamp(2.8rem, 6vw, 4.2rem); font-weight: 700; letter-spacing: -0.05em; line-height: 1; background: linear-gradient(180deg, #fff, #AFC0FF); -webkit-background-clip: text; background-clip: text; color: transparent; }
+  .case-panel:not([hidden]) .case-num { animation: num-in .7s var(--ease-spring) both .15s; }
+  @keyframes num-in { from { opacity: 0; transform: translateY(14px) scale(.96); } to { opacity: 1; transform: none; } }
+
   .uc-grid { display: grid; gap: 16px; }
   @media (min-width: 768px) { .uc-grid { grid-template-columns: repeat(2, 1fr); } }
   @media (min-width: 1024px) { .uc-grid { grid-template-columns: repeat(3, 1fr); } }

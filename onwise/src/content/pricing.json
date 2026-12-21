@@ -1,5 +1,5 @@
 {
- "_comment": "All prices live here. OnWise Free and Pro are for teams on Wise Office: the Get OnWise dialog asks first. Pro is billed by Apple. Wise Office plans sit in office.plans.",
+ "_comment": "All OnWise prices live here. OnWise Free and Pro are for teams on Wise Office: the Get OnWise dialog asks first. Pro is billed by Apple. Wise Office plans live in office.json.",
  "defaultCurrency": "USD",
  "currencies": [
   "USD",
@@ -57,82 +57,6 @@
    ]
   }
  ],
- "office": {
-  "eyebrow": "Wise Office",
-  "title": "OnWise runs on Wise Office.",
-  "lead": "Wise Office is the company account behind OnWise: AI agents, encrypted files, signatures and meetings, set up with the Wise Data team. One monthly price per company, not per person. Then each person picks OnWise Free or Pro.",
-  "plans": [
-   {
-    "id": "team",
-    "name": "Team",
-    "summary": "Small firms and family offices. Up to 25 people.",
-    "price": {
-     "USD": "US$990",
-     "SGD": "S$1,337"
-    },
-    "period": "/ month",
-    "note": "Billed yearly",
-    "features": [
-     "All Wise Office apps and agents",
-     "AI on hardware your company controls",
-     "Encrypted on each device"
-    ]
-   },
-   {
-    "id": "business",
-    "name": "Business",
-    "summary": "Law firms, clinics, growing companies. Up to 100 people.",
-    "price": {
-     "USD": "US$2,900",
-     "SGD": "S$3,915"
-    },
-    "period": "/ month",
-    "note": "Billed yearly",
-    "features": [
-     "All Wise Office apps and agents",
-     "AI on hardware your company controls",
-     "Encrypted on each device"
-    ]
-   },
-   {
-    "id": "enterprise",
-    "name": "Enterprise",
-    "summary": "Corporates and regulated mid-market. Up to 500 people.",
-    "price": {
-     "USD": "US$9,900",
-     "SGD": "S$13,365"
-    },
-    "period": "/ month",
-    "note": "Billed yearly",
-    "features": [
-     "Your own nodes and models",
-     "A security briefing for your IT",
-     "Encrypted on each device"
-    ]
-   },
-   {
-    "id": "sovereign",
-    "name": "Sovereign",
-    "summary": "Banks, government, large groups.",
-    "price": {
-     "USD": "US$40,000",
-     "SGD": "S$54,000"
-    },
-    "period": "/ month and up",
-    "note": "By order form",
-    "features": [
-     "Isolated deployment",
-     "Own terms and DPA",
-     "All of Enterprise"
-    ]
-   }
-  ],
-  "cta": {
-   "label": "Book a Wise Office demo",
-   "href": "/office#demo"
-  },
-  "footnote": "Prices from wisedata.sg, billed yearly in Singapore dollars; US dollar prices at US$1 = S$1.35. Hardware, deployment work and outside AI providers you connect are costed separately and stated before you commit."
- },
  "faq": [
   {
    "q": "Who can use OnWise?",
@@ -144,7 +68,7 @@
   },
   {
    "q": "We are not on Wise Office yet.",
-   "a": "Book a Wise Office demo. The Wise Data team sets up your office with you and invites your team into OnWise."
+   "a": "Get Wise Office on its page: choose a plan and send the order. The Wise Data team sets up your office with you and invites your team into OnWise."
   },
   {
    "q": "What does OnWise Pro add?",
@@ -156,7 +80,7 @@
   },
   {
    "q": "How is Wise Office priced?",
-   "a": "One monthly price per company, not per person, billed yearly. Team covers up to 25 people, Business up to 100, Enterprise up to 500. Hardware and deployment work are stated before you commit."
+   "a": "One monthly price per company, not per person, billed yearly, from the Team plan for up to 25 people. See the Wise Office page for the plans."
   },
   {
    "q": "Where does my data live?",

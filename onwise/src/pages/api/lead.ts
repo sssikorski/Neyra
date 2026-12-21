@@ -32,7 +32,7 @@ export const POST: APIRoute = async ({ request, redirect }) => {
     console.log('[lead]', JSON.stringify({ at: new Date().toISOString(), ...result.lead }));
   }
 
-  return wantsJson ? json({ ok: true }) : redirect(input.kind === 'demo' ? '/office?sent=1#demo' : '/start?sent=1', 303);
+  return wantsJson ? json({ ok: true }) : redirect(input.kind === 'demo' ? '/start?sent=1' : input.kind === 'order' ? '/office?sent=1#order' : '/start?sent=1', 303);
 };
 
 export const ALL: APIRoute = () => json({ ok: false, error: 'Method not allowed.' }, 405);

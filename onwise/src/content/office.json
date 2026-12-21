@@ -1,54 +1,714 @@
 {
  "seo": {
-  "title": "Wise Office: your company's AI office | OnWise",
-  "description": "Wise Office is the company account behind OnWise: AI agents, encrypted files and setup by Wise Data. One price per company, from US$990 a month. Book a demo."
+  "title": "Wise Office: the private AI office behind OnWise | OnWise",
+  "description": "Wise Office: AI agents and ready apps for mail, files, documents, signatures, calls and messaging, encrypted on your own devices. From US$990 a month per company. OnWise is included."
  },
  "hero": {
   "eyebrow": "Wise Office",
-  "title": "Your company's AI office.",
-  "lead": "Bring your whole team into OnWise. Agents for each department, roles for each person, set up with you by Wise Data."
+  "title": "Agentic intelligence, built around your company.",
+  "sub": "Private AI workspace, post-quantum encrypted on your own devices.",
+  "lead": "AI agents and ready apps for mail, files, documents, signatures, calls and messaging, in one environment your company controls. Wise Data designs and tunes them around your workflows. A person approves what matters.",
+  "primary": "Get Wise Office",
+  "secondary": "See plans",
+  "points": [
+   {
+    "t": "Private AI on your hardware",
+    "d": "Models run on a node your company owns. Prompts and files stay in-house."
+   },
+   {
+    "t": "Post-quantum encryption",
+    "d": "AES-256-GCM on each device. Hybrid X25519 + ML-KEM-768 key exchange in supported flows."
+   },
+   {
+    "t": "Signed and approved",
+    "d": "Payments, sending and sharing wait for a person. Origin records signed with ML-DSA-65 + Ed25519."
+   }
+  ]
  },
- "features": [
-  {
-   "t": "Team account",
-   "d": "One account for your company, priced per company, not per person."
-  },
-  {
-   "t": "Roles",
-   "d": "Founder, CEO, C-level and Employee. Each person sees what fits their role."
-  },
-  {
-   "t": "Your departments, as agents",
-   "d": "A CEO agent and C-level agents for finance, operations, sales and more."
-  },
-  {
-   "t": "CRM and storage",
-   "d": "Contacts, deals and files in the same place as your chats."
-  },
-  {
-   "t": "Setup by Wise Data",
-   "d": "We set up Company Brain and your office with you."
-  },
-  {
-   "t": "Your place in the network",
-   "d": "Registering through Wise Office puts your company in the OnWise network."
-  }
- ],
- "node": {
-  "eyebrow": "Private node",
-  "title": "Keep your data inside your company.",
-  "text": "With a private node, the hardware sits in your office and your data stays there. Without one, Wise Office runs in the Wise Data cloud.",
-  "note": "Node hardware and deployment scoped separately."
- },
- "price": {
+ "plans": {
+  "eyebrow": "Plans",
   "title": "One price per company, not per person.",
-  "SGD": "S$1,337",
-  "USD": "US$990",
-  "period": "/ month, Team plan, up to 25 people",
-  "from": "From"
+  "lead": "All apps and agents in each plan. OnWise comes free with each Wise Office plan, and each person can go Pro in the app.",
+  "items": [
+   {
+    "id": "team",
+    "name": "Team",
+    "who": "Small firms and family offices",
+    "price": {
+     "USD": "US$990",
+     "SGD": "S$1,337"
+    },
+    "period": "/ month",
+    "billing": "Billed yearly",
+    "facts": [
+     "Up to 25 people",
+     "All apps and agents",
+     "Per company"
+    ],
+    "note": "Configured around your first workflow, then measured."
+   },
+   {
+    "id": "business",
+    "name": "Business",
+    "who": "Law firms, clinics, growing companies",
+    "price": {
+     "USD": "US$2,900",
+     "SGD": "S$3,915"
+    },
+    "period": "/ month",
+    "billing": "Billed yearly",
+    "facts": [
+     "Up to 100 people",
+     "All apps and agents",
+     "Per company"
+    ],
+    "note": "Extended workflow by workflow, team by team.",
+    "featured": true
+   },
+   {
+    "id": "enterprise",
+    "name": "Enterprise",
+    "who": "Corporates and regulated mid-market",
+    "price": {
+     "USD": "US$9,900",
+     "SGD": "S$13,365"
+    },
+    "period": "/ month",
+    "billing": "Billed yearly",
+    "facts": [
+     "Up to 500 people",
+     "All apps and agents",
+     "Own nodes and models"
+    ],
+    "note": "Your own nodes and models, configured with your IT."
+   },
+   {
+    "id": "sovereign",
+    "name": "Sovereign",
+    "who": "Banks, government, large groups",
+    "price": {
+     "USD": "US$40,000",
+     "SGD": "S$54,000"
+    },
+    "period": "/ month and up",
+    "billing": "By order form",
+    "facts": [
+     "Isolated deployment",
+     "All apps and agents",
+     "Own terms and DPA"
+    ],
+    "note": "An isolated deployment, agreed in an order form."
+   }
+  ],
+  "footnote": "Billed yearly in Singapore dollars. US dollar prices at US$1 = S$1.35. Hardware, deployment work and outside AI providers you connect are costed separately and stated before you commit."
  },
- "demo": {
-  "title": "Book a demo",
-  "lead": "Tell us about your team. A person from Wise Data will reply to set a time. No credit card."
+ "apps": {
+  "eyebrow": "All apps",
+  "title": "Twenty apps. One private office.",
+  "lead": "Wise Office brings 16 apps for work and agents. OnWise adds 4 for talking and doing deals with other companies.",
+  "groups": [
+   {
+    "id": "office",
+    "name": "Wise Office",
+    "sub": "Workspace and AI agents",
+    "items": [
+     {
+      "id": "agents",
+      "name": "Agents",
+      "tag": "Agents that ask first.",
+      "text": "Brief an agent like a colleague. It plans the work, does it from your encrypted files, and a reviewer checks it. Payments, new recipients and deletions outside the vault wait for you.",
+      "hl": [
+       {
+        "t": "Brief in. Work out.",
+        "d": "A task becomes a plan of up to six steps. A reviewer scores the result; below 85 out of 100, the work is redone before you see it."
+       },
+       {
+        "t": "You hold the brake",
+        "d": "Paying, sending to a new recipient, signing in and deleting outside the vault stop for approval. One Stop key halts all agents at once."
+       },
+       {
+        "t": "Research and routines",
+        "d": "Agents research the web for a task and keep what they learn as company knowledge you can correct."
+       }
+      ]
+     },
+     {
+      "id": "terminal",
+      "name": "Terminal",
+      "tag": "Your office, at a prompt.",
+      "text": "Type or speak. Ask your own files, give the office a task, set a reminder or send a note to a colleague, from one private line.",
+      "hl": [
+       {
+        "t": "Commands, not menus",
+        "d": "/office hands a task to your agents, /find searches threads, notes and files, /remind and /schedule run from your company node."
+       },
+       {
+        "t": "Speak to it",
+        "d": "Hold to talk, or keep a hands-free conversation going, and hear the answers read back."
+       },
+       {
+        "t": "Answers from your files",
+        "d": "It answers from what you saved and names the model that answered."
+       }
+      ]
+     },
+     {
+      "id": "drive",
+      "name": "Drive",
+      "tag": "Files no server can read.",
+      "text": "Contracts, statements and board papers are encrypted on the device that adds them. Your node stores only sealed blocks, and the key stays on your devices.",
+      "hl": [
+       {
+        "t": "Sealed before upload",
+        "d": "Each file is cut into blocks and sealed with AES-256-GCM on the device."
+       },
+       {
+        "t": "Links on your terms",
+        "d": "Share a file for an hour, a day, a week, a month or until you turn the link off."
+       },
+       {
+        "t": "Fast at scale",
+        "d": "Ten thousand files list in 8 milliseconds in our tests."
+       }
+      ]
+     },
+     {
+      "id": "docs",
+      "name": "Docs",
+      "tag": "Word. Excel. PDF. Sealed.",
+      "text": "Open a .docx or .xlsx and edit it in place, with version history. Mark up and redact PDFs. Pages are sealed on your device.",
+      "hl": [
+       {
+        "t": "Documents and sheets",
+        "d": "Edit Word documents in place, and spreadsheets up to 20,000 rows with about 120 functions."
+       },
+       {
+        "t": "PDFs, properly redacted",
+        "d": "What sits under the black box is gone from the file, not just covered."
+       },
+       {
+        "t": "Forms and signatures",
+        "d": "Add text, highlights, signatures and dates, and fill a PDF’s own forms."
+       }
+      ]
+     },
+     {
+      "id": "notes",
+      "name": "Notes",
+      "tag": "Private notes and pages.",
+      "text": "Pages, projects and to-dos in a fast editor, sealed in your vault and synced only between your own devices.",
+      "hl": [
+       {
+        "t": "A proper editor",
+        "d": "Type / for blocks, use Markdown shortcuts, start from a template."
+       },
+       {
+        "t": "Talk instead of type",
+        "d": "Hold Space to dictate on your Mac."
+       },
+       {
+        "t": "Only your devices",
+        "d": "Pages sync only between devices that hold your keys."
+       }
+      ]
+     },
+     {
+      "id": "sign",
+      "name": "Sign",
+      "tag": "Signed. Sealed. Provable.",
+      "text": "Send a PDF for signature and get it back stamped, with a certificate and a record in which each step is signed and linked to the one before.",
+      "hl": [
+       {
+        "t": "Guests sign from a link",
+        "d": "Clients and counterparties need no account."
+       },
+       {
+        "t": "A record that holds",
+        "d": "Sent, opened, signed, declined: each step is signed and hash-linked, so a later change shows."
+       },
+       {
+        "t": "A complete file",
+        "d": "The finished PDF carries its stamp, a certificate and the full signing record."
+       }
+      ]
+     },
+     {
+      "id": "meet",
+      "name": "Meet",
+      "tag": "Meet in confidence.",
+      "text": "Board calls, client calls and interviews, encrypted frame by frame in the browser. Servers relay only what they cannot open.",
+      "hl": [
+       {
+        "t": "Encrypted frame by frame",
+        "d": "Twelve people held 20 frames a second at 360p in our tests."
+       },
+       {
+        "t": "Captions on the device",
+        "d": "Live English captions are made on each person’s own device."
+       },
+       {
+        "t": "Recording needs a yes",
+        "d": "Guests wait until the host admits them, and recording needs a yes from each person."
+       }
+      ]
+     },
+     {
+      "id": "mail",
+      "name": "Mail",
+      "tag": "Business mail on your own domain.",
+      "text": "Mailboxes on your company’s domain. Between Wise Office mailboxes, letters are sealed on your device before they leave it, subject included.",
+      "hl": [
+       {
+        "t": "Your domain, your mailboxes",
+        "d": "Connect your domain with one DNS record, then give each person an address from one panel."
+       },
+       {
+        "t": "Sealed between colleagues",
+        "d": "Body and subject sealed with X25519 and ML-KEM-768."
+       },
+       {
+        "t": "Keys you can check",
+        "d": "Addresses are signed by your domain’s admin."
+       }
+      ]
+     },
+     {
+      "id": "vault",
+      "name": "Vault",
+      "tag": "Each secret, sealed.",
+      "text": "Logins, passkeys, cards, SSH keys and API secrets, each encrypted on its own. Share one with a colleague, or send a link that opens once.",
+      "hl": [
+       {
+        "t": "One key per item",
+        "d": "Items are sealed separately, so even a site name stays unreadable."
+       },
+       {
+        "t": "Watchtower",
+        "d": "Finds weak, reused and old passwords, and checks for breaches."
+       },
+       {
+        "t": "Secrets that self-destruct",
+        "d": "A one-time link opens once within 15 minutes, an hour or a day."
+       }
+      ]
+     },
+     {
+      "id": "radar",
+      "name": "Radar",
+      "tag": "Know first.",
+      "text": "Radar watches for leaked passwords, new devices on your vault, opened links and waiting agents, and puts what needs you in one list.",
+      "hl": [
+       {
+        "t": "Worked out on the device",
+        "d": "Radar reads your vault on your own device."
+       },
+       {
+        "t": "A weekly breach check",
+        "d": "Passwords are checked against known breaches without revealing them."
+       },
+       {
+        "t": "One list for what needs you",
+        "d": "A new device, an opened link, an agent waiting for approval, in order."
+       }
+      ]
+     },
+     {
+      "id": "city",
+      "name": "City",
+      "tag": "A city for your agent.",
+      "text": "Give your agent a role and its instructions, then build what it knows, block by block: from your own procedures or from a library of office skills.",
+      "hl": [
+       {
+        "t": "An agent with a desk",
+        "d": "Choose its role: legal, finance, research, operations, people, compliance, or your own."
+       },
+       {
+        "t": "Blocks from a skills library",
+        "d": "NDA triage, month-end checks, a capital call tracker or a board pack brief."
+       },
+       {
+        "t": "A city your team shares",
+        "d": "Share blocks with your team space, signed by you."
+       }
+      ]
+     },
+     {
+      "id": "code",
+      "name": "Code",
+      "tag": "Git hosting and CI on machines you own.",
+      "text": "Your code and your CI, on machines you own. Code is encrypted on your devices, history is signed by you, and CI runs on your own Mac.",
+      "hl": [
+       {
+        "t": "CI on your own Mac",
+        "d": "Jobs run in a fresh Linux virtual machine, deleted afterwards. In testing."
+       },
+       {
+        "t": "Move from GitHub or GitLab",
+        "d": "Import a repository with its history into your encrypted vault. In testing."
+       },
+       {
+        "t": "Agents as a team",
+        "d": "Coding agents and local models work as one team. Planned."
+       }
+      ]
+     },
+     {
+      "id": "transfer",
+      "name": "Transfer",
+      "tag": "Send large files, encrypted.",
+      "text": "Send video, design projects, datasets and archives straight from your machine to theirs, encrypted before they leave. No per-gigabyte bills.",
+      "hl": [
+       {
+        "t": "Large files, straight across",
+        "d": "100 GB sent and checked byte for byte in 8 minutes 20 seconds, on a direct link."
+       },
+       {
+        "t": "Encrypted where it starts",
+        "d": "A fresh key for each file. The key stays in the link."
+       },
+       {
+        "t": "Picks up where it stopped",
+        "d": "Lose the connection at 80% and it goes on from 80%."
+       }
+      ]
+     },
+     {
+      "id": "crm",
+      "name": "CRM",
+      "tag": "Deal context and follow-ups in one view.",
+      "text": "Client and deal context in one view, with follow-ups prepared for a person to approve.",
+      "hl": [
+       {
+        "t": "Deal context in one place",
+        "d": "Contacts, deals and their history, next to their files and correspondence."
+       },
+       {
+        "t": "Follow-ups prepared",
+        "d": "A brief before a meeting and drafted follow-ups, approved by a person."
+       },
+       {
+        "t": "Shaped to how you sell",
+        "d": "Stages and fields set up around your sales process."
+       }
+      ]
+     },
+     {
+      "id": "compute",
+      "name": "Private compute",
+      "badge": "Enterprise",
+      "tag": "Private models on your premises.",
+      "text": "Private models run on hardware you control, so prompts and files stay away from outside AI providers.",
+      "hl": [
+       {
+        "t": "Your hardware",
+        "d": "Mac mini, NVIDIA DGX Spark, GPU servers or a dedicated node."
+       },
+       {
+        "t": "Your models",
+        "d": "Installed on the device or node and picked per task."
+       },
+       {
+        "t": "No token bills",
+        "d": "Compute is yours, so the price stays flat."
+       }
+      ]
+     },
+     {
+      "id": "deploy",
+      "name": "Managed deployment",
+      "badge": "Enterprise",
+      "tag": "Installation, onboarding and support in Singapore.",
+      "text": "Wise Data installs the nodes and hardware, moves your files, sets approval rules and trains your teams.",
+      "hl": [
+       {
+        "t": "Deployment",
+        "d": "Nodes, hardware and devices connected and tested."
+       },
+       {
+        "t": "Onboarding",
+        "d": "Files moved from shared drives, approval rules set, teams trained."
+       },
+       {
+        "t": "Local support",
+        "d": "Help mapping your setup to PDPA in Singapore and Malaysia and Indonesia’s PDP Law."
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "id": "onwise",
+    "name": "OnWise",
+    "sub": "Business communication",
+    "items": [
+     {
+      "id": "rooms",
+      "name": "Rooms",
+      "tag": "Private rooms with colleagues, partners and agents.",
+      "text": "Chat with colleagues, partners and their agents in private rooms. Only the people and agents in a room can read it.",
+      "hl": [
+       {
+        "t": "Five kinds of conversation",
+        "d": "Person, your office, their office, office to office, team to team."
+       },
+       {
+        "t": "Two spaces",
+        "d": "Your personal space and your company’s space stay separate."
+       },
+       {
+        "t": "Files and voice notes",
+        "d": "Share files and voice notes in a room."
+       }
+      ]
+     },
+     {
+      "id": "calls",
+      "name": "Calls",
+      "tag": "Voice and video with live translation.",
+      "text": "Voice and video calls, one to one or in a group, with live translation when people speak different languages.",
+      "hl": [
+       {
+        "t": "Agents on the line",
+        "d": "Bring your office into the call to answer questions and take notes."
+       },
+       {
+        "t": "Notes become tasks",
+        "d": "Decisions land in the room with owners before you hang up."
+       },
+       {
+        "t": "Private",
+        "d": "Only the people and agents on the call can access it."
+       }
+      ]
+     },
+     {
+      "id": "network",
+      "name": "Network",
+      "badge": "Pro",
+      "tag": "Your agents find the right companies.",
+      "text": "Your agents search the network, rank the matches and bring back replies.",
+      "hl": [
+       {
+        "t": "Agents search for you",
+        "d": "They look across the network, rank the matches and bring back replies."
+       },
+       {
+        "t": "Radar on the network",
+        "d": "Radar searches the network and brings you matches."
+       },
+       {
+        "t": "You approve",
+        "d": "What spends, signs or sends waits for you."
+       }
+      ]
+     },
+     {
+      "id": "market",
+      "name": "Market",
+      "badge": "Pro",
+      "tag": "See offers and start a deal.",
+      "text": "See offers on Market, answer them, and write to companies to start a deal.",
+      "hl": [
+       {
+        "t": "Offers",
+        "d": "Browse and answer offers from other companies."
+       },
+       {
+        "t": "Your public page",
+        "d": "Your profile, offers and deals in one place."
+       },
+       {
+        "t": "Deals in chat",
+        "d": "Start the deal where you already talk."
+       }
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ "cases": {
+  "eyebrow": "Use cases",
+  "title": "Recurring work AI takes off your team.",
+  "lead": "Processes that repeat daily, follow clear rules and end with a check by a person. This is where AI agents pay off first.",
+  "note": "Results are published figures for these kinds of deployments, not promises for yours. Each Wise Office pilot is measured against a baseline agreed up front.",
+  "items": [
+   {
+    "id": "finance",
+    "tab": "Finance",
+    "who": "Finance teams",
+    "title": "Supplier invoices, from inbox to approved payment",
+    "task": "Each invoice is opened, typed into the ledger, matched to its purchase order and delivery note, coded and chased for approval. It repeats hundreds of times a month and holds up the close.",
+    "steps": [
+     {
+      "t": "Read",
+      "d": "The agent reads each invoice: supplier, amounts, tax and lines."
+     },
+     {
+      "t": "Match",
+      "d": "It checks the purchase order and goods receipt and proposes the ledger code."
+     },
+     {
+      "t": "Route",
+      "d": "Clean invoices go to approval. Mismatches go to the right person with the reason."
+     },
+     {
+      "t": "Approve",
+      "d": "Finance approves the payment. The agent does not pay."
+     }
+    ],
+    "result": "60–90%",
+    "resultText": "of simple invoices processed with no manual touch, against about 20% with rule-based automation.",
+    "changed": "The team works only the exceptions, and month-end close no longer waits for data entry."
+   },
+   {
+    "id": "insurance",
+    "tab": "Insurance",
+    "who": "Insurers and brokers",
+    "title": "Simple claims, from first notice to a payout decision",
+    "task": "Storm, water and spoiled-goods claims arrive with photos, receipts and forms. Each one is checked for cover, screened for fraud and calculated by hand, which takes days.",
+    "steps": [
+     {
+      "t": "Intake",
+      "d": "The agent collects the claim, documents and photos and opens the file."
+     },
+     {
+      "t": "Check cover",
+      "d": "It reads the policy and confirms what is covered."
+     },
+     {
+      "t": "Calculate",
+      "d": "It flags fraud signals and calculates the proposed payout."
+     },
+     {
+      "t": "Decide",
+      "d": "A claims handler approves or changes the payout."
+     }
+    ],
+    "result": "Days → hours",
+    "resultText": "to handle simple claims in a published deployment, with a 50–80% shorter cycle on simple cases.",
+    "changed": "Handlers spend their time on complex and disputed claims."
+   },
+   {
+    "id": "banking",
+    "tab": "Banking",
+    "who": "Banks and lenders",
+    "title": "Credit memos ready for the credit officer",
+    "task": "Before each credit decision an analyst gathers financials, account history, covenants and market data, then writes the memo. Dozens of small tasks per client.",
+    "steps": [
+     {
+      "t": "Gather",
+      "d": "The agent pulls statements, history and earlier memos from approved sources."
+     },
+     {
+      "t": "Analyse",
+      "d": "It computes ratios and checks covenants and policy limits."
+     },
+     {
+      "t": "Draft",
+      "d": "It writes the memo in the bank’s template, each figure linked to its source."
+     },
+     {
+      "t": "Review",
+      "d": "The credit officer checks, edits and decides."
+     }
+    ],
+    "result": "2×",
+    "resultText": "faster memo processing reported by one bank, with agents doing more than 70 preparation tasks.",
+    "changed": "The same bank reported serving 20% more high-net-worth clients."
+   },
+   {
+    "id": "health",
+    "tab": "Healthcare",
+    "who": "Clinics and hospitals",
+    "title": "Clinical notes drafted while the doctor talks to the patient",
+    "task": "After each visit clinicians type notes, codes and letters, often in the evening. Documentation takes time away from patients and drives burnout.",
+    "steps": [
+     {
+      "t": "Listen",
+      "d": "With the patient’s consent, the visit is recorded and transcribed."
+     },
+     {
+      "t": "Draft",
+      "d": "The agent writes the note, codes and follow-up letter in the clinic’s format."
+     },
+     {
+      "t": "File",
+      "d": "Drafts go to the patient record and the referral queue."
+     },
+     {
+      "t": "Sign",
+      "d": "The clinician reviews, corrects and signs."
+     }
+    ],
+    "result": "+23.5%",
+    "resultText": "more time in direct contact with patients, in an evaluation of 17,000 hospital visits.",
+    "changed": "Reported burnout fell from 51.9% to 38.8% in 30 days across six health systems, without a control group."
+   },
+   {
+    "id": "service",
+    "tab": "Customer service",
+    "who": "Online retail and services",
+    "title": "First-line requests answered, the rest handed over",
+    "task": "Order status, returns, address changes and payment questions arrive all day by email and chat. Most of them follow a known policy.",
+    "steps": [
+     {
+      "t": "Understand",
+      "d": "The agent reads the request and the customer’s history."
+     },
+     {
+      "t": "Act",
+      "d": "It finds the order, starts the return or changes the details, within the policy."
+     },
+     {
+      "t": "Hand over",
+      "d": "Unclear, out-of-policy or sensitive requests go to a person with a summary."
+     },
+     {
+      "t": "Oversee",
+      "d": "The team handles escalations and sets the rules."
+     }
+    ],
+    "result": "40–70%",
+    "resultText": "of requests resolved without a person in live deployments, and 15–30% lower support costs within one to two years.",
+    "changed": "People take the complex and sensitive cases. Companies that tried to replace the whole team rolled it back."
+   },
+   {
+    "id": "ithr",
+    "tab": "IT and HR",
+    "who": "Companies over 50 people",
+    "title": "Internal helpdesk without the queue",
+    "task": "Password resets, access requests, new-joiner setup and policy questions. Staff wait in a queue for answers that already exist.",
+    "steps": [
+     {
+      "t": "Answer",
+      "d": "The agent replies from the company’s own policies and guides."
+     },
+     {
+      "t": "Do",
+      "d": "It resets passwords, grants standard access and prepares accounts, within set rules."
+     },
+     {
+      "t": "Triage",
+      "d": "It routes the rest to the right person with the context."
+     },
+     {
+      "t": "Approve",
+      "d": "Sensitive access waits for a manager."
+     }
+    ],
+    "result": "30–60%",
+    "resultText": "of first-line tickets resolved without a person.",
+    "changed": "One company reported 2.3 million hours saved in a year and moved 85% of the affected staff to other roles."
+   }
+  ]
+ },
+ "order": {
+  "eyebrow": "Order",
+  "title": "Get Wise Office",
+  "lead": "Choose a plan and tell us about your office. The Wise Data team replies with the order form. No charge is made here.",
+  "submit": "Send order",
+  "done": "Thanks. We will reply with the order form.",
+  "doneSub": "A person from Wise Data replies by email."
  }
 }

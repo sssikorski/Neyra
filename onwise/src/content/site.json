@@ -10,7 +10,7 @@
   "signup": {
     "_comment": "Get OnWise buttons open a dialog that asks about Wise Office first. Set signInUrl to send the sign-in step to the app's web sign-in; empty means the email goes to /api/lead (kind signin).",
     "mode": "link",
-    "url": "/office#demo",
+    "url": "/office#order",
     "signInUrl": ""
   },
   "nav": [

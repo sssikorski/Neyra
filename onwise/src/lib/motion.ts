@@ -99,3 +99,27 @@ export function initStory() {
   document.addEventListener('visibilitychange', () => schedule());
 }
 
+
+// Wise Office page: app tiles, use-case tabs and plan buttons that pick a plan in the order form.
+export function initOffice() {
+  const tabs = (root: Element | null, btnSel: string, key: string, panelAttr: string) => {
+    if (!root) return;
+    const btns = Array.from(root.querySelectorAll<HTMLElement>(btnSel));
+    btns.forEach((b) => b.addEventListener('click', () => {
+      const id = b.dataset[key]!;
+      btns.forEach((x) => x.setAttribute('aria-selected', String(x === b)));
+      root.querySelectorAll<HTMLElement>(`[${panelAttr}]`).forEach((p) => { p.hidden = p.getAttribute(panelAttr) !== id; });
+      if (key === 'app' && window.matchMedia('(max-width: 1023px)').matches) {
+        root.querySelector('.apps-detail')?.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+      }
+    }));
+  };
+  tabs(document.querySelector('[data-apps]'), '[data-app]', 'app', 'data-panel');
+  tabs(document.querySelector('[data-cases]'), '[data-case]', 'case', 'data-case-panel');
+  document.addEventListener('click', (e) => {
+    const b = (e.target as HTMLElement).closest<HTMLElement>('[data-order-plan]');
+    if (!b) return;
+    const r = document.querySelector<HTMLInputElement>(`input[data-plan-id="${b.dataset.orderPlan}"]`);
+    if (r) r.checked = true;
+  });
+}
