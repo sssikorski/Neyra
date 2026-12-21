@@ -99,11 +99,6 @@
         "text": "Your terms and theirs, side by side in the chat, so the gap is clear before you reply."
       },
       {
-        "id": "faceid",
-        "title": "Sign with Face ID.",
-        "text": "Signing, paying, approving and accepting a counter ask for your face, not a password."
-      },
-      {
         "id": "types",
         "title": "Deal types for how you trade.",
         "text": "Supply, projects, services, software, investment, loans, licences, commodity trades with Incoterms, co-broker splits and more."

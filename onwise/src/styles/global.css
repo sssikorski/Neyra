@@ -347,7 +347,7 @@ dialog::backdrop { background: rgb(10 11 15 / 0.45); backdrop-filter: blur(4px);
   /* Bento */
   .bento { display: grid; gap: 16px; }
   @media (min-width: 768px) { .bento { grid-template-columns: repeat(2, 1fr); } }
-  @media (min-width: 1024px) { .bento { grid-template-columns: repeat(3, 1fr); } }
+  @media (min-width: 1024px) { .bento { grid-template-columns: repeat(3, 1fr); } .bento-start { grid-column: span 2; } }
   .bento-tile { min-width: 0; background: #fff; border-radius: 28px; padding: 24px; box-shadow: var(--shadow-soft); transition: transform .5s var(--ease-spring), box-shadow .3s ease; }
   .bento-tile:hover { transform: translateY(-4px); box-shadow: var(--shadow-lift); }
   .bento-visual { position: relative; height: 168px; border-radius: 20px; background: radial-gradient(80% 90% at 100% 0%, rgb(44 85 240 / .10), transparent 70%), #F1F3F7; overflow: hidden; display: flex; align-items: center; justify-content: center; }
@@ -413,12 +413,6 @@ dialog::backdrop { background: rgb(10 11 15 / 0.45); backdrop-filter: blur(4px);
   .cmp-gap { justify-self: end; padding: 0 6px; border-radius: 6px; color: var(--color-accent); background: rgb(44 85 240 / .1); animation: gap 2.4s ease-in-out infinite; }
   @keyframes gap { 0%, 100% { box-shadow: 0 0 0 0 rgb(44 85 240 / .35); } 50% { box-shadow: 0 0 0 4px rgb(44 85 240 / 0); } }
   /* Face ID */
-  .faceid { position: relative; display: grid; justify-items: center; gap: 12px; }
-  .faceid-glyph { width: 72px; height: 72px; fill: none; stroke: var(--color-ink); stroke-width: 3.2; stroke-linecap: round; stroke-linejoin: round; }
-  .fid-frame, .fid-face { stroke-dasharray: 120; animation: fid 4s ease-in-out infinite; }
-  .fid-face { animation-delay: .3s; }
-  @keyframes fid { 0% { stroke-dashoffset: 120; stroke: var(--color-ink); } 40%, 80% { stroke-dashoffset: 0; stroke: var(--color-accent); } 100% { stroke-dashoffset: 0; stroke: var(--color-ink); } }
-  .faceid-ok { height: 28px; padding: 0 12px; display: inline-flex; align-items: center; border-radius: 99px; background: rgb(19 128 79 / .1); color: #0E6B41; font-size: 13px; font-weight: 700; animation: ok 4s ease-in-out infinite; }
   @keyframes ok { 0%, 45% { opacity: 0; transform: translateY(6px); } 55%, 90% { opacity: 1; transform: none; } 100% { opacity: 0; } }
   /* Deal types: two rows drifting */
   .types { display: grid; gap: 10px; width: 100%; overflow: hidden; -webkit-mask-image: linear-gradient(90deg, transparent, #000 12%, #000 88%, transparent); mask-image: linear-gradient(90deg, transparent, #000 12%, #000 88%, transparent); }

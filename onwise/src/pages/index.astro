@@ -149,7 +149,7 @@ const words = statement.split(' ');
       </div>
       <ul class="bento mt-12">
         {bento.tiles.map((t, i) => (
-          <li class={`bento-tile bento-${t.id} reveal`} style={`--d:${(i % 3) * 70}ms`}>
+          <li class={`bento-tile bento-${t.id} reveal`} style={`--d:${(i % 4) * 70}ms`}>
             <div class="bento-visual" aria-hidden="true">
               {t.id === 'terms' && (
                 <div class="mini">
@@ -185,15 +185,6 @@ const words = statement.split(' ');
                   <div class="cmp"><span>Price</span><span>S$14k</span><span>S$14k</span></div>
                   <div class="cmp"><span>Delivery</span><span>14 days</span><span class="cmp-gap">21 days</span></div>
                   <div class="cmp"><span>Deposit</span><span>50%</span><span>50%</span></div>
-                </div>
-              )}
-              {t.id === 'faceid' && (
-                <div class="faceid">
-                  <svg viewBox="0 0 64 64" class="faceid-glyph">
-                    <path class="fid-frame" d="M6 20V12a6 6 0 0 1 6-6h8M44 6h8a6 6 0 0 1 6 6v8M58 44v8a6 6 0 0 1-6 6h-8M20 58h-8a6 6 0 0 1-6-6v-8" />
-                    <path class="fid-face" d="M22 24v4M42 24v4M32 24v12h-3M24 42c4.5 4 11.5 4 16 0" />
-                  </svg>
-                  <span class="faceid-ok">Signed</span>
                 </div>
               )}
               {t.id === 'types' && (
