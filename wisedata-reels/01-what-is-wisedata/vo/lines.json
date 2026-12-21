@@ -1,0 +1,62 @@
+[
+ {
+  "id": "hook1",
+  "text": "Your company already uses AI.",
+  "file": "vo/00_hook1.wav",
+  "dur": 1.891
+ },
+ {
+  "id": "hook2",
+  "text": "But does your AI actually know your company?",
+  "file": "vo/01_hook2.wav",
+  "dur": 2.2
+ },
+ {
+  "id": "problem",
+  "text": "Separate tools. Separate data. No shared context.",
+  "file": "vo/02_problem.wav",
+  "dur": 3.22
+ },
+ {
+  "id": "idea",
+  "text": "Wise Data builds agentic intelligence around your company.",
+  "file": "vo/03_idea.wav",
+  "dur": 3.57
+ },
+ {
+  "id": "run",
+  "text": "It runs on your hardware: compute and models you own.",
+  "file": "vo/04_run.wav",
+  "dur": 3.047
+ },
+ {
+  "id": "remember",
+  "text": "Ghostdrive Enterprise keeps company files and knowledge under defined access.",
+  "file": "vo/05_remember.wav",
+  "dur": 4.498
+ },
+ {
+  "id": "work",
+  "text": "In Wise Office, AI agents prepare the work. Sending, sharing and payments wait for a person.",
+  "file": "vo/06_work.wav",
+  "dur": 5.778
+ },
+ {
+  "id": "talk",
+  "text": "And OnWise, now in development, connects communication and coordination.",
+  "file": "vo/07_talk.wav",
+  "dur": 4.382
+ },
+ {
+  "id": "result",
+  "text": "Run. Remember. Work. Talk. One private environment.",
+  "file": "vo/08_result.wav",
+  "dur": 3.225
+ },
+ {
+  "id": "brand",
+  "text": "Wise Data. Wisdom that runs.",
+  "file": "vo/09_brand.wav",
+  "dur": 1.984
+ }
+]

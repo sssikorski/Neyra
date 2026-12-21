@@ -1,86 +1,52 @@
-# Reel 01 — What Is WiseData?
+# Reel 01 — What Is Wise Data? (v2: voiceover + music + brand system)
 
-**Формат:** WISE DATA EXPLAINED · Instagram Reels · 9:16
+**Формат:** WISE DATA EXPLAINED · Instagram Reels · 9:16 · ~40 s
 **Файл:** `WiseData_Reel01_What-Is-WiseData_1080x1920.mp4`
 
-## Episode brief
+## Что изменилось в v2
+- Женская озвучка (Kokoro TTS, голос `af_heart`, лицензия Apache-2.0), субтитры подсвечиваются по словам синхронно с голосом.
+- Оригинальный музыкальный трек (100 BPM, D minor, Dm–Bb–F–C), дроп ровно в момент «сборки» инструментов в компанию; музыка приглушается под голосом.
+- Фирменный стиль wisedata.sg: цвета (`#05070D`, `#2C55F0`, `#7B97FF`, `#013FFD`), шрифты Inter Tight / IBM Plex Sans / IBM Plex Mono, логотипы Wise Data, Ghostdrive, Wise Office, OnWise (`../brand/`).
+- Насыщенный визуал: камера (наезды на каждый слой), частицы с параллаксом, свет и bloom, ударная волна, финальная «башня» из четырёх слоёв, световой блик по логотипу.
 
-| | |
-|---|---|
-| PRODUCT | WiseData (экосистема) |
-| TOPIC | Что такое WiseData и чем она отличается от набора разрозненных AI-инструментов |
-| TARGET AUDIENCE | CEO / Founder / владелец бизнеса |
-| MAIN PROBLEM | AI-инструменты компании разрознены и не знают её контекста |
-| CORE MESSAGE | WiseData builds a private AI environment around your company. |
-| HOW IT WORKS | Четыре слоя вокруг компании: RUN (Infrastructure) → REMEMBER (Ghostdrive) → WORK (Wise Office) → TALK (OnWise) |
-| DURATION | 24 s |
-| LANGUAGE | English (экранный текст) |
-| VOICEOVER | Нет — история читается визуально + звуковой дизайн |
-| TONE | Минималистичный, спокойный, премиальный |
-| CTA | wisedata.sg |
+## Сценарий (озвучка = субтитры)
+| Время | Сцена | Текст |
+|---|---|---|
+| 0.4–4.6 | Hook: 12 AI-окон, затем в каждом «?» | Your company already uses AI. But does your AI actually know your company? |
+| 5.1–8.3 | Problem: 6 инструментов, связи рвутся (красные ×) | Separate tools. Separate data. No shared context. |
+| 8.3–9.2 | Всё втягивается в точку, вспышка, ударная волна, дроп | — |
+| 9.5–13.0 | Ядро «YOUR COMPANY», лучи | Wise Data builds agentic intelligence around your company. |
+| 13.5–16.6 | RUN · Your hardware: чипы, вычисления текут в ядро | It runs on your hardware: compute and models you own. |
+| 16.9–21.4 | REMEMBER · Ghostdrive Enterprise: файлы прилетают и «запираются» | Ghostdrive Enterprise keeps company files and knowledge under defined access. |
+| 21.8–27.6 | WORK · Wise Office: задача переходит от агента к агенту → WAITING FOR A PERSON → APPROVED BY A PERSON | In Wise Office, AI agents prepare the work. Sending, sharing and payments wait for a person. |
+| 27.9–32.3 | TALK · OnWise (IN DEVELOPMENT): сообщения к офисам других компаний | And OnWise, now in development, connects communication and coordination. |
+| 32.8–36.1 | Кольца превращаются в стек из 4 слоёв, слои подсвечиваются по словам | Run. Remember. Work. Talk. One private environment. |
+| 36.6–40.3 | Иконка Wise Data, логотип WISEDATA / WISDOM THAT RUNS, wisedata.sg | (голос) Wise Data. Wisdom that runs. |
 
-## Визуальная метафора
-
-Разрозненные инструменты «втягиваются» в одну точку — **компанию**. Из неё вырастает ядро
-«YOUR COMPANY», и вокруг него последовательно строятся четыре кольца — буквально
-«AI-среда, построенная вокруг вашей компании». Внешнее кольцо (TALK) тянет связи к другим
-компаниям. В финале кольца сжимаются в знак, и появляется бренд.
-
-Ядро — единый визуальный якорь: оно в одной точке (540, 800) с 7.6 s до 20.6 s, поэтому ролик
-читается как одна непрерывная композиция без монтажных скачков.
-
-## Раскадровка
-
-| Время | Сцена | Что происходит | Текст на экране |
-|---|---|---|---|
-| 0.0–3.1 | Hook | Мигающий курсор, две строки появляются по очереди | Your company uses AI. / Does your AI know **your company**? |
-| 3.0–7.1 | Problem | 6 карточек-инструментов, пунктирные связи рвутся (×), карточки расползаются | Separate tools. / Separate data. / No shared context. |
-| 7.0–8.0 | Переход | Карточки втягиваются в центр и превращаются в синюю точку, вспышка | — |
-| 8.0–9.2 | Mechanism | Точка вырастает в ядро «YOUR COMPANY» | WiseData builds a private AI / environment around **your company**. |
-| 9.2–11.4 | Слой 1 | Кольцо RUN, узлы-«чипы» | 01 · RUN — Infrastructure — Company-controlled hardware, / compute and private models. |
-| 11.4–13.6 | Слой 2 | Кольцо REMEMBER, узлы-файлы | 02 · REMEMBER — Ghostdrive — Encrypted company files / and approved knowledge. |
-| 13.6–15.8 | Слой 3 | Кольцо WORK, пульсирующие агенты | 03 · WORK — Wise Office — AI agents carry out tasks. / Important actions wait for approval. |
-| 15.8–18.0 | Слой 4 | Кольцо TALK + связи к трём внешним компаниям | 04 · TALK — OnWise — People, AI offices and companies / in one conversation. · `IN DEVELOPMENT` |
-| 18.0–20.7 | Result | Волна подсветки по слоям, сигналы идут от ядра наружу | Four layers. / One private **ecosystem**. |
-| 20.6–24.0 | Brand | Кольца сжимаются в знак, бренд, CTA | WiseData / Private AI, built around your company. / wisedata.sg |
-
-## Звук
-
-Оригинальный синтезированный звук (`sound.py`, без сторонней музыки): тихий эмбиент-пэд,
-клики появления карточек (панорамированы по сторонам), глухие тики «разрывов», нарастающий
-whoosh + удар при сборке в точку, четыре восходящих колокольных тона на каждый слой,
-шиммер на результате, финальный аккорд. Громкость нормализована до −16 LUFS.
-
-## Проверка фактов
-
-- Формулировки слоёв взяты из ТЗ (сайт WiseData: Run / Remember / Work / Talk).
-- OnWise помечен **IN DEVELOPMENT** — не обещаем доступность.
-- Wise Office: «Important actions wait for approval» — соответствует описанию подтверждения человеком.
-- Нет выдуманных цифр, клиентов, интерфейсов. Карточки в сцене 2 — обобщённые инструменты без брендов.
-- Нет заявлений «unhackable» / «quantum-proof».
-- Интерфейс продукта не показывается — только концептуальная схема.
+## Проверка фактов (по wisedata.sg, 21.12.2026)
+- Слои и подписи — как на главной: Run / Your hardware («Deployment, compute and models you own»), Remember / Ghostdrive Enterprise («Company files and knowledge, under defined access»), Work / Wise Office, Talk / OnWise («Business communication and coordination. In development»).
+- «Sending, sharing, payments and other set actions wait for a person» — с главной страницы.
+- Заголовок «Agentic intelligence, built around your company» и слоган «Wisdom that runs» — с сайта.
+- Не используем «post-quantum», «unhackable», цифры, клиентов, выдуманный UI.
 
 ## Технический отчёт
-
 | Параметр | Значение |
 |---|---|
-| Разрешение | 1080 × 1920 (9:16) |
-| FPS | 30 (720 кадров) |
-| Длительность | 24.00 s |
-| Видео | H.264 High, yuv420p, CRF 15 |
-| Аудио | AAC-LC 192 kbps, 48 kHz stereo, −15.8 LUFS integrated |
-| Размер | ~4.4 MB |
-| QA | blackdetect — чёрных кадров нет; freezedetect — замёрзших участков нет; ключевые тексты в safe-зоне (y 250–1550) |
+| Разрешение / FPS | 1080 × 1920, 30 fps (1208 кадров) |
+| Длительность | 40.27 s |
+| Видео | H.264 High, yuv420p, CRF 16 |
+| Аудио | AAC 192 kbps, 48 kHz stereo, −14.0 LUFS, true peak −1.45 dB |
+| QA | blackdetect / freezedetect — 0; тексты в safe-зоне (y 230–1580) |
 
 ## Пересборка
-
 ```bash
-python3 sound.py                 # out/audio.wav
-node render.mjs                  # out/video_silent.mp4 (Chromium + ffmpeg)
-node render.mjs --stills 5,14.8  # отдельные кадры для проверки
-ffmpeg -i out/video_silent.mp4 -i out/audio.wav -map 0:v -map 1:a -c:v copy \
-  -af "loudnorm=I=-16:TP=-1.5:LRA=11" -c:a aac -b:a 192k -movflags +faststart -shortest \
-  WiseData_Reel01_What-Is-WiseData_1080x1920.mp4
+# модели TTS: kokoro-v1.0.onnx + voices-v1.0.bin (github.com/thewh1teagle/kokoro-onnx, release model-files-v1.0)
+pip install kokoro-onnx soundfile
+python3 voiceover.py <папка-с-моделями>   # vo/*.wav + vo/lines.json
+python3 timeline.py                       # timeline.json + out/vo_track.wav
+python3 music.py                          # out/music_sfx.wav
+node render.mjs                           # out/video_silent.mp4  (--stills 5,14.8 для кадров)
+ffmpeg -i out/video_silent.mp4 -i out/vo_track.wav -i out/music_sfx.wav -filter_complex \
+ "[1:a]highpass=f=80,equalizer=f=3500:t=q:w=1.2:g=2.5,acompressor=threshold=-20dB:ratio=3:attack=5:release=120:makeup=2,volume=4dB,aecho=0.8:0.5:40|70:0.12|0.07[v];[2:a]volume=-4dB[m];[v][m]amix=inputs=2:normalize=0,loudnorm=I=-14:TP=-1.5:LRA=11[a]" \
+ -map 0:v -map "[a]" -c:v copy -c:a aac -b:a 192k -movflags +faststart -shortest WiseData_Reel01_What-Is-WiseData_1080x1920.mp4
 ```
-
-`scene.html` можно открыть в браузере — анимация проигрывается в цикле как превью.

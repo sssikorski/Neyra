@@ -1,0 +1,416 @@
+{
+ "dur": 40.25,
+ "cues": {
+  "hook1": {
+   "start": 0.35,
+   "end": 2.241,
+   "text": "Your company already uses AI.",
+   "words": [
+    [
+     "Your",
+     0.35
+    ],
+    [
+     "company",
+     0.641
+    ],
+    [
+     "already",
+     1.077
+    ],
+    [
+     "uses",
+     1.514
+    ],
+    [
+     "AI.",
+     1.805
+    ]
+   ]
+  },
+  "hook2": {
+   "start": 2.441,
+   "end": 4.641,
+   "text": "But does your AI actually know your company?",
+   "words": [
+    [
+     "But",
+     2.441
+    ],
+    [
+     "does",
+     2.634
+    ],
+    [
+     "your",
+     2.866
+    ],
+    [
+     "AI",
+     3.097
+    ],
+    [
+     "actually",
+     3.252
+    ],
+    [
+     "know",
+     3.637
+    ],
+    [
+     "your",
+     3.869
+    ],
+    [
+     "company?",
+     4.101
+    ]
+   ]
+  },
+  "problem": {
+   "start": 5.091,
+   "end": 8.311,
+   "text": "Separate tools. Separate data. No shared context.",
+   "words": [
+    [
+     "Separate",
+     5.091
+    ],
+    [
+     "tools.",
+     5.558
+    ],
+    [
+     "Separate",
+     6.118
+    ],
+    [
+     "data.",
+     6.584
+    ],
+    [
+     "No",
+     7.098
+    ],
+    [
+     "shared",
+     7.284
+    ],
+    [
+     "context.",
+     7.658
+    ]
+   ]
+  },
+  "idea": {
+   "start": 9.461,
+   "end": 13.031,
+   "text": "Wise Data builds agentic intelligence around your company.",
+   "words": [
+    [
+     "Wise",
+     9.461
+    ],
+    [
+     "Data",
+     9.763
+    ],
+    [
+     "builds",
+     10.064
+    ],
+    [
+     "agentic",
+     10.467
+    ],
+    [
+     "intelligence",
+     10.919
+    ],
+    [
+     "around",
+     11.623
+    ],
+    [
+     "your",
+     12.025
+    ],
+    [
+     "company.",
+     12.327
+    ]
+   ]
+  },
+  "run": {
+   "start": 13.531,
+   "end": 16.578,
+   "text": "It runs on your hardware: compute and models you own.",
+   "words": [
+    [
+     "It",
+     13.531
+    ],
+    [
+     "runs",
+     13.7
+    ],
+    [
+     "on",
+     13.954
+    ],
+    [
+     "your",
+     14.123
+    ],
+    [
+     "hardware:",
+     14.377
+    ],
+    [
+     "compute",
+     15.012
+    ],
+    [
+     "and",
+     15.393
+    ],
+    [
+     "models",
+     15.605
+    ],
+    [
+     "you",
+     15.943
+    ],
+    [
+     "own.",
+     16.155
+    ]
+   ]
+  },
+  "remember": {
+   "start": 16.928,
+   "end": 21.426,
+   "text": "Ghostdrive Enterprise keeps company files and knowledge under defined access.",
+   "words": [
+    [
+     "Ghostdrive",
+     16.928
+    ],
+    [
+     "Enterprise",
+     17.515
+    ],
+    [
+     "keeps",
+     18.101
+    ],
+    [
+     "company",
+     18.444
+    ],
+    [
+     "files",
+     18.884
+    ],
+    [
+     "and",
+     19.226
+    ],
+    [
+     "knowledge",
+     19.47
+    ],
+    [
+     "under",
+     20.008
+    ],
+    [
+     "defined",
+     20.35
+    ],
+    [
+     "access.",
+     20.79
+    ]
+   ]
+  },
+  "work": {
+   "start": 21.776,
+   "end": 27.554,
+   "text": "In Wise Office, AI agents prepare the work. Sending, sharing and payments wait for a person.",
+   "words": [
+    [
+     "In",
+     21.776
+    ],
+    [
+     "Wise",
+     21.967
+    ],
+    [
+     "Office,",
+     22.254
+    ],
+    [
+     "AI",
+     22.779
+    ],
+    [
+     "agents",
+     22.97
+    ],
+    [
+     "prepare",
+     23.352
+    ],
+    [
+     "the",
+     23.782
+    ],
+    [
+     "work.",
+     24.02
+    ],
+    [
+     "Sending,",
+     24.546
+    ],
+    [
+     "sharing",
+     25.119
+    ],
+    [
+     "and",
+     25.548
+    ],
+    [
+     "payments",
+     25.787
+    ],
+    [
+     "wait",
+     26.265
+    ],
+    [
+     "for",
+     26.551
+    ],
+    [
+     "a",
+     26.79
+    ],
+    [
+     "person.",
+     26.933
+    ]
+   ]
+  },
+  "talk": {
+   "start": 27.904,
+   "end": 32.286,
+   "text": "And OnWise, now in development, connects communication and coordination.",
+   "words": [
+    [
+     "And",
+     27.904
+    ],
+    [
+     "OnWise,",
+     28.147
+    ],
+    [
+     "now",
+     28.683
+    ],
+    [
+     "in",
+     28.926
+    ],
+    [
+     "development,",
+     29.121
+    ],
+    [
+     "connects",
+     29.9
+    ],
+    [
+     "communication",
+     30.387
+    ],
+    [
+     "and",
+     31.117
+    ],
+    [
+     "coordination.",
+     31.361
+    ]
+   ]
+  },
+  "result": {
+   "start": 32.836,
+   "end": 36.061,
+   "text": "Run. Remember. Work. Talk. One private environment.",
+   "words": [
+    [
+     "Run.",
+     32.836
+    ],
+    [
+     "Remember.",
+     33.244
+    ],
+    [
+     "Work.",
+     33.857
+    ],
+    [
+     "Talk.",
+     34.306
+    ],
+    [
+     "One",
+     34.755
+    ],
+    [
+     "private",
+     34.959
+    ],
+    [
+     "environment.",
+     35.326
+    ]
+   ]
+  },
+  "brand": {
+   "start": 36.561,
+   "end": 38.545,
+   "text": "Wise Data. Wisdom that runs.",
+   "words": [
+    [
+     "Wise",
+     36.561
+    ],
+    [
+     "Data.",
+     36.844
+    ],
+    [
+     "Wisdom",
+     37.364
+    ],
+    [
+     "that",
+     37.742
+    ],
+    [
+     "runs.",
+     38.025
+    ]
+   ]
+  },
+  "impact": 9.161
+ }
+}
