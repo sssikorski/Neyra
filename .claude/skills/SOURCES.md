@@ -11,3 +11,4 @@ Copied unchanged on 2026-12-21, after review (no network calls or secrets in scr
 - github.com/LottieFiles/motion-design-skill @ d77a9fc — motion-design. Licence: LICENSE-lottiefiles-motion.
 - github.com/iart-ai/motion-skills @ eaa7341 — animation-principles, motion-art-direction, explainer-video,
   javascript-animation, animated-infographic. Licence: LICENSE-iart-motion.
+- iart-ai/motion-skills (MIT): remaining 5 skills added: chart-animation, lower-thirds, remotion-video, repo-launch-video, talking-head-b-roll (copied unchanged; ElevenLabs call in one script only runs with the user's own key).
