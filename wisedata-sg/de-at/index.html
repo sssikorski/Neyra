@@ -184,6 +184,7 @@
 
 
 
+
 <!-- DG-START -->
 <!-- OPERATIONS DIAGNOSIS -->
 <section class="band bt dg" id="h-diag" aria-labelledby="dgTitle">
@@ -1218,8 +1219,8 @@ mic.addEventListener('click',function(){
 
 /* prompt for the visitor's own AI assistant */
 document.getElementById('dgPrompt').addEventListener('click',async function(){
-  var ok=false;try{await navigator.clipboard.writeText(PROMPT);ok=true}catch(_){}
-  if(!ok){var a=document.createElement('textarea');a.value=PROMPT;a.setAttribute('readonly','');a.style.cssText='position:fixed;opacity:0';document.body.appendChild(a);a.select();
+  var ok=false;try{await navigator.clipboard.writeText(window.DG_PROMPT||PROMPT);ok=true}catch(_){}
+  if(!ok){var a=document.createElement('textarea');a.value=window.DG_PROMPT||PROMPT;a.setAttribute('readonly','');a.style.cssText='position:fixed;opacity:0';document.body.appendChild(a);a.select();
     try{ok=document.execCommand('copy')}catch(_){}a.remove()}
   this.querySelector('span').textContent=ok?'Copied':'Copy failed';var b=this;setTimeout(function(){b.querySelector('span').textContent='Ask your LLM, copy prompt'},2000)});
 

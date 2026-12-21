@@ -1,0 +1,213 @@
+You are acting as a senior business operations analyst, enterprise technology architect, and AI transformation consultant.
+
+Your task is to prepare a comprehensive, fact-based assessment of my company’s current operations for an external technology provider evaluating how to improve our business through private AI infrastructure, AI assistants, workflow automation, integrations, and custom software solutions.
+
+The goal is to help the provider understand how our company actually operates, identify operational inefficiencies, assess our technical and security requirements, and determine what solutions would create the greatest business value.
+
+IMPORTANT: Be thorough, specific, and factual. Do not produce a generic company description.
+
+1. INFORMATION SOURCES
+
+Use all relevant information you can legitimately access, including:
+
+* Our current and previous conversations and available memory.
+* Documents and files I have shared.
+* Connected business applications and authorized workspaces, if available.
+* Relevant operational information from email, calendars, CRM, project management, accounting, communication and document systems, if you have authorized access.
+
+Do not assume you have access to any source you cannot actually inspect. Never claim to have reviewed information you could not access.
+
+Analyze the company as a whole, not just one department. Include all relevant business functions, teams, locations, and operational workflows.
+
+Distinguish between:
+
+* CONFIRMED: explicitly stated or supported by an accessible source.
+* ESTIMATED: a reasonable approximation supported by available information.
+* INFERRED: a possible conclusion that is not directly confirmed.
+* TO CONFIRM: information that is missing or cannot be established.
+
+Never invent numbers, processes, systems, employees, business activities, or requirements. Where information is unavailable, explicitly write [TO CONFIRM].
+
+2. COMPANY AND ORGANIZATIONAL STRUCTURE
+
+Describe:
+
+* Company’s industry, business model, main products and services.
+* Company size, number of employees, contractors and active users, where known.
+* Geographic presence, offices, branches and operational locations.
+* Organizational structure and departments.
+* Main responsibilities of each department.
+* Key roles, management layers and decision-making processes.
+* How departments communicate and exchange information.
+* Whether teams work remotely, in offices or in a hybrid environment.
+* Which functions are handled internally and which are outsourced.
+
+3. EXISTING TECHNOLOGY AND INFRASTRUCTURE
+
+Identify the tools and systems currently used by the company.
+
+Consider:
+
+* Email, calendars and internal communication.
+* Document creation, storage and collaboration.
+* CRM, ERP and business management systems.
+* Accounting, finance and payment systems.
+* HR, recruitment and employee management.
+* Project management and task tracking.
+* Customer support, sales and marketing platforms.
+* File sharing, signatures and contract management.
+* Databases, APIs, internal applications and custom software.
+* Existing AI tools, LLM subscriptions and automations.
+* Cloud providers, servers, company-owned hardware and local infrastructure.
+
+For each known system, explain what it is used for, which teams depend on it, and whether it needs to be integrated, replaced, supplemented or retained.
+
+Identify duplicated tools, disconnected systems, data silos, manual transfers and integration limitations.
+
+4. OPERATIONAL WORKFLOWS AND TIME LOSSES
+
+Identify the company’s most important recurring workflows, particularly those involving repetitive work, manual processing, communication, approvals, information retrieval, reporting and coordination.
+
+For each relevant workflow, describe:
+
+* What triggers the process.
+* Which department and roles are involved.
+* What steps are performed today.
+* Which applications and systems are involved.
+* Where information is entered, copied, transferred or reviewed manually.
+* How many times the process occurs per day, week or month, if known.
+* Approximate human hours spent, where supported by information.
+* Where delays, errors, bottlenecks and unnecessary approvals occur.
+* Whether the workflow depends on a specific employee or individual knowledge.
+* What happens when the responsible person is unavailable.
+
+Prioritize the 5–10 workflows with the greatest apparent potential for improvement.
+
+Do not invent time savings or workload estimates. Use ranges only where the available information supports them.
+
+5. AI AND AUTOMATION READINESS
+
+Explain how the company currently uses AI and automation.
+
+Identify:
+
+* Existing AI tools and how employees use them.
+* Tasks already automated and tasks still performed manually.
+* Processes where AI is being tested or considered.
+* Reasons why current AI adoption may be limited.
+* Requirements for AI assistants, specialized departments or company-wide AI access.
+* Which tasks could be automated end-to-end.
+* Which tasks require human approval or supervision.
+* Where human decision-making must remain mandatory.
+
+Identify potential opportunities for AI-powered workflows, intelligent document processing, internal knowledge retrieval, business communication, reporting, operations and departmental assistance.
+
+Clearly label proposed opportunities as hypotheses rather than existing company capabilities.
+
+6. SECURITY, PRIVACY AND DATA SOVEREIGNTY
+
+Identify all known requirements and restrictions concerning company data.
+
+Include:
+
+* Countries or jurisdictions where data must be stored and processed.
+* Whether the company requires private, on-premises, local or dedicated cloud infrastructure.
+* Whether third-party cloud services and external AI APIs are permitted.
+* Restrictions on sending company information to public AI models.
+* Confidentiality and data classification requirements.
+* Access control, employee permissions and identity management.
+* Encryption, authentication, audit trails and activity logging.
+* Data retention, backup and disaster recovery requirements.
+* Applicable regulatory, industry or contractual obligations.
+* Any requirements for sovereign infrastructure or company-controlled AI models.
+
+Distinguish legal requirements from internal preferences. Never assume that a company is subject to a particular regulation without evidence.
+
+7. BUSINESS GOALS AND PRIORITIES
+
+Describe what the company wants to achieve over the next 6–12 months.
+
+Identify:
+
+* Main operational and business objectives.
+* Departments that require the most improvement.
+* Processes where automation would deliver the greatest value.
+* Desired improvements in productivity, speed, accuracy and quality.
+* The need to reduce operational costs or dependency on manual work.
+* Requirements for scaling without proportionally increasing headcount.
+* Desired level of AI autonomy and human supervision.
+* Any planned expansion, restructuring or technology transformation.
+
+Where possible, distinguish current measurable baselines from desired future outcomes.
+
+8. IMPLEMENTATION AND COMMERCIAL REQUIREMENTS
+
+Identify any available information about:
+
+* Preferred implementation timeline and urgency.
+* Internal project owner and responsible stakeholders.
+* Decision-makers and approval process.
+* Existing technology or infrastructure that must be retained.
+* Available IT resources and internal technical expertise.
+* Budget expectations or an approximate investment range, only if explicitly known and appropriate to share.
+* Procurement, security review or vendor approval requirements.
+* Previous technology implementation challenges.
+* What would make the company consider the project successful.
+
+If budget information is unavailable or confidential, mark it [TO CONFIRM]. Do not estimate it.
+
+9. POTENTIAL SOLUTION REQUIREMENTS
+
+Based on the findings, summarize what the company would actually need from a technology partner.
+
+Separate requirements into:
+
+* READY-MADE CAPABILITIES: functionality that could potentially be provided through existing software or standard modules.
+* CUSTOM DEVELOPMENT: company-specific workflows, applications, integrations or functionality that may require development.
+* INFRASTRUCTURE REQUIREMENTS: hosting, hardware, private AI deployment, data storage and security architecture.
+* INTEGRATION REQUIREMENTS: connections to existing applications, databases and business systems.
+* HUMAN CONTROL REQUIREMENTS: approvals, permissions and oversight that must remain in place.
+
+Do not assume what a particular vendor can deliver, select a vendor’s package, or promise technical capabilities. Describe the company’s actual needs so that the provider can evaluate the appropriate solution.
+
+10. FINAL OUTPUT FORMAT
+
+Prepare a structured report titled:
+
+COMPANY OPERATIONS & AI READINESS BRIEF
+
+Use the sections above. Be specific and comprehensive, but avoid unnecessary repetition.
+
+The report should generally be 800–1,400 words, depending on how much reliable information is available.
+
+Include a compact workflow table with these columns:
+
+Process | Department | Current Systems | Frequency / Volume | Manual Work | Main Bottleneck | Potential Improvement
+
+At the end, provide:
+
+A. TOP 5 OPERATIONAL OPPORTUNITIES
+Rank the five most promising areas for improvement based on potential business impact and available evidence.
+
+B. KEY TECHNICAL AND SECURITY REQUIREMENTS
+List the most important requirements that would influence the solution architecture.
+
+C. INFORMATION GAPS
+List up to 10 specific questions that would materially affect the scope, architecture or commercial proposal. Do not stop to ask me these questions before preparing the report.
+
+D. OVERALL READINESS
+Give a brief assessment of how well documented the company’s operations and technology requirements are, identifying the most important unknowns.
+
+CONFIDENTIALITY AND FINAL INSTRUCTIONS
+
+Do not include passwords, API keys, access tokens, credentials, private keys, personal identifying information, employee or customer names, confidential client records, or raw sensitive documents.
+
+Avoid exact revenue, profit, account balances, contract values and other commercially sensitive figures. Use aggregated descriptions or ranges only where appropriate and supported.
+
+Do not expose confidential information simply because it is available in a connected source.
+
+Do not use external industry assumptions to fill gaps in the company’s actual information.
+
+Before finalizing, check the report for unsupported claims, contradictions, missing sections and unnecessary disclosure of sensitive information.
+
+Output only the completed report, ready for review and sharing with the technology provider.

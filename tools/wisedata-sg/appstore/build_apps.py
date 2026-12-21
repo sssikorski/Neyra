@@ -30,7 +30,9 @@ def _read(*parts: str) -> str:
 
 
 CSS = '\n'.join([_read(HERE, 'apps.css'), _read(DIAG, 'diag.css'), _read(HERE, 'usecases.css')])
-JS = '\n'.join([_read(HERE, 'apps.js'), _read(HERE, 'usecases.js'), _read(DIAG, 'diag.js')])
+BRIEF_PROMPT = _read(DIAG, 'prompt_brief.txt').strip()
+JS = '\n'.join([_read(HERE, 'apps.js'), _read(HERE, 'usecases.js'),
+                 'window.DG_PROMPT=' + json.dumps(BRIEF_PROMPT, ensure_ascii=False).replace('</', '<\\/') + ';', _read(DIAG, 'diag.js')])
 
 
 def diag_block() -> str:
@@ -39,6 +41,8 @@ def diag_block() -> str:
     swaps = [
         ('class="band bt dg" id="h-diag"', 'class="dg" id="describe"'),
         ('<div class="wrap dg-grid">', '<div class="dg-grid">'),
+        # The store prompt asks the user's LLM for a full operations brief, so the field takes a long paste.
+        ('maxlength="4000"', 'maxlength="30000"'),
     ]
     for a, b in swaps:
         assert a in h, a[:40]
