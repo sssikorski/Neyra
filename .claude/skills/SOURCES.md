@@ -1,0 +1,10 @@
+# Third-party skills (MIT)
+
+Copied unchanged on 2026-12-21, after review (no network calls or secrets in scripts).
+
+- github.com/coreyhaines31/marketingskills @ 90606af — copywriting, copy-editing, product-marketing,
+  competitors, competitor-profiling, social, video, ad-creative, marketing-psychology,
+  content-strategy, customer-research, marketing-council. Licence: LICENSE-marketingskills.
+- github.com/BrianRWagner/ai-marketing-claude-code-skills @ 4925f84 — positioning-basics,
+  brand-positioning-audit, brand-voice-extractor, content-idea-generator, marketing-principles.
+  Licence: LICENSE-ai-marketing-skills.
