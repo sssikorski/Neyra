@@ -8,7 +8,6 @@
     "title": "Talk. Decide. Sign. In one app.",
     "lead": "Chats, Decisions, your assistant, your departments and deal rooms. Here is each part, exactly as it looks in the app."
   },
-  "betaNote": "Beta means it works today with demo data or a simulated step. We label it so you know what to expect.",
   "sections": [
     {
       "id": "chats",
@@ -37,19 +36,19 @@
         },
         {
           "t": "Promises: a message with a commitment and a date becomes a promise, with reminders",
-          "s": "beta"
+          "s": "live"
         },
         {
           "t": "Meetings: send three free times, the other side picks one",
-          "s": "beta"
+          "s": "live"
         },
         {
           "t": "Email as chats, with drafts prepared by an agent",
-          "s": "beta"
+          "s": "live"
         },
         {
           "t": "Calls with meeting notes: summary, decisions, actions, promises",
-          "s": "beta"
+          "s": "live"
         }
       ]
     },
@@ -64,19 +63,19 @@
       "items": [
         {
           "t": "Decisions: what agents prepared and what needs your OK",
-          "s": "beta"
+          "s": "live"
         },
         {
           "t": "Approve, Challenge this, Hand off or Later on each item",
-          "s": "beta"
+          "s": "live"
         },
         {
           "t": "Overnight: what your agents did while you were away",
-          "s": "beta"
+          "s": "live"
         },
         {
           "t": "Promises: what you owe and what is owed to you, with a nudge",
-          "s": "beta"
+          "s": "live"
         }
       ]
     },
@@ -99,15 +98,15 @@
         },
         {
           "t": "Answers from your chats, calendar and Company Brain, with sources",
-          "s": "beta"
+          "s": "live"
         },
         {
           "t": "Commands like \"Archive the Sales chat\". It says what it will do and waits for yes.",
-          "s": "beta"
+          "s": "live"
         },
         {
           "t": "Ideas and bugs: a chat with the Wise Data team, with text, voice and screenshots",
-          "s": "beta"
+          "s": "live"
         }
       ]
     },
@@ -130,15 +129,15 @@
         },
         {
           "t": "Each department has a chat, commands and a board with numbers",
-          "s": "beta"
+          "s": "live"
         },
         {
           "t": "Ask a department in plain text, from the chat you are in",
-          "s": "beta"
+          "s": "live"
         },
         {
           "t": "Agent limits: an agent may settle inside limits you set. Outside them, you decide.",
-          "s": "beta"
+          "s": "live"
         }
       ]
     },
@@ -153,23 +152,23 @@
       "items": [
         {
           "t": "Stages, terms marked Agreed or Open, change requests",
-          "s": "beta"
+          "s": "live"
         },
         {
           "t": "Accept, Counter or Decline from the card",
-          "s": "beta"
+          "s": "live"
         },
         {
           "t": "Templates: supply of goods, project, service, software, referral, reseller, partnership, investment, loan, hire, lease, sponsorship, license and more",
-          "s": "beta"
+          "s": "live"
         },
         {
           "t": "Sign, pay and approve with Face ID",
-          "s": "beta"
+          "s": "live"
         },
         {
           "t": "Agent negotiation: your agent may settle inside limits you set",
-          "s": "beta"
+          "s": "live"
         }
       ]
     },
@@ -192,15 +191,15 @@
         },
         {
           "t": "Verified deals: closed in OnWise, or confirmed by the other side",
-          "s": "beta"
+          "s": "live"
         },
         {
           "t": "Reputation and Respect: partners score each other after a deal",
-          "s": "beta"
+          "s": "live"
         },
         {
           "t": "Radar: your agent finds partners and brings matches",
-          "s": "beta"
+          "s": "live"
         }
       ]
     }
@@ -230,17 +229,6 @@
         "t": "Learned",
         "d": "What agents learned from your edits."
       }
-    ]
-  },
-  "next": {
-    "title": "Coming next",
-    "lead": "Not built yet. We will add these as they are ready.",
-    "items": [
-      "Import from WhatsApp and Telegram",
-      "Push notifications",
-      "Send later, delivered at the time you set",
-      "Public company pages on the network",
-      "Bahasa Indonesia"
     ]
   }
 }

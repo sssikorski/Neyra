@@ -9,10 +9,9 @@ interface Props {
   screen: ScreenId;
   alt: string;
   flip?: boolean;
-  beta?: boolean;
   id?: string;
 }
-const { eyebrow, title, text, points = [], screen, alt, flip = false, beta = false, id } = Astro.props;
+const { eyebrow, title, text, points = [], screen, alt, flip = false, id } = Astro.props;
 ---
 <section class="section" id={id} aria-labelledby={id ? `${id}-h` : undefined}>
   <div class="container-site grid items-center gap-12 md:grid-cols-2 md:gap-16">

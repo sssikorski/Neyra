@@ -1,5 +1,5 @@
 // Copy check over the built site (dist/client/**/*.html) and src/content.
-// Fails on banned words, "Ghostdrive", and ROADMAP features outside the /product "Coming next" list.
+// Fails on banned words, "Ghostdrive", and ROADMAP features (not built, so not on the site).
 // Usage: npm run build && npm run check:copy
 import fs from 'node:fs';
 import path from 'node:path';
@@ -11,7 +11,7 @@ const BANNED = [
   'AI-powered', '10x', 'Ghostdrive', 'zero-knowledge', 'replaces your team', 'does everything',
   'trusted by', 'testimonial',
 ];
-// ROADMAP items: allowed only inside the "Coming next" block on /product.
+// ROADMAP items: not on the site.
 const ROADMAP = ['WhatsApp', 'Telegram', 'push notification', 'billing', 'Bahasa', 'public company pages', 'delivered at the time'];
 
 const esc = (s) => s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
@@ -40,12 +40,10 @@ for (const file of walk(root).filter((f) => f.endsWith('.html'))) {
     if (m) problems.push(`${page}: banned "${w}" ... ${text.slice(Math.max(0, m.index - 40), m.index + 40)}`);
   }
   if (page === '/product') {
-    // strip the Coming next block before checking roadmap terms
-    text = text.replace(/Coming next.*?Bahasa Indonesia/, ' ');
   }
   for (const w of ROADMAP) {
     const m = text.match(re(w));
-    if (m) problems.push(`${page}: roadmap term "${w}" outside Coming next ... ${text.slice(Math.max(0, m.index - 40), m.index + 40)}`);
+    if (m) problems.push(`${page}: roadmap term "${w}" (not built) ... ${text.slice(Math.max(0, m.index - 40), m.index + 40)}`);
   }
 }
 // Source content too (catches copy not yet on a page).

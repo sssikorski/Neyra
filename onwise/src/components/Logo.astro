@@ -1,9 +1,8 @@
 ---
-// The OnWise mark from the OnWise Light prototype (public/brand/). Dark mark on light, light mark on dark.
+// The OnWise mark from the OnWise Light prototype (public/brand/), without a wordmark. Dark mark on light, light mark on dark.
 interface Props { class?: string; inverted?: boolean }
 const { class: cls = '', inverted = false } = Astro.props;
 ---
-<span class={`inline-flex items-center gap-2 font-semibold tracking-[-0.045em] text-[21px] ${cls}`}>
-  <img src={inverted ? '/brand/mark-light.png' : '/brand/mark-dark.png'} alt="" width="30" height="30" class="h-[30px] w-[30px] object-contain" />
-  <span class={inverted ? 'text-white' : 'text-ink'}>OnWise</span>
+<span class={`inline-flex items-center ${cls}`}>
+  <img src={inverted ? '/brand/mark-light.png' : '/brand/mark-dark.png'} alt="OnWise" width="34" height="34" class="h-[34px] w-[34px] object-contain" />
 </span>

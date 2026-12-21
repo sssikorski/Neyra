@@ -15,7 +15,7 @@
   "agents": [
     { "t": "Agents ask first", "d": "An agent says what it will do and waits for your yes." },
     { "t": "Limits you set", "d": "An agent may settle inside limits you set. Outside them, you decide." },
-    { "t": "Face ID on what matters", "d": "Signing, paying and approving ask for Face ID.", "beta": true },
+    { "t": "Face ID on what matters", "d": "Signing, paying and approving ask for Face ID." },
     { "t": "Decisions in one place", "d": "What agents prepared and what needs your OK sits in Decisions." }
   ],
   "contact": "Questions about security? Write to us at"

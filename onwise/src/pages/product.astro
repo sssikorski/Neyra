@@ -53,25 +53,4 @@ import c from '../content/product.json';
     </div>
   </section>
 
-  <section class="pb-20 md:pb-28" aria-labelledby="next-h">
-    <div class="container-site grid gap-6 md:grid-cols-2">
-      <div class="card reveal p-7 md:p-9">
-        <h2 id="next-h" class="text-[26px]">{c.next.title}</h2>
-        <p class="mt-2 text-ink-2">{c.next.lead}</p>
-        <ul class="mt-5 space-y-2.5">
-          {c.next.items.map((n) => <li class="flex gap-3"><span class="mt-[9px] h-1.5 w-1.5 shrink-0 rounded-full bg-muted" aria-hidden="true"></span>{n}</li>)}
-        </ul>
-      </div>
-      <div class="card reveal flex flex-col justify-between gap-6 p-7 md:p-9">
-        <div>
-          <h2 class="text-[26px]">Ready for your team.</h2>
-          <p class="mt-2 text-ink-2">OnWise Free and OnWise Pro are for teams on Wise Office. Sign in with your work email, or see the Wise Office plans.</p>
-        </div>
-        <div class="flex flex-col gap-3 sm:flex-row">
-          <CtaButton />
-          <a href="/pricing" class="btn btn-secondary">See pricing</a>
-        </div>
-      </div>
-    </div>
-  </section>
 </Base>

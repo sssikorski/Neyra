@@ -19,18 +19,15 @@
     },
     {
       "t": "Verified deals",
-      "d": "A deal counts as verified when it was closed in OnWise, or the other side confirmed it.",
-      "beta": true
+      "d": "A deal counts as verified when it was closed in OnWise, or the other side confirmed it."
     },
     {
       "t": "Respect",
-      "d": "After a deal, partners score each other from -10 to +10. It adds up to a reputation.",
-      "beta": true
+      "d": "After a deal, partners score each other from -10 to +10. It adds up to a reputation."
     },
     {
       "t": "Radar",
-      "d": "Your agent looks for partners that fit and brings you matches.",
-      "beta": true
+      "d": "Your agent looks for partners that fit and brings you matches."
     }
   ],
   "examplesTitle": "What a guest sees",
