@@ -75,6 +75,31 @@ export function initAgents() {
     io.observe(root);
   });
 
+  // Departments: one tour through the characters, then the visitor picks.
+  document.querySelectorAll<HTMLElement>('[data-crew]').forEach((root) => {
+    const btns = Array.from(root.querySelectorAll<HTMLButtonElement>('[data-crew-pick]'));
+    const panels = Array.from(root.querySelectorAll<HTMLElement>('[data-crew-panel]'));
+    let timer = 0;
+    const pick = (i: number) => {
+      btns.forEach((b, j) => b.setAttribute('aria-pressed', String(j === i)));
+      panels.forEach((p, j) => { p.hidden = j !== i; });
+      const a = btns[i].querySelector<HTMLElement>('[data-agent]')!;
+      a.classList.remove('is-pop');
+      void a.offsetWidth;
+      a.classList.add('is-pop');
+    };
+    btns.forEach((b, i) => b.addEventListener('click', () => { clearInterval(timer); pick(i); }));
+    if (reduced) return;
+    const io = new IntersectionObserver((entries) => {
+      if (!entries.some((e) => e.isIntersecting)) return;
+      io.disconnect();
+      let i = 0;
+      timer = window.setInterval(() => { i += 1; pick(i % btns.length); if (i === btns.length) clearInterval(timer); }, 3200);
+    }, { threshold: 0.4 });
+    io.observe(root.querySelector('.crew-panels')!);
+    root.addEventListener('pointerenter', () => clearInterval(timer));
+  });
+
   // Get OnWise dialog: the agent reacts to the answer under the cursor.
   const dialog = document.getElementById('get-dialog');
   const face = dialog?.querySelector('[data-get-agent] [data-agent]');

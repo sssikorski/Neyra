@@ -1,0 +1,43 @@
+---
+/** The nine AI departments as characters. Pick one to see what it does and what its day looks like. */
+import Crew, { type Dept } from './Crew.astro';
+import data from '../content/departments.json';
+const drop = [-14, 9, -6, 12, -10, 7, 14, -8, 10];
+---
+<section id="departments" class="section scroll-mt-12" aria-labelledby="dep-h">
+  <div class="container-site" data-crew>
+    <div class="split reveal">
+      <div>
+        <p class="eyebrow">{data.eyebrow}</p>
+        <h2 id="dep-h" class="h-big mt-3">{data.title.split(/(?<=\.) /).map((l) => <span class="block">{l} </span>)}</h2>
+      </div>
+      <p class="lead"><b>{data.strong}</b> {data.lead}</p>
+    </div>
+    <div class="crew-row reveal" role="group" aria-label="Departments">
+      {data.items.map((d, i) => (
+        <button type="button" class="crew-b" data-crew-pick={d.id} aria-pressed={i === 0 ? 'true' : 'false'} style={`--k:${i};--r:${drop[i]}deg`}>
+          <Crew dept={d.id as Dept} size="100%" delay={i * 0.6} />
+          <span class="crew-name">{d.name}</span>
+        </button>
+      ))}
+    </div>
+    <div class="crew-panels reveal">
+      {data.items.map((d, i) => (
+        <article class="flat crew-panel" data-crew-panel={d.id} hidden={i !== 0}>
+          <div class="crew-text">
+            <h3 class="h-tile">{d.name}</h3>
+            <p class="mt-1.5 text-ink-2">{d.line}</p>
+            <ul class="crew-does">{d.does.map((t) => <li>{t}</li>)}</ul>
+          </div>
+          <div class="crew-ui" aria-hidden="true">
+            <div class="crew-sheet">
+              <p class="crew-sheet-h"><span>{d.head}</span><span class="chip chip-example">Example</span></p>
+              {d.rows.map(([t, s], j) => <p class="crew-line" style={`--j:${j}`}><span>{t}</span><span class:list={['crew-tag', s === 'Needs you' && 'is-you']}>{s}</span></p>)}
+            </div>
+            <p class="crew-say"><Crew dept={d.id as Dept} size="38px" /><span><b>{d.name}</b><span>{d.say}</span></span></p>
+          </div>
+        </article>
+      ))}
+    </div>
+  </div>
+</section>

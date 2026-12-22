@@ -7,7 +7,7 @@ interface Props { idPrefix?: string }
 const { idPrefix = '' } = Astro.props;
 const states = data.states as { m: Mood; t: string; d: string }[];
 ---
-<section class="section pt-6 md:pt-8" aria-labelledby={`${idPrefix}meet-h`}>
+<section class="section" aria-labelledby={`${idPrefix}meet-h`}>
   <div class="container-site">
     <div class="max-w-2xl reveal">
       <p class="eyebrow">{data.eyebrow}</p>

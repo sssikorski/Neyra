@@ -1,0 +1,39 @@
+---
+/** A department's agent: same goggle eyes as our main agent, its own silhouette, colour and habit. */
+export type Dept = 'finance' | 'sales' | 'marketing' | 'people' | 'legal' | 'operations' | 'client' | 'it' | 'content';
+interface Props { dept: Dept; size?: string; delay?: number; class?: string }
+const { dept, size = '96px', delay = 0, class: cls = '' } = Astro.props;
+const round = (f: (a: number) => number, n = 96) => 'M' + Array.from({ length: n }, (_, i) => { const a = (i / n) * Math.PI * 2; const r = f(a); return `${(100 + r * Math.sin(a)).toFixed(1)} ${(95 - r * Math.cos(a)).toFixed(1)}`; }).join('L') + 'Z';
+const COLOR: Record<Dept, string> = { finance: '#0FA36B', sales: '#2C55F0', marketing: '#FF5436', people: '#FFB020', legal: '#8F4E33', operations: '#12A5C6', client: '#FF6FA8', it: '#5D687B', content: '#93B92A' };
+// eye centre y, eye radii (left, right), pupil radii, pupil shift y
+const EYES: Record<Dept, [number, number, number, number, number, number]> = {
+  finance: [102, 25, 25, 12, 12, 1], sales: [120, 19, 25, 9, 12, -3], marketing: [98, 26, 26, 6.5, 6.5, 0], people: [112, 24, 24, 12, 12, 0], legal: [100, 24, 24, 12, 12, 2],
+  operations: [98, 23, 23, 11, 11, 0], client: [88, 25, 25, 12, 12, 0], it: [118, 24, 24, 11, 11, 0], content: [112, 23, 23, 11, 11, 5],
+};
+const [ey, rl, rr, pl, pr, ps] = EYES[dept];
+const xl = 100 - rl * 0.72, xr = 100 + rr * 0.72;
+const c = COLOR[dept];
+---
+<span class:list={['agent crew', `crew-${dept}`, cls]} data-agent style={`--as:${size};--ad:-${delay}s;--cc:${c}`} aria-hidden="true">
+  <svg viewBox="10 4 180 186" focusable="false">
+    <ellipse class="ag-shadow" cx="100" cy="179" rx="66" ry="9" fill="url(#ag-shadow)" />
+    <g class="ag-bob"><g class="ag-pop"><g class="crew-act">
+      <g class="crew-body" fill={c}>
+        {dept === 'finance' && <><path d={round((a) => 74 + 2.6 * Math.cos(16 * a), 160)} /><circle cx="100" cy="95" r="61" fill="none" stroke="#fff" stroke-opacity=".28" stroke-width="4" /></>}
+        {dept === 'sales' && <path d="M100 50 149 140H51Z" stroke={c} stroke-width="62" stroke-linejoin="round" />}
+        {dept === 'marketing' && <path d={round((a) => 69 + 8 * Math.cos(9 * a), 126)} />}
+        {dept === 'people' && <><circle cx="64" cy="55" r="36" /><circle cx="136" cy="55" r="36" /><rect x="24" y="66" width="152" height="105" rx="48" /></>}
+        {dept === 'legal' && <path d="M91 22q9-7 18 0c17 12 34 15 50 16 8 1 13 6 13 14 1 58-15 98-63 118q-9 4-18 0C43 150 27 110 28 52c0-8 5-13 13-14 16-1 33-4 50-16Z" />}
+        {dept === 'operations' && <path d={round((a) => 69 + 7 * Math.tanh(2.6 * Math.cos(8 * a)), 160)} />}
+        {dept === 'client' && <path d="M82 24h36c36 0 60 24 60 60s-24 60-60 60h-8l-42 26c-7 4-14-1-13-9l3-22C36 128 22 110 22 84c0-36 24-60 60-60Z" />}
+        {dept === 'it' && <><path class="crew-shackle" d="M66 84V54a34 34 0 0 1 68 0v30" fill="none" stroke={c} stroke-opacity=".75" stroke-width="17" /><rect x="28" y="68" width="144" height="103" rx="40" /></>}
+        {dept === 'content' && <><path d="M58 19h58q8 0 14 6l32 32q6 6 6 14v74a26 26 0 0 1-26 26H58a26 26 0 0 1-26-26V45a26 26 0 0 1 26-26Z" /><path class="crew-fold" d="M118 20v32q0 16 16 16h33q-1-6-5-11l-33-32q-5-5-11-5Z" fill="#fff" fill-opacity=".42" /></>}
+      </g>
+      <g class="ag-f is-on"><g class="ag-look">
+        {dept === 'people'
+          ? <path d="M64 128v-4a18 18 0 0 1 36 0v4-4a18 18 0 0 1 36 0v4" class="ag-l" stroke-width="10.5" />
+          : <g clip-path={dept === 'legal' ? 'url(#ag-lid)' : undefined}><g class="ag-blink"><circle cx={xl} cy={ey} r={rl} fill="#fff" /><circle cx={xr} cy={ey} r={rr} fill="#fff" /><g class="ag-pupils"><circle cx={xl + 1.5} cy={ey + ps} r={pl} fill="#0A0B0F" /><circle cx={xr + 1.5} cy={ey + ps} r={pr} fill="#0A0B0F" /></g></g></g>}
+      </g></g>
+    </g></g></g>
+  </svg>
+</span>

@@ -1,8 +1,7 @@
 ---
-import MeetAgent from '../components/MeetAgent.astro';
+import Crew from '../components/Crew.astro';
+import Departments from '../components/Departments.astro';
 import Agent from '../components/Agent.astro';
-import UseCases from '../components/UseCases.astro';
-import office from '../content/office.json';
 import Base from '../layouts/Base.astro';
 import AppPhone from '../components/AppPhone.astro';
 import CtaButton from '../components/CtaButton.astro';
@@ -13,8 +12,6 @@ import Outcomes from '../components/Outcomes.astro';
 import AllInOne from '../components/AllInOne.astro';
 import AgentLimit from '../components/AgentLimit.astro';
 import Compare from '../components/Compare.astro';
-import NetworkFinder from '../components/NetworkFinder.astro';
-import network from '../content/network.json';
 import home from '../content/home.json';
 import { EVENTS } from '../lib/site';
 
@@ -26,12 +23,12 @@ const { hero, outcomes, club, allInOne, story, limit, bento, compare, control, p
     <div class="aurora" aria-hidden="true"><span></span><span></span><span></span></div>
     <div class="container-site relative grid items-center gap-14 lg:grid-cols-[1.3fr_1fr] lg:gap-6">
       <div>
-        <p class="rise hero-pill" style="--i:0"><span class="hero-pill-dot" aria-hidden="true"></span>{hero.eyebrow}</p>
+        <p class="rise hero-pill" style="--i:0">{hero.eyebrow}</p>
         <h1 id="hero-h" class="h-hero mt-6">
           {hero.headline.split(/(?<=,) /).map((l, i) => <span class="rise block" style={`--i:${1 + i * 0.5}`}>{l}</span>)}
           {hero.sub.split(/(?<=\.) /).map((l, i) => <span class="rise block text-muted" style={`--i:${2 + i * 0.5}`}>{l}</span>)}
         </h1>
-        <p class="rise lead mt-6 max-w-[34rem]" style="--i:3">{hero.line}</p>
+        <p class="rise lead mt-6 max-w-[34rem]" style="--i:3"><b>{hero.line.split(/(?<=\.) /)[0]}</b> {hero.line.split(/(?<=\.) /).slice(1).join(' ')}</p>
         <div class="rise mt-9 flex flex-col gap-3 sm:flex-row" style="--i:4">
           <CtaButton label={hero.primary} event={EVENTS.heroCta} class="btn-shine" />
           <a href="#all-in-one" class="btn btn-secondary">{hero.secondary} <svg aria-hidden="true" viewBox="0 0 16 16" class="h-4 w-4"><path d="M8 3v10m0 0 4-4m-4 4-4-4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
@@ -41,9 +38,9 @@ const { hero, outcomes, club, allInOne, story, limit, bento, compare, control, p
 
       <div class="hero-phone relative mx-auto w-full max-w-[330px]">
         <ul class="hero-cards" aria-hidden="true">
-          {hero.cards.map((c, i) => (
+          {hero.cards.slice(0, 2).map((c, i) => (
             <li class={`hero-card hero-card-${i}`}>
-              <Agent mood={(['excited', 'done', 'listening'] as const)[i]} size="46px" delay={i} />
+              <Crew dept={(['sales', 'finance'] as const)[i]} size="42px" delay={i} />
               <span class="min-w-0">
                 <span class="block text-[12px] font-semibold text-ink-2">{c.who} <span class="chip chip-example ml-1">Example</span></span>
                 <span class="block truncate text-[14px] font-semibold">{c.what}</span>
@@ -61,6 +58,8 @@ const { hero, outcomes, club, allInOne, story, limit, bento, compare, control, p
   </section>
 
   <!-- Outcomes first, then the tool that delivers them, then how it differs from the apps people use now -->
+  <Departments />
+
   <Outcomes data={outcomes} />
 
   <AllInOne data={allInOne} />
@@ -68,8 +67,6 @@ const { hero, outcomes, club, allInOne, story, limit, bento, compare, control, p
   <Compare data={compare} />
 
   <Club data={club} />
-
-  <NetworkFinder data={network.finder} idPrefix="home-" link />
 
   <!-- Story: your morning. Steps switch on their own; tap one to jump to it. -->
   <section id="how" class="section scroll-mt-12" aria-labelledby="how-h">
@@ -107,12 +104,10 @@ const { hero, outcomes, club, allInOne, story, limit, bento, compare, control, p
     </div>
   </section>
 
-  <MeetAgent />
-
   <AgentLimit data={limit} />
 
   <!-- Built for deals -->
-  <section class="section pt-6 md:pt-8" aria-labelledby="bento-h">
+  <section class="section" aria-labelledby="bento-h">
     <div class="container-site">
       <div class="max-w-2xl reveal">
         <p class="eyebrow">{bento.eyebrow}</p>
@@ -234,10 +229,8 @@ const { hero, outcomes, club, allInOne, story, limit, bento, compare, control, p
     </div>
   </section>
 
-  <UseCases cases={office.cases} eyebrow="Wise Office at work" idPrefix="home-" afterDark />
-
   <!-- Pricing teaser -->
-  <section class="section pt-6 md:pt-8" aria-labelledby="pt-h">
+  <section class="section" aria-labelledby="pt-h">
     <div class="container-site">
       <div class="flex flex-col gap-4 md:flex-row md:items-end md:justify-between reveal">
         <div>
@@ -257,8 +250,7 @@ const { hero, outcomes, club, allInOne, story, limit, bento, compare, control, p
       <div class="final-cta has-crew reveal">
         <div class="aurora aurora-soft" aria-hidden="true"><span></span><span></span></div>
         <div class="final-crew" aria-hidden="true">
-          <span><Agent mood="happy" size="clamp(72px, 9vw, 116px)" /><Agent mood="curious" size="clamp(60px, 7vw, 92px)" delay={1.3} /></span>
-          <span><Agent mood="gotit" size="clamp(72px, 9vw, 116px)" delay={2.1} /></span>
+          {(['finance', 'people', 'sales', 'client', 'legal', 'marketing', 'operations', 'content', 'it'] as const).map((d, i) => <Crew dept={d} size="clamp(44px, 6.6vw, 84px)" delay={i * 0.8} />)}
         </div>
         <div class="relative">
           <img src="/brand/mark-dark.png" alt="" width="56" height="56" class="mx-auto h-14 w-14 final-mark" />

@@ -6,7 +6,7 @@ const { data, idPrefix: idp = '', link = false } = Astro.props;
 // company tiles on the radar: initials and position in %
 const cos: [string, number, number][] = [['TF', 26, 62], ['NS', 12, 34], ['BS', 26, 16], ['KC', 42, 86], ['MC', 63, 20], ['AF', 70, 82], ['KL', 74, 50], ['HL', 88, 22], ['DL', 9, 80], ['LL', 90, 74]];
 ---
-<section class="section pt-6 md:pt-8" aria-labelledby={`${idp}finder-h`}>
+<section class="section" aria-labelledby={`${idp}finder-h`}>
   <div class="container-site grid items-center gap-10 lg:grid-cols-[1fr_1.05fr] lg:gap-16" data-finder data-phase="3">
     <div class="reveal">
       <p class="eyebrow">{data.eyebrow}</p>
