@@ -353,6 +353,33 @@
 
 ---
 
+### 22. Your Whole Company, in One Chat
+
+**OnWise, всё в одном** · для кого: владелец, CEO · около 58 с (153 слов) · ждёт утверждения · мужской голос из ролика 10
+
+> To close one deal, you open a messenger, an inbox, a CRM, a signing tool, and a chatbot that has never heard of your company.
+>
+> OnWise is one messenger with your whole company inside.
+>
+> We build an AI copy of your business: a CEO agent, then Finance, Sales, Legal and more, each lead running its own team of agents.
+>
+> Ask anything, and it answers from your company brain: your files, your deals, your conversations.
+>
+> Now write one line: find us a buyer in Jakarta.
+>
+> Sales searches the network and brings you a match. You talk, you call, and the notes write themselves.
+>
+> Legal drafts the contract, and your agents settle the details with theirs, inside the limits you set.
+>
+> It's all encrypted, and nothing is signed or paid without you.
+>
+> You sign, and the deal closes in the chat where it began.
+>
+> OnWise. Your whole company, in one chat. See it at onwise.ai.
+
+- **На экране:** пять иконок сервисов → один чат → дерево отделов: CEO-агент, руководители, их агенты → ответ из Company Brain с источником → строка «Find us a buyer in Jakarta» → подбор Tidal Foods → звонок и заметки → договор от Legal → агенты двух компаний согласуют условия → Face ID → чат отдаляется: внутри карта всей компании, рядом другие компании сети.
+- **Проверить:** функции взяты с onwise.ai и wisedata.sg/onwise. Компании и суммы — пример. Не говорить «данные не покидают компанию»: по onwise.ai это верно только с private node.
+
 ## 6. Порядок выпуска
 
 Боль, деньги и доверие чередуем, чтобы лента не повторялась.
