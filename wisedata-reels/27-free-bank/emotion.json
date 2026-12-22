@@ -1,0 +1,123 @@
+[
+ {
+  "id": "hook",
+  "cue": "hook",
+  "text": "You opened a bank by accident. You lend your clients money, and you charge them nothing.",
+  "viewer_feels": "удивление, потом укол",
+  "level": 6,
+  "pace": 3.0,
+  "pause_before": 0.15,
+  "direction": "Dry, knowing irony with a slight smile. Plain on the first sentence, then pointed, stress on 'nothing'.",
+  "gain": 0
+ },
+ {
+  "id": "late",
+  "cue": "late",
+  "text": "When a customer in Singapore pays late, it's sixty-six days late on average.",
+  "viewer_feels": "холод, счёт на деньги",
+  "level": 6,
+  "pace": 3.1,
+  "pause_before": 0.5,
+  "direction": "Serious and matter of fact, like reading a bank statement. Firm stress on 'sixty-six days'.",
+  "gain": 0
+ },
+ {
+  "id": "pay",
+  "cue": "pay",
+  "text": "Your team gets paid on time. Your landlord gets paid on time. The only one who waits is you.",
+  "viewer_feels": "обида, узнавание",
+  "level": 8,
+  "pace": 3.0,
+  "pause_before": 0.4,
+  "direction": "Steady rhythm on the first two sentences, then lower and direct, strong stress on 'you'.",
+  "gain": 0.6
+ },
+ {
+  "id": "ask",
+  "cue": "ask",
+  "text": "And nobody chases it, because nobody likes asking for money.",
+  "viewer_feels": "неловкая усмешка",
+  "level": 5,
+  "pace": 3.2,
+  "pause_before": 0.4,
+  "direction": "Warm and human, a small smile of recognition, conversational.",
+  "gain": -0.4
+ },
+ {
+  "id": "agent",
+  "cue": "agent",
+  "text": "So give it to someone who doesn't blush.",
+  "viewer_feels": "облегчение, улыбка",
+  "level": 6,
+  "pace": 3.2,
+  "pause_before": 0.5,
+  "direction": "Bright and playful, a confident smile, stress on 'doesn't blush'.",
+  "gain": 0.3
+ },
+ {
+  "id": "work",
+  "cue": "agent",
+  "text": "On OnWise, your finance agent checks every invoice, finds what's late, and writes a polite reminder with the right amount.",
+  "viewer_feels": "уверенность",
+  "level": 5,
+  "pace": 3.5,
+  "pause_before": 0.3,
+  "direction": "Brisk, clear and assured, a light rhythm, moving forward all the time.",
+  "gain": 0
+ },
+ {
+  "id": "ok",
+  "cue": "ok",
+  "text": "You read it, you tap OK, and you get back to work.",
+  "viewer_feels": "лёгкость",
+  "level": 6,
+  "pace": 3.3,
+  "pause_before": 0.35,
+  "direction": "Easy and relaxed, a smile, stress on 'OK'.",
+  "gain": 0.2
+ },
+ {
+  "id": "enc",
+  "cue": "enc",
+  "text": "Every message is encrypted, and no money moves without you.",
+  "viewer_feels": "защищённость",
+  "level": 4,
+  "pace": 3.2,
+  "pause_before": 0.35,
+  "direction": "Even, solid and calm, a plain fact. Stress on 'without you'.",
+  "gain": -0.3
+ },
+ {
+  "id": "dream",
+  "cue": "dream",
+  "text": "Now picture the last day of the month. Your team is paid, your rent is paid,",
+  "viewer_feels": "тепло, ожидание",
+  "level": 7,
+  "pace": 3.0,
+  "pause_before": 0.55,
+  "direction": "Warm and calm, painting a picture, unhurried, in a clear full voice.",
+  "gain": -0.3
+ },
+ {
+  "id": "you",
+  "cue": "dream",
+  "text": "and for once, so are you.",
+  "viewer_feels": "справедливость, пик ролика",
+  "level": 9,
+  "pace": 2.8,
+  "pause_before": 0.6,
+  "direction": "Simple, warm and certain, with a quiet smile. Clear full voice, clean stress on 'you'.",
+  "gain": 0.6
+ },
+ {
+  "id": "brand",
+  "cue": "brand",
+  "text": "Close the free bank. Start with a free diagnosis at wisedata.sg.",
+  "viewer_feels": "решимость",
+  "level": 7,
+  "pace": 3.0,
+  "pause_before": 1.0,
+  "direction": "Confident and warm, a clear call to act, with a smile.",
+  "gain": 0.4
+ }
+]

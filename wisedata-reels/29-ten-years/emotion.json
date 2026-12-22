@@ -1,0 +1,123 @@
+[
+ {
+  "id": "hook",
+  "cue": "hook",
+  "text": "Your best employee just resigned. Two weeks' notice, and ten years in their head.",
+  "viewer_feels": "удар в живот",
+  "level": 7,
+  "pace": 2.9,
+  "pause_before": 0.15,
+  "direction": "Serious and quiet news told to a friend, clear full voice. Stress on 'best' and on 'ten years'.",
+  "gain": 0.2
+ },
+ {
+  "id": "know",
+  "cue": "know",
+  "text": "Which client only signs after lunch. Which supplier always pads the quote. Why you stopped working with the last one.",
+  "viewer_feels": "узнавание, улыбка",
+  "level": 5,
+  "pace": 3.2,
+  "pause_before": 0.45,
+  "direction": "Knowing and conversational, small details told with a slight smile, each one distinct.",
+  "gain": -0.2
+ },
+ {
+  "id": "hand",
+  "cue": "hand",
+  "text": "They'll write you a handover. It'll be four pages.",
+  "viewer_feels": "горькая ирония",
+  "level": 6,
+  "pace": 2.9,
+  "pause_before": 0.4,
+  "direction": "Dry irony, flat and plain, stress on 'four pages'.",
+  "gain": 0
+ },
+ {
+  "id": "walk",
+  "cue": "hand",
+  "text": "The rest walks out of the door.",
+  "viewer_feels": "потеря",
+  "level": 8,
+  "pace": 2.7,
+  "pause_before": 0.4,
+  "direction": "Lower and heavier, simple and honest, stress on 'the rest'.",
+  "gain": 0.5
+ },
+ {
+  "id": "rent",
+  "cue": "rent",
+  "text": "You never owned what they knew. You rented it, one salary at a time.",
+  "viewer_feels": "укол правдой",
+  "level": 7,
+  "pace": 3.0,
+  "pause_before": 0.45,
+  "direction": "A hard truth said with respect, direct and firm, stress on 'rented'.",
+  "gain": 0.3
+ },
+ {
+  "id": "keep",
+  "cue": "keep",
+  "text": "Wise Data keeps it in the company: every deal, every decision, and the reason why, encrypted, in one company brain.",
+  "viewer_feels": "надежда, порядок",
+  "level": 6,
+  "pace": 3.4,
+  "pause_before": 0.55,
+  "direction": "Warm and brighter, the good news arrives. Confident and clear, stress on 'in the company' and on 'the reason why'.",
+  "gain": 0.3
+ },
+ {
+  "id": "monday",
+  "cue": "monday",
+  "text": "So the new person starts on Monday and asks, how do we handle this client?",
+  "viewer_feels": "любопытство",
+  "level": 6,
+  "pace": 3.3,
+  "pause_before": 0.4,
+  "direction": "Light and natural storytelling, the question curious and a little shy.",
+  "gain": -0.2
+ },
+ {
+  "id": "ans",
+  "cue": "monday",
+  "text": "And the answer is there, with where it came from.",
+  "viewer_feels": "облегчение",
+  "level": 7,
+  "pace": 3.1,
+  "pause_before": 0.3,
+  "direction": "Relief and quiet satisfaction, a smile, stress on 'there'.",
+  "gain": 0.3
+ },
+ {
+  "id": "wish",
+  "cue": "wish",
+  "text": "And when your best people leave, you shake their hand, you wish them well,",
+  "viewer_feels": "тепло",
+  "level": 7,
+  "pace": 3.0,
+  "pause_before": 0.55,
+  "direction": "Warm and sincere, unhurried, in a clear full voice.",
+  "gain": -0.3
+ },
+ {
+  "id": "mean",
+  "cue": "wish",
+  "text": "and you mean it.",
+  "viewer_feels": "достоинство, пик ролика",
+  "level": 9,
+  "pace": 2.8,
+  "pause_before": 0.5,
+  "direction": "Simple, warm and certain. Clear full voice, clean stress on 'mean'.",
+  "gain": 0.6
+ },
+ {
+  "id": "brand",
+  "cue": "brand",
+  "text": "Build a company that remembers. Start with a free diagnosis at wisedata.sg.",
+  "viewer_feels": "решимость",
+  "level": 7,
+  "pace": 3.0,
+  "pause_before": 1.0,
+  "direction": "Confident and warm, a sincere invitation, stress on 'remembers'.",
+  "gain": 0.4
+ }
+]

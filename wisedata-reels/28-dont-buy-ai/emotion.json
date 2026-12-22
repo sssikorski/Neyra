@@ -1,0 +1,123 @@
+[
+ {
+  "id": "hook",
+  "cue": "hook",
+  "text": "Don't buy AI. Not from us, not from anyone. Not yet.",
+  "viewer_feels": "удивление",
+  "level": 7,
+  "pace": 2.8,
+  "pause_before": 0.15,
+  "direction": "Direct and calm, eye to eye. Firm on 'Don't buy AI', short clear sentences, stress on 'yet'.",
+  "gain": 0.3
+ },
+ {
+  "id": "demo",
+  "cue": "demo",
+  "text": "You've seen the demo, and it was beautiful. Then Monday came, and your team went back to doing it by hand.",
+  "viewer_feels": "узнавание, досада",
+  "level": 6,
+  "pace": 3.2,
+  "pause_before": 0.5,
+  "direction": "Impressed and light on the first sentence, then dry and flat, stress on 'by hand'.",
+  "gain": 0
+ },
+ {
+  "id": "task",
+  "cue": "task",
+  "text": "So here's how we do it. Pick one task, the one your team hates.",
+  "viewer_feels": "интерес",
+  "level": 6,
+  "pace": 3.0,
+  "pause_before": 0.45,
+  "direction": "Energetic and practical, leaning in, stress on 'one task' and on 'hates'.",
+  "gain": 0.3
+ },
+ {
+  "id": "base",
+  "cue": "base",
+  "text": "We write down what it costs you today: the hours, the people, the mistakes.",
+  "viewer_feels": "трезвость",
+  "level": 5,
+  "pace": 3.1,
+  "pause_before": 0.35,
+  "direction": "Serious and precise, a clear list, each item distinct.",
+  "gain": -0.2
+ },
+ {
+  "id": "run",
+  "cue": "run",
+  "text": "Then AI agents do the same task on your own files, and your people judge the result.",
+  "viewer_feels": "любопытство, контроль",
+  "level": 6,
+  "pace": 3.3,
+  "pause_before": 0.35,
+  "direction": "Brighter and confident, moving forward, stress on 'your people'.",
+  "gain": 0.1
+ },
+ {
+  "id": "stop",
+  "cue": "stop",
+  "text": "If the number doesn't move, you stop.",
+  "viewer_feels": "доверие",
+  "level": 8,
+  "pace": 2.8,
+  "pause_before": 0.4,
+  "direction": "Completely honest and calm, a plain promise, firm stress on 'you stop'.",
+  "gain": 0.5
+ },
+ {
+  "id": "next",
+  "cue": "stop",
+  "text": "If it does, we take the next task, and the next.",
+  "viewer_feels": "азарт",
+  "level": 6,
+  "pace": 3.2,
+  "pause_before": 0.35,
+  "direction": "Optimistic, with growing energy and a smile.",
+  "gain": 0.2
+ },
+ {
+  "id": "enc",
+  "cue": "enc",
+  "text": "Your files stay encrypted, and nothing is sent without your yes.",
+  "viewer_feels": "защищённость",
+  "level": 4,
+  "pace": 3.2,
+  "pause_before": 0.35,
+  "direction": "Even, solid and calm, a plain fact. Stress on 'your yes'.",
+  "gain": -0.3
+ },
+ {
+  "id": "board",
+  "cue": "board",
+  "text": "Now picture your next board meeting. Someone asks, what did AI do for us?",
+  "viewer_feels": "напряжение",
+  "level": 7,
+  "pace": 3.0,
+  "pause_before": 0.5,
+  "direction": "Building a scene, calm and slightly tense, the question sounds sceptical.",
+  "gain": -0.2
+ },
+ {
+  "id": "page",
+  "cue": "board",
+  "text": "And you show them one page.",
+  "viewer_feels": "гордость, пик ролика",
+  "level": 9,
+  "pace": 2.7,
+  "pause_before": 0.7,
+  "direction": "Quiet confidence, certain and unhurried, with a slight smile. Clean stress on 'one page'.",
+  "gain": 0.6
+ },
+ {
+  "id": "brand",
+  "cue": "brand",
+  "text": "Bring us the task you hate. The diagnosis is free, at wisedata.sg.",
+  "viewer_feels": "решимость",
+  "level": 7,
+  "pace": 3.0,
+  "pause_before": 1.0,
+  "direction": "Warm, confident invitation, with a smile, stress on 'hate' and on 'free'.",
+  "gain": 0.4
+ }
+]

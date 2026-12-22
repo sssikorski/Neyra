@@ -516,6 +516,86 @@
 | And you say no. | ком в горле, пик ролика | 9 | просто и уверенно, перед фразой пауза |
 | Give yourself that holiday. Start with a free diagnosis at wisedata.sg. | решимость | 7 | тёплое приглашение |
 
+### 27. The Free Bank
+
+**OnWise, финансы** · для кого: владелец, CFO · 50,8 с (141 слов) · снят в `27-free-bank` без согласования, по прямому поручению
+
+- **Идея:** вы случайно открыли банк: кредитуете клиентов бесплатно.
+- **Что покупает клиент:** деньги вовремя и конец неловких напоминаний.
+- **Проверить:** Coface APAC Payment Survey 2026: 152 компании Сингапура, средняя задержка 66,3 дня, источник на экране. «Все получили деньги» это картина цели, а не обещание. Как напоминание доходит до клиента вне OnWise, в ролике не утверждаем: показано только «Sent».
+
+**Шкала эмоций**
+
+| Фраза | Чувство зрителя | Сила |
+|---|---|---|
+| You opened a bank by accident. You lend your clients money, and you charge them nothing. | удивление, потом укол | 6 |
+| When a customer in Singapore pays late, it's sixty-six days late on average. | холод, счёт на деньги | 6 |
+| Your team gets paid on time. Your landlord gets paid on time. The only one who waits is you. | обида, узнавание | 8 |
+| And nobody chases it, because nobody likes asking for money. | неловкая усмешка | 5 |
+| So give it to someone who doesn't blush. | облегчение, улыбка | 6 |
+| On OnWise, your finance agent checks every invoice, finds what's late, and writes a polite reminder with the right amount. | уверенность | 5 |
+| You read it, you tap OK, and you get back to work. | лёгкость | 6 |
+| Every message is encrypted, and no money moves without you. | защищённость | 4 |
+| Now picture the last day of the month. Your team is paid, your rent is paid, | тепло, ожидание | 7 |
+| and for once, so are you. | справедливость, пик ролика | 9 |
+| Close the free bank. Start with a free diagnosis at wisedata.sg. | решимость | 7 |
+
+### 28. Don’t Buy AI
+
+**Wise Data, предложение** · для кого: владелец, CEO, кто уже обжёгся на AI · LEN28 с (138 слов) · снят в `28-dont-buy-ai` без согласования, по прямому поручению
+
+- **Идея:** не покупайте AI, пока он не сделал одну вашу задачу.
+- **Что покупает клиент:** доказательство на одной странице вместо обещаний.
+- **Проверить:** Порядок работы с сайта (How we measure): замер до, та же задача на пилоте, люди судят результат, решение «расширить, изменить или остановить». 14 и 3 часа это пример. Стоимость пилота не названа.
+
+**Шкала эмоций**
+
+| Фраза | Чувство зрителя | Сила |
+|---|---|---|
+| Don't buy AI. Not from us, not from anyone. Not yet. | удивление | 7 |
+| You've seen the demo, and it was beautiful. Then Monday came, and your team went back to doing it by hand. | узнавание, досада | 6 |
+| So here's how we do it. Pick one task, the one your team hates. | интерес | 6 |
+| We write down what it costs you today: the hours, the people, the mistakes. | трезвость | 5 |
+| Then AI agents do the same task on your own files, and your people judge the result. | любопытство, контроль | 6 |
+| If the number doesn't move, you stop. | доверие | 8 |
+| If it does, we take the next task, and the next. | азарт | 6 |
+| Your files stay encrypted, and nothing is sent without your yes. | защищённость | 4 |
+| Now picture your next board meeting. Someone asks, what did AI do for us? | напряжение | 7 |
+| And you show them one page. | гордость, пик ролика | 9 |
+| Bring us the task you hate. The diagnosis is free, at wisedata.sg. | решимость | 7 |
+
+### 29. Ten Years in Their Head
+
+**Wise Data, память компании** · для кого: владелец, COO, HR · около 52 с (139 слов) · **черновик на паузе** до решения по светлому стилю, `29-ten-years`
+
+- **Идея:** лучший сотрудник уходит и уносит десять лет в голове.
+- **Что покупает клиент:** компания, которая помнит, и спокойное прощание.
+- **Проверить:** Помнит то, что есть в файлах, чатах и встречах компании, а не мысли человека. «OnWise answers from your chats, calendar and Company Brain, and shows where the answer came from»: onwise.ai. Клиенты и даты это пример.
+
+**Шкала эмоций**
+
+| Фраза | Чувство зрителя | Сила |
+|---|---|---|
+| Your best employee just resigned. Two weeks' notice, and ten years in their head. | удар в живот | 7 |
+| Which client only signs after lunch. Which supplier always pads the quote. Why you stopped working with the last one. | узнавание, улыбка | 5 |
+| They'll write you a handover. It'll be four pages. | горькая ирония | 6 |
+| The rest walks out of the door. | потеря | 8 |
+| You never owned what they knew. You rented it, one salary at a time. | укол правдой | 7 |
+| Wise Data keeps it in the company: every deal, every decision, and the reason why, encrypted, in one company brain. | надежда, порядок | 6 |
+| So the new person starts on Monday and asks, how do we handle this client? | любопытство | 6 |
+| And the answer is there, with where it came from. | облегчение | 7 |
+| And when your best people leave, you shake their hand, you wish them well, | тепло | 7 |
+| and you mean it. | достоинство, пик ролика | 9 |
+| Build a company that remembers. Start with a free diagnosis at wisedata.sg. | решимость | 7 |
+
+### 30–32. Черновики на паузе
+
+Сценарии со шкалой эмоций готовы, видео нет: ждём решения по светлому стилю (`neo/`).
+
+- **30. The Free Chatbot** (`30-free-chatbot`): сотрудник вставляет договор клиента в бесплатный чат-бот; дайте команде свой AI. Источник: PagerDuty Shadow AI Survey 2026, 1250 офисных сотрудников в AU, JP, UK, US (66 % и 34 %). Сингапура в опросе нет.
+- **31. AI Will Lie to You** (`31-ai-will-lie`): AI соврёт вежливо и с цифрой жирным; один агент пишет, другой проверяет, ниже 85 переделывают.
+- **32. The Most Expensive Hour** (`32-expensive-hour`): вы заплатили шестерым, чтобы они забыли; звонок сам пишет заметки и шаги.
+
 ## 6. Порядок выпуска
 
 Боль, деньги и доверие чередуем, чтобы лента не повторялась.

@@ -1,0 +1,9 @@
+Don't buy AI. Not from us, not from anyone. Not yet.
+You've seen the demo, and it was beautiful. Then Monday came, and your team went back to doing it by hand.
+So here's how we do it. Pick one task, the one your team hates.
+We write down what it costs you today: the hours, the people, the mistakes.
+Then AI agents do the same task on your own files, and your people judge the result.
+If the number doesn't move, you stop. If it does, we take the next task, and the next.
+Your files stay encrypted, and nothing is sent without your yes.
+Now picture your next board meeting. Someone asks, what did AI do for us? And you show them one page.
+Bring us the task you hate. The diagnosis is free, at wisedata.sg.

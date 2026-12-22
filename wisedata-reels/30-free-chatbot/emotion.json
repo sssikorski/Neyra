@@ -1,0 +1,112 @@
+[
+ {
+  "id": "hook",
+  "cue": "hook",
+  "text": "Right now, someone on your team is pasting a client's contract into a free chatbot.",
+  "viewer_feels": "тревога",
+  "level": 7,
+  "pace": 3.1,
+  "pause_before": 0.15,
+  "direction": "Serious and close, telling a friend an uncomfortable truth, clear full voice. Stress on 'Right now' and on 'free'.",
+  "gain": 0.1
+ },
+ {
+  "id": "ban",
+  "cue": "ban",
+  "text": "You banned it. So they do it on their phone.",
+  "viewer_feels": "усмешка, узнавание",
+  "level": 6,
+  "pace": 3.0,
+  "pause_before": 0.45,
+  "direction": "Dry and knowing, a slight smile, stress on 'phone'.",
+  "gain": 0
+ },
+ {
+  "id": "stat",
+  "cue": "stat",
+  "text": "Two in three office workers have used AI their company never approved. One in three typed in customer data.",
+  "viewer_feels": "холод",
+  "level": 7,
+  "pace": 3.2,
+  "pause_before": 0.45,
+  "direction": "Grave and matter of fact, like bad news. Firm stress on 'Two in three' and on 'customer data'.",
+  "gain": 0.2
+ },
+ {
+  "id": "good",
+  "cue": "good",
+  "text": "And they're not bad people. They're your best people. They just want to finish by six.",
+  "viewer_feels": "сочувствие",
+  "level": 6,
+  "pace": 3.1,
+  "pause_before": 0.45,
+  "direction": "Warm and human, understanding, a small smile, stress on 'best'.",
+  "gain": -0.3
+ },
+ {
+  "id": "give",
+  "cue": "give",
+  "text": "So don't take AI away from them. Give them one that's yours.",
+  "viewer_feels": "перелом, сила",
+  "level": 8,
+  "pace": 2.9,
+  "pause_before": 0.5,
+  "direction": "Confident and bright, the turn of the story. Firm, stress on 'yours'.",
+  "gain": 0.6
+ },
+ {
+  "id": "own",
+  "cue": "own",
+  "text": "Wise Office reads the contract, checks the numbers and writes the reply, on hardware your company owns.",
+  "viewer_feels": "уверенность",
+  "level": 6,
+  "pace": 3.4,
+  "pause_before": 0.35,
+  "direction": "Brisk, clear and assured, moving forward, stress on 'your company owns'.",
+  "gain": 0.2
+ },
+ {
+  "id": "enc",
+  "cue": "enc",
+  "text": "Your files are encrypted, and what you share is protected with hybrid post-quantum encryption.",
+  "viewer_feels": "защищённость",
+  "level": 5,
+  "pace": 3.2,
+  "pause_before": 0.35,
+  "direction": "Even, solid and calm, a plain fact, every word clear.",
+  "gain": -0.2
+ },
+ {
+  "id": "pic",
+  "cue": "pic",
+  "text": "Now picture your biggest client asking, where does our data go?",
+  "viewer_feels": "напряжение",
+  "level": 7,
+  "pace": 3.0,
+  "pause_before": 0.55,
+  "direction": "Building a scene, calm, the question sounds serious and direct.",
+  "gain": -0.2
+ },
+ {
+  "id": "here",
+  "cue": "pic",
+  "text": "And you say, nowhere. It stays right here.",
+  "viewer_feels": "спокойная гордость, пик ролика",
+  "level": 9,
+  "pace": 2.8,
+  "pause_before": 0.75,
+  "direction": "Quiet confidence, simple and certain, with a slight smile. Clear full voice, clean stress on 'nowhere'.",
+  "gain": 0.6
+ },
+ {
+  "id": "brand",
+  "cue": "brand",
+  "text": "Give your team an AI you can trust. Start with a free diagnosis at wisedata.sg.",
+  "viewer_feels": "решимость",
+  "level": 7,
+  "pace": 3.1,
+  "pause_before": 1.0,
+  "direction": "Confident and warm, a clear invitation, with a smile, stress on 'trust'.",
+  "gain": 0.4
+ }
+]
