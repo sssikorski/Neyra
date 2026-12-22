@@ -380,6 +380,36 @@
 - **На экране:** пять иконок сервисов → один чат → дерево отделов: CEO-агент, руководители, их агенты → ответ из Company Brain с источником → строка «Find us a buyer in Jakarta» → подбор Tidal Foods → звонок и заметки → договор от Legal → агенты двух компаний согласуют условия → Face ID → чат отдаляется: внутри карта всей компании, рядом другие компании сети.
 - **Проверить:** функции взяты с onwise.ai и wisedata.sg/onwise. Компании и суммы — пример. Не говорить «данные не покидают компанию»: по onwise.ai это верно только с private node.
 
+### 23. Two Salaries for Nothing
+
+**Wise Office, главный продающий ролик** · для кого: владелец, CEO, COO · около 60 с (168 слов) · ждёт утверждения · мужской голос
+
+> If you have twenty people in your office, you may be paying two full salaries for nothing.
+>
+> Nobody is lazy. Office workers in Singapore say they lose more than an hour a day to inefficient work.
+>
+> Wise Office is built to take that work off their hands.
+>
+> You type one task: get the board pack ready for Thursday.
+>
+> Agents plan it, pull the numbers from your files and write it, and a reviewer checks it. If it scores below 85, it's redone before you see it.
+>
+> Ninety pages reach you as two.
+>
+> Your files are encrypted, the AI runs on hardware you own, and nothing is sent until you say yes.
+>
+> And don't take our word for it. Pick one task. We measure it before, we measure it after, and you decide with both numbers in front of you.
+>
+> One price for the whole company, however many people use it.
+>
+> Start with the free diagnosis at wisedata.sg. In two minutes, you'll see which work AI can take over.
+
+- **Опора:** формула ценности (результат, доверие, время, усилия), доказательство вместо обещания, снятие риска.
+- **На экране:** 20 человечков → от каждого откалывается час → часы складываются в два пустых красных кресла. Та же пара кресел возвращается в финале с вопросом «Your number?».
+- **Начала для теста:** A “If you have twenty people…”; B “Your most expensive software is the hour your team loses every day.”; C “Give us one task your team hates.”
+- **Расчёт:** 66 минут в день × 5 дней × 20 человек = 110 часов в неделю, больше двух полных ставок. Источник: опрос Notion, 1 000 офисных сотрудников Сингапура, самооценка; дата опроса не найдена.
+- **Проверить:** пилот платный (бесплатна только диагностика), «hardware you own» верно для установки на своём узле. Цена вплоть до лимита людей в плане.
+
 ## 6. Порядок выпуска
 
 Боль, деньги и доверие чередуем, чтобы лента не повторялась.
