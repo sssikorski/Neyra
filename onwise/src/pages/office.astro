@@ -8,6 +8,7 @@ import Base from '../layouts/Base.astro';
 import AppPhone from '../components/AppPhone.astro';
 import AppIcon from '../components/AppIcon.astro';
 import CurrencyToggle from '../components/CurrencyToggle.astro';
+import SeatPrice from '../components/SeatPrice.astro';
 import c from '../content/office.json';
 import pricing from '../content/pricing.json';
 import { site } from '../lib/site';
@@ -22,8 +23,8 @@ const first = c.apps.groups[0].items[0];
     <div class="container-site relative text-center">
       <img src="/brand/wise-office.webp" alt="Wise Office" width="96" height="96" class="rise wo-logo mx-auto h-24 w-24" style="--i:0" />
       <p class="rise eyebrow mt-6" style="--i:0.5">{c.hero.eyebrow}</p>
-      <h1 id="wo-h" class="rise h-hero mx-auto mt-4 max-w-4xl" style="--i:1">{c.hero.title}</h1>
-      <p class="rise mx-auto mt-5 max-w-2xl text-[clamp(1.15rem,2vw,1.4rem)] font-semibold tracking-[-0.02em]" style="--i:1.5">{c.hero.sub}</p>
+      <h1 id="wo-h" class="rise h-hero mx-auto mt-4 max-w-4xl [text-wrap:balance]" style="--i:1">{c.hero.title}</h1>
+      <p class="rise mx-auto mt-5 max-w-2xl text-balance text-[clamp(1.15rem,2vw,1.4rem)] font-semibold tracking-[-0.02em]" style="--i:1.5">{c.hero.sub}</p>
       <p class="rise lead mx-auto mt-4 max-w-2xl" style="--i:2">{c.hero.lead}</p>
       <div class="rise mt-9 flex flex-col justify-center gap-3 sm:flex-row" style="--i:2.5">
         <a href="#order" class="btn btn-primary btn-shine">{c.hero.primary}</a>
@@ -49,8 +50,9 @@ const first = c.apps.groups[0].items[0];
           <h2 id="plans-h" class="h-section mt-3">{c.plans.title}</h2>
           <p class="lead mt-4">{c.plans.lead}</p>
         </div>
-        <CurrencyToggle />
+        <div class="shrink-0"><CurrencyToggle /></div>
       </div>
+      <div class="mt-10 reveal"><SeatPrice id="office-seat" cta={false} /></div>
       <div class="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
         {c.plans.items.map((p, i) => (
           <article class={`card reveal flex flex-col p-6 ${p.featured ? 'ring-2 ring-accent' : ''}`} style={`--d:${i * 70}ms`}>
@@ -59,11 +61,18 @@ const first = c.apps.groups[0].items[0];
               {p.featured && <span class="chip chip-accent">Popular</span>}
             </div>
             <p class="mt-1 min-h-[44px] text-[14px] text-ink-2">{p.who}</p>
-            <p class="mt-4 flex flex-wrap items-baseline gap-x-1.5">
-              <span class="text-[32px] font-semibold tracking-[-0.04em]" data-price data-usd={p.price.USD} data-sgd={p.price.SGD}>{p.price[def]}</span>
-              <span class="text-[14px] text-ink-2">{p.period}</span>
-            </p>
-            <p class="text-[13px] text-ink-2">{p.billing}</p>
+            {p.each ? (
+              <Fragment>
+                <p class="mt-4 text-[38px] font-semibold leading-none tracking-[-0.05em]" data-price data-usd={p.each.USD} data-sgd={p.each.SGD}>{p.each[def]}</p>
+                <p class="mt-1.5 text-[14px] text-ink-2">per person a month<span class="block">{p.at}</span></p>
+              </Fragment>
+            ) : (
+              <Fragment>
+                <p class="mt-4 text-[38px] font-semibold leading-none tracking-[-0.05em]">Your terms</p>
+                <p class="mt-1.5 text-[14px] text-ink-2">priced for your organization<span class="block">by order form</span></p>
+              </Fragment>
+            )}
+            <p class="mt-4 border-t border-line pt-3 text-[14px]"><span class="font-semibold" data-price data-usd={p.price.USD} data-sgd={p.price.SGD}>{p.price[def]}</span> {p.period}<span class="block text-[13px] text-ink-2">{p.each ? `for the company, ${p.billing.toLowerCase()}` : 'for the whole group'}</span></p>
             <ul class="mt-5 space-y-2 text-[14px]">
               {p.facts.map((f) => (
                 <li class="flex gap-2.5">
@@ -80,6 +89,26 @@ const first = c.apps.groups[0].items[0];
         ))}
       </div>
       <p class="mt-5 text-[13px] text-ink-2">{c.plans.footnote}</p>
+    </div>
+  </section>
+
+  <!-- Who gets in -->
+  <section class="section pt-4 md:pt-8" aria-labelledby="fit-h">
+    <div class="container-site">
+      <div class="max-w-2xl reveal">
+        <p class="eyebrow">{c.fit.eyebrow}</p>
+        <h2 id="fit-h" class="h-section mt-3">{c.fit.title.split(/(?<=\.) /).map((l) => <span class="block">{l} </span>)}</h2>
+      </div>
+      <div class="fit mt-8 md:mt-12">
+        {[c.fit.yes, c.fit.no].map((g, k) => (
+          <div class={`reveal rounded-[28px] p-6 md:p-8 ${k === 0 ? 'bg-white shadow-soft' : 'bg-[rgb(10_11_15/0.035)] text-ink-2'}`} style={`--d:${k * 90}ms`}>
+            <h3 class="text-[26px] tracking-[-0.035em]">{g.t}</h3>
+            <ul class={`mt-5 grid gap-3.5 text-[17px] ${k === 0 ? 'is-in-club font-semibold' : ''}`}>
+              {g.items.map((t) => <li class="flex items-center gap-3"><span class="gate-mark" aria-hidden="true"><svg viewBox="0 0 20 20"><path d={k === 0 ? 'M5 10.5l3.3 3.2L15 7' : 'M6 6l8 8M14 6l-8 8'} /></svg></span><span class="text-balance">{t}</span></li>)}
+            </ul>
+          </div>
+        ))}
+      </div>
     </div>
   </section>
 

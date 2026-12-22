@@ -1,15 +1,15 @@
 {
  "seo": {
-  "title": "Wise Office: the private AI office behind OnWise | OnWise",
-  "description": "Wise Office: AI agents and ready apps for mail, files, documents, signatures, calls and messaging, encrypted on your own devices. From US$990 a month per company. OnWise is included."
+  "title": "Wise Office: the membership behind OnWise | OnWise",
+  "description": "Wise Office is the company membership behind OnWise: a private AI office for your team and a members-only network. From US$990 a month for up to 25 people, US$39.60 each."
  },
  "hero": {
-  "eyebrow": "Wise Office",
-  "title": "Agentic intelligence, built around your company.",
-  "sub": "Private AI workspace, post-quantum encrypted on your own devices.",
-  "lead": "AI agents and ready apps for mail, files, documents, signatures, calls and messaging, in one environment your company controls. Wise Data designs and tunes them around your workflows. A person approves what matters.",
+  "eyebrow": "Wise Office membership",
+  "title": "The private club for companies that do business.",
+  "sub": "US$39.60 per person a month, for a team of 25.",
+  "lead": "One membership gives your team a private AI office, and opens OnWise, where members meet, agree and sign.",
   "primary": "Get Wise Office",
-  "secondary": "See plans",
+  "secondary": "See the price for your team",
   "points": [
    {
     "t": "Private AI on your hardware",
@@ -26,9 +26,9 @@
   ]
  },
  "plans": {
-  "eyebrow": "Plans",
-  "title": "One price per company, not per person.",
-  "lead": "All apps and agents in each plan. OnWise comes free with each Wise Office plan, and each person can go Pro in the app.",
+  "eyebrow": "Membership price",
+  "title": "Bigger team, smaller price per person.",
+  "lead": "One membership covers the whole company: all apps, all agents, and OnWise.",
   "items": [
    {
     "id": "team",
@@ -43,9 +43,15 @@
     "facts": [
      "Up to 25 people",
      "All apps and agents",
-     "Per company"
+     "OnWise Free for each person"
     ],
-    "note": "Configured around your first workflow, then measured."
+    "note": "Configured around your first workflow, then measured.",
+    "max": 25,
+    "each": {
+     "USD": "US$39.60",
+     "SGD": "S$53.48"
+    },
+    "at": "with 25 people"
    },
    {
     "id": "business",
@@ -60,10 +66,16 @@
     "facts": [
      "Up to 100 people",
      "All apps and agents",
-     "Per company"
+     "OnWise Free for each person"
     ],
     "note": "Extended workflow by workflow, team by team.",
-    "featured": true
+    "featured": true,
+    "max": 100,
+    "each": {
+     "USD": "US$29",
+     "SGD": "S$39.15"
+    },
+    "at": "with 100 people"
    },
    {
     "id": "enterprise",
@@ -80,7 +92,13 @@
      "All apps and agents",
      "Own nodes and models"
     ],
-    "note": "Your own nodes and models, configured with your IT."
+    "note": "Your own nodes and models, configured with your IT.",
+    "max": 500,
+    "each": {
+     "USD": "US$19.80",
+     "SGD": "S$26.73"
+    },
+    "at": "with 500 people"
    },
    {
     "id": "sovereign",
@@ -100,7 +118,7 @@
     "note": "An isolated deployment, agreed in an order form."
    }
   ],
-  "footnote": "Billed yearly in Singapore dollars. US dollar prices at US$1 = S$1.35. Hardware, deployment work and outside AI providers you connect are costed separately and stated before you commit."
+  "footnote": "The price per person is the plan price divided by the largest team it covers. With fewer people, the company price stays the same. Billed yearly in Singapore dollars. US dollar prices at US$1 = S$1.35. Hardware, deployment work and outside AI providers you connect are costed separately and stated before you commit."
  },
  "apps": {
   "eyebrow": "All apps",
@@ -704,11 +722,62 @@
   ]
  },
  "order": {
-  "eyebrow": "Order",
-  "title": "Get Wise Office",
-  "lead": "Choose a plan and tell us about your office. The Wise Data team replies with the order form. No charge is made here.",
+  "eyebrow": "Join",
+  "title": "Bring your company in.",
+  "lead": "Choose a plan and tell us about your office. A person from Wise Data replies with the order form. No charge is made here.",
   "submit": "Send order",
   "done": "Thanks. We will reply with the order form.",
   "doneSub": "A person from Wise Data replies by email."
+ },
+ "seats": {
+  "stops": [
+   10,
+   15,
+   20,
+   25,
+   50,
+   75,
+   100,
+   200,
+   300,
+   400,
+   500
+  ],
+  "start": 25,
+  "card": {
+   "kind": "Member company",
+   "name": "Your company"
+  },
+  "unit": "per person a month",
+  "dayBefore": "About",
+  "dayAfter": "a day for each person.",
+  "label": "Your team",
+  "totalLabel": "Whole company",
+  "planBefore": "Plan:",
+  "planMid": "up to",
+  "cta": "Get Wise Office",
+  "note": "OnWise Free is included for each person."
+ },
+ "fit": {
+  "eyebrow": "Who gets in",
+  "title": "Made for companies. Not for all of them.",
+  "yes": {
+   "t": "Join if",
+   "items": [
+    "You close deals with other companies",
+    "You want agents to do the work and people to approve it",
+    "You keep client and company data private",
+    "You want partners with a record you can check"
+   ]
+  },
+  "no": {
+   "t": "Skip it if",
+   "items": [
+    "You want a chat app for friends",
+    "You plan to send mass messages",
+    "You want AI to sign or pay without you",
+    "You prefer to stay anonymous in business"
+   ]
+  }
  }
 }

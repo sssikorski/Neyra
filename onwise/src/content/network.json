@@ -4,7 +4,7 @@
     "description": "The OnWise network connects companies registered through Wise Office. Profiles show ratings, reviews and deals closed in the app."
   },
   "hero": {
-    "eyebrow": "Network",
+    "eyebrow": "Members-only network",
     "title": "Find partners who close.",
     "lead": "Check their record, say hello and sign, in the same app."
   },
@@ -31,7 +31,7 @@
     }
   ],
   "examplesTitle": "What a guest sees",
-  "examplesLead": "Guests can browse profiles, ratings and reviews. Offers, contacts and deal history open when you join.",
+  "examplesLead": "Guests can browse profiles, ratings and reviews. Offers, contacts and deal history open to members.",
   "examples": [
     {
       "name": "Borel Studio",
@@ -67,8 +67,8 @@
     "Deals"
   ],
   "sheet": {
-    "title": "Join through Wise Office",
-    "text": "Companies join OnWise through Wise Office. Book a demo to see offers, contacts and deals, and to message this company."
+    "title": "This part is for members.",
+    "text": "Join through Wise Office to see offers, contacts and deals, and to message this company."
   },
   "finder": {
     "eyebrow": "The OnWise network",

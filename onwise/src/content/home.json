@@ -4,7 +4,7 @@
     "description": "Your team, your clients and your AI agents in one encrypted messenger. Agents draft, follow up and track. You approve and sign in the same chat."
   },
   "hero": {
-    "eyebrow": "The encrypted messenger with an AI office inside",
+    "eyebrow": "Members only. The encrypted business messenger.",
     "headline": "Close deals faster.",
     "sub": "Go home on time.",
     "line": "Your team, your clients and your AI agents in one encrypted chat. Agents do the work. You make the call.",
@@ -27,7 +27,7 @@
         "action": "Nudge"
       }
     ],
-    "note": "For teams on Wise Office. Encrypted by default."
+    "note": "Your company joins through Wise Office."
   },
   "story": {
     "eyebrow": "How it works",
@@ -155,16 +155,16 @@
     }
   },
   "pricingTeaser": {
-    "eyebrow": "Pricing",
-    "title": "Start free. Go Pro when your team is ready.",
+    "eyebrow": "OnWise for members",
+    "title": "Free with Wise Office. Pro when you want more.",
     "link": {
       "label": "See full pricing",
       "href": "/pricing"
     }
   },
   "finalCta": {
-    "title": "Close your next deal in one chat.",
-    "lead": "Your team, your clients and your agents, in one encrypted place.",
+    "title": "Bring your company in.",
+    "lead": "Your team, your agents and the companies you deal with, in one encrypted place.",
     "label": "Get OnWise",
     "note": "On Wise Office? Sign in with your work email. Not yet? We show you how to get it."
   },
@@ -411,5 +411,29 @@
         "with": "Encrypted, and you choose who sees what"
       }
     ]
+  },
+  "club": {
+    "eyebrow": "Wise Office membership",
+    "title": "Members only. That is the point.",
+    "lead": "There is no open sign-up. A company joins through Wise Office, and so did the one you are talking to.",
+    "inside": "Inside",
+    "outside": "Outside",
+    "gate": [
+      {
+        "t": "Unknown numbers"
+      },
+      {
+        "t": "Personal accounts"
+      },
+      {
+        "t": "Mass messages"
+      },
+      {
+        "t": "Companies on Wise Office",
+        "d": "A real company, with a record you can check.",
+        "in": true
+      }
+    ],
+    "link": "See what membership includes"
   }
 }

@@ -15,7 +15,7 @@
     "SGD": "S$0"
    },
    "period": "/ month per person",
-   "note": "For teams on Wise Office.",
+   "note": "Included with Wise Office.",
    "recommended": false,
    "cta": {
     "label": "Get OnWise",
@@ -60,14 +60,14 @@
  "faq": [
   {
    "q": "Who can use OnWise?",
-   "a": "Teams on Wise Office. Your company joins Wise Office once, then each person signs in to OnWise with their work email and picks Free or Pro."
+   "a": "Members only: companies on Wise Office. There is no open sign-up. Your company joins once, then each person signs in with their work email and picks Free or Pro."
   },
   {
    "q": "We are on Wise Office. How do we start?",
    "a": "Tap Get OnWise, choose that you are on Wise Office and sign in with your work email. Then install OnWise on your iPhone."
   },
   {
-   "q": "We are not on Wise Office yet.",
+   "q": "We are not a member yet.",
    "a": "Get Wise Office on its page: choose a plan and send the order. The Wise Data team sets up your office with you and invites your team into OnWise."
   },
   {
@@ -80,7 +80,7 @@
   },
   {
    "q": "How is Wise Office priced?",
-   "a": "One monthly price per company, not per person, billed yearly, from the Team plan for up to 25 people. See the Wise Office page for the plans."
+   "a": "One monthly price for the whole company, billed yearly. Team is US$990 a month for up to 25 people, so a full team pays US$39.60 per person. Business comes to US$29 with 100 people, and Enterprise to US$19.80 with 500."
   },
   {
    "q": "Where does my data live?",

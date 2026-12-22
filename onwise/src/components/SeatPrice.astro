@@ -1,0 +1,34 @@
+---
+/**
+ * Wise Office price per person first, then the price for the whole company.
+ * All numbers come from the plans in office.json (yearly billing, plan price / people).
+ * The slider stops at sizes from `stops`; the plan is the smallest one that fits.
+ */
+import office from '../content/office.json';
+interface Props { id?: string; cta?: boolean }
+const { id = 'seat', cta = true } = Astro.props;
+const s = office.seats;
+const num = (v: string) => Number(v.replace(/[^\d.]/g, ''));
+const plans = office.plans.items.filter((p: any) => p.max).map((p: any) => ({ name: p.name, max: p.max, usd: num(p.price.USD), sgd: num(p.price.SGD) }));
+const start = s.stops.indexOf(s.start);
+const pl = plans.find((p) => p.max >= s.start)!;
+const f = (sym: string, n: number) => sym + n.toLocaleString('en-US', { minimumFractionDigits: n % 1 ? 2 : 0, maximumFractionDigits: 2 });
+const each = { usd: f('US$', pl.usd / s.start), sgd: f('S$', pl.sgd / s.start) };
+const total = { usd: f('US$', pl.usd), sgd: f('S$', pl.sgd) };
+const day = { usd: f('US$', Math.round((pl.usd * 1200) / 365 / s.start) / 100), sgd: f('S$', Math.round((pl.sgd * 1200) / 365 / s.start) / 100) };
+---
+<div class="seats" data-seats data-plans={JSON.stringify(plans)} data-stops={JSON.stringify(s.stops)}>
+  <div class="member" aria-hidden="true">
+    <div class="member-top"><img src="/brand/wise-office.webp" alt="" width="40" height="40" loading="lazy" /><span>{s.card.kind}</span></div>
+    <div class="member-bot"><span><b>{s.card.name}</b><small><span data-seat-n>{s.start}</span> people</small></span><span class="member-plan" data-seat-plan>{pl.name}</span></div>
+  </div>
+  <div class="limit seats-box">
+    <p class="seats-each"><span class="seats-num" data-price data-seat-each data-usd={each.usd} data-sgd={each.sgd}>{each.usd}</span><span class="seats-unit">{s.unit}</span></p>
+    <p class="seats-day">{s.dayBefore} <span data-price data-seat-day data-usd={day.usd} data-sgd={day.sgd}>{day.usd}</span> {s.dayAfter}</p>
+    <label for={`${id}-range`} class="seats-label"><span>{s.label}</span><span><b data-seat-n>{s.start}</b> people</span></label>
+    <input id={`${id}-range`} type="range" min="0" max={s.stops.length - 1} step="1" value={start} aria-valuetext={`${s.start} people`} style={`--p:${(start / (s.stops.length - 1)) * 100}%`} />
+    <p class="seats-total"><span>{s.totalLabel}<small>{s.planBefore} <span data-seat-plan>{pl.name}</span>, {s.planMid} <span data-seat-max>{pl.max}</span> people</small></span><span class="seats-sum"><b data-price data-seat-total data-usd={total.usd} data-sgd={total.sgd}>{total.usd}</b><small>/ month, billed yearly</small></span></p>
+    {cta && <a href="/office#order" class="btn btn-primary mt-5 w-full">{s.cta}</a>}
+    <p class="mt-3 text-center text-[13px] text-ink-2">{s.note}</p>
+  </div>
+</div>

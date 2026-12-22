@@ -6,6 +6,7 @@ import AppPhone from '../components/AppPhone.astro';
 import CtaButton from '../components/CtaButton.astro';
 import PricingCards from '../components/PricingCards.astro';
 import CurrencyToggle from '../components/CurrencyToggle.astro';
+import Club from '../components/Club.astro';
 import Outcomes from '../components/Outcomes.astro';
 import AllInOne from '../components/AllInOne.astro';
 import AgentLimit from '../components/AgentLimit.astro';
@@ -15,7 +16,7 @@ import network from '../content/network.json';
 import home from '../content/home.json';
 import { EVENTS } from '../lib/site';
 
-const { hero, outcomes, allInOne, story, limit, bento, compare, control, pricingTeaser, finalCta } = home;
+const { hero, outcomes, club, allInOne, story, limit, bento, compare, control, pricingTeaser, finalCta } = home;
 ---
 <Base title={home.seo.title} description={home.seo.description}>
   <!-- Hero -->
@@ -64,6 +65,8 @@ const { hero, outcomes, allInOne, story, limit, bento, compare, control, pricing
   <AllInOne data={allInOne} />
 
   <Compare data={compare} />
+
+  <Club data={club} />
 
   <NetworkFinder data={network.finder} idPrefix="home-" link />
 

@@ -1,0 +1,28 @@
+---
+/** Members only: OnWise is open to companies on Wise Office. Who stays outside, who is inside, and the price per person. */
+import SeatPrice from './SeatPrice.astro';
+interface Props { data: any }
+const { data } = Astro.props;
+---
+<section id="members" class="section scroll-mt-12 pt-6 md:pt-8" aria-labelledby="club-h">
+  <div class="container-site grid items-center gap-10 lg:grid-cols-[1fr_1.05fr] lg:gap-16">
+    <div class="reveal">
+      <p class="eyebrow">{data.eyebrow}</p>
+      <h2 id="club-h" class="h-section mt-3">{data.title.split(/(?<=\.) /).map((l: string) => <span class="block">{l} </span>)}</h2>
+      <p class="lead mt-4">{data.lead}</p>
+      <ul class="gate">
+        {data.gate.map((g: any, i: number) => (
+          <li class={`gate-row ${g.in ? 'is-in-club' : ''}`} style={`--j:${i}`}>
+            <span class="gate-mark" aria-hidden="true">{g.in
+              ? <svg viewBox="0 0 20 20"><path d="M5 10.5l3.3 3.2L15 7" /></svg>
+              : <svg viewBox="0 0 20 20"><path d="M6 6l8 8M14 6l-8 8" /></svg>}</span>
+            <span class="min-w-0 flex-1"><span class="gate-t">{g.t}</span>{g.d && <span class="gate-d">{g.d}</span>}</span>
+            <span class="gate-s">{g.in ? data.inside : data.outside}</span>
+          </li>
+        ))}
+      </ul>
+      <a href="/office" class="link-arrow mt-6 text-accent">{data.link}</a>
+    </div>
+    <div class="reveal"><SeatPrice id="home-seat" /></div>
+  </div>
+</section>
