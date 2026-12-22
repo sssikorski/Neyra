@@ -382,7 +382,7 @@
 
 ### 23. Two Salaries for Nothing
 
-**Wise Office, главный продающий ролик** · для кого: владелец, CEO, COO · около 60 с (168 слов) · ждёт утверждения · мужской голос
+**Wise Office, главный продающий ролик** · для кого: владелец, CEO, COO · 56 с (168 слов), три начала · утверждён, снят в `23-two-salaries` · мужской голос
 
 > If you have twenty people in your office, you may be paying two full salaries for nothing.
 >
