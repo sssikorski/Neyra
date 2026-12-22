@@ -411,6 +411,41 @@ body.dg-lock{overflow:hidden}
 /* numbers keep their reading order on right-to-left pages */
 .auc-n{unicode-bidi:plaintext}[dir=rtl] .auc-n{text-align:right}
 
+
+.wz{margin-top:28px;text-align:left}
+.wz-anchor{max-width:62ch;font-size:16px;line-height:1.5;color:var(--muted)}
+.wz-anchor b{color:var(--fg)}
+.wz-anchor small{display:block;margin-top:4px;font-size:12px;color:var(--dim)}
+.wz-bar{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between;margin-top:20px}
+.wz-bill{display:inline-flex;gap:4px;padding:4px;border-radius:999px;border:1px solid var(--line-strong);background:var(--panel)}
+.wz-bill button{font:600 13px/1 var(--f-display);color:var(--muted);background:none;border:0;border-radius:999px;padding:9px 14px;cursor:pointer}
+.wz-bill button[aria-pressed="true"]{background:var(--blue);color:#fff}
+.wz-bar .cur-tg{margin:0}
+.wz-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:16px;align-items:stretch}
+.wz-card{display:flex;flex-direction:column;min-width:0;padding:24px 22px;border-radius:22px;border:1px solid var(--line-strong);background:linear-gradient(180deg,#0D1222,#090C16)}
+.wz-card.wz-main{border-color:var(--blue);background:radial-gradient(120% 70% at 100% 0%,rgba(44,85,240,.26),transparent 62%),#0B1020;box-shadow:0 24px 60px -34px rgba(44,85,240,.8)}
+.wz-card h3{display:flex;justify-content:space-between;gap:10px;align-items:baseline;margin:0;font:600 20px/1.2 var(--f-display)}
+.wz-card h3 span{font:600 11px/1.3 var(--f-mono);letter-spacing:.1em;text-transform:uppercase;color:var(--blue-hi);text-align:right}
+.wz-line{margin:10px 0 0;min-height:2.8em;font-size:15px;line-height:1.4;color:var(--muted)}
+.wz-price{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 8px;margin-top:18px}
+.wz-price i{font-style:normal;font-size:14px;color:var(--muted)}
+.wz-price b{font:600 clamp(38px,3.6vw,50px)/1 var(--f-display);letter-spacing:-.03em;color:var(--fg)}
+.wz-billed{margin:10px 0 0;font-size:13px;color:var(--dim)}
+.wz-sum{margin:14px 0 0;padding:10px 12px;border-radius:12px;border:1px solid var(--line);background:#070A14;font:600 14px/1.3 var(--f-display);color:#dfe6ff}
+.wz-card ul{list-style:none;margin:18px 0 0;padding:0;display:grid;gap:9px;font-size:14px;line-height:1.4}
+.wz-card li{position:relative;padding-inline-start:18px}
+.wz-card li::before{content:"";position:absolute;inset-inline-start:0;top:.45em;width:7px;height:7px;border-radius:2px;background:var(--blue-hi)}
+.wz-hw{margin:14px 0 18px;font-size:12.5px;line-height:1.4;color:var(--dim)}
+.wz-card .btn{margin-top:auto;justify-content:center;width:100%}
+.wz [data-b="m"]{display:none}
+.wz[data-bill="m"] [data-b="m"]{display:revert}
+.wz[data-bill="m"] [data-b="y"]{display:none}
+.wz-after{display:grid;gap:8px;margin-top:18px;font-size:14.5px;line-height:1.5;color:var(--muted)}
+.wz-after b{color:var(--fg)}
+.wz-after a{color:var(--blue-hi);text-decoration:underline}
+.wz-card.wz-hit{outline:2px solid var(--blue-hi);outline-offset:3px}
+@media (max-width:860px){.wz-grid{grid-template-columns:minmax(0,1fr)}.wz-line{min-height:0}}
+.aps-prod .aps-plan{display:block;grid-area:plan;padding:0;border:0;background:none;max-width:none}.aps-prod{grid-template-columns:minmax(0,1fr)!important;grid-template-areas:"id" "facts" "fit" "plan"!important}
 </style>
 <style id="cur-css">
 .cur-tg{display:inline-flex;gap:4px;padding:4px;margin-top:26px;border-radius:999px;border:1px solid var(--line-strong);background:var(--panel)}
@@ -563,15 +598,7 @@ body.dg-lock{overflow:hidden}
 
 <!-- DG-END -->
 </div>
-    <div class="aps-plan" id="plans">
-      <p class="aps-match" id="aps-match" hidden>Suggested for your use case</p>
-      <div class="aps-seg" role="group" aria-label="Plan"><button type="button" class="aps-seg-b" data-plan="Team" aria-pressed="false">Team</button><button type="button" class="aps-seg-b" data-plan="Business" aria-pressed="true">Business</button><button type="button" class="aps-seg-b" data-plan="Enterprise" aria-pressed="false">Enterprise</button><button type="button" class="aps-seg-b" data-plan="Sovereign" aria-pressed="false">Sovereign</button></div>
-      <div class="aps-pr" data-plan="Team" hidden><span class="aps-pfor">Small firms and family offices</span><div class="aps-pp"><b><span class="px" data-sgd="S$1,337" data-usd="US$990">S$1,337</span></b><i>/ month</i></div><span class="aps-pbill">Billed yearly</span><ul class="aps-pst"><li><b>Up to 25</b><span>people</span></li><li><b>All apps</b><span>and agents</span></li><li><b>Per</b><span>company</span></li></ul><div class="aps-pdw"><svg viewBox="0 0 24 24" fill="none" stroke="#7B97FF" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l1.9 5.1L19 10l-5.1 1.9L12 17l-1.9-5.1L5 10l5.1-1.9z"/><path d="M19 15l.8 2.2L22 18l-2.2.8L19 21l-.8-2.2L16 18l2.2-.8z"/></svg><div><b>Configured</b><span>Configured around your first workflow, then measured.</span></div></div></div><div class="aps-pr" data-plan="Business"><span class="aps-pfor">Law firms, clinics, growing companies</span><div class="aps-pp"><b><span class="px" data-sgd="S$3,915" data-usd="US$2,900">S$3,915</span></b><i>/ month</i></div><span class="aps-pbill">Billed yearly</span><ul class="aps-pst"><li><b>Up to 100</b><span>people</span></li><li><b>All apps</b><span>and agents</span></li><li><b>Per</b><span>company</span></li></ul><div class="aps-pdw"><svg viewBox="0 0 24 24" fill="none" stroke="#7B97FF" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l1.9 5.1L19 10l-5.1 1.9L12 17l-1.9-5.1L5 10l5.1-1.9z"/><path d="M19 15l.8 2.2L22 18l-2.2.8L19 21l-.8-2.2L16 18l2.2-.8z"/></svg><div><b>Configured</b><span>Extended workflow by workflow, team by team.</span></div></div></div><div class="aps-pr" data-plan="Enterprise" hidden><span class="aps-pfor">Corporates and regulated mid-market</span><div class="aps-pp"><b><span class="px" data-sgd="S$13,365" data-usd="US$9,900">S$13,365</span></b><i>/ month</i></div><span class="aps-pbill">Billed yearly</span><ul class="aps-pst"><li><b>Up to 500</b><span>people</span></li><li><b>All apps</b><span>and agents</span></li><li><b>Own</b><span>nodes and models</span></li></ul><div class="aps-pdw"><svg viewBox="0 0 24 24" fill="none" stroke="#7B97FF" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l1.9 5.1L19 10l-5.1 1.9L12 17l-1.9-5.1L5 10l5.1-1.9z"/><path d="M19 15l.8 2.2L22 18l-2.2.8L19 21l-.8-2.2L16 18l2.2-.8z"/></svg><div><b>Configured</b><span>Your own nodes and models, configured with your IT.</span></div></div></div><div class="aps-pr" data-plan="Sovereign" hidden><span class="aps-pfor">Banks, government, large groups</span><div class="aps-pp"><b><span class="px" data-sgd="S$54,000" data-usd="US$40,000">S$54,000</span></b><i>/ month and up</i></div><span class="aps-pbill">By order form</span><ul class="aps-pst"><li><b>Isolated</b><span>deployment</span></li><li><b>All apps</b><span>and agents</span></li><li><b>Own</b><span>terms and DPA</span></li></ul><div class="aps-pdw"><svg viewBox="0 0 24 24" fill="none" stroke="#7B97FF" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l1.9 5.1L19 10l-5.1 1.9L12 17l-1.9-5.1L5 10l5.1-1.9z"/><path d="M19 15l.8 2.2L22 18l-2.2.8L19 21l-.8-2.2L16 18l2.2-.8z"/></svg><div><b>Configured</b><span>An isolated deployment, agreed in an order form.</span></div></div></div>
-      <div class="aps-buyr">
-        <button type="button" class="btn btn-primary aps-buyb" data-buy="office">Get Wise Office</button>
-        <div class="cur-tg" role="group" aria-label="Currency"><button type="button" data-cur="sgd" aria-pressed="true">S$ SGD</button><button type="button" data-cur="usd" aria-pressed="false">US$ USD</button></div>
-      </div>
-    </div>
+    <div class="aps-plan" id="plans"><p class="aps-match" id="aps-match" hidden>Suggested for your use case</p><div class="wz" data-bill="y"><p class="wz-anchor">Office-suite AI, team chat and a chat assistant, bought separately, cost about <span class="px" data-sgd="S$79" data-usd="US$58">S$79</span> per person a month. <b>Wise Office starts at <span class="px" data-sgd="S$53" data-usd="US$39">S$53</span>.</b><small>Published list prices for yearly billing, December 2026.</small></p><div class="wz-bar"><div class="wz-bill" role="group" aria-label="Billing period"><button type="button" data-bill="y" aria-pressed="true">Yearly</button><button type="button" data-bill="m" aria-pressed="false">Monthly, Team</button></div><div class="cur-tg" role="group" aria-label="Currency"><button type="button" data-cur="sgd" aria-pressed="true">S$ SGD</button><button type="button" data-cur="usd" aria-pressed="false">US$ USD</button></div></div><div class="wz-grid"><article class="wz-card" data-plan="Team"><h3>&#8288;Team<span>10 to 50 people</span></h3><p class="wz-line">Your team’s work in one place, and hours back.</p><div class="wz-price" data-b="y"><b><span class="px" data-sgd="S$53" data-usd="US$39">S$53</span></b><i>per person a month</i></div><div class="wz-price" data-b="m"><b><span class="px" data-sgd="S$66" data-usd="US$49">S$66</span></b><i>per person a month</i></div><p class="wz-billed" data-b="y">Billed yearly, minimum <span class="px" data-sgd="S$530" data-usd="US$390">S$530</span> a month</p><p class="wz-billed" data-b="m">Billed monthly, minimum <span class="px" data-sgd="S$660" data-usd="US$490">S$660</span> a month</p><p class="wz-sum" data-b="y">25 people: <span class="px" data-sgd="S$1,325" data-usd="US$975">S$1,325</span> a month</p><p class="wz-sum" data-b="m">25 people: <span class="px" data-sgd="S$1,650" data-usd="US$1,225">S$1,650</span> a month</p><ul><li>All apps and agents</li><li>Encrypted on every device</li><li>Setup: <span class="px" data-sgd="S$2,025" data-usd="US$1,500">S$2,025</span> once</li></ul><p class="wz-hw">Hardware is not included.</p><button type="button" class="btn btn-ghost" data-buy="office" data-plan="Team">Get Wise Office</button></article><article class="wz-card wz-main" data-plan="Business"><h3>&#8288;Business<span>From 25 people</span></h3><p class="wz-line">AI built around your processes.</p><div class="wz-price"><b><span class="px" data-sgd="S$66" data-usd="US$49">S$66</span></b><i>per person a month</i></div><p class="wz-billed">Billed yearly, minimum <span class="px" data-sgd="S$1,650" data-usd="US$1,225">S$1,650</span> a month</p><p class="wz-sum">25 people: <span class="px" data-sgd="S$1,650" data-usd="US$1,225">S$1,650</span> a month</p><ul><li>Everything in Team, plus your own node</li><li>Your approval rules and processes</li><li>Setup: <span class="px" data-sgd="S$6,615" data-usd="US$4,900">S$6,615</span> once, first process included</li></ul><p class="wz-hw">Node hardware is separate: you buy and own it.</p><button type="button" class="btn btn-primary" data-buy="office" data-plan="Business">Get Wise Office</button></article><article class="wz-card" data-plan="Enterprise"><h3>&#8288;Enterprise<span>From 100 people</span></h3><p class="wz-line">Full control of models and data.</p><div class="wz-price"><i>from</i><b><span class="px" data-sgd="S$7,965" data-usd="US$5,900">S$7,965</span></b><i>a month per company</i></div><p class="wz-billed">Billed yearly</p><p class="wz-sum">One price for the company</p><ul><li>Your own models</li><li>We work with your IT</li><li>A contract on your terms, setup quoted</li></ul><p class="wz-hw">Node and model hardware is separate.</p><button type="button" class="btn btn-ghost" data-buy="office" data-plan="Enterprise">Get Wise Office</button></article></div><div class="wz-after"><p><b>We measure your first process before and after.</b> If it misses the result we agreed in writing, we keep working on it at no extra charge.</p><p>Banks and government: <a href="/office/#start">talk to us</a></p></div></div></div>
   </section>
   <div class="aps-tabs" role="group" aria-label="Show apps"><button type="button" class="aps-tab" data-filter="all" aria-pressed="true">All apps</button><button type="button" class="aps-tab" data-filter="l2" aria-pressed="false">Wise Office</button><button type="button" class="aps-tab" data-filter="l3" aria-pressed="false">OnWise</button></div>
   <div class="aps-list" id="aps-list" data-f="all">
@@ -730,7 +757,7 @@ body.dg-lock{overflow:hidden}
       <p class="aps-dl">Wise Office</p>
     </div>
   </div>
-  <div class="aps-dg"><button type="button" class="aps-get" data-buy="office">Get</button><span class="aps-di">Included in every Wise Office plan, from Team to Sovereign.</span></div>
+  <div class="aps-dg"><button type="button" class="aps-get" data-buy="office">Get</button><span class="aps-di">Included in every Wise Office plan, from Team to Enterprise.</span></div>
   <p class="aps-dle">Brief an agent like a colleague. It plans the work, does it from your encrypted files, and a reviewer checks it. Payments, new recipients and deletions outside the vault wait for you.</p>
   <span class="aps-k">Highlights</span>
   <ul class="aps-hl"><li><b>Brief in. Work out.</b><span>A task becomes a plan of up to six steps, worked two at a time by the agents best suited to it. A reviewer scores the result; below 85 out of 100, the work is redone before you see it.</span></li><li><b>You hold the brake</b><span>Paying, sending to a new recipient, signing in and deleting outside the vault stop for approval every time. Money is never on autopilot, and one Stop key halts every agent at once.</span></li><li><b>Research and routines</b><span>Agents research the web for a task, up to three searches a step, and keep what they learn as company knowledge you can correct. Routines repeat as often as hourly on your company node.</span></li></ul>
@@ -744,7 +771,7 @@ body.dg-lock{overflow:hidden}
       <p class="aps-dl">Wise Office</p>
     </div>
   </div>
-  <div class="aps-dg"><button type="button" class="aps-get" data-buy="office">Get</button><span class="aps-di">Included in every Wise Office plan, from Team to Sovereign.</span></div>
+  <div class="aps-dg"><button type="button" class="aps-get" data-buy="office">Get</button><span class="aps-di">Included in every Wise Office plan, from Team to Enterprise.</span></div>
   <p class="aps-dle">Type or speak. Ask your own files, give the office a task, set a reminder or send a note to a colleague, all from one private line that answers on the model you choose.</p>
   <span class="aps-k">Highlights</span>
   <ul class="aps-hl"><li><b>Commands, not menus</b><span>/office hands a task to your agents, /find searches your threads, notes and files, /note keeps a thought, /send reaches a colleague by their Wise ID, and /remind and /schedule run from your company node.</span></li><li><b>Speak to it</b><span>Hold to talk, or keep a hands-free conversation going, and hear the answers read back. Record a voice or video note straight into the thread.</span></li><li><b>Answers from your files</b><span>It answers from what you saved and names the model that answered: a private model on your device, your server or your own key. Its memory is indexed on your device and sealed in your vault.</span></li></ul>
@@ -758,7 +785,7 @@ body.dg-lock{overflow:hidden}
       <p class="aps-dl">Wise Office</p>
     </div>
   </div>
-  <div class="aps-dg"><button type="button" class="aps-get" data-buy="office">Get</button><span class="aps-di">Included in every Wise Office plan, from Team to Sovereign.</span></div>
+  <div class="aps-dg"><button type="button" class="aps-get" data-buy="office">Get</button><span class="aps-di">Included in every Wise Office plan, from Team to Enterprise.</span></div>
   <p class="aps-dle">Contracts, statements and board papers are encrypted on the device that adds them. Your node stores only sealed blocks and the key never leaves your devices, so a breach of storage exposes nothing readable.</p>
   <span class="aps-k">Highlights</span>
   <ul class="aps-hl"><li><b>Sealed before upload</b><span>Every file is cut into blocks and sealed with AES-256-GCM on the device. Only someone holding your keys can put them back together.</span></li><li><b>Links on your terms</b><span>Share a file for an hour, a day, a week, a month or until you turn the link off. Turning it off stops new opens; what someone already opened stays with them.</span></li><li><b>Fast at any size</b><span>Ten thousand files list in 8 milliseconds in our tests.</span></li></ul>
@@ -772,7 +799,7 @@ body.dg-lock{overflow:hidden}
       <p class="aps-dl">Wise Office</p>
     </div>
   </div>
-  <div class="aps-dg"><button type="button" class="aps-get" data-buy="office">Get</button><span class="aps-di">Included in every Wise Office plan, from Team to Sovereign.</span></div>
+  <div class="aps-dg"><button type="button" class="aps-get" data-buy="office">Get</button><span class="aps-di">Included in every Wise Office plan, from Team to Enterprise.</span></div>
   <p class="aps-dle">Open a .docx or .xlsx and edit it in place, with version history. Mark up and redact PDFs. Every page is sealed on your device.</p>
   <span class="aps-k">Highlights</span>
   <ul class="aps-hl"><li><b>Documents and sheets</b><span>Edit Word documents in place, and spreadsheets up to 20,000 rows and 200 columns with about 120 functions. Only the cells you change are written back to the original file.</span></li><li><b>PDFs, properly redacted</b><span>Add text, highlights, signatures and dates, fill a PDF’s own forms, and redact so that what sits under the black box is gone from the file, not just covered.</span></li><li><b>Notes for every project</b><span>Pages with / blocks and Markdown, templates, dictation, and imports from Notion, Markdown or HTML.</span></li></ul>
@@ -786,7 +813,7 @@ body.dg-lock{overflow:hidden}
       <p class="aps-dl">Wise Office</p>
     </div>
   </div>
-  <div class="aps-dg"><button type="button" class="aps-get" data-buy="office">Get</button><span class="aps-di">Included in every Wise Office plan, from Team to Sovereign.</span></div>
+  <div class="aps-dg"><button type="button" class="aps-get" data-buy="office">Get</button><span class="aps-di">Included in every Wise Office plan, from Team to Enterprise.</span></div>
   <p class="aps-dle">Pages, projects and to-dos in a fast editor, sealed in your vault and synced only between your own devices.</p>
   <span class="aps-k">Highlights</span>
   <ul class="aps-hl"><li><b>A proper editor</b><span>Type / for blocks, use Markdown shortcuts, start from a template, and import notes from Markdown or another app.</span></li><li><b>Talk instead of type</b><span>Hold Space to dictate. The desktop app turns speech into text on your Mac.</span></li><li><b>Only your devices</b><span>Pages are sealed in your vault and sync only between devices that hold your keys. There is no server copy to read.</span></li><li><b>Not yet</b><span>Sharing a page with other people, comments and page history are not in Notes yet.</span></li></ul>
@@ -800,7 +827,7 @@ body.dg-lock{overflow:hidden}
       <p class="aps-dl">Wise Office</p>
     </div>
   </div>
-  <div class="aps-dg"><button type="button" class="aps-get" data-buy="office">Get</button><span class="aps-di">Included in every Wise Office plan, from Team to Sovereign.</span></div>
+  <div class="aps-dg"><button type="button" class="aps-get" data-buy="office">Get</button><span class="aps-di">Included in every Wise Office plan, from Team to Enterprise.</span></div>
   <p class="aps-dle">Send a PDF for signature and get it back stamped, with a certificate and a record in which every step is signed and linked to the one before.</p>
   <span class="aps-k">Highlights</span>
   <ul class="aps-hl"><li><b>Guests sign from a link</b><span>Clients and counterparties need no account. The key that opens the envelope travels in the part of the link browsers never send to a server.</span></li><li><b>A record that holds</b><span>Sent, opened, signed, declined: each step is signed and hash-linked, and its fingerprint is sealed on Wise Data’s ledger, usually within a minute, so a later change shows. The document itself never goes on it.</span></li><li><b>A complete file</b><span>The finished PDF carries its stamp, a certificate and the full signing record attached, ready for the file or the auditor.</span></li></ul>
@@ -814,7 +841,7 @@ body.dg-lock{overflow:hidden}
       <p class="aps-dl">Wise Office</p>
     </div>
   </div>
-  <div class="aps-dg"><button type="button" class="aps-get" data-buy="office">Get</button><span class="aps-di">Included in every Wise Office plan, from Team to Sovereign.</span></div>
+  <div class="aps-dg"><button type="button" class="aps-get" data-buy="office">Get</button><span class="aps-di">Included in every Wise Office plan, from Team to Enterprise.</span></div>
   <p class="aps-dle">Board calls, client calls and interviews, encrypted frame by frame in the browser. Our servers relay only what they cannot open.</p>
   <span class="aps-k">Highlights</span>
   <ul class="aps-hl"><li><b>Encrypted frame by frame</b><span>Each person’s sound and video are sealed with AES-GCM-256 under their own key. Twelve people held 20 frames a second at 360p in our tests.</span></li><li><b>Captions on the device</b><span>Live English captions are made on each person’s own device; no audio goes to a transcription service.</span></li><li><b>No surprises</b><span>Guests wait until the host admits them, and recording needs everyone’s yes. The file is sealed into the asker’s Drive.</span></li></ul>
@@ -828,7 +855,7 @@ body.dg-lock{overflow:hidden}
       <p class="aps-dl">Wise Office</p>
     </div>
   </div>
-  <div class="aps-dg"><button type="button" class="aps-get" data-buy="office">Get</button><span class="aps-di">Included in every Wise Office plan, from Team to Sovereign.</span></div>
+  <div class="aps-dg"><button type="button" class="aps-get" data-buy="office">Get</button><span class="aps-di">Included in every Wise Office plan, from Team to Enterprise.</span></div>
   <p class="aps-dle">Mailboxes on your company&#x27;s domain. Between Ghostdrive mailboxes, letters are sealed on your device before they leave it, subject included.</p>
   <span class="aps-k">Highlights</span>
   <ul class="aps-hl"><li><b>Your domain, your mailboxes</b><span>Connect your company&#x27;s domain with one DNS record, then give each person an address from one panel.</span></li><li><b>Sealed between colleagues</b><span>Letters between Ghostdrive mailboxes are sealed with X-Wing (X25519 with ML-KEM-768): the body and the subject.</span></li><li><b>Keys you can check</b><span>Every address is signed by your domain&#x27;s admin, so the relay that keeps the address list cannot forge one.</span></li><li><b>Today</b><span>Mail works between Ghostdrive mailboxes. Mail with other providers comes later.</span></li></ul>
@@ -842,7 +869,7 @@ body.dg-lock{overflow:hidden}
       <p class="aps-dl">Wise Office</p>
     </div>
   </div>
-  <div class="aps-dg"><button type="button" class="aps-get" data-buy="office">Get</button><span class="aps-di">Included in every Wise Office plan, from Team to Sovereign.</span></div>
+  <div class="aps-dg"><button type="button" class="aps-get" data-buy="office">Get</button><span class="aps-di">Included in every Wise Office plan, from Team to Enterprise.</span></div>
   <p class="aps-dle">Logins, passkeys, cards, SSH keys and API secrets, each encrypted on its own. Share one with a colleague, or send a link that opens exactly once.</p>
   <span class="aps-k">Highlights</span>
   <ul class="aps-hl"><li><b>One key per item</b><span>Every item is sealed separately, so not even the name of a site leaves your devices readable.</span></li><li><b>Watchtower</b><span>Finds weak, reused, old and insecure passwords, and checks for breaches by sending only the first five characters of a hash.</span></li><li><b>Secrets that self-destruct</b><span>A one-time link opens exactly once within 15 minutes, an hour or a day, and is destroyed after five wrong passphrases.</span></li></ul>
@@ -856,7 +883,7 @@ body.dg-lock{overflow:hidden}
       <p class="aps-dl">Wise Office</p>
     </div>
   </div>
-  <div class="aps-dg"><button type="button" class="aps-get" data-buy="office">Get</button><span class="aps-di">Included in every Wise Office plan, from Team to Sovereign.</span></div>
+  <div class="aps-dg"><button type="button" class="aps-get" data-buy="office">Get</button><span class="aps-di">Included in every Wise Office plan, from Team to Enterprise.</span></div>
   <p class="aps-dle">Radar watches for leaked passwords, new devices on your vault, opened links and waiting agents, and puts what needs you in one list.</p>
   <span class="aps-k">Highlights</span>
   <ul class="aps-hl"><li><b>Worked out on the device</b><span>Radar reads your vault on your own device. No server decides, or even knows, what it shows you.</span></li><li><b>A weekly breach check</b><span>Every week, and whenever a password changes, your passwords are checked against known breaches without revealing them.</span></li><li><b>One list for what needs you</b><span>A new device, an opened link, an agent waiting for approval: in one place, in order.</span></li></ul>
@@ -870,7 +897,7 @@ body.dg-lock{overflow:hidden}
       <p class="aps-dl">Wise Office</p>
     </div>
   </div>
-  <div class="aps-dg"><button type="button" class="aps-get" data-buy="office">Get</button><span class="aps-di">Included in every Wise Office plan, from Team to Sovereign.</span></div>
+  <div class="aps-dg"><button type="button" class="aps-get" data-buy="office">Get</button><span class="aps-di">Included in every Wise Office plan, from Team to Enterprise.</span></div>
   <p class="aps-dle">Give your agent a role and its instructions, then build what it knows, block by block: from your own procedures or from a library of office skills.</p>
   <span class="aps-k">Highlights</span>
   <ul class="aps-hl"><li><b>An agent with a desk</b><span>Name it, choose its role (legal, finance, research, operations, people, compliance, or your own) and write its instructions: what it helps with and what it never does.</span></li><li><b>Blocks from a skills library</b><span>Start from NDA triage, month-end checks, a capital call tracker or a board pack brief, or write a block of your own. Each passes safety, quality, honesty and privacy checks and is signed.</span></li><li><b>A city your team shares</b><span>Choose a team space and tick the blocks to share. Colleagues see them on their map, signed by you, and ask them on their own devices. Nothing goes to a public map, and no messages are read from other people’s agents.</span></li></ul>
@@ -884,7 +911,7 @@ body.dg-lock{overflow:hidden}
       <p class="aps-dl">Wise Office</p>
     </div>
   </div>
-  <div class="aps-dg"><button type="button" class="aps-get" data-buy="office">Get</button><span class="aps-di">Included in every Wise Office plan, from Team to Sovereign.</span></div>
+  <div class="aps-dg"><button type="button" class="aps-get" data-buy="office">Get</button><span class="aps-di">Included in every Wise Office plan, from Team to Enterprise.</span></div>
   <p class="aps-dle">Your code and your CI, on machines you own. Code is encrypted on your devices, history is signed by you, and CI runs on your own Mac instead of paid minutes.</p>
   <span class="aps-k">Highlights</span>
   <ul class="aps-hl"><li><b>CI on your own Mac</b><span>Your GitHub Actions jobs run on a Mac you already own, each in a fresh Linux virtual machine that is deleted afterwards. In testing.</span></li><li><b>Move from GitHub or GitLab</b><span>Import a repository with its whole history into your encrypted vault. Issues, pull requests and LFS files do not move. In testing.</span></li><li><b>Sealed code hosting</b><span>Only your members&#x27; devices can read the code, and you choose where each repository lives. Planned, not built yet.</span></li><li><b>Agents as a team</b><span>Claude Code, Codex and local models work as one team, and you approve the plan and the merge. Planned, not built yet.</span></li></ul>
@@ -898,7 +925,7 @@ body.dg-lock{overflow:hidden}
       <p class="aps-dl">Wise Office</p>
     </div>
   </div>
-  <div class="aps-dg"><button type="button" class="aps-get" data-buy="office">Get</button><span class="aps-di">Included in every Wise Office plan, from Team to Sovereign.</span></div>
+  <div class="aps-dg"><button type="button" class="aps-get" data-buy="office">Get</button><span class="aps-di">Included in every Wise Office plan, from Team to Enterprise.</span></div>
   <p class="aps-dle">Send video, design projects, datasets and archives straight from your machine to theirs, encrypted before they leave. Nothing is uploaded to us, so nothing is billed by the gigabyte.</p>
   <span class="aps-k">Highlights</span>
   <ul class="aps-hl"><li><b>Any size, straight across</b><span>100 GB sent between two of our machines and checked byte for byte in 8 minutes 20 seconds, on a direct link. Your speed is that of the slower connection.</span></li><li><b>Encrypted where it starts</b><span>AES-256-GCM on your machine with a fresh key for every file. The key stays in the link and never reaches our servers.</span></li><li><b>Picks up where it stopped</b><span>Lose the connection at 80% and the transfer goes on from 80%. Every piece is checked as it arrives.</span></li><li><b>Desktop app</b><span>Transfer runs in the desktop app for Mac and Windows. The recipient needs the free app for large files.</span></li></ul>
@@ -912,7 +939,7 @@ body.dg-lock{overflow:hidden}
       <p class="aps-dl">Wise Office</p>
     </div>
   </div>
-  <div class="aps-dg"><button type="button" class="aps-get" data-buy="office">Get</button><span class="aps-di">Included in every Wise Office plan, from Team to Sovereign.</span></div>
+  <div class="aps-dg"><button type="button" class="aps-get" data-buy="office">Get</button><span class="aps-di">Included in every Wise Office plan, from Team to Enterprise.</span></div>
   <p class="aps-dle">Client and deal context in one view, with follow-ups prepared for a person to approve. Scope, availability and integrations are confirmed with you during workflow scoping.</p>
   <span class="aps-k">Highlights</span>
   <ul class="aps-hl"><li><b>Deal context in one place</b><span>Contacts, deals and their history kept together, next to the files and correspondence they relate to.</span></li><li><b>Follow-ups prepared</b><span>A brief before a meeting and drafted follow-ups. A person approves before anything is sent.</span></li><li><b>Shaped to how you sell</b><span>Stages and fields set up around your sales process during scoping.</span></li></ul>
@@ -926,7 +953,7 @@ body.dg-lock{overflow:hidden}
       <p class="aps-dl">Wise Office<span class="aps-dt">Enterprise</span></p>
     </div>
   </div>
-  <div class="aps-dg"><button type="button" class="aps-get" data-buy="office" data-plan="Enterprise">Get</button><span class="aps-di">Included in the Wise Office Enterprise and Sovereign plans.</span></div>
+  <div class="aps-dg"><button type="button" class="aps-get" data-buy="office" data-plan="Enterprise">Get</button><span class="aps-di">Included in the Wise Office Enterprise plan.</span></div>
   <p class="aps-dle">Private models run on hardware you control, so prompts and files never go to an outside AI provider.</p>
   <span class="aps-k">Highlights</span>
   <ul class="aps-hl"><li><b>Your hardware</b><span>Mac mini, NVIDIA DGX Spark, GPU servers or a dedicated node.</span></li><li><b>Your models</b><span>Models are installed on the device or node and picked per task.</span></li><li><b>No token bills</b><span>Compute is yours, so the price stays flat.</span></li></ul>
@@ -940,7 +967,7 @@ body.dg-lock{overflow:hidden}
       <p class="aps-dl">Wise Office<span class="aps-dt">Enterprise</span></p>
     </div>
   </div>
-  <div class="aps-dg"><button type="button" class="aps-get" data-buy="office" data-plan="Enterprise">Get</button><span class="aps-di">Included in the Wise Office Enterprise and Sovereign plans.</span></div>
+  <div class="aps-dg"><button type="button" class="aps-get" data-buy="office" data-plan="Enterprise">Get</button><span class="aps-di">Included in the Wise Office Enterprise plan.</span></div>
   <p class="aps-dle">We install the nodes and hardware, move your files, set approval rules and train your teams.</p>
   <span class="aps-k">Highlights</span>
   <ul class="aps-hl"><li><b>Deployment</b><span>Nodes, hardware and devices connected and tested.</span></li><li><b>Onboarding</b><span>Files moved from shared drives, approval rules set, teams trained.</span></li><li><b>Compliance mapping and local support</b><span>Help mapping your setup to PDPA in Singapore and Malaysia and Indonesia&#x27;s PDP Law, and one point of contact.</span></li></ul>
@@ -1009,7 +1036,7 @@ body.dg-lock{overflow:hidden}
     <span class="aps-k">Order</span>
     <h2 id="aps-mt">Get Wise Office</h2>
     <form id="aps-form" novalidate>
-      <fieldset class="aps-fs"><legend>Plan</legend><label class="aps-opt"><input type="radio" name="plan" value="Team"><span><b>Team</b><b><span class="px" data-sgd="S$1,337" data-usd="US$990">S$1,337</span></b><i>a month, billed yearly</i><small>Up to 25 people. Small firms and family offices</small></span></label><label class="aps-opt"><input type="radio" name="plan" value="Business" checked><span><b>Business</b><b><span class="px" data-sgd="S$3,915" data-usd="US$2,900">S$3,915</span></b><i>a month, billed yearly</i><small>Up to 100 people. Law firms, clinics, growing companies</small></span></label><label class="aps-opt"><input type="radio" name="plan" value="Enterprise"><span><b>Enterprise</b><b><span class="px" data-sgd="S$13,365" data-usd="US$9,900">S$13,365</span></b><i>a month, billed yearly</i><small>Up to 500 people. Your company&#x27;s own node and private models</small></span></label><label class="aps-opt"><input type="radio" name="plan" value="Sovereign"><span><b>Sovereign</b><b><span class="px" data-sgd="S$54,000" data-usd="US$40,000">S$54,000</span></b><i>a month and up, by order form</i><small>Isolated deployment for banks, government and large groups</small></span></label></fieldset>
+      <fieldset class="aps-fs"><legend>Plan</legend><label class="aps-opt"><input type="radio" name="plan" value="Team"><span><b>Team</b><b><span class="px" data-sgd="S$53" data-usd="US$39">S$53</span></b><i>per person a month</i><small>10 to 50 people</small></span></label><label class="aps-opt"><input type="radio" name="plan" value="Business" checked><span><b>Business</b><b><span class="px" data-sgd="S$66" data-usd="US$49">S$66</span></b><i>per person a month</i><small>From 25 people</small></span></label><label class="aps-opt"><input type="radio" name="plan" value="Enterprise"><span><b>Enterprise</b><b><span class="px" data-sgd="S$7,965" data-usd="US$5,900">S$7,965</span></b><i>a month per company</i><small>From 100 people</small></span></label></fieldset>
       <div class="aps-two">
         <label>Name<input name="name" autocomplete="name" required></label>
         <label>Work email<input name="email" type="email" autocomplete="email" required></label>
@@ -1076,13 +1103,12 @@ document.addEventListener('click',ev=>{if(!m.hidden&&!ev.target.closest('.nav'))
 
   function pickPlan(p) {
     plan = p;
-    [].forEach.call(document.querySelectorAll('.aps-seg-b'), function (b) { b.setAttribute('aria-pressed', String(b.dataset.plan === p)); });
-    [].forEach.call(document.querySelectorAll('.aps-pr'), function (x) { x.hidden = x.dataset.plan !== p; });
+    [].forEach.call(document.querySelectorAll('.wz-card'), function (x) { x.classList.toggle('wz-hit', x.dataset.plan === p); });
   }
 
   /* the use-case diagnosis picks the plan that fits and marks it */
   window.apsPickPlan = function (p) {
-    if (!document.querySelector('.aps-seg-b[data-plan="' + p + '"]')) return;
+    if (!document.querySelector('.wz-card[data-plan="' + p + '"]')) return;
     pickPlan(p);
     var box = document.getElementById('plans'), tag = document.getElementById('aps-match');
     if (tag) tag.hidden = false;
@@ -1145,8 +1171,7 @@ document.addEventListener('click',ev=>{if(!m.hidden&&!ev.target.closest('.nav'))
     var t = ev.target.closest('[data-filter],[data-buy],[data-close],[data-sclose],.aps-app,.aps-seg-b,[data-waitlist]');
     if (!t) return;
     if (t.hasAttribute('data-waitlist')) { closeSheet(true); lock(false); return; }
-    if (t.classList.contains('aps-seg-b')) { pickPlan(t.dataset.plan); return; }
-    if (t.hasAttribute('data-buy')) { openOrder(t, { plan: t.getAttribute('data-plan') || plan }); return; }
+        if (t.hasAttribute('data-buy')) { openOrder(t, { plan: t.getAttribute('data-plan') || plan }); return; }
     if (t.hasAttribute('data-close')) { closeOrder(); return; }
     if (t.hasAttribute('data-sclose')) { closeSheet(); return; }
     if (t.classList.contains('aps-app')) { openSheet(t.getAttribute('data-app'), t); return; }
@@ -1348,13 +1373,13 @@ var KW=window.DG_KW;
 function either(a,b,t){return a.test(t)||b.test(t)}
 function teamSize(t){var m=t.match(/(\d[\d,]*)\s*(?:-|to)?\s*(?:\d+\s*)?(?:-?person|people|staff|employees|lawyers|accountants|doctors|members|fte)/i)||t.match(/team of (\d[\d,]*)/i)||t.match(KW.people);
   return m?parseInt(m[1].replace(/[.,]/g,''),10):0}
-var TIERS=['Team','Business','Enterprise','Sovereign'],TIER_WHY=['up to 25 people','up to 100 people','up to 500 people','isolated deployment, by order form'];
+var TIERS=['Team','Business','Enterprise'],TIER_WHY=['10 to 50 people','from 25 people','from 100 people'];
 function plan(n,t){var k=-1,why='';
-  if(n){k=n<=25?0:n<=100?1:n<=500?2:3;why=k<3?TIER_WHY[k]:'over 500 people, scoped by order form'}
+  if(n){k=n<=25?0:n<=100?1:2;why=TIER_WHY[k]}
   if((/\b(own|private|local) (models?|llms?|gpus?)\b|\bgpu|dedicated node|on.?prem|own (server|hardware|infrastructure)/i.test(t||'')||KW.own.test(t||''))&&k<2){k=2;why='own node and private models'}
-  if(either(/air.?gap|isolated|offline|no internet|sovereign|government|ministry|central bank|defen[cs]e/i,KW.iso,t||'')&&k<3){k=3;why=TIER_WHY[3]}
+  if(either(/air.?gap|isolated|offline|no internet|sovereign|government|ministry|central bank|defen[cs]e/i,KW.iso,t||'')){k=2;why='isolated deployment, agreed with us'}
   return k<0?null:[TIERS[k],why]}
-function deploy(t){if(either(/air.?gap|isolated|offline|no internet|no outside/i,KW.iso,t))return['Isolated deployment (Sovereign).',0];
+function deploy(t){if(either(/air.?gap|isolated|offline|no internet|no outside/i,KW.iso,t))return['Isolated deployment, agreed with us.',0];
   if(either(/on.?prem|premises|own (server|hardware|infrastructure)|in.?house|must stay|singapore/i,KW.own,t))return['On hardware you own.',0];
   return['Deployment to be chosen with you.',1]}
 /* a CJK or Korean character says about as much as two or three Latin letters */
@@ -1404,6 +1429,8 @@ function toForm(){
   var f=document.querySelector('#hmForm input');if(f&&matchMedia('(pointer: fine)').matches)setTimeout(function(){f.focus({preventScroll:true})},50)}
 })();
 
+document.addEventListener('click',function(ev){var b=ev.target.closest('.wz-bill button');if(!b)return;var w=b.closest('.wz');
+w.setAttribute('data-bill',b.getAttribute('data-bill'));w.querySelectorAll('.wz-bill button').forEach(function(x){x.setAttribute('aria-pressed',String(x===b))})});
 </script>
 <div class="sd-modal" id="sdModal" hidden>
   <div class="sd-back" data-sd-close></div>

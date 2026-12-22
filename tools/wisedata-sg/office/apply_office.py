@@ -5,6 +5,8 @@ Run before build_views.py and build_office.py."""
 import os, re, sys
 
 HERE = os.path.dirname(os.path.abspath(__file__))
+sys.path.insert(0, os.path.dirname(HERE))
+import plans  # noqa: E402
 OUT = os.environ.get('WD_OUT', os.path.join(HERE, '..', '..', '..', 'wisedata-sg'))
 P = os.path.join(OUT, 'index.html')
 s = open(P, encoding='utf8').read()
@@ -13,7 +15,7 @@ read = lambda n: open(os.path.join(HERE, n), encoding='utf8').read()
 # 1. the office <main>
 a = s.index('<main id="top" class="v-office">')
 b = s.index('</main>', a) + len('</main>')
-s = s[:a] + read('main.html').strip() + s[b:]
+s = s[:a] + read('main.html').strip().replace('<!-- PLAN-CARDS -->', plans.cards() + '<script>' + plans.JS + '</script>') + s[b:]
 
 # 2. the office page script (first inline script after the footer)
 JS_MARK = '/* ===== Wise Office page script ===== */'
@@ -29,7 +31,7 @@ s = s[:a] + js + s[b:]
 
 # 3. CSS, appended to the main stylesheet between markers
 C0, C1 = '/* WO-CSS-START */', '/* WO-CSS-END */'
-css = C0 + '\n' + read('office.css').strip() + '\n' + C1
+css = C0 + '\n' + read('office.css').strip() + plans.CSS + C1
 if C0 in s:
     s = s[:s.index(C0)] + css + s[s.index(C1) + len(C1):]
 else:

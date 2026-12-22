@@ -2,8 +2,8 @@
  "page": {
   "title": "Wise Store",
   "seo_title": "Wise Office | Your own private AI and the whole office around it",
-  "seo_desc": "Your company's own private AI and a complete office around it: mail, files, documents, signatures, clients, calls and notes, with agents doing the routine work. Encrypted on your devices, with hybrid post-quantum key exchange in supported flows. Plans from Team to Sovereign.",
-  "foot": "One price per company, not per person. Keys stay with your company."
+  "seo_desc": "Your company's own private AI and a complete office around it: mail, files, documents, signatures, clients, calls and notes, with agents doing the routine work. Encrypted on your devices, with hybrid post-quantum key exchange in supported flows. Plans from US$39 per person a month.",
+  "foot": "Keys stay with your company."
  },
  "order_note": "We reply from be@wisedata.sg with the order form. Nothing is charged here.",
  "office": {
@@ -12,104 +12,6 @@
   "subtitle": "Private AI workspace, post-quantum encrypted on your own devices.",
   "text": "AI agents and ready apps for mail, files, documents, signatures, calls and messaging, in one environment your company controls. We design and tune them around your workflows. A person approves what matters.",
   "buy": "Get Wise Office",
-  "plans": [
-   {
-    "name": "Team",
-    "price": "US$990",
-    "per": "a month, billed yearly",
-    "fit": "Up to 25 people. Small firms and family offices",
-    "month": "/ month",
-    "bill": "Billed yearly",
-    "aud": "Small firms and family offices",
-    "stats": [
-     [
-      "Up to 25",
-      "people"
-     ],
-     [
-      "All apps",
-      "and agents"
-     ],
-     [
-      "Per",
-      "company"
-     ]
-    ],
-    "dw": "Configured around your first workflow, then measured."
-   },
-   {
-    "name": "Business",
-    "price": "US$2,900",
-    "per": "a month, billed yearly",
-    "fit": "Up to 100 people. Law firms, clinics, growing companies",
-    "month": "/ month",
-    "bill": "Billed yearly",
-    "aud": "Law firms, clinics, growing companies",
-    "stats": [
-     [
-      "Up to 100",
-      "people"
-     ],
-     [
-      "All apps",
-      "and agents"
-     ],
-     [
-      "Per",
-      "company"
-     ]
-    ],
-    "dw": "Extended workflow by workflow, team by team."
-   },
-   {
-    "name": "Enterprise",
-    "price": "US$9,900",
-    "per": "a month, billed yearly",
-    "fit": "Up to 500 people. Your company's own node and private models",
-    "month": "/ month",
-    "bill": "Billed yearly",
-    "aud": "Corporates and regulated mid-market",
-    "stats": [
-     [
-      "Up to 500",
-      "people"
-     ],
-     [
-      "All apps",
-      "and agents"
-     ],
-     [
-      "Own",
-      "nodes and models"
-     ]
-    ],
-    "dw": "Your own nodes and models, configured with your IT."
-   },
-   {
-    "name": "Sovereign",
-    "price": "US$40,000",
-    "per": "a month and up, by order form",
-    "fit": "Isolated deployment for banks, government and large groups",
-    "month": "/ month and up",
-    "bill": "By order form",
-    "aud": "Banks, government, large groups",
-    "stats": [
-     [
-      "Isolated",
-      "deployment"
-     ],
-     [
-      "All apps",
-      "and agents"
-     ],
-     [
-      "Own",
-      "terms and DPA"
-     ]
-    ],
-    "dw": "An isolated deployment, agreed in an order form."
-   }
-  ],
   "benefits": [
    [
     "compute",
@@ -137,7 +39,7 @@
    "name": "Wise Office",
    "logo": "--lg-office",
    "role": "Workspace and AI agents",
-   "note": "Apps marked Enterprise come with the Enterprise and Sovereign plans.",
+   "note": "Apps marked Enterprise come with the Enterprise plan.",
    "apps": [
     {
      "id": "agents",

@@ -30,13 +30,14 @@ terms_service = [
  ('prices', 'Plans and prices', """
 <div class="tw"><table>
 <tr><th>Plan</th><th>Price</th><th>Billing</th></tr>
-<tr><td>Wise Office Team</td><td>US$990 a month for one company, up to 25 people</td><td>Billed yearly in advance (US$11,880 a year)</td></tr>
-<tr><td>Wise Office Business</td><td>US$2,900 a month for one company, up to 100 people</td><td>Billed yearly in advance (US$34,800 a year)</td></tr>
-<tr><td>Wise Office Enterprise</td><td>US$9,900 a month for one company, up to 500 people</td><td>Billed yearly in advance (US$118,800 a year)</td></tr>
-<tr><td>Wise Office Sovereign</td><td>From US$40,000 a month, as agreed in an order form</td><td>Yearly in US dollars, under the order form</td></tr>
+<tr><td>Wise Office Team</td><td>US$39 per person a month billed yearly, or US$49 billed monthly; minimum 10 people; setup US$1,500 once</td><td>Yearly or monthly, in advance</td></tr>
+<tr><td>Wise Office Business</td><td>US$49 per person a month; minimum 25 people; setup US$4,900 once, first process included</td><td>Billed yearly in advance</td></tr>
+<tr><td>Wise Office Enterprise</td><td>From US$5,900 a month for one company, from 100 people; setup as quoted</td><td>Billed yearly in advance, under an order form</td></tr>
 <tr><td>Ghostdrive Enterprise and support</td><td>As quoted in a written proposal</td><td>As set out in the proposal</td></tr>
 </table></div>
 <p>Prices are in US dollars. Taxes, including Singapore Goods and Services Tax where it applies, are added where the law requires them and shown on the invoice. Current prices are published on <a href="/office/pricing/">wisedata.sg/office/pricing</a>; a change in price applies only from your next billing period, and we tell you at least 30 days before.</p>
+<p>For the first process we set up, we measure it before and after. If it misses the result agreed with you in writing, we keep working on it at no extra charge.</p>
+<p>If you already pay for a plan, your price and terms do not change.</p>
 <p>AI model costs are not included when you use your own API key with another provider: that provider bills you directly under its own terms.</p>"""),
 
  ('payment', 'Payment', """
@@ -49,8 +50,8 @@ terms_service = [
 
  ('renewal', 'Renewal and cancellation', """
 <ul>
-<li><b>Team, Business and Enterprise</b> run for the year you paid for. You can cancel at any time by emailing us at be@wisedata.sg; the plan stays active until the end of that year and does not renew, and nothing more is charged.</li>
-<li><b>Sovereign and proposals</b> renew and end as set out in the order form.</li>
+<li><b>Team, Business and Enterprise</b> run for the year, or for Team billed monthly the month, you paid for. You can cancel at any time by emailing us at be@wisedata.sg; the plan stays active until the end of that period and does not renew, and nothing more is charged.</li>
+<li><b>Proposals</b> renew and end as set out in the order form.</li>
 </ul>
 <p>Refunds are covered by our <a href="/refunds/">Refund and Cancellation Policy</a>.</p>"""),
 
@@ -78,7 +79,7 @@ refunds = [
  ('summary', 'In short', """
 <ul>
 <li>Changed your mind? Ask within <b>14 days</b> of your first payment for a plan and we refund it in full.</li>
-<li>Team, Business and Enterprise can be cancelled at any time; the plan ends at the end of the year you paid for.</li>
+<li>Team, Business and Enterprise can be cancelled at any time; the plan ends at the end of the year or month you paid for.</li>
 <li>Charged twice or charged the wrong amount? We refund the difference in full, whenever you tell us.</li>
 <li>OnWise Pro is billed by Apple, and refunds for it are handled by Apple.</li>
 </ul>"""),
@@ -86,8 +87,8 @@ refunds = [
  ('plans', 'Refunds by plan', """
 <div class="tw"><table>
 <tr><th>Plan</th><th>Cancellation</th><th>Refund</th></tr>
-<tr><td>Wise Office Team, Business and Enterprise (billed yearly)</td><td>Cancel at any time; the plan ends at the end of the paid year and does not renew</td><td>Full refund if you ask within 14 days of your first payment. After 14 days, no refund for the rest of the year, unless the law requires one or we fail to provide the service</td></tr>
-<tr><td>Wise Office Sovereign, Ghostdrive Enterprise and proposals</td><td>As set out in the order form</td><td>As set out in the order form. Where the order form is silent, this policy applies</td></tr>
+<tr><td>Wise Office Team, Business and Enterprise</td><td>Cancel at any time; the plan ends at the end of the paid year or month and does not renew</td><td>Full refund if you ask within 14 days of your first payment. After 14 days, no refund for the rest of the paid period, unless the law requires one or we fail to provide the service</td></tr>
+<tr><td>Ghostdrive Enterprise and proposals</td><td>As set out in the order form</td><td>As set out in the order form. Where the order form is silent, this policy applies</td></tr>
 </table></div>"""),
 
  ('ours', 'When we are at fault', """
@@ -134,7 +135,7 @@ about = [
  ('products', 'What we offer', """
 <div class="tw"><table>
 <tr><th>Product</th><th>What it does</th><th>Status</th></tr>
-<tr><td><a href="/office/">Wise Office</a></td><td>A private AI office: agents research and draft from a company's encrypted files, and a person approves what matters</td><td>Early access, paid plans from US$990 a month</td></tr>
+<tr><td><a href="/office/">Wise Office</a></td><td>A private AI office: agents research and draft from a company's encrypted files, and a person approves what matters</td><td>Early access, paid plans from US$39 per person a month</td></tr>
 <tr><td><a href="/ghostdrive/">Ghostdrive Enterprise</a></td><td>Encrypted company storage and memory for AI, deployed on the company's own machines</td><td>Pilots</td></tr>
 <tr><td><a href="/onwise/">OnWise</a></td><td>A messenger for a team, its AI agents and the companies it works with</td><td>Free, with a paid Pro plan</td></tr>
 </table></div>"""),

@@ -26,7 +26,7 @@
 <link rel="alternate" hreflang="uk-UA" href="https://wisedata.sg/uk/">
 <link rel="alternate" hreflang="ar" href="https://wisedata.sg/ar/">
 <link rel="alternate" hreflang="x-default" href="https://wisedata.sg/">
-<link rel="stylesheet" href="/assets/app.ff8a0cce57.css">
+<link rel="stylesheet" href="/assets/app.e19fa9aee0.css">
 <style>
 .sm .nd.you rect{fill:url(#gYou);stroke:#7B97FF}
 .sm .nd.you.work rect,.sm .nd.you.done rect{fill:url(#gYou)}
@@ -144,6 +144,11 @@
     </div>
   </div>
 </section>
+
+
+
+
+
 
 
 
@@ -1266,13 +1271,13 @@ var KW=window.DG_KW;
 function either(a,b,t){return a.test(t)||b.test(t)}
 function teamSize(t){var m=t.match(/(\d[\d,]*)\s*(?:-|to)?\s*(?:\d+\s*)?(?:-?person|people|staff|employees|lawyers|accountants|doctors|members|fte)/i)||t.match(/team of (\d[\d,]*)/i)||t.match(KW.people);
   return m?parseInt(m[1].replace(/[.,]/g,''),10):0}
-var TIERS=['팀','기업','엔터프라이즈','Wise Office 받기'],TIER_WHY=['up to 25 people','up to 100 people','up to 500 people','격리 구축, 주문서 기준'];
+var TIERS=['팀','기업','엔터프라이즈'],TIER_WHY=['10 to 50 people','from 25 people','from 100 people'];
 function plan(n,t){var k=-1,why='';
-  if(n){k=n<=25?0:n<=100?1:n<=500?2:3;why=k<3?TIER_WHY[k]:'500명 초과, 범위는 주문서로 정함'}
+  if(n){k=n<=25?0:n<=100?1:2;why=TIER_WHY[k]}
   if((/\b(own|private|local) (models?|llms?|gpus?)\b|\bgpu|dedicated node|on.?prem|own (server|hardware|infrastructure)/i.test(t||'')||KW.own.test(t||''))&&k<2){k=2;why='own node and private models'}
-  if(either(/air.?gap|isolated|offline|no internet|sovereign|government|ministry|central bank|defen[cs]e/i,KW.iso,t||'')&&k<3){k=3;why=TIER_WHY[3]}
+  if(either(/air.?gap|isolated|offline|no internet|sovereign|government|ministry|central bank|defen[cs]e/i,KW.iso,t||'')){k=2;why='격리 구축, 당사와 합의'}
   return k<0?null:[TIERS[k],why]}
-function deploy(t){if(either(/air.?gap|isolated|offline|no internet|no outside/i,KW.iso,t))return['격리 구축(Sovereign).',0];
+function deploy(t){if(either(/air.?gap|isolated|offline|no internet|no outside/i,KW.iso,t))return['격리 구축, 당사와 합의합니다.',0];
   if(either(/on.?prem|premises|own (server|hardware|infrastructure)|in.?house|must stay|singapore/i,KW.own,t))return['자체 하드웨어에서.',0];
   return['구축 방식은 함께 정합니다.',1]}
 /* a CJK or Korean character says about as much as two or three Latin letters */

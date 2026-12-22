@@ -26,7 +26,7 @@
 <link rel="alternate" hreflang="uk-UA" href="https://wisedata.sg/uk/onwise/">
 <link rel="alternate" hreflang="ar" href="https://wisedata.sg/ar/onwise/">
 <link rel="alternate" hreflang="x-default" href="https://wisedata.sg/onwise/">
-<link rel="stylesheet" href="/assets/app.ff8a0cce57.css">
+<link rel="stylesheet" href="/assets/app.e19fa9aee0.css">
 <style>
 .sm .nd.you rect{fill:url(#gYou);stroke:#7B97FF}
 .sm .nd.you.work rect,.sm .nd.you.done rect{fill:url(#gYou)}
@@ -481,7 +481,7 @@
       </div>
       <div class="pl hl">
         <span class="pn">Wise Office / 업무용</span>
-        <div class="pp"><b><span class="px" data-sgd="S$1,337" data-usd="US$990">S$1,337</span></b><span>월부터, 회사 전체 기준</span></div>
+        <div class="pp"><b><span class="px" data-sgd="S$53" data-usd="US$39">S$53</span></b><span>1인당 월, 연간 결제</span></div>
         <p class="pd">Wise Office 요금제에서만: 회사나 개인 사업을 위한 AI 인력.</p>
         <ul><li>CEO와 C레벨 리더가 이끄는 핵심 부서</li><li>필요할 때 부서 추가</li><li>승인과 실행 취소가 있는 Decisions 받은편지함</li><li>고객, 파트너, 팀과의 룸</li><li>고객, 공급업체, 파트너를 찾는 Market</li><li>합의된 단계와 문서가 있는 거래 룸</li><li>회사 지식, 분석과 Level</li></ul>
         <a class="btn btn-primary" href="/ko/office/pricing/">Wise Office 요금제 보기 <span aria-hidden="true">→</span></a>
@@ -1409,13 +1409,13 @@ var KW=window.DG_KW;
 function either(a,b,t){return a.test(t)||b.test(t)}
 function teamSize(t){var m=t.match(/(\d[\d,]*)\s*(?:-|to)?\s*(?:\d+\s*)?(?:-?person|people|staff|employees|lawyers|accountants|doctors|members|fte)/i)||t.match(/team of (\d[\d,]*)/i)||t.match(KW.people);
   return m?parseInt(m[1].replace(/[.,]/g,''),10):0}
-var TIERS=['팀','기업','엔터프라이즈','Wise Office 받기'],TIER_WHY=['up to 25 people','up to 100 people','up to 500 people','격리 구축, 주문서 기준'];
+var TIERS=['팀','기업','엔터프라이즈'],TIER_WHY=['10 to 50 people','from 25 people','from 100 people'];
 function plan(n,t){var k=-1,why='';
-  if(n){k=n<=25?0:n<=100?1:n<=500?2:3;why=k<3?TIER_WHY[k]:'500명 초과, 범위는 주문서로 정함'}
+  if(n){k=n<=25?0:n<=100?1:2;why=TIER_WHY[k]}
   if((/\b(own|private|local) (models?|llms?|gpus?)\b|\bgpu|dedicated node|on.?prem|own (server|hardware|infrastructure)/i.test(t||'')||KW.own.test(t||''))&&k<2){k=2;why='own node and private models'}
-  if(either(/air.?gap|isolated|offline|no internet|sovereign|government|ministry|central bank|defen[cs]e/i,KW.iso,t||'')&&k<3){k=3;why=TIER_WHY[3]}
+  if(either(/air.?gap|isolated|offline|no internet|sovereign|government|ministry|central bank|defen[cs]e/i,KW.iso,t||'')){k=2;why='격리 구축, 당사와 합의'}
   return k<0?null:[TIERS[k],why]}
-function deploy(t){if(either(/air.?gap|isolated|offline|no internet|no outside/i,KW.iso,t))return['격리 구축(Sovereign).',0];
+function deploy(t){if(either(/air.?gap|isolated|offline|no internet|no outside/i,KW.iso,t))return['격리 구축, 당사와 합의합니다.',0];
   if(either(/on.?prem|premises|own (server|hardware|infrastructure)|in.?house|must stay|singapore/i,KW.own,t))return['자체 하드웨어에서.',0];
   return['구축 방식은 함께 정합니다.',1]}
 /* a CJK or Korean character says about as much as two or three Latin letters */

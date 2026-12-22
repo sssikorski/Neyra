@@ -411,6 +411,41 @@ body.dg-lock{overflow:hidden}
 /* numbers keep their reading order on right-to-left pages */
 .auc-n{unicode-bidi:plaintext}[dir=rtl] .auc-n{text-align:right}
 
+
+.wz{margin-top:28px;text-align:left}
+.wz-anchor{max-width:62ch;font-size:16px;line-height:1.5;color:var(--muted)}
+.wz-anchor b{color:var(--fg)}
+.wz-anchor small{display:block;margin-top:4px;font-size:12px;color:var(--dim)}
+.wz-bar{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between;margin-top:20px}
+.wz-bill{display:inline-flex;gap:4px;padding:4px;border-radius:999px;border:1px solid var(--line-strong);background:var(--panel)}
+.wz-bill button{font:600 13px/1 var(--f-display);color:var(--muted);background:none;border:0;border-radius:999px;padding:9px 14px;cursor:pointer}
+.wz-bill button[aria-pressed="true"]{background:var(--blue);color:#fff}
+.wz-bar .cur-tg{margin:0}
+.wz-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:16px;align-items:stretch}
+.wz-card{display:flex;flex-direction:column;min-width:0;padding:24px 22px;border-radius:22px;border:1px solid var(--line-strong);background:linear-gradient(180deg,#0D1222,#090C16)}
+.wz-card.wz-main{border-color:var(--blue);background:radial-gradient(120% 70% at 100% 0%,rgba(44,85,240,.26),transparent 62%),#0B1020;box-shadow:0 24px 60px -34px rgba(44,85,240,.8)}
+.wz-card h3{display:flex;justify-content:space-between;gap:10px;align-items:baseline;margin:0;font:600 20px/1.2 var(--f-display)}
+.wz-card h3 span{font:600 11px/1.3 var(--f-mono);letter-spacing:.1em;text-transform:uppercase;color:var(--blue-hi);text-align:right}
+.wz-line{margin:10px 0 0;min-height:2.8em;font-size:15px;line-height:1.4;color:var(--muted)}
+.wz-price{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 8px;margin-top:18px}
+.wz-price i{font-style:normal;font-size:14px;color:var(--muted)}
+.wz-price b{font:600 clamp(38px,3.6vw,50px)/1 var(--f-display);letter-spacing:-.03em;color:var(--fg)}
+.wz-billed{margin:10px 0 0;font-size:13px;color:var(--dim)}
+.wz-sum{margin:14px 0 0;padding:10px 12px;border-radius:12px;border:1px solid var(--line);background:#070A14;font:600 14px/1.3 var(--f-display);color:#dfe6ff}
+.wz-card ul{list-style:none;margin:18px 0 0;padding:0;display:grid;gap:9px;font-size:14px;line-height:1.4}
+.wz-card li{position:relative;padding-inline-start:18px}
+.wz-card li::before{content:"";position:absolute;inset-inline-start:0;top:.45em;width:7px;height:7px;border-radius:2px;background:var(--blue-hi)}
+.wz-hw{margin:14px 0 18px;font-size:12.5px;line-height:1.4;color:var(--dim)}
+.wz-card .btn{margin-top:auto;justify-content:center;width:100%}
+.wz [data-b="m"]{display:none}
+.wz[data-bill="m"] [data-b="m"]{display:revert}
+.wz[data-bill="m"] [data-b="y"]{display:none}
+.wz-after{display:grid;gap:8px;margin-top:18px;font-size:14.5px;line-height:1.5;color:var(--muted)}
+.wz-after b{color:var(--fg)}
+.wz-after a{color:var(--blue-hi);text-decoration:underline}
+.wz-card.wz-hit{outline:2px solid var(--blue-hi);outline-offset:3px}
+@media (max-width:860px){.wz-grid{grid-template-columns:minmax(0,1fr)}.wz-line{min-height:0}}
+.aps-prod .aps-plan{display:block;grid-area:plan;padding:0;border:0;background:none;max-width:none}.aps-prod{grid-template-columns:minmax(0,1fr)!important;grid-template-areas:"id" "facts" "fit" "plan"!important}
 </style>
 <style id="cur-css">
 .cur-tg{display:inline-flex;gap:4px;padding:4px;margin-top:26px;border-radius:999px;border:1px solid var(--line-strong);background:var(--panel)}
@@ -563,15 +598,7 @@ body.dg-lock{overflow:hidden}
 
 <!-- DG-END -->
 </div>
-    <div class="aps-plan" id="plans">
-      <p class="aps-match" id="aps-match" hidden>ご利用シーンへのおすすめ</p>
-      <div class="aps-seg" role="group" aria-label="プラン"><button type="button" class="aps-seg-b" data-plan="Team" aria-pressed="false">チーム</button><button type="button" class="aps-seg-b" data-plan="Business" aria-pressed="true">企業</button><button type="button" class="aps-seg-b" data-plan="Enterprise" aria-pressed="false">エンタープライズ</button><button type="button" class="aps-seg-b" data-plan="Sovereign" aria-pressed="false">Wise Office を入手</button></div>
-      <div class="aps-pr" data-plan="Team" hidden><span class="aps-pfor">小規模事務所とファミリーオフィス</span><div class="aps-pp"><b><span class="px" data-sgd="S$1,337" data-usd="US$990">S$1,337</span></b><i>/ 月</i></div><span class="aps-pbill">年額請求</span><ul class="aps-pst"><li><b>最大 25</b><span>名</span></li><li><b>すべてのアプリ</b><span>とエージェント</span></li><li><b>一律</b><span>会社</span></li></ul><div class="aps-pdw"><svg viewBox="0 0 24 24" fill="none" stroke="#7B97FF" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l1.9 5.1L19 10l-5.1 1.9L12 17l-1.9-5.1L5 10l5.1-1.9z"/><path d="M19 15l.8 2.2L22 18l-2.2.8L19 21l-.8-2.2L16 18l2.2-.8z"/></svg><div><b>構成済み</b><span>最初のワークフローに合わせて構成し、その後効果を測定します。</span></div></div></div><div class="aps-pr" data-plan="Business"><span class="aps-pfor">法律事務所、クリニック、成長企業</span><div class="aps-pp"><b><span class="px" data-sgd="S$3,915" data-usd="US$2,900">S$3,915</span></b><i>/ 月</i></div><span class="aps-pbill">年額請求</span><ul class="aps-pst"><li><b>最大 100</b><span>名</span></li><li><b>すべてのアプリ</b><span>とエージェント</span></li><li><b>一律</b><span>会社</span></li></ul><div class="aps-pdw"><svg viewBox="0 0 24 24" fill="none" stroke="#7B97FF" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l1.9 5.1L19 10l-5.1 1.9L12 17l-1.9-5.1L5 10l5.1-1.9z"/><path d="M19 15l.8 2.2L22 18l-2.2.8L19 21l-.8-2.2L16 18l2.2-.8z"/></svg><div><b>構成済み</b><span>ワークフローごと、チームごとに拡大。</span></div></div></div><div class="aps-pr" data-plan="Enterprise" hidden><span class="aps-pfor">大企業と規制業種の中堅企業</span><div class="aps-pp"><b><span class="px" data-sgd="S$13,365" data-usd="US$9,900">S$13,365</span></b><i>/ 月</i></div><span class="aps-pbill">年額請求</span><ul class="aps-pst"><li><b>最大 500</b><span>名</span></li><li><b>すべてのアプリ</b><span>とエージェント</span></li><li><b>自社の</b><span>ノードとモデル</span></li></ul><div class="aps-pdw"><svg viewBox="0 0 24 24" fill="none" stroke="#7B97FF" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l1.9 5.1L19 10l-5.1 1.9L12 17l-1.9-5.1L5 10l5.1-1.9z"/><path d="M19 15l.8 2.2L22 18l-2.2.8L19 21l-.8-2.2L16 18l2.2-.8z"/></svg><div><b>構成済み</b><span>自社のノードとモデルを、貴社IT部門と構成します。</span></div></div></div><div class="aps-pr" data-plan="Sovereign" hidden><span class="aps-pfor">銀行、政府、大規模グループ</span><div class="aps-pp"><b><span class="px" data-sgd="S$54,000" data-usd="US$40,000">S$54,000</span></b><i>/ 月〜</i></div><span class="aps-pbill">注文書による</span><ul class="aps-pst"><li><b>分離型</b><span>デプロイ</span></li><li><b>すべてのアプリ</b><span>とエージェント</span></li><li><b>自社の</b><span>規約と DPA</span></li></ul><div class="aps-pdw"><svg viewBox="0 0 24 24" fill="none" stroke="#7B97FF" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l1.9 5.1L19 10l-5.1 1.9L12 17l-1.9-5.1L5 10l5.1-1.9z"/><path d="M19 15l.8 2.2L22 18l-2.2.8L19 21l-.8-2.2L16 18l2.2-.8z"/></svg><div><b>構成済み</b><span>隔離環境での導入。注文書で合意します。</span></div></div></div>
-      <div class="aps-buyr">
-        <button type="button" class="btn btn-primary aps-buyb" data-buy="office">アプリを表示</button>
-        <div class="cur-tg" role="group" aria-label="通貨"><button type="button" data-cur="sgd" aria-pressed="true">S$ SGD</button><button type="button" data-cur="usd" aria-pressed="false">US$ USD</button></div>
-      </div>
-    </div>
+    <div class="aps-plan" id="plans"><p class="aps-match" id="aps-match" hidden>ご利用シーンへのおすすめ</p><div class="wz" data-bill="y"><p class="wz-anchor">オフィス向けAI、チームチャット、AIアシスタントを別々に購入した場合の費用は約 <span class="px" data-sgd="S$79" data-usd="US$58">S$79</span> （1人あたり月額）です。 <b>Wise Office の開始価格： <span class="px" data-sgd="S$53" data-usd="US$39">S$53</span>.</b><small>年払いの公表定価、2026年12月時点。</small></p><div class="wz-bar"><div class="wz-bill" role="group" aria-label="支払い周期"><button type="button" data-bill="y" aria-pressed="true">年払い</button><button type="button" data-bill="m" aria-pressed="false">月払い（Team）</button></div><div class="cur-tg" role="group" aria-label="通貨"><button type="button" data-cur="sgd" aria-pressed="true">S$ SGD</button><button type="button" data-cur="usd" aria-pressed="false">US$ USD</button></div></div><div class="wz-grid"><article class="wz-card" data-plan="Team"><h3>&#8288;Team<span>10〜50名</span></h3><p class="wz-line">チームの仕事を一か所に集め、時間を取り戻します。</p><div class="wz-price" data-b="y"><b><span class="px" data-sgd="S$53" data-usd="US$39">S$53</span></b><i>1人あたり月額</i></div><div class="wz-price" data-b="m"><b><span class="px" data-sgd="S$66" data-usd="US$49">S$66</span></b><i>1人あたり月額</i></div><p class="wz-billed" data-b="y">年払い、最低 <span class="px" data-sgd="S$530" data-usd="US$390">S$530</span> /月</p><p class="wz-billed" data-b="m">月払い、最低 <span class="px" data-sgd="S$660" data-usd="US$490">S$660</span> /月</p><p class="wz-sum" data-b="y">25名の場合： <span class="px" data-sgd="S$1,325" data-usd="US$975">S$1,325</span> /月</p><p class="wz-sum" data-b="m">25名の場合： <span class="px" data-sgd="S$1,650" data-usd="US$1,225">S$1,650</span> /月</p><ul><li>すべてのアプリとエージェント</li><li>すべてのデバイスで暗号化</li><li>初期導入費： <span class="px" data-sgd="S$2,025" data-usd="US$1,500">S$2,025</span> （一回のみ）</li></ul><p class="wz-hw">ハードウェアは含まれません。</p><button type="button" class="btn btn-ghost" data-buy="office" data-plan="Team">Wise Office を申し込む</button></article><article class="wz-card wz-main" data-plan="Business"><h3>&#8288;Business<span>25名から</span></h3><p class="wz-line">貴社の業務プロセスに合わせたAI。</p><div class="wz-price"><b><span class="px" data-sgd="S$66" data-usd="US$49">S$66</span></b><i>1人あたり月額</i></div><p class="wz-billed">年払い、最低 <span class="px" data-sgd="S$1,650" data-usd="US$1,225">S$1,650</span> /月</p><p class="wz-sum">25名の場合： <span class="px" data-sgd="S$1,650" data-usd="US$1,225">S$1,650</span> /月</p><ul><li>Team の全内容に加え、自社ノード</li><li>自社の承認ルールと業務手順</li><li>初期導入費： <span class="px" data-sgd="S$6,615" data-usd="US$4,900">S$6,615</span> （一回のみ、最初の業務を含む）</li></ul><p class="wz-hw">ノードの機器は別途：お客様が購入し所有します。</p><button type="button" class="btn btn-primary" data-buy="office" data-plan="Business">Wise Office を申し込む</button></article><article class="wz-card" data-plan="Enterprise"><h3>&#8288;Enterprise<span>100名から</span></h3><p class="wz-line">モデルとデータを完全に管理。</p><div class="wz-price"><i>最低</i><b><span class="px" data-sgd="S$7,965" data-usd="US$5,900">S$7,965</span></b><i>1社あたり月額</i></div><p class="wz-billed">年額請求</p><p class="wz-sum">会社全体で一つの価格</p><ul><li>自社のモデル</li><li>貴社IT部門と連携</li><li>貴社条件の契約、初期費用は見積もり</li></ul><p class="wz-hw">ノードとモデル用の機器は別途。</p><button type="button" class="btn btn-ghost" data-buy="office" data-plan="Enterprise">Wise Office を申し込む</button></article></div><div class="wz-after"><p><b>最初の業務を導入前後で測定します。</b> 書面で合意した成果に届かない場合は、追加料金なしで改善を続けます。</p><p>銀行・官公庁の方： <a href="/ja/office/#start">ご相談ください</a></p></div></div></div>
   </section>
   <div class="aps-tabs" role="group" aria-label="16のアプリ"><button type="button" class="aps-tab" data-filter="all" aria-pressed="true">すべてのアプリ</button><button type="button" class="aps-tab" data-filter="l2" aria-pressed="false">Wise Office</button><button type="button" class="aps-tab" data-filter="l3" aria-pressed="false">OnWise</button></div>
   <div class="aps-list" id="aps-list" data-f="all">
@@ -730,7 +757,7 @@ body.dg-lock{overflow:hidden}
       <p class="aps-dl">Wise Office</p>
     </div>
   </div>
-  <div class="aps-dg"><button type="button" class="aps-get" data-buy="office">Get</button><span class="aps-di">Team から Sovereign まで、すべての Wise Office プランに含まれます。</span></div>
+  <div class="aps-dg"><button type="button" class="aps-get" data-buy="office">Get</button><span class="aps-di">Team から Enterprise まで、すべての Wise Office プランに含まれます。</span></div>
   <p class="aps-dle">同僚に頼むようにエージェントに指示できます。作業を計画し、暗号化されたファイルをもとに実行し、レビュー担当が確認します。支払い、新しい宛先への送信、金庫外での削除は、あなたの承認を待ちます。</p>
   <span class="aps-k">主な特長</span>
   <ul class="aps-hl"><li><b>依頼を入れれば、成果が出る。</b><span>タスクは最大6ステップの計画になり、最適なエージェントが2つずつ進めます。レビュー担当が結果を採点し、100点中85点未満なら、あなたが見る前にやり直します。</span></li><li><b>ブレーキはあなたの手に</b><span>支払い、新しい宛先への送信、サインイン、金庫外での削除は、そのつど承認のために止まります。お金が自動操縦になることはなく、停止キーひとつですべてのエージェントが止まります。</span></li><li><b>調査と定型作業</b><span>エージェントはタスクのためにウェブを調べ（1ステップにつき最大3回の検索）、学んだことを、修正できる社内ナレッジとして保持します。ルーティンは、御社のノード上で最短1時間おきに繰り返されます。</span></li></ul>
@@ -744,7 +771,7 @@ body.dg-lock{overflow:hidden}
       <p class="aps-dl">Wise Office</p>
     </div>
   </div>
-  <div class="aps-dg"><button type="button" class="aps-get" data-buy="office">Get</button><span class="aps-di">Team から Sovereign まで、すべての Wise Office プランに含まれます。</span></div>
+  <div class="aps-dg"><button type="button" class="aps-get" data-buy="office">Get</button><span class="aps-di">Team から Enterprise まで、すべての Wise Office プランに含まれます。</span></div>
   <p class="aps-dle">入力でも音声でも。自社のファイルに尋ね、オフィスにタスクを任せ、リマインダーを設定し、同僚にメモを送れます。すべて、お選びのモデルが回答するプライベートな1本の入力欄から。</p>
   <span class="aps-k">主な特長</span>
   <ul class="aps-hl"><li><b>メニューではなくコマンド</b><span>/office はエージェントにタスクを渡し、/find はスレッド、ノート、ファイルを検索し、/note は考えを残し、/send は Wise ID で同僚に届け、/remind と /schedule は御社のノードから実行されます。</span></li><li><b>話しかける</b><span>押して話すか、ハンズフリーの会話を続けると、回答が読み上げられます。音声やビデオのメモを、そのままスレッドに録音できます。</span></li><li><b>自社ファイルから回答</b><span>保存した内容から回答し、回答したモデル（端末上のプライベートモデル、御社のサーバー、またはご自身のキー）を明示します。そのメモリーは端末上でインデックス化され、金庫に封印されます。</span></li></ul>
@@ -758,7 +785,7 @@ body.dg-lock{overflow:hidden}
       <p class="aps-dl">Wise Office</p>
     </div>
   </div>
-  <div class="aps-dg"><button type="button" class="aps-get" data-buy="office">Get</button><span class="aps-di">Team から Sovereign まで、すべての Wise Office プランに含まれます。</span></div>
+  <div class="aps-dg"><button type="button" class="aps-get" data-buy="office">Get</button><span class="aps-di">Team から Enterprise まで、すべての Wise Office プランに含まれます。</span></div>
   <p class="aps-dle">契約書、明細書、取締役会資料は、追加した端末で暗号化されます。ノードが保存するのは封印されたブロックだけで、鍵は端末の外に出ないため、ストレージが侵害されても、読めるものは何も漏れません。</p>
   <span class="aps-k">主な特長</span>
   <ul class="aps-hl"><li><b>アップロード前に封緘</b><span>すべてのファイルはブロックに分割され、端末上で AES-256-GCM により封印されます。鍵を持つ人だけが、元に戻せます。</span></li><li><b>条件を決められるリンク</b><span>ファイルを、1時間、1日、1週間、1か月、またはリンクを無効にするまで共有できます。無効にすると新たに開くことはできなくなりますが、すでに開いた内容は相手の手元に残ります。</span></li><li><b>どんなサイズでも速い</b><span>当社のテストでは、1万ファイルの一覧表示が8ミリ秒でした。</span></li></ul>
@@ -772,7 +799,7 @@ body.dg-lock{overflow:hidden}
       <p class="aps-dl">Wise Office</p>
     </div>
   </div>
-  <div class="aps-dg"><button type="button" class="aps-get" data-buy="office">Get</button><span class="aps-di">Team から Sovereign まで、すべての Wise Office プランに含まれます。</span></div>
+  <div class="aps-dg"><button type="button" class="aps-get" data-buy="office">Get</button><span class="aps-di">Team から Enterprise まで、すべての Wise Office プランに含まれます。</span></div>
   <p class="aps-dle">.docx や .xlsx を開いてその場で編集でき、バージョン履歴が残ります。PDFへの書き込みと黒塗りも可能。すべてのページは端末上で封印されます。</p>
   <span class="aps-k">主な特長</span>
   <ul class="aps-hl"><li><b>文書と表計算</b><span>Word文書をその場で編集できます。スプレッドシートは最大20,000行・200列、約120の関数に対応します。元のファイルには、変更したセルだけが書き戻されます。</span></li><li><b>確実に墨消しできるPDF</b><span>テキスト、ハイライト、署名、日付の追加、PDF自体のフォーム入力、そして黒塗り。黒い四角の下にあったものは、覆われるだけでなく、ファイルから消えます。</span></li><li><b>プロジェクトごとのノート</b><span>/ ブロックとMarkdownによるページ、テンプレート、音声入力、Notion・Markdown・HTMLからの取り込み。</span></li></ul>
@@ -786,7 +813,7 @@ body.dg-lock{overflow:hidden}
       <p class="aps-dl">Wise Office</p>
     </div>
   </div>
-  <div class="aps-dg"><button type="button" class="aps-get" data-buy="office">Get</button><span class="aps-di">Team から Sovereign まで、すべての Wise Office プランに含まれます。</span></div>
+  <div class="aps-dg"><button type="button" class="aps-get" data-buy="office">Get</button><span class="aps-di">Team から Enterprise まで、すべての Wise Office プランに含まれます。</span></div>
   <p class="aps-dle">ページ、プロジェクト、ToDoを高速エディタで。保管庫に封緘し、自分の端末間だけで同期します。</p>
   <span class="aps-k">主な特長</span>
   <ul class="aps-hl"><li><b>本格的なエディタ</b><span>/ でブロック挿入、Markdown記法、テンプレート、Markdownや他アプリからの取り込み。</span></li><li><b>打たずに話す</b><span>スペースキーを押しながら音声入力。デスクトップアプリがMac上で文字にします。</span></li><li><b>自分の端末だけ</b><span>ページは保管庫に封緘され、鍵を持つ端末間だけで同期します。サーバー側に読めるコピーはありません。</span></li><li><b>まだ未対応</b><span>ページの共有、コメント、履歴は Notes にまだありません。</span></li></ul>
@@ -800,7 +827,7 @@ body.dg-lock{overflow:hidden}
       <p class="aps-dl">Wise Office</p>
     </div>
   </div>
-  <div class="aps-dg"><button type="button" class="aps-get" data-buy="office">Get</button><span class="aps-di">Team から Sovereign まで、すべての Wise Office プランに含まれます。</span></div>
+  <div class="aps-dg"><button type="button" class="aps-get" data-buy="office">Get</button><span class="aps-di">Team から Enterprise まで、すべての Wise Office プランに含まれます。</span></div>
   <p class="aps-dle">PDFを署名に回すと、スタンプ、証明書、そしてすべてのステップが署名され直前のステップと連結された記録が付いて戻ります。</p>
   <span class="aps-k">主な特長</span>
   <ul class="aps-hl"><li><b>ゲストはリンクから署名</b><span>クライアントや取引先にアカウントは不要です。エンベロープを開く鍵は、ブラウザーがサーバーに送らないリンクの部分で運ばれます。</span></li><li><b>通用する記録</b><span>送信、開封、署名、辞退：各ステップは署名されハッシュで連結され、そのフィンガープリントは通常1分以内に Wise Data の台帳に封印されるため、後からの変更が分かります。文書そのものが台帳に載ることはありません。</span></li><li><b>完全なファイル一式</b><span>完成したPDFには、スタンプ、証明書、署名記録の全体が添付され、ファイル保管にも監査人にもそのまま使えます。</span></li></ul>
@@ -814,7 +841,7 @@ body.dg-lock{overflow:hidden}
       <p class="aps-dl">Wise Office</p>
     </div>
   </div>
-  <div class="aps-dg"><button type="button" class="aps-get" data-buy="office">Get</button><span class="aps-di">Team から Sovereign まで、すべての Wise Office プランに含まれます。</span></div>
+  <div class="aps-dg"><button type="button" class="aps-get" data-buy="office">Get</button><span class="aps-di">Team から Enterprise まで、すべての Wise Office プランに含まれます。</span></div>
   <p class="aps-dle">取締役会、クライアントとの通話、面接を、ブラウザー上でフレームごとに暗号化します。当社のサーバーが中継するのは、開けないものだけです。</p>
   <span class="aps-k">主な特長</span>
   <ul class="aps-hl"><li><b>フレーム単位の暗号化</b><span>各参加者の音声と映像は、その人自身の鍵のもとで AES-GCM-256 により封印されます。当社のテストでは、12人が360pで毎秒20フレームを維持しました。</span></li><li><b>端末内で字幕</b><span>英語のライブ字幕は各自の端末で生成され、音声が文字起こしサービスに送られることはありません。</span></li><li><b>想定外なし</b><span>ゲストはホストが入室を許可するまで待機し、録画には全員の同意が必要です。ファイルは、依頼した人のDriveに封印されて保存されます。</span></li></ul>
@@ -828,7 +855,7 @@ body.dg-lock{overflow:hidden}
       <p class="aps-dl">Wise Office</p>
     </div>
   </div>
-  <div class="aps-dg"><button type="button" class="aps-get" data-buy="office">Get</button><span class="aps-di">Team から Sovereign まで、すべての Wise Office プランに含まれます。</span></div>
+  <div class="aps-dg"><button type="button" class="aps-get" data-buy="office">Get</button><span class="aps-di">Team から Enterprise まで、すべての Wise Office プランに含まれます。</span></div>
   <p class="aps-dle">自社ドメインのメールボックス。Ghostdrive同士の手紙は、件名も含め端末上で封緘してから送られます。</p>
   <span class="aps-k">主な特長</span>
   <ul class="aps-hl"><li><b>自社ドメイン、自社のメールボックス</b><span>DNSレコード一つでドメインを接続し、一つの画面から全員にアドレスを配布。</span></li><li><b>同僚間は封緘</b><span>Ghostdrive同士の手紙は X-Wing（X25519 と ML-KEM-768）で本文と件名を封緘します。</span></li><li><b>確認できる鍵</b><span>すべてのアドレスはドメイン管理者が署名するため、一覧を持つ中継は偽造できません。</span></li><li><b>現状</b><span>メールは Ghostdrive 同士で利用できます。他社との送受信は今後対応します。</span></li></ul>
@@ -842,7 +869,7 @@ body.dg-lock{overflow:hidden}
       <p class="aps-dl">Wise Office</p>
     </div>
   </div>
-  <div class="aps-dg"><button type="button" class="aps-get" data-buy="office">Get</button><span class="aps-di">Team から Sovereign まで、すべての Wise Office プランに含まれます。</span></div>
+  <div class="aps-dg"><button type="button" class="aps-get" data-buy="office">Get</button><span class="aps-di">Team から Enterprise まで、すべての Wise Office プランに含まれます。</span></div>
   <p class="aps-dle">ログイン情報、パスキー、カード、SSH鍵、APIシークレットを、1件ずつ暗号化します。同僚と共有することも、ちょうど一度だけ開くリンクで送ることもできます。</p>
   <span class="aps-k">主な特長</span>
   <ul class="aps-hl"><li><b>項目ごとに別の鍵</b><span>すべての項目が個別に封印されるため、サイト名でさえ、読める状態で端末の外に出ることはありません。</span></li><li><b>Watchtower</b><span>弱い、使い回し、古い、安全でないパスワードを見つけ、ハッシュの先頭5文字だけを送って漏えいを確認します。</span></li><li><b>自動で消える機密情報</b><span>1回限りのリンクは、15分、1時間、または1日の間にちょうど一度だけ開き、パスフレーズを5回間違えると破棄されます。</span></li></ul>
@@ -856,7 +883,7 @@ body.dg-lock{overflow:hidden}
       <p class="aps-dl">Wise Office</p>
     </div>
   </div>
-  <div class="aps-dg"><button type="button" class="aps-get" data-buy="office">Get</button><span class="aps-di">Team から Sovereign まで、すべての Wise Office プランに含まれます。</span></div>
+  <div class="aps-dg"><button type="button" class="aps-get" data-buy="office">Get</button><span class="aps-di">Team から Enterprise まで、すべての Wise Office プランに含まれます。</span></div>
   <p class="aps-dle">Radar は、漏えいしたパスワード、金庫上の新しい端末、開かれたリンク、待機中のエージェントを監視し、対応が必要なものをひとつのリストにまとめます。</p>
   <span class="aps-k">主な特長</span>
   <ul class="aps-hl"><li><b>端末内で計算</b><span>Radar は、あなた自身の端末で金庫を読み取ります。何を表示するかをサーバーが判断することも、知ることもありません。</span></li><li><b>週次の漏えい確認</b><span>毎週、そしてパスワードが変わるたびに、パスワードそのものを明かさずに、既知の漏えいと照合します。</span></li><li><b>対応待ちを一覧に</b><span>新しい端末、開かれたリンク、承認待ちのエージェントを、1か所に順番に表示します。</span></li></ul>
@@ -870,7 +897,7 @@ body.dg-lock{overflow:hidden}
       <p class="aps-dl">Wise Office</p>
     </div>
   </div>
-  <div class="aps-dg"><button type="button" class="aps-get" data-buy="office">Get</button><span class="aps-di">Team から Sovereign まで、すべての Wise Office プランに含まれます。</span></div>
+  <div class="aps-dg"><button type="button" class="aps-get" data-buy="office">Get</button><span class="aps-di">Team から Enterprise まで、すべての Wise Office プランに含まれます。</span></div>
   <p class="aps-dle">エージェントに役割と指示を与え、知識をブロックごとに組み立てます。御社独自の手順から、またはオフィス向けスキルのライブラリから始められます。</p>
   <span class="aps-k">主な特長</span>
   <ul class="aps-hl"><li><b>デスクを持つエージェント</b><span>名前をつけ、役割（法務、財務、リサーチ、オペレーション、人事、コンプライアンス、または独自の役割）を選び、指示を書きます：何を手伝うか、何を決してしないか。</span></li><li><b>スキルライブラリのブロック</b><span>NDAの一次確認、月次決算チェック、キャピタルコールの管理表、取締役会資料の要約から始めることも、独自のブロックを書くこともできます。各ブロックは安全性、品質、誠実さ、プライバシーの確認を通過し、署名されます。</span></li><li><b>チームで共有する街</b><span>チームスペースを選び、共有するブロックにチェックを入れます。同僚は自分のマップでそれらを見て（あなたの署名付き）、各自の端末で利用できます。公開マップには何も送られず、他の人のエージェントのメッセージが読まれることもありません。</span></li></ul>
@@ -884,7 +911,7 @@ body.dg-lock{overflow:hidden}
       <p class="aps-dl">Wise Office</p>
     </div>
   </div>
-  <div class="aps-dg"><button type="button" class="aps-get" data-buy="office">Get</button><span class="aps-di">Team から Sovereign まで、すべての Wise Office プランに含まれます。</span></div>
+  <div class="aps-dg"><button type="button" class="aps-get" data-buy="office">Get</button><span class="aps-di">Team から Enterprise まで、すべての Wise Office プランに含まれます。</span></div>
   <p class="aps-dle">コードもCIも自社の機器で。コードは端末で暗号化し、履歴はあなたが署名、CIは有料の実行時間ではなく自分のMacで動きます。</p>
   <span class="aps-k">主な特長</span>
   <ul class="aps-hl"><li><b>自分のMacでCI</b><span>GitHub Actionsのジョブを手持ちのMacで実行。毎回新しいLinux仮想マシンを使い、終了後に削除します。テスト中。</span></li><li><b>GitHubやGitLabから移行</b><span>履歴ごとリポジトリを暗号化保管庫に取り込みます。Issue、Pull Request、LFSは移行されません。テスト中。</span></li><li><b>封緘されたコードホスティング</b><span>コードを読めるのはメンバーの端末だけ。置き場所もリポジトリごとに選べます。計画中、未実装。</span></li><li><b>チームで働くエージェント</b><span>Claude Code、Codex、ローカルモデルが一つのチームとして働き、計画とマージはあなたが承認。計画中、未実装。</span></li></ul>
@@ -898,7 +925,7 @@ body.dg-lock{overflow:hidden}
       <p class="aps-dl">Wise Office</p>
     </div>
   </div>
-  <div class="aps-dg"><button type="button" class="aps-get" data-buy="office">Get</button><span class="aps-di">Team から Sovereign まで、すべての Wise Office プランに含まれます。</span></div>
+  <div class="aps-dg"><button type="button" class="aps-get" data-buy="office">Get</button><span class="aps-di">Team から Enterprise まで、すべての Wise Office プランに含まれます。</span></div>
   <p class="aps-dle">動画、デザイン、データセット、アーカイブを相手の機器へ直接。送り出す前に暗号化します。当社へのアップロードがないため、容量課金もありません。</p>
   <span class="aps-k">主な特長</span>
   <ul class="aps-hl"><li><b>サイズ無制限で直接</b><span>当社の2台間で100GBを直接送信し、全バイト検証して8分20秒。速度は遅い方の回線に依存します。</span></li><li><b>送信元で暗号化</b><span>自分の機器で AES-256-GCM、ファイルごとに新しい鍵。鍵はリンク内に残り、当社サーバーには届きません。</span></li><li><b>中断したところから再開</b><span>80%で切れても80%から再開。受け取った断片はすべて検証します。</span></li><li><b>デスクトップアプリ</b><span>Transfer は Mac と Windows のデスクトップアプリで動きます。大容量の受け取りには無料アプリが必要です。</span></li></ul>
@@ -912,7 +939,7 @@ body.dg-lock{overflow:hidden}
       <p class="aps-dl">Wise Office</p>
     </div>
   </div>
-  <div class="aps-dg"><button type="button" class="aps-get" data-buy="office">Get</button><span class="aps-di">Team から Sovereign まで、すべての Wise Office プランに含まれます。</span></div>
+  <div class="aps-dg"><button type="button" class="aps-get" data-buy="office">Get</button><span class="aps-di">Team から Enterprise まで、すべての Wise Office プランに含まれます。</span></div>
   <p class="aps-dle">顧客と案件の状況を一画面で確認し、人が承認するフォローを準備します。範囲、提供状況、連携はワークフロー設計の際に確認します。</p>
   <span class="aps-k">主な特長</span>
   <ul class="aps-hl"><li><b>案件情報を一か所に</b><span>連絡先、案件とその履歴を、関連ファイルややり取りと並べて管理します。</span></li><li><b>フォローを準備</b><span>打ち合わせ前の要約とフォロー文案。送信前に必ず人が承認します。</span></li><li><b>貴社の営業に合わせて</b><span>段階と項目は、設計時に営業プロセスに合わせて設定します。</span></li></ul>
@@ -926,7 +953,7 @@ body.dg-lock{overflow:hidden}
       <p class="aps-dl">Wise Office<span class="aps-dt">エンタープライズ</span></p>
     </div>
   </div>
-  <div class="aps-dg"><button type="button" class="aps-get" data-buy="office" data-plan="Enterprise">Get</button><span class="aps-di">Wise Office の Enterprise と Sovereign プランに含まれます。</span></div>
+  <div class="aps-dg"><button type="button" class="aps-get" data-buy="office" data-plan="Enterprise">Get</button><span class="aps-di">Wise Office の Enterprise プランに含まれます。</span></div>
   <p class="aps-dle">プライベートモデルは自社管理のハードウェアで動くため、プロンプトやファイルが外部AI事業者に渡ることはありません。</p>
   <span class="aps-k">主な特長</span>
   <ul class="aps-hl"><li><b>お客様のハードウェア</b><span>Mac mini、NVIDIA DGX Spark、GPUサーバー、または専用ノード。</span></li><li><b>お好みのモデル</b><span>モデルは端末やノードに導入し、作業ごとに選びます。</span></li><li><b>トークン請求なし</b><span>計算資源は自社のものなので、価格は一定です。</span></li></ul>
@@ -940,7 +967,7 @@ body.dg-lock{overflow:hidden}
       <p class="aps-dl">Wise Office<span class="aps-dt">エンタープライズ</span></p>
     </div>
   </div>
-  <div class="aps-dg"><button type="button" class="aps-get" data-buy="office" data-plan="Enterprise">Get</button><span class="aps-di">Wise Office の Enterprise と Sovereign プランに含まれます。</span></div>
+  <div class="aps-dg"><button type="button" class="aps-get" data-buy="office" data-plan="Enterprise">Get</button><span class="aps-di">Wise Office の Enterprise プランに含まれます。</span></div>
   <p class="aps-dle">ノードと機器を設置し、ファイルを移行し、承認ルールを設定して研修します。</p>
   <span class="aps-k">主な特長</span>
   <ul class="aps-hl"><li><b>導入</b><span>ノード、ハードウェア、端末を接続して試験。</span></li><li><b>オンボーディング</b><span>共有ドライブからの移行、承認ルール設定、研修まで。</span></li><li><b>法令対応の整理と現地サポート</b><span>シンガポール・マレーシアのPDPAとインドネシアのPDP法への対応整理を支援。窓口は一つです。</span></li></ul>
@@ -1007,9 +1034,9 @@ body.dg-lock{overflow:hidden}
   <div class="aps-dlg" role="dialog" aria-modal="true" aria-labelledby="aps-mt">
     <button type="button" class="aps-x" data-close aria-label="閉じる"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
     <span class="aps-k">注文</span>
-    <h2 id="aps-mt">アプリを表示</h2>
+    <h2 id="aps-mt">Wise Office を申し込む</h2>
     <form id="aps-form" novalidate>
-      <fieldset class="aps-fs"><legend>プラン</legend><label class="aps-opt"><input type="radio" name="plan" value="Team"><span><b>チーム</b><b><span class="px" data-sgd="S$1,337" data-usd="US$990">S$1,337</span></b><i>月額、年間請求</i><small>25名まで。小規模事務所とファミリーオフィス</small></span></label><label class="aps-opt"><input type="radio" name="plan" value="Business" checked><span><b>企業</b><b><span class="px" data-sgd="S$3,915" data-usd="US$2,900">S$3,915</span></b><i>月額、年間請求</i><small>100名まで。法律事務所、クリニック、成長企業</small></span></label><label class="aps-opt"><input type="radio" name="plan" value="Enterprise"><span><b>エンタープライズ</b><b><span class="px" data-sgd="S$13,365" data-usd="US$9,900">S$13,365</span></b><i>月額、年間請求</i><small>500名まで。自社ノードとプライベートモデル</small></span></label><label class="aps-opt"><input type="radio" name="plan" value="Sovereign"><span><b>Wise Office を入手</b><b><span class="px" data-sgd="S$54,000" data-usd="US$40,000">S$54,000</span></b><i>月額から、注文書による</i><small>銀行、官公庁、大企業向けの隔離導入</small></span></label></fieldset>
+      <fieldset class="aps-fs"><legend>プラン</legend><label class="aps-opt"><input type="radio" name="plan" value="Team"><span><b>チーム</b><b><span class="px" data-sgd="S$53" data-usd="US$39">S$53</span></b><i>1人あたり月額</i><small>10〜50名</small></span></label><label class="aps-opt"><input type="radio" name="plan" value="Business" checked><span><b>企業</b><b><span class="px" data-sgd="S$66" data-usd="US$49">S$66</span></b><i>1人あたり月額</i><small>25名から</small></span></label><label class="aps-opt"><input type="radio" name="plan" value="Enterprise"><span><b>エンタープライズ</b><b><span class="px" data-sgd="S$7,965" data-usd="US$5,900">S$7,965</span></b><i>1社あたり月額</i><small>100名から</small></span></label></fieldset>
       <div class="aps-two">
         <label>お名前<input name="name" autocomplete="name" required></label>
         <label>勤務先メールアドレス<input name="email" type="email" autocomplete="email" required></label>
@@ -1076,13 +1103,12 @@ document.addEventListener('click',ev=>{if(!m.hidden&&!ev.target.closest('.nav'))
 
   function pickPlan(p) {
     plan = p;
-    [].forEach.call(document.querySelectorAll('.aps-seg-b'), function (b) { b.setAttribute('aria-pressed', String(b.dataset.plan === p)); });
-    [].forEach.call(document.querySelectorAll('.aps-pr'), function (x) { x.hidden = x.dataset.plan !== p; });
+    [].forEach.call(document.querySelectorAll('.wz-card'), function (x) { x.classList.toggle('wz-hit', x.dataset.plan === p); });
   }
 
   /* the use-case diagnosis picks the plan that fits and marks it */
   window.apsPickPlan = function (p) {
-    if (!document.querySelector('.aps-seg-b[data-plan="' + p + '"]')) return;
+    if (!document.querySelector('.wz-card[data-plan="' + p + '"]')) return;
     pickPlan(p);
     var box = document.getElementById('plans'), tag = document.getElementById('aps-match');
     if (tag) tag.hidden = false;
@@ -1145,8 +1171,7 @@ document.addEventListener('click',ev=>{if(!m.hidden&&!ev.target.closest('.nav'))
     var t = ev.target.closest('[data-filter],[data-buy],[data-close],[data-sclose],.aps-app,.aps-seg-b,[data-waitlist]');
     if (!t) return;
     if (t.hasAttribute('data-waitlist')) { closeSheet(true); lock(false); return; }
-    if (t.classList.contains('aps-seg-b')) { pickPlan(t.dataset.plan); return; }
-    if (t.hasAttribute('data-buy')) { openOrder(t, { plan: t.getAttribute('data-plan') || plan }); return; }
+        if (t.hasAttribute('data-buy')) { openOrder(t, { plan: t.getAttribute('data-plan') || plan }); return; }
     if (t.hasAttribute('data-close')) { closeOrder(); return; }
     if (t.hasAttribute('data-sclose')) { closeSheet(); return; }
     if (t.classList.contains('aps-app')) { openSheet(t.getAttribute('data-app'), t); return; }
@@ -1348,13 +1373,13 @@ var KW=window.DG_KW;
 function either(a,b,t){return a.test(t)||b.test(t)}
 function teamSize(t){var m=t.match(/(\d[\d,]*)\s*(?:-|to)?\s*(?:\d+\s*)?(?:-?person|people|staff|employees|lawyers|accountants|doctors|members|fte)/i)||t.match(/team of (\d[\d,]*)/i)||t.match(KW.people);
   return m?parseInt(m[1].replace(/[.,]/g,''),10):0}
-var TIERS=['チーム','企業','エンタープライズ','Wise Office を入手'],TIER_WHY=['up to 25 people','up to 100 people','up to 500 people','隔離環境での導入、注文書による'];
+var TIERS=['チーム','企業','エンタープライズ'],TIER_WHY=['10 to 50 people','from 25 people','from 100 people'];
 function plan(n,t){var k=-1,why='';
-  if(n){k=n<=25?0:n<=100?1:n<=500?2:3;why=k<3?TIER_WHY[k]:'500人超、範囲は注文書で定めます'}
+  if(n){k=n<=25?0:n<=100?1:2;why=TIER_WHY[k]}
   if((/\b(own|private|local) (models?|llms?|gpus?)\b|\bgpu|dedicated node|on.?prem|own (server|hardware|infrastructure)/i.test(t||'')||KW.own.test(t||''))&&k<2){k=2;why='own node and private models'}
-  if(either(/air.?gap|isolated|offline|no internet|sovereign|government|ministry|central bank|defen[cs]e/i,KW.iso,t||'')&&k<3){k=3;why=TIER_WHY[3]}
+  if(either(/air.?gap|isolated|offline|no internet|sovereign|government|ministry|central bank|defen[cs]e/i,KW.iso,t||'')){k=2;why='隔離導入、当社と合意'}
   return k<0?null:[TIERS[k],why]}
-function deploy(t){if(either(/air.?gap|isolated|offline|no internet|no outside/i,KW.iso,t))return['隔離導入（Sovereign）。',0];
+function deploy(t){if(either(/air.?gap|isolated|offline|no internet|no outside/i,KW.iso,t))return['隔離導入、当社と合意します。',0];
   if(either(/on.?prem|premises|own (server|hardware|infrastructure)|in.?house|must stay|singapore/i,KW.own,t))return['自社のハードウェア上で。',0];
   return['導入形態はご相談のうえ決定します。',1]}
 /* a CJK or Korean character says about as much as two or three Latin letters */
@@ -1404,6 +1429,8 @@ function toForm(){
   var f=document.querySelector('#hmForm input');if(f&&matchMedia('(pointer: fine)').matches)setTimeout(function(){f.focus({preventScroll:true})},50)}
 })();
 
+document.addEventListener('click',function(ev){var b=ev.target.closest('.wz-bill button');if(!b)return;var w=b.closest('.wz');
+w.setAttribute('data-bill',b.getAttribute('data-bill'));w.querySelectorAll('.wz-bill button').forEach(function(x){x.setAttribute('aria-pressed',String(x===b))})});
 </script>
 <div class="sd-modal" id="sdModal" hidden>
   <div class="sd-back" data-sd-close></div>

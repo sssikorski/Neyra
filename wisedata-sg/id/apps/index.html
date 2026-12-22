@@ -411,6 +411,41 @@ body.dg-lock{overflow:hidden}
 /* numbers keep their reading order on right-to-left pages */
 .auc-n{unicode-bidi:plaintext}[dir=rtl] .auc-n{text-align:right}
 
+
+.wz{margin-top:28px;text-align:left}
+.wz-anchor{max-width:62ch;font-size:16px;line-height:1.5;color:var(--muted)}
+.wz-anchor b{color:var(--fg)}
+.wz-anchor small{display:block;margin-top:4px;font-size:12px;color:var(--dim)}
+.wz-bar{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between;margin-top:20px}
+.wz-bill{display:inline-flex;gap:4px;padding:4px;border-radius:999px;border:1px solid var(--line-strong);background:var(--panel)}
+.wz-bill button{font:600 13px/1 var(--f-display);color:var(--muted);background:none;border:0;border-radius:999px;padding:9px 14px;cursor:pointer}
+.wz-bill button[aria-pressed="true"]{background:var(--blue);color:#fff}
+.wz-bar .cur-tg{margin:0}
+.wz-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:16px;align-items:stretch}
+.wz-card{display:flex;flex-direction:column;min-width:0;padding:24px 22px;border-radius:22px;border:1px solid var(--line-strong);background:linear-gradient(180deg,#0D1222,#090C16)}
+.wz-card.wz-main{border-color:var(--blue);background:radial-gradient(120% 70% at 100% 0%,rgba(44,85,240,.26),transparent 62%),#0B1020;box-shadow:0 24px 60px -34px rgba(44,85,240,.8)}
+.wz-card h3{display:flex;justify-content:space-between;gap:10px;align-items:baseline;margin:0;font:600 20px/1.2 var(--f-display)}
+.wz-card h3 span{font:600 11px/1.3 var(--f-mono);letter-spacing:.1em;text-transform:uppercase;color:var(--blue-hi);text-align:right}
+.wz-line{margin:10px 0 0;min-height:2.8em;font-size:15px;line-height:1.4;color:var(--muted)}
+.wz-price{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 8px;margin-top:18px}
+.wz-price i{font-style:normal;font-size:14px;color:var(--muted)}
+.wz-price b{font:600 clamp(38px,3.6vw,50px)/1 var(--f-display);letter-spacing:-.03em;color:var(--fg)}
+.wz-billed{margin:10px 0 0;font-size:13px;color:var(--dim)}
+.wz-sum{margin:14px 0 0;padding:10px 12px;border-radius:12px;border:1px solid var(--line);background:#070A14;font:600 14px/1.3 var(--f-display);color:#dfe6ff}
+.wz-card ul{list-style:none;margin:18px 0 0;padding:0;display:grid;gap:9px;font-size:14px;line-height:1.4}
+.wz-card li{position:relative;padding-inline-start:18px}
+.wz-card li::before{content:"";position:absolute;inset-inline-start:0;top:.45em;width:7px;height:7px;border-radius:2px;background:var(--blue-hi)}
+.wz-hw{margin:14px 0 18px;font-size:12.5px;line-height:1.4;color:var(--dim)}
+.wz-card .btn{margin-top:auto;justify-content:center;width:100%}
+.wz [data-b="m"]{display:none}
+.wz[data-bill="m"] [data-b="m"]{display:revert}
+.wz[data-bill="m"] [data-b="y"]{display:none}
+.wz-after{display:grid;gap:8px;margin-top:18px;font-size:14.5px;line-height:1.5;color:var(--muted)}
+.wz-after b{color:var(--fg)}
+.wz-after a{color:var(--blue-hi);text-decoration:underline}
+.wz-card.wz-hit{outline:2px solid var(--blue-hi);outline-offset:3px}
+@media (max-width:860px){.wz-grid{grid-template-columns:minmax(0,1fr)}.wz-line{min-height:0}}
+.aps-prod .aps-plan{display:block;grid-area:plan;padding:0;border:0;background:none;max-width:none}.aps-prod{grid-template-columns:minmax(0,1fr)!important;grid-template-areas:"id" "facts" "fit" "plan"!important}
 </style>
 <style id="cur-css">
 .cur-tg{display:inline-flex;gap:4px;padding:4px;margin-top:26px;border-radius:999px;border:1px solid var(--line-strong);background:var(--panel)}
@@ -563,15 +598,7 @@ body.dg-lock{overflow:hidden}
 
 <!-- DG-END -->
 </div>
-    <div class="aps-plan" id="plans">
-      <p class="aps-match" id="aps-match" hidden>Disarankan untuk kasus Anda</p>
-      <div class="aps-seg" role="group" aria-label="Paket"><button type="button" class="aps-seg-b" data-plan="Team" aria-pressed="false">Tim</button><button type="button" class="aps-seg-b" data-plan="Business" aria-pressed="true">Bisnis</button><button type="button" class="aps-seg-b" data-plan="Enterprise" aria-pressed="false">Enterprise</button><button type="button" class="aps-seg-b" data-plan="Sovereign" aria-pressed="false">Dapatkan Wise Office</button></div>
-      <div class="aps-pr" data-plan="Team" hidden><span class="aps-pfor">Firma kecil dan family office</span><div class="aps-pp"><b><span class="px" data-sgd="S$1,337" data-usd="US$990">S$1,337</span></b><i>/ bulan</i></div><span class="aps-pbill">Ditagih tahunan</span><ul class="aps-pst"><li><b>Hingga 25</b><span>orang</span></li><li><b>Semua aplikasi</b><span>dan agen</span></li><li><b>Per</b><span>perusahaan</span></li></ul><div class="aps-pdw"><svg viewBox="0 0 24 24" fill="none" stroke="#7B97FF" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l1.9 5.1L19 10l-5.1 1.9L12 17l-1.9-5.1L5 10l5.1-1.9z"/><path d="M19 15l.8 2.2L22 18l-2.2.8L19 21l-.8-2.2L16 18l2.2-.8z"/></svg><div><b>Dikonfigurasi</b><span>Dikonfigurasi di sekitar alur kerja pertama Anda, lalu diukur.</span></div></div></div><div class="aps-pr" data-plan="Business"><span class="aps-pfor">Firma hukum, klinik, perusahaan yang sedang tumbuh</span><div class="aps-pp"><b><span class="px" data-sgd="S$3,915" data-usd="US$2,900">S$3,915</span></b><i>/ bulan</i></div><span class="aps-pbill">Ditagih tahunan</span><ul class="aps-pst"><li><b>Hingga 100</b><span>orang</span></li><li><b>Semua aplikasi</b><span>dan agen</span></li><li><b>Per</b><span>perusahaan</span></li></ul><div class="aps-pdw"><svg viewBox="0 0 24 24" fill="none" stroke="#7B97FF" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l1.9 5.1L19 10l-5.1 1.9L12 17l-1.9-5.1L5 10l5.1-1.9z"/><path d="M19 15l.8 2.2L22 18l-2.2.8L19 21l-.8-2.2L16 18l2.2-.8z"/></svg><div><b>Dikonfigurasi</b><span>Diperluas alur demi alur, tim demi tim.</span></div></div></div><div class="aps-pr" data-plan="Enterprise" hidden><span class="aps-pfor">Korporasi dan perusahaan menengah yang diatur regulasi</span><div class="aps-pp"><b><span class="px" data-sgd="S$13,365" data-usd="US$9,900">S$13,365</span></b><i>/ bulan</i></div><span class="aps-pbill">Ditagih tahunan</span><ul class="aps-pst"><li><b>Hingga 500</b><span>orang</span></li><li><b>Semua aplikasi</b><span>dan agen</span></li><li><b>Node</b><span>dan model sendiri</span></li></ul><div class="aps-pdw"><svg viewBox="0 0 24 24" fill="none" stroke="#7B97FF" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l1.9 5.1L19 10l-5.1 1.9L12 17l-1.9-5.1L5 10l5.1-1.9z"/><path d="M19 15l.8 2.2L22 18l-2.2.8L19 21l-.8-2.2L16 18l2.2-.8z"/></svg><div><b>Dikonfigurasi</b><span>Node dan model Anda sendiri, dikonfigurasi bersama tim TI Anda.</span></div></div></div><div class="aps-pr" data-plan="Sovereign" hidden><span class="aps-pfor">Bank, pemerintah, grup besar</span><div class="aps-pp"><b><span class="px" data-sgd="S$54,000" data-usd="US$40,000">S$54,000</span></b><i>/ bulan ke atas</i></div><span class="aps-pbill">Dengan formulir pesanan</span><ul class="aps-pst"><li><b>Deployment</b><span>terisolasi</span></li><li><b>Semua aplikasi</b><span>dan agen</span></li><li><b>Node</b><span>ketentuan dan DPA</span></li></ul><div class="aps-pdw"><svg viewBox="0 0 24 24" fill="none" stroke="#7B97FF" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l1.9 5.1L19 10l-5.1 1.9L12 17l-1.9-5.1L5 10l5.1-1.9z"/><path d="M19 15l.8 2.2L22 18l-2.2.8L19 21l-.8-2.2L16 18l2.2-.8z"/></svg><div><b>Dikonfigurasi</b><span>Pemasangan terisolasi, disepakati dalam formulir pesanan.</span></div></div></div>
-      <div class="aps-buyr">
-        <button type="button" class="btn btn-primary aps-buyb" data-buy="office">Lihat aplikasi</button>
-        <div class="cur-tg" role="group" aria-label="Mata uang"><button type="button" data-cur="sgd" aria-pressed="true">S$ SGD</button><button type="button" data-cur="usd" aria-pressed="false">US$ USD</button></div>
-      </div>
-    </div>
+    <div class="aps-plan" id="plans"><p class="aps-match" id="aps-match" hidden>Disarankan untuk kasus Anda</p><div class="wz" data-bill="y"><p class="wz-anchor">AI perkantoran, obrolan tim, dan asisten percakapan, jika dibeli terpisah, berharga sekitar <span class="px" data-sgd="S$79" data-usd="US$58">S$79</span> per orang per bulan. <b>Wise Office mulai dari <span class="px" data-sgd="S$53" data-usd="US$39">S$53</span>.</b><small>Harga resmi untuk tagihan tahunan, Desember 2026.</small></p><div class="wz-bar"><div class="wz-bill" role="group" aria-label="Periode tagihan"><button type="button" data-bill="y" aria-pressed="true">Tahunan</button><button type="button" data-bill="m" aria-pressed="false">Bulanan, Team</button></div><div class="cur-tg" role="group" aria-label="Mata uang"><button type="button" data-cur="sgd" aria-pressed="true">S$ SGD</button><button type="button" data-cur="usd" aria-pressed="false">US$ USD</button></div></div><div class="wz-grid"><article class="wz-card" data-plan="Team"><h3>&#8288;Team<span>10 hingga 50 orang</span></h3><p class="wz-line">Pekerjaan tim di satu tempat, dan jam kerja kembali.</p><div class="wz-price" data-b="y"><b><span class="px" data-sgd="S$53" data-usd="US$39">S$53</span></b><i>per orang per bulan</i></div><div class="wz-price" data-b="m"><b><span class="px" data-sgd="S$66" data-usd="US$49">S$66</span></b><i>per orang per bulan</i></div><p class="wz-billed" data-b="y">Ditagih tahunan, minimum <span class="px" data-sgd="S$530" data-usd="US$390">S$530</span> per bulan</p><p class="wz-billed" data-b="m">Ditagih bulanan, minimum <span class="px" data-sgd="S$660" data-usd="US$490">S$660</span> per bulan</p><p class="wz-sum" data-b="y">25 orang: <span class="px" data-sgd="S$1,325" data-usd="US$975">S$1,325</span> per bulan</p><p class="wz-sum" data-b="m">25 orang: <span class="px" data-sgd="S$1,650" data-usd="US$1,225">S$1,650</span> per bulan</p><ul><li>Semua aplikasi dan agen</li><li>Terenkripsi di setiap perangkat</li><li>Pemasangan: <span class="px" data-sgd="S$2,025" data-usd="US$1,500">S$2,025</span> sekali</li></ul><p class="wz-hw">Perangkat keras tidak termasuk.</p><button type="button" class="btn btn-ghost" data-buy="office" data-plan="Team">Dapatkan Wise Office</button></article><article class="wz-card wz-main" data-plan="Business"><h3>&#8288;Business<span>Mulai 25 orang</span></h3><p class="wz-line">AI yang dibangun di sekitar proses Anda.</p><div class="wz-price"><b><span class="px" data-sgd="S$66" data-usd="US$49">S$66</span></b><i>per orang per bulan</i></div><p class="wz-billed">Ditagih tahunan, minimum <span class="px" data-sgd="S$1,650" data-usd="US$1,225">S$1,650</span> per bulan</p><p class="wz-sum">25 orang: <span class="px" data-sgd="S$1,650" data-usd="US$1,225">S$1,650</span> per bulan</p><ul><li>Semua di Team, plus node sendiri</li><li>Aturan persetujuan dan proses Anda</li><li>Pemasangan: <span class="px" data-sgd="S$6,615" data-usd="US$4,900">S$6,615</span> sekali, proses pertama termasuk</li></ul><p class="wz-hw">Perangkat node terpisah: Anda beli dan miliki.</p><button type="button" class="btn btn-primary" data-buy="office" data-plan="Business">Dapatkan Wise Office</button></article><article class="wz-card" data-plan="Enterprise"><h3>&#8288;Enterprise<span>Mulai 100 orang</span></h3><p class="wz-line">Kendali penuh atas model dan data.</p><div class="wz-price"><i>mulai</i><b><span class="px" data-sgd="S$7,965" data-usd="US$5,900">S$7,965</span></b><i>per bulan per perusahaan</i></div><p class="wz-billed">Ditagih tahunan</p><p class="wz-sum">Satu harga untuk perusahaan</p><ul><li>Model Anda sendiri</li><li>Kami bekerja dengan tim TI Anda</li><li>Kontrak sesuai syarat Anda, pemasangan sesuai penawaran</li></ul><p class="wz-hw">Perangkat node dan model terpisah.</p><button type="button" class="btn btn-ghost" data-buy="office" data-plan="Enterprise">Dapatkan Wise Office</button></article></div><div class="wz-after"><p><b>Kami mengukur proses pertama Anda sebelum dan sesudah.</b> Jika tidak mencapai hasil yang disepakati tertulis, kami terus mengerjakannya tanpa biaya tambahan.</p><p>Bank dan pemerintah: <a href="/id/office/#start">hubungi kami</a></p></div></div></div>
   </section>
   <div class="aps-tabs" role="group" aria-label="16 aplikasi"><button type="button" class="aps-tab" data-filter="all" aria-pressed="true">Semua aplikasi</button><button type="button" class="aps-tab" data-filter="l2" aria-pressed="false">Wise Office</button><button type="button" class="aps-tab" data-filter="l3" aria-pressed="false">OnWise</button></div>
   <div class="aps-list" id="aps-list" data-f="all">
@@ -730,7 +757,7 @@ body.dg-lock{overflow:hidden}
       <p class="aps-dl">Wise Office</p>
     </div>
   </div>
-  <div class="aps-dg"><button type="button" class="aps-get" data-buy="office">Get</button><span class="aps-di">Termasuk di setiap paket Wise Office, dari Team hingga Sovereign.</span></div>
+  <div class="aps-dg"><button type="button" class="aps-get" data-buy="office">Get</button><span class="aps-di">Termasuk di setiap paket Wise Office, dari Team hingga Enterprise.</span></div>
   <p class="aps-dle">Beri arahan kepada agen seperti kepada rekan kerja. Ia merencanakan pekerjaan, mengerjakannya dari file terenkripsi Anda, dan peninjau memeriksanya. Pembayaran, penerima baru, dan penghapusan di luar vault menunggu Anda.</p>
   <span class="aps-k">Sorotan</span>
   <ul class="aps-hl"><li><b>Arahan masuk. Hasil keluar.</b><span>Sebuah tugas menjadi rencana hingga enam langkah, dikerjakan dua sekaligus oleh agen yang paling sesuai. Peninjau menilai hasilnya; di bawah 85 dari 100, pekerjaan diulang sebelum Anda melihatnya.</span></li><li><b>Rem ada di tangan Anda</b><span>Membayar, mengirim ke penerima baru, masuk ke akun, dan menghapus di luar vault selalu berhenti untuk persetujuan. Uang tidak pernah berjalan otomatis, dan satu tombol Stop menghentikan semua agen sekaligus.</span></li><li><b>Riset dan rutinitas</b><span>Agen meriset web untuk suatu tugas, hingga tiga pencarian per langkah, dan menyimpan apa yang dipelajarinya sebagai pengetahuan perusahaan yang dapat Anda koreksi. Rutinitas berulang sesering setiap jam di node perusahaan Anda.</span></li></ul>
@@ -744,7 +771,7 @@ body.dg-lock{overflow:hidden}
       <p class="aps-dl">Wise Office</p>
     </div>
   </div>
-  <div class="aps-dg"><button type="button" class="aps-get" data-buy="office">Get</button><span class="aps-di">Termasuk di setiap paket Wise Office, dari Team hingga Sovereign.</span></div>
+  <div class="aps-dg"><button type="button" class="aps-get" data-buy="office">Get</button><span class="aps-di">Termasuk di setiap paket Wise Office, dari Team hingga Enterprise.</span></div>
   <p class="aps-dle">Ketik atau ucapkan. Tanyakan file Anda sendiri, beri kantor tugas, atur pengingat, atau kirim catatan ke rekan, semuanya dari satu baris privat yang menjawab dengan model pilihan Anda.</p>
   <span class="aps-k">Sorotan</span>
   <ul class="aps-hl"><li><b>Perintah, bukan menu</b><span>/office menyerahkan tugas ke agen Anda, /find mencari utas, catatan, dan file Anda, /note menyimpan pikiran, /send menghubungi rekan lewat Wise ID-nya, dan /remind serta /schedule berjalan dari node perusahaan Anda.</span></li><li><b>Bicaralah kepadanya</b><span>Tahan untuk bicara, atau lanjutkan percakapan bebas tangan, dan dengarkan jawaban dibacakan. Rekam catatan suara atau video langsung ke utas.</span></li><li><b>Jawaban dari berkas Anda</b><span>Ia menjawab dari apa yang Anda simpan dan menyebut model yang menjawab: model privat di perangkat Anda, server Anda, atau kunci Anda sendiri. Memorinya diindeks di perangkat Anda dan disegel di vault Anda.</span></li></ul>
@@ -758,7 +785,7 @@ body.dg-lock{overflow:hidden}
       <p class="aps-dl">Wise Office</p>
     </div>
   </div>
-  <div class="aps-dg"><button type="button" class="aps-get" data-buy="office">Get</button><span class="aps-di">Termasuk di setiap paket Wise Office, dari Team hingga Sovereign.</span></div>
+  <div class="aps-dg"><button type="button" class="aps-get" data-buy="office">Get</button><span class="aps-di">Termasuk di setiap paket Wise Office, dari Team hingga Enterprise.</span></div>
   <p class="aps-dle">Kontrak, laporan, dan makalah dewan dienkripsi di perangkat yang menambahkannya. Node Anda hanya menyimpan blok tersegel dan kunci tidak pernah meninggalkan perangkat Anda, sehingga kebocoran penyimpanan tidak mengungkap apa pun yang dapat dibaca.</p>
   <span class="aps-k">Sorotan</span>
   <ul class="aps-hl"><li><b>Disegel sebelum diunggah</b><span>Setiap file dipotong menjadi blok dan disegel dengan AES-256-GCM di perangkat. Hanya pemegang kunci Anda yang dapat menyusunnya kembali.</span></li><li><b>Tautan dengan syarat Anda</b><span>Bagikan file selama satu jam, sehari, seminggu, sebulan, atau sampai Anda mematikan tautannya. Mematikannya menghentikan pembukaan baru; apa yang sudah dibuka seseorang tetap bersamanya.</span></li><li><b>Cepat di ukuran berapa pun</b><span>Sepuluh ribu file tertampil dalam 8 milidetik dalam pengujian kami.</span></li></ul>
@@ -772,7 +799,7 @@ body.dg-lock{overflow:hidden}
       <p class="aps-dl">Wise Office</p>
     </div>
   </div>
-  <div class="aps-dg"><button type="button" class="aps-get" data-buy="office">Get</button><span class="aps-di">Termasuk di setiap paket Wise Office, dari Team hingga Sovereign.</span></div>
+  <div class="aps-dg"><button type="button" class="aps-get" data-buy="office">Get</button><span class="aps-di">Termasuk di setiap paket Wise Office, dari Team hingga Enterprise.</span></div>
   <p class="aps-dle">Buka .docx atau .xlsx dan sunting langsung, dengan riwayat versi. Beri tanda dan redaksi PDF. Setiap halaman disegel di perangkat Anda.</p>
   <span class="aps-k">Sorotan</span>
   <ul class="aps-hl"><li><b>Dokumen dan lembar kerja</b><span>Sunting dokumen Word langsung, dan lembar kerja hingga 20.000 baris dan 200 kolom dengan sekitar 120 fungsi. Hanya sel yang Anda ubah yang ditulis kembali ke file asli.</span></li><li><b>PDF disensor dengan benar</b><span>Tambahkan teks, sorotan, tanda tangan, dan tanggal, isi formulir PDF, dan redaksi sehingga yang ada di bawah kotak hitam hilang dari file, bukan sekadar ditutupi.</span></li><li><b>Catatan untuk setiap proyek</b><span>Halaman dengan blok / dan Markdown, templat, dikte, dan impor dari Notion, Markdown, atau HTML.</span></li></ul>
@@ -786,7 +813,7 @@ body.dg-lock{overflow:hidden}
       <p class="aps-dl">Wise Office</p>
     </div>
   </div>
-  <div class="aps-dg"><button type="button" class="aps-get" data-buy="office">Get</button><span class="aps-di">Termasuk di setiap paket Wise Office, dari Team hingga Sovereign.</span></div>
+  <div class="aps-dg"><button type="button" class="aps-get" data-buy="office">Get</button><span class="aps-di">Termasuk di setiap paket Wise Office, dari Team hingga Enterprise.</span></div>
   <p class="aps-dle">Halaman, proyek, dan daftar tugas dalam editor cepat, disegel di brankas Anda dan disinkronkan hanya antar perangkat Anda.</p>
   <span class="aps-k">Sorotan</span>
   <ul class="aps-hl"><li><b>Editor sungguhan</b><span>Ketik / untuk blok, pakai pintasan Markdown, mulai dari templat, dan impor catatan dari Markdown atau aplikasi lain.</span></li><li><b>Bicara, tak perlu mengetik</b><span>Tahan Spasi untuk mendikte. Aplikasi desktop mengubah suara menjadi teks di Mac Anda.</span></li><li><b>Hanya perangkat Anda</b><span>Halaman disegel di brankas Anda dan hanya sinkron antar perangkat pemegang kunci Anda. Tidak ada salinan server untuk dibaca.</span></li><li><b>Belum ada</b><span>Berbagi halaman, komentar, dan riwayat halaman belum ada di Notes.</span></li></ul>
@@ -800,7 +827,7 @@ body.dg-lock{overflow:hidden}
       <p class="aps-dl">Wise Office</p>
     </div>
   </div>
-  <div class="aps-dg"><button type="button" class="aps-get" data-buy="office">Get</button><span class="aps-di">Termasuk di setiap paket Wise Office, dari Team hingga Sovereign.</span></div>
+  <div class="aps-dg"><button type="button" class="aps-get" data-buy="office">Get</button><span class="aps-di">Termasuk di setiap paket Wise Office, dari Team hingga Enterprise.</span></div>
   <p class="aps-dle">Kirim PDF untuk ditandatangani dan terima kembali dengan stempel, sertifikat, dan catatan di mana setiap langkah ditandatangani dan ditautkan ke langkah sebelumnya.</p>
   <span class="aps-k">Sorotan</span>
   <ul class="aps-hl"><li><b>Tamu menandatangani lewat tautan</b><span>Klien dan pihak lawan tidak memerlukan akun. Kunci yang membuka amplop dibawa di bagian tautan yang tidak pernah dikirim browser ke server.</span></li><li><b>Catatan yang kuat</b><span>Terkirim, dibuka, ditandatangani, ditolak: setiap langkah ditandatangani dan ditautkan hash, dan sidik jarinya disegel pada buku besar Wise Data, biasanya dalam satu menit, sehingga perubahan belakangan terlihat. Dokumennya sendiri tidak pernah masuk ke sana.</span></li><li><b>Berkas lengkap</b><span>PDF yang selesai membawa stempel, sertifikat, dan catatan penandatanganan lengkap yang dilampirkan, siap untuk arsip atau auditor.</span></li></ul>
@@ -814,7 +841,7 @@ body.dg-lock{overflow:hidden}
       <p class="aps-dl">Wise Office</p>
     </div>
   </div>
-  <div class="aps-dg"><button type="button" class="aps-get" data-buy="office">Get</button><span class="aps-di">Termasuk di setiap paket Wise Office, dari Team hingga Sovereign.</span></div>
+  <div class="aps-dg"><button type="button" class="aps-get" data-buy="office">Get</button><span class="aps-di">Termasuk di setiap paket Wise Office, dari Team hingga Enterprise.</span></div>
   <p class="aps-dle">Panggilan dewan, panggilan klien, dan wawancara, dienkripsi per frame di browser. Server kami hanya meneruskan apa yang tidak dapat dibukanya.</p>
   <span class="aps-k">Sorotan</span>
   <ul class="aps-hl"><li><b>Terenkripsi per bingkai</b><span>Suara dan video setiap orang disegel dengan AES-GCM-256 di bawah kuncinya sendiri. Dua belas orang bertahan pada 20 frame per detik pada 360p dalam pengujian kami.</span></li><li><b>Teks otomatis di perangkat</b><span>Teks langsung berbahasa Inggris dibuat di perangkat masing-masing; tidak ada audio yang dikirim ke layanan transkripsi.</span></li><li><b>Tanpa kejutan</b><span>Tamu menunggu sampai tuan rumah mengizinkan masuk, dan perekaman memerlukan persetujuan semua orang. File disegel ke Drive pemintanya.</span></li></ul>
@@ -828,7 +855,7 @@ body.dg-lock{overflow:hidden}
       <p class="aps-dl">Wise Office</p>
     </div>
   </div>
-  <div class="aps-dg"><button type="button" class="aps-get" data-buy="office">Get</button><span class="aps-di">Termasuk di setiap paket Wise Office, dari Team hingga Sovereign.</span></div>
+  <div class="aps-dg"><button type="button" class="aps-get" data-buy="office">Get</button><span class="aps-di">Termasuk di setiap paket Wise Office, dari Team hingga Enterprise.</span></div>
   <p class="aps-dle">Kotak surel di domain perusahaan Anda. Antar kotak Ghostdrive, surat disegel di perangkat Anda sebelum dikirim, termasuk subjek.</p>
   <span class="aps-k">Sorotan</span>
   <ul class="aps-hl"><li><b>Domain Anda, kotak surel Anda</b><span>Hubungkan domain perusahaan dengan satu catatan DNS, lalu beri setiap orang alamat dari satu panel.</span></li><li><b>Disegel antar rekan</b><span>Surat antar kotak Ghostdrive disegel dengan X-Wing (X25519 dengan ML-KEM-768): isi dan subjek.</span></li><li><b>Kunci yang bisa diperiksa</b><span>Setiap alamat ditandatangani admin domain Anda, sehingga relay penyimpan daftar alamat tidak bisa memalsukannya.</span></li><li><b>Saat ini</b><span>Surel berfungsi antar kotak Ghostdrive. Penyedia lain menyusul.</span></li></ul>
@@ -842,7 +869,7 @@ body.dg-lock{overflow:hidden}
       <p class="aps-dl">Wise Office</p>
     </div>
   </div>
-  <div class="aps-dg"><button type="button" class="aps-get" data-buy="office">Get</button><span class="aps-di">Termasuk di setiap paket Wise Office, dari Team hingga Sovereign.</span></div>
+  <div class="aps-dg"><button type="button" class="aps-get" data-buy="office">Get</button><span class="aps-di">Termasuk di setiap paket Wise Office, dari Team hingga Enterprise.</span></div>
   <p class="aps-dle">Login, passkey, kartu, kunci SSH, dan rahasia API, masing-masing dienkripsi sendiri. Bagikan satu ke rekan, atau kirim tautan yang hanya terbuka satu kali.</p>
   <span class="aps-k">Sorotan</span>
   <ul class="aps-hl"><li><b>Satu kunci per item</b><span>Setiap item disegel terpisah, sehingga bahkan nama situs tidak meninggalkan perangkat Anda dalam keadaan terbaca.</span></li><li><b>Watchtower</b><span>Menemukan kata sandi lemah, dipakai ulang, lama, dan tidak aman, dan memeriksa kebocoran dengan hanya mengirim lima karakter pertama hash.</span></li><li><b>Rahasia yang hancur sendiri</b><span>Tautan sekali pakai hanya terbuka satu kali dalam 15 menit, satu jam, atau sehari, dan dihancurkan setelah lima frasa sandi yang salah.</span></li></ul>
@@ -856,7 +883,7 @@ body.dg-lock{overflow:hidden}
       <p class="aps-dl">Wise Office</p>
     </div>
   </div>
-  <div class="aps-dg"><button type="button" class="aps-get" data-buy="office">Get</button><span class="aps-di">Termasuk di setiap paket Wise Office, dari Team hingga Sovereign.</span></div>
+  <div class="aps-dg"><button type="button" class="aps-get" data-buy="office">Get</button><span class="aps-di">Termasuk di setiap paket Wise Office, dari Team hingga Enterprise.</span></div>
   <p class="aps-dle">Radar memantau kata sandi yang bocor, perangkat baru di vault Anda, tautan yang dibuka, dan agen yang menunggu, dan menaruh apa yang memerlukan Anda dalam satu daftar.</p>
   <span class="aps-k">Sorotan</span>
   <ul class="aps-hl"><li><b>Dihitung di perangkat</b><span>Radar membaca vault Anda di perangkat Anda sendiri. Tidak ada server yang memutuskan, atau bahkan tahu, apa yang ditampilkannya kepada Anda.</span></li><li><b>Pemeriksaan kebocoran mingguan</b><span>Setiap minggu, dan setiap kali kata sandi berubah, kata sandi Anda diperiksa terhadap kebocoran yang diketahui tanpa mengungkapkannya.</span></li><li><b>Satu daftar hal yang menunggu Anda</b><span>Perangkat baru, tautan yang dibuka, agen yang menunggu persetujuan: di satu tempat, berurutan.</span></li></ul>
@@ -870,7 +897,7 @@ body.dg-lock{overflow:hidden}
       <p class="aps-dl">Wise Office</p>
     </div>
   </div>
-  <div class="aps-dg"><button type="button" class="aps-get" data-buy="office">Get</button><span class="aps-di">Termasuk di setiap paket Wise Office, dari Team hingga Sovereign.</span></div>
+  <div class="aps-dg"><button type="button" class="aps-get" data-buy="office">Get</button><span class="aps-di">Termasuk di setiap paket Wise Office, dari Team hingga Enterprise.</span></div>
   <p class="aps-dle">Beri agen Anda sebuah peran dan instruksinya, lalu bangun pengetahuannya blok demi blok: dari prosedur Anda sendiri atau dari pustaka keterampilan kantor.</p>
   <span class="aps-k">Sorotan</span>
   <ul class="aps-hl"><li><b>Agen dengan mejanya</b><span>Beri nama, pilih perannya (hukum, keuangan, riset, operasional, SDM, kepatuhan, atau peran Anda sendiri) dan tulis instruksinya: apa yang dibantunya dan apa yang tidak pernah dilakukannya.</span></li><li><b>Blok dari pustaka keahlian</b><span>Mulai dari triase NDA, pemeriksaan akhir bulan, pelacak capital call, atau ringkasan paket dewan, atau tulis blok Anda sendiri. Masing-masing melewati pemeriksaan keamanan, kualitas, kejujuran, dan privasi, lalu ditandatangani.</span></li><li><b>Kota bersama tim Anda</b><span>Pilih ruang tim dan centang blok yang akan dibagikan. Rekan melihatnya di peta mereka, ditandatangani oleh Anda, dan menanyakannya di perangkat mereka sendiri. Tidak ada yang masuk ke peta publik, dan tidak ada pesan dari agen orang lain yang dibaca.</span></li></ul>
@@ -884,7 +911,7 @@ body.dg-lock{overflow:hidden}
       <p class="aps-dl">Wise Office</p>
     </div>
   </div>
-  <div class="aps-dg"><button type="button" class="aps-get" data-buy="office">Get</button><span class="aps-di">Termasuk di setiap paket Wise Office, dari Team hingga Sovereign.</span></div>
+  <div class="aps-dg"><button type="button" class="aps-get" data-buy="office">Get</button><span class="aps-di">Termasuk di setiap paket Wise Office, dari Team hingga Enterprise.</span></div>
   <p class="aps-dle">Kode dan CI Anda di mesin milik Anda. Kode dienkripsi di perangkat, riwayat ditandatangani Anda, dan CI berjalan di Mac sendiri, bukan menit berbayar.</p>
   <span class="aps-k">Sorotan</span>
   <ul class="aps-hl"><li><b>CI di Mac Anda sendiri</b><span>Tugas GitHub Actions berjalan di Mac yang sudah Anda miliki, masing-masing di VM Linux baru yang dihapus setelahnya. Dalam pengujian.</span></li><li><b>Pindah dari GitHub atau GitLab</b><span>Impor repositori beserta seluruh riwayatnya ke brankas terenkripsi. Issue, pull request, dan berkas LFS tidak ikut. Dalam pengujian.</span></li><li><b>Hosting kode tersegel</b><span>Hanya perangkat anggota Anda yang membaca kode, dan Anda memilih letak tiap repositori. Direncanakan, belum dibangun.</span></li><li><b>Agen sebagai tim</b><span>Claude Code, Codex, dan model lokal bekerja sebagai satu tim, dan Anda menyetujui rencana serta merge. Direncanakan, belum dibangun.</span></li></ul>
@@ -898,7 +925,7 @@ body.dg-lock{overflow:hidden}
       <p class="aps-dl">Wise Office</p>
     </div>
   </div>
-  <div class="aps-dg"><button type="button" class="aps-get" data-buy="office">Get</button><span class="aps-di">Termasuk di setiap paket Wise Office, dari Team hingga Sovereign.</span></div>
+  <div class="aps-dg"><button type="button" class="aps-get" data-buy="office">Get</button><span class="aps-di">Termasuk di setiap paket Wise Office, dari Team hingga Enterprise.</span></div>
   <p class="aps-dle">Kirim video, proyek desain, dataset, dan arsip langsung dari mesin Anda ke mesin mereka, terenkripsi sebelum keluar. Tidak ada yang diunggah ke kami, jadi tidak ada tagihan per gigabyte.</p>
   <span class="aps-k">Sorotan</span>
   <ul class="aps-hl"><li><b>Ukuran apa pun, langsung</b><span>100 GB dikirim antara dua mesin kami dan diperiksa byte demi byte dalam 8 menit 20 detik, lewat sambungan langsung. Kecepatan Anda mengikuti koneksi yang lebih lambat.</span></li><li><b>Terenkripsi sejak awal</b><span>AES-256-GCM di mesin Anda dengan kunci baru tiap berkas. Kunci tetap di tautan dan tidak pernah sampai ke server kami.</span></li><li><b>Lanjut dari titik terhenti</b><span>Jika koneksi putus di 80%, transfer lanjut dari 80%. Setiap bagian diperiksa saat tiba.</span></li><li><b>Aplikasi desktop</b><span>Transfer berjalan di aplikasi desktop untuk Mac dan Windows. Penerima perlu aplikasi gratisnya untuk berkas besar.</span></li></ul>
@@ -912,7 +939,7 @@ body.dg-lock{overflow:hidden}
       <p class="aps-dl">Wise Office</p>
     </div>
   </div>
-  <div class="aps-dg"><button type="button" class="aps-get" data-buy="office">Get</button><span class="aps-di">Termasuk di setiap paket Wise Office, dari Team hingga Sovereign.</span></div>
+  <div class="aps-dg"><button type="button" class="aps-get" data-buy="office">Get</button><span class="aps-di">Termasuk di setiap paket Wise Office, dari Team hingga Enterprise.</span></div>
   <p class="aps-dle">Konteks klien dan transaksi dalam satu tampilan, dengan tindak lanjut disiapkan untuk disetujui manusia. Ruang lingkup, ketersediaan, dan integrasi dikonfirmasi bersama Anda saat perancangan alur.</p>
   <span class="aps-k">Sorotan</span>
   <ul class="aps-hl"><li><b>Konteks transaksi di satu tempat</b><span>Kontak, transaksi, dan riwayatnya disatukan, di samping berkas dan korespondensi terkait.</span></li><li><b>Tindak lanjut disiapkan</b><span>Ringkasan sebelum rapat dan draf tindak lanjut. Manusia menyetujui sebelum apa pun dikirim.</span></li><li><b>Dibentuk sesuai cara Anda menjual</b><span>Tahapan dan kolom diatur sesuai proses penjualan Anda saat perancangan.</span></li></ul>
@@ -926,7 +953,7 @@ body.dg-lock{overflow:hidden}
       <p class="aps-dl">Wise Office<span class="aps-dt">Enterprise</span></p>
     </div>
   </div>
-  <div class="aps-dg"><button type="button" class="aps-get" data-buy="office" data-plan="Enterprise">Get</button><span class="aps-di">Termasuk dalam paket Wise Office Enterprise dan Sovereign.</span></div>
+  <div class="aps-dg"><button type="button" class="aps-get" data-buy="office" data-plan="Enterprise">Get</button><span class="aps-di">Termasuk dalam paket Wise Office Enterprise.</span></div>
   <p class="aps-dle">Model privat berjalan di perangkat keras yang Anda kendalikan, sehingga prompt dan berkas tidak pernah ke penyedia AI luar.</p>
   <span class="aps-k">Sorotan</span>
   <ul class="aps-hl"><li><b>Perangkat keras Anda</b><span>Mac mini, NVIDIA DGX Spark, server GPU, atau node khusus.</span></li><li><b>Model Anda</b><span>Model dipasang di perangkat atau node dan dipilih per tugas.</span></li><li><b>Tanpa tagihan token</b><span>Komputasi milik Anda, jadi harganya tetap.</span></li></ul>
@@ -940,7 +967,7 @@ body.dg-lock{overflow:hidden}
       <p class="aps-dl">Wise Office<span class="aps-dt">Enterprise</span></p>
     </div>
   </div>
-  <div class="aps-dg"><button type="button" class="aps-get" data-buy="office" data-plan="Enterprise">Get</button><span class="aps-di">Termasuk dalam paket Wise Office Enterprise dan Sovereign.</span></div>
+  <div class="aps-dg"><button type="button" class="aps-get" data-buy="office" data-plan="Enterprise">Get</button><span class="aps-di">Termasuk dalam paket Wise Office Enterprise.</span></div>
   <p class="aps-dle">Kami memasang node dan perangkat keras, memindahkan berkas, mengatur aturan persetujuan, dan melatih tim Anda.</p>
   <span class="aps-k">Sorotan</span>
   <ul class="aps-hl"><li><b>Penerapan</b><span>Node, perangkat keras, dan perangkat terhubung dan diuji.</span></li><li><b>Orientasi</b><span>Berkas dipindah dari drive bersama, aturan persetujuan diatur, tim dilatih.</span></li><li><b>Pemetaan kepatuhan dan dukungan lokal</b><span>Bantuan memetakan penyiapan Anda ke PDPA di Singapura dan Malaysia serta UU PDP Indonesia, dengan satu kontak.</span></li></ul>
@@ -1007,9 +1034,9 @@ body.dg-lock{overflow:hidden}
   <div class="aps-dlg" role="dialog" aria-modal="true" aria-labelledby="aps-mt">
     <button type="button" class="aps-x" data-close aria-label="Tutup"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
     <span class="aps-k">Pesan</span>
-    <h2 id="aps-mt">Lihat aplikasi</h2>
+    <h2 id="aps-mt">Dapatkan Wise Office</h2>
     <form id="aps-form" novalidate>
-      <fieldset class="aps-fs"><legend>Paket</legend><label class="aps-opt"><input type="radio" name="plan" value="Team"><span><b>Tim</b><b><span class="px" data-sgd="S$1,337" data-usd="US$990">S$1,337</span></b><i>per bulan, ditagih tahunan</i><small>Hingga 25 orang. Firma kecil dan family office</small></span></label><label class="aps-opt"><input type="radio" name="plan" value="Business" checked><span><b>Bisnis</b><b><span class="px" data-sgd="S$3,915" data-usd="US$2,900">S$3,915</span></b><i>per bulan, ditagih tahunan</i><small>Hingga 100 orang. Kantor hukum, klinik, perusahaan berkembang</small></span></label><label class="aps-opt"><input type="radio" name="plan" value="Enterprise"><span><b>Enterprise</b><b><span class="px" data-sgd="S$13,365" data-usd="US$9,900">S$13,365</span></b><i>per bulan, ditagih tahunan</i><small>Hingga 500 orang. Node perusahaan sendiri dan model privat</small></span></label><label class="aps-opt"><input type="radio" name="plan" value="Sovereign"><span><b>Dapatkan Wise Office</b><b><span class="px" data-sgd="S$54,000" data-usd="US$40,000">S$54,000</span></b><i>per bulan ke atas, melalui formulir pesanan</i><small>Pemasangan terisolasi untuk bank, pemerintah, dan grup besar</small></span></label></fieldset>
+      <fieldset class="aps-fs"><legend>Paket</legend><label class="aps-opt"><input type="radio" name="plan" value="Team"><span><b>Tim</b><b><span class="px" data-sgd="S$53" data-usd="US$39">S$53</span></b><i>per orang per bulan</i><small>10 hingga 50 orang</small></span></label><label class="aps-opt"><input type="radio" name="plan" value="Business" checked><span><b>Bisnis</b><b><span class="px" data-sgd="S$66" data-usd="US$49">S$66</span></b><i>per orang per bulan</i><small>Mulai 25 orang</small></span></label><label class="aps-opt"><input type="radio" name="plan" value="Enterprise"><span><b>Enterprise</b><b><span class="px" data-sgd="S$7,965" data-usd="US$5,900">S$7,965</span></b><i>per bulan per perusahaan</i><small>Mulai 100 orang</small></span></label></fieldset>
       <div class="aps-two">
         <label>Nama<input name="name" autocomplete="name" required></label>
         <label>Email kantor<input name="email" type="email" autocomplete="email" required></label>
@@ -1076,13 +1103,12 @@ document.addEventListener('click',ev=>{if(!m.hidden&&!ev.target.closest('.nav'))
 
   function pickPlan(p) {
     plan = p;
-    [].forEach.call(document.querySelectorAll('.aps-seg-b'), function (b) { b.setAttribute('aria-pressed', String(b.dataset.plan === p)); });
-    [].forEach.call(document.querySelectorAll('.aps-pr'), function (x) { x.hidden = x.dataset.plan !== p; });
+    [].forEach.call(document.querySelectorAll('.wz-card'), function (x) { x.classList.toggle('wz-hit', x.dataset.plan === p); });
   }
 
   /* the use-case diagnosis picks the plan that fits and marks it */
   window.apsPickPlan = function (p) {
-    if (!document.querySelector('.aps-seg-b[data-plan="' + p + '"]')) return;
+    if (!document.querySelector('.wz-card[data-plan="' + p + '"]')) return;
     pickPlan(p);
     var box = document.getElementById('plans'), tag = document.getElementById('aps-match');
     if (tag) tag.hidden = false;
@@ -1145,8 +1171,7 @@ document.addEventListener('click',ev=>{if(!m.hidden&&!ev.target.closest('.nav'))
     var t = ev.target.closest('[data-filter],[data-buy],[data-close],[data-sclose],.aps-app,.aps-seg-b,[data-waitlist]');
     if (!t) return;
     if (t.hasAttribute('data-waitlist')) { closeSheet(true); lock(false); return; }
-    if (t.classList.contains('aps-seg-b')) { pickPlan(t.dataset.plan); return; }
-    if (t.hasAttribute('data-buy')) { openOrder(t, { plan: t.getAttribute('data-plan') || plan }); return; }
+        if (t.hasAttribute('data-buy')) { openOrder(t, { plan: t.getAttribute('data-plan') || plan }); return; }
     if (t.hasAttribute('data-close')) { closeOrder(); return; }
     if (t.hasAttribute('data-sclose')) { closeSheet(); return; }
     if (t.classList.contains('aps-app')) { openSheet(t.getAttribute('data-app'), t); return; }
@@ -1348,13 +1373,13 @@ var KW=window.DG_KW;
 function either(a,b,t){return a.test(t)||b.test(t)}
 function teamSize(t){var m=t.match(/(\d[\d,]*)\s*(?:-|to)?\s*(?:\d+\s*)?(?:-?person|people|staff|employees|lawyers|accountants|doctors|members|fte)/i)||t.match(/team of (\d[\d,]*)/i)||t.match(KW.people);
   return m?parseInt(m[1].replace(/[.,]/g,''),10):0}
-var TIERS=['Tim','Bisnis','Enterprise','Dapatkan Wise Office'],TIER_WHY=['up to 25 people','up to 100 people','up to 500 people','pemasangan terisolasi, lewat formulir pesanan'];
+var TIERS=['Tim','Bisnis','Enterprise'],TIER_WHY=['10 to 50 people','from 25 people','from 100 people'];
 function plan(n,t){var k=-1,why='';
-  if(n){k=n<=25?0:n<=100?1:n<=500?2:3;why=k<3?TIER_WHY[k]:'lebih dari 500 orang, ruang lingkup lewat formulir pesanan'}
+  if(n){k=n<=25?0:n<=100?1:2;why=TIER_WHY[k]}
   if((/\b(own|private|local) (models?|llms?|gpus?)\b|\bgpu|dedicated node|on.?prem|own (server|hardware|infrastructure)/i.test(t||'')||KW.own.test(t||''))&&k<2){k=2;why='own node and private models'}
-  if(either(/air.?gap|isolated|offline|no internet|sovereign|government|ministry|central bank|defen[cs]e/i,KW.iso,t||'')&&k<3){k=3;why=TIER_WHY[3]}
+  if(either(/air.?gap|isolated|offline|no internet|sovereign|government|ministry|central bank|defen[cs]e/i,KW.iso,t||'')){k=2;why='pemasangan terisolasi, disepakati dengan kami'}
   return k<0?null:[TIERS[k],why]}
-function deploy(t){if(either(/air.?gap|isolated|offline|no internet|no outside/i,KW.iso,t))return['Pemasangan terisolasi (Sovereign).',0];
+function deploy(t){if(either(/air.?gap|isolated|offline|no internet|no outside/i,KW.iso,t))return['Pemasangan terisolasi, disepakati dengan kami.',0];
   if(either(/on.?prem|premises|own (server|hardware|infrastructure)|in.?house|must stay|singapore/i,KW.own,t))return['Di perangkat keras Anda sendiri.',0];
   return['Model pemasangan dipilih bersama Anda.',1]}
 /* a CJK or Korean character says about as much as two or three Latin letters */
@@ -1404,6 +1429,8 @@ function toForm(){
   var f=document.querySelector('#hmForm input');if(f&&matchMedia('(pointer: fine)').matches)setTimeout(function(){f.focus({preventScroll:true})},50)}
 })();
 
+document.addEventListener('click',function(ev){var b=ev.target.closest('.wz-bill button');if(!b)return;var w=b.closest('.wz');
+w.setAttribute('data-bill',b.getAttribute('data-bill'));w.querySelectorAll('.wz-bill button').forEach(function(x){x.setAttribute('aria-pressed',String(x===b))})});
 </script>
 <div class="sd-modal" id="sdModal" hidden>
   <div class="sd-back" data-sd-close></div>

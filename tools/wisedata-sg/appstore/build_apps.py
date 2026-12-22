@@ -17,6 +17,8 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import usecases  # noqa: E402
 
 HERE = os.path.dirname(os.path.abspath(__file__))
+sys.path.insert(0, os.path.dirname(HERE))
+import plans  # noqa: E402
 ROOT = os.path.dirname(HERE)
 OUT = os.environ.get('WD_OUT', os.path.join(ROOT, '..', '..', 'wisedata-sg'))
 SRC = open(os.path.join(OUT, 'index.html'), encoding='utf8').read()
@@ -29,10 +31,11 @@ def _read(*parts: str) -> str:
         return f.read()
 
 
-CSS = '\n'.join([_read(HERE, 'apps.css'), _read(DIAG, 'diag.css'), _read(HERE, 'usecases.css')])
+CSS = '\n'.join([_read(HERE, 'apps.css'), _read(DIAG, 'diag.css'), _read(HERE, 'usecases.css'), plans.CSS + '.aps-prod .aps-plan{display:block;grid-area:plan;padding:0;border:0;background:none;max-width:none}'
+                 '.aps-prod{grid-template-columns:minmax(0,1fr)!important;grid-template-areas:"id" "facts" "fit" "plan"!important}'])
 BRIEF_PROMPT = _read(DIAG, 'prompt_brief.txt').strip()
 JS = '\n'.join([_read(HERE, 'apps.js'), _read(HERE, 'usecases.js'),
-                 'window.DG_PROMPT=' + json.dumps(BRIEF_PROMPT, ensure_ascii=False).replace('</', '<\\/') + ';', _read(DIAG, 'keywords.js'), _read(DIAG, 'diag.js')])
+                 'window.DG_PROMPT=' + json.dumps(BRIEF_PROMPT, ensure_ascii=False).replace('</', '<\\/') + ';', _read(DIAG, 'keywords.js'), _read(DIAG, 'diag.js'), plans.JS])
 
 
 def diag_block() -> str:
@@ -177,8 +180,8 @@ def included(app: dict, lay: dict) -> str:
             return 'Comes with OnWise Pro, <span class="px" data-nocur>US$9.99</span> a month billed by Apple.'
         return 'Included free in OnWise with every Wise Office plan.'
     if app.get('tag') == 'Enterprise':
-        return 'Included in the Wise Office Enterprise and Sovereign plans.'
-    return 'Included in every Wise Office plan, from Team to Sovereign.'
+        return 'Included in the Wise Office Enterprise plan.'
+    return 'Included in every Wise Office plan, from Team to Enterprise.'
 
 
 def app_detail(app: dict, lay: dict) -> str:
@@ -205,32 +208,14 @@ SPARK_SVG = ('<svg viewBox="0 0 24 24" fill="none" stroke="#7B97FF" stroke-width
              '<path d="M12 3l1.9 5.1L19 10l-5.1 1.9L12 17l-1.9-5.1L5 10l5.1-1.9z"/><path d="M19 15l.8 2.2L22 18l-2.2.8L19 21l-.8-2.2L16 18l2.2-.8z"/></svg>')
 
 
-def plan_card(p: dict, i: int) -> str:
-    stats = ''.join('<li><b>%s</b><span>%s</span></li>' % (e(v), e(t)) for v, t in p['stats'])
-    return ('<div class="aps-pr" data-plan="{n}"{hid}>'
-            '<span class="aps-pfor">{aud}</span>'
-            '<div class="aps-pp"><b>{pr}</b><i>{mo}</i></div>'
-            '<span class="aps-pbill">{bill}</span>'
-            '<ul class="aps-pst">{stats}</ul>'
-            '<div class="aps-pdw">{svg}<div><b>{dwt}</b><span>{dw}</span></div></div>'
-            '</div>').format(n=e(p['name']), hid='' if i == 1 else ' hidden', aud=e(p['aud']), pr=e(p['price']),
-                             mo=e(p['month']), bill=e(p['bill']), stats=stats, svg=SPARK_SVG,
-                             dwt=e(OFFICE['dw_title']), dw=e(p['dw']))
+def buy_button(p: dict) -> str:
+    return '<button type="button" class="btn %s" data-buy="office" data-plan="%s">%s</button>' % (
+        'btn-primary' if p.get('main') else 'btn-ghost', e(p['name']), e(OFFICE['buy']))
 
 
 def plan_picker() -> str:
-    tabs = ''.join('<button type="button" class="aps-seg-b" data-plan="{n}" aria-pressed="{on}">{n}</button>'.format(
-        n=e(p['name']), on='true' if i == 1 else 'false') for i, p in enumerate(OFFICE['plans']))
-    prices = ''.join(plan_card(p, i) for i, p in enumerate(OFFICE['plans']))
-    return f"""<div class="aps-plan" id="plans">
-      <p class="aps-match" id="aps-match" hidden>Suggested for your use case</p>
-      <div class="aps-seg" role="group" aria-label="Plan">{tabs}</div>
-      {prices}
-      <div class="aps-buyr">
-        <button type="button" class="btn btn-primary aps-buyb" data-buy="office">{e(OFFICE['buy'])}</button>
-        <div class="cur-tg" role="group" aria-label="Currency"><button type="button" data-cur="sgd" aria-pressed="true">S$ SGD</button><button type="button" data-cur="usd" aria-pressed="false">US$ USD</button></div>
-      </div>
-    </div>"""
+    return ('<div class="aps-plan" id="plans"><p class="aps-match" id="aps-match" hidden>Suggested for your use case</p>%s</div>'
+            % plans.cards(buy_button))
 
 
 def product_header() -> str:
@@ -288,8 +273,8 @@ def sheet() -> str:
 def order_dialog() -> str:
     opts = ''.join('<label class="aps-opt"><input type="radio" name="plan" value="{n}"{chk}>'
                    '<span><b>{n}</b><b>{pr}</b><i>{per}</i><small>{fit}</small></span></label>'.format(
-                       n=e(p['name']), pr=e(p['price']), per=e(p['per']), fit=e(p['fit']),
-                       chk=' checked' if i == 1 else '') for i, p in enumerate(OFFICE['plans']))
+                       n=e(p['name']), pr=e(p['price']), per=e(p['unit']), fit=e(p['fit']),
+                       chk=' checked' if i == 1 else '') for i, p in enumerate(plans.PLANS))
     return f"""<div class="aps-m" id="aps-m" hidden data-key="{e(FORM_KEY)}">
   <div class="aps-mb" data-close></div>
   <div class="aps-dlg" role="dialog" aria-modal="true" aria-labelledby="aps-mt">
