@@ -40,7 +40,7 @@ M = {
  '/ghostdrive/': ('Ghostdrive | Controlled Company Files and Knowledge',
        'Find the information your team needs and keep control of the files behind it. Ghostdrive stores, organises and shares business files under defined access, as context for approved workflows.'),
  '/onwise/': ('OnWise | Business Communication and Coordination',
-       'OnWise keeps business conversations connected to the decisions, owners and follow-up actions they create. In development; early access by waitlist.'),
+       'OnWise keeps business conversations connected to the decisions, owners and follow-up actions they create. Free, with a Pro plan.'),
  '/apps/': ('Wise Office | Private AI Workspace, Apps, Use Cases and Plans',
        'Wise Office apps, use cases and plans: turn recurring team work into controlled AI workflows, configured around your company, on hardware you own.'),
  '/about/': ('About Wise Data | Singapore company building private AI infrastructure',

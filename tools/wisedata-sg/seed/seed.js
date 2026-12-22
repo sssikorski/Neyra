@@ -33,7 +33,7 @@ form.addEventListener('submit',async function(e){
   [n,m].forEach(function(i){var b=!i.value.trim()||(i.type==='email'&&!/^\S+@\S+\.\S+$/.test(i.value.trim()));i.style.borderColor=b?'#E5484D':'';if(b&&!bad)bad=i});
   if(bad){bad.focus();say('Please add your name and a valid email.');return}
   var sel=form.elements.interest;
-  var data={access_key:KEY,subject:'Wise Data waitlist: '+sel.options[sel.selectedIndex].text,from_name:'Wise Data website',
+  var data={access_key:KEY,subject:'Wise Data request: '+sel.options[sel.selectedIndex].text,from_name:'Wise Data website',
     name:n.value.trim(),email:m.value.trim(),replyto:m.value.trim(),'Interested in':sel.options[sel.selectedIndex].text,
     Company:form.elements.company.value.trim(),Message:form.elements.message.value.trim(),page:location.href};
   if(form.elements.botcheck.checked)data.botcheck=true;
@@ -44,7 +44,7 @@ form.addEventListener('submit',async function(e){
     var r=await fetch('https://api.web3forms.com/submit',{method:'POST',headers:{'Content-Type':'application/json',Accept:'application/json'},body:JSON.stringify(data)});
     var j=await r.json().catch(function(){return{}});
     if(!r.ok||j.success===false)throw new Error('send failed');
-    form.reset();say('Thanks. You are on the list, and we will write to you first.',true);
+    form.reset();say('Thanks. We will write to you with your access.',true);
   }catch(_){say('We could not send this just now. Please write to be@wisedata.sg.')}
   finally{btn.disabled=false;btn.textContent=txt}
 },true);

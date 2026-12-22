@@ -84,7 +84,7 @@
       <div class="menu-p">
         <a class="mpc" href="/id/office/" data-go="office"><span class="here">Anda di sini</span><span class="mpc-i mpc-lg" style="background-image:var(--lg-office)" role="img"></span><b>Wise Office</b><span>Private AI workspace for business teams.</span></a>
         <a class="mpc" href="/id/ghostdrive/" data-go="gd"><span class="here">Anda di sini</span><span class="mpc-i mpc-lg" style="background-image:var(--lg-gd)" role="img"></span><b>Ghostdrive Enterprise</b><span>Controlled company files and knowledge.</span></a>
-        <a class="mpc" href="/id/onwise/" data-go="wee"><span class="here">Anda di sini</span><span class="mpc-i mpc-wee" role="img" aria-label="OnWise"></span><b>OnWise</b><span>Business communication and coordination. In development.</span></a>
+        <a class="mpc" href="/id/onwise/" data-go="wee"><span class="here">Anda di sini</span><span class="mpc-i mpc-wee" role="img" aria-label="OnWise"></span><b>OnWise</b><span>Business communication and coordination.</span></a>
       </div>
       
       
@@ -904,9 +904,9 @@ await navigator.clipboard.writeText(url);b.textContent='Tautan disalin';setTimeo
     <button type="button" class="sd-x" data-sd-close aria-label="Tutup">
       <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
     </button>
-    <span class="sd-k"><i></i>OnWise waitlist</span>
-    <h2 id="sdTitle">Join the waitlist.</h2>
-    <p class="sd-p">Early access to OnWise for you and your team. We write when your place is ready.</p>
+    <span class="sd-k"><i></i>OnWise</span>
+    <h2 id="sdTitle">Get OnWise.</h2>
+    <p class="sd-p">Tell us who it is for. We set up access for you and your team.</p>
     <form id="wlForm" novalidate>
       <div class="sd-two">
         <label>Nama<input name="name" autocomplete="name" required></label>
@@ -914,15 +914,15 @@ await navigator.clipboard.writeText(url);b.textContent='Tautan disalin';setTimeo
       </div>
       <label><span>Perusahaan <span class="sd-o">(opsional)</span></span><input name="company" autocomplete="organization"></label>
       <label>Saya tertarik dengan<select name="interest">
-        <option value="access">Early access to OnWise, for me or my team</option>
+        <option value="access">OnWise, untuk saya atau tim saya</option>
         <option value="partner">Bermitra dengan Wise Data</option>
         <option value="press">Pers dan media</option>
       </select></label>
       <label><span>Hal lain yang ingin ditambahkan <span class="sd-o">(opsional)</span></span><textarea name="message" rows="3"></textarea></label>
       <input type="checkbox" name="botcheck" tabindex="-1" autocomplete="off" aria-hidden="true" class="sd-hp">
-      <button class="btn btn-primary" type="submit">Join the waitlist</button>
+      <button class="btn btn-primary" type="submit">Minta akses</button>
       <p class="sd-note" id="sdNote" role="status"></p>
-      <p class="sd-fine">Bergabung gratis. Dengan bergabung, Anda menyetujui <a href="/privacy/">Kebijakan Privasi</a>.</p>
+      <p class="sd-fine">By sending this, you agree to our <a href="/privacy/">Kebijakan Privasi</a>.</p>
     </form>
   </div>
 </div>
@@ -962,7 +962,7 @@ form.addEventListener('submit',async function(e){
   [n,m].forEach(function(i){var b=!i.value.trim()||(i.type==='email'&&!/^\S+@\S+\.\S+$/.test(i.value.trim()));i.style.borderColor=b?'#E5484D':'';if(b&&!bad)bad=i});
   if(bad){bad.focus();say('Masukkan nama Anda dan email yang valid.');return}
   var sel=form.elements.interest;
-  var data={access_key:KEY,subject:'Daftar tunggu Wise Data: '+sel.options[sel.selectedIndex].text,from_name:'Wise Data website',
+  var data={access_key:KEY,subject:'Wise Data request: '+sel.options[sel.selectedIndex].text,from_name:'Wise Data website',
     name:n.value.trim(),email:m.value.trim(),replyto:m.value.trim(),'Interested in':sel.options[sel.selectedIndex].text,
     Company:form.elements.company.value.trim(),Message:form.elements.message.value.trim(),page:location.href};
   if(form.elements.botcheck.checked)data.botcheck=true;
@@ -973,7 +973,7 @@ form.addEventListener('submit',async function(e){
     var r=await fetch('https://api.web3forms.com/submit',{method:'POST',headers:{'Content-Type':'application/json',Accept:'application/json'},body:JSON.stringify(data)});
     var j=await r.json().catch(function(){return{}});
     if(!r.ok||j.success===false)throw new Error('send failed');
-    form.reset();say('Terima kasih. Anda sudah masuk daftar, dan kami akan menghubungi Anda lebih dulu.',true);
+    form.reset();say('Thanks. We will write to you with your access.',true);
   }catch(_){say('Kami tidak dapat mengirimnya saat ini. Silakan tulis ke be@wisedata.sg.')}
   finally{btn.disabled=false;btn.textContent=txt}
 },true);
@@ -1014,7 +1014,7 @@ var APPS={
   vault:['Wise Vault','Passwords and secrets, each encrypted.','/office/vault/'],
   radar:['Wise Radar','Leaked-password and device alerts.','/office/radar/'],
   gd:['Ghostdrive Enterprise','Company files and knowledge, under defined access.','/ghostdrive/'],
-  onwise:['OnWise','Business communication. In development, waitlist.','/onwise/']
+  onwise:['OnWise','Business communication for teams, agents and companies.','/onwise/']
 };
 var DOMAINS=[
   {t:'Contract review',rx:/contract|clause|\bnda\b|legal|lawyer|playbook|agreement|lease|litigation|redline|matter/i,apps:['terminal','docs','agents','sign'],
@@ -1036,7 +1036,7 @@ var DOMAINS=[
   {t:'Sensitive data',rx:/confidential|sensitive|privacy|\bpdpa|gdpr|secur|password|patient|medical|clinic|personal data/i,apps:['drive','vault','radar'],
    wf:'Encryption, access rules and alerts.',link:['Details →','/office/for/healthcare/']}
 ];
-var BUILD={"Contract review": ["Your playbook turned into review rules: preferred clauses, fallbacks and red lines.", "An agent that marks up each incoming draft in your template and explains every deviation.", "Routing to the responsible lawyer for approval, with a record of each decision."], "Month-end and reporting": ["Checks that match your ledgers, bank data and supporting documents line by line.", "Variance notes drafted in your reporting format, linked to the figures behind them.", "A month-end checklist showing what is done, what is waiting and who approves it."], "Client engagements": ["A per-client intake that collects and files the documents you need each period.", "First drafts of schedules and working papers in your firm's templates.", "Reviewer queues, so every draft is signed off before it reaches the client."], "Leadership briefings": ["A weekly brief assembled from each team's updates, decisions and open actions.", "Tracking on every decision, with owners and due dates.", "Delivered in your format, visible only to the people who should see it."], "Finding information": ["Your approved files organised by client, matter or department, with your access rules mirrored.", "Answers that cite the exact document and version they came from.", "Outdated and duplicate versions flagged, so people find the current one."], "Sales and proposals": ["Account briefs prepared from your past work and notes before each meeting.", "Proposal drafts in your template, using your pricing and past proposals.", "Next steps logged after each call, with owners and reminders."], "Internal requests": ["Your recurring requests mapped into clear steps with owners.", "Agents that prepare each request and stop where a person must approve.", "One view of what is open, late or blocked."], "Follow-ups": ["Meeting notes turned into actions with owners and dates.", "Reminders until each follow-up is closed.", "Client threads from email and chat in one place (OnWise, in development)."], "Sensitive data": ["Access rules defined by role, client or matter.", "Encryption keys held on your devices, not ours.", "Alerts for leaked passwords, new devices and unusual access."]};
+var BUILD={"Contract review": ["Your playbook turned into review rules: preferred clauses, fallbacks and red lines.", "An agent that marks up each incoming draft in your template and explains every deviation.", "Routing to the responsible lawyer for approval, with a record of each decision."], "Month-end and reporting": ["Checks that match your ledgers, bank data and supporting documents line by line.", "Variance notes drafted in your reporting format, linked to the figures behind them.", "A month-end checklist showing what is done, what is waiting and who approves it."], "Client engagements": ["A per-client intake that collects and files the documents you need each period.", "First drafts of schedules and working papers in your firm's templates.", "Reviewer queues, so every draft is signed off before it reaches the client."], "Leadership briefings": ["A weekly brief assembled from each team's updates, decisions and open actions.", "Tracking on every decision, with owners and due dates.", "Delivered in your format, visible only to the people who should see it."], "Finding information": ["Your approved files organised by client, matter or department, with your access rules mirrored.", "Answers that cite the exact document and version they came from.", "Outdated and duplicate versions flagged, so people find the current one."], "Sales and proposals": ["Account briefs prepared from your past work and notes before each meeting.", "Proposal drafts in your template, using your pricing and past proposals.", "Next steps logged after each call, with owners and reminders."], "Internal requests": ["Your recurring requests mapped into clear steps with owners.", "Agents that prepare each request and stop where a person must approve.", "One view of what is open, late or blocked."], "Follow-ups": ["Meeting notes turned into actions with owners and dates.", "Reminders until each follow-up is closed.", "Client threads from email and chat in one place (OnWise)."], "Sensitive data": ["Access rules defined by role, client or matter.", "Encryption keys held on your devices, not ours.", "Alerts for leaked passwords, new devices and unusual access."]};
 var BUILD_NONE=['A step-by-step map of your process, made with your team.','A split of which steps AI prepares and where a person decides.','A written scope and price before anything is built.'];
 var SYS=/\b(erp|crm|api|database|portal|core banking|emr|ehr|excel|spreadsheets?|website|accounting software|accounting system|hris|ticketing)\b/ig;
 var PAIN=/hours?|slow|manual|takes|lost|delay|error|mistake|bottleneck|can.?t find|scattered|by hand|repetitive|backlog|too long|waste|copy.?paste|chas/i;

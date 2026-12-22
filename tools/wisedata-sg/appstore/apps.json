@@ -381,8 +381,8 @@
    "layer": "L3",
    "name": "OnWise",
    "logo": "--wlogo",
-   "role": "Business communication. In development",
-   "note": "In development, early access by waitlist. Planned: included with every Wise Office plan; OnWise Pro, US$9.99 a month billed by Apple, adds Market and the network.",
+   "role": "Business communication",
+   "note": "Included with every Wise Office plan; OnWise Pro, US$9.99 a month billed by Apple, adds Market and the network.",
    "apps": [
     {
      "id": "rooms",
