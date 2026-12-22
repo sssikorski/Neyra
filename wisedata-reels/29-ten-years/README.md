@@ -1,6 +1,6 @@
 # Reel 29: Ten Years in Their Head
 
-9:16, 30 fps, DUR29 s. English. The light style (`../neo`). Script 29 in `../PLAN-v2.md`.
+9:16, 30 fps, DUR29 s. English. New characters (`../neo`) in the dark theme. Script 29 in `../PLAN-v2.md`.
 
 ## Facts
 

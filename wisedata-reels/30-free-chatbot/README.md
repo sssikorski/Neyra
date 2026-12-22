@@ -1,6 +1,6 @@
 # Reel 30: The Free Chatbot
 
-9:16, 30 fps, DUR30 s. English. The light style (`../neo`). Script 30 in `../PLAN-v2.md`.
+9:16, 30 fps, DUR30 s. English. New characters (`../neo`) in the dark theme. Script 30 in `../PLAN-v2.md`.
 
 ## Facts
 

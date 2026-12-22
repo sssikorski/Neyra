@@ -1,4 +1,5 @@
-//NAME Reel 29: Ten Years in Their Head (Wise Data), the light style
+//NAME Reel 29: Ten Years in Their Head (Wise Data)
+//THEME dark
 //KEY best|resigned|two|ten|years|client|lunch|supplier|quote|stopped|handover|four|rest|walks|owned|knew|rented|salary|company|deal|decision|reason|encrypted|brain|new|monday|how|answer|there|where|leave|shake|well|mean|remembers|build|free|diagnosis|wisedatasg
 let K = {}; window.T0 = 0;
 function keys() { const w = wf; K = { res: w('hook', 'resigned') - .15, two: w('hook', 'two') - .15, ten: w('hook', 'ten') - .15, head: w('hook', 'head') - .1,
@@ -19,7 +20,7 @@ function hookS(t) { const h = move(t, K.ten - .1, .6), r = pop1(t, K.res, .55); 
   A(h, () => T('10 years', 742, 452, 132, { a: 'c', w: 600, ls: -4 })); for (let i = 0; i < 10; i++) { const p = move(t, K.ten + i * .05, .5); if (p > 0) tile(lerp(CX + 60, 508 + i % 5 * 117, p), lerp(1130, 620 + Math.floor(i / 5) * 126, p) - 90 * Math.sin(p * 3.14), 50 * p * (1 + .12 * pulse(t, K.head + i * .03, 5)) * (1 + YEAR(t, i) * .6), String(i + 1)); } }
 
 // ---------- 2. what nobody wrote down ----------
-function knowS(t) { [['clock', 'Tidal Foods', 'Signs only after lunch', K.k1], ['coin', 'Harbour Supply', 'Always pads the quote', K.k2], ['alert', 'The last supplier', 'Why you stopped', K.k3]].forEach(([ic, a, b, a0], i) => { const Y = L0 + i * 216, on = enter(t, a0, .4), nw = on * (1 - [K.k2, K.k3, 1e9].map(v => enter(t, v, .3))[i]); cell(FX, Y, FW, 216); if (nw > 0) A(nw, () => { rr(FX + 8, Y + 8, FW - 16, 200, 46); x.fillStyle = '#000'; x.fill(); }); const col = nw > .5 ? '#fff' : FG; tile(166, Y + 108, 58, on > .4 ? '' : '?', nw > .5 ? '#fff' : on > .4 ? '#000' : '#DDE3E2', '#8E9897'); if (on > .4) ico(ic, 166, Y + 108, 58, nw > .5 ? '#000' : '#fff', 2.1); T(a, 262, Y + 68, 42, { w: 400, c: nw > .5 ? '#C9D1D0' : WARM }); if (on < .5) rows(262, Y + 128, 460 + 60 * Math.sin(t * 2 + i), 1, 0, '#E4E8E7'); A(on, () => T(b, 262, Y + 136, 70, { w: 600, c: col, ls: -1.6 })); });
+function knowS(t) { [['clock', 'Tidal Foods', 'Signs only after lunch', K.k1], ['coin', 'Harbour Supply', 'Always pads the quote', K.k2], ['alert', 'The last supplier', 'Why you stopped', K.k3]].forEach(([ic, a, b, a0], i) => { const Y = L0 + i * 216, on = enter(t, a0, .4), nw = on * (1 - [K.k2, K.k3, 1e9].map(v => enter(t, v, .3))[i]); cell(FX, Y, FW, 216); if (nw > 0) A(nw, () => { rr(FX + 8, Y + 8, FW - 16, 200, 46); x.fillStyle = '#000'; x.fill(); }); const col = nw > .5 ? '#fff' : FG; tile(166, Y + 108, 58, on > .4 ? '' : '?', nw > .5 ? '#fff' : on > .4 ? '#000' : '#DDE3E2', '#8E9897'); if (on > .4) ico(ic, 166, Y + 108, 58, nw > .5 ? '#000' : '#fff', 2.1); T(a, 262, Y + 68, 42, { w: 400, c: nw > .5 ? '#CAD2D1' : WARM }); if (on < .5) rows(262, Y + 128, 460 + 60 * Math.sin(t * 2 + i), 1, 0, '#E4E8E7'); A(on, () => T(b, 262, Y + 136, 70, { w: 600, c: col, ls: -1.6 })); });
   cell(FX, L0 + 648, FW, 482, 'In their head', { top: 1 }); person('vet', CX + 80, L1 - 2, 174, t, { seq: [[0, 'listening'], [K.k1, 'wink'], [K.k1 + .9, 'listening'], [K.k2, 'curious'], [K.k3, 'sleepy']], look: [-.5, -1], talk: 1 }); }
 
 // ---------- 3. four pages, and the door ----------

@@ -1,6 +1,6 @@
 # Reel 28: Don’t Buy AI
 
-9:16, 30 fps, 49.4 s. English. The first reel in the light style (`../neo`). Script 28 in `../PLAN-v2.md`.
+9:16, 30 fps, 49.4 s. English. New characters (`../neo`) in the dark theme. Script 28 in `../PLAN-v2.md`.
 
 ## Facts
 

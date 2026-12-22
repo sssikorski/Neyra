@@ -1,6 +1,6 @@
 # Reel 31: AI Will Lie to You
 
-9:16, 30 fps, DUR31 s. English. The light style (`../neo`). Script 31 in `../PLAN-v2.md`.
+9:16, 30 fps, DUR31 s. English. New characters (`../neo`) in the dark theme. Script 31 in `../PLAN-v2.md`.
 
 ## Facts
 

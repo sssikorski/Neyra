@@ -6,6 +6,12 @@ White sheet, hairlines with corner marks, small grey labels, black agents. The m
 - `mk.py` builds a reel's `scene.js` from its `body.js`. Voice, timeline, music, mix and render are the shared ones in `../kit`.
 - `sheet/` draws the character sheets: `cd sheet && python make.py && node shot.mjs 1.25,8`.
 
+## Two themes, one cast
+
+- **OnWise reels: white.** The default.
+- **Wise Data and Wise Office reels: dark**, the night blue of the reels before 28. Put `//THEME dark` in `body.js`; `mk.py` then adds `dark.js`, which translates every colour as it is set and gives the characters a rim of light. Scenes are always written in the light colours (`#000` card, `#fff` paper, `FG` text).
+- The characters are the same in both.
+
 ## Agents
 
 `agent(x, y, R, t, { st: 'listening' })` or `{ seq: [[time, state], ...] }`. On a change the eyes close to a line and open as the next state.

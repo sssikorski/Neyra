@@ -1,4 +1,5 @@
-//NAME Reel 30: The Free Chatbot (Wise Office), the light style
+//NAME Reel 30: The Free Chatbot (Wise Office)
+//THEME dark
 //KEY right|now|contract|free|chatbot|banned|phone|two|three|never|approved|one|customer|data|best|six|give|yours|office|reads|checks|writes|hardware|owns|encrypted|hybrid|postquantum|encryption|biggest|where|nowhere|here|trust|diagnosis|wisedatasg
 let K = {}; window.T0 = 0;
 function keys() { const w = wf; K = { paste: w('hook', 'pasting') - .2, con: w('hook', 'contract') - .1, bot: w('hook', 'free') - .1,
