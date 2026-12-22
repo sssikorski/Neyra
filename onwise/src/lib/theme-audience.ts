@@ -3,12 +3,32 @@
 /** Flips light and dark. Other parts of the page listen for the "themechange" event. */
 export function initTheme() {
   const root = document.documentElement;
-  const meta = document.querySelector<HTMLMetaElement>('meta[name="theme-color"]');
+  const ios = CSS.supports('-webkit-touch-callout', 'none');
+  // Safari on iPhone keeps the old status bar colour until the bar's page colour is read again.
+  const paintBar = (t: string) => {
+    const old = document.querySelector('meta[name="theme-color"]');
+    const meta = document.createElement('meta');
+    meta.name = 'theme-color';
+    meta.content = t === 'dark' ? '#222326' : '#F4F5F7';
+    old?.remove();
+    document.head.appendChild(meta);
+    if (!ios) return;
+    const header = document.querySelector<HTMLElement>('.site-header');
+    requestAnimationFrame(() => {
+      const y = scrollY;
+      if (y < 1 && header) header.style.position = 'relative';
+      else scrollTo({ top: y + 1, behavior: 'instant' });
+      requestAnimationFrame(() => {
+        if (header) header.style.position = '';
+        if (y >= 1) scrollTo({ top: y, behavior: 'instant' });
+      });
+    });
+  };
   const buttons = Array.from(document.querySelectorAll<HTMLButtonElement>('[data-theme-toggle]'));
   const paint = () => buttons.forEach((b) => b.setAttribute('aria-pressed', String(root.dataset.theme === 'dark')));
   const set = (t: string) => {
     root.dataset.theme = t;
-    if (meta) meta.content = t === 'dark' ? '#1A1B1F' : '#E9ECF4';
+    paintBar(t);
     paint();
     window.dispatchEvent(new CustomEvent('themechange', { detail: t }));
   };
@@ -18,7 +38,8 @@ export function initTheme() {
     const next = root.dataset.theme === 'dark' ? 'light' : 'dark';
     try { localStorage.setItem('theme', next); } catch { /* private mode: the choice lasts for this page */ }
     const doc = document as Document & { startViewTransition?: (f: () => void) => unknown };
-    if (!doc.startViewTransition || matchMedia('(prefers-reduced-motion: reduce)').matches) return set(next);
+    // The circle reveal covers the page with a picture of the old theme, and iPhone would colour the bar from it.
+    if (ios || !doc.startViewTransition || matchMedia('(prefers-reduced-motion: reduce)').matches) return set(next);
     const r = b.getBoundingClientRect();
     const x = r.left + r.width / 2;
     const y = r.top + r.height / 2;

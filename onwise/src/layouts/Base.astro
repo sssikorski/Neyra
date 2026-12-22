@@ -25,7 +25,7 @@ const plausibleSrc = import.meta.env.PUBLIC_PLAUSIBLE_SRC || 'https://plausible.
     <meta name="description" content={description} />
     <link rel="canonical" href={canonical} />
     {noindex && <meta name="robots" content="noindex" />}
-    <meta name="theme-color" content="#E9ECF4" />
+    <meta name="theme-color" content="#F4F5F7" />
     <link rel="icon" href="/favicon.png" type="image/png" />
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
     <link rel="sitemap" href="/sitemap-index.xml" />
@@ -47,7 +47,7 @@ const plausibleSrc = import.meta.env.PUBLIC_PLAUSIBLE_SRC || 'https://plausible.
         try { t = localStorage.getItem('theme'); } catch (e) {}
         if (t !== 'dark' && t !== 'light') t = matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
         d.dataset.theme = t;
-        document.querySelector('meta[name="theme-color"]').content = t === 'dark' ? '#1A1B1F' : '#E9ECF4';
+        document.querySelector('meta[name="theme-color"]').content = t === 'dark' ? '#222326' : '#F4F5F7';
       })(document.documentElement);
     </script>
     {plausibleDomain && (
