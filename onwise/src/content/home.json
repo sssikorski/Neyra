@@ -1,13 +1,13 @@
 {
   "seo": {
-    "title": "OnWise: the encrypted messenger with an AI office inside",
-    "description": "Calls, email, documents, deals and signatures, with your team, your AI departments and the companies you work with. One encrypted messenger. Agents prepare, you decide."
+    "title": "OnWise: close deals faster in one encrypted chat",
+    "description": "Your team, your clients and your AI agents in one encrypted messenger. Agents draft, follow up and track. You approve and sign in the same chat."
   },
   "hero": {
     "eyebrow": "The encrypted messenger with an AI office inside",
-    "headline": "Your business, in one chat.",
-    "sub": "Agents do the work. You make the call.",
-    "line": "Calls, email, documents, deals and signatures, with your team, your AI departments and the companies you work with, all in one encrypted messenger. Agents prepare the work, and you come back to decisions.",
+    "headline": "Close deals faster.",
+    "sub": "Go home on time.",
+    "line": "Your team, your clients and your AI agents in one encrypted chat. Agents do the work. You make the call.",
     "primary": "Get OnWise",
     "secondary": "See how it works",
     "cards": [
@@ -37,116 +37,116 @@
         "time": "07:02",
         "screen": "decisions",
         "title": "Wake up to what matters.",
-        "text": "Overnight, agents summarized your meetings, found promises and drafted replies. It waits in Decisions, money and risk first."
+        "text": "Overnight, agents drafted replies and found promises. Money and risk come first."
       },
       {
         "time": "07:15",
         "screen": "gpt",
-        "title": "Ask like you would ask a colleague.",
-        "text": "“Where are we with Client X?” OnWise reads your chats, notes and drafts, and answers in two lines with its sources."
+        "title": "Get an answer, not a search.",
+        "text": "Ask “Where are we with Client X?” and get two lines with sources."
       },
       {
         "time": "08:10",
         "screen": "office",
-        "title": "Your AI office, switched on.",
-        "text": "Finance, Operations, Sales and Marketing, each with a lead and agents. Switch on what your company needs and talk to them like a team."
+        "title": "Hand the work to your AI office.",
+        "text": "Finance, Operations, Sales and Marketing, each with a lead and agents."
       },
       {
         "time": "10:20",
         "screen": "deal",
         "title": "Close the deal where you talk.",
-        "text": "A deal room opens inside the chat with the other company. Your agent negotiates inside your limits, then brings you the result to sign."
+        "text": "Your agent negotiates inside your limits. You get the result to sign."
       },
       {
         "time": "11:40",
         "screen": "promises",
         "title": "Promises that do not slip.",
-        "text": "A message with a date becomes a promise. See what you owe and what you are owed, and send a nudge with a tap."
+        "text": "See what you owe and what you are owed. Nudge with a tap."
       },
       {
         "time": "14:00",
         "screen": "discover",
         "title": "Get found by the right companies.",
-        "text": "Companies on OnWise publish what they offer and what they need. Discover puts the ones worth your attention on top, by reputation and fit."
+        "text": "Discover puts the best fit on top, by reputation."
       }
     ],
-    "lead": "A day in OnWise begins with decisions that are ready for you, not a backlog of threads to read."
+    "lead": "Wake up to decisions, not to a pile of unread messages."
   },
   "bento": {
     "eyebrow": "Built for deals",
     "title": "Not just talk. Deals that close.",
-    "lead": "From the first offer to the signature, the deal lives in the chat where you already talk. Less chasing, faster answers, a record both sides trust.",
+    "lead": "From the first offer to the signature, in the chat where you already talk.",
     "tiles": [
       {
         "id": "start",
         "title": "Start a deal in one message.",
-        "text": "Write it, say it or attach a quote. OnWise picks out price, dates, deposit and milestones, and asks only for what is missing."
+        "text": "Write it, say it or attach a quote. OnWise fills in price, dates and deposit."
       },
       {
         "id": "terms",
-        "title": "Terms both sides can see.",
-        "text": "Agreed and open terms sit on one deal card. Accept, counter or decline a change request in a tap."
+        "title": "See what is agreed.",
+        "text": "And what is still open. Accept or counter in a tap."
       },
       {
         "id": "steps",
-        "title": "From signature to delivery.",
-        "text": "Approve the estimate, sign the act, track the shipment. Each step posts a card in the chat and lands in the deal history."
+        "title": "Know where delivery stands.",
+        "text": "Estimate, act and shipment, each posted in the chat."
       },
       {
         "id": "compare",
-        "title": "Compare with their office.",
-        "text": "Your terms and theirs, side by side in the chat, so the gap is clear before you reply."
+        "title": "Spot the gap before you reply.",
+        "text": "Your terms and theirs, side by side."
       },
       {
         "id": "types",
-        "title": "Deal types for how you trade.",
-        "text": "Supply, projects, services, software, investment, loans, licences, commodity trades with Incoterms, co-broker splits and more."
+        "title": "Deals the way you trade.",
+        "text": "Supply, projects, services, investment, loans, commodities and more."
       },
       {
         "id": "promise",
-        "title": "A date becomes a promise.",
-        "text": "“Numbers by Monday” turns into a promise with a due date. Nudge with a tap."
+        "title": "Turn a date into a promise.",
+        "text": "“Numbers by Monday” gets a due date and a nudge."
       },
       {
         "id": "stand",
         "title": "Pick up where you left off.",
-        "text": "Come back after two weeks, and the chat opens with where things stand: last message, open promises, next meeting."
+        "text": "Last message, open promises and next meeting, on top."
       },
       {
         "id": "verified",
-        "title": "Reputation you can check.",
-        "text": "Deals closed on OnWise count as Verified. Partners give Respect from minus 10 to plus 10."
+        "title": "Check who you deal with.",
+        "text": "Verified deals and Respect from minus 10 to plus 10."
       }
     ]
   },
   "control": {
     "eyebrow": "Encrypted. In your control.",
-    "title": "Agents prepare. You decide.",
-    "text": "OnWise is built so the important calls stay with people. Agents say what they will do, then wait for your yes.",
+    "title": "Your data stays yours. So does the last word.",
+    "text": "Agents say what they will do, then wait for your yes.",
     "items": [
       {
-        "title": "Encrypted and private by default",
-        "text": "Files and Company Brain items are encrypted. Agents read only what you allow, within their role."
+        "title": "Encrypted by default",
+        "text": "Agents read what you allow, within their role."
       },
       {
-        "title": "No signing or paying alone",
-        "text": "Agents do not sign, pay or share confidential files without your approval. Big moves ask for Face ID."
+        "title": "You sign. You pay.",
+        "text": "Agents do neither without your approval."
       },
       {
         "title": "Limits you set",
-        "text": "The limits you set for a deal are the most an agent can agree to. Outside them, you decide."
+        "text": "Outside them, you decide."
       },
       {
         "title": "Notes only you see",
-        "text": "Your agent's notes in a deal chat carry a lock. The other side does not see them."
+        "text": "The other side does not see your agent’s notes."
       },
       {
         "title": "Both offices agree",
-        "text": "A department joins a partner chat only after both companies allow it."
+        "text": "AI joins a partner chat after both companies allow it."
       },
       {
-        "title": "You choose where agents think",
-        "text": "Your node, an approved provider or a mix. Block personal data from model calls and read the log."
+        "title": "You choose where AI runs",
+        "text": "Your node, an approved provider or a mix."
       }
     ],
     "link": {
@@ -163,15 +163,15 @@
     }
   },
   "finalCta": {
-    "title": "Bring your team into one encrypted chat.",
-    "lead": "Your team, your AI office and the companies you deal with, in one place. Start with one tap and we take it from there.",
+    "title": "Close your next deal in one chat.",
+    "lead": "Your team, your clients and your agents, in one encrypted place.",
     "label": "Get OnWise",
     "note": "On Wise Office? Sign in with your work email. Not yet? We show you how to get it."
   },
   "allInOne": {
     "eyebrow": "All in one",
-    "title": "Ten tools. One chat.",
-    "lead": "A single deal usually takes a chat app, a call link, an inbox, a calendar, a CRM and a signing tool. In OnWise it is one encrypted conversation, from the first hello to the signature.",
+    "title": "Ten apps become one chat.",
+    "lead": "From the first hello to the signature, your deal stays in one place.",
     "chat": {
       "name": "Nusa Studio",
       "sub": "Your team, their team, your agents",
@@ -185,78 +185,78 @@
         "id": "network",
         "icon": "network",
         "label": "Network",
-        "title": "Say what you need. Get the right company.",
-        "text": "Your agent compares your request with what other companies on OnWise offer, and brings you one that fits, with a record you can check."
+        "title": "Get a partner that fits.",
+        "text": "Say what you need. Your agent brings a company with a record you can check."
       },
       {
         "id": "messages",
         "icon": "rooms",
         "label": "Messages",
-        "title": "They answer in the same place.",
-        "text": "People, teams, partners and agents share one list, so you stop searching for who said what."
+        "title": "Get answers in one place.",
+        "text": "Team, clients and agents share one list."
       },
       {
         "id": "calls",
         "icon": "calls",
         "label": "Calls",
-        "title": "Calls that leave notes behind.",
-        "text": "After a call the summary, decisions and promises are drafted in the chat, ready for your review."
+        "title": "Leave the call with notes done.",
+        "text": "Decisions and promises are drafted in the chat."
       },
       {
         "id": "agents",
         "icon": "agents",
         "label": "AI office",
-        "title": "Your sales agent is already on it.",
-        "text": "Departments for sales, finance, operations and more pick up the work and show you the draft."
+        "title": "Get the offer drafted for you.",
+        "text": "Your sales agent writes it. You check it."
       },
       {
         "id": "assistant",
         "icon": "assistant",
         "label": "Assistant",
-        "title": "Ask it like a colleague.",
-        "text": "OnWise answers from your chats, calendar and Company Brain, and shows where the answer came from."
+        "title": "Get the number, not a search.",
+        "text": "OnWise answers from your chats and shows the source."
       },
       {
         "id": "email",
         "icon": "mail",
         "label": "Email",
-        "title": "Email sits next to your chats.",
-        "text": "Messages from your inbox open like a conversation, with a reply drafted by an agent."
+        "title": "Clear your inbox from the chat.",
+        "text": "Emails open like messages, with a reply drafted."
       },
       {
         "id": "calendar",
         "icon": "calendar",
         "label": "Calendar",
-        "title": "Pick a time once.",
-        "text": "Send three free times. The other side taps one, and it lands in both calendars."
+        "title": "Book the meeting in one tap.",
+        "text": "They pick a time. It lands in both calendars."
       },
       {
         "id": "deals",
         "icon": "deal",
         "label": "Deals",
-        "title": "Terms both sides can see.",
-        "text": "Price, dates and deposit sit on one deal card, marked agreed or open, at the top of the chat."
+        "title": "Agree once. Both sides see it.",
+        "text": "Price, dates and deposit sit on one card."
       },
       {
         "id": "documents",
         "icon": "docs",
         "label": "Documents",
-        "title": "The paperwork stays with the deal.",
-        "text": "Files shared in the chat stay with that chat, so the latest version is where you talked about it."
+        "title": "Find the contract where you agreed it.",
+        "text": "Files stay with the chat they belong to."
       },
       {
         "id": "sign",
         "icon": "sign",
         "label": "Signatures",
-        "title": "Signed where you agreed.",
-        "text": "Confirm with Face ID, and the closed deal counts toward the reputation of both companies."
+        "title": "Sign before the deal goes cold.",
+        "text": "Face ID, and it is done in the same chat."
       }
     ]
   },
   "limit": {
     "eyebrow": "Agents that negotiate",
-    "title": "Set the limit. Your agent settles.",
-    "lead": "Partners come back with a counter at the worst possible time. Give your agent a limit, and it settles what fits and brings you only what does not. Try it: move the slider.",
+    "title": "Stop haggling. Set your limit.",
+    "lead": "Your agent settles what fits and brings you the rest. Move the slider.",
     "sliderLabel": "My agent may settle up to",
     "unit": "% off",
     "asks": [
@@ -278,66 +278,21 @@
     ],
     "agent": "Agent settled",
     "you": "Waiting for you",
-    "note": "Signing and paying always wait for a person, whatever the limit."
+    "note": "Signing and paying always wait for a person."
   },
   "compare": {
-    "eyebrow": "Why OnWise",
-    "title": "The part other tools leave to you.",
-    "lead": "Good chat apps and office suites already exist. They cover the talking and the paperwork. OnWise adds what sits between two companies: the terms, the trust and the signature.",
+    "eyebrow": "Versus WhatsApp, Telegram, Slack",
+    "title": "They move messages. OnWise moves the deal.",
+    "lead": "Keep them for chatting. Do business where it gets agreed, signed and delivered.",
     "cols": [
-      "Work chat",
-      "Office suite",
-      "CRM",
+      "WhatsApp",
+      "Telegram",
+      "Slack",
       "OnWise"
     ],
     "rows": [
       {
-        "t": "Team chat, calls and meetings",
-        "v": [
-          "yes",
-          "yes",
-          "part",
-          "yes"
-        ]
-      },
-      {
-        "t": "Email, calendar and documents",
-        "v": [
-          "part",
-          "yes",
-          "part",
-          "yes"
-        ]
-      },
-      {
-        "t": "Shared chats with other companies",
-        "v": [
-          "yes",
-          "yes",
-          "part",
-          "yes"
-        ]
-      },
-      {
-        "t": "AI departments, each with a lead",
-        "v": [
-          "part",
-          "part",
-          "part",
-          "yes"
-        ]
-      },
-      {
-        "t": "Signing inside the same chat",
-        "v": [
-          "part",
-          "part",
-          "part",
-          "yes"
-        ]
-      },
-      {
-        "t": "A deal card both companies see",
+        "t": "Price and terms on one shared card",
         "v": [
           "no",
           "no",
@@ -346,7 +301,7 @@
         ]
       },
       {
-        "t": "Agents that settle within your limits",
+        "t": "Signature in the same chat",
         "v": [
           "no",
           "no",
@@ -355,9 +310,9 @@
         ]
       },
       {
-        "t": "A network to find partners",
+        "t": "An agent that finds you partners",
         "v": [
-          "no",
+          "part",
           "no",
           "no",
           "yes"
@@ -371,13 +326,90 @@
           "no",
           "yes"
         ]
+      },
+      {
+        "t": "AI finance, sales and operations",
+        "v": [
+          "no",
+          "no",
+          "part",
+          "yes"
+        ]
+      },
+      {
+        "t": "Promises tracked, with a nudge",
+        "v": [
+          "part",
+          "part",
+          "part",
+          "yes"
+        ]
+      },
+      {
+        "t": "Email and calendar inside",
+        "v": [
+          "no",
+          "no",
+          "part",
+          "yes"
+        ]
+      },
+      {
+        "t": "AI that drafts replies",
+        "v": [
+          "part",
+          "part",
+          "yes",
+          "yes"
+        ]
+      },
+      {
+        "t": "Encrypted messages and calls",
+        "v": [
+          "yes",
+          "yes",
+          "yes",
+          "yes"
+        ]
       }
     ],
     "legend": {
-      "yes": "Included",
-      "part": "Partly or as an add-on",
-      "no": "Not included"
+      "yes": "Built in",
+      "part": "Partly or through add-ons",
+      "no": "Not built in"
     },
-    "note": "Compared by category, from public product pages, December 2026. Details vary by product and plan."
+    "note": "From public product information, December 2026. Features and encryption types vary by product, plan and country. WhatsApp, Telegram and Slack are trademarks of their owners."
+  },
+  "outcomes": {
+    "eyebrow": "What you get",
+    "title": "Buy back your day. Not another chat app.",
+    "before": "Today",
+    "after": "With OnWise",
+    "items": [
+      {
+        "icon": "deal",
+        "title": "Deals that close.",
+        "today": "Terms lost in a long thread",
+        "with": "Price, terms and signature on one card"
+      },
+      {
+        "icon": "calendar",
+        "title": "Your evenings back.",
+        "today": "Quotes and replies after dinner",
+        "with": "Agents draft them, you approve"
+      },
+      {
+        "icon": "assistant",
+        "title": "Promises kept.",
+        "today": "“Monday” came and went",
+        "with": "Each date is tracked, with a nudge"
+      },
+      {
+        "icon": "vault",
+        "title": "Secrets kept in.",
+        "today": "Contracts in personal chats",
+        "with": "Encrypted, and you choose who sees what"
+      }
+    ]
   }
 }

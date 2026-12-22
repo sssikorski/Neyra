@@ -6,7 +6,7 @@
   "hero": {
     "eyebrow": "Product",
     "title": "Talk. Decide. Sign. In one app.",
-    "lead": "Chats, calls, email, your assistant, your departments and deal rooms share one encrypted app. Here is each part, exactly as it looks on your phone."
+    "lead": "Calls, email, documents, departments and deals in one encrypted app. This is how it looks on your phone."
   },
   "sections": [
     {
@@ -57,7 +57,7 @@
       "eyebrow": "Decisions",
       "plan": "Pro",
       "screen": "decisions",
-      "title": "What needs you, in order of what matters.",
+      "title": "Decide what matters first.",
       "lead": "Agents prepare. Decisions shows what is ready, what is at stake and how long it has waited. Money and risk come first.",
       "alt": "The Decisions screen: an overnight summary and items to approve, ordered money and risk first.",
       "items": [
@@ -115,7 +115,7 @@
       "eyebrow": "Your organization",
       "plan": "Pro and Wise Office",
       "screen": "office",
-      "title": "A department for each job.",
+      "title": "Hand the work to a department.",
       "lead": "A CEO agent is always on. Switch on Finance, Sales, Operations and more. Each comes with a lead and agents that report back in the chat.",
       "alt": "Your organization: departments such as Finance, Operations, Sales and Marketing, each switched on or off.",
       "items": [
@@ -146,7 +146,7 @@
       "eyebrow": "Deal rooms",
       "plan": "Pro",
       "screen": "deal",
-      "title": "The deal lives in the chat.",
+      "title": "Close the deal where you talk.",
       "lead": "A deal room opens inside the conversation with the other company. Talk, agree terms and sign without leaving the thread.",
       "alt": "A deal room: steps, terms marked Agreed, and agent negotiation inside limits you set.",
       "items": [

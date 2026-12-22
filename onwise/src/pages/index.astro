@@ -6,6 +6,7 @@ import AppPhone from '../components/AppPhone.astro';
 import CtaButton from '../components/CtaButton.astro';
 import PricingCards from '../components/PricingCards.astro';
 import CurrencyToggle from '../components/CurrencyToggle.astro';
+import Outcomes from '../components/Outcomes.astro';
 import AllInOne from '../components/AllInOne.astro';
 import AgentLimit from '../components/AgentLimit.astro';
 import Compare from '../components/Compare.astro';
@@ -14,7 +15,7 @@ import network from '../content/network.json';
 import home from '../content/home.json';
 import { EVENTS } from '../lib/site';
 
-const { hero, allInOne, story, limit, bento, compare, control, pricingTeaser, finalCta } = home;
+const { hero, outcomes, allInOne, story, limit, bento, compare, control, pricingTeaser, finalCta } = home;
 ---
 <Base title={home.seo.title} description={home.seo.description}>
   <!-- Hero -->
@@ -52,19 +53,24 @@ const { hero, allInOne, story, limit, bento, compare, control, pricingTeaser, fi
             </li>
           ))}
         </ul>
-        <div class="phone-enter"><AppPhone start="chats" eager /></div>
+        <div class="phone-enter"><AppPhone start="deal" eager /></div>
       </div>
     </div>
   </section>
 
+  <!-- Outcomes first, then the tool that delivers them, then how it differs from the apps people use now -->
+  <Outcomes data={outcomes} />
+
   <AllInOne data={allInOne} />
+
+  <Compare data={compare} />
 
   <NetworkFinder data={network.finder} idPrefix="home-" link />
 
   <!-- Story: your morning. Steps switch on their own; tap one to jump to it. -->
   <section id="how" class="section scroll-mt-12" aria-labelledby="how-h">
     <div class="container-site">
-      <div class="mx-auto max-w-2xl text-center reveal">
+      <div class="max-w-2xl reveal">
         <p class="eyebrow">{story.eyebrow}</p>
         <h2 id="how-h" class="h-section mt-3">{story.title}</h2>
         <p class="lead mt-4">{story.lead}</p>
@@ -181,8 +187,6 @@ const { hero, allInOne, story, limit, bento, compare, control, pricingTeaser, fi
     </div>
   </section>
 
-  <Compare data={compare} />
-
   <!-- You stay in control: the one dark section -->
   <section class="dark-section section overflow-hidden" aria-labelledby="control-h">
     <div class="container-site grid items-center gap-14 lg:grid-cols-[1.1fr_1fr]">
@@ -192,11 +196,11 @@ const { hero, allInOne, story, limit, bento, compare, control, pricingTeaser, fi
           <h2 id="control-h" class="h-section mt-3">{control.title}</h2>
           <p class="lead mt-4 text-[#C5C9D3]">{control.text}</p>
         </div>
-        <ul class="mt-10 grid gap-3 sm:grid-cols-2">
+        <ul class="mt-8 grid gap-2 sm:grid-cols-2 md:mt-10 md:gap-3">
           {control.items.map((c, i) => (
-            <li class="reveal rounded-[24px] bg-white/[0.06] p-6 shadow-[inset_0_0_0_1px_rgb(255_255_255/0.08)] transition-colors hover:bg-white/[0.09]" style={`--d:${i * 70}ms`}>
+            <li class="reveal rounded-[20px] md:rounded-[24px] bg-white/[0.06] px-5 py-4 md:p-6 shadow-[inset_0_0_0_1px_rgb(255_255_255/0.08)] transition-colors hover:bg-white/[0.09]" style={`--d:${i * 70}ms`}>
               <h3 class="text-[18px] tracking-[-0.02em]">{c.title}</h3>
-              <p class="mt-2 text-[15px] text-[#C5C9D3]">{c.text}</p>
+              <p class="mt-1 md:mt-2 text-[15px] text-[#C5C9D3]">{c.text}</p>
             </li>
           ))}
         </ul>
@@ -224,8 +228,10 @@ const { hero, allInOne, story, limit, bento, compare, control, pricingTeaser, fi
     </div>
   </section>
 
+  <UseCases cases={office.cases} eyebrow="Wise Office at work" idPrefix="home-" afterDark />
+
   <!-- Pricing teaser -->
-  <section class="section" aria-labelledby="pt-h">
+  <section class="section pt-6 md:pt-8" aria-labelledby="pt-h">
     <div class="container-site">
       <div class="flex flex-col gap-4 md:flex-row md:items-end md:justify-between reveal">
         <div>
@@ -238,8 +244,6 @@ const { hero, allInOne, story, limit, bento, compare, control, pricingTeaser, fi
       <div class="mt-6 reveal"><PricingCards compact /></div>
     </div>
   </section>
-
-  <UseCases cases={office.cases} eyebrow="Wise Office at work" idPrefix="home-" />
 
   <!-- Final CTA: one button, the dialog asks the rest -->
   <section class="pb-20 md:pb-28" aria-labelledby="final-h">

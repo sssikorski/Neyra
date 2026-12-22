@@ -17,7 +17,9 @@ interface Props {
 }
 const { start = 'chats', tour = true, eager = false, class: cls = '', dark = false, hint = true } = Astro.props;
 
-const config = { screens: app.screens, hotspots: app.hotspots, fx: app.fx, tour: tour ? app.tour : [], start };
+// the tour begins on the screen the phone opens with
+const at = Math.max(0, app.tour.findIndex(([sc]) => sc === start));
+const config = { screens: app.screens, hotspots: app.hotspots, fx: app.fx, tour: tour ? [...app.tour.slice(at), ...app.tour.slice(0, at)] : [], start };
 const s = app.screens[start];
 ---
 <figure class={`app-phone ${cls}`} data-app-phone>

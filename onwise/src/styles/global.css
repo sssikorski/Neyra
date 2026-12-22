@@ -147,7 +147,7 @@
   .h-card { font-size: clamp(1.35rem, 3vw, 1.6rem); line-height: 1.15; }
   .lead { font-size: clamp(1.125rem, 2.4vw, 1.375rem); color: var(--color-ink-2); line-height: 1.4; text-wrap: balance; }
 
-  .section { padding-block: 72px; }
+  .section { padding-block: 56px; }
   @media (min-width: 768px) { .section { padding-block: 112px; } }
 
   .dark-section {
@@ -718,4 +718,31 @@ dialog::backdrop { background: rgb(10 11 15 / 0.45); backdrop-filter: blur(4px);
   .legal th, .legal td { text-align: left; vertical-align: top; padding: 10px 14px; border-top: 1px solid var(--color-line); }
   .legal th { color: var(--color-ink); border-top: 0; }
   .legal td:first-child { width: 34%; color: var(--color-ink); font-weight: 500; }
+}
+
+/* Outcomes: what the visitor buys. The old way is struck through as the card comes in. */
+@layer components {
+  .outs { display: grid; gap: 12px; }
+  .out { display: grid; grid-template-columns: 44px 1fr; column-gap: 14px; background: #fff; border-radius: 24px; padding: 20px; box-shadow: var(--shadow-soft); }
+  .out-icon { grid-row: span 3; display: inline-flex; align-items: center; justify-content: center; width: 44px; height: 44px; border-radius: 14px; background: rgb(44 85 240 / .1); color: var(--color-accent); }
+  .out-t { font-size: 1.375rem; line-height: 1.12; letter-spacing: -0.035em; }
+  .out-old { margin-top: 10px; font-size: 15px; line-height: 1.4; color: var(--color-ink-2); }
+  .out-old-t { background: linear-gradient(currentColor, currentColor) 0 58% / 100% 1px no-repeat; }
+  .out-new { margin-top: 6px; display: flex; gap: 8px; font-size: 16px; line-height: 1.35; font-weight: 600; }
+  .out-new > span:last-child { text-wrap: balance; }
+  .out-new svg { flex: none; width: 18px; height: 18px; margin-top: 2px; color: var(--color-accent); }
+  @media (min-width: 768px) {
+    .outs { grid-template-columns: 1fr 1fr; gap: 16px; }
+    .out { grid-template-columns: 60px 1fr; column-gap: 20px; padding: 32px; border-radius: 28px; }
+    .out-icon { width: 60px; height: 60px; border-radius: 19px; }
+    .out-icon svg { width: 30px; height: 30px; }
+    .out-t { font-size: clamp(1.7rem, 2.6vw, 2.25rem); }
+    .out-old { margin-top: 14px; font-size: 17px; }
+    .out-new { font-size: 18px; }
+    .out-new svg { width: 20px; height: 20px; }
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    .out.reveal .out-old-t { background-size: 0 1px; transition: background-size .7s ease calc(500ms + var(--j) * 160ms); }
+    .out.reveal.is-in .out-old-t { background-size: 100% 1px; }
+  }
 }

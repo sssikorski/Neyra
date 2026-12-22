@@ -3,11 +3,11 @@
  * Use cases with published results, as tabs. Used on /office and at the
  * end of the home page. Content lives in office.json (cases).
  */
-interface Props { cases: any; eyebrow?: string; idPrefix?: string }
-const { cases, eyebrow, idPrefix: idp = '' } = Astro.props;
+interface Props { cases: any; eyebrow?: string; idPrefix?: string; afterDark?: boolean }
+const { cases, eyebrow, idPrefix: idp = '', afterDark = false } = Astro.props;
 ---
   <!-- Use cases with published results -->
-  <section class="section pt-4 md:pt-8" aria-labelledby={`${idp}cases-h`}>
+  <section class={`section ${afterDark ? '' : 'pt-4 md:pt-8'}`} aria-labelledby={`${idp}cases-h`}>
     <div class="container-site" data-cases>
       <div class="max-w-2xl reveal">
         <p class="eyebrow">{eyebrow ?? cases.eyebrow}</p>

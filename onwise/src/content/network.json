@@ -5,8 +5,8 @@
   },
   "hero": {
     "eyebrow": "Network",
-    "title": "The network where deals get done.",
-    "lead": "Find a partner, check their record and close, in the same app you chat in."
+    "title": "Find partners who close.",
+    "lead": "Check their record, say hello and sign, in the same app."
   },
   "points": [
     {
@@ -72,20 +72,20 @@
   },
   "finder": {
     "eyebrow": "The OnWise network",
-    "title": "Say who you need. Your agent finds them.",
-    "lead": "Finding a supplier, a client or an investor can take weeks of searching and asking around. On OnWise, companies say what they offer and what they need, so your agent can match the two for you.",
+    "title": "Meet your next client. Your agent finds them.",
+    "lead": "Or a supplier. Or an investor. Say it in one sentence and see who fits.",
     "steps": [
       {
         "t": "You say what you need",
-        "d": "One sentence is enough, typed or spoken."
+        "d": "Typed or spoken."
       },
       {
         "t": "Your agent compares",
-        "d": "It reads the offers of other companies and ranks them by reputation, then by fit."
+        "d": "By reputation, then by fit."
       },
       {
         "t": "You say hello",
-        "d": "You see why a company fits and write to it in the same app."
+        "d": "You see why they fit, then write."
       }
     ],
     "ask": "What do you need?",

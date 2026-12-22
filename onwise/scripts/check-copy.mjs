@@ -41,7 +41,10 @@ for (const file of walk(root).filter((f) => f.endsWith('.html'))) {
   }
   if (page === '/product') {
   }
+  // Competitor names are fine in the comparison section, not as integrations elsewhere.
+  const unnamed = visibleText(fs.readFileSync(file, 'utf8').replace(/<section[^>]*data-named[\s\S]*?<\/section>/g, ' '));
   for (const w of ROADMAP) {
+    const text = unnamed;
     const m = text.match(re(w));
     if (m) problems.push(`${page}: roadmap term "${w}" (not built) ... ${text.slice(Math.max(0, m.index - 40), m.index + 40)}`);
   }
