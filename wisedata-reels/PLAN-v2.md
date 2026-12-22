@@ -566,7 +566,7 @@
 
 ### 29. Ten Years in Their Head
 
-**Wise Data, память компании** · для кого: владелец, COO, HR · DUR29 с (139 слов) · готов, тёмный фон, `29-ten-years`
+**Wise Data, память компании** · для кого: владелец, COO, HR · 51 с (139 слов) · готов, тёмный фон, `29-ten-years`
 
 - **Идея:** лучший сотрудник уходит и уносит десять лет в голове.
 - **Что покупает клиент:** компания, которая помнит, и спокойное прощание.
@@ -590,7 +590,7 @@
 
 ### 30. The Free Chatbot
 
-**Wise Office на своём компьютере** · для кого: владелец, CIO, юрист · DUR30 с (137 слов) · готов, тёмный фон, `30-free-chatbot`
+**Wise Office на своём компьютере** · для кого: владелец, CIO, юрист · 51 с (137 слов) · готов, тёмный фон, `30-free-chatbot`
 
 - **Идея:** сотрудник вставляет договор клиента в бесплатный чат-бот; дайте команде свой AI.
 - **Что покупает клиент:** спокойный ответ главному клиенту.
@@ -655,7 +655,7 @@
 | The call is encrypted, and so is every message after it. | защищённость | 4 |
 | Now picture this Friday. You open the list, you look for what's missing, | ожидание | 7 |
 | and it's done. | удовлетворение, пик ролика | 9 |
-| Make every meeting count. Start with a free diagnosis at wisedata.sg. | решимость | 7 |
+| Make every meeting count. Get OnWise at onwise.ai. | решимость | 7 |
 
 ## 6. Порядок выпуска
 

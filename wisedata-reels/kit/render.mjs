@@ -28,11 +28,12 @@ const srv = http.createServer((q, r) => {
 await new Promise(r => srv.once('listening', r));
 const base = `http://127.0.0.1:${srv.address().port}/${path.basename(dir)}/scene.html?v=${V}`;
 
+const [PW, PHT] = (process.env.SIZE || '1080x1920').split('x').map(Number), OUT = process.env.OUT || 'out', STILLS = process.env.STILLS || 'stills';   // other sizes: SIZE=1320x2868 OUT=out/m STILLS=stills/m
 const b = await chromium.launch();
-const p = await b.newPage({ viewport: { width: 1080, height: 1920 }, deviceScaleFactor: 1 });
+const p = await b.newPage({ viewport: { width: PW, height: PHT }, deviceScaleFactor: 1 });
 p.on('pageerror', e => { console.error('PAGE ERROR', e); process.exit(1); });
 await p.goto(base); await p.waitForFunction(() => window.ready);
-await p.addStyleTag({ content: 'canvas{width:1080px!important;height:1920px!important}' });
+await p.addStyleTag({ content: `canvas{width:${PW}px!important;height:${PHT}px!important}` });
 const dur = await p.evaluate(() => window.ready), T0 = await p.evaluate(() => window.T0);
 const grab = async t => {
   const d = await p.evaluate(async t => { await window.draw(t); return document.getElementById('c').toDataURL('image/png'); }, t);
@@ -45,11 +46,11 @@ else if (layout) {
   for (const [m, ts] of seen) console.log(`${m}  @ ${ts[0]}–${ts[ts.length - 1]} s (${ts.length} samples)`);
   console.log(seen.size ? `${seen.size} layout issues` : 'layout clean');
 } else if (stills) {
-  fs.mkdirSync(path.join(dir, 'stills'), { recursive: true });
-  for (const t of stills.split(',').map(Number)) fs.writeFileSync(path.join(dir, 'stills', `t_${t}.png`), await grab(t));
+  fs.mkdirSync(path.join(dir, STILLS), { recursive: true });
+  for (const t of stills.split(',').map(Number)) fs.writeFileSync(path.join(dir, STILLS, `t_${t}.png`), await grab(t));
 } else {
-  fs.mkdirSync(path.join(dir, 'out'), { recursive: true });
-  const out = path.join(dir, 'out', pn > 1 ? `part_${pi}.mp4` : name || 'video_silent.mp4');
+  fs.mkdirSync(path.join(dir, OUT), { recursive: true });
+  const out = path.join(dir, OUT, pn > 1 ? `part_${pi}.mp4` : name || 'video_silent.mp4');
   const ff = spawn('ffmpeg', ['-v', 'error', '-y', '-f', 'image2pipe', '-framerate', String(FPS), '-c:v', 'png', '-i', '-',
     '-c:v', 'libx264', '-preset', 'slow', '-crf', '16', '-pix_fmt', 'yuv420p', '-profile:v', 'high', '-r', String(FPS), out], { stdio: ['pipe', 'inherit', 'inherit'] });
   const n = Math.round(dur * FPS), t0 = Date.now();

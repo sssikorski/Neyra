@@ -101,12 +101,13 @@
  {
   "id": "brand",
   "cue": "brand",
-  "text": "Make every meeting count. Start with a free diagnosis at wisedata.sg.",
+  "text": "Make every meeting count. Get OnWise at onwise.ai.",
   "viewer_feels": "решимость",
   "level": 7,
   "pace": 3.0,
   "pause_before": 1.0,
   "direction": "Confident and warm, a clear invitation, stress on 'count'.",
-  "gain": 0.4
+  "gain": 0.4,
+  "say": "Make every meeting count. Get OnWise at onwise dot AI."
  }
 ]

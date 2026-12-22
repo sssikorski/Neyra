@@ -1,0 +1,12 @@
+<!-- The browser picks one file: the vertical film on phones, the horizontal one on desktop. -->
+<video class="onwise-film" controls playsinline preload="metadata">
+  <source media="(max-width: 767px)" src="/video/OnWise_Film_mobile_1320x2868.mp4" type="video/mp4">
+  <source src="/video/OnWise_Film_desktop_2560x1440.mp4" type="video/mp4">
+</video>
+<style>
+.onwise-film { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; border-radius: 24px; background: #f4f5f7 }
+@media (max-width: 767px) { .onwise-film { aspect-ratio: 1320 / 2868 } }
+</style>
+<script>
+(() => { const v = document.querySelector('.onwise-film'), p = matchMedia('(max-width: 767px)').matches ? 'mobile' : 'desktop'; v.poster = '/video/OnWise_Film_poster_' + p + '.jpg'; })();
+</script>

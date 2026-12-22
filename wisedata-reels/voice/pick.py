@@ -6,7 +6,7 @@ from faster_whisper import WhisperModel
 from qwen_tts import Qwen3TTSModel
 reel, takes, wh, bw = sys.argv[1:5]; force = dict(q.split("=") for q in sys.argv[5:]); here = os.path.dirname(os.path.abspath(__file__)); R = json.load(open(f"{reel}/emotion.json"))
 cache = f"{takes}/metrics.json"; M = json.load(open(cache)) if os.path.exists(cache) else {}; new = [f for f in sorted(glob.glob(f"{takes}/e_*.wav")) if f"{os.path.basename(f)}:{os.path.getsize(f)}" not in M]
-norm = lambda s: re.sub(r"[^a-z0-9 ]", "", s.lower().replace("wise data", "wisedata").replace("wyze data", "wisedata").replace("wyzedata", "wisedata").replace("wyze", "wise").replace(".sg", " sg").replace("dot s g", "sg").replace("dot sg", "sg").replace("-", " ")).split()
+norm = lambda s: re.sub(r"[^a-z0-9 ]", "", s.lower().replace("wise data", "wisedata").replace("wyze data", "wisedata").replace("wyzedata", "wisedata").replace("wyze", "wise").replace("on wise", "onwise").replace("dot ai", "ai").replace(".ai", " ai").replace(".sg", " sg").replace("dot s g", "sg").replace("dot sg", "sg").replace("-", " ")).split()
 if new:
     torch.set_num_threads(4); W = WhisperModel(wh, device="cpu", compute_type="int8", cpu_threads=4); B = Qwen3TTSModel.from_pretrained(bw, device_map="cpu", dtype=torch.float32).model
     bg = torch.load(f"{here}/background.pt"); N = torch.load(f"{here}/narrator.pt") - bg
