@@ -16,7 +16,7 @@ const drop = [-14, 9, -6, 12, -10, 7, 14, -8, 10];
     <div class="crew-row reveal" role="group" aria-label="Departments">
       {data.items.map((d, i) => (
         <button type="button" class="crew-b" data-crew-pick={d.id} aria-pressed={i === 0 ? 'true' : 'false'} style={`--k:${i};--r:${drop[i]}deg`}>
-          <Crew dept={d.id as Dept} size="100%" delay={i * 0.6} />
+          <Crew dept={d.id as Dept} size="100%" order={i} />
           <span class="crew-name">{d.name}</span>
         </button>
       ))}
@@ -34,7 +34,7 @@ const drop = [-14, 9, -6, 12, -10, 7, 14, -8, 10];
               <p class="crew-sheet-h"><span>{d.head}</span><span class="chip chip-example">Example</span></p>
               {d.rows.map(([t, s], j) => <p class="crew-line" style={`--j:${j}`}><span>{t}</span><span class:list={['crew-tag', s === 'Needs you' && 'is-you']}>{s}</span></p>)}
             </div>
-            <p class="crew-say"><Crew dept={d.id as Dept} size="38px" /><span><b>{d.name}</b><span>{d.say}</span></span></p>
+            <p class="crew-say"><Crew dept={d.id as Dept} size="38px" sign /><span><b>{d.name}</b><span>{d.say}</span></span></p>
           </div>
         </article>
       ))}
