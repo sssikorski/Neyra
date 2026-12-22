@@ -516,6 +516,7 @@ dialog::backdrop { background: rgb(10 11 15 / 0.45); backdrop-filter: blur(4px);
 
 /* ================= All in one ================= */
 @layer components {
+  #all-in-one { overflow-x: clip; } /* tiles start outside the column on phones */
   .aio-stage { position: relative; }
   .aio-tools { display: grid; grid-template-columns: repeat(5, 1fr); gap: 6px; }
   .aio-tool { width: 100%; display: flex; flex-direction: column; align-items: center; gap: 6px; padding: 8px 0; border-radius: 18px; cursor: pointer; -webkit-tap-highlight-color: transparent; }

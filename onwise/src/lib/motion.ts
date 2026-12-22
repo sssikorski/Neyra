@@ -45,13 +45,18 @@ export function initAllInOne() {
     pauseBtn.querySelector('.sr-only')!.textContent = paused ? 'Play' : 'Pause';
     schedule(600);
   });
+  // Dock as soon as the block peeks in, or if a fast scroll or an anchor already went past it.
+  const dock = new IntersectionObserver((entries) => {
+    if (!entries.some((e) => e.isIntersecting || e.boundingClientRect.top < 0)) return;
+    dock.disconnect();
+    root.classList.add('is-docked');
+  }, { rootMargin: '0px 0px -12% 0px' });
+  dock.observe(root);
+  let played = false;
   new IntersectionObserver((entries) => {
-    for (const e of entries) {
-      visible = e.isIntersecting;
-      const first = visible && !root.classList.contains('is-docked');
-      if (first) root.classList.add('is-docked');
-      schedule(first ? 2400 : STEP_MS);
-    }
+    visible = entries[entries.length - 1].isIntersecting;
+    schedule(visible && !played ? 2400 : STEP_MS);
+    if (visible) played = true;
   }, { threshold: 0.3 }).observe(root);
   document.addEventListener('visibilitychange', () => schedule());
 }
