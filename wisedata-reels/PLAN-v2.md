@@ -1,0 +1,388 @@
+# Wise Data Reels: план v2
+
+22 декабря 2026. Статус: на утверждении. Ни один новый ролик не запущен в производство.
+
+## 1. Что не так с первыми девятью
+
+Разобрал тексты всех роликов. Продукт в них описан верно, но продают они слабее, чем могли бы.
+
+1. **Мы рассказываем про себя, а не про день клиента.** Герой 01, 02, 04, 08 и 09: шифрование, терминал, мессенджер. Владельцу компании нужны вечер, деньги на счету и клиент, который подписал.
+2. **Результат не показан.** Почти нигде зритель не видит «было → стало».
+3. **Начало из отчёта.** «57% of employees», «Four in ten companies», «Gartner expects». Человек листает ленту дальше, если не узнал в первой фразе себя.
+4. **Слишком много мыслей в одном ролике.** В 01 четыре продукта, в 09 восемь функций.
+5. **Призыв ни к чему не ведёт.** «See how it works» не обещает пользы. При этом на сайте уже есть сильное предложение: **бесплатная диагностика за две минуты**, которая показывает, где команда теряет время. Ни один ролик её не упоминает.
+
+## 2. Новые правила для каждого ролика
+
+- **30–60 секунд**, цель 40–50.
+- **Одна боль, один человек, один результат.**
+- Первая фраза: сцена, которую зритель прожил на этой неделе.
+- В середине 60% времени: перерисованный интерфейс, видно действие и что оно дало.
+- Ближе к концу результат крупно: список, сумма, подпись клиента, пустой список дел.
+- Одна строка про шифрование там, где данные движутся. Она отвечает на вопрос «а это безопасно?».
+- Призыв: бесплатная диагностика на wisedata.sg.
+- В описании под роликом: кому его переслать. Instagram называет пересылки одним из трёх главных сигналов.
+
+## 3. Что показало исследование
+
+| Боль | Факт | Источник | Ролик |
+|---|---|---|---|
+| Клиенты платят поздно | В Сингапуре задержка в среднем 66,3 дня; 49% компаний говорят, что стало чаще | Coface, 2026 (152 компании в Сингапуре) | 11 |
+| Сотрудники несут данные в чужой AI | 66% пользовались неодобренным AI на работе; 34% вводили туда данные клиентов | PagerDuty, июнь 2026 (1 250 человек, крупные компании в Австралии, Японии, Великобритании, США) | 12 |
+| AI купили, пользы не видно | 56% CEO: ни роста выручки, ни снижения затрат от AI | PwC, январь 2026 (4 454 CEO) | 18 |
+| Счёт за AI растёт | 72% превысили бюджет на AI-агентов за 12 месяцев | IDC, декабрь 2026 | 20 |
+| Юристам нужен AI, но нельзя рисковать тайной клиента | Министерство юстиции Сингапура выпустило руководство; один из трёх принципов: конфиденциальность | MinLaw, 6 марта 2026 | 17 |
+
+**Длина.** У Socialinsider лучший отклик у роликов 45–60 секунд (0,35%), дольше трёх минут он падает до 0,15%. Это корреляция по аккаунтам брендов, а не правило Instagram. Она поддерживает ваше решение: 30–60 секунд.
+
+**Чего не нашёл.** Надёжной цифры про то, что «кто первый ответил, тот и выиграл сделку»: её повторяют продавцы программ, первоисточника нет. В сценарии 13 её поэтому нет.
+
+## 4. Судьба готовых роликов
+
+| Ролик | Решение | Почему |
+|---|---|---|
+| 01 What Is Wise Data (68 с) | Заменить: первым и закреплённым станет 12 | Четыре продукта сразу, длинно |
+| 02 Your Files. Your Keys. (49 с) | Оставить | Для IT и службы безопасности, работает как доказательство |
+| 03 AI That Asks (48 с) | Заменить роликом 14 | Та же мысль, но от страха клиента |
+| 04 Two AI Offices (53 с) | Оставить | Единственная тема, которой мы не нашли у конкурентов |
+| 05 Your AI. Your Hardware. (59 с) | Оставить | Один из двух удачных, длина в норме |
+| 06 We Set It Up (64 с) | Заменить роликом 18 | Чуть длиннее нормы, начинается с Gartner |
+| 07 One Task (53 с) | Оставить | Начинается с живой сцены |
+| 08 Terminal (48 с) | Заменить роликом 10 | Экскурсия по командам; 10 показывает ту же силу на деньгах |
+| 09 OnWise (71 с) | Оставить как обзор на странице OnWise, для ленты снять 16 | Для ленты длинно |
+
+---
+
+## 5. Сценарии
+
+Оценка моя, по силе боли, ясности и доказуемости. Данных просмотров у нас пока нет.
+
+### 10. The Contract That Renewed Itself
+
+**Wise Office** · для кого: владелец, COO, юрист · около 54 с (142 слов) · оценка 9/10
+
+> Last night, a contract you meant to cancel renewed itself for another year.
+>
+> The notice date was on page fourteen, in a folder nobody had opened since the day it was signed.
+>
+> Now imagine asking your office one question: what renews in the next ninety days?
+>
+> Wise Office reads every contract in that folder and gives you the list, with the supplier, the date, the notice period and the clause it came from.
+>
+> You choose the ones you want to leave, and it reminds you while there is still time to say no.
+>
+> Your contracts are encrypted on your own devices, and a private model on your own hardware reads them, so they stay inside your company.
+>
+> One question, and next year is your decision again.
+>
+> Find out where your team is losing time and money. The diagnosis is free, at wisedata.sg.
+
+- **На экране:** Договор с красной датой, которая уже прошла → вопрос в строке → страницы сами раскрываются на нужной строке → список из шести договоров, три отмечены → напоминание в календаре.
+- **Почему сработает:** Страх уже случившейся потери. Почти у каждой компании есть такой договор, и ролик хочется переслать тому, кто за них отвечает.
+- **Второе начало для теста:** “Every company is paying for something it meant to cancel.”
+- **Проверить:** Все функции описаны на сайте: поиск дат продления и уведомления по папке, напоминания. Риска почти нет.
+
+### 11. Sixty-Six Days
+
+**OnWise, отдел Finance** · для кого: владелец, CFO · около 48 с (126 слов) · оценка 9/10
+
+> In Singapore, when a customer pays late, the money arrives sixty-six days late on average.
+>
+> For those two months you still pay the salaries, the rent and your own suppliers.
+>
+> And the reminder keeps slipping, because everyone is busy and nobody enjoys writing it.
+>
+> On OnWise, your finance agent goes through the invoices every morning, finds what is overdue, and drafts a polite reminder for each customer, with the right number and the right amount.
+>
+> You read them over your coffee, change a word if you like, and say OK.
+>
+> Every message is encrypted, and your figures stay in your own office.
+>
+> You did the work months ago. It's time the money followed.
+>
+> See where your team is losing time. The diagnosis is free, at wisedata.sg.
+
+- **На экране:** Счётчик дней на неоплаченном счёте бежит до 66 → список просроченных с суммой сверху → напоминание пишется в чате клиента → «OK» → строка меняется на «Paid».
+- **Почему сработает:** Деньги, местная цифра, знакомая неловкость. Самый прямой путь к владельцу малого и среднего бизнеса.
+- **Второе начало для теста:** “You did the work in October. You're still waiting for the money.”
+- **Проверить:** Нужно подтвердить: как напоминание доходит до клиента вне OnWise. По сайту гость входит в чат по ссылке, а почта на внешние адреса появится позже. «Paid» пометим как пример.
+
+### 12. You Can't Ban It
+
+**Wise Data** · для кого: владелец, managing partner, DPO · около 46 с (123 слов) · оценка 9/10
+
+> You told your team not to use public AI at work, so they opened it on their phones.
+>
+> Two in three office workers have used AI their company never approved, and one in three has typed in customer data.
+>
+> They aren't careless. They have a deadline, and it helps.
+>
+> So give them something better.
+>
+> Wise Data puts AI on hardware your company owns. It reads the contract, checks the numbers and drafts the reply, and nothing they type has to leave the building.
+>
+> Files are encrypted on your devices, and the ones you share are protected with hybrid post-quantum encryption.
+>
+> Your people keep the speed, and you keep your company's secrets.
+>
+> Tell us where the hours go. The diagnosis is free, at wisedata.sg.
+
+- **На экране:** Запрет в корпоративном чате → под столом загорается телефон, договор улетает на чужой сервер → тот же вопрос в Wise Office, ответ приходит изнутри офиса.
+- **Почему сработает:** Руководитель узнаёт свою компанию и впервые видит выход, кроме запрета. Лучший кандидат в закреплённые вместо 01.
+- **Второе начало для теста:** “Your company secrets are on somebody's phone right now.”
+- **Проверить:** Опрос PagerDuty не включал Сингапур, на экране дадим источник. Начало близко к ролику 05, поэтому не ставим их рядом.
+
+### 13. The First One They Read
+
+**Wise Office** · для кого: владелец агентства, консалтинг, продажи · около 51 с (135 слов) · оценка 8.5/10
+
+> A client asks for a proposal on Monday. By Thursday, your best people are still looking for the last one.
+>
+> And by then, the client is reading someone else's.
+>
+> In Wise Office, you give it one task: draft this proposal from the last three we won.
+>
+> One agent studies the client, another finds the terms that worked, a third writes, and a reviewer scores the result. Anything below eighty-five is redone before you see it.
+>
+> You make it yours, you approve it, and the agreement goes out for signature. Your client signs from a link, without creating an account.
+>
+> Your prices and your past deals stay encrypted in your own office.
+>
+> This time, yours can be the first one they read.
+>
+> See what AI can take off your team. The diagnosis is free, at wisedata.sg.
+
+- **На экране:** Папки Final_v7 → одна фраза → три выигранных предложения складываются в новое → оценка 82, переделка, 94 → подпись клиента с телефона.
+- **Почему сработает:** Продаёт рост выручки, а не экономию. Видно весь путь от запроса до подписи.
+- **Второе начало для теста:** “Your best proposal is already written. You just can't find it.”
+- **Проверить:** Все шаги есть на сайте. Срок в часах не называем: своих замеров нет.
+
+### 14. What If It's Wrong?
+
+**Wise Office** · для кого: CEO, CFO, скептик · около 52 с (139 слов) · оценка 8.5/10
+
+> What happens when your AI gets it wrong?
+>
+> It's the right question, because sooner or later every AI does.
+>
+> So in Wise Office, the work is checked before it reaches you. A reviewer scores it, and anything below eighty-five out of a hundred is done again.
+>
+> And whatever you can't take back waits for a person, whether it's a payment, a message to someone new or a deleted file.
+>
+> You see what the agent wants to do and why, and you say yes or no. No setting lets it pay on its own, and one key stops every agent at once.
+>
+> Every step and every approval is recorded, in files that only you can open.
+>
+> You'd expect that from a good employee. You can expect it from your AI.
+>
+> Start with one task. The diagnosis is free, at wisedata.sg.
+
+- **На экране:** Агент готовит платёж с лишним нулём → карточка останавливается перед человеком → «Reject» → исправлено → «Approve» → клавиша Stop.
+- **Почему сработает:** Снимает главный страх перед покупкой. Честное «every AI does» вызывает больше доверия, чем обещание безошибочности.
+- **Второе начало для теста:** “Would you let AI pay your suppliers?”
+- **Проверить:** Факты с сайта. Близко к 03, поэтому 03 снимаем.
+
+### 15. The Last Day of the Month
+
+**Wise Office** · для кого: CFO, финансовый директор, бухгалтерия · около 50 с (132 слов) · оценка 8/10
+
+> It's the last day of the month, and nobody in finance is going home on time.
+>
+> There are four hundred invoices to match, and somewhere in there, fifty that don't add up.
+>
+> In Wise Office, your finance agent reads each one, checks it against the order and the ledger, and sets the clean ones aside.
+>
+> What's left is the part that needs a person: the wrong amount, the missing order, the supplier who billed you twice.
+>
+> It prepares the payments as well, and there it stops, because every payment waits for a yes from your team.
+>
+> Salaries, margins and bank details stay encrypted on your own machines.
+>
+> Four hundred came in, and only fifty needed a person.
+>
+> See what AI can take off your finance team. The diagnosis is free, at wisedata.sg.
+
+- **На экране:** Гора из 400 счетов → поток сверяется с реестром → 350 уходят в «Matched», 50 остаются с причиной → платежи ждут «Approve».
+- **Почему сработает:** Финансовый директор видит свою ночь и конкретный остаток работы.
+- **Второе начало для теста:** “Finance will be here till midnight again.”
+- **Проверить:** 400 и 50 это пример, на экране будет «Example». Пропорция взята из диапазона на нашем сайте: 60–90% простых счетов без ручной работы. Это отраслевые данные, не наши результаты.
+
+### 16. What Needs Me Today?
+
+**OnWise** · для кого: владелец, руководитель · около 49 с (131 слов) · оценка 8.5/10
+
+> It's nine in the evening, and you're still answering this morning's messages.
+>
+> Somewhere in there is a client waiting for a price, a supplier waiting for a yes, and a promise you made on Tuesday.
+>
+> OnWise brings your team, your clients and your own AI departments into one messenger.
+>
+> While you were in meetings, your agents summarised the chats, found the promises and drafted the replies in your voice.
+>
+> So you ask one question: what needs me today? The answer is a short list, with money and risk at the top. You read it, you say OK, and it's done.
+>
+> Every message, call and deal is encrypted.
+>
+> And at nine in the evening, your phone can stay in your pocket.
+>
+> See where your day goes. The diagnosis is free, at wisedata.sg.
+
+- **На экране:** 21:00, 47 непрочитанных → вопрос в OnWise → 47 сжимаются до трёх карточек → «OK» → пустой список. Экраны берём из ролика 09.
+- **Почему сработает:** Самая человеческая боль в серии. Быстрее всех в производстве: интерфейс уже нарисован.
+- **Второе начало для теста:** “You own the company, and your phone owns your evening.”
+- **Проверить:** 47 и 3 это пример. Факты те же, что в утверждённом 09.
+
+### 17. Did Our Files Go into an AI?
+
+**Wise Office** · для кого: партнёры юридических фирм · около 52 с (139 слов) · оценка 8.5/10
+
+> Sooner or later, a client will ask your firm one question: did our documents go into an AI?
+>
+> Singapore's Ministry of Law has already published its guide for lawyers, and confidentiality is one of its three principles.
+>
+> But the work is still on your desk: the bundle, the chronology, the first review at midnight.
+>
+> Wise Office does that work inside your firm. Its agents read the bundle, build the chronology and mark every clause that differs from your playbook, on a private model running on your own hardware.
+>
+> The files are encrypted on your devices, and we never hold the keys. The judgement, and the signature, are still a lawyer's.
+>
+> So when your client asks, you can say: yes, we use AI, and your documents never left the firm.
+>
+> Start with one matter. The diagnosis is free, at wisedata.sg.
+
+- **На экране:** Письмо клиента с вопросом → папка дела в полночь → хронология строится сама → отмеченные пункты → ответ клиенту.
+- **Почему сработает:** Узкая аудитория, но самая платёжеспособная для нас. Ролик партнёры пересылают партнёрам. Годится для точечной рекламы.
+- **Второе начало для теста:** “Your biggest client is about to ask you an awkward question.”
+- **Проверить:** Верно, пока фирма не подключила внешний AI: в описании скажем об этом. Три принципа подтверждены обзорами юридических фирм; сам текст руководства открыть не удалось, сверить перед озвучкой.
+
+### 18. One Task, One Number
+
+**Wise Data, внедрение** · для кого: CEO, COO · около 48 с (126 слов) · оценка 8/10
+
+> You invested in AI this year. Can you point to what it changed?
+>
+> In PwC's survey, more than half of CEOs couldn't: no extra revenue, and no lower costs.
+>
+> So we begin with one task, the one that eats your team's week.
+>
+> We measure how long it takes today, and we agree with you what better looks like, before anything is installed.
+>
+> Then our team sets it up on your own hardware, moves your files encrypted, writes the approval rules with you and trains your people.
+>
+> And then we measure it again. If the number moved, we take the next task. If it didn't, you'll see that too.
+>
+> One task, one number, and an honest answer.
+>
+> Tell us which task. The diagnosis is free, at wisedata.sg.
+
+- **На экране:** Полка купленных AI-сервисов без галочек → одна задача крупно, секундомер → установка → секундомер снова, два числа рядом.
+- **Почему сработает:** Для тех, кто уже обжёгся. Продаёт малый риск первого шага.
+- **Второе начало для теста:** “Everyone told you to invest in AI. Then what?”
+- **Проверить:** Подход описан на сайте: один процесс, замер до и после. Опрос PwC за январь 2026, более свежий малый опрос показывает улучшение. Срок внедрения не называем.
+
+### 19. What Did We Agree?
+
+**OnWise** · для кого: руководители, продажи, проекты · около 51 с (134 слов) · оценка 8/10
+
+> It was a great call. Everyone agreed, everyone hung up, and by Friday nobody was sure who had promised what.
+>
+> On OnWise, your AI office joins the call with you.
+>
+> It listens, takes the notes, and turns each promise into a task with a name and a date, before you hang up.
+>
+> The price you settled on, the document they owe you, the follow-up on Tuesday: it all stays in the same chat as the conversation.
+>
+> What you promised, and what was promised to you, waits in one list until it's done.
+>
+> Your calls are encrypted, and so is everything that comes out of them.
+>
+> So the next time someone says, I'll send it tomorrow, tomorrow has a name on it.
+>
+> See where your team's work gets lost. The diagnosis is free, at wisedata.sg.
+
+- **На экране:** Звонок, фразы повисают в воздухе и гаснут → тот же звонок с OnWise: каждая фраза падает карточкой с именем и датой → список Promises.
+- **Почему сработает:** Узнаёт любой, кто был на созвонах. Легко переслать коллеге.
+- **Второе начало для теста:** “Who was supposed to send that?”
+- **Проверить:** Функции с сайта: агент в звонке, заметки в задачи, список Promises.
+
+### 20. You Hired Five People
+
+**Wise Office** · для кого: CFO, владелец растущей компании · около 49 с (130 слов) · оценка 7.5/10
+
+> You hired five people this month, and your software bill hired them too.
+>
+> Five more seats for files, five for meetings, five for signatures, five for AI. And when the AI works harder, the bill often does as well: in an IDC study, seventy-two percent of companies went over their budget for AI agents.
+>
+> Wise Office has one price for the whole company.
+>
+> Files, documents, meetings, signatures, passwords and a team of AI agents, all encrypted, on one plan for up to a hundred people.
+>
+> And there are no token bills from us, because the AI runs on hardware you own.
+>
+> So when you hire the next five, the only thing you need to find them is a desk.
+>
+> See what fits your company. The diagnosis is free, at wisedata.sg.
+
+- **На экране:** Пять новых людей входят, счёт умножается по строкам → одна строка Wise Office, люди добавляются, цифра стоит.
+- **Почему сработает:** Продаёт предсказуемость. Сильнее всего для 40–100 человек, для команды из десяти довод слабый.
+- **Второе начало для теста:** “Your software gets a raise every time you hire.”
+- **Проверить:** На экране: «Hardware and setup quoted separately». Цену не называем. Вы раньше просили не говорить про цену, поэтому ролик в конце очереди и на ваше усмотрение.
+
+### 21. The Last Day
+
+**Wise Office** · для кого: владелец, HR, IT · около 50 с (132 слов) · оценка 7.5/10
+
+> Someone on your team is leaving today. They've handed back the laptop, but what about the files?
+>
+> For three years, your client folders, contracts and price lists have passed through their hands.
+>
+> In Wise Office, you remove them from the team space with one action, and its key changes. From that moment, nothing new opens for them.
+>
+> The links your team shared can be turned off as well, so an old email stops being an open door.
+>
+> We can't make anyone forget what they've already read, and we'd rather say so. But everything your company writes from today is encrypted, and it belongs to the people who are still here.
+>
+> A good goodbye takes a handshake, and a new key.
+>
+> See where your files are exposed. The diagnosis is free, at wisedata.sg.
+
+- **На экране:** Коробка с вещами и ноутбук → пространство команды, имя исчезает, ключ перевыпускается → старая ссылка гаснет.
+- **Почему сработает:** Неожиданная, но всем знакомая тема. Честная оговорка работает на доверие.
+- **Второе начало для теста:** “They left in March. They can still open your files.”
+- **Проверить:** Факты с сайта. Диагностика на сайте про время, а не про безопасность: призыв надо согласовать.
+
+---
+
+## 6. Порядок выпуска
+
+Боль, деньги и доверие чередуем, чтобы лента не повторялась.
+
+| Волна | Ролики | Задача |
+|---|---|---|
+| 1 | 12, 10, 11 | Зацепить: тайна, деньги, снова деньги |
+| 2 | 16, 14, 13 | Показать продукт и снять главный страх |
+| 3 | 15, 17, 18 | Продать конкретным ролям: финансы, юристы, CEO |
+| 4 | 19, 20, 21 | Расширить темы |
+
+Первым в производство советую **10**: боль понятна всем, все функции подтверждены сайтом, результат виден на одном экране.
+
+**Как мерить.** Первые три секунды, среднее время просмотра, пересылки на охват, переходы на сайт, отправленные диагностики. После первой волны снимаем больше того, что пересылают, а у слабых меняем только начало: второй вариант уже написан.
+
+**В запасе:** перевод звонков на лету для команд из разных стран; 90 страниц к совету директоров в двух; клиника, где письма пишутся на её собственном компьютере; два AI-офиса договариваются о сделке (новая версия 04).
+
+## 7. Что исправить на сайте до запуска
+
+- OnWise там помечен «In development» и «Waitlist», а в роликах продукт готов. Человек придёт с ролика и увидит противоречие.
+- Диагностика должна быть первым, что видно с телефона: на неё ведут все ролики.
+
+## Источники
+
+- [PagerDuty, Shadow AI Survey 2026](https://www.pagerduty.com/newsroom/shadow-ai-workplace-survey-2026/)
+- [Coface APAC Payment Survey 2026, Сингапур](https://technode.global/2026/09/01/twice-as-many-singapore-firms-report-worsening-payment-delays-as-compared-to-improvements-coface/)
+- [PwC 2026 Global CEO Survey](https://www.pwc.com/gx/en/news-room/press-releases/2026/pwc-2026-global-ceo-survey.html)
+- [IDC, Agentic AI overspending](https://idc.com/resource-center/blog/agentic-ai-overspending-webinar-recap-1)
+- [MinLaw, Guide for Using Generative AI in the Legal Sector](https://www.mlaw.gov.sg/launch-of-guide-for-using-generative-artificial-intelligence-in-the-legal-sector/)
+- [Socialinsider, Instagram Reels length](https://www.socialinsider.io/blog/instagram-reels-length/)
+- [Buffer, How the Instagram algorithm works](https://buffer.com/resources/instagram-algorithms/)
+- [Speed-to-lead statistics, checked](https://www.synapsa.ai/blog/speed-to-lead-statistics/)
+- Факты о продукте: wisedata.sg, прочитан 22 декабря 2026
