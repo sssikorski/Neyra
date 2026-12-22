@@ -6,11 +6,13 @@ import AppPhone from '../components/AppPhone.astro';
 import CtaButton from '../components/CtaButton.astro';
 import PricingCards from '../components/PricingCards.astro';
 import CurrencyToggle from '../components/CurrencyToggle.astro';
+import AllInOne from '../components/AllInOne.astro';
+import AgentLimit from '../components/AgentLimit.astro';
+import Compare from '../components/Compare.astro';
 import home from '../content/home.json';
 import { EVENTS } from '../lib/site';
 
-const { hero, statement, who, story, bento, control, pricingTeaser, finalCta } = home;
-const words = statement.split(' ');
+const { hero, allInOne, story, limit, bento, compare, control, pricingTeaser, finalCta } = home;
 ---
 <Base title={home.seo.title} description={home.seo.description}>
   <!-- Hero -->
@@ -26,7 +28,7 @@ const words = statement.split(' ');
         <p class="rise lead mt-6 max-w-[34rem]" style="--i:3">{hero.line}</p>
         <div class="rise mt-9 flex flex-col gap-3 sm:flex-row" style="--i:4">
           <CtaButton label={hero.primary} event={EVENTS.heroCta} class="btn-shine" />
-          <a href="#how" class="btn btn-secondary">{hero.secondary} <svg aria-hidden="true" viewBox="0 0 16 16" class="h-4 w-4"><path d="M8 3v10m0 0 4-4m-4 4-4-4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+          <a href="#all-in-one" class="btn btn-secondary">{hero.secondary} <svg aria-hidden="true" viewBox="0 0 16 16" class="h-4 w-4"><path d="M8 3v10m0 0 4-4m-4 4-4-4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
         </div>
         <p class="rise mt-4 flex items-center gap-2 text-[14px] text-ink-2" style="--i:4.5"><svg aria-hidden="true" viewBox="0 0 16 16" class="h-4 w-4 text-accent"><rect x="3" y="7" width="10" height="7" rx="2" fill="currentColor"/><path d="M5.5 7V5a2.5 2.5 0 0 1 5 0v2" fill="none" stroke="currentColor" stroke-width="1.6"/></svg>{hero.note}</p>
       </div>
@@ -53,55 +55,7 @@ const words = statement.split(' ');
     </div>
   </section>
 
-  <!-- Statement: words light up as you scroll -->
-  <section class="statement-wrap" aria-label="Why OnWise">
-    <div class="container-site">
-      <p class="statement" data-statement>
-        {words.map((w) => <span class="w">{w} </span>)}
-      </p>
-    </div>
-  </section>
-
-  <!-- Who is in the chat -->
-  <section class="section pt-4 md:pt-6" aria-labelledby="who-h">
-    <div class="container-site">
-      <div class="max-w-3xl reveal">
-        <p class="eyebrow">{who.eyebrow}</p>
-        <h2 id="who-h" class="h-section mt-3">{who.title}</h2>
-        <p class="lead mt-4">{who.lead}</p>
-      </div>
-      <ul class="mt-12 grid gap-4 md:grid-cols-3">
-        {who.cols.map((c, i) => (
-          <li class="who-card reveal" style={`--d:${i * 80}ms`}>
-            <div class="who-visual" aria-hidden="true">
-              {c.id === 'team' && (
-                <div class="who-bubbles">
-                  <span style="--j:0">Can we move the review?</span>
-                  <span style="--j:1">Thursday 10:00 works</span>
-                  <span style="--j:2">Numbers by Monday</span>
-                </div>
-              )}
-              {c.id === 'office' && (
-                <div class="who-depts">
-                  {['Finance', 'Operations', 'Sales', 'Marketing'].map((d, j) => <span class="who-dept">{d}<span class="who-sw" style={`--j:${j}`}></span></span>)}
-                </div>
-              )}
-              {c.id === 'partners' && (
-                <>
-                  <div class="who-link"><span class="who-co you">You</span><span class="who-wire"><span></span></span><span class="who-co">NS</span></div>
-                  <span class="who-deal">Deal room · 3 of 4 terms agreed</span>
-                </>
-              )}
-            </div>
-            <div class="mt-6 flex-1">
-              <h3 class="text-[22px] leading-[1.15] tracking-[-0.03em]">{c.title}</h3>
-              <p class="mt-2 text-[15px] text-ink-2">{c.text}</p>
-            </div>
-          </li>
-        ))}
-      </ul>
-    </div>
-  </section>
+  <AllInOne data={allInOne} />
 
   <!-- Story: your morning. Steps switch on their own; tap one to jump to it. -->
   <section id="how" class="section scroll-mt-12" aria-labelledby="how-h">
@@ -139,6 +93,8 @@ const words = statement.split(' ');
     </div>
   </section>
 
+  <AgentLimit data={limit} />
+
   <!-- Built for deals -->
   <section class="section pt-6 md:pt-8" aria-labelledby="bento-h">
     <div class="container-site">
@@ -159,11 +115,10 @@ const words = statement.split(' ');
                   <div class="mini-row term-row-flash"><span>Discount up to 4%</span><span class="term-flip"><span class="tag tag-open">Open</span><span class="tag tag-ok">Agreed</span></span></div>
                 </div>
               )}
-              {t.id === 'limits' && (
+              {t.id === 'steps' && (
                 <div class="mini">
-                  <p class="mini-head"><span>My agent may settle</span><span>up to 5% off</span></p>
-                  <div class="lim-track"><span class="lim-fill"></span><span class="lim-cap"></span><span class="lim-knob"></span></div>
-                  <p class="lim-msg text-[13px] font-semibold"><span>Agent negotiating…</span><span>Settled at 4%, inside your limit</span></p>
+                  <p class="mini-head"><span>Kawan Logistics</span><span class="chip chip-example">Example</span></p>
+                  {['Estimate approved', 'Act signed', 'Shipment on its way'].map((s, j) => <div class="mini-row step-row" style={`--j:${j}`}><span>{s}</span><span class="step-tick">✓</span></div>)}
                 </div>
               )}
               {t.id === 'promise' && (
@@ -222,6 +177,8 @@ const words = statement.split(' ');
     </div>
   </section>
 
+  <Compare data={compare} />
+
   <!-- You stay in control: the one dark section -->
   <section class="dark-section section overflow-hidden" aria-labelledby="control-h">
     <div class="container-site grid items-center gap-14 lg:grid-cols-[1.1fr_1fr]">
@@ -239,12 +196,6 @@ const words = statement.split(' ');
             </li>
           ))}
         </ul>
-        <div class="reveal mt-8">
-          <p class="text-[13px] font-semibold uppercase tracking-[0.08em] text-[#9DB2FF]">{control.limitsTitle}</p>
-          <ul class="mt-3 flex flex-wrap gap-2">
-            {control.limits.map((l) => <li class="rounded-full bg-white/[0.06] px-3.5 py-1.5 text-[14px] text-[#C5C9D3] shadow-[inset_0_0_0_1px_rgb(255_255_255/0.08)]">{l}</li>)}
-          </ul>
-        </div>
         <a href={control.link.href} class="link-arrow mt-10 text-white">{control.link.label}</a>
       </div>
 

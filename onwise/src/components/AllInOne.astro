@@ -1,0 +1,68 @@
+---
+/**
+ * All in one: ten tools dock around one chat, then a single deal plays
+ * through it, one tool per message. Tap a tool to jump to its step.
+ */
+import AppIcon from './AppIcon.astro';
+interface Props { data: any }
+const { data } = Astro.props;
+// where each tile flies in from (px, px, deg)
+const from = [[-90, -70, -14], [-150, 30, 10], [-60, 90, -8], [-170, -20, 16], [-80, 70, -12], [90, -80, 12], [160, 20, -10], [70, 80, 9], [180, -30, -16], [90, 60, 13]];
+---
+<section id="all-in-one" class="section scroll-mt-12 pt-10 md:pt-14" aria-labelledby="aio-h">
+  <div class="container-site">
+    <div class="mx-auto max-w-3xl text-center reveal">
+      <p class="eyebrow">{data.eyebrow}</p>
+      <h2 id="aio-h" class="h-display mt-3">{data.title}</h2>
+      <p class="lead mx-auto mt-5 max-w-2xl">{data.lead}</p>
+    </div>
+
+    <div class="aio mt-10 md:mt-14" data-aio>
+      <div class="aio-stage">
+        <ul class="aio-tools">
+          {data.tools.map((t: any, i: number) => (
+            <li class={i < 5 ? 'aio-l' : 'aio-r'} style={`--x:${from[i][0]}px;--y:${from[i][1]}px;--rot:${from[i][2]}deg;--k:${i};--row:${(i % 5) + 1}`}>
+              <button type="button" class="aio-tool" data-aio-tool aria-pressed="false">
+                <span class="aio-icon"><AppIcon id={t.icon} class="h-[22px] w-[22px]" /></span>
+                <span class="aio-label">{t.label}</span>
+              </button>
+            </li>
+          ))}
+        </ul>
+
+        <div class="aio-chat">
+          <div class="aio-head">
+            <span class="aio-ava">NS</span>
+            <span class="min-w-0 flex-1"><span class="block text-[15px] font-semibold leading-tight">{data.chat.name}</span><span class="block truncate text-[12px] text-ink-2">{data.chat.sub}</span></span>
+            <span class="chip chip-example">Example</span>
+          </div>
+          <div class="aio-thread" aria-hidden="true"><div class="aio-roll">
+            <div class="aio-msg" data-aio-msg><div><div class="aio-card"><span class="aio-ci"><AppIcon id="radar" class="h-5 w-5" /></span><span><b>Radar found a match</b><small>Nusa Studio · product design · fit 92</small></span></div></div></div>
+            <div class="aio-msg" data-aio-msg><div><div class="aio-bubble"><small>Jun Ho, Nusa Studio</small>Hi, we would like to work with you on the new product design.</div></div></div>
+            <div class="aio-msg" data-aio-msg><div><div class="aio-card"><span class="aio-ci"><AppIcon id="calls" class="h-5 w-5" /></span><span><b>Video call, 24 min</b><small>Notes ready: 2 decisions, 1 promise</small></span></div></div></div>
+            <div class="aio-msg" data-aio-msg><div><div class="aio-card"><span class="aio-ci is-agent"><AppIcon id="agents" class="h-5 w-5" /></span><span><b>Sales agent drafted the offer</b><small>From your call notes. Only you see this.</small></span></div></div></div>
+            <div class="aio-msg is-me" data-aio-msg><div><div class="aio-bubble me">What did we charge last time?</div><div class="aio-answer"><img src="/brand/mark-dark.png" alt="" width="18" height="18" loading="lazy" /><span>S$13k for three weeks.<small>Source: Sprint offer, March</small></span></div></div></div>
+            <div class="aio-msg" data-aio-msg><div><div class="aio-card"><span class="aio-ci"><AppIcon id="mail" class="h-5 w-5" /></span><span><b>Email from Nusa finance</b><small>Company details inside. Reply drafted.</small></span></div></div></div>
+            <div class="aio-msg" data-aio-msg><div><div class="aio-card"><span class="aio-ci"><AppIcon id="calendar" class="h-5 w-5" /></span><span><b>Kick-off, Thursday 10:00</b><small>Booked in both calendars</small></span></div></div></div>
+            <div class="aio-msg" data-aio-msg><div><div class="aio-card is-deal"><span class="aio-deal-h"><b>Product design sprint</b><b>S$14k</b></span><span class="aio-terms"><i>4 weeks</i><i>Half upfront</i><i>2 rounds</i></span><small>3 of 3 terms agreed</small></div></div></div>
+            <div class="aio-msg" data-aio-msg><div><div class="aio-card"><span class="aio-ci"><AppIcon id="docs" class="h-5 w-5" /></span><span><b>Design sprint agreement</b><small>PDF, shared with both sides</small></span></div></div></div>
+            <div class="aio-msg" data-aio-msg><div><div class="aio-card is-signed"><svg viewBox="0 0 120 36" class="aio-sig"><path d="M4 26C14 6 22 4 22 14S12 32 18 30 32 12 38 14s-6 14 0 14 12-14 18-14-4 13 2 13 10-10 16-10 2 9 10 9 14-6 30-8" /></svg><span><b>Signed with Face ID</b><small>Verified deal for both companies</small></span></div></div></div>
+          </div></div>
+          <div class="aio-foot" aria-hidden="true"><svg viewBox="0 0 16 16" class="h-3.5 w-3.5"><rect x="3" y="7" width="10" height="7" rx="2" fill="currentColor" /><path d="M5.5 7V5a2.5 2.5 0 0 1 5 0v2" fill="none" stroke="currentColor" stroke-width="1.6" /></svg>Encrypted chat</div>
+        </div>
+      </div>
+
+      <div class="aio-caps">
+        <div class="aio-cap-box">
+          {data.tools.map((t: any, i: number) => (
+            <div class="aio-cap" data-aio-cap hidden={i !== 0}>
+              <h3 class="text-[20px] leading-[1.15] tracking-[-0.03em] md:text-[24px]">{t.title}</h3>
+              <p class="mt-2 text-[15px] text-ink-2 md:text-[17px]">{t.text}</p>
+            </div>
+          ))}
+        </div>
+        <button type="button" class="story-pause aio-pause" data-aio-pause aria-pressed="false"><span class="sr-only">Pause</span><svg aria-hidden="true" viewBox="0 0 16 16" class="i-pause"><rect x="4" y="3" width="3" height="10" rx="1"/><rect x="9" y="3" width="3" height="10" rx="1"/></svg><svg aria-hidden="true" viewBox="0 0 16 16" class="i-play"><path d="M5 3.3v9.4c0 .6.7 1 1.2.6l7-4.7c.4-.3.4-.9 0-1.2l-7-4.7C5.7 2.3 5 2.7 5 3.3Z"/></svg></button>
+      </div>
+    </div>
+  </div>
+</section>

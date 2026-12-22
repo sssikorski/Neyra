@@ -41,6 +41,15 @@ import { site } from '../lib/site';
     </div>
   </section>
 
+  <section class="section pt-0 md:pt-0" aria-labelledby="limits-h">
+    <div class="container-site">
+      <h2 id="limits-h" class="h-card reveal">{c.limitsTitle}</h2>
+      <ul class="mt-4 flex flex-wrap gap-2 reveal">
+        {c.limits.map((l) => <li class="rounded-full bg-white px-4 py-2 text-[15px] text-ink-2 shadow-[inset_0_0_0_1px_var(--color-line)]">{l}</li>)}
+      </ul>
+    </div>
+  </section>
+
   <section class="pb-20 md:pb-28">
     <div class="container-site">
       <div class="card p-7 text-center md:p-10">

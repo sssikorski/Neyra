@@ -1,22 +1,73 @@
 {
-  "seo": { "title": "Security: where your data lives | OnWise", "description": "Where OnWise data lives on each plan, who can see what, and how agents ask before they act." },
-  "hero": { "eyebrow": "Security", "title": "Where your data lives, plan by plan.", "lead": "Agents read business data, so you should know where it sits and who can see it." },
+  "seo": {
+    "title": "Security: where your data lives | OnWise",
+    "description": "Where OnWise data lives on each plan, who can see what, and how agents ask before they act."
+  },
+  "hero": {
+    "eyebrow": "Security",
+    "title": "Where your data lives, plan by plan.",
+    "lead": "Agents read business data, so you should know where it sits and who can see it."
+  },
   "plans": [
-    { "plan": "OnWise", "where": "Wise Data cloud", "d": "Your data is stored and processed in the Wise Data cloud." },
-    { "plan": "OnWise Pro", "where": "Wise Data cloud", "d": "Your data is stored and processed in the Wise Data cloud." },
-    { "plan": "Wise Office", "where": "Wise Data cloud", "d": "Without a private node, Wise Office also runs in the Wise Data cloud." },
-    { "plan": "Wise Office on a private node", "where": "Inside your company", "d": "The node is hardware in your office. Your data stays inside your company.", "private": true }
+    {
+      "plan": "OnWise",
+      "where": "Wise Data cloud",
+      "d": "Your data is stored and processed in the Wise Data cloud."
+    },
+    {
+      "plan": "OnWise Pro",
+      "where": "Wise Data cloud",
+      "d": "Your data is stored and processed in the Wise Data cloud."
+    },
+    {
+      "plan": "Wise Office",
+      "where": "Wise Data cloud",
+      "d": "Without a private node, Wise Office also runs in the Wise Data cloud."
+    },
+    {
+      "plan": "Wise Office on a private node",
+      "where": "Inside your company",
+      "d": "The node is hardware in your office. Your data stays inside your company.",
+      "private": true
+    }
   ],
   "who": [
-    { "t": "Guests", "d": "See public profiles: companies, people, ratings, reviews and team. Offers, contacts, messages and deal history stay locked." },
-    { "t": "Your partners", "d": "See the chats and deal cards you share with them." },
-    { "t": "Your team", "d": "On Wise Office, roles (Founder, CEO, C-level, Employee) set what each person sees." }
+    {
+      "t": "Guests",
+      "d": "See public profiles: companies, people, ratings, reviews and team. Offers, contacts, messages and deal history stay locked."
+    },
+    {
+      "t": "Your partners",
+      "d": "See the chats and deal cards you share with them."
+    },
+    {
+      "t": "Your team",
+      "d": "On Wise Office, roles (Founder, CEO, C-level, Employee) set what each person sees."
+    }
   ],
   "agents": [
-    { "t": "Agents ask first", "d": "An agent says what it will do and waits for your yes." },
-    { "t": "Limits you set", "d": "An agent may settle inside limits you set. Outside them, you decide." },
-    { "t": "Face ID on what matters", "d": "Signing, paying and approving ask for Face ID." },
-    { "t": "Decisions in one place", "d": "What agents prepared and what needs your OK sits in Decisions." }
+    {
+      "t": "Agents ask first",
+      "d": "An agent says what it will do and waits for your yes."
+    },
+    {
+      "t": "Limits you set",
+      "d": "An agent may settle inside limits you set. Outside them, you decide."
+    },
+    {
+      "t": "Face ID on what matters",
+      "d": "Signing, paying and approving ask for Face ID."
+    },
+    {
+      "t": "Decisions in one place",
+      "d": "What agents prepared and what needs your OK sits in Decisions."
+    }
   ],
-  "contact": "Questions about security? Write to us at"
+  "contact": "Questions about security? Write to us at",
+  "limitsTitle": "What OnWise does not do",
+  "limits": [
+    "Confirm deals with companies outside OnWise",
+    "Move money on its own",
+    "Send meeting notes without your review"
+  ]
 }

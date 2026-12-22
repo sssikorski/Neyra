@@ -1,0 +1,31 @@
+---
+/** The visitor sets a limit; requests inside it are settled by the agent, the rest wait for a person. */
+interface Props { data: any }
+const { data } = Astro.props;
+---
+<section class="section pt-6 md:pt-8" aria-labelledby="limit-h">
+  <div class="container-site grid items-center gap-10 lg:grid-cols-[1fr_1.05fr] lg:gap-16">
+    <div class="reveal">
+      <p class="eyebrow">{data.eyebrow}</p>
+      <h2 id="limit-h" class="h-section mt-3">{data.title.split(/(?<=\.) /).map((l: string) => <span class="block">{l} </span>)}</h2>
+      <p class="lead mt-4">{data.lead}</p>
+      <p class="mt-6 flex items-start gap-2 text-[15px] text-ink-2"><svg aria-hidden="true" viewBox="0 0 16 16" class="mt-1 h-4 w-4 flex-none text-accent"><rect x="3" y="7" width="10" height="7" rx="2" fill="currentColor"/><path d="M5.5 7V5a2.5 2.5 0 0 1 5 0v2" fill="none" stroke="currentColor" stroke-width="1.6"/></svg>{data.note}</p>
+    </div>
+    <div class="limit reveal" data-limit>
+      <div class="limit-top">
+        <label for="limit-range" class="text-[15px] font-semibold">{data.sliderLabel}</label>
+        <p class="limit-num" aria-hidden="true"><span data-limit-out>5</span>{data.unit}</p>
+      </div>
+      <input id="limit-range" type="range" min="0" max="10" step="1" value="5" aria-describedby="limit-sum" />
+      <ul class="limit-asks">
+        {data.asks.map((a: any) => (
+          <li class={`limit-ask ${a.v <= 5 ? 'is-ok' : ''}`} data-ask={a.v}>
+            <span class="min-w-0"><span class="block text-[15px] font-semibold">{a.who}</span><span class="block text-[14px] text-ink-2">{a.what}</span></span>
+            <span class="limit-state"><span class="limit-agent">{data.agent}</span><span class="limit-you">{data.you}</span></span>
+          </li>
+        ))}
+      </ul>
+      <p id="limit-sum" class="limit-sum"><span data-limit-sum aria-live="polite">Agent settles 2, you decide 1.</span> <span class="chip chip-example">Example</span></p>
+    </div>
+  </div>
+</section>

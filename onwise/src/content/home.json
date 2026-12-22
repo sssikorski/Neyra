@@ -1,13 +1,13 @@
 {
   "seo": {
     "title": "OnWise: the encrypted messenger with an AI office inside",
-    "description": "One encrypted messenger for your team, your AI departments and the companies you do business with. Agents prepare the work. You make the call. Comes with Wise Office."
+    "description": "Calls, email, documents, deals and signatures, with your team, your AI departments and the companies you work with. One encrypted messenger. Agents prepare, you decide."
   },
   "hero": {
     "eyebrow": "The encrypted messenger with an AI office inside",
     "headline": "Your business, in one chat.",
     "sub": "Agents do the work. You make the call.",
-    "line": "Your team, your AI departments and the companies you do business with, in one encrypted messenger. Agents prepare the work while you are away. You come back to decisions, not to threads.",
+    "line": "Calls, email, documents, deals and signatures, with your team, your AI departments and the companies you work with, all in one encrypted messenger. Agents prepare the work, and you come back to decisions.",
     "primary": "Get OnWise",
     "secondary": "See how it works",
     "cards": [
@@ -29,7 +29,6 @@
     ],
     "note": "For teams on Wise Office. Encrypted by default."
   },
-  "statement": "Your company already runs on messages. Deals, promises and approvals get lost in threads. OnWise turns the conversation into work that moves, and keeps it encrypted.",
   "story": {
     "eyebrow": "How it works",
     "title": "Your OnWise morning.",
@@ -61,7 +60,7 @@
       {
         "time": "11:40",
         "screen": "promises",
-        "title": "Promises that keep themselves.",
+        "title": "Promises that do not slip.",
         "text": "A message with a date becomes a promise. See what you owe and what you are owed, and send a nudge with a tap."
       },
       {
@@ -71,7 +70,7 @@
         "text": "Discover shows the companies worth your attention today, sorted by reputation and fit. Your agent can reply for you."
       }
     ],
-    "lead": "Founders, leaders and their teams start the day the same way: with decisions ready, not threads to read."
+    "lead": "A day in OnWise begins with decisions that are ready for you, not a backlog of threads to read."
   },
   "bento": {
     "eyebrow": "Built for deals",
@@ -89,9 +88,9 @@
         "text": "Agreed and open terms sit on one deal card. Accept, counter or decline a change request in a tap."
       },
       {
-        "id": "limits",
-        "title": "Your agent, inside your limits.",
-        "text": "Set a top discount or delivery days. Inside the limits your agent settles. Outside them, it asks you."
+        "id": "steps",
+        "title": "From signature to delivery.",
+        "text": "Approve the estimate, sign the act, track the shipment. Each step posts a card in the chat and lands in the deal history."
       },
       {
         "id": "compare",
@@ -153,13 +152,7 @@
     "link": {
       "label": "How security works",
       "href": "/security"
-    },
-    "limitsTitle": "What OnWise does not do",
-    "limits": [
-      "Confirm deals with companies outside OnWise",
-      "Move money on its own",
-      "Send meeting notes without your review"
-    ]
+    }
   },
   "pricingTeaser": {
     "eyebrow": "Pricing",
@@ -175,26 +168,212 @@
     "label": "Get OnWise",
     "note": "On Wise Office? Sign in with your work email. Not yet? We show you how to get it."
   },
-  "who": {
-    "eyebrow": "Who is in the chat",
-    "title": "Other messengers stop at your team. OnWise does not.",
-    "lead": "Work chat tools connect the people inside your company. Deals happen with the people outside it. OnWise puts both sides, and the agents that do the groundwork, in one encrypted place.",
-    "cols": [
+  "allInOne": {
+    "eyebrow": "All in one",
+    "title": "Ten tools. One chat.",
+    "lead": "A single deal usually takes a chat app, a call link, an inbox, a calendar, a CRM and a signing tool. In OnWise it is one encrypted conversation, from the first hello to the signature.",
+    "chat": {
+      "name": "Nusa Studio",
+      "sub": "Your team, their team, your agents"
+    },
+    "tools": [
       {
-        "id": "team",
-        "title": "Your team",
-        "text": "Chats, calls and meetings in one place. Messages that need you come first, a date in a message becomes a promise, and calls end with notes in the chat."
+        "id": "network",
+        "icon": "network",
+        "label": "Network",
+        "title": "It starts with the right company.",
+        "text": "Radar looks for partners that fit, and each profile shows the deals they have closed."
       },
       {
-        "id": "office",
-        "title": "Your AI office",
-        "text": "A CEO agent that is always on, plus departments for finance, operations, sales and marketing, each with a lead. Switch on what you need. Tell Company Brain about your business once."
+        "id": "messages",
+        "icon": "rooms",
+        "label": "Messages",
+        "title": "Both companies, one thread.",
+        "text": "People, teams, partners and agents share one list, so you stop searching for who said what."
       },
       {
-        "id": "partners",
-        "title": "The companies you deal with",
-        "text": "Find partners by their offers in Discover, or let Radar find them for you. Open a deal room inside the chat and agree terms both sides can see. Closed deals build your reputation."
+        "id": "calls",
+        "icon": "calls",
+        "label": "Calls",
+        "title": "Calls that leave notes behind.",
+        "text": "After a call the summary, decisions and promises are drafted in the chat, ready for your review."
+      },
+      {
+        "id": "agents",
+        "icon": "agents",
+        "label": "AI office",
+        "title": "Your sales agent is already on it.",
+        "text": "Departments for sales, finance, operations and more pick up the work and show you the draft."
+      },
+      {
+        "id": "assistant",
+        "icon": "assistant",
+        "label": "Assistant",
+        "title": "Ask it like a colleague.",
+        "text": "OnWise answers from your chats, calendar and Company Brain, and shows where the answer came from."
+      },
+      {
+        "id": "email",
+        "icon": "mail",
+        "label": "Email",
+        "title": "Email sits next to your chats.",
+        "text": "Messages from your inbox open like a conversation, with a reply drafted by an agent."
+      },
+      {
+        "id": "calendar",
+        "icon": "calendar",
+        "label": "Calendar",
+        "title": "Pick a time once.",
+        "text": "Send three free times. The other side taps one, and it lands in both calendars."
+      },
+      {
+        "id": "deals",
+        "icon": "deal",
+        "label": "Deals",
+        "title": "Terms both sides can see.",
+        "text": "Price, dates and deposit sit on one deal card, marked agreed or open, at the top of the chat."
+      },
+      {
+        "id": "documents",
+        "icon": "docs",
+        "label": "Documents",
+        "title": "The paperwork stays with the deal.",
+        "text": "Files shared in the chat stay with that chat, so the latest version is where you talked about it."
+      },
+      {
+        "id": "sign",
+        "icon": "sign",
+        "label": "Signatures",
+        "title": "Signed where you agreed.",
+        "text": "Confirm with Face ID, and the closed deal counts toward the reputation of both companies."
       }
     ]
+  },
+  "limit": {
+    "eyebrow": "Agents that negotiate",
+    "title": "Set the limit. Your agent settles.",
+    "lead": "Partners come back with a counter at the worst possible time. Give your agent a limit, and it settles what fits and brings you only what does not. Try it: move the slider.",
+    "sliderLabel": "My agent may settle up to",
+    "unit": "% off",
+    "asks": [
+      {
+        "who": "Nusa Studio",
+        "what": "asks for 3% off",
+        "v": 3
+      },
+      {
+        "who": "Kawan Logistics",
+        "what": "asks for 5% off",
+        "v": 5
+      },
+      {
+        "who": "Tidal Foods",
+        "what": "asks for 8% off",
+        "v": 8
+      }
+    ],
+    "agent": "Agent settled",
+    "you": "Waiting for you",
+    "note": "Signing and paying always wait for a person, whatever the limit."
+  },
+  "compare": {
+    "eyebrow": "Why OnWise",
+    "title": "The part other tools leave to you.",
+    "lead": "Good chat apps and office suites already exist. They cover the talking and the paperwork. OnWise adds what sits between two companies: the terms, the trust and the signature.",
+    "cols": [
+      "Work chat",
+      "Office suite",
+      "CRM",
+      "OnWise"
+    ],
+    "rows": [
+      {
+        "t": "Team chat, calls and meetings",
+        "v": [
+          "yes",
+          "yes",
+          "part",
+          "yes"
+        ]
+      },
+      {
+        "t": "Email, calendar and documents",
+        "v": [
+          "part",
+          "yes",
+          "part",
+          "yes"
+        ]
+      },
+      {
+        "t": "Shared chats with other companies",
+        "v": [
+          "yes",
+          "yes",
+          "part",
+          "yes"
+        ]
+      },
+      {
+        "t": "AI departments, each with a lead",
+        "v": [
+          "part",
+          "part",
+          "part",
+          "yes"
+        ]
+      },
+      {
+        "t": "Signing inside the same chat",
+        "v": [
+          "part",
+          "part",
+          "part",
+          "yes"
+        ]
+      },
+      {
+        "t": "A deal card both companies see",
+        "v": [
+          "no",
+          "no",
+          "part",
+          "yes"
+        ]
+      },
+      {
+        "t": "Agents that settle within your limits",
+        "v": [
+          "no",
+          "no",
+          "part",
+          "yes"
+        ]
+      },
+      {
+        "t": "A network to find partners",
+        "v": [
+          "no",
+          "no",
+          "no",
+          "yes"
+        ]
+      },
+      {
+        "t": "Reputation from verified deals",
+        "v": [
+          "no",
+          "no",
+          "no",
+          "yes"
+        ]
+      }
+    ],
+    "legend": {
+      "yes": "Included",
+      "part": "Partly or as an add-on",
+      "no": "Not included"
+    },
+    "note": "Compared by category, from public product pages, December 2026. Details vary by product and plan."
   }
 }

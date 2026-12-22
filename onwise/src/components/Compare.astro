@@ -1,0 +1,31 @@
+---
+/** Comparison by category (no brand names): what each kind of tool covers. */
+interface Props { data: any }
+const { data } = Astro.props;
+---
+<section class="section pt-6 md:pt-8" aria-labelledby="cmp-h">
+  <div class="container-site">
+    <div class="max-w-3xl reveal">
+      <p class="eyebrow">{data.eyebrow}</p>
+      <h2 id="cmp-h" class="h-section mt-3">{data.title}</h2>
+      <p class="lead mt-4">{data.lead}</p>
+    </div>
+    <div class="vs mt-10 reveal">
+      <table>
+        <thead><tr><td></td>{data.cols.map((c: string, i: number) => <th scope="col" class={i === 3 ? 'is-us' : ''}>{c}</th>)}</tr></thead>
+        <tbody>
+          {data.rows.map((r: any, j: number) => (
+            <tr style={`--j:${j}`}>
+              <th scope="row">{r.t}</th>
+              {r.v.map((v: string, i: number) => <td class={i === 3 ? 'is-us' : ''}><span class={`vs-m vs-${v}`} role="img" aria-label={data.legend[v]}></span></td>)}
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </div>
+    <p class="mt-5 flex flex-wrap items-center gap-x-5 gap-y-2 text-[13px] text-ink-2" aria-hidden="true">
+      {Object.entries(data.legend).map(([k, v]) => <span class="inline-flex items-center gap-2"><span class={`vs-m vs-${k}`}></span>{v as string}</span>)}
+    </p>
+    <p class="mt-2 text-[13px] text-ink-2">{data.note}</p>
+  </div>
+</section>

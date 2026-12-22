@@ -1,30 +1,93 @@
-// Scroll motion on the home page: the statement that lights up word by word, and the story with a pinned phone.
+// Motion on the home page: the all-in-one conversation, the agent limit, and the story with a phone.
 import type { PhoneApi } from './app-phone';
 
-export function initStatement() {
-  const el = document.querySelector<HTMLElement>('[data-statement]');
-  if (!el) return;
-  const words = Array.from(el.querySelectorAll<HTMLElement>('.w'));
-  if (matchMedia('(prefers-reduced-motion: reduce)').matches) {
-    words.forEach((w) => w.classList.add('is-lit'));
-    return;
-  }
-  let raf = 0;
-  const update = () => {
-    raf = 0;
-    const r = el.getBoundingClientRect();
-    const vh = window.innerHeight;
-    // 0 when the block's top reaches 85% of the viewport, 1 when its bottom reaches 45%
-    const start = vh * 0.85;
-    const end = vh * 0.45;
-    const p = Math.min(1, Math.max(0, (start - r.top) / (start - end + r.height)));
-    const lit = Math.round(p * words.length);
-    words.forEach((w, i) => w.classList.toggle('is-lit', i < lit));
+/** All in one: ten tool tiles fly in and dock, then one conversation plays, one tool per message. */
+export function initAllInOne() {
+  const root = document.querySelector<HTMLElement>('[data-aio]');
+  if (!root) return;
+  const STEP_MS = 2600;
+  const tools = Array.from(root.querySelectorAll<HTMLButtonElement>('[data-aio-tool]'));
+  const msgs = Array.from(root.querySelectorAll<HTMLElement>('[data-aio-msg]'));
+  const caps = Array.from(root.querySelectorAll<HTMLElement>('[data-aio-cap]'));
+  const pauseBtn = root.querySelector<HTMLButtonElement>('[data-aio-pause]');
+  const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  let active = -1;
+  let timer = 0;
+  let visible = false;
+  let paused = reduced;
+
+  const show = (i: number) => {
+    active = i;
+    tools.forEach((t, j) => {
+      t.setAttribute('aria-pressed', String(j === i));
+      t.classList.toggle('is-done', j < i);
+    });
+    msgs.forEach((m, j) => { m.classList.toggle('is-in', j <= i); m.classList.toggle('is-now', j === i); });
+    caps.forEach((c, j) => { c.hidden = j !== i; });
   };
-  const onScroll = () => { if (!raf) raf = requestAnimationFrame(update); };
-  window.addEventListener('scroll', onScroll, { passive: true });
-  window.addEventListener('resize', onScroll);
-  update();
+  const schedule = (ms = STEP_MS) => {
+    clearTimeout(timer);
+    root.classList.toggle('is-paused', paused);
+    if (!visible || paused || document.hidden) return;
+    timer = window.setTimeout(() => {
+      show((active + 1) % tools.length);
+      schedule(active === tools.length - 1 ? STEP_MS * 2 : STEP_MS);
+    }, ms);
+  };
+
+  show(reduced ? tools.length - 1 : 0);
+  root.classList.add(reduced ? 'is-docked' : 'is-ready');
+  tools.forEach((t, i) => t.addEventListener('click', () => { show(i); schedule(STEP_MS * 2.5); }));
+  pauseBtn?.setAttribute('aria-pressed', String(paused));
+  pauseBtn?.addEventListener('click', () => {
+    paused = !paused;
+    pauseBtn.setAttribute('aria-pressed', String(paused));
+    pauseBtn.querySelector('.sr-only')!.textContent = paused ? 'Play' : 'Pause';
+    schedule(600);
+  });
+  new IntersectionObserver((entries) => {
+    for (const e of entries) {
+      visible = e.isIntersecting;
+      const first = visible && !root.classList.contains('is-docked');
+      if (first) root.classList.add('is-docked');
+      schedule(first ? 2400 : STEP_MS);
+    }
+  }, { threshold: 0.3 }).observe(root);
+  document.addEventListener('visibilitychange', () => schedule());
+}
+
+/** Agent limit: the visitor moves the limit and sees who answers each request. */
+export function initLimit() {
+  const root = document.querySelector<HTMLElement>('[data-limit]');
+  const range = root?.querySelector<HTMLInputElement>('input[type="range"]');
+  if (!root || !range) return;
+  const out = root.querySelector<HTMLElement>('[data-limit-out]')!;
+  const asks = Array.from(root.querySelectorAll<HTMLElement>('[data-ask]'));
+  const sum = root.querySelector<HTMLElement>('[data-limit-sum]')!;
+  let touched = false;
+  const draw = () => {
+    const v = Number(range.value);
+    out.textContent = String(v);
+    range.style.setProperty('--p', `${(v / Number(range.max)) * 100}%`);
+    let mine = 0;
+    asks.forEach((a) => {
+      const ok = Number(a.dataset.ask) <= v;
+      a.classList.toggle('is-ok', ok);
+      if (!ok) mine += 1;
+    });
+    sum.textContent = mine === 0 ? 'Your agent settles all three.' : `Agent settles ${asks.length - mine}, you decide ${mine}.`;
+  };
+  range.addEventListener('input', () => { touched = true; draw(); });
+  draw();
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  // One short demo when it scrolls into view, so it is clear the slider moves.
+  const io = new IntersectionObserver((entries) => {
+    if (!entries.some((e) => e.isIntersecting)) return;
+    io.disconnect();
+    const path = [0, 1, 2, 3, 4, 5];
+    path.forEach((v, i) => setTimeout(() => { if (!touched) { range.value = String(v); draw(); } }, 400 + i * 260));
+  }, { threshold: 0.55 });
+  io.observe(root);
 }
 
 export function initStory() {
