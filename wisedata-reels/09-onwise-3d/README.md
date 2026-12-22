@@ -1,5 +1,7 @@
 # Reel 09 — OnWise (3D film)
 
+**Status: superseded by `../09-onwise-ui`. The user asked for the interface instead of abstract objects.**
+
 70.9 s, 1080×1920, 30 fps. This replaces `../09-onwise`, which the user rejected because it showed cut-outs of the interface.
 There are no screens here: every line of the approved script is told by a 3D object.
 

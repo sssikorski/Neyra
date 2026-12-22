@@ -1,0 +1,935 @@
+{
+ "dur": 70.89,
+ "cues": {
+  "intro": {
+   "start": 0.5,
+   "end": 7.43,
+   "text": "This is OnWise: one messenger for your team, your clients and your own AI departments, from Finance to Sales.",
+   "words": [
+    [
+     "This",
+     0.5
+    ],
+    [
+     "is",
+     0.804
+    ],
+    [
+     "OnWise:",
+     1.006
+    ],
+    [
+     "one",
+     1.664
+    ],
+    [
+     "messenger",
+     1.916
+    ],
+    [
+     "for",
+     2.473
+    ],
+    [
+     "your",
+     2.726
+    ],
+    [
+     "team,",
+     3.029
+    ],
+    [
+     "your",
+     3.485
+    ],
+    [
+     "clients",
+     3.788
+    ],
+    [
+     "and",
+     4.244
+    ],
+    [
+     "your",
+     4.496
+    ],
+    [
+     "own",
+     4.8
+    ],
+    [
+     "AI",
+     5.053
+    ],
+    [
+     "departments,",
+     5.255
+    ],
+    [
+     "from",
+     6.065
+    ],
+    [
+     "Finance",
+     6.368
+    ],
+    [
+     "to",
+     6.824
+    ],
+    [
+     "Sales.",
+     7.026
+    ]
+   ],
+   "sentences": [
+    {
+     "text": "This is OnWise: one messenger for your team, your clients and your own AI departments, from Finance to Sales.",
+     "start": 0.5,
+     "end": 7.38
+    }
+   ]
+  },
+  "decisions": {
+   "start": 7.98,
+   "end": 17.864,
+   "text": "By morning, your agents have summarised the meetings, found the promises and drafted the replies, and everything that needs your answer waits in one list, money and risk first.",
+   "words": [
+    [
+     "By",
+     7.98
+    ],
+    [
+     "morning,",
+     8.165
+    ],
+    [
+     "your",
+     8.719
+    ],
+    [
+     "agents",
+     8.996
+    ],
+    [
+     "have",
+     9.365
+    ],
+    [
+     "summarised",
+     9.642
+    ],
+    [
+     "the",
+     10.196
+    ],
+    [
+     "meetings,",
+     10.427
+    ],
+    [
+     "found",
+     11.027
+    ],
+    [
+     "the",
+     11.35
+    ],
+    [
+     "promises",
+     11.581
+    ],
+    [
+     "and",
+     12.043
+    ],
+    [
+     "drafted",
+     12.274
+    ],
+    [
+     "the",
+     12.689
+    ],
+    [
+     "replies,",
+     12.92
+    ],
+    [
+     "and",
+     13.474
+    ],
+    [
+     "everything",
+     13.705
+    ],
+    [
+     "that",
+     14.259
+    ],
+    [
+     "needs",
+     14.536
+    ],
+    [
+     "your",
+     14.859
+    ],
+    [
+     "answer",
+     15.136
+    ],
+    [
+     "waits",
+     15.506
+    ],
+    [
+     "in",
+     15.829
+    ],
+    [
+     "one",
+     16.013
+    ],
+    [
+     "list,",
+     16.244
+    ],
+    [
+     "money",
+     16.66
+    ],
+    [
+     "and",
+     16.983
+    ],
+    [
+     "risk",
+     17.214
+    ],
+    [
+     "first.",
+     17.491
+    ]
+   ],
+   "sentences": [
+    {
+     "text": "By morning, your agents have summarised the meetings, found the promises and drafted the replies, and everything that needs your answer waits in one list, money and risk first.",
+     "start": 7.98,
+     "end": 17.814
+    }
+   ]
+  },
+  "client": {
+   "start": 18.414,
+   "end": 26.312,
+   "text": "Open a client, and OnWise shows where things stand: the deal, what you owe, and who is late, with a reminder already drafted in your voice.",
+   "words": [
+    [
+     "Open",
+     18.414
+    ],
+    [
+     "a",
+     18.68
+    ],
+    [
+     "client,",
+     18.813
+    ],
+    [
+     "and",
+     19.301
+    ],
+    [
+     "OnWise",
+     19.522
+    ],
+    [
+     "shows",
+     19.877
+    ],
+    [
+     "where",
+     20.188
+    ],
+    [
+     "things",
+     20.498
+    ],
+    [
+     "stand:",
+     20.853
+    ],
+    [
+     "the",
+     21.385
+    ],
+    [
+     "deal,",
+     21.606
+    ],
+    [
+     "what",
+     22.005
+    ],
+    [
+     "you",
+     22.271
+    ],
+    [
+     "owe,",
+     22.493
+    ],
+    [
+     "and",
+     22.848
+    ],
+    [
+     "who",
+     23.07
+    ],
+    [
+     "is",
+     23.291
+    ],
+    [
+     "late,",
+     23.469
+    ],
+    [
+     "with",
+     23.868
+    ],
+    [
+     "a",
+     24.134
+    ],
+    [
+     "reminder",
+     24.267
+    ],
+    [
+     "already",
+     24.71
+    ],
+    [
+     "drafted",
+     25.109
+    ],
+    [
+     "in",
+     25.508
+    ],
+    [
+     "your",
+     25.686
+    ],
+    [
+     "voice.",
+     25.952
+    ]
+   ],
+   "sentences": [
+    {
+     "text": "Open a client, and OnWise shows where things stand: the deal, what you owe, and who is late, with a reminder already drafted in your voice.",
+     "start": 18.414,
+     "end": 26.262
+    }
+   ]
+  },
+  "share": {
+   "start": 26.812,
+   "end": 33.436,
+   "text": "When their office asks for your numbers, you choose exactly what leaves. The rest stays in your office, and every share is logged.",
+   "words": [
+    [
+     "When",
+     26.812
+    ],
+    [
+     "their",
+     27.061
+    ],
+    [
+     "office",
+     27.351
+    ],
+    [
+     "asks",
+     27.683
+    ],
+    [
+     "for",
+     27.932
+    ],
+    [
+     "your",
+     28.14
+    ],
+    [
+     "numbers,",
+     28.389
+    ],
+    [
+     "you",
+     28.886
+    ],
+    [
+     "choose",
+     29.094
+    ],
+    [
+     "exactly",
+     29.426
+    ],
+    [
+     "what",
+     29.799
+    ],
+    [
+     "leaves.",
+     30.048
+    ],
+    [
+     "The",
+     30.66
+    ],
+    [
+     "rest",
+     30.855
+    ],
+    [
+     "stays",
+     31.088
+    ],
+    [
+     "in",
+     31.361
+    ],
+    [
+     "your",
+     31.517
+    ],
+    [
+     "office,",
+     31.75
+    ],
+    [
+     "and",
+     32.179
+    ],
+    [
+     "every",
+     32.373
+    ],
+    [
+     "share",
+     32.646
+    ],
+    [
+     "is",
+     32.919
+    ],
+    [
+     "logged.",
+     33.074
+    ]
+   ],
+   "sentences": [
+    {
+     "text": "When their office asks for your numbers, you choose exactly what leaves.",
+     "start": 26.812,
+     "end": 30.38
+    },
+    {
+     "text": "The rest stays in your office, and every share is logged.",
+     "start": 30.66,
+     "end": 33.386
+    }
+   ]
+  },
+  "times": {
+   "start": 33.936,
+   "end": 39.449,
+   "text": "Rina wants a call, so you send three free times, and the one she picks lands in both calendars.",
+   "words": [
+    [
+     "Rina",
+     33.936
+    ],
+    [
+     "wants",
+     34.214
+    ],
+    [
+     "a",
+     34.538
+    ],
+    [
+     "call,",
+     34.677
+    ],
+    [
+     "so",
+     35.093
+    ],
+    [
+     "you",
+     35.279
+    ],
+    [
+     "send",
+     35.51
+    ],
+    [
+     "three",
+     35.788
+    ],
+    [
+     "free",
+     36.112
+    ],
+    [
+     "times,",
+     36.39
+    ],
+    [
+     "and",
+     36.853
+    ],
+    [
+     "the",
+     37.084
+    ],
+    [
+     "one",
+     37.316
+    ],
+    [
+     "she",
+     37.547
+    ],
+    [
+     "picks",
+     37.779
+    ],
+    [
+     "lands",
+     38.103
+    ],
+    [
+     "in",
+     38.427
+    ],
+    [
+     "both",
+     38.612
+    ],
+    [
+     "calendars.",
+     38.89
+    ]
+   ],
+   "sentences": [
+    {
+     "text": "Rina wants a call, so you send three free times, and the one she picks lands in both calendars.",
+     "start": 33.936,
+     "end": 39.399
+    }
+   ]
+  },
+  "deal": {
+   "start": 39.949,
+   "end": 46.849,
+   "text": "A new deal opens right in the chat, with its terms in one card and the limits inside which your agent may settle for you.",
+   "words": [
+    [
+     "A",
+     39.949
+    ],
+    [
+     "new",
+     40.088
+    ],
+    [
+     "deal",
+     40.319
+    ],
+    [
+     "opens",
+     40.597
+    ],
+    [
+     "right",
+     40.921
+    ],
+    [
+     "in",
+     41.245
+    ],
+    [
+     "the",
+     41.43
+    ],
+    [
+     "chat,",
+     41.661
+    ],
+    [
+     "with",
+     42.078
+    ],
+    [
+     "its",
+     42.356
+    ],
+    [
+     "terms",
+     42.587
+    ],
+    [
+     "in",
+     42.911
+    ],
+    [
+     "one",
+     43.096
+    ],
+    [
+     "card",
+     43.328
+    ],
+    [
+     "and",
+     43.605
+    ],
+    [
+     "the",
+     43.837
+    ],
+    [
+     "limits",
+     44.068
+    ],
+    [
+     "inside",
+     44.439
+    ],
+    [
+     "which",
+     44.809
+    ],
+    [
+     "your",
+     45.133
+    ],
+    [
+     "agent",
+     45.41
+    ],
+    [
+     "may",
+     45.734
+    ],
+    [
+     "settle",
+     45.966
+    ],
+    [
+     "for",
+     46.336
+    ],
+    [
+     "you.",
+     46.568
+    ]
+   ],
+   "sentences": [
+    {
+     "text": "A new deal opens right in the chat, with its terms in one card and the limits inside which your agent may settle for you.",
+     "start": 39.949,
+     "end": 46.799
+    }
+   ]
+  },
+  "ask": {
+   "start": 47.349,
+   "end": 52.508,
+   "text": "And when you simply ask what needs you today, OnWise clears it in one go, once you say OK.",
+   "words": [
+    [
+     "And",
+     47.349
+    ],
+    [
+     "when",
+     47.575
+    ],
+    [
+     "you",
+     47.846
+    ],
+    [
+     "simply",
+     48.072
+    ],
+    [
+     "ask",
+     48.434
+    ],
+    [
+     "what",
+     48.66
+    ],
+    [
+     "needs",
+     48.931
+    ],
+    [
+     "you",
+     49.248
+    ],
+    [
+     "today,",
+     49.474
+    ],
+    [
+     "OnWise",
+     49.926
+    ],
+    [
+     "clears",
+     50.288
+    ],
+    [
+     "it",
+     50.65
+    ],
+    [
+     "in",
+     50.83
+    ],
+    [
+     "one",
+     51.011
+    ],
+    [
+     "go,",
+     51.237
+    ],
+    [
+     "once",
+     51.554
+    ],
+    [
+     "you",
+     51.825
+    ],
+    [
+     "say",
+     52.051
+    ],
+    [
+     "OK.",
+     52.277
+    ]
+   ],
+   "sentences": [
+    {
+     "text": "And when you simply ask what needs you today, OnWise clears it in one go, once you say OK.",
+     "start": 47.349,
+     "end": 52.458
+    }
+   ]
+  },
+  "secure": {
+   "start": 53.058,
+   "end": 61.464,
+   "text": "Messages, calls, deals and documents on OnWise are encrypted, and the files you share are protected with hybrid post-quantum encryption.",
+   "words": [
+    [
+     "Messages,",
+     53.058
+    ],
+    [
+     "calls,",
+     53.733
+    ],
+    [
+     "deals",
+     54.252
+    ],
+    [
+     "and",
+     54.615
+    ],
+    [
+     "documents",
+     54.875
+    ],
+    [
+     "on",
+     55.445
+    ],
+    [
+     "OnWise",
+     55.653
+    ],
+    [
+     "are",
+     56.068
+    ],
+    [
+     "encrypted,",
+     56.328
+    ],
+    [
+     "and",
+     57.054
+    ],
+    [
+     "the",
+     57.314
+    ],
+    [
+     "files",
+     57.573
+    ],
+    [
+     "you",
+     57.937
+    ],
+    [
+     "share",
+     58.196
+    ],
+    [
+     "are",
+     58.559
+    ],
+    [
+     "protected",
+     58.819
+    ],
+    [
+     "with",
+     59.39
+    ],
+    [
+     "hybrid",
+     59.701
+    ],
+    [
+     "post-quantum",
+     60.116
+    ],
+    [
+     "encryption.",
+     60.791
+    ]
+   ],
+   "sentences": [
+    {
+     "text": "Messages, calls, deals and documents on OnWise are encrypted, and the files you share are protected with hybrid post-quantum encryption.",
+     "start": 53.058,
+     "end": 61.414
+    }
+   ]
+  },
+  "result": {
+   "start": 62.164,
+   "end": 64.963,
+   "text": "OnWise. You talk. Your agents talk. Work moves.",
+   "words": [
+    [
+     "OnWise.",
+     62.164
+    ],
+    [
+     "You",
+     62.697
+    ],
+    [
+     "talk.",
+     62.903
+    ],
+    [
+     "Your",
+     63.354
+    ],
+    [
+     "agents",
+     63.6
+    ],
+    [
+     "talk.",
+     63.928
+    ],
+    [
+     "Work",
+     64.38
+    ],
+    [
+     "moves.",
+     64.626
+    ]
+   ],
+   "sentences": [
+    {
+     "text": "OnWise. You talk. Your agents talk. Work moves.",
+     "start": 62.164,
+     "end": 64.913
+    }
+   ]
+  },
+  "brand": {
+   "start": 65.563,
+   "end": 68.992,
+   "text": "Wise Data. See how it works at wisedata.sg.",
+   "words": [
+    [
+     "Wise",
+     65.563
+    ],
+    [
+     "Data.",
+     65.938
+    ],
+    [
+     "See",
+     66.627
+    ],
+    [
+     "how",
+     66.94
+    ],
+    [
+     "it",
+     67.252
+    ],
+    [
+     "works",
+     67.503
+    ],
+    [
+     "at",
+     67.941
+    ],
+    [
+     "wisedata.sg.",
+     68.191
+    ]
+   ],
+   "sentences": [
+    {
+     "text": "Wise Data. See how it works at wisedata.sg.",
+     "start": 65.563,
+     "end": 68.942
+    }
+   ]
+  },
+  "impact": 0.3
+ }
+}

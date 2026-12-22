@@ -1,6 +1,6 @@
 # Reel 09 — OnWise
 
-**Status: rejected by the user (interface cut-outs). Replaced by `../09-onwise-3d`.**
+**Status: rejected by the user (interface cut-outs). Replaced by `../09-onwise-ui`.**
 
 A 71 s Reel (1080×1920, 30 fps) reviewing what OnWise does. The content is OnWise Pro, but it is named simply "OnWise".
 It is built in the OnWise design system, taken from the OnWise Light artifact: light #F2F3F5, white cards, ink #0A0B0F,
