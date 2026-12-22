@@ -566,11 +566,11 @@
 
 ### 29. Ten Years in Their Head
 
-**Wise Data, память компании** · для кого: владелец, COO, HR · около 52 с (139 слов) · **черновик на паузе** до решения по светлому стилю, `29-ten-years`
+**Wise Data, память компании** · для кого: владелец, COO, HR · DUR29 с (139 слов) · готов, светлый стиль, `29-ten-years`
 
 - **Идея:** лучший сотрудник уходит и уносит десять лет в голове.
 - **Что покупает клиент:** компания, которая помнит, и спокойное прощание.
-- **Проверить:** Помнит то, что есть в файлах, чатах и встречах компании, а не мысли человека. «OnWise answers from your chats, calendar and Company Brain, and shows where the answer came from»: onwise.ai. Клиенты и даты это пример.
+- **Проверить:** помнит то, что есть в файлах, чатах и встречах компании, а не мысли человека. Источник: onwise.ai. Клиенты и даты это пример.
 
 **Шкала эмоций**
 
@@ -588,13 +588,74 @@
 | and you mean it. | достоинство, пик ролика | 9 |
 | Build a company that remembers. Start with a free diagnosis at wisedata.sg. | решимость | 7 |
 
-### 30–32. Черновики на паузе
+### 30. The Free Chatbot
 
-Сценарии со шкалой эмоций готовы, видео нет: ждём решения по светлому стилю (`neo/`).
+**Wise Office на своём компьютере** · для кого: владелец, CIO, юрист · DUR30 с (137 слов) · готов, светлый стиль, `30-free-chatbot`
 
-- **30. The Free Chatbot** (`30-free-chatbot`): сотрудник вставляет договор клиента в бесплатный чат-бот; дайте команде свой AI. Источник: PagerDuty Shadow AI Survey 2026, 1250 офисных сотрудников в AU, JP, UK, US (66 % и 34 %). Сингапура в опросе нет.
-- **31. AI Will Lie to You** (`31-ai-will-lie`): AI соврёт вежливо и с цифрой жирным; один агент пишет, другой проверяет, ниже 85 переделывают.
-- **32. The Most Expensive Hour** (`32-expensive-hour`): вы заплатили шестерым, чтобы они забыли; звонок сам пишет заметки и шаги.
+- **Идея:** сотрудник вставляет договор клиента в бесплатный чат-бот; дайте команде свой AI.
+- **Что покупает клиент:** спокойный ответ главному клиенту.
+- **Проверить:** PagerDuty Shadow AI Survey 2026, 1250 офисных сотрудников в AU, JP, UK, US (66 % и 34 %). Сингапура в опросе нет, источник подписан на экране. «Hybrid post-quantum» сказано только про файлы, которыми делятся.
+
+**Шкала эмоций**
+
+| Фраза | Чувство зрителя | Сила |
+|---|---|---|
+| Right now, someone on your team is pasting a client's contract into a free chatbot. | тревога | 7 |
+| You banned it. So they do it on their phone. | усмешка, узнавание | 6 |
+| Two in three office workers have used AI their company never approved. One in three typed in customer data. | холод | 7 |
+| And they're not bad people. They're your best people. They just want to finish by six. | сочувствие | 6 |
+| So don't take AI away from them. Give them one that's yours. | перелом, сила | 8 |
+| Wise Office reads the contract, checks the numbers and writes the reply, on hardware your company owns. | уверенность | 6 |
+| Your files are encrypted, and what you share is protected with hybrid post-quantum encryption. | защищённость | 5 |
+| Now picture your biggest client asking, where does our data go? | напряжение | 7 |
+| And you say, nowhere. It stays right here. | спокойная гордость, пик ролика | 9 |
+| Give your team an AI you can trust. Start with a free diagnosis at wisedata.sg. | решимость | 7 |
+
+### 31. AI Will Lie to You
+
+**Wise Office, проверка качества** · для кого: владелец, CFO, партнёр фирмы · DUR31 с (120 слов) · готов, светлый стиль, `31-ai-will-lie`
+
+- **Идея:** AI соврёт вежливо и с цифрой жирным; один агент пишет, другой проверяет, ниже 85 переделывают.
+- **Что покупает клиент:** подпись, за которую не стыдно.
+- **Проверить:** порог 85 и проверка другим агентом: wisedata.sg. Отчёт и цифры это пример.
+
+**Шкала эмоций**
+
+| Фраза | Чувство зрителя | Сила |
+|---|---|---|
+| AI will lie to you. Politely, in perfect English, with a number in bold. | улыбка и холодок | 7 |
+| And you'll sign it, because it looks right. | укол | 7 |
+| Then your client finds the mistake before you do. | стыд, страх | 8 |
+| So we never let one AI check itself. | решение | 6 |
+| In Wise Office, one agent writes, and another one reviews. If the work scores below eighty-five, it goes back before you ever see it. | уверенность | 6 |
+| And the last word is yours. Nothing is sent, and nothing is paid, until you approve it. | контроль | 7 |
+| All of it encrypted, on hardware you own. | защищённость | 4 |
+| Now picture the next report with your name on it. Someone asks, are you sure? | напряжение | 7 |
+| And you are. | спокойная уверенность, пик ролика | 9 |
+| Put your name on work you trust. Start with a free diagnosis at wisedata.sg. | решимость | 7 |
+
+### 32. The Most Expensive Hour
+
+**OnWise, звонки и шаги** · для кого: владелец, руководитель команды · DUR32 с (113 слов) · готов, светлый стиль, `32-expensive-hour`
+
+- **Идея:** вы заплатили шестерым, чтобы они забыли; звонок сам пишет заметки и шаги.
+- **Что покупает клиент:** пятница, в которую всё сделано.
+- **Проверить:** заметки и шаги после звонка, подтверждение человеком: onwise.ai. Про шифрование сказано «encrypted», без пост-квантового. Встреча это пример.
+
+**Шкала эмоций**
+
+| Фраза | Чувство зрителя | Сила |
+|---|---|---|
+| You just paid six people to forget something. | удивление | 7 |
+| It was a good meeting. Everyone nodded. Everyone said, I'll take care of it. | узнавание, улыбка | 5 |
+| And on Friday you ask who did, and the room goes quiet. | неловкость | 7 |
+| That silence is the most expensive thing in your company. | укол правдой | 8 |
+| On OnWise, the call writes its own notes. | облегчение | 6 |
+| Your agent turns the talk into steps: who does what, and by when. You read it, you change a word, you say yes. | ясность, порядок | 6 |
+| The call is encrypted, and so is every message after it. | защищённость | 4 |
+| Now picture this Friday. You open the list, you look for what's missing, | ожидание | 7 |
+| and it's done. | удовлетворение, пик ролика | 9 |
+| Make every meeting count. Start with a free diagnosis at wisedata.sg. | решимость | 7 |
 
 ## 6. Порядок выпуска
 

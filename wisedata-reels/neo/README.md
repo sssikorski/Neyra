@@ -1,6 +1,6 @@
 # The light style (`neo/`)
 
-White sheet, hairlines with corner marks, small grey labels, black agents. Used from Reel 28 on (trial, under discussion).
+White sheet, hairlines with corner marks, small grey labels, black agents. The main style from Reel 28 on, approved by the client.
 
 - `core.js` clock, easing, text, icons. `cast.js` agents and people. `stage.js` cells, buttons, papers, captions, the travelling agent.
 - `mk.py` builds a reel's `scene.js` from its `body.js`. Voice, timeline, music, mix and render are the shared ones in `../kit`.

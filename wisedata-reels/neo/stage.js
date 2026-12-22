@@ -28,3 +28,16 @@ window.draw = draw;
 const img = s => new Promise((ok, no) => { const im = new Image(); im.onload = () => ok(im); im.onerror = no; im.src = s; });
 window.ready = (async () => { const J = await (await fetch('timeline_a.json')).json(); C = J.cues; DUR = J.dur; IMG.logo = await img('../brand/logos/logo.png'); keys(); K.brand = S('brand') - .35; K.url = wf('brand', 'wisedata') - .15; Object.assign(K, sound()); window.K = K; return DUR; })();
 if (!navigator.webdriver) window.ready.then(() => { const s0 = performance.now(); (function loop() { draw(((performance.now() - s0) / 1000) % DUR); requestAnimationFrame(loop); })(); });
+// ---------- shared pieces from Reel 29 on ----------
+const L0 = FY, L1 = FY + FH, WARM = '#6F7A79';
+// the travelling agent: path, states, where it looks
+const hero = (t, L, seq, look = [0, 0]) => { const m = path3(t, L); if (m.R > 4) agent(m.X, m.Y, m.R, t, { sq: m.sq, look, seq }); };
+// a small black tile, the shape of an agent: one piece of knowledge
+const tile = (X, Y, s, txt, fill = '#000', c0 = '#fff') => at(X, Y, () => { x.scale(s, s); squir(1); x.fillStyle = fill; x.fill(); if (txt) T(txt, 0, .04, .95, { a: 'c', w: 600, c: c0, nc: 1, ls: -.02 }); });
+// a page: plain lines, or scrambled dots when g > .5
+const filePage = (X, Y, k, t, g, r = 0) => at(X, Y, () => { x.scale(k, k); paper(0, 0, 170, 220, () => { if (g < .5) rows(-60, -70, 120, 6, 26); else for (let a = 0; a < 6; a++) for (let q = 0; q < 6; q++) { x.beginPath(); x.arc(-52 + q * 21, -66 + a * 26, 5.5, 0, 7); x.fillStyle = hash(a * 7 + q + Math.floor(t * 6)) > .45 ? '#000' : '#C9D1D0'; x.fill(); } }, { r, line: g > .5 ? '#000' : null }); });
+// the client's own computer
+const box = (X, Y, w, t, label, on = 1) => at(X, Y, () => { rr(-w / 2, -75, w, 150, 40); x.fillStyle = '#000'; x.fill(); for (let i = 0; i < 4; i++) { x.beginPath(); x.arc(-w / 2 + 60 + i * 38, 0, 10, 0, 7); x.fillStyle = on && Math.sin(t * (4 + i) + i * 2) > -.3 ? '#2BD0A0' : '#3A4243'; x.fill(); } T(label, 70, 2, 50, { a: 'c', w: 600, c: '#fff', max: w - 280 }); });
+const limb = (X, Y, hx, hy, col, skin, w = 74) => { x.lineCap = 'round'; x.beginPath(); x.moveTo(X, Y); x.quadraticCurveTo((X + hx) / 2, Math.max(Y, hy) + 46, hx, hy); x.lineWidth = w; x.strokeStyle = col; x.stroke(); x.beginPath(); x.arc(hx, hy, w * .46, 0, 7); x.fillStyle = skin; x.fill(); };
+// last screen: two lines, two people, the agent comes into the third cell by itself (860, 900, R 108)
+function ending(t, a, b, who) { const e = enter(t, K.brand + .1, .5), z = Math.min(128, 128 * 900 / Math.max(TW(a, 128, 600), TW(b, 128, 600))); A(e, () => { inkLogo(CX, 250, 400); T(a, CX, 430, z, { a: 'c', w: 600, ls: -z * .028 }); T(b, CX, 562, z, { a: 'c', w: 600, ls: -z * .028, c: BLUE }); [0, 1, 2].forEach(i => cell(FX + i * 320, 680, 320, 420)); }); who.forEach(([w, m], i) => layer(enter(t, K.brand + .2 + i * .07, .5), () => { x.beginPath(); x.rect(0, 0, W, 1100); x.clip(); person(w, 220 + i * 320, 1118, 108, t, { seq: [[0, 'listening'], [K.brand + .5 + i * .2, m]], jump: .55, tilt: .04 * Math.sin(t * 6 + i * 3) }); })); button('wisedata.sg', CX, 1236, 700, 150, t, K.url + .9, { size: 84 }); A(e, () => { T('Free diagnosis', CX, 1378, 60, { a: 'c', w: 600 }); T('Your answer in 2 minutes', CX, 1450, 42, { a: 'c', w: 400, c: WARM }); }); }
