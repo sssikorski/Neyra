@@ -147,11 +147,10 @@
   "cue": "buy",
   "text": "They can't buy the year you're ahead.",
   "viewer_feels": "триумф, пик ролика",
-  "level": 10,
-  "pace": 2.1,
+  "level": 9,
+  "pace": 2.6,
   "pause_before": 0.5,
-  "direction": "Low, slow and certain, almost under the breath. Quiet triumph, no shouting. Heavy stress on 'can't', hold the pause, then 'the year you're ahead' lands with pride. Deep chest voice.",
-  "say": "They can't buy... the year you're ahead.",
+  "direction": "Calm, firm and confident, in a clear full voice. Steady and certain, like stating a simple fact. Clean stress on 'can't' and on 'year'.",
   "gain": 1.6
  },
  {

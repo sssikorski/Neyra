@@ -1,5 +1,5 @@
 {
- "dur": 59.97,
+ "dur": 59.56,
  "t0": 0.0,
  "cues": {
   "hook": {
@@ -51,7 +51,7 @@
   },
   "edge": {
    "start": 3.606,
-   "end": 6.004,
+   "end": 6.019,
    "text": "So where's your advantage?",
    "words": [
     [
@@ -73,655 +73,655 @@
    ]
   },
   "day": {
-   "start": 6.454,
-   "end": 13.893,
+   "start": 6.469,
+   "end": 13.908,
    "text": "It's brilliant, but it still works like it's day one. It doesn't know your clients, your prices, or why you lost the last deal.",
    "words": [
     [
      "It's",
-     6.454
+     6.477
     ],
     [
      "brilliant,",
-     6.662
+     6.677
     ],
     [
      "but",
-     7.202
+     7.217
     ],
     [
      "it",
-     7.382
+     7.397
     ],
     [
      "still",
-     7.502
+     7.517
     ],
     [
      "works",
-     7.782
+     7.797
     ],
     [
      "like",
-     8.102
+     8.117
     ],
     [
      "it's",
-     8.322
+     8.337
     ],
     [
      "day",
-     8.582
+     8.597
     ],
     [
      "one.",
-     8.702
+     8.717
     ],
     [
      "It",
-     9.322
+     9.357
     ],
     [
      "doesn't",
-     9.382
+     9.397
     ],
     [
      "know",
-     9.682
+     9.697
     ],
     [
      "your",
-     9.862
+     9.877
     ],
     [
      "clients,",
-     10.042
+     10.057
     ],
     [
      "your",
-     11.062
+     11.057
     ],
     [
      "prices,",
-     11.182
+     11.197
     ],
     [
      "or",
-     12.062
+     12.057
     ],
     [
      "why",
-     12.282
+     12.297
     ],
     [
      "you",
-     12.522
+     12.537
     ],
     [
      "lost",
-     12.702
+     12.717
     ],
     [
      "the",
-     12.962
+     12.977
     ],
     [
      "last",
-     13.182
+     13.197
     ],
     [
      "deal.",
-     13.402
+     13.417
     ]
    ]
   },
   "stat": {
-   "start": 14.373,
-   "end": 19.537,
+   "start": 14.388,
+   "end": 19.552,
    "text": "And more than half of CEOs say AI has brought them no extra revenue and no lower costs.",
    "words": [
     [
      "And",
-     14.415
+     14.43
     ],
     [
      "more",
-     14.535
+     14.55
     ],
     [
      "than",
-     14.735
+     14.75
     ],
     [
      "half",
-     14.915
+     14.93
     ],
     [
      "of",
-     15.115
+     15.13
     ],
     [
      "CEOs",
-     15.335
+     15.35
     ],
     [
      "say",
-     15.735
+     15.75
     ],
     [
      "AI",
-     16.195
+     16.21
     ],
     [
      "has",
-     16.575
+     16.59
     ],
     [
      "brought",
-     16.775
+     16.79
     ],
     [
      "them",
-     16.975
+     16.99
     ],
     [
      "no",
-     17.155
+     17.17
     ],
     [
      "extra",
-     17.355
+     17.37
     ],
     [
      "revenue",
-     17.635
+     17.65
     ],
     [
      "and",
-     18.035
+     18.05
     ],
     [
      "no",
-     18.315
+     18.33
     ],
     [
      "lower",
-     18.575
+     18.59
     ],
     [
      "costs.",
-     18.835
+     18.85
     ]
    ]
   },
   "turn": {
-   "start": 20.037,
-   "end": 24.602,
+   "start": 20.052,
+   "end": 24.617,
    "text": "Anyone can rent a brain. Your advantage is everything your company has learned.",
    "words": [
     [
      "Anyone",
-     20.092
+     20.107
     ],
     [
      "can",
-     20.312
+     20.307
     ],
     [
      "rent",
-     20.672
+     20.687
     ],
     [
      "a",
-     20.912
+     20.927
     ],
     [
      "brain.",
-     21.092
+     21.107
     ],
     [
      "Your",
-     22.032
+     22.047
     ],
     [
      "advantage",
-     22.172
+     22.187
     ],
     [
      "is",
-     22.552
+     22.567
     ],
     [
      "everything",
-     22.892
+     22.907
     ],
     [
      "your",
-     23.292
+     23.327
     ],
     [
      "company",
-     23.552
+     23.567
     ],
     [
      "has",
-     23.832
+     23.847
     ],
     [
      "learned.",
-     24.092
+     24.107
     ]
    ]
   },
   "brain": {
-   "start": 25.022,
-   "end": 31.345,
+   "start": 25.037,
+   "end": 31.36,
    "text": "Wise Office turns your contracts, your deals and your decisions into one company brain, and every agent starts from it.",
    "words": [
     [
      "Wise",
-     25.244
+     25.239
     ],
     [
      "Office",
-     25.284
+     25.379
     ],
     [
      "turns",
-     25.524
+     25.539
     ],
     [
      "your",
-     25.804
+     25.819
     ],
     [
      "contracts,",
-     25.984
+     25.999
     ],
     [
      "your",
-     26.824
+     26.839
     ],
     [
      "deals",
-     26.904
+     26.919
     ],
     [
      "and",
-     27.524
+     27.539
     ],
     [
      "your",
-     27.624
+     27.639
     ],
     [
      "decisions",
-     27.724
+     27.739
     ],
     [
      "into",
-     28.104
+     28.119
     ],
     [
      "one",
-     28.584
+     28.599
     ],
     [
      "company",
-     28.864
+     28.879
     ],
     [
      "brain,",
-     29.204
+     29.219
     ],
     [
      "and",
-     29.524
+     29.519
     ],
     [
      "every",
-     29.924
+     29.939
     ],
     [
      "agent",
-     30.284
+     30.299
     ],
     [
      "starts",
-     30.544
+     30.579
     ],
     [
      "from",
-     30.884
+     30.899
     ],
     [
      "it.",
-     31.124
+     31.139
     ]
    ]
   },
   "learn": {
-   "start": 31.765,
-   "end": 32.921,
+   "start": 31.78,
+   "end": 32.936,
    "text": "Correct it once,",
    "words": [
     [
      "Correct",
-     32.039
+     32.054
     ],
     [
      "it",
-     32.079
+     32.094
     ],
     [
      "once,",
-     32.299
+     32.294
     ]
    ]
   },
   "next": {
-   "start": 33.241,
-   "end": 35.368,
+   "start": 33.256,
+   "end": 35.399,
    "text": "and the next task starts from there.",
    "words": [
     [
      "and",
-     33.241
+     33.256
     ],
     [
      "the",
-     33.417
+     33.432
     ],
     [
      "next",
-     33.597
+     33.612
     ],
     [
      "task",
-     33.857
+     33.872
     ],
     [
      "starts",
-     34.217
+     34.232
     ],
     [
      "from",
-     34.617
+     34.612
     ],
     [
      "there.",
-     34.897
+     34.912
     ]
    ]
   },
   "own": {
-   "start": 35.788,
-   "end": 39.217,
+   "start": 35.819,
+   "end": 39.25,
    "text": "It's encrypted, it runs on hardware you own, and it stays yours.",
    "words": [
     [
      "It's",
-     35.788
+     35.819
     ],
     [
      "encrypted,",
-     35.961
+     35.992
     ],
     [
      "it",
-     36.601
+     36.652
     ],
     [
      "runs",
-     36.761
+     36.792
     ],
     [
      "on",
-     36.941
+     36.972
     ],
     [
      "hardware",
-     37.121
+     37.152
     ],
     [
      "you",
-     37.361
+     37.392
     ],
     [
      "own,",
-     37.541
+     37.572
     ],
     [
      "and",
-     38.101
+     38.132
     ],
     [
      "it",
-     38.281
+     38.312
     ],
     [
      "stays",
-     38.381
+     38.412
     ],
     [
      "yours.",
-     38.641
+     38.672
     ]
    ]
   },
   "dream": {
-   "start": 39.767,
-   "end": 47.594,
+   "start": 39.8,
+   "end": 47.629,
    "text": "Now picture next year. Your newest hire answers like your best one, while your competitor is still typing, let me give you some context.",
    "words": [
     [
      "Now",
-     39.91
+     39.923
     ],
     [
      "picture",
-     39.95
+     39.963
     ],
     [
      "next",
-     40.15
+     40.183
     ],
     [
      "year.",
-     40.53
+     40.563
     ],
     [
      "Your",
-     41.07
+     41.163
     ],
     [
      "newest",
-     41.27
+     41.283
     ],
     [
      "hire",
-     41.61
+     41.643
     ],
     [
      "answers",
-     41.89
+     41.923
     ],
     [
      "like",
-     42.75
+     42.423
     ],
     [
      "your",
-     42.93
+     42.943
     ],
     [
      "best",
-     43.11
+     43.143
     ],
     [
      "one,",
-     43.35
+     43.383
     ],
     [
      "while",
-     43.95
+     43.963
     ],
     [
      "your",
-     44.23
+     44.263
     ],
     [
      "competitor",
-     44.51
+     44.543
     ],
     [
      "is",
-     44.89
+     44.923
     ],
     [
      "still",
-     45.19
+     45.223
     ],
     [
      "typing,",
-     45.35
+     45.383
     ],
     [
      "let",
-     46.17
+     46.183
     ],
     [
      "me",
-     46.33
+     46.383
     ],
     [
      "give",
-     46.45
+     46.483
     ],
     [
      "you",
-     46.59
+     46.623
     ],
     [
      "some",
-     46.71
+     46.743
     ],
     [
      "context.",
-     46.87
+     46.903
     ]
    ]
   },
   "buy": {
-   "start": 48.094,
-   "end": 53.615,
+   "start": 48.129,
+   "end": 53.188,
    "text": "They can buy the same AI tomorrow. They can't buy the year you're ahead.",
    "words": [
     [
      "They",
-     48.112
+     48.147
     ],
     [
      "can",
-     48.232
+     48.267
     ],
     [
      "buy",
-     48.392
+     48.427
     ],
     [
      "the",
-     48.592
+     48.627
     ],
     [
      "same",
-     48.732
+     48.767
     ],
     [
      "AI",
-     49.052
+     49.087
     ],
     [
      "tomorrow.",
-     49.412
+     49.447
     ],
     [
      "They",
-     51.072
+     50.687
     ],
     [
      "can't",
-     51.232
+     50.827
     ],
     [
      "buy",
-     51.672
+     51.287
     ],
     [
      "the",
-     52.012
+     51.627
     ],
     [
      "year",
-     52.552
+     51.887
     ],
     [
      "you're",
-     52.812
+     52.207
     ],
     [
      "ahead.",
-     53.072
+     52.527
     ]
    ]
   },
   "brand": {
-   "start": 54.035,
-   "end": 58.916,
+   "start": 53.608,
+   "end": 58.51,
    "text": "Start that year today, with a free diagnosis at wisedata.sg.",
    "words": [
     [
      "Start",
-     54.085
+     53.642
     ],
     [
      "that",
-     54.385
+     53.982
     ],
     [
      "year",
-     54.645
+     54.202
     ],
     [
      "today,",
-     54.905
+     54.482
     ],
     [
      "with",
-     55.345
+     54.922
     ],
     [
      "a",
-     55.805
+     55.362
     ],
     [
      "free",
-     55.925
+     55.482
     ],
     [
      "diagnosis",
-     56.145
+     55.702
     ],
     [
      "at",
-     56.665
+     56.222
     ],
     [
      "wisedata.sg.",
-     57.045
+     56.602
     ]
    ]
   },
-  "impact": 25.022
+  "impact": 25.037
  }
 }

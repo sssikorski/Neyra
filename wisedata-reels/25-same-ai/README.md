@@ -1,6 +1,6 @@
 # Reel 25: You Both Bought the Same AI (Wise Office)
 
-9:16, 30 fps, 60 s. English. Script 25 in `../PLAN-v2.md`.
+9:16, 30 fps, 59.5 s. English. Script 25 in `../PLAN-v2.md`.
 
 **Big Dream:** become the company competitors cannot copy. Everyone can buy the same AI; what a company has learned is the part nobody can buy.
 

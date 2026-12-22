@@ -489,7 +489,7 @@
 | Now picture next year. Your newest hire answers like your best one, | мечта | 8 | мечта вслух |
 | while your competitor is still typing, let me give you some context. | злорадная улыбка | 6 | ирония |
 | They can buy the same AI tomorrow. | вызов | 5 | небрежно |
-| They can't buy the year you're ahead. | триумф, пик ролика | 10 | пик: медленно, тихий триумф |
+| They can't buy the year you're ahead. | триумф, пик ролика | 9 | пик: твёрдо и спокойно, как факт |
 | Start that year today, with a free diagnosis at wisedata.sg. | решимость действовать | 8 | тёплое приглашение, живо |
 
 ## 6. Порядок выпуска
