@@ -6,7 +6,7 @@
   "viewer_feels": "любопытство",
   "level": 6,
   "pace": 2.9,
-  "pause_before": 0.4,
+  "pause_before": 0.15,
   "direction": "Calm, knowing and close, a quiet challenge with a slight smile, stress on 'one deal'.",
   "gain": 0.2
  },
@@ -138,7 +138,7 @@
   "viewer_feels": "собранность",
   "level": 7,
   "pace": 3.0,
-  "pause_before": 0.6,
+  "pause_before": 1.05,
   "direction": "Focused and confident, stress on 'one card' and on 'the same thing'.",
   "gain": 0.2
  },
