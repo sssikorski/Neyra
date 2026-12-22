@@ -1,0 +1,51 @@
+---
+/** How the network finds a partner: pick a need, the agent compares offers, one company comes forward with reasons. */
+interface Props { data: any; idPrefix?: string; link?: boolean }
+const { data, idPrefix: idp = '', link = false } = Astro.props;
+// company tiles on the radar: initials and position in %
+const cos: [string, number, number][] = [['TF', 26, 62], ['NS', 12, 34], ['BS', 26, 16], ['KC', 42, 86], ['MC', 63, 20], ['AF', 70, 82], ['KL', 74, 50], ['HL', 88, 22], ['DL', 9, 80], ['LL', 90, 74]];
+---
+<section class="section pt-6 md:pt-8" aria-labelledby={`${idp}finder-h`}>
+  <div class="container-site grid items-center gap-10 lg:grid-cols-[1fr_1.05fr] lg:gap-16" data-finder data-phase="3">
+    <div class="reveal">
+      <p class="eyebrow">{data.eyebrow}</p>
+      <h2 id={`${idp}finder-h`} class="h-section mt-3">{data.title.split(/(?<=\.) /).map((l: string) => <span class="block">{l} </span>)}</h2>
+      <p class="lead mt-4">{data.lead}</p>
+      <ol class="find-steps">
+        {data.steps.map((s: any, i: number) => (
+          <li data-find-step><span class="find-n">{i + 1}</span><span><span class="block text-[17px] font-semibold tracking-[-0.02em]">{s.t}</span><span class="block text-[15px] text-ink-2">{s.d}</span></span></li>
+        ))}
+      </ol>
+      {link && <a href="/network" class="link-arrow mt-6 text-accent">See how the network works</a>}
+    </div>
+
+    <div class="finder reveal">
+      <p class="flex items-center justify-between gap-3 text-[15px] font-semibold"><span>{data.ask}</span><span class="chip chip-example">Example</span></p>
+      <div class="finder-tabs" role="group" aria-label={data.ask}>
+        {data.needs.map((n: any, i: number) => <button type="button" class="finder-tab" data-need={n.ini} aria-pressed={i === 0 ? 'true' : 'false'}>{n.tab}</button>)}
+      </div>
+      <div class="finder-asks">
+        {data.needs.map((n: any, i: number) => <p class="finder-ask" data-need-ask hidden={i !== 0}>{n.ask}</p>)}
+      </div>
+      <div class="radar" aria-hidden="true">
+        {[130, 250, 390].map((d) => <span class="radar-ring" style={`width:${d}px;height:${d}px`}></span>)}
+        <span class="radar-sweep"></span>
+        {cos.map(([c, x, y]) => <span class="radar-co" data-co={c} style={`--x:${x}%;--y:${y}%`}>{c}</span>)}
+        <span class="radar-you" style="--x:50%;--y:50%">You</span>
+      </div>
+      <div class="finder-res">
+        <p class="finder-wait" aria-hidden="true">{data.searching}</p>
+        {data.needs.map((n: any, i: number) => (
+          <div class="finder-card" data-need-panel hidden={i !== 0}>
+            <div class="flex items-center gap-3">
+              <span class="aio-ava">{n.ini}</span>
+              <span class="min-w-0 flex-1"><span class="block text-[16px] font-semibold leading-tight">{n.name}</span><span class="block text-[14px] text-ink-2">{n.what}</span></span>
+              <span class="finder-go" aria-hidden="true">{data.action}</span>
+            </div>
+            <ul class="finder-why" aria-label={data.why}>{n.why.map((w: string) => <li>{w}</li>)}</ul>
+          </div>
+        ))}
+      </div>
+    </div>
+  </div>
+</section>

@@ -1,7 +1,7 @@
 // Small client script shared by all pages. No framework.
 
 import { initAppPhones } from './app-phone';
-import { initAllInOne, initLimit, initOffice, initStory } from './motion';
+import { initAllInOne, initFinder, initLimit, initOffice, initStory } from './motion';
 
 import { validateLead } from './lead';
 
@@ -222,6 +222,7 @@ function initCurrency() {
 export function initSite() {
   initAppPhones();
   initAllInOne();
+  initFinder();
   initLimit();
   initStory();
   initOffice();

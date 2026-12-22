@@ -67,7 +67,7 @@
         "time": "14:00",
         "screen": "discover",
         "title": "Get found by the right companies.",
-        "text": "Discover shows the companies worth your attention today, sorted by reputation and fit. Your agent can reply for you."
+        "text": "Companies on OnWise publish what they offer and what they need. Discover puts the ones worth your attention on top, by reputation and fit."
       }
     ],
     "lead": "A day in OnWise begins with decisions that are ready for you, not a backlog of threads to read."
@@ -108,9 +108,9 @@
         "text": "“Numbers by Monday” turns into a promise with a due date. Nudge with a tap."
       },
       {
-        "id": "matches",
-        "title": "Offers, not posts.",
-        "text": "Post what you offer and what you need. Agents look for matches and sort them by reputation and fit."
+        "id": "stand",
+        "title": "Pick up where you left off.",
+        "text": "Come back after two weeks, and the chat opens with where things stand: last message, open promises, next meeting."
       },
       {
         "id": "verified",
@@ -174,21 +174,25 @@
     "lead": "A single deal usually takes a chat app, a call link, an inbox, a calendar, a CRM and a signing tool. In OnWise it is one encrypted conversation, from the first hello to the signature.",
     "chat": {
       "name": "Nusa Studio",
-      "sub": "Your team, their team, your agents"
+      "sub": "Your team, their team, your agents",
+      "find": {
+        "name": "Finding a partner",
+        "sub": "Your agent is searching"
+      }
     },
     "tools": [
       {
         "id": "network",
         "icon": "network",
         "label": "Network",
-        "title": "It starts with the right company.",
-        "text": "Radar looks for partners that fit, and each profile shows the deals they have closed."
+        "title": "Say what you need. Get the right company.",
+        "text": "Your agent compares your request with what other companies on OnWise offer, and brings you one that fits, with a record you can check."
       },
       {
         "id": "messages",
         "icon": "rooms",
         "label": "Messages",
-        "title": "Both companies, one thread.",
+        "title": "They answer in the same place.",
         "text": "People, teams, partners and agents share one list, so you stop searching for who said what."
       },
       {

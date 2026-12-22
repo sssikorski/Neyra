@@ -2,11 +2,14 @@
 import Base from '../layouts/Base.astro';
 import PageHeader from '../components/PageHeader.astro';
 import AppPhone from '../components/AppPhone.astro';
+import NetworkFinder from '../components/NetworkFinder.astro';
 import CtaButton from '../components/CtaButton.astro';
 import c from '../content/network.json';
 ---
 <Base title={c.seo.title} description={c.seo.description}>
   <PageHeader eyebrow={c.hero.eyebrow} title={c.hero.title} lead={c.hero.lead} />
+
+  <NetworkFinder data={c.finder} />
 
   <section class="pb-16 md:pb-24" aria-label="How the network works">
     <div class="container-site grid items-center gap-12 md:grid-cols-2 md:gap-16">

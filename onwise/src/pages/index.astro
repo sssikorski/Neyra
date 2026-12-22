@@ -9,6 +9,8 @@ import CurrencyToggle from '../components/CurrencyToggle.astro';
 import AllInOne from '../components/AllInOne.astro';
 import AgentLimit from '../components/AgentLimit.astro';
 import Compare from '../components/Compare.astro';
+import NetworkFinder from '../components/NetworkFinder.astro';
+import network from '../content/network.json';
 import home from '../content/home.json';
 import { EVENTS } from '../lib/site';
 
@@ -56,6 +58,8 @@ const { hero, allInOne, story, limit, bento, compare, control, pricingTeaser, fi
   </section>
 
   <AllInOne data={allInOne} />
+
+  <NetworkFinder data={network.finder} idPrefix="home-" link />
 
   <!-- Story: your morning. Steps switch on their own; tap one to jump to it. -->
   <section id="how" class="section scroll-mt-12" aria-labelledby="how-h">
@@ -151,11 +155,11 @@ const { hero, allInOne, story, limit, bento, compare, control, pricingTeaser, fi
                   ))}
                 </div>
               )}
-              {t.id === 'matches' && (
+              {t.id === 'stand' && (
                 <div class="mini">
-                  <p class="mini-head"><span>New matches</span><span class="chip chip-example">Example</span></p>
-                  {[['Kawan Logistics', 'Freight, SEA', 92], ['Tidal Foods', 'Wholesale buyer', 87], ['Merak Capital', 'Seed investor', 81]].map(([n, d, m], j) => (
-                    <div class="mini-row match" style={`--j:${j}`}><span><b class="font-semibold">{n}</b> <span class="text-ink-2">· {d}</span></span><span class="match-n">{m}</span></div>
+                  <p class="mini-head"><span>Where things stand</span><span class="chip chip-example">Example</span></p>
+                  {[['Last message', '14 days ago'], ['Promises', '1 owed to you'], ['Next meeting', 'Thu 10:00']].map(([k, v], j) => (
+                    <div class="mini-row stand" style={`--j:${j}`}><span class="text-ink-2">{k}</span><b class="font-semibold">{v}</b></div>
                   ))}
                 </div>
               )}

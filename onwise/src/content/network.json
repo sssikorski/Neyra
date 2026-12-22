@@ -27,7 +27,7 @@
     },
     {
       "t": "Radar",
-      "d": "Your agent looks for partners that fit and brings you matches."
+      "d": "Tell it what you need. Your agent compares it with what other companies offer and brings you the ones that fit, with the reasons."
     }
   ],
   "examplesTitle": "What a guest sees",
@@ -69,5 +69,67 @@
   "sheet": {
     "title": "Join through Wise Office",
     "text": "Companies join OnWise through Wise Office. Book a demo to see offers, contacts and deals, and to message this company."
+  },
+  "finder": {
+    "eyebrow": "The OnWise network",
+    "title": "Say who you need. Your agent finds them.",
+    "lead": "Finding a supplier, a client or an investor can take weeks of searching and asking around. On OnWise, companies say what they offer and what they need, so your agent can match the two for you.",
+    "steps": [
+      {
+        "t": "You say what you need",
+        "d": "One sentence is enough, typed or spoken."
+      },
+      {
+        "t": "Your agent compares",
+        "d": "It reads the offers of other companies and ranks them by reputation, then by fit."
+      },
+      {
+        "t": "You say hello",
+        "d": "You see why a company fits and write to it in the same app."
+      }
+    ],
+    "ask": "What do you need?",
+    "found": "Best match",
+    "why": "Why you see it",
+    "action": "Say hello",
+    "searching": "Comparing offers…",
+    "needs": [
+      {
+        "tab": "A client",
+        "ask": "We make packaged sauces and want a wholesale buyer in Jakarta.",
+        "name": "Tidal Foods",
+        "ini": "TF",
+        "what": "Wholesale buyer",
+        "why": [
+          "Looking for new food suppliers",
+          "Buys in Jakarta",
+          "9 verified deals"
+        ]
+      },
+      {
+        "tab": "A carrier",
+        "ask": "We ship from Singapore to Jakarta each week and need a carrier.",
+        "name": "Kawan Logistics",
+        "ini": "KL",
+        "what": "Regional freight",
+        "why": [
+          "Runs this route",
+          "Has space for weekly loads",
+          "31 verified deals"
+        ]
+      },
+      {
+        "tab": "An investor",
+        "ask": "We are raising a seed round of S$2M.",
+        "name": "Merak Capital",
+        "ini": "MC",
+        "what": "Seed investor",
+        "why": [
+          "Invests at seed stage",
+          "Looks for software companies",
+          "7 verified deals"
+        ]
+      }
+    ]
   }
 }

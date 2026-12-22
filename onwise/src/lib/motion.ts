@@ -6,6 +6,7 @@ export function initAllInOne() {
   const root = document.querySelector<HTMLElement>('[data-aio]');
   if (!root) return;
   const STEP_MS = 2600;
+  const FIND_MS = 6200; // the first step tells a small story of its own: ask, compare, meet
   const tools = Array.from(root.querySelectorAll<HTMLButtonElement>('[data-aio-tool]'));
   const msgs = Array.from(root.querySelectorAll<HTMLElement>('[data-aio-msg]'));
   const caps = Array.from(root.querySelectorAll<HTMLElement>('[data-aio-cap]'));
@@ -18,6 +19,7 @@ export function initAllInOne() {
 
   const show = (i: number) => {
     active = i;
+    root.classList.toggle('is-finding', i === 0);
     tools.forEach((t, j) => {
       t.setAttribute('aria-pressed', String(j === i));
       t.classList.toggle('is-done', j < i);
@@ -31,13 +33,13 @@ export function initAllInOne() {
     if (!visible || paused || document.hidden) return;
     timer = window.setTimeout(() => {
       show((active + 1) % tools.length);
-      schedule(active === tools.length - 1 ? STEP_MS * 2 : STEP_MS);
+      schedule(active === tools.length - 1 ? STEP_MS * 2 : active === 0 ? FIND_MS : STEP_MS);
     }, ms);
   };
 
   show(reduced ? tools.length - 1 : 0);
   root.classList.add(reduced ? 'is-docked' : 'is-ready');
-  tools.forEach((t, i) => t.addEventListener('click', () => { show(i); schedule(STEP_MS * 2.5); }));
+  tools.forEach((t, i) => t.addEventListener('click', () => { root.classList.add('is-playing'); show(i); schedule(STEP_MS * 2.5); }));
   pauseBtn?.setAttribute('aria-pressed', String(paused));
   pauseBtn?.addEventListener('click', () => {
     paused = !paused;
@@ -55,10 +57,48 @@ export function initAllInOne() {
   let played = false;
   new IntersectionObserver((entries) => {
     visible = entries[entries.length - 1].isIntersecting;
-    schedule(visible && !played ? 2400 : STEP_MS);
+    schedule(active === 0 ? FIND_MS : STEP_MS);
+    root.classList.toggle('is-playing', played || visible);
     if (visible) played = true;
   }, { threshold: 0.3 }).observe(root);
   document.addEventListener('visibilitychange', () => schedule());
+}
+
+/** Network finder: pick a need, the agent compares companies on the radar and one match comes forward. */
+export function initFinder() {
+  document.querySelectorAll<HTMLElement>('[data-finder]').forEach((root) => {
+    const tabs = Array.from(root.querySelectorAll<HTMLButtonElement>('[data-need]'));
+    const panels = Array.from(root.querySelectorAll<HTMLElement>('[data-need-panel]'));
+    const asks = Array.from(root.querySelectorAll<HTMLElement>('[data-need-ask]'));
+    const dots = Array.from(root.querySelectorAll<HTMLElement>('[data-co]'));
+    const steps = Array.from(root.querySelectorAll<HTMLElement>('[data-find-step]'));
+    const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
+    let timers: number[] = [];
+    const phase = (n: number) => {
+      root.dataset.phase = String(n);
+      steps.forEach((s, i) => s.classList.toggle('is-on', i === n - 1));
+    };
+    const pick = (i: number) => {
+      timers.forEach(clearTimeout);
+      timers = [];
+      tabs.forEach((t, j) => t.setAttribute('aria-pressed', String(j === i)));
+      [asks, panels].forEach((set) => set.forEach((p, j) => { p.hidden = j !== i; }));
+      dots.forEach((d) => d.classList.toggle('is-hit', d.dataset.co === tabs[i].dataset.need));
+      if (reduced) { phase(3); return; }
+      phase(1);
+      timers.push(window.setTimeout(() => phase(2), 1300), window.setTimeout(() => phase(3), 3500));
+    };
+    tabs.forEach((t, i) => t.addEventListener('click', () => pick(i)));
+    pick(0);
+    if (reduced) return;
+    timers.forEach(clearTimeout);
+    const io = new IntersectionObserver((entries) => {
+      if (!entries.some((e) => e.isIntersecting)) return;
+      io.disconnect();
+      pick(tabs.findIndex((t) => t.getAttribute('aria-pressed') === 'true'));
+    }, { threshold: 0.35 });
+    io.observe(root);
+  });
 }
 
 /** Agent limit: the visitor moves the limit and sees who answers each request. */
