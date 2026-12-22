@@ -3,7 +3,7 @@ import Base from '../layouts/Base.astro';
 import PageHeader from '../components/PageHeader.astro';
 import PricingCards from '../components/PricingCards.astro';
 import CurrencyToggle from '../components/CurrencyToggle.astro';
-import SeatPrice from '../components/SeatPrice.astro';
+import MemberPrice from '../components/MemberPrice.astro';
 import pricing from '../content/pricing.json';
 ---
 <Base title="Pricing: Free and Pro | OnWise" description="OnWise Free and OnWise Pro (US$9.99 a month per person) for teams on Wise Office, the company account behind OnWise.">
@@ -20,10 +20,10 @@ import pricing from '../content/pricing.json';
       <div class="reveal">
         <p class="eyebrow">Wise Office membership</p>
         <h2 id="mem-h" class="h-section mt-3">Membership opens the door.</h2>
-        <p class="lead mt-4">OnWise is for companies on Wise Office. One membership covers your whole team. Move the slider to see the price per person.</p>
+        <p class="lead mt-4">OnWise is for companies on Wise Office. One membership covers your whole team.</p>
         <a href="/office" class="link-arrow mt-6 text-accent">See what membership includes</a>
       </div>
-      <div class="reveal"><SeatPrice id="price-seat" /></div>
+      <div class="reveal"><MemberPrice /></div>
     </div>
   </section>
 

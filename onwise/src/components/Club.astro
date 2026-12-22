@@ -1,6 +1,6 @@
 ---
 /** Members only: OnWise is open to companies on Wise Office. Who stays outside, who is inside, and the price per person. */
-import SeatPrice from './SeatPrice.astro';
+import MemberPrice from './MemberPrice.astro';
 interface Props { data: any }
 const { data } = Astro.props;
 ---
@@ -23,6 +23,6 @@ const { data } = Astro.props;
       </ul>
       <a href="/office" class="link-arrow mt-6 text-accent">{data.link}</a>
     </div>
-    <div class="reveal"><SeatPrice id="home-seat" /></div>
+    <div class="reveal"><MemberPrice /></div>
   </div>
 </section>

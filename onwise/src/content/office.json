@@ -1,15 +1,15 @@
 {
  "seo": {
   "title": "Wise Office: the membership behind OnWise | OnWise",
-  "description": "Wise Office is the company membership behind OnWise: a private AI office for your team and a members-only network. From US$990 a month for up to 25 people, US$39.60 each."
+  "description": "Wise Office is the company membership behind OnWise: a private AI office for your team and a members-only network. From US$39 per person a month, for teams of 10 and up."
  },
  "hero": {
   "eyebrow": "Wise Office membership",
   "title": "The private club for companies that do business.",
-  "sub": "US$39.60 per person a month, for a team of 25.",
+  "sub": "From US$39 per person a month.",
   "lead": "One membership gives your team a private AI office, and opens OnWise, where members meet, agree and sign.",
   "primary": "Get Wise Office",
-  "secondary": "See the price for your team",
+  "secondary": "See plans",
   "points": [
    {
     "t": "Private AI on your hardware",
@@ -26,99 +26,111 @@
   ]
  },
  "plans": {
-  "eyebrow": "Membership price",
-  "title": "Bigger team, smaller price per person.",
-  "lead": "One membership covers the whole company: all apps, all agents, and OnWise.",
+  "eyebrow": "Membership plans",
+  "title": "Pay per person. Start with ten.",
+  "lead": "All apps, all agents and OnWise Free in each plan. Choose how much we set up for you.",
+  "featuredLabel": "Recommended",
   "items": [
    {
     "id": "team",
     "name": "Team",
-    "who": "Small firms and family offices",
+    "outcome": "Your day back.",
+    "who": "10 to 50 people",
     "price": {
-     "USD": "US$990",
-     "SGD": "S$1,337"
+     "USD": "US$39",
+     "SGD": "S$52.65"
     },
-    "period": "/ month",
-    "billing": "Billed yearly",
+    "unit": "per person a month",
+    "bill": {
+     "USD": "Billed yearly, or US$49 month to month",
+     "SGD": "Billed yearly, or S$66.15 month to month"
+    },
     "facts": [
-     "Up to 25 people",
+     "For 10 to 50 people",
      "All apps and agents",
-     "OnWise Free for each person"
+     "Members-only network"
     ],
-    "note": "Configured around your first workflow, then measured.",
-    "max": 25,
-    "each": {
-     "USD": "US$39.60",
-     "SGD": "S$53.48"
+    "example": {
+     "label": "10 people, a month",
+     "USD": "US$390",
+     "SGD": "S$526.50"
     },
-    "at": "with 25 people"
+    "launch": {
+     "label": "Launch, once",
+     "USD": "US$1,500",
+     "SGD": "S$2,025"
+    }
    },
    {
     "id": "business",
     "name": "Business",
-    "who": "Law firms, clinics, growing companies",
+    "outcome": "AI that works your way.",
+    "who": "25 people and up",
     "price": {
-     "USD": "US$2,900",
-     "SGD": "S$3,915"
+     "USD": "US$49",
+     "SGD": "S$66.15"
     },
-    "period": "/ month",
-    "billing": "Billed yearly",
-    "facts": [
-     "Up to 100 people",
-     "All apps and agents",
-     "OnWise Free for each person"
-    ],
-    "note": "Extended workflow by workflow, team by team.",
+    "unit": "per person a month",
+    "bill": {
+     "USD": "Billed yearly",
+     "SGD": "Billed yearly"
+    },
     "featured": true,
-    "max": 100,
-    "each": {
-     "USD": "US$29",
-     "SGD": "S$39.15"
+    "facts": [
+     "For 25 people and up",
+     "Agents set up around your workflows",
+     "Approval rules for each team",
+     "Set up on your own node"
+    ],
+    "example": {
+     "label": "25 people, a month",
+     "USD": "US$1,225",
+     "SGD": "S$1,653.75"
     },
-    "at": "with 100 people"
+    "launch": {
+     "label": "Launch, first workflow included",
+     "USD": "US$4,900",
+     "SGD": "S$6,615"
+    }
    },
    {
     "id": "enterprise",
     "name": "Enterprise",
-    "who": "Corporates and regulated mid-market",
+    "outcome": "Full control.",
+    "who": "100 people and up",
     "price": {
-     "USD": "US$9,900",
-     "SGD": "S$13,365"
+     "USD": "US$5,900",
+     "SGD": "S$7,965"
     },
-    "period": "/ month",
-    "billing": "Billed yearly",
+    "from": true,
+    "unit": "a month for the company",
+    "bill": {
+     "USD": "Billed yearly, by order form",
+     "SGD": "Billed yearly, by order form"
+    },
     "facts": [
-     "Up to 500 people",
-     "All apps and agents",
-     "Own nodes and models"
-    ],
-    "note": "Your own nodes and models, configured with your IT.",
-    "max": 500,
-    "each": {
-     "USD": "US$19.80",
-     "SGD": "S$26.73"
-    },
-    "at": "with 500 people"
-   },
-   {
-    "id": "sovereign",
-    "name": "Sovereign",
-    "who": "Banks, government, large groups",
-    "price": {
-     "USD": "US$40,000",
-     "SGD": "S$54,000"
-    },
-    "period": "/ month and up",
-    "billing": "By order form",
-    "facts": [
-     "Isolated deployment",
-     "All apps and agents",
+     "For 100 people and up",
+     "Your own nodes and AI models",
+     "Set up with your IT team",
      "Own terms and DPA"
     ],
-    "note": "An isolated deployment, agreed in an order form."
+    "example": {
+     "label": "Company price",
+     "USD": "By order form",
+     "SGD": "By order form"
+    },
+    "launch": {
+     "label": "Launch, once",
+     "USD": "Quoted",
+     "SGD": "Quoted"
+    }
    }
   ],
-  "footnote": "The price per person is the plan price divided by the largest team it covers. With fewer people, the company price stays the same. Billed yearly in Singapore dollars. US dollar prices at US$1 = S$1.35. Hardware, deployment work and outside AI providers you connect are costed separately and stated before you commit."
+  "gov": {
+   "text": "Bank or government? You get an isolated deployment on your own terms.",
+   "link": "Talk to us"
+  },
+  "footnote": "Billed in Singapore dollars. US dollar prices at US$1 = S$1.35. Hardware and outside AI providers you connect are costed separately and stated before you commit."
  },
  "apps": {
   "eyebrow": "All apps",
@@ -729,35 +741,6 @@
   "done": "Thanks. We will reply with the order form.",
   "doneSub": "A person from Wise Data replies by email."
  },
- "seats": {
-  "stops": [
-   10,
-   15,
-   20,
-   25,
-   50,
-   75,
-   100,
-   200,
-   300,
-   400,
-   500
-  ],
-  "start": 25,
-  "card": {
-   "kind": "Member company",
-   "name": "Your company"
-  },
-  "unit": "per person a month",
-  "dayBefore": "About",
-  "dayAfter": "a day for each person.",
-  "label": "Your team",
-  "totalLabel": "Whole company",
-  "planBefore": "Plan:",
-  "planMid": "up to",
-  "cta": "Get Wise Office",
-  "note": "OnWise Free is included for each person."
- },
  "fit": {
   "eyebrow": "Who gets in",
   "title": "Made for companies. Not for all of them.",
@@ -779,5 +762,57 @@
     "You prefer to stay anonymous in business"
    ]
   }
+ },
+ "anchor": {
+  "oldTitle": "Bought one by one",
+  "items": [
+   {
+    "t": "Microsoft 365 with Copilot",
+    "p": "US$23.50"
+   },
+   {
+    "t": "Slack Business+",
+    "p": "US$15"
+   },
+   {
+    "t": "ChatGPT Business",
+    "p": "US$20"
+   }
+  ],
+  "sumLabel": "Per person a month",
+  "sum": "US$58.50",
+  "newTitle": "Wise Office",
+  "price": "US$39",
+  "unit": "per person a month",
+  "line": "Office, agents and the network, in one membership.",
+  "note": "Public US list prices per person, paid yearly, December 2026: Microsoft 365 Business Standard with Copilot Business, Slack Business+, ChatGPT Business Standard seat. Features differ. Names are trademarks of their owners. Wise Office Team, from 10 people, launch and hardware not included."
+ },
+ "member": {
+  "kind": "Member company",
+  "name": "Your company",
+  "price": {
+   "USD": "US$39",
+   "SGD": "S$52.65"
+  },
+  "unit": "per person a month",
+  "rows": [
+   {
+    "t": "10 people",
+    "USD": "US$390",
+    "SGD": "S$526.50"
+   },
+   {
+    "t": "25 people",
+    "USD": "US$975",
+    "SGD": "S$1,316.25"
+   },
+   {
+    "t": "50 people",
+    "USD": "US$1,950",
+    "SGD": "S$2,632.50"
+   }
+  ],
+  "cta": "See Wise Office plans",
+  "note": "Team plan, billed yearly. OnWise Free included. Launch is a one-off."
  }
 }

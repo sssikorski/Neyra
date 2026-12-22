@@ -1,0 +1,27 @@
+---
+/** Wise Office plans: outcome, one price, what is different, one-off launch. All copy and prices in office.json (plans). */
+import office from '../content/office.json';
+import pricing from '../content/pricing.json';
+const def = pricing.defaultCurrency as 'USD' | 'SGD';
+const c = office.plans;
+---
+<div class="wp">
+  {c.items.map((p: any, i: number) => (
+    <article class={`wp-card reveal ${p.featured ? 'is-main' : ''}`} style={`--d:${i * 80}ms`} aria-labelledby={`wp-${p.id}`}>
+      <p class="wp-name"><span>{p.name}</span>{p.featured && <span class="wp-tag">{c.featuredLabel}</span>}</p>
+      <h3 id={`wp-${p.id}`} class="wp-out">{p.outcome}<span class="sr-only"> ({p.name})</span></h3>
+      <p class="wp-price">{p.from && <small>from </small>}<span data-price data-usd={p.price.USD} data-sgd={p.price.SGD}>{p.price[def]}</span></p>
+      <p class="wp-unit">{p.unit}</p>
+      <p class="wp-bill">{p.bill.USD && <span data-price data-usd={p.bill.USD} data-sgd={p.bill.SGD}>{p.bill[def]}</span>}</p>
+      <a href="#order" class={`btn ${p.featured ? 'btn-light' : 'btn-secondary'} mt-5 w-full`} data-order-plan={p.id}>Get {p.name}</a>
+      <ul class="wp-facts">
+        {p.facts.map((f: string) => <li><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="8" class="wp-dot" /><path d="M4.8 8.2l2.1 2.1 4.3-4.5" /></svg><span>{f}</span></li>)}
+      </ul>
+      <dl class="wp-sum">
+        <div><dt>{p.example.label}</dt><dd><span data-price data-usd={p.example.USD} data-sgd={p.example.SGD}>{p.example[def]}</span></dd></div>
+        <div><dt>{p.launch.label}</dt><dd><span data-price data-usd={p.launch.USD} data-sgd={p.launch.SGD}>{p.launch[def]}</span></dd></div>
+      </dl>
+    </article>
+  ))}
+</div>
+<p class="wp-gov">{c.gov.text} <a href="#order" class="font-semibold text-accent">{c.gov.link}</a></p>

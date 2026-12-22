@@ -231,37 +231,3 @@ export function initOffice() {
     if (r) r.checked = true;
   });
 }
-
-/** Wise Office price: pick a team size, see the price per person first and the company total under it. */
-export function initSeats() {
-  document.querySelectorAll<HTMLElement>('[data-seats]').forEach((root) => {
-    const range = root.querySelector<HTMLInputElement>('input[type="range"]');
-    if (!range) return;
-    const plans: { name: string; max: number; usd: number; sgd: number }[] = JSON.parse(root.dataset.plans!);
-    const stops: number[] = JSON.parse(root.dataset.stops!);
-    const money = (sym: string, n: number) => sym + n.toLocaleString('en-US', { minimumFractionDigits: n % 1 ? 2 : 0, maximumFractionDigits: 2 });
-    const put = (sel: string, text: string) => root.querySelectorAll<HTMLElement>(sel).forEach((el) => { el.textContent = text; });
-    // Both currencies are kept on the element, so the currency switch keeps working.
-    const price = (sel: string, usd: number, sgd: number) => root.querySelectorAll<HTMLElement>(sel).forEach((el) => {
-      const isSgd = el.textContent!.startsWith('S$');
-      el.dataset.usd = money('US$', usd);
-      el.dataset.sgd = money('S$', sgd);
-      el.textContent = isSgd ? el.dataset.sgd : el.dataset.usd;
-    });
-    const r2 = (n: number) => Math.round(n * 100) / 100;
-    const draw = () => {
-      const n = stops[Number(range.value)];
-      const p = plans.find((x) => x.max >= n)!;
-      price('[data-seat-each]', r2(p.usd / n), r2(p.sgd / n));
-      price('[data-seat-day]', r2((p.usd * 12) / 365 / n), r2((p.sgd * 12) / 365 / n));
-      price('[data-seat-total]', p.usd, p.sgd);
-      put('[data-seat-n]', String(n));
-      put('[data-seat-plan]', p.name);
-      put('[data-seat-max]', String(p.max));
-      range.style.setProperty('--p', `${(Number(range.value) / Number(range.max)) * 100}%`);
-      range.setAttribute('aria-valuetext', `${n} people`);
-    };
-    range.addEventListener('input', draw);
-    draw();
-  });
-}

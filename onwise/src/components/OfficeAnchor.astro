@@ -1,0 +1,19 @@
+---
+/** What the same jobs cost per person when bought one by one, next to Wise Office. List prices, see the note. */
+import office from '../content/office.json';
+const a = office.anchor;
+---
+<div class="anc reveal">
+  <div class="anc-old">
+    <h3 class="anc-h">{a.oldTitle}</h3>
+    <ul>{a.items.map((x) => <li><span>{x.t}</span><b>{x.p}</b></li>)}</ul>
+    <p class="anc-sum"><span>{a.sumLabel}</span><b>{a.sum}</b></p>
+  </div>
+  <div class="anc-new">
+    <h3 class="anc-h">{a.newTitle}</h3>
+    <p class="anc-big">{a.price}</p>
+    <p class="anc-unit">{a.unit}</p>
+    <p class="anc-line">{a.line}</p>
+  </div>
+</div>
+<p class="mt-4 text-[13px] text-ink-2">{a.note}</p>
