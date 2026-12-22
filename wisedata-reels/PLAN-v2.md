@@ -355,7 +355,7 @@
 
 ### 22. Your Whole Company, in One Chat
 
-**OnWise, всё в одном** · для кого: владелец, CEO · около 58 с (153 слов) · ждёт утверждения · мужской голос из ролика 10
+**OnWise, всё в одном** · для кого: владелец, CEO · около 58 с (153 слов) · утверждён, снят в `22-all-in-one` · мужской голос из ролика 10
 
 > To close one deal, you open a messenger, an inbox, a CRM, a signing tool, and a chatbot that has never heard of your company.
 >

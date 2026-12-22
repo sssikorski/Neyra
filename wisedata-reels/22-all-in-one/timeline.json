@@ -1,0 +1,772 @@
+{
+ "dur": 54.34,
+ "cues": {
+  "hook": {
+   "start": 0.3,
+   "end": 7.634,
+   "text": "To close one deal, you open a messenger, an inbox, a CRM, a signing tool, and a chatbot that has never heard of your company.",
+   "words": [
+    [
+     "To",
+     0.3
+    ],
+    [
+     "close",
+     0.643
+    ],
+    [
+     "one",
+     0.923
+    ],
+    [
+     "deal,",
+     1.223
+    ],
+    [
+     "you",
+     1.823
+    ],
+    [
+     "open",
+     1.843
+    ],
+    [
+     "a",
+     2.083
+    ],
+    [
+     "messenger,",
+     2.223
+    ],
+    [
+     "an",
+     2.923
+    ],
+    [
+     "inbox,",
+     2.963
+    ],
+    [
+     "a",
+     3.643
+    ],
+    [
+     "CRM,",
+     3.703
+    ],
+    [
+     "a",
+     4.643
+    ],
+    [
+     "signing",
+     4.803
+    ],
+    [
+     "tool,",
+     5.063
+    ],
+    [
+     "and",
+     5.523
+    ],
+    [
+     "a",
+     5.603
+    ],
+    [
+     "chatbot",
+     5.743
+    ],
+    [
+     "that",
+     6.143
+    ],
+    [
+     "has",
+     6.303
+    ],
+    [
+     "never",
+     6.423
+    ],
+    [
+     "heard",
+     6.643
+    ],
+    [
+     "of",
+     6.843
+    ],
+    [
+     "your",
+     6.983
+    ],
+    [
+     "company.",
+     7.103
+    ]
+   ],
+   "sentences": [
+    {
+     "text": "To close one deal, you open a messenger, an inbox, a CRM, a signing tool, and a chatbot that has never heard of your company.",
+     "start": 0.3,
+     "end": 7.483
+    }
+   ]
+  },
+  "one": {
+   "start": 8.134,
+   "end": 11.238,
+   "text": "OnWise is one messenger with your whole company inside.",
+   "words": [
+    [
+     "OnWise",
+     8.142
+    ],
+    [
+     "is",
+     8.642
+    ],
+    [
+     "one",
+     8.902
+    ],
+    [
+     "messenger",
+     9.182
+    ],
+    [
+     "with",
+     9.562
+    ],
+    [
+     "your",
+     9.822
+    ],
+    [
+     "whole",
+     9.982
+    ],
+    [
+     "company",
+     10.202
+    ],
+    [
+     "inside.",
+     10.542
+    ]
+   ],
+   "sentences": [
+    {
+     "text": "OnWise is one messenger with your whole company inside.",
+     "start": 8.142,
+     "end": 11.002
+    }
+   ]
+  },
+  "copy": {
+   "start": 11.688,
+   "end": 18.92,
+   "text": "We build an AI copy of your business: a CEO agent, then Finance, Sales, Legal and more, each lead running its own team of agents.",
+   "words": [
+    [
+     "We",
+     11.688
+    ],
+    [
+     "build",
+     11.834
+    ],
+    [
+     "an",
+     12.054
+    ],
+    [
+     "AI",
+     12.194
+    ],
+    [
+     "copy",
+     12.534
+    ],
+    [
+     "of",
+     12.834
+    ],
+    [
+     "your",
+     13.014
+    ],
+    [
+     "business:",
+     13.154
+    ],
+    [
+     "a",
+     13.774
+    ],
+    [
+     "CEO",
+     13.794
+    ],
+    [
+     "agent,",
+     14.134
+    ],
+    [
+     "then",
+     14.814
+    ],
+    [
+     "Finance,",
+     14.914
+    ],
+    [
+     "Sales,",
+     15.754
+    ],
+    [
+     "Legal",
+     16.154
+    ],
+    [
+     "and",
+     16.374
+    ],
+    [
+     "more,",
+     16.474
+    ],
+    [
+     "each",
+     17.034
+    ],
+    [
+     "lead",
+     17.234
+    ],
+    [
+     "running",
+     17.474
+    ],
+    [
+     "its",
+     17.674
+    ],
+    [
+     "own",
+     17.874
+    ],
+    [
+     "team",
+     18.054
+    ],
+    [
+     "of",
+     18.214
+    ],
+    [
+     "agents.",
+     18.354
+    ]
+   ],
+   "sentences": [
+    {
+     "text": "We build an AI copy of your business: a CEO agent, then Finance, Sales, Legal and more, each lead running its own team of agents.",
+     "start": 11.688,
+     "end": 18.654
+    }
+   ]
+  },
+  "brain": {
+   "start": 19.42,
+   "end": 24.342,
+   "text": "Ask anything, and it answers from your company brain: your files, your deals, your conversations.",
+   "words": [
+    [
+     "Ask",
+     19.491
+    ],
+    [
+     "anything,",
+     19.691
+    ],
+    [
+     "and",
+     19.991
+    ],
+    [
+     "it",
+     20.271
+    ],
+    [
+     "answers",
+     20.371
+    ],
+    [
+     "from",
+     20.631
+    ],
+    [
+     "your",
+     20.871
+    ],
+    [
+     "company",
+     21.031
+    ],
+    [
+     "brain:",
+     21.311
+    ],
+    [
+     "your",
+     22.051
+    ],
+    [
+     "files,",
+     22.231
+    ],
+    [
+     "your",
+     22.811
+    ],
+    [
+     "deals,",
+     22.871
+    ],
+    [
+     "your",
+     23.311
+    ],
+    [
+     "conversations.",
+     23.391
+    ]
+   ],
+   "sentences": [
+    {
+     "text": "Ask anything, and it answers from your company brain: your files, your deals, your conversations.",
+     "start": 19.491,
+     "end": 23.891
+    }
+   ]
+  },
+  "ask": {
+   "start": 24.892,
+   "end": 27.676,
+   "text": "Now write one line: find us a buyer in Jakarta.",
+   "words": [
+    [
+     "Now",
+     24.893
+    ],
+    [
+     "write",
+     25.133
+    ],
+    [
+     "one",
+     25.333
+    ],
+    [
+     "line:",
+     25.593
+    ],
+    [
+     "find",
+     26.293
+    ],
+    [
+     "us",
+     26.453
+    ],
+    [
+     "a",
+     26.593
+    ],
+    [
+     "buyer",
+     26.713
+    ],
+    [
+     "in",
+     26.913
+    ],
+    [
+     "Jakarta.",
+     27.093
+    ]
+   ],
+   "sentences": [
+    {
+     "text": "Now write one line: find us a buyer in Jakarta.",
+     "start": 24.893,
+     "end": 27.393
+    }
+   ]
+  },
+  "sales": {
+   "start": 28.526,
+   "end": 30.865,
+   "text": "Sales searches the network and brings you a match.",
+   "words": [
+    [
+     "Sales",
+     28.526
+    ],
+    [
+     "searches",
+     28.766
+    ],
+    [
+     "the",
+     29.166
+    ],
+    [
+     "network",
+     29.366
+    ],
+    [
+     "and",
+     29.646
+    ],
+    [
+     "brings",
+     29.886
+    ],
+    [
+     "you",
+     30.066
+    ],
+    [
+     "a",
+     30.266
+    ],
+    [
+     "match.",
+     30.366
+    ]
+   ],
+   "sentences": [
+    {
+     "text": "Sales searches the network and brings you a match.",
+     "start": 28.526,
+     "end": 30.646
+    }
+   ]
+  },
+  "talk": {
+   "start": 31.815,
+   "end": 34.497,
+   "text": "You talk, you call, and the notes write themselves.",
+   "words": [
+    [
+     "You",
+     31.821
+    ],
+    [
+     "talk,",
+     31.961
+    ],
+    [
+     "you",
+     32.461
+    ],
+    [
+     "call,",
+     32.561
+    ],
+    [
+     "and",
+     33.041
+    ],
+    [
+     "the",
+     33.101
+    ],
+    [
+     "notes",
+     33.201
+    ],
+    [
+     "write",
+     33.461
+    ],
+    [
+     "themselves.",
+     33.721
+    ]
+   ],
+   "sentences": [
+    {
+     "text": "You talk, you call, and the notes write themselves.",
+     "start": 31.821,
+     "end": 34.241
+    }
+   ]
+  },
+  "legal": {
+   "start": 35.347,
+   "end": 40.178,
+   "text": "Legal drafts the contract, and your agents settle the details with theirs, inside the limits you set.",
+   "words": [
+    [
+     "Legal",
+     35.347
+    ],
+    [
+     "drafts",
+     35.625
+    ],
+    [
+     "the",
+     35.945
+    ],
+    [
+     "contract,",
+     36.125
+    ],
+    [
+     "and",
+     36.545
+    ],
+    [
+     "your",
+     36.905
+    ],
+    [
+     "agents",
+     37.045
+    ],
+    [
+     "settle",
+     37.265
+    ],
+    [
+     "the",
+     37.545
+    ],
+    [
+     "details",
+     37.705
+    ],
+    [
+     "with",
+     38.025
+    ],
+    [
+     "theirs,",
+     38.245
+    ],
+    [
+     "inside",
+     38.505
+    ],
+    [
+     "the",
+     39.105
+    ],
+    [
+     "limits",
+     39.385
+    ],
+    [
+     "you",
+     39.545
+    ],
+    [
+     "set.",
+     39.745
+    ]
+   ],
+   "sentences": [
+    {
+     "text": "Legal drafts the contract, and your agents settle the details with theirs, inside the limits you set.",
+     "start": 35.347,
+     "end": 40.005
+    }
+   ]
+  },
+  "safe": {
+   "start": 40.678,
+   "end": 43.67,
+   "text": "It's all encrypted, and nothing is signed or paid without you.",
+   "words": [
+    [
+     "It's",
+     40.699
+    ],
+    [
+     "all",
+     40.859
+    ],
+    [
+     "encrypted,",
+     40.999
+    ],
+    [
+     "and",
+     41.319
+    ],
+    [
+     "nothing",
+     41.859
+    ],
+    [
+     "is",
+     42.079
+    ],
+    [
+     "signed",
+     42.279
+    ],
+    [
+     "or",
+     42.559
+    ],
+    [
+     "paid",
+     42.719
+    ],
+    [
+     "without",
+     42.919
+    ],
+    [
+     "you.",
+     43.219
+    ]
+   ],
+   "sentences": [
+    {
+     "text": "It's all encrypted, and nothing is signed or paid without you.",
+     "start": 40.699,
+     "end": 43.519
+    }
+   ]
+  },
+  "sign": {
+   "start": 44.22,
+   "end": 46.982,
+   "text": "You sign, and the deal closes in the chat where it began.",
+   "words": [
+    [
+     "You",
+     44.22
+    ],
+    [
+     "sign,",
+     44.372
+    ],
+    [
+     "and",
+     44.692
+    ],
+    [
+     "the",
+     44.992
+    ],
+    [
+     "deal",
+     45.112
+    ],
+    [
+     "closes",
+     45.272
+    ],
+    [
+     "in",
+     45.612
+    ],
+    [
+     "the",
+     45.832
+    ],
+    [
+     "chat",
+     45.932
+    ],
+    [
+     "where",
+     46.152
+    ],
+    [
+     "it",
+     46.332
+    ],
+    [
+     "began.",
+     46.432
+    ]
+   ],
+   "sentences": [
+    {
+     "text": "You sign, and the deal closes in the chat where it began.",
+     "start": 44.22,
+     "end": 46.752
+    }
+   ]
+  },
+  "brand": {
+   "start": 47.582,
+   "end": 52.643,
+   "text": "OnWise. Your whole company, in one chat. See it at onwise.ai.",
+   "words": [
+    [
+     "OnWise.",
+     47.783
+    ],
+    [
+     "Your",
+     48.663
+    ],
+    [
+     "whole",
+     48.943
+    ],
+    [
+     "company,",
+     49.183
+    ],
+    [
+     "in",
+     49.903
+    ],
+    [
+     "one",
+     50.083
+    ],
+    [
+     "chat.",
+     50.323
+    ],
+    [
+     "See",
+     50.723
+    ],
+    [
+     "it",
+     50.903
+    ],
+    [
+     "at",
+     51.003
+    ],
+    [
+     "onwise.ai.",
+     51.163
+    ]
+   ],
+   "sentences": [
+    {
+     "text": "OnWise. Your whole company, in one chat. See it at onwise.ai.",
+     "start": 47.783,
+     "end": 52.303
+    }
+   ]
+  },
+  "impact": 7.834
+ }
+}
