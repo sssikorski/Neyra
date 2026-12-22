@@ -26,3 +26,7 @@ The author of the reference is not known to us. Before paid advertising, either 
 `people.js`: `person(who, x, bottom, R, t, { seq, face, mood, brow, look, st, talk, tilt })`. The agent's head and eyes one to one, plus skin, hair and a suit; no mouth. People share the agents' eye expressions (`FACE`), through `face`, `seq: [[time, state], ...]` or the short `mood`/`brow`/`st`. Symbols (scan bar, cross, tick, lock, search, hearts) belong to agents only: they show a task or a system state. Agents are always black and never have a body. Blue is kept for the client.
 
 Compared earlier and kept in `sheet/`: `strokes.js` (stroke eyes) and `detailed.js` (more detail).
+
+## The agent never changes
+
+Since 22 Dec 2026 the agent is always black and always the same shape; only its eyes and the symbols inside change. `pure.py` enforces it when `mk.py` builds a reel. Reels 28–30 were rendered before that.

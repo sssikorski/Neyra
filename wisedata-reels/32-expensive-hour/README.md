@@ -1,6 +1,6 @@
 # Reel 32: The Most Expensive Hour
 
-9:16, 30 fps, DUR32 s. English. The light style (`../neo`). Script 32 in `../PLAN-v2.md`.
+9:16, 30 fps, 41.8 s. English. The light style (`../neo`). Script 32 in `../PLAN-v2.md`.
 
 ## Facts
 
@@ -18,7 +18,7 @@ Shared tools are in `../kit`, the picture is built with `../neo`. Run from this 
 
 ```
 python ../voice/direct.py . TAKES 1,2,3
-python ../voice/pick.py . TAKES WHISPER BASE PICKS32
+python ../voice/pick.py . TAKES WHISPER BASE
 python ../kit/align.py WHISPER vo/take_a.wav script.txt vo/words_a.json
 python ../kit/timeline.py && python ../neo/mk.py
 node ../kit/render.mjs --events && node ../kit/render.mjs --layout
