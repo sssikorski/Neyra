@@ -17,4 +17,6 @@ The author of the reference is not known to us. Before paid advertising, either 
 
 ## People
 
-`people.js`: `person(who, x, bottom, R, t, { mood, brow, look, st, talk, tilt, blank })`. Business people drawn as the agents' relatives: the same rounded head, a suit as one flat mass, a face of two short strokes and a thin mouth. Agents never have a body, people always do. Blue is kept for the client. The first cartoon version with large ring eyes was rejected as too childish; `sheet/make2.py` draws the options that were compared.
+`people.js`: `person(who, x, bottom, R, t, { seq, face, mood, brow, look, st, talk, tilt })`. The agent's head and eyes one to one, plus skin, hair and a suit; no mouth. People share the agents' eye expressions (`FACE`), through `face`, `seq: [[time, state], ...]` or the short `mood`/`brow`/`st`. Symbols (scan bar, cross, tick, lock, search, hearts) belong to agents only: they show a task or a system state. Agents are always black and never have a body. Blue is kept for the client.
+
+Compared earlier and kept in `sheet/`: `strokes.js` (stroke eyes) and `detailed.js` (more detail).
