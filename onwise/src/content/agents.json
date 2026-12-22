@@ -1,0 +1,15 @@
+{
+  "eyebrow": "Meet your agent",
+  "title": "One look. You know what it is doing.",
+  "lead": "The same agents run Wise Office and OnWise. Their faces tell you when to step in and when to carry on with your day.",
+  "states": [
+    { "m": "listening", "t": "Listening", "d": "Reads only what you let it read." },
+    { "m": "searching", "t": "Searching", "d": "Looks for the answer in your files and your network." },
+    { "m": "thinking", "t": "Thinking", "d": "Plans the next step before it takes it." },
+    { "m": "working", "t": "Working", "d": "Prepares the quote, the report or the reply." },
+    { "m": "needs", "t": "Needs you", "d": "Waits for your yes before it signs, sends or pays." },
+    { "m": "done", "t": "Done", "d": "The work is ready for you to check." },
+    { "m": "encrypted", "t": "Encrypted", "d": "Your messages and files stay encrypted." },
+    { "m": "disabled", "t": "Disabled", "d": "Off until you turn it back on." }
+  ]
+}

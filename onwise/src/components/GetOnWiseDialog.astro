@@ -1,4 +1,5 @@
 ---
+import Agent from './Agent.astro';
 /**
  * "Get OnWise": OnWise is for teams on Wise Office, so the dialog asks first.
  *  - Yes: sign in with a work email (sent through Web3Forms, or goes to signInUrl when set).
@@ -21,7 +22,8 @@ import { site } from '../lib/site';
 
     <!-- 1. Ask -->
     <section class="get-view" data-view="ask">
-      <h2 id="get-title" class="mt-5 text-[28px] leading-tight tracking-[-0.03em]">Is your company on Wise Office?</h2>
+      <div class="mt-3" data-get-agent><Agent mood="listening" moods={['happy', 'curious']} size="84px" /></div>
+      <h2 id="get-title" class="mt-3 text-[28px] leading-tight tracking-[-0.03em]">Is your company on Wise Office?</h2>
       <p class="mt-2 text-ink-2">OnWise comes with Wise Office. Your company joins once, then each person picks Free or Pro.</p>
       <div class="mt-6 grid gap-3">
         <button type="button" class="get-choice" data-go="signin">
@@ -55,6 +57,7 @@ import { site } from '../lib/site';
         <p class="text-center text-[13px] text-ink-2">Not on Wise Office yet? <button type="button" class="font-semibold text-accent" data-go="office">Get Wise Office</button></p>
       </form>
       <div class="get-done hidden py-4 text-center" role="status">
+        <Agent mood="loves" size="96px" class="mb-3" />
         <p class="chip chip-live mx-auto">Sent</p>
         <p class="mt-3 text-[22px] font-semibold tracking-[-0.03em]">Request sent.</p>
         <p class="mt-1 text-ink-2">We will reply to your work email with the next step.</p>

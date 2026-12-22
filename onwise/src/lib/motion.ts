@@ -1,4 +1,5 @@
 // Motion on the home page: the all-in-one conversation, the agent limit, and the story with a phone.
+import { setMood } from './agents';
 import type { PhoneApi } from './app-phone';
 
 /** All in one: ten tool tiles fly in and dock, then one conversation plays, one tool per message. */
@@ -76,6 +77,7 @@ export function initFinder() {
     let timers: number[] = [];
     const phase = (n: number) => {
       root.dataset.phase = String(n);
+      setMood(root.querySelector('[data-agent]'), ['listening', 'searching', 'excited'][n - 1]);
       steps.forEach((s, i) => s.classList.toggle('is-on', i === n - 1));
     };
     const pick = (i: number) => {
@@ -120,6 +122,7 @@ export function initLimit() {
       a.classList.toggle('is-ok', ok);
       if (!ok) mine += 1;
     });
+    setMood(root.querySelector('[data-agent]'), ['loves', 'gotit', 'working', 'tired'][mine]);
     sum.textContent = mine === 0 ? 'Your agent settles all three.' : `Agent settles ${asks.length - mine}, you decide ${mine}.`;
   };
   range.addEventListener('input', () => { touched = true; draw(); });

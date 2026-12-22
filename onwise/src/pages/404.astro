@@ -1,9 +1,11 @@
 ---
+import Agent from '../components/Agent.astro';
 import Base from '../layouts/Base.astro';
 ---
 <Base title="Page not found | OnWise" description="This page does not exist." noindex>
   <section class="container-site py-24 text-center md:py-36">
-    <p class="eyebrow">404</p>
+    <Agent mood="notsure" size="150px" />
+    <p class="eyebrow mt-6">404</p>
     <h1 class="h-display mt-3">This page is not here.</h1>
     <p class="lead mx-auto mt-5 max-w-md">The link may be old, or the page moved.</p>
     <div class="mt-8 flex flex-col justify-center gap-3 sm:flex-row">

@@ -1,0 +1,64 @@
+---
+/**
+ * Our agent as a character. `mood` is the face it starts with; `moods` lists the
+ * other faces it can switch to (see setMood in lib/agents.ts). Decorative unless `label` is set.
+ */
+import type { Mood } from '../lib/agents';
+interface Props { mood?: Mood; moods?: Mood[]; size?: string; label?: string; still?: boolean; delay?: number; class?: string }
+const { mood = 'listening', moods = [], size = '96px', label, still = false, delay = 0, class: cls = '' } = Astro.props;
+const list = [...new Set([mood, ...moods])];
+const has = (m: Mood) => list.includes(m);
+const BODY = 'M100 19C155 19 176 40 176 95S155 171 100 171 24 150 24 95 45 19 100 19Z';
+// five soft lobes for "thinking"
+const pts = Array.from({ length: 60 }, (_, i) => { const a = (i / 60) * Math.PI * 2; const r = 77 * (1 + 0.085 * Math.cos(5 * a)); return `${(r * Math.sin(a)).toFixed(1)} ${(-r * Math.cos(a)).toFixed(1)}`; });
+const BLOB = `M${pts.join('L')}Z`;
+const HEART = 'M0 17C-8 10-19 3-19-7-19-19-5-20 0-11 5-20 19-19 19-7 19 3 8 10 0 17Z';
+const eyes: Partial<Record<Mood, { e: number[][]; p: number[][]; clip?: string }>> = {
+  listening: { e: [[81.5, 120, 26], [118.5, 120, 26]], p: [[83.5, 122, 12.5], [121, 122, 12.5]] },
+  surprised: { e: [[77, 108, 30.5], [123, 108, 30.5]], p: [[77, 108, 7], [123, 108, 7]] },
+  curious: { e: [[79, 110, 20], [120, 110, 31]], p: [[83, 108, 9.5], [126, 107, 15]] },
+  working: { e: [[83, 116, 23], [117, 116, 23]], p: [[83, 120, 11], [117, 120, 11]] },
+  tired: { e: [[78, 114, 22.5], [122, 114, 22.5]], p: [[78, 114, 12], [122, 114, 12]], clip: 'low' },
+  annoyed: { e: [[82, 108, 26], [118, 108, 26]], p: [[81, 110, 12.5], [117, 110, 12.5]], clip: 'angry' },
+  sad: { e: [[82, 120, 26], [118, 120, 26]], p: [[83, 127, 12], [120, 127, 12]], clip: 'sad' },
+};
+const glow: Partial<Record<Mood, string>> = { confused: 'red', annoyed: 'red', needs: 'amber', done: 'green', encrypted: 'green', loves: 'pink' };
+const on = (m: Mood) => (m === mood ? 'is-on' : '');
+---
+<span class:list={['agent', still && 'is-still', cls]} data-agent data-mood={mood} style={`--as:${size};--ad:-${delay}s`} role={label ? 'img' : undefined} aria-label={label} aria-hidden={label ? undefined : 'true'}>
+  <svg viewBox="10 4 180 186" focusable="false">
+    <ellipse class="ag-shadow" cx="100" cy="179" rx="70" ry="10" fill="url(#ag-shadow)" />
+    <g class="ag-bob"><g class="ag-pop">
+      <path class="ag-body" d={BODY} />
+      {[...new Set(list.map((m) => glow[m]).filter(Boolean))].map((g) => <path class="ag-glow" data-glow={list.filter((m) => glow[m] === g).join(' ')} class:list={[glow[mood] === g && 'is-on']} d={BODY} fill={`url(#ag-${g})`} />)}
+      <path class="ag-rim" d={BODY} />
+
+      {list.filter((m) => eyes[m]).map((m) => { const x = eyes[m]!; return (
+        <g class={`ag-f ag-f-${m} ${on(m)}`} data-face={m}><g class="ag-look"><g class="ag-act"><g clip-path={x.clip ? `url(#ag-${x.clip})` : undefined}><g class="ag-blink">
+          {x.e.map(([cx, cy, r]) => <circle cx={cx} cy={cy} r={r} fill="#fff" />)}
+          <g class="ag-pupils">{x.p.map(([cx, cy, r]) => <circle cx={cx} cy={cy} r={r} fill="#000" />)}</g>
+        </g></g></g></g></g>
+      ); })}
+
+      {has('excited') && <g class={`ag-f ag-f-excited ${on('excited')}`} data-face="excited"><g class="ag-look"><g class="ag-act">
+        <rect x="47" y="51" width="56" height="39" rx="19" fill="#fff" transform="rotate(-3)" style="transform-origin:center" /><rect x="97" y="51" width="56" height="39" rx="19" fill="#fff" transform="rotate(3)" style="transform-origin:center" />
+        <path d="M62 77C62 61 92 61 92 77ZM107 77C107 61 137 61 137 77Z" fill="#000" />
+      </g></g></g>}
+      {has('happy') && <g class={`ag-f ag-f-happy ${on('happy')}`} data-face="happy"><g class="ag-look"><g class="ag-act"><path d="M63 110v-3a18.5 18.5 0 0 1 37 0v3-3a18.5 18.5 0 0 1 37 0v3" class="ag-l" stroke-width="10" /></g></g></g>}
+      {has('gotit') && <g class={`ag-f ag-f-gotit ${on('gotit')}`} data-face="gotit"><g class="ag-look">
+        <circle cx="81" cy="110" r="25.5" fill="#fff" /><circle cx="83" cy="110" r="12" fill="#000" />
+        <g class="ag-wink"><circle cx="122" cy="110" r="25.5" fill="#fff" /><circle cx="124" cy="110" r="12" fill="#000" /></g><path class="ag-l ag-lid" d="M114 111h33" stroke-width="10" />
+      </g></g>}
+      {has('notsure') && <g class={`ag-f ag-f-notsure ${on('notsure')}`} data-face="notsure"><g clip-path="url(#ag-in)"><rect x="20" y="95" width="160" height="16" fill="url(#ag-beam)" /><rect class="ag-scan" x="54" y="95" width="92" height="16" rx="8" fill="#fff" /></g></g>}
+      {has('confused') && <g class={`ag-f ag-f-confused ${on('confused')}`} data-face="confused"><g class="ag-act"><path d="M53 108 149 150M53 150 149 108" stroke="url(#ag-fade)" stroke-width="15" stroke-linecap="round" fill="none" /></g></g>}
+      {has('searching') && <g class={`ag-f ag-f-searching ${on('searching')}`} data-face="searching"><g class="ag-act"><circle cx="97" cy="91" r="25" class="ag-l" stroke-width="11.5" /><path d="M116 110 137 131" class="ag-l" stroke-width="11.5" /><circle class="ag-iris" cx="97" cy="91" r="7" fill="#fff" /></g></g>}
+      {has('speaking') && <g class={`ag-f ag-f-speaking ${on('speaking')}`} data-face="speaking">{[30, 37, 41, 39, 25].map((h, i) => <rect class="ag-bar" style={`--b:${i}`} x={61 + i * 17} y={107 - h / 2} width="10" height={h} rx="5" fill="#fff" />)}</g>}
+      {has('needs') && <g class={`ag-f ag-f-needs ${on('needs')}`} data-face="needs"><g class="ag-act"><rect x="92.8" y="57" width="14.5" height="49" rx="7.2" fill="#fff" /><circle cx="100" cy="125" r="9.2" fill="#fff" /></g></g>}
+      {has('done') && <g class={`ag-f ag-f-done ${on('done')}`} data-face="done"><path class="ag-l ag-tick" pathLength="1" d="M68 102 91 126 135 77" stroke-width="14" /></g>}
+      {has('encrypted') && <g class={`ag-f ag-f-encrypted ${on('encrypted')}`} data-face="encrypted"><path class="ag-l ag-shackle" d="M81 94V78a19 19 0 0 1 38 0v16" stroke-width="10.5" /><rect x="68" y="89" width="64" height="47" rx="11" fill="#fff" /><circle cx="100" cy="109" r="7.5" fill="#000" /><path d="M100 110v11" stroke="#000" stroke-width="6" stroke-linecap="round" /></g>}
+      {has('loves') && <g class={`ag-f ag-f-loves ${on('loves')}`} data-face="loves"><g class="ag-look">{[75.5, 124].map((x) => <g transform={`translate(${x} 101)`}><path class="ag-heart" d={HEART} fill="#fff" /></g>)}</g></g>}
+      {has('disabled') && <g class={`ag-f ag-f-disabled ${on('disabled')}`} data-face="disabled"><path d="M118 28.2C112 27.6 108 27.5 100 27.5 47 27.5 34.5 40 34.5 92.500S47 157.500 100 157.500 165.500 145 165.500 92.500C165.500 78 164.800 68 162 60" class="ag-l ag-grey" stroke-width="6" stroke-linecap="butt" /><path d="M70 95h61" class="ag-l ag-grey" stroke-width="6.500" /><path class="ag-l ag-grey ag-z" d="M132 30h21l-21 21h22" stroke-width="6.500" /></g>}
+      {has('thinking') && <g class={`ag-f ag-f-thinking ${on('thinking')}`} data-face="thinking"><g transform="translate(100 95)"><path class="ag-blob-b" d={BLOB} fill="url(#ag-blob)" /><path class="ag-blob-a" d={BLOB} fill="url(#ag-blob)" /><circle r="62" fill="url(#ag-core)" /><path class="ag-think" d="M-27 9H27" stroke="#35BFE3" stroke-width="10" stroke-linecap="round" /></g></g>}
+    </g></g>
+  </svg>
+</span>

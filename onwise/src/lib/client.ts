@@ -1,6 +1,7 @@
 // Small client script shared by all pages. No framework.
 
 import { initAppPhones } from './app-phone';
+import { initAgents } from './agents';
 import { initAllInOne, initFinder, initLimit, initOffice, initStory } from './motion';
 
 import { initAudience, initTheme } from './theme-audience';
@@ -229,6 +230,7 @@ export function initSite() {
   initLimit();
   initStory();
   initOffice();
+  initAgents();
   initGetDialog();
   initDialogs();
   initEvents();

@@ -1,0 +1,34 @@
+---
+/** The agent's states, shown by the character itself. Tap a state to see it. */
+import Agent from './Agent.astro';
+import data from '../content/agents.json';
+import type { Mood } from '../lib/agents';
+interface Props { idPrefix?: string }
+const { idPrefix = '' } = Astro.props;
+const states = data.states as { m: Mood; t: string; d: string }[];
+---
+<section class="section pt-6 md:pt-8" aria-labelledby={`${idPrefix}meet-h`}>
+  <div class="container-site">
+    <div class="max-w-2xl reveal">
+      <p class="eyebrow">{data.eyebrow}</p>
+      <h2 id={`${idPrefix}meet-h`} class="h-section mt-3">{data.title.split(/(?<=\.) /).map((l) => <span class="block">{l} </span>)}</h2>
+      <p class="lead mt-4">{data.lead}</p>
+    </div>
+    <div class="moods reveal mt-10 md:mt-12" data-meet>
+      <div class="meet-stage">
+        <Agent mood={states[0].m} moods={states.map((s) => s.m)} size="clamp(150px, 20vw, 230px)" />
+        <div class="meet-say">
+          {states.map((s, i) => <p data-meet-text hidden={i !== 0}><b>{s.t}</b><span>{s.d}</span></p>)}
+        </div>
+      </div>
+      <div class="meet-grid" role="group" aria-label="Agent states">
+        {states.map((s, i) => (
+          <button type="button" class="meet-tile" data-meet-mood={s.m} aria-pressed={i === 0 ? 'true' : 'false'}>
+            <Agent mood={s.m} size="clamp(52px, 6.4vw, 84px)" delay={i * 0.7} />
+            <span>{s.t}</span>
+          </button>
+        ))}
+      </div>
+    </div>
+  </div>
+</section>

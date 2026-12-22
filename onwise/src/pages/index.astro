@@ -1,4 +1,6 @@
 ---
+import MeetAgent from '../components/MeetAgent.astro';
+import Agent from '../components/Agent.astro';
 import UseCases from '../components/UseCases.astro';
 import office from '../content/office.json';
 import Base from '../layouts/Base.astro';
@@ -41,11 +43,7 @@ const { hero, outcomes, club, allInOne, story, limit, bento, compare, control, p
         <ul class="hero-cards" aria-hidden="true">
           {hero.cards.map((c, i) => (
             <li class={`hero-card hero-card-${i}`}>
-              <span class="agent-tile hero-card-tile">
-                {i === 0 && <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 14l5-5 3 3 6-6M12 6h5v5"/></svg>}
-                {i === 1 && <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="10" cy="10" r="7.2"/><path d="M12.4 7.4c-.4-.8-1.3-1.2-2.4-1.2-1.4 0-2.4.7-2.4 1.8 0 2.5 5 1.3 5 3.9 0 1.1-1.1 1.9-2.6 1.9-1.2 0-2.1-.5-2.5-1.3M10 5v1.2M10 13.8V15"/></svg>}
-                {i === 2 && <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="4.5" width="13" height="12" rx="3"/><path d="M3.5 8.5h13M7 3v3M13 3v3M7.5 12.5l1.8 1.6 3.2-3.4"/></svg>}
-              </span>
+              <Agent mood={(['excited', 'done', 'listening'] as const)[i]} size="46px" delay={i} />
               <span class="min-w-0">
                 <span class="block text-[12px] font-semibold text-ink-2">{c.who} <span class="chip chip-example ml-1">Example</span></span>
                 <span class="block truncate text-[14px] font-semibold">{c.what}</span>
@@ -54,6 +52,9 @@ const { hero, outcomes, club, allInOne, story, limit, bento, compare, control, p
             </li>
           ))}
         </ul>
+        <button type="button" class="hero-agent" data-agent-play="listening happy curious loves surprised gotit excited" aria-label="Your agent. Tap for another mood.">
+          <Agent mood="listening" moods={['happy', 'curious', 'loves', 'surprised', 'gotit', 'excited']} size="100px" />
+        </button>
         <div class="phone-enter"><AppPhone start="deal" eager /></div>
       </div>
     </div>
@@ -105,6 +106,8 @@ const { hero, outcomes, club, allInOne, story, limit, bento, compare, control, p
       <p class="mt-10 text-center text-[13px] text-ink-2"><span class="chip chip-example">Example</span> <span class="ml-1">Real app screens with demo companies and data.</span></p>
     </div>
   </section>
+
+  <MeetAgent />
 
   <AgentLimit data={limit} />
 
@@ -218,7 +221,7 @@ const { hero, outcomes, club, allInOne, story, limit, bento, compare, control, p
           { src: 'Finance agent', t: 'Pay the Kinto Cloud invoice', d: 'S$4,200, due tomorrow.', b: 'Pay with Face ID' },
         ].map((c, i) => (
           <div class={`approve-card approve-card-${i}`}>
-            <p class="text-[12px] font-semibold text-ink-2">{c.src} <span class="chip chip-example ml-1">Example</span></p>
+            <p class="approve-top text-[12px] font-semibold text-ink-2"><Agent mood="needs" moods={['done']} size="44px" still /><span>{c.src} <span class="chip chip-example ml-1">Example</span></span></p>
             <p class="mt-1.5 text-[17px] font-semibold leading-tight tracking-[-0.02em] text-ink">{c.t}</p>
             <p class="mt-1 text-[14px] text-ink-2">{c.d}</p>
             <div class="mt-4 flex gap-2">
@@ -251,8 +254,12 @@ const { hero, outcomes, club, allInOne, story, limit, bento, compare, control, p
   <!-- Final CTA: one button, the dialog asks the rest -->
   <section class="pb-20 md:pb-28" aria-labelledby="final-h">
     <div class="container-site">
-      <div class="final-cta reveal">
+      <div class="final-cta has-crew reveal">
         <div class="aurora aurora-soft" aria-hidden="true"><span></span><span></span></div>
+        <div class="final-crew" aria-hidden="true">
+          <span><Agent mood="happy" size="clamp(72px, 9vw, 116px)" /><Agent mood="curious" size="clamp(60px, 7vw, 92px)" delay={1.3} /></span>
+          <span><Agent mood="gotit" size="clamp(72px, 9vw, 116px)" delay={2.1} /></span>
+        </div>
         <div class="relative">
           <img src="/brand/mark-dark.png" alt="" width="56" height="56" class="mx-auto h-14 w-14 final-mark" />
           <h2 id="final-h" class="h-section mt-6">{finalCta.title}</h2>
