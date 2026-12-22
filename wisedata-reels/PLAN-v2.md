@@ -410,6 +410,37 @@
 - **Расчёт:** 66 минут в день × 5 дней × 20 человек = 110 часов в неделю, больше двух полных ставок. Источник: опрос Notion, 1 000 офисных сотрудников Сингапура, самооценка; дата опроса не найдена.
 - **Проверить:** пилот платный (бесплатна только диагностика), «hardware you own» верно для установки на своём узле. Цена вплоть до лимита людей в плане.
 
+### 24. The Most Expensive Assistant
+
+**OnWise, личная боль владельца** · для кого: владелец, CEO · 57 с (160 слов) · снят в `24-expensive-assistant` по прямому поручению · мужской голос
+
+> The most expensive assistant in your company is you.
+>
+> You chase the replies, you check the invoices, you answer at eleven at night, and the day you stop, everything stops.
+>
+> You built a company to be free, and it became the one job you can't quit.
+>
+> So let's take you out of the middle.
+>
+> With OnWise, finance, sales and operations each get an AI lead. They read what comes in, prepare the next step, and keep working while you sleep.
+>
+> You wake up, and forty-seven messages are now three decisions, with money and risk first.
+>
+> You see what's at stake, you tap approve, and you get on with your day.
+>
+> It's all encrypted, and nothing is paid or signed without you.
+>
+> Now try this tonight. Put your phone away for one hour, then count what waited for you.
+>
+> That's the list we start with.
+>
+> The diagnosis is free, at wisedata.sg. In two minutes, you'll see what can run without you.
+
+- **Что покупает клиент:** компанию, которая работает, когда он выключил телефон. OnWise это средство.
+- **На экране:** бейдж «Assistant» переворачивается, на обороте «You» → все запросы сходятся на владельце, он останавливается, и вместе с ним останавливаются картинка и музыка → заявление на отпуск самому себе, «Declined» → владельца вынимают из середины → ночь, утро, 47 сообщений стали тремя решениями → в финале то же заявление с печатью «Approved».
+- **Почему сработает:** боль личная, а не корпоративная. Задание «убери телефон на час» зритель может выполнить сегодня, и результат сам приводит его к диагностике.
+- **Проверить:** ночная работа агентов требует собственного узла компании (так на сайте). 47, 3 и S$14,000 это пример.
+
 ## 6. Порядок выпуска
 
 Боль, деньги и доверие чередуем, чтобы лента не повторялась.
