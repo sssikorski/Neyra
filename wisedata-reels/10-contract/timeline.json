@@ -1,0 +1,691 @@
+{
+ "dur": 53.45,
+ "cues": {
+  "hook": {
+   "start": 0.35,
+   "end": 4.633,
+   "text": "Last night, a contract you meant to cancel renewed itself for another year.",
+   "words": [
+    [
+     "Last",
+     0.35
+    ],
+    [
+     "night,",
+     0.63
+    ],
+    [
+     "a",
+     1.25
+    ],
+    [
+     "contract",
+     1.35
+    ],
+    [
+     "you",
+     1.79
+    ],
+    [
+     "meant",
+     1.99
+    ],
+    [
+     "to",
+     2.13
+    ],
+    [
+     "cancel",
+     2.33
+    ],
+    [
+     "renewed",
+     2.69
+    ],
+    [
+     "itself",
+     3.09
+    ],
+    [
+     "for",
+     3.51
+    ],
+    [
+     "another",
+     3.75
+    ],
+    [
+     "year.",
+     4.03
+    ]
+   ],
+   "sentences": [
+    {
+     "text": "Last night, a contract you meant to cancel renewed itself for another year.",
+     "start": 0.35,
+     "end": 4.43
+    }
+   ]
+  },
+  "page": {
+   "start": 5.133,
+   "end": 10.36,
+   "text": "The notice date was on page fourteen, in a folder nobody had opened since the day it was signed.",
+   "words": [
+    [
+     "The",
+     5.133
+    ],
+    [
+     "notice",
+     5.25
+    ],
+    [
+     "date",
+     5.49
+    ],
+    [
+     "was",
+     5.75
+    ],
+    [
+     "on",
+     5.89
+    ],
+    [
+     "page",
+     6.13
+    ],
+    [
+     "fourteen,",
+     6.29
+    ],
+    [
+     "in",
+     7.33
+    ],
+    [
+     "a",
+     7.55
+    ],
+    [
+     "folder",
+     7.69
+    ],
+    [
+     "nobody",
+     8.03
+    ],
+    [
+     "had",
+     8.41
+    ],
+    [
+     "opened",
+     8.65
+    ],
+    [
+     "since",
+     8.91
+    ],
+    [
+     "the",
+     9.17
+    ],
+    [
+     "day",
+     9.37
+    ],
+    [
+     "it",
+     9.53
+    ],
+    [
+     "was",
+     9.63
+    ],
+    [
+     "signed.",
+     9.77
+    ]
+   ],
+   "sentences": [
+    {
+     "text": "The notice date was on page fourteen, in a folder nobody had opened since the day it was signed.",
+     "start": 5.133,
+     "end": 10.15
+    }
+   ]
+  },
+  "ask": {
+   "start": 11.06,
+   "end": 16.05,
+   "text": "Now imagine asking your office one question: what renews in the next ninety days?",
+   "words": [
+    [
+     "Now",
+     11.075
+    ],
+    [
+     "imagine",
+     11.235
+    ],
+    [
+     "asking",
+     11.535
+    ],
+    [
+     "your",
+     11.955
+    ],
+    [
+     "office",
+     12.155
+    ],
+    [
+     "one",
+     12.455
+    ],
+    [
+     "question:",
+     12.755
+    ],
+    [
+     "what",
+     13.815
+    ],
+    [
+     "renews",
+     13.995
+    ],
+    [
+     "in",
+     14.575
+    ],
+    [
+     "the",
+     14.675
+    ],
+    [
+     "next",
+     14.795
+    ],
+    [
+     "ninety",
+     15.055
+    ],
+    [
+     "days?",
+     15.355
+    ]
+   ],
+   "sentences": [
+    {
+     "text": "Now imagine asking your office one question: what renews in the next ninety days?",
+     "start": 11.075,
+     "end": 15.815
+    }
+   ]
+  },
+  "read": {
+   "start": 16.65,
+   "end": 26.038,
+   "text": "Wise Office reads every contract in that folder and gives you the list, with the supplier, the date, the notice period, and the clause it came from.",
+   "words": [
+    [
+     "Wise",
+     16.82
+    ],
+    [
+     "Office",
+     16.98
+    ],
+    [
+     "reads",
+     17.3
+    ],
+    [
+     "every",
+     17.72
+    ],
+    [
+     "contract",
+     18.12
+    ],
+    [
+     "in",
+     18.64
+    ],
+    [
+     "that",
+     18.84
+    ],
+    [
+     "folder",
+     19.0
+    ],
+    [
+     "and",
+     19.38
+    ],
+    [
+     "gives",
+     20.06
+    ],
+    [
+     "you",
+     20.24
+    ],
+    [
+     "the",
+     20.44
+    ],
+    [
+     "list,",
+     20.58
+    ],
+    [
+     "with",
+     20.92
+    ],
+    [
+     "the",
+     21.28
+    ],
+    [
+     "supplier,",
+     21.44
+    ],
+    [
+     "the",
+     22.34
+    ],
+    [
+     "date,",
+     22.5
+    ],
+    [
+     "the",
+     23.18
+    ],
+    [
+     "notice",
+     23.3
+    ],
+    [
+     "period,",
+     23.6
+    ],
+    [
+     "and",
+     24.48
+    ],
+    [
+     "the",
+     24.76
+    ],
+    [
+     "clause",
+     24.9
+    ],
+    [
+     "it",
+     25.14
+    ],
+    [
+     "came",
+     25.36
+    ],
+    [
+     "from.",
+     25.58
+    ]
+   ],
+   "sentences": [
+    {
+     "text": "Wise Office reads every contract in that folder and gives you the list, with the supplier, the date, the notice period, and the clause it came from.",
+     "start": 16.82,
+     "end": 25.88
+    }
+   ]
+  },
+  "choose": {
+   "start": 26.488,
+   "end": 31.235,
+   "text": "You choose the ones you want to leave, and it reminds you while there is still time to say no.",
+   "words": [
+    [
+     "You",
+     26.488
+    ],
+    [
+     "choose",
+     26.642
+    ],
+    [
+     "the",
+     26.882
+    ],
+    [
+     "ones",
+     27.062
+    ],
+    [
+     "you",
+     27.242
+    ],
+    [
+     "want",
+     27.402
+    ],
+    [
+     "to",
+     27.582
+    ],
+    [
+     "leave,",
+     27.742
+    ],
+    [
+     "and",
+     28.402
+    ],
+    [
+     "it",
+     28.702
+    ],
+    [
+     "reminds",
+     28.782
+    ],
+    [
+     "you",
+     29.142
+    ],
+    [
+     "while",
+     29.382
+    ],
+    [
+     "there",
+     29.562
+    ],
+    [
+     "is",
+     29.702
+    ],
+    [
+     "still",
+     29.842
+    ],
+    [
+     "time",
+     30.042
+    ],
+    [
+     "to",
+     30.342
+    ],
+    [
+     "say",
+     30.542
+    ],
+    [
+     "no.",
+     30.762
+    ]
+   ],
+   "sentences": [
+    {
+     "text": "You choose the ones you want to leave, and it reminds you while there is still time to say no.",
+     "start": 26.488,
+     "end": 31.082
+    }
+   ]
+  },
+  "private": {
+   "start": 31.885,
+   "end": 39.379,
+   "text": "Your contracts are encrypted on your own devices, and a private model on your own hardware reads them, so they stay inside your company.",
+   "words": [
+    [
+     "Your",
+     31.885
+    ],
+    [
+     "contracts",
+     32.046
+    ],
+    [
+     "are",
+     32.506
+    ],
+    [
+     "encrypted",
+     32.746
+    ],
+    [
+     "on",
+     33.126
+    ],
+    [
+     "your",
+     33.386
+    ],
+    [
+     "own",
+     33.546
+    ],
+    [
+     "devices,",
+     33.706
+    ],
+    [
+     "and",
+     34.226
+    ],
+    [
+     "a",
+     34.726
+    ],
+    [
+     "private",
+     34.846
+    ],
+    [
+     "model",
+     35.166
+    ],
+    [
+     "on",
+     35.506
+    ],
+    [
+     "your",
+     35.686
+    ],
+    [
+     "own",
+     35.806
+    ],
+    [
+     "hardware",
+     35.986
+    ],
+    [
+     "reads",
+     36.406
+    ],
+    [
+     "them,",
+     36.726
+    ],
+    [
+     "so",
+     37.306
+    ],
+    [
+     "they",
+     37.886
+    ],
+    [
+     "stay",
+     38.026
+    ],
+    [
+     "inside",
+     38.306
+    ],
+    [
+     "your",
+     38.666
+    ],
+    [
+     "company.",
+     38.866
+    ]
+   ],
+   "sentences": [
+    {
+     "text": "Your contracts are encrypted on your own devices, and a private model on your own hardware reads them, so they stay inside your company.",
+     "start": 31.885,
+     "end": 39.226
+    }
+   ]
+  },
+  "result": {
+   "start": 40.129,
+   "end": 43.161,
+   "text": "One question, and next year is your decision again.",
+   "words": [
+    [
+     "One",
+     40.166
+    ],
+    [
+     "question,",
+     40.346
+    ],
+    [
+     "and",
+     41.346
+    ],
+    [
+     "next",
+     41.566
+    ],
+    [
+     "year",
+     41.806
+    ],
+    [
+     "is",
+     42.026
+    ],
+    [
+     "your",
+     42.166
+    ],
+    [
+     "decision",
+     42.286
+    ],
+    [
+     "again.",
+     42.646
+    ]
+   ],
+   "sentences": [
+    {
+     "text": "One question, and next year is your decision again.",
+     "start": 40.166,
+     "end": 43.026
+    }
+   ]
+  },
+  "brand": {
+   "start": 43.861,
+   "end": 51.649,
+   "text": "Find out where your team is losing time and money. The diagnosis is free, at wisedata.sg.",
+   "words": [
+    [
+     "Find",
+     43.861
+    ],
+    [
+     "out",
+     44.104
+    ],
+    [
+     "where",
+     44.324
+    ],
+    [
+     "your",
+     44.504
+    ],
+    [
+     "team",
+     44.644
+    ],
+    [
+     "is",
+     44.944
+    ],
+    [
+     "losing",
+     45.204
+    ],
+    [
+     "time",
+     45.464
+    ],
+    [
+     "and",
+     45.864
+    ],
+    [
+     "money.",
+     46.124
+    ],
+    [
+     "The",
+     47.584
+    ],
+    [
+     "diagnosis",
+     47.804
+    ],
+    [
+     "is",
+     48.204
+    ],
+    [
+     "free,",
+     48.624
+    ],
+    [
+     "at",
+     48.964
+    ],
+    [
+     "wisedata.sg.",
+     49.824
+    ]
+   ],
+   "sentences": [
+    {
+     "text": "Find out where your team is losing time and money.",
+     "start": 43.861,
+     "end": 46.424
+    },
+    {
+     "text": "The diagnosis is free, at wisedata.sg.",
+     "start": 47.584,
+     "end": 51.344
+    }
+   ]
+  },
+  "impact": 10.76
+ }
+}
