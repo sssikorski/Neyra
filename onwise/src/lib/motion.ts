@@ -149,6 +149,7 @@ export function initStory() {
   let visible = false;
   let paused = matchMedia('(prefers-reduced-motion: reduce)').matches;
   let holdUntil = 0;
+  let waited = 0;
 
   const restart = (el: Element | undefined) => {
     if (!el) return;
@@ -166,6 +167,7 @@ export function initStory() {
     restart(steps[active]);
     restart(bars[active]);
     phone?.__app?.go(steps[active].dataset.step!, 'seg');
+    phone?.__app?.load([steps[(active + 1) % steps.length].dataset.step!]);
   };
   const running = () => visible && !paused && !document.hidden && Date.now() >= holdUntil;
   const syncPaused = () => story.classList.toggle('is-paused', !running());
@@ -174,6 +176,15 @@ export function initStory() {
     syncPaused();
     if (!visible || paused || document.hidden) return;
     timer = window.setTimeout(() => {
+      // On a slow connection the step waits for its screen, for up to five seconds more.
+      const next = steps[(active + 1) % steps.length].dataset.step!;
+      const api = phone?.__app;
+      if (running() && api && !api.has(next) && waited < 5000) {
+        api.load([next]);
+        waited += 250;
+        return schedule(250);
+      }
+      waited = 0;
       if (running()) setActive(active + 1);
       schedule(running() ? STEP_MS : 500);
     }, ms);
@@ -202,7 +213,7 @@ export function initStory() {
   });
   if (paused) pauseBtn?.setAttribute('aria-pressed', 'true');
   new IntersectionObserver((entries) => {
-    for (const e of entries) { visible = e.isIntersecting; schedule(); }
+    for (const e of entries) { visible = e.isIntersecting; if (visible) phone?.__app?.load(steps.map((s) => s.dataset.step!)); schedule(); }
   }, { threshold: 0.4 }).observe(story);
   document.addEventListener('visibilitychange', () => schedule());
 }

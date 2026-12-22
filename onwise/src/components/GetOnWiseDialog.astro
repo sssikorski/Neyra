@@ -88,8 +88,12 @@ import { site } from '../lib/site';
   }
   .get-view:not([hidden]) { animation: view-in .35s cubic-bezier(.2, .9, .25, 1); }
   @keyframes view-in { from { opacity: 0; transform: translateX(16px); } to { opacity: 1; transform: none; } }
-  .get-choice { display: flex; align-items: center; gap: 14px; width: 100%; padding: 16px; border-radius: 20px; background: var(--well); text-align: left; cursor: pointer; transition: background-color .2s, transform .3s var(--ease-spring); }
-  .get-choice:hover { background: var(--well); }
+  .get-choice { display: flex; align-items: center; gap: 14px; width: 100%; padding: 16px; border-radius: 20px; background: var(--well); text-align: left; cursor: pointer; transition: background-color .2s, box-shadow .3s ease, transform .4s var(--ease-spring); }
+  @media (hover: hover) {
+    .get-choice:hover { transform: scale(1.025); box-shadow: inset 0 0 0 1.5px var(--color-accent), 0 14px 28px -14px rgb(10 11 15 / .35); }
+    .get-choice > :first-child { transition: transform .4s var(--ease-spring); }
+    .get-choice:hover > :first-child { transform: scale(1.08) rotate(-3deg); }
+  }
   .get-choice:active { transform: scale(.985); }
   .get-choice-icon { display: grid; place-items: center; width: 44px; height: 44px; flex: none; border-radius: 14px; background: var(--color-ink); color: var(--on-ink); }
   .get-choice-logo { width: 44px; height: 44px; flex: none; border-radius: 12px; }

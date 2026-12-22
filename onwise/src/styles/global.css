@@ -210,7 +210,7 @@
   .reveal { opacity: 1; transform: none; }
 }
 
-dialog::backdrop { background: rgb(var(--tint) / 0.45); backdrop-filter: blur(4px); }
+dialog::backdrop { background: rgb(10 11 15 / 0.55); backdrop-filter: blur(4px); }
 
 /* ================= Motion & home ================= */
 @layer components {
@@ -251,7 +251,7 @@ dialog::backdrop { background: rgb(var(--tint) / 0.45); backdrop-filter: blur(4p
   .hero-cards { position: absolute; inset: 0; z-index: 3; pointer-events: none; }
   .hero-card {
     position: absolute; display: flex; align-items: center; gap: 12px; width: 330px; padding: 12px 14px 12px 12px; border-radius: 22px;
-    background: rgb(var(--glass) / .86); backdrop-filter: blur(18px) saturate(1.4); -webkit-backdrop-filter: blur(18px) saturate(1.4);
+    background: rgb(var(--glass) / .985); backdrop-filter: blur(28px) saturate(1.4); -webkit-backdrop-filter: blur(28px) saturate(1.4);
     box-shadow: inset 0 0 0 1px rgb(var(--glass) / .7), 0 1px 2px rgb(10 11 15 / .06), 0 18px 40px -8px rgb(10 11 15 / .18);
     opacity: 0; animation: card-in .9s var(--ease-spring) both, card-bob 6s ease-in-out infinite;
   }
@@ -467,8 +467,7 @@ dialog::backdrop { background: rgb(var(--tint) / 0.45); backdrop-filter: blur(4p
   .app-tile-icon.is-onwise { background: linear-gradient(160deg, #3D66FF, #2C55F0); color: #fff; }
   .app-tile-icon.is-lg { width: 56px; height: 56px; border-radius: 16px; }
   .app-tile-name { font-size: 12.5px; font-weight: 600; line-height: 1.15; text-align: center; }
-  @media (max-width: 639px) { .app-tile-badge { position: static !important; margin-top: -2px; } }
-  .app-tile-badge { position: absolute; top: 6px; right: 6px; font-size: 9.5px; font-weight: 800; padding: 1px 6px; border-radius: 99px; background: rgb(var(--acc) / .1); color: var(--color-accent); }
+  .app-tile-badge { position: absolute; z-index: 1; top: -8px; right: 8px; font-size: 10.5px; font-weight: 700; line-height: 1; padding: 4px 8px; border-radius: 99px; background: var(--color-accent); color: var(--on-accent); box-shadow: 0 4px 10px -3px rgb(var(--acc) / .5); }
   .apps-detail { border-radius: 28px; background: var(--surface); padding: 26px; box-shadow: var(--shadow-soft); }
   .app-panel:not([hidden]) { animation: view-in .4s var(--ease-sheet); }
   @keyframes view-in { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
@@ -908,6 +907,7 @@ html[data-theme="dark"] {
   html[data-theme="dark"] .field { background: var(--color-bg); }
   html[data-theme="dark"] .field:focus { background: #0E0F12; }
   html[data-theme="dark"] .aurora span:nth-child(3) { opacity: 0; }
+  html[data-theme="dark"] .hero-card { background: #2D2E35; box-shadow: inset 0 0 0 1px rgb(255 255 255 / .12), 0 18px 40px -8px rgb(0 0 0 / .7); }
   html[data-theme="dark"] .btn-primary { box-shadow: none; }
   html[data-theme="dark"] .btn-shine::after { background: linear-gradient(110deg, transparent 30%, rgb(44 85 240 / .28) 50%, transparent 70%); }
   html[data-theme="dark"] .dark-section { background-color: #0F1013; }

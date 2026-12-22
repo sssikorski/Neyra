@@ -16,7 +16,7 @@ interface AppData {
   fx: Record<string, Fx[]>;
 }
 interface Config { tour: [string, string][]; start: string }
-export interface PhoneApi { go: (id: string, kind?: Kind) => void }
+export interface PhoneApi { go: (id: string, kind?: Kind) => void; load: (ids: string[]) => void; has: (id: string) => boolean }
 
 // The single-file preview brings its own screens and map.
 interface Preview { __screenSrc?: (id: string, dark: boolean) => string; __appData?: Promise<AppData> }
@@ -135,16 +135,22 @@ function initPhone(root: HTMLElement) {
 
   /** Load the screens one tap away, so they open at once. */
   const loaded = new Set<string>();
+  const arrived = new Map<string, HTMLImageElement | null>(); // story screens stay in memory, so they are not fetched twice
+  const load = (ids: string[], priority: 'low' | 'high' = 'low') => ids.forEach((n) => {
+    const src = screenSrc(n);
+    if (loaded.has(src) && (priority === 'low' || arrived.get(src) !== null)) return;
+    loaded.add(src);
+    const im = new Image();
+    im.fetchPriority = priority;
+    im.onload = () => arrived.set(src, priority === 'high' ? im : null);
+    im.onerror = () => loaded.delete(src);
+    im.src = src;
+  });
   function preload(id: string) {
     const conn = (navigator as Navigator & { connection?: { saveData?: boolean } }).connection;
     if (conn?.saveData) return;
     const next = (cfg.hotspots[id] || []).flatMap((h) => (h.go ? [h.go] : []));
-    const run = () => [...new Set(next)].forEach((n) => {
-      const src = screenSrc(n);
-      if (loaded.has(src)) return;
-      loaded.add(src);
-      new Image().src = src;
-    });
+    const run = () => load(next);
     if ('requestIdleCallback' in window) window.requestIdleCallback(run, { timeout: 1500 });
     else setTimeout(run, 400);
   }
@@ -154,12 +160,21 @@ function initPhone(root: HTMLElement) {
     layer.className = 'app-layer';
     layer.dataset.screen = id;
     const img = new Image(W, H);
+    img.fetchPriority = 'high';
     img.src = screenSrc(id);
     img.alt = cfg.screens[id]?.alt || '';
     img.decoding = 'async';
     layer.appendChild(img);
     buildFx(layer, id);
     return { layer, img };
+  }
+
+  async function arrives(img: HTMLImageElement) {
+    try { await img.decode(); return true; } catch { /* try once more */ }
+    if (img.complete && img.naturalWidth) return true;
+    await new Promise((r) => setTimeout(r, 600));
+    img.src = `${img.src.split('#')[0]}#again`;
+    try { await img.decode(); return true; } catch { return img.complete && img.naturalWidth > 0; }
   }
 
   let toastTimer = 0;
@@ -178,7 +193,13 @@ function initPhone(root: HTMLElement) {
     busy = true;
     const old = stage.querySelector<HTMLElement>('.app-layer.is-current')!;
     const { layer, img } = layerFor(id);
-    try { await img.decode(); } catch { /* show anyway */ }
+    // The new screen shows only once its picture is ready. After two failed tries the phone stays where it is.
+    if (!(await arrives(img))) {
+      busy = false;
+      if (stack.length > 1 && stack[stack.length - 1].id === id) stack.pop();
+      if (pending) { const [pid, pk, ps] = pending; pending = null; go(pid, pk, ps); }
+      return;
+    }
     if ((kind === 'back' && leaving !== 'pop') || kind === 'expand') old.before(layer); else old.after(layer);
     layer.classList.add('is-current');
     old.classList.remove('is-current');
@@ -314,7 +335,15 @@ function initPhone(root: HTMLElement) {
     Object.assign(cfg, d);
     ready = true;
     const first = stage.querySelector<HTMLElement>('.app-layer.is-current');
-    if (first) buildFx(first, current);
+    if (first) {
+      // the radar and the switches wait for the picture under them
+      const id = current;
+      const shots = Array.from(first.querySelectorAll<HTMLImageElement>('img'));
+      let drawn = false;
+      const draw = () => { if (!drawn && first.isConnected) { drawn = true; buildFx(first, id); } };
+      if (shots.some((s) => s.complete && s.naturalWidth)) draw();
+      else shots.forEach((s) => s.addEventListener('load', draw, { once: true }));
+    }
     renderHotspots();
     waiting?.();
     waiting = null;
@@ -333,12 +362,20 @@ function initPhone(root: HTMLElement) {
   }, { threshold: 0.35 });
   io.observe(root);
   window.addEventListener('themechange', () => {
-    stage.querySelectorAll<HTMLImageElement>('.app-layer > img:not(.scr-l):not(.scr-d)').forEach((img) => { img.src = screenSrc(img.closest<HTMLElement>('.app-layer')!.dataset.screen!); });
+    stage.querySelectorAll<HTMLImageElement>('.app-layer > img:not(.scr-l):not(.scr-d)').forEach(async (img) => {
+      // keep the old picture until the one for the new theme is ready
+      const next = new Image();
+      const src = screenSrc(img.closest<HTMLElement>('.app-layer')!.dataset.screen!);
+      next.src = src;
+      if (await arrives(next)) img.src = src;
+    });
     if (ready && visible) preload(current);
   });
   document.addEventListener('visibilitychange', () => { if (!document.hidden && visible) schedule(1200); });
 
   (root as HTMLElement & { __app?: PhoneApi }).__app = {
+    load: (ids) => load(ids, 'high'),
+    has: (id) => arrived.has(screenSrc(id)),
     go: (id, kind = 'seg') => {
       const run = () => { stack = [{ id, kind: 'tab' }]; go(id, kind); };
       if (ready) run(); else waiting = run;
