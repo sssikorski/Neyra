@@ -28,7 +28,7 @@ def apply(text):
     text = text.replace(HERO_LINK, NEW_LINK, 1)
     text = text.replace('</head>', '<style id="dg-css">' + read('diag.css') + '</style>\n</head>', 1)
     prompt = 'window.DG_PROMPT=' + json.dumps(read('prompt_brief.txt').strip(), ensure_ascii=False).replace('</', '<\\/') + ';\n'
-    return text.replace('</body>', '<script id="dg-js">' + prompt + read('diag.js') + '</script>\n</body>', 1)
+    return text.replace('</body>', '<script id="dg-js">' + prompt + read('keywords.js') + read('diag.js') + '</script>\n</body>', 1)
 
 
 if __name__ == '__main__':

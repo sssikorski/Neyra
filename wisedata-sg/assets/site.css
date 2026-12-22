@@ -2603,7 +2603,7 @@ body{overflow-x:clip}
 .top .aps-nb{margin-inline-start:14px}
 .top .aps-nb+.lsw{margin-inline-start:8px}
 @media(max-width:400px){.nav-r .aps-nb,.nav-r .lsw-b{height:36px;min-width:36px;padding:0 8px}.nav-r .aps-nb,.nav-r .lsw{margin-inline-start:6px}}
-@media(max-width:400px){html[dir=rtl] .nav-r{gap:4px}html[dir=rtl] .nav-r .btn{padding:8px 9px;font-size:12px}html[dir=rtl] .nav-r .aps-nb,html[dir=rtl] .nav-r .lsw{margin-inline-start:2px}}
+@media(max-width:520px){html[dir=rtl] .nav-r>.btn-primary{display:none!important}}
 @media(max-width:520px){.top .aps-nb{display:none}}
 
 .dg{position:relative;overflow:hidden}

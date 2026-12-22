@@ -82,28 +82,32 @@ document.getElementById('dgPrompt').addEventListener('click',async function(){
     try{ok=document.execCommand('copy')}catch(_){}a.remove()}
   this.querySelector('span').textContent=ok?'Copied':'Copy failed';var b=this;setTimeout(function(){b.querySelector('span').textContent='Ask your LLM, copy prompt'},2000)});
 
-function teamSize(t){var m=t.match(/(\d[\d,]*)\s*(?:-|to)?\s*(?:\d+\s*)?(?:-?person|people|staff|employees|lawyers|accountants|doctors|members|fte)/i)||t.match(/team of (\d[\d,]*)/i);
-  return m?parseInt(m[1].replace(/,/g,''),10):0}
+var KW=window.DG_KW;
+function either(a,b,t){return a.test(t)||b.test(t)}
+function teamSize(t){var m=t.match(/(\d[\d,]*)\s*(?:-|to)?\s*(?:\d+\s*)?(?:-?person|people|staff|employees|lawyers|accountants|doctors|members|fte)/i)||t.match(/team of (\d[\d,]*)/i)||t.match(KW.people);
+  return m?parseInt(m[1].replace(/[.,]/g,''),10):0}
 var TIERS=['Team','Business','Enterprise','Sovereign'],TIER_WHY=['up to 25 people','up to 100 people','up to 500 people','isolated deployment, by order form'];
 function plan(n,t){var k=-1,why='';
   if(n){k=n<=25?0:n<=100?1:n<=500?2:3;why=k<3?TIER_WHY[k]:'over 500 people, scoped by order form'}
-  if(/\b(own|private|local) (models?|llms?|gpus?)\b|\bgpu|dedicated node|on.?prem|own (server|hardware|infrastructure)/i.test(t||'')&&k<2){k=2;why='own node and private models'}
-  if(/air.?gap|isolated|offline|no internet|sovereign|government|ministry|central bank|defen[cs]e/i.test(t||'')&&k<3){k=3;why=TIER_WHY[3]}
+  if((/\b(own|private|local) (models?|llms?|gpus?)\b|\bgpu|dedicated node|on.?prem|own (server|hardware|infrastructure)/i.test(t||'')||KW.own.test(t||''))&&k<2){k=2;why='own node and private models'}
+  if(either(/air.?gap|isolated|offline|no internet|sovereign|government|ministry|central bank|defen[cs]e/i,KW.iso,t||'')&&k<3){k=3;why=TIER_WHY[3]}
   return k<0?null:[TIERS[k],why]}
-function deploy(t){if(/air.?gap|isolated|offline|no internet|no outside/i.test(t))return['Isolated deployment (Sovereign).',0];
-  if(/on.?prem|premises|own (server|hardware|infrastructure)|in.?house|must stay|singapore/i.test(t))return['On hardware you own.',0];
+function deploy(t){if(either(/air.?gap|isolated|offline|no internet|no outside/i,KW.iso,t))return['Isolated deployment (Sovereign).',0];
+  if(either(/on.?prem|premises|own (server|hardware|infrastructure)|in.?house|must stay|singapore/i,KW.own,t))return['On hardware you own.',0];
   return['Deployment to be chosen with you.',1]}
-function quotes(t){return t.split(/(?<=[.!?])\s+|\n+/).filter(function(s){return PAIN.test(s)&&s.length>20}).slice(0,2).map(function(s){s=s.trim();return s.length>240?s.slice(0,237)+'…':s})}
+/* a CJK or Korean character says about as much as two or three Latin letters */
+function weight(s){return s.length+(s.match(/[\u3040-\u30ff\u3400-\u9fff\uac00-\ud7af]/g)||[]).length}
+function quotes(t){return t.split(/(?<=[.!?؟])\s+|(?<=[。！？])|\n+/).filter(function(s){return either(PAIN,KW.pain,s)&&weight(s)>20}).slice(0,2).map(function(s){s=s.trim();return s.length>240?s.slice(0,237)+'…':s})}
 
 function diagnose(t){
-  var hits=DOMAINS.map(function(d){var m=t.match(new RegExp(d.rx.source,'ig'));return{d:d,n:m?m.length:0}}).filter(function(h){return h.n}).sort(function(a,b){return b.n-a.n}).slice(0,3);
+  var hits=DOMAINS.map(function(d,i){var m=t.match(new RegExp(d.rx.source+'|'+KW.d[i].source,'ig'));return{d:d,n:m?m.length:0}}).filter(function(h){return h.n}).sort(function(a,b){return b.n-a.n}).slice(0,3);
   var apps=[];hits.forEach(function(h){h.d.apps.forEach(function(a){if(apps.indexOf(a)<0)apps.push(a)})});if(!hits.length)apps=['terminal','agents'];
   var sys=[];(t.match(SYS)||[]).forEach(function(s){s=s.toLowerCase();if(/^(erp|crm|api|emr|ehr|hris)$/.test(s))s=s.toUpperCase();if(sys.indexOf(s)<0)sys.push(s)});
   var n=teamSize(t);return{hits:hits,apps:apps.slice(0,5),sys:sys,size:n,plan:plan(n,t),dep:deploy(t),q:quotes(t)}}
 
 function render(m){
   var i=0,h='';function st(){return' style="--i:'+(i++)+'"'}
-  h+='<div class="dg-rh"'+st()+'><span class="hm-k">Your diagnosis</span><div class="dg-heard">'+(m.hits.length?m.hits.map(function(x){return'<span class="dg-tag">'+esc(x.d.t)+'</span>'}).join(''):'<span class="dg-tag">A process to look at closely</span>')+(m.size?'<span class="dg-tag dg-tag2">'+m.size+' people</span>':'')+'</div></div>';
+  h+='<div class="dg-rh"'+st()+'><span class="hm-k">Your diagnosis</span><div class="dg-heard">'+(m.hits.length?m.hits.map(function(x){return'<span class="dg-tag">'+esc(x.d.t)+'</span>'}).join(''):'<span class="dg-tag">A process to look at closely</span>')+(m.size?'<span class="dg-tag dg-tag2">'+m.size+' '+(KW.unit[document.documentElement.lang.slice(0,2)]||'people')+'</span>':'')+'</div></div>';
   if(m.q.length)h+='<div class="dg-blk dg-k0"'+st()+'><h4>Where time is lost</h4>'+m.q.map(function(s){return'<blockquote>'+esc(s)+'</blockquote>'}).join('')+'</div>';
   h+='<div class="dg-blk dg-k2"'+st()+'><h4><i>Start here</i>What to automate</h4><ul>'+(m.hits.length?m.hits.map(function(x){return'<li><b>'+esc(x.d.t)+'.</b> '+esc(x.d.wf)+' <a href="'+x.d.link[1]+'">'+esc(x.d.link[0])+'</a></li>'}).join(''):'<li>No standard match yet. Send it to us and we will tell you if it fits.</li>')+'</ul></div>';
   h+='<div class="dg-blk dg-k1"'+st()+'><h4><i>Ready now</i>What runs today</h4><div class="dg-apps">'+m.apps.map(function(a){var p=APPS[a];return'<a class="dg-app" href="'+p[2]+'"><b>'+esc(p[0])+'</b><span>'+esc(p[1])+'</span></a>'}).join('')+'</div></div>';
@@ -122,7 +126,7 @@ function summary(m){return['Areas: '+(m.hits.map(function(x){return x.d.t}).join
 root.addEventListener('click',function(e){
   var g=e.target.closest('[data-go]');if(g){go(1);txt.focus();return}
   if(e.target.closest('#dgRun')){var t=txt.value.trim();
-    if(t.length<60){err.textContent='Tell us a bit more.';txt.focus();return}
+    if(weight(t)<60){err.textContent='Tell us a bit more.';txt.focus();return}
     err.textContent='';micOff();go(2);result=diagnose(t);out.innerHTML='';scan.hidden=false;
     txt.blur();if(root.getBoundingClientRect().top<0)root.scrollIntoView({block:'start'});
     setTimeout(function(){scan.hidden=true;render(result)},RM?0:1600);return}

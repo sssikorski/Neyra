@@ -32,7 +32,7 @@ def _read(*parts: str) -> str:
 CSS = '\n'.join([_read(HERE, 'apps.css'), _read(DIAG, 'diag.css'), _read(HERE, 'usecases.css')])
 BRIEF_PROMPT = _read(DIAG, 'prompt_brief.txt').strip()
 JS = '\n'.join([_read(HERE, 'apps.js'), _read(HERE, 'usecases.js'),
-                 'window.DG_PROMPT=' + json.dumps(BRIEF_PROMPT, ensure_ascii=False).replace('</', '<\\/') + ';', _read(DIAG, 'diag.js')])
+                 'window.DG_PROMPT=' + json.dumps(BRIEF_PROMPT, ensure_ascii=False).replace('</', '<\\/') + ';', _read(DIAG, 'keywords.js'), _read(DIAG, 'diag.js')])
 
 
 def diag_block() -> str:
