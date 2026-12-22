@@ -25,7 +25,6 @@ const plausibleSrc = import.meta.env.PUBLIC_PLAUSIBLE_SRC || 'https://plausible.
     <meta name="description" content={description} />
     <link rel="canonical" href={canonical} />
     {noindex && <meta name="robots" content="noindex" />}
-    <meta name="theme-color" content="#F4F5F7" />
     <link rel="icon" href="/favicon.png" type="image/png" />
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
     <link rel="sitemap" href="/sitemap-index.xml" />
@@ -47,7 +46,11 @@ const plausibleSrc = import.meta.env.PUBLIC_PLAUSIBLE_SRC || 'https://plausible.
         try { t = localStorage.getItem('theme'); } catch (e) {}
         if (t !== 'dark' && t !== 'light') t = matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
         d.dataset.theme = t;
-        document.querySelector('meta[name="theme-color"]').content = t === 'dark' ? '#222326' : '#F4F5F7';
+        // written here, not in the markup, so a dark page has no light value to start from
+        var m = document.createElement('meta');
+        m.name = 'theme-color';
+        m.content = t === 'dark' ? '#222326' : '#F4F5F7';
+        document.head.appendChild(m);
       })(document.documentElement);
     </script>
     {plausibleDomain && (
@@ -58,6 +61,7 @@ const plausibleSrc = import.meta.env.PUBLIC_PLAUSIBLE_SRC || 'https://plausible.
     )}
   </head>
   <body>
+    <div class="bar-tint" aria-hidden="true"></div>
     <a href="#main" class="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-50 focus:rounded-full focus:bg-ink focus:px-4 focus:py-2 focus:text-[var(--on-ink)]">Skip to content</a>
     <Nav />
     <main id="main">

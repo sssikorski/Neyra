@@ -882,6 +882,12 @@ html[data-theme="dark"] {
 }
 @layer components {
   .site-header { background: rgb(var(--header) / .8); }
+  /* iPhone and iPad: a strip in the header's own colour that Safari reads for the status bar. */
+  .bar-tint { display: none; }
+  @supports (-webkit-touch-callout: none) {
+    .bar-tint { display: block; position: fixed; z-index: 45; top: 0; left: 0; right: 0; height: 8px; background-color: rgb(var(--header)); }
+    .site-header { background: rgb(var(--header)); backdrop-filter: none; -webkit-backdrop-filter: none; }
+  }
   /* Phones: solid, because Safari paints the status bar with this colour. */
   @media (max-width: 767px) { .site-header { background: rgb(var(--header)); backdrop-filter: none; -webkit-backdrop-filter: none; } }
   .theme-btn { position: relative; flex: none; display: grid; place-items: center; width: 44px; height: 44px; border-radius: 50%; color: var(--color-ink); cursor: pointer; transition: background-color .2s ease, transform .3s var(--ease-spring); -webkit-tap-highlight-color: transparent; }

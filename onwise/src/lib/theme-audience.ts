@@ -4,31 +4,27 @@
 export function initTheme() {
   const root = document.documentElement;
   const ios = CSS.supports('-webkit-touch-callout', 'none');
-  // Safari on iPhone keeps the old status bar colour until the bar's page colour is read again.
-  const paintBar = (t: string) => {
-    const old = document.querySelector('meta[name="theme-color"]');
+  // Safari on iPhone colours the status bar from the fixed element at the top and keeps that first colour
+  // for as long as the element lives. A new strip each time makes it read the colour again.
+  const paintBar = () => {
+    const color = root.dataset.theme === 'dark' ? '#222326' : '#F4F5F7';
     const meta = document.createElement('meta');
     meta.name = 'theme-color';
-    meta.content = t === 'dark' ? '#222326' : '#F4F5F7';
-    old?.remove();
+    meta.content = color;
+    document.querySelectorAll('meta[name="theme-color"]').forEach((m) => m.remove());
     document.head.appendChild(meta);
-    if (!ios) return;
-    const header = document.querySelector<HTMLElement>('.site-header');
-    requestAnimationFrame(() => {
-      const y = scrollY;
-      if (y < 1 && header) header.style.position = 'relative';
-      else scrollTo({ top: y + 1, behavior: 'instant' });
-      requestAnimationFrame(() => {
-        if (header) header.style.position = '';
-        if (y >= 1) scrollTo({ top: y, behavior: 'instant' });
-      });
-    });
+    const strip = document.createElement('div');
+    strip.className = 'bar-tint';
+    strip.setAttribute('aria-hidden', 'true');
+    strip.style.backgroundColor = color;
+    document.querySelectorAll('.bar-tint').forEach((s) => s.remove());
+    document.body.prepend(strip);
   };
   const buttons = Array.from(document.querySelectorAll<HTMLButtonElement>('[data-theme-toggle]'));
   const paint = () => buttons.forEach((b) => b.setAttribute('aria-pressed', String(root.dataset.theme === 'dark')));
   const set = (t: string) => {
     root.dataset.theme = t;
-    paintBar(t);
+    paintBar();
     paint();
     window.dispatchEvent(new CustomEvent('themechange', { detail: t }));
   };
@@ -48,6 +44,8 @@ export function initTheme() {
     root.style.setProperty('--tr', `${Math.hypot(Math.max(x, innerWidth - x), Math.max(y, innerHeight - y))}px`);
     doc.startViewTransition(() => set(next));
   }));
+  // Also after loading, and when the page comes back from the browser's history.
+  addEventListener('pageshow', () => requestAnimationFrame(paintBar));
   // Follow the device until the visitor chooses.
   matchMedia('(prefers-color-scheme: dark)').addEventListener('change', (e) => { if (!saved()) set(e.matches ? 'dark' : 'light'); });
 }
