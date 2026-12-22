@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>Private AI Deployment and Security Overview | Wise Data</title>
-<meta name="description" content="Deployment patterns on hardware the customer owns, who runs what, where data is processed, separate cost lines, and plain answers to ten security and procurement questions.">
+<title>プライベートAIの導入とセキュリティの概要 | Wise Data</title>
+<meta name="description" content="お客様所有ハードウェアでの導入形態、役割分担、データ処理の場所、費用の内訳、セキュリティと調達の10の質問への回答。">
 <meta name="theme-color" content="#05070D">
 <link rel="canonical" href="https://wisedata.sg/ja/deployment/">
 <link rel="alternate" hreflang="en" href="https://wisedata.sg/deployment/">
@@ -22,8 +22,8 @@
 <link rel="alternate" hreflang="x-default" href="https://wisedata.sg/deployment/">
 <link rel="icon" type="image/png" href="/favicon.png">
 <link rel="apple-touch-icon" href="/favicon.png">
-<meta property="og:title" content="Private AI Deployment and Security Overview | Wise Data">
-<meta property="og:description" content="Deployment patterns on hardware the customer owns, who runs what, where data is processed, separate cost lines, and plain answers to ten security and procurement questions.">
+<meta property="og:title" content="プライベートAIの導入とセキュリティの概要 | Wise Data">
+<meta property="og:description" content="お客様所有ハードウェアでの導入形態、役割分担、データ処理の場所、費用の内訳、セキュリティと調達の10の質問への回答。">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://wisedata.sg/ja/deployment/">
 <link rel="preload" href="/fonts/inter-tight-1bf6b3.woff2" as="font" type="font/woff2" crossorigin>
@@ -112,16 +112,17 @@ footer nav a[aria-current]{text-decoration:underline;text-underline-offset:4px}
 .top .aps-nb{margin-inline-start:14px}
 .top .aps-nb+.lsw{margin-inline-start:8px}
 @media(max-width:400px){.nav-r .aps-nb,.nav-r .lsw-b{height:36px;min-width:36px;padding:0 8px}.nav-r .aps-nb,.nav-r .lsw{margin-inline-start:6px}}
+@media(max-width:520px){html[dir=rtl] .nav-r>.btn-primary{display:none!important}}
 @media(max-width:520px){.top .aps-nb{display:none}}
 </style>
 <meta property="og:image" content="https://wisedata.sg/assets/og.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="Wise Data: private AI workflows for business operations">
+<meta property="og:image:alt" content="Wise Data：業務オペレーション向けプライベートAIワークフロー">
 <meta property="og:site_name" content="Wise Data">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="Private AI Deployment and Security Overview | Wise Data">
-<meta name="twitter:description" content="Deployment patterns on hardware the customer owns, who runs what, where data is processed, separate cost lines, and plain answers to ten security and procurement questions.">
+<meta name="twitter:title" content="プライベートAIの導入とセキュリティの概要 | Wise Data">
+<meta name="twitter:description" content="お客様所有ハードウェアでの導入形態、役割分担、データ処理の場所、費用の内訳、セキュリティと調達の10の質問への回答。">
 <script type="application/ld+json" id="wd-ld">{"@context": "https://schema.org", "@graph": [{"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Wise Data", "item": "https://wisedata.sg/"}, {"@type": "ListItem", "position": 2, "name": "Deployment", "item": "https://wisedata.sg/deployment/"}]}]}</script>
 <style id="l10n-nav">.brand{flex:0 0 auto}.logo{flex:0 0 auto;object-fit:contain}@media (max-width:520px){.logo{height:21px}.nav-r{gap:5px}.nav-r .burger{height:38px;padding:0 9px 0 11px;gap:5px;font-size:12.5px}.nav-r .btn{height:38px;padding:0 11px;font-size:12.5px;white-space:nowrap}.nav-r .lsw-b{height:38px;padding:0 9px}}@media (max-width:420px){.nav-r .burger{font-size:12px;padding:0 7px 0 9px}.nav-r .btn{font-size:12px;padding:0 8px}.nav-r .lsw-b{padding:0 7px}.nav-r{gap:3px}}@media (max-width:370px){.nav-r .btn-primary{display:none}}</style><style id="l10n-css">h1,h2,h3,h4,p,li,b,em,span,a,label,button{overflow-wrap:break-word}p,li{hyphens:auto}.hm-stat,.hm-stats>*{min-width:0}[class*="we-"]{min-width:0}.we-cc,.we-pass-h{max-width:100%}.we-pane-h{flex-wrap:wrap}.we-live{white-space:normal}.we-pane-h,.we-pane-h b{min-width:0;white-space:normal;overflow-wrap:anywhere}</style>
 </head>
@@ -131,41 +132,40 @@ footer nav a[aria-current]{text-decoration:underline;text-underline-offset:4px}
   <a class="back" href="/ja/">← wisedata.sg</a>
 <a class="aps-nb" href="/ja/apps/" aria-label="Wise Store"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="4" width="6.5" height="6.5" rx="1.5"/><rect x="13.5" y="4" width="6.5" height="6.5" rx="1.5"/><rect x="4" y="13.5" width="6.5" height="6.5" rx="1.5"/><rect x="13.5" y="13.5" width="6.5" height="6.5" rx="1.5"/></svg><span>Wise Store</span></a><div class="lsw" id="lsw"><button type="button" class="lsw-b" aria-haspopup="true" aria-expanded="false" aria-controls="lswm" aria-label="Language: 日本語"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.8 3 2.8 15 0 18M12 3c-2.8 3-2.8 15 0 18"/></svg><span>JA</span></button><div class="lsw-m" id="lswm" hidden><a href="/deployment/" hreflang="en" lang="en">English</a><a href="/de/deployment/" hreflang="de-DE" lang="de-DE">Deutsch (Deutschland)</a><a href="/de-at/deployment/" hreflang="de-AT" lang="de-AT">Deutsch (Österreich)</a><a href="/id/deployment/" hreflang="id-ID" lang="id-ID">Bahasa Indonesia</a><a href="/zh/deployment/" hreflang="zh-CN" lang="zh-CN">简体中文</a><a href="/ja/deployment/" hreflang="ja" lang="ja" aria-current="true">日本語</a><a href="/ko/deployment/" hreflang="ko" lang="ko">한국어</a><a href="/fr/deployment/" hreflang="fr-FR" lang="fr-FR">Français</a><a href="/es/deployment/" hreflang="es-ES" lang="es-ES">Español</a><a href="/pt-br/deployment/" hreflang="pt-BR" lang="pt-BR">Português (Brasil)</a><a href="/uk/deployment/" hreflang="uk" lang="uk">Українська</a><a href="/ar/deployment/" hreflang="ar" lang="ar">العربية</a></div></div></div></header>
 <main><div class="wrap">
-  <div class="eyebrow">Private AI deployment</div>
-  <h1>Choose an AI environment that fits your data and operating requirements</h1>
+  <div class="eyebrow">プライベートAIの導入</div>
+  <h1>データと運用要件に合うAI環境を選ぶ</h1>
   <div class="meta">Wise Data Pte. Ltd.、UEN 202317584K、2026年12月6日施行</div>
-  <div class="toc"><b>目次</b><ol><li><a href="#patterns">1. Deployment patterns</a></li><li><a href="#operations">2. Hardware, operations and cost</a></li><li><a href="#questions">3. Security and deployment overview</a></li></ol></div>
-  <section id="patterns"><h2>1. Deployment patterns</h2>
-<p>Wise Data helps design and configure the compute, models and deployment setup for your AI workloads, based on performance,
-security, data-location and operating requirements. The patterns available today all run on hardware the customer owns:</p>
+  <div class="toc"><b>目次</b><ol><li><a href="#patterns">1. 導入形態</a></li><li><a href="#operations">2. ハードウェア、運用、費用</a></li><li><a href="#questions">3. セキュリティと導入の概要</a></li></ol></div>
+  <section id="patterns"><h2>1. 導入形態</h2>
+<p>Wise Data は、性能、セキュリティ、データの所在、運用の要件に基づき、AI処理向けの計算資源、モデル、導入構成の設計を支援します。現在の形態はすべてお客様所有のハードウェアで動きます。</p>
 <div class="tw"><table>
-<tr><th>Pattern</th><th>Typical use</th></tr>
-<tr><td>Apple Mac mini</td><td>Entry workloads and a first workflow pilot</td></tr>
-<tr><td>NVIDIA DGX Spark</td><td>Larger local models for a team or department</td></tr>
-<tr><td>Multi-node GPU servers</td><td>Larger organisations, heavier workloads or isolated deployments</td></tr>
+<tr><th>形態</th><th>主な用途</th></tr>
+<tr><td>Apple Mac mini</td><td>小規模な処理と最初のワークフロー試行</td></tr>
+<tr><td>NVIDIA DGX Spark</td><td>チームや部署向けの大きめのローカルモデル</td></tr>
+<tr><td>複数ノードのGPUサーバー</td><td>大規模組織、重い処理、隔離導入</td></tr>
 </table></div>
-<p>The pattern for your company is proposed after workflow scoping. We do not host customer data, operate customer infrastructure or rent compute.</p></section><section id="operations"><h2>2. Hardware, operations and cost</h2>
+<p>貴社向けの形態はワークフロー設計の後に提案します。当社は顧客データの預かり、顧客インフラの運用、計算資源の貸し出しを行いません。</p></section><section id="operations"><h2>2. ハードウェア、運用、費用</h2>
 <ul>
-<li><b>Hardware:</b> owned and funded by the customer, bought from its own supplier.</li>
-<li><b>Operations:</b> the customer’s IT runs the hardware. Wise Data supplies the software, sets it up with your IT and supports it as agreed in the deployment scope.</li>
-<li><b>Models:</b> local models run on the customer’s hardware. Outside AI models are optional, off unless the customer connects one, and contracted by the customer with a provider it chooses.</li>
-<li><b>Costs:</b> the Wise Office subscription, the hardware, implementation and support work, and any outside AI usage are separate cost lines. See <a href="/ja/office/pricing/#cost">the full cost model</a>.</li>
-</ul></section><section id="questions"><h2>3. Security and deployment overview</h2>
-<p>Plain answers to the questions a buyer usually asks first. The <a href="/ja/trust/">Trust Center</a> gives the exact technical scope; where the two differ, the Trust Center applies.</p>
+<li><b>ハードウェア：</b> お客様が所有・負担し、お客様の調達先から購入します。</li>
+<li><b>運用：</b> ハードウェアはお客様のIT部門が運用します。Wise Data はソフトウェアを提供し、IT部門と導入して、合意範囲でサポートします。</li>
+<li><b>モデル：</b> ローカルモデルはお客様のハードウェアで動きます。外部AIモデルは任意で、接続しない限り無効です。契約はお客様が選ぶ事業者と直接行います。</li>
+<li><b>費用：</b> Wise Office の利用料、ハードウェア、導入・サポート、外部AIの利用は別々の費用項目です。詳しくは <a href="/ja/office/pricing/#cost">費用の全体モデル</a>.</li>
+</ul></section><section id="questions"><h2>3. セキュリティと導入の概要</h2>
+<p>購入担当者がまず尋ねる質問への率直な回答です。 <a href="/ja/trust/">Trust Center</a> に正確な技術範囲があります。相違がある場合は Trust Center が優先します。</p>
 <div class="tw"><table>
 <tr><th>項目</th><th>回答</th></tr>
-<tr><td>1. What data is stored, processed and transmitted?</td><td>Files and messages are encrypted on the user’s device before they move. The customer node stores sealed blocks. Its local model reads content only while carrying out a task that a user or a policy allows. The Wise Data relay forwards sealed traffic</td></tr>
-<tr><td>2. Where are files, prompts, indexes, logs and outputs kept?</td><td>Files and outputs are kept in the customer’s encrypted workspace, on its devices and node. Prompts to a local model stay on the customer’s hardware. The exact location of search indexes and logs is stated per deployment in its security overview</td></tr>
-<tr><td>3. Who controls the encryption keys?</td><td>The customer. Keys are generated on the user’s device. Wise Data never receives them and cannot decrypt customer content</td></tr>
-<tr><td>4. What can Wise Data personnel access?</td><td>Not customer content. The relay sees connection metadata: the recipient’s identifier, IP addresses, times and size classes. Any access to customer hardware during setup or support is granted by the customer’s IT and agreed in the deployment scope</td></tr>
-<tr><td>5. Which outside model providers may receive prompts or context?</td><td>Only a provider the customer chooses and connects. It can read the prompts and context it receives. Optional web search for agents sends the search words through the relay to Brave Search</td></tr>
-<tr><td>6. How are identity, roles, permissions and approvals enforced?</td><td>People sign in with passkeys. Each agent has defined permissions, tools and data scope. Sending, sharing, deleting, payments, signing in and running tools wait for a person, every time. One control stops every agent. Removing a person from a team space changes its key</td></tr>
-<tr><td>7. What audit logs exist?</td><td>Agent steps and approvals are recorded in an activity trail the customer can review. Use of AI beyond the device is logged in the user’s vault. Signature steps in Wise Sign are recorded in a verifiable trail</td></tr>
-<tr><td>8. Which cryptography is used where?</td><td>AES-256-GCM for content on the device. Hybrid X25519 with ML-KEM-768 key establishment in supported sealed-sharing flows; other flows are classical. Hybrid ML-DSA-65 with Ed25519 signatures on origin records only. TLS on every connection</td></tr>
-<tr><td>9. Which audits, certifications and tests are complete?</td><td>None is complete, and no certification is held. A penetration test is being scoped and ISO/IEC 27001 preparation is under way. We aim to complete independent audits by March 2027</td></tr>
-<tr><td>10. Which documents can be shared?</td><td>Public: the Trust Center, vulnerability disclosure policy, subprocessor list and DPA summary. Under NDA: a security overview per deployment, with key management and metadata exposure. On request: a completed security questionnaire and the full DPA template</td></tr>
+<tr><td>1. どのデータを保存、処理、送信しますか？</td><td>ファイルとメッセージは送信前に利用者の端末で暗号化されます。顧客ノードは封緘されたブロックを保存します。ローカルモデルは、利用者や方針が許可した作業の実行中のみ内容を読みます。Wise Data の中継は封緘された通信を転送します</td></tr>
+<tr><td>2. ファイル、プロンプト、索引、ログ、出力はどこに保存されますか？</td><td>ファイルと出力は、お客様の端末とノード上の暗号化されたワークスペースに保存されます。ローカルモデルへのプロンプトはお客様のハードウェア内にとどまります。検索索引とログの正確な場所は導入ごとのセキュリティ概要に記載します</td></tr>
+<tr><td>3. 暗号鍵は誰が管理しますか？</td><td>お客様です。鍵は利用者の端末で生成されます。Wise Data は受け取らず、お客様の内容を復号できません</td></tr>
+<tr><td>4. Wise Data の担当者は何にアクセスできますか？</td><td>お客様の内容にはアクセスできません。中継が見るのは接続のメタデータ（受信者の識別子、IPアドレス、時刻、サイズ区分）です。設定やサポートでのハードウェアへのアクセスは、お客様のIT部門が許可し、導入範囲で合意します</td></tr>
+<tr><td>5. どの外部モデル事業者がプロンプトや文脈を受け取る可能性がありますか？</td><td>お客様が選んで接続した事業者のみです。受け取った内容は読めます。エージェントの任意のウェブ検索は、検索語を中継経由で Brave Search に送ります</td></tr>
+<tr><td>6. 本人確認、役割、権限、承認はどう適用されますか？</td><td>パスキーでサインインします。各エージェントには権限、ツール、データ範囲が定められます。送信、共有、削除、支払い、サインイン、ツール実行は毎回人の確認を待ちます。一つの操作で全エージェントを停止できます。チーム空間から人を外すと鍵が変わります</td></tr>
+<tr><td>7. どんな監査ログがありますか？</td><td>エージェントの手順と承認はお客様が確認できる活動記録に残ります。端末外のAI利用は利用者の保管庫に記録されます。Wise Sign の署名手順は検証できる記録に残ります</td></tr>
+<tr><td>8. どの暗号をどこで使いますか？</td><td>端末上の内容は AES-256-GCM。対応する封緘共有フローでは X25519 と ML-KEM-768 のハイブリッド鍵確立、その他は従来方式です。ML-DSA-65 と Ed25519 のハイブリッド署名は来歴記録のみ。すべての接続で TLS</td></tr>
+<tr><td>9. 完了した監査、認証、テストは？</td><td>完了したものはなく、認証も取得していません。侵入テストは設計中で、ISO/IEC 27001 の準備を進めています。2027年3月までに独立監査の完了を目指します</td></tr>
+<tr><td>10. 共有できる文書は？</td><td>公開：Trust Center、脆弱性開示方針、再委託先一覧、DPA要約。NDA下：鍵管理とメタデータを含む導入別セキュリティ概要。依頼により：記入済みセキュリティ質問票とDPA全文テンプレート</td></tr>
 </table></div>
-<p>Deployment and data controls depend on the selected architecture. Write to <a href="mailto:be@wisedata.sg">be@wisedata.sg</a> with “Due diligence” in the subject to discuss deployment requirements.</p></section>
+<p>導入とデータの管理は選ぶ構成によります。件名に “Due diligence” と記載して <a href="mailto:be@wisedata.sg">be@wisedata.sg</a> までメールで導入要件をご相談ください。</p></section>
 </div></main>
 <footer><div class="wrap">
   <div class="ft">

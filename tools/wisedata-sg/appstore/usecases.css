@@ -34,3 +34,5 @@
 
 /* store footer without the brand block: four even columns on wide screens */
 @media (min-width:1001px){.aps-page .ft{grid-template-columns:repeat(4,minmax(0,1fr))}}
+/* numbers keep their reading order on right-to-left pages */
+.auc-n{unicode-bidi:plaintext}[dir=rtl] .auc-n{text-align:right}

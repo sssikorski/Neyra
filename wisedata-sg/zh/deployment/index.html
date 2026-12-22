@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>Private AI Deployment and Security Overview | Wise Data</title>
-<meta name="description" content="Deployment patterns on hardware the customer owns, who runs what, where data is processed, separate cost lines, and plain answers to ten security and procurement questions.">
+<title>私有 AI 部署与安全概览 | Wise Data</title>
+<meta name="description" content="客户自有硬件上的部署模式、职责划分、数据处理位置、分项成本，以及对十个安全与采购问题的直接回答。">
 <meta name="theme-color" content="#05070D">
 <link rel="canonical" href="https://wisedata.sg/zh/deployment/">
 <link rel="alternate" hreflang="en" href="https://wisedata.sg/deployment/">
@@ -22,8 +22,8 @@
 <link rel="alternate" hreflang="x-default" href="https://wisedata.sg/deployment/">
 <link rel="icon" type="image/png" href="/favicon.png">
 <link rel="apple-touch-icon" href="/favicon.png">
-<meta property="og:title" content="Private AI Deployment and Security Overview | Wise Data">
-<meta property="og:description" content="Deployment patterns on hardware the customer owns, who runs what, where data is processed, separate cost lines, and plain answers to ten security and procurement questions.">
+<meta property="og:title" content="私有 AI 部署与安全概览 | Wise Data">
+<meta property="og:description" content="客户自有硬件上的部署模式、职责划分、数据处理位置、分项成本，以及对十个安全与采购问题的直接回答。">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://wisedata.sg/zh/deployment/">
 <link rel="preload" href="/fonts/inter-tight-1bf6b3.woff2" as="font" type="font/woff2" crossorigin>
@@ -112,16 +112,17 @@ footer nav a[aria-current]{text-decoration:underline;text-underline-offset:4px}
 .top .aps-nb{margin-inline-start:14px}
 .top .aps-nb+.lsw{margin-inline-start:8px}
 @media(max-width:400px){.nav-r .aps-nb,.nav-r .lsw-b{height:36px;min-width:36px;padding:0 8px}.nav-r .aps-nb,.nav-r .lsw{margin-inline-start:6px}}
+@media(max-width:520px){html[dir=rtl] .nav-r>.btn-primary{display:none!important}}
 @media(max-width:520px){.top .aps-nb{display:none}}
 </style>
 <meta property="og:image" content="https://wisedata.sg/assets/og.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="Wise Data: private AI workflows for business operations">
+<meta property="og:image:alt" content="Wise Data：面向企业运营的私有 AI 工作流">
 <meta property="og:site_name" content="Wise Data">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="Private AI Deployment and Security Overview | Wise Data">
-<meta name="twitter:description" content="Deployment patterns on hardware the customer owns, who runs what, where data is processed, separate cost lines, and plain answers to ten security and procurement questions.">
+<meta name="twitter:title" content="私有 AI 部署与安全概览 | Wise Data">
+<meta name="twitter:description" content="客户自有硬件上的部署模式、职责划分、数据处理位置、分项成本，以及对十个安全与采购问题的直接回答。">
 <script type="application/ld+json" id="wd-ld">{"@context": "https://schema.org", "@graph": [{"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Wise Data", "item": "https://wisedata.sg/"}, {"@type": "ListItem", "position": 2, "name": "Deployment", "item": "https://wisedata.sg/deployment/"}]}]}</script>
 <style id="l10n-nav">.brand{flex:0 0 auto}.logo{flex:0 0 auto;object-fit:contain}@media (max-width:520px){.logo{height:21px}.nav-r{gap:5px}.nav-r .burger{height:38px;padding:0 9px 0 11px;gap:5px;font-size:12.5px}.nav-r .btn{height:38px;padding:0 11px;font-size:12.5px;white-space:nowrap}.nav-r .lsw-b{height:38px;padding:0 9px}}@media (max-width:420px){.nav-r .burger{font-size:12px;padding:0 7px 0 9px}.nav-r .btn{font-size:12px;padding:0 8px}.nav-r .lsw-b{padding:0 7px}.nav-r{gap:3px}}@media (max-width:370px){.nav-r .btn-primary{display:none}}</style><style id="l10n-css">h1,h2,h3,h4,p,li,b,em,span,a,label,button{overflow-wrap:break-word}p,li{hyphens:auto}.hm-stat,.hm-stats>*{min-width:0}[class*="we-"]{min-width:0}.we-cc,.we-pass-h{max-width:100%}.we-pane-h{flex-wrap:wrap}.we-live{white-space:normal}.we-pane-h,.we-pane-h b{min-width:0;white-space:normal;overflow-wrap:anywhere}</style>
 </head>
@@ -131,41 +132,40 @@ footer nav a[aria-current]{text-decoration:underline;text-underline-offset:4px}
   <a class="back" href="/zh/">← wisedata.sg</a>
 <a class="aps-nb" href="/zh/apps/" aria-label="Wise Store"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="4" width="6.5" height="6.5" rx="1.5"/><rect x="13.5" y="4" width="6.5" height="6.5" rx="1.5"/><rect x="4" y="13.5" width="6.5" height="6.5" rx="1.5"/><rect x="13.5" y="13.5" width="6.5" height="6.5" rx="1.5"/></svg><span>Wise Store</span></a><div class="lsw" id="lsw"><button type="button" class="lsw-b" aria-haspopup="true" aria-expanded="false" aria-controls="lswm" aria-label="Language: 简体中文"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.8 3 2.8 15 0 18M12 3c-2.8 3-2.8 15 0 18"/></svg><span>ZH</span></button><div class="lsw-m" id="lswm" hidden><a href="/deployment/" hreflang="en" lang="en">English</a><a href="/de/deployment/" hreflang="de-DE" lang="de-DE">Deutsch (Deutschland)</a><a href="/de-at/deployment/" hreflang="de-AT" lang="de-AT">Deutsch (Österreich)</a><a href="/id/deployment/" hreflang="id-ID" lang="id-ID">Bahasa Indonesia</a><a href="/zh/deployment/" hreflang="zh-CN" lang="zh-CN" aria-current="true">简体中文</a><a href="/ja/deployment/" hreflang="ja" lang="ja">日本語</a><a href="/ko/deployment/" hreflang="ko" lang="ko">한국어</a><a href="/fr/deployment/" hreflang="fr-FR" lang="fr-FR">Français</a><a href="/es/deployment/" hreflang="es-ES" lang="es-ES">Español</a><a href="/pt-br/deployment/" hreflang="pt-BR" lang="pt-BR">Português (Brasil)</a><a href="/uk/deployment/" hreflang="uk" lang="uk">Українська</a><a href="/ar/deployment/" hreflang="ar" lang="ar">العربية</a></div></div></div></header>
 <main><div class="wrap">
-  <div class="eyebrow">Private AI deployment</div>
-  <h1>Choose an AI environment that fits your data and operating requirements</h1>
+  <div class="eyebrow">私有 AI 部署</div>
+  <h1>选择符合您数据和运营要求的 AI 环境</h1>
   <div class="meta">Wise Data Pte. Ltd.，UEN 202317584K，自 2026 年 12 月 6 日起生效</div>
-  <div class="toc"><b>目录</b><ol><li><a href="#patterns">1. Deployment patterns</a></li><li><a href="#operations">2. Hardware, operations and cost</a></li><li><a href="#questions">3. Security and deployment overview</a></li></ol></div>
-  <section id="patterns"><h2>1. Deployment patterns</h2>
-<p>Wise Data helps design and configure the compute, models and deployment setup for your AI workloads, based on performance,
-security, data-location and operating requirements. The patterns available today all run on hardware the customer owns:</p>
+  <div class="toc"><b>目录</b><ol><li><a href="#patterns">1. 部署模式</a></li><li><a href="#operations">2. 硬件、运维与成本</a></li><li><a href="#questions">3. 安全与部署概览</a></li></ol></div>
+  <section id="patterns"><h2>1. 部署模式</h2>
+<p>Wise Data 帮助根据性能、安全、数据位置和运营要求，设计和配置 AI 负载所需的算力、模型和部署。目前可用的模式全部运行在客户自有硬件上：</p>
 <div class="tw"><table>
-<tr><th>Pattern</th><th>Typical use</th></tr>
-<tr><td>Apple Mac mini</td><td>Entry workloads and a first workflow pilot</td></tr>
-<tr><td>NVIDIA DGX Spark</td><td>Larger local models for a team or department</td></tr>
-<tr><td>Multi-node GPU servers</td><td>Larger organisations, heavier workloads or isolated deployments</td></tr>
+<tr><th>模式</th><th>典型用途</th></tr>
+<tr><td>Apple Mac mini</td><td>入门级负载和首个工作流试点</td></tr>
+<tr><td>NVIDIA DGX Spark</td><td>面向团队或部门的更大本地模型</td></tr>
+<tr><td>多节点 GPU 服务器</td><td>大型组织、重负载或隔离部署</td></tr>
 </table></div>
-<p>The pattern for your company is proposed after workflow scoping. We do not host customer data, operate customer infrastructure or rent compute.</p></section><section id="operations"><h2>2. Hardware, operations and cost</h2>
+<p>适合贵公司的模式在工作流梳理后提出。我们不托管客户数据、不运维客户基础设施，也不出租算力。</p></section><section id="operations"><h2>2. 硬件、运维与成本</h2>
 <ul>
-<li><b>Hardware:</b> owned and funded by the customer, bought from its own supplier.</li>
-<li><b>Operations:</b> the customer’s IT runs the hardware. Wise Data supplies the software, sets it up with your IT and supports it as agreed in the deployment scope.</li>
-<li><b>Models:</b> local models run on the customer’s hardware. Outside AI models are optional, off unless the customer connects one, and contracted by the customer with a provider it chooses.</li>
-<li><b>Costs:</b> the Wise Office subscription, the hardware, implementation and support work, and any outside AI usage are separate cost lines. See <a href="/zh/office/pricing/#cost">the full cost model</a>.</li>
-</ul></section><section id="questions"><h2>3. Security and deployment overview</h2>
-<p>Plain answers to the questions a buyer usually asks first. The <a href="/zh/trust/">Trust Center</a> gives the exact technical scope; where the two differ, the Trust Center applies.</p>
+<li><b>硬件：</b> 由客户拥有并出资，向其自己的供应商购买。</li>
+<li><b>运维：</b> 由客户 IT 运行硬件。Wise Data 提供软件，与您的 IT 一起安装，并按部署范围提供支持。</li>
+<li><b>模型：</b> 本地模型运行在客户硬件上。外部 AI 模型为可选项，除非客户接入否则关闭，并由客户与其选定的供应商签约。</li>
+<li><b>成本：</b> Wise Office 订阅、硬件、实施与支持以及任何外部 AI 使用均为独立成本项。参见 <a href="/zh/office/pricing/#cost">完整成本模型</a>.</li>
+</ul></section><section id="questions"><h2>3. 安全与部署概览</h2>
+<p>对买方通常首先提出的问题给出直接回答。 <a href="/zh/trust/">Trust Center</a> 给出确切技术范围；如有不一致，以 Trust Center 为准。</p>
 <div class="tw"><table>
 <tr><th>问题</th><th>回答</th></tr>
-<tr><td>1. What data is stored, processed and transmitted?</td><td>Files and messages are encrypted on the user’s device before they move. The customer node stores sealed blocks. Its local model reads content only while carrying out a task that a user or a policy allows. The Wise Data relay forwards sealed traffic</td></tr>
-<tr><td>2. Where are files, prompts, indexes, logs and outputs kept?</td><td>Files and outputs are kept in the customer’s encrypted workspace, on its devices and node. Prompts to a local model stay on the customer’s hardware. The exact location of search indexes and logs is stated per deployment in its security overview</td></tr>
-<tr><td>3. Who controls the encryption keys?</td><td>The customer. Keys are generated on the user’s device. Wise Data never receives them and cannot decrypt customer content</td></tr>
-<tr><td>4. What can Wise Data personnel access?</td><td>Not customer content. The relay sees connection metadata: the recipient’s identifier, IP addresses, times and size classes. Any access to customer hardware during setup or support is granted by the customer’s IT and agreed in the deployment scope</td></tr>
-<tr><td>5. Which outside model providers may receive prompts or context?</td><td>Only a provider the customer chooses and connects. It can read the prompts and context it receives. Optional web search for agents sends the search words through the relay to Brave Search</td></tr>
-<tr><td>6. How are identity, roles, permissions and approvals enforced?</td><td>People sign in with passkeys. Each agent has defined permissions, tools and data scope. Sending, sharing, deleting, payments, signing in and running tools wait for a person, every time. One control stops every agent. Removing a person from a team space changes its key</td></tr>
-<tr><td>7. What audit logs exist?</td><td>Agent steps and approvals are recorded in an activity trail the customer can review. Use of AI beyond the device is logged in the user’s vault. Signature steps in Wise Sign are recorded in a verifiable trail</td></tr>
-<tr><td>8. Which cryptography is used where?</td><td>AES-256-GCM for content on the device. Hybrid X25519 with ML-KEM-768 key establishment in supported sealed-sharing flows; other flows are classical. Hybrid ML-DSA-65 with Ed25519 signatures on origin records only. TLS on every connection</td></tr>
-<tr><td>9. Which audits, certifications and tests are complete?</td><td>None is complete, and no certification is held. A penetration test is being scoped and ISO/IEC 27001 preparation is under way. We aim to complete independent audits by March 2027</td></tr>
-<tr><td>10. Which documents can be shared?</td><td>Public: the Trust Center, vulnerability disclosure policy, subprocessor list and DPA summary. Under NDA: a security overview per deployment, with key management and metadata exposure. On request: a completed security questionnaire and the full DPA template</td></tr>
+<tr><td>1. 存储、处理和传输哪些数据？</td><td>文件和消息在传输前先在用户设备上加密。客户节点存储封存数据块。其本地模型仅在执行用户或策略允许的任务时读取内容。Wise Data 中继转发封存流量</td></tr>
+<tr><td>2. 文件、提示词、索引、日志和输出保存在哪里？</td><td>文件和输出保存在客户的加密工作空间中，位于其设备和节点上。发给本地模型的提示词留在客户硬件上。搜索索引和日志的确切位置在每个部署的安全概览中说明</td></tr>
+<tr><td>3. 加密密钥由谁掌控？</td><td>客户。密钥在用户设备上生成。Wise Data 从不接收密钥，无法解密客户内容</td></tr>
+<tr><td>4. Wise Data 人员能访问什么？</td><td>不能访问客户内容。中继只看到连接元数据：收件人标识、IP 地址、时间和大小类别。安装或支持期间对客户硬件的任何访问均由客户 IT 授予，并在部署范围中约定</td></tr>
+<tr><td>5. 哪些外部模型供应商可能收到提示词或上下文？</td><td>仅限客户选择并接入的供应商。它能读取所收到的提示词和上下文。智能体的可选网页搜索通过中继把搜索词发送给 Brave Search</td></tr>
+<tr><td>6. 身份、角色、权限和审批如何执行？</td><td>使用通行密钥登录。每个智能体有明确的权限、工具和数据范围。发送、共享、删除、付款、登录和运行工具每次都要等人确认。一个开关可停止所有智能体。从团队空间移除某人会更换其密钥</td></tr>
+<tr><td>7. 有哪些审计日志？</td><td>智能体步骤和审批记录在客户可查看的活动轨迹中。设备之外的 AI 使用记录在用户保险库中。Wise Sign 中的签署步骤记录在可核验轨迹中</td></tr>
+<tr><td>8. 哪些密码学用于哪里？</td><td>设备上的内容用 AES-256-GCM。在受支持的封存共享流程中使用 X25519 与 ML-KEM-768 混合密钥建立；其他流程为经典算法。仅来源记录使用 ML-DSA-65 与 Ed25519 混合签名。每个连接使用 TLS</td></tr>
+<tr><td>9. 哪些审计、认证和测试已完成？</td><td>尚无任何一项完成，也未持有任何认证。正在规划渗透测试，ISO/IEC 27001 准备工作进行中。我们力争在 2027 年 3 月前完成独立审计</td></tr>
+<tr><td>10. 可以提供哪些文件？</td><td>公开：Trust Center、漏洞披露政策、子处理方清单和 DPA 摘要。在保密协议下：每个部署的安全概览（含密钥管理和元数据暴露）。应要求：填写好的安全问卷和完整 DPA 模板</td></tr>
 </table></div>
-<p>Deployment and data controls depend on the selected architecture. Write to <a href="mailto:be@wisedata.sg">be@wisedata.sg</a> with “Due diligence” in the subject to discuss deployment requirements.</p></section>
+<p>部署和数据控制取决于所选架构。请写信至 <a href="mailto:be@wisedata.sg">be@wisedata.sg</a> 主题注明 “Due diligence”，以讨论部署要求。</p></section>
 </div></main>
 <footer><div class="wrap">
   <div class="ft">

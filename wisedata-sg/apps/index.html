@@ -408,6 +408,8 @@ body.dg-lock{overflow:hidden}
 
 /* store footer without the brand block: four even columns on wide screens */
 @media (min-width:1001px){.aps-page .ft{grid-template-columns:repeat(4,minmax(0,1fr))}}
+/* numbers keep their reading order on right-to-left pages */
+.auc-n{unicode-bidi:plaintext}[dir=rtl] .auc-n{text-align:right}
 
 </style>
 <style id="cur-css">
@@ -450,6 +452,7 @@ body.dg-lock{overflow:hidden}
 .top .aps-nb{margin-inline-start:14px}
 .top .aps-nb+.lsw{margin-inline-start:8px}
 @media(max-width:400px){.nav-r .aps-nb,.nav-r .lsw-b{height:36px;min-width:36px;padding:0 8px}.nav-r .aps-nb,.nav-r .lsw{margin-inline-start:6px}}
+@media(max-width:520px){html[dir=rtl] .nav-r>.btn-primary{display:none!important}}
 @media(max-width:520px){.top .aps-nb{display:none}}
 </style>
 <meta property="og:image" content="https://wisedata.sg/assets/og.png">

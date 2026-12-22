@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>Private AI Deployment and Security Overview | Wise Data</title>
-<meta name="description" content="Deployment patterns on hardware the customer owns, who runs what, where data is processed, separate cost lines, and plain answers to ten security and procurement questions.">
+<title>Приватне ШІ-розгортання та безпека: огляд | Wise Data</title>
+<meta name="description" content="Варіанти розгортання на обладнанні клієнта, хто що обслуговує, де обробляються дані, окремі статті витрат і прямі відповіді на десять запитань щодо безпеки та закупівель.">
 <meta name="theme-color" content="#05070D">
 <link rel="canonical" href="https://wisedata.sg/uk/deployment/">
 <link rel="alternate" hreflang="en" href="https://wisedata.sg/deployment/">
@@ -22,8 +22,8 @@
 <link rel="alternate" hreflang="x-default" href="https://wisedata.sg/deployment/">
 <link rel="icon" type="image/png" href="/favicon.png">
 <link rel="apple-touch-icon" href="/favicon.png">
-<meta property="og:title" content="Private AI Deployment and Security Overview | Wise Data">
-<meta property="og:description" content="Deployment patterns on hardware the customer owns, who runs what, where data is processed, separate cost lines, and plain answers to ten security and procurement questions.">
+<meta property="og:title" content="Приватне ШІ-розгортання та безпека: огляд | Wise Data">
+<meta property="og:description" content="Варіанти розгортання на обладнанні клієнта, хто що обслуговує, де обробляються дані, окремі статті витрат і прямі відповіді на десять запитань щодо безпеки та закупівель.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://wisedata.sg/uk/deployment/">
 <link rel="preload" href="/fonts/inter-tight-1bf6b3.woff2" as="font" type="font/woff2" crossorigin>
@@ -112,16 +112,17 @@ footer nav a[aria-current]{text-decoration:underline;text-underline-offset:4px}
 .top .aps-nb{margin-inline-start:14px}
 .top .aps-nb+.lsw{margin-inline-start:8px}
 @media(max-width:400px){.nav-r .aps-nb,.nav-r .lsw-b{height:36px;min-width:36px;padding:0 8px}.nav-r .aps-nb,.nav-r .lsw{margin-inline-start:6px}}
+@media(max-width:520px){html[dir=rtl] .nav-r>.btn-primary{display:none!important}}
 @media(max-width:520px){.top .aps-nb{display:none}}
 </style>
 <meta property="og:image" content="https://wisedata.sg/assets/og.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="Wise Data: private AI workflows for business operations">
+<meta property="og:image:alt" content="Wise Data: приватні ШІ-процеси для бізнес-операцій">
 <meta property="og:site_name" content="Wise Data">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="Private AI Deployment and Security Overview | Wise Data">
-<meta name="twitter:description" content="Deployment patterns on hardware the customer owns, who runs what, where data is processed, separate cost lines, and plain answers to ten security and procurement questions.">
+<meta name="twitter:title" content="Приватне ШІ-розгортання та безпека: огляд | Wise Data">
+<meta name="twitter:description" content="Варіанти розгортання на обладнанні клієнта, хто що обслуговує, де обробляються дані, окремі статті витрат і прямі відповіді на десять запитань щодо безпеки та закупівель.">
 <script type="application/ld+json" id="wd-ld">{"@context": "https://schema.org", "@graph": [{"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Wise Data", "item": "https://wisedata.sg/"}, {"@type": "ListItem", "position": 2, "name": "Deployment", "item": "https://wisedata.sg/deployment/"}]}]}</script>
 <style id="l10n-nav">.brand{flex:0 0 auto}.logo{flex:0 0 auto;object-fit:contain}@media (max-width:520px){.logo{height:21px}.nav-r{gap:5px}.nav-r .burger{height:38px;padding:0 9px 0 11px;gap:5px;font-size:12.5px}.nav-r .btn{height:38px;padding:0 11px;font-size:12.5px;white-space:nowrap}.nav-r .lsw-b{height:38px;padding:0 9px}}@media (max-width:420px){.nav-r .burger{font-size:12px;padding:0 7px 0 9px}.nav-r .btn{font-size:12px;padding:0 8px}.nav-r .lsw-b{padding:0 7px}.nav-r{gap:3px}}@media (max-width:370px){.nav-r .btn-primary{display:none}}</style><style id="l10n-css">h1,h2,h3,h4,p,li,b,em,span,a,label,button{overflow-wrap:break-word}p,li{hyphens:auto}.hm-stat,.hm-stats>*{min-width:0}[class*="we-"]{min-width:0}.we-cc,.we-pass-h{max-width:100%}.we-pane-h{flex-wrap:wrap}.we-live{white-space:normal}.we-pane-h,.we-pane-h b{min-width:0;white-space:normal;overflow-wrap:anywhere}</style><style id="l10n-long">.hm-big{font-size:clamp(32px,3.6vw,60px);hyphens:auto;overflow-wrap:anywhere}</style>
 </head>
@@ -131,41 +132,40 @@ footer nav a[aria-current]{text-decoration:underline;text-underline-offset:4px}
   <a class="back" href="/uk/">← wisedata.sg</a>
 <a class="aps-nb" href="/uk/apps/" aria-label="Wise Store"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="4" width="6.5" height="6.5" rx="1.5"/><rect x="13.5" y="4" width="6.5" height="6.5" rx="1.5"/><rect x="4" y="13.5" width="6.5" height="6.5" rx="1.5"/><rect x="13.5" y="13.5" width="6.5" height="6.5" rx="1.5"/></svg><span>Wise Store</span></a><div class="lsw" id="lsw"><button type="button" class="lsw-b" aria-haspopup="true" aria-expanded="false" aria-controls="lswm" aria-label="Language: Українська"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.8 3 2.8 15 0 18M12 3c-2.8 3-2.8 15 0 18"/></svg><span>UA</span></button><div class="lsw-m" id="lswm" hidden><a href="/deployment/" hreflang="en" lang="en">English</a><a href="/de/deployment/" hreflang="de-DE" lang="de-DE">Deutsch (Deutschland)</a><a href="/de-at/deployment/" hreflang="de-AT" lang="de-AT">Deutsch (Österreich)</a><a href="/id/deployment/" hreflang="id-ID" lang="id-ID">Bahasa Indonesia</a><a href="/zh/deployment/" hreflang="zh-CN" lang="zh-CN">简体中文</a><a href="/ja/deployment/" hreflang="ja" lang="ja">日本語</a><a href="/ko/deployment/" hreflang="ko" lang="ko">한국어</a><a href="/fr/deployment/" hreflang="fr-FR" lang="fr-FR">Français</a><a href="/es/deployment/" hreflang="es-ES" lang="es-ES">Español</a><a href="/pt-br/deployment/" hreflang="pt-BR" lang="pt-BR">Português (Brasil)</a><a href="/uk/deployment/" hreflang="uk" lang="uk" aria-current="true">Українська</a><a href="/ar/deployment/" hreflang="ar" lang="ar">العربية</a></div></div></div></header>
 <main><div class="wrap">
-  <div class="eyebrow">Private AI deployment</div>
-  <h1>Choose an AI environment that fits your data and operating requirements</h1>
+  <div class="eyebrow">Приватне ШІ-розгортання</div>
+  <h1>Оберіть ШІ-середовище під ваші дані та вимоги експлуатації</h1>
   <div class="meta">Wise Data Pte. Ltd., UEN 202317584K, Діє з 6 грудня 2026</div>
-  <div class="toc"><b>Зміст</b><ol><li><a href="#patterns">1. Deployment patterns</a></li><li><a href="#operations">2. Hardware, operations and cost</a></li><li><a href="#questions">3. Security and deployment overview</a></li></ol></div>
-  <section id="patterns"><h2>1. Deployment patterns</h2>
-<p>Wise Data helps design and configure the compute, models and deployment setup for your AI workloads, based on performance,
-security, data-location and operating requirements. The patterns available today all run on hardware the customer owns:</p>
+  <div class="toc"><b>Зміст</b><ol><li><a href="#patterns">1. Варіанти розгортання</a></li><li><a href="#operations">2. Обладнання, експлуатація та вартість</a></li><li><a href="#questions">3. Огляд безпеки та розгортання</a></li></ol></div>
+  <section id="patterns"><h2>1. Варіанти розгортання</h2>
+<p>Wise Data допомагає спроєктувати та налаштувати обчислення, моделі й розгортання для ваших ШІ-навантажень з урахуванням продуктивності, безпеки, місця зберігання даних та експлуатації. Усі доступні сьогодні варіанти працюють на обладнанні клієнта:</p>
 <div class="tw"><table>
-<tr><th>Pattern</th><th>Typical use</th></tr>
-<tr><td>Apple Mac mini</td><td>Entry workloads and a first workflow pilot</td></tr>
-<tr><td>NVIDIA DGX Spark</td><td>Larger local models for a team or department</td></tr>
-<tr><td>Multi-node GPU servers</td><td>Larger organisations, heavier workloads or isolated deployments</td></tr>
+<tr><th>Варіант</th><th>Типове використання</th></tr>
+<tr><td>Apple Mac mini</td><td>Початкові навантаження та перший пілот процесу</td></tr>
+<tr><td>NVIDIA DGX Spark</td><td>Більші локальні моделі для команди чи відділу</td></tr>
+<tr><td>Багатовузлові GPU-сервери</td><td>Великі організації, важкі навантаження чи ізольовані розгортання</td></tr>
 </table></div>
-<p>The pattern for your company is proposed after workflow scoping. We do not host customer data, operate customer infrastructure or rent compute.</p></section><section id="operations"><h2>2. Hardware, operations and cost</h2>
+<p>Варіант для вашої компанії пропонуємо після опрацювання процесу. Ми не розміщуємо дані клієнтів, не обслуговуємо їхню інфраструктуру й не здаємо обчислення в оренду.</p></section><section id="operations"><h2>2. Обладнання, експлуатація та вартість</h2>
 <ul>
-<li><b>Hardware:</b> owned and funded by the customer, bought from its own supplier.</li>
-<li><b>Operations:</b> the customer’s IT runs the hardware. Wise Data supplies the software, sets it up with your IT and supports it as agreed in the deployment scope.</li>
-<li><b>Models:</b> local models run on the customer’s hardware. Outside AI models are optional, off unless the customer connects one, and contracted by the customer with a provider it chooses.</li>
-<li><b>Costs:</b> the Wise Office subscription, the hardware, implementation and support work, and any outside AI usage are separate cost lines. See <a href="/uk/office/pricing/#cost">the full cost model</a>.</li>
-</ul></section><section id="questions"><h2>3. Security and deployment overview</h2>
-<p>Plain answers to the questions a buyer usually asks first. The <a href="/uk/trust/">Trust Center</a> gives the exact technical scope; where the two differ, the Trust Center applies.</p>
+<li><b>Обладнання:</b> належить клієнтові та оплачується ним, купується в його власного постачальника.</li>
+<li><b>Експлуатація:</b> обладнанням керує ІТ-служба клієнта. Wise Data надає ПЗ, встановлює його разом з вашою ІТ і підтримує в узгодженому обсязі.</li>
+<li><b>Моделі:</b> локальні моделі працюють на обладнанні клієнта. Зовнішні ШІ-моделі необов’язкові, вимкнені, доки клієнт не підключить, і клієнт укладає договір з обраним постачальником сам.</li>
+<li><b>Витрати:</b> підписка Wise Office, обладнання, впровадження й підтримка та зовнішній ШІ є окремими статтями. Дивіться <a href="/uk/office/pricing/#cost">повну модель витрат</a>.</li>
+</ul></section><section id="questions"><h2>3. Огляд безпеки та розгортання</h2>
+<p>Прямі відповіді на запитання, які покупець зазвичай ставить першими. <a href="/uk/trust/">Trust Center</a> містить точний технічний обсяг; у разі розбіжностей діє Trust Center.</p>
 <div class="tw"><table>
 <tr><th>Питання</th><th>Відповідь</th></tr>
-<tr><td>1. What data is stored, processed and transmitted?</td><td>Files and messages are encrypted on the user’s device before they move. The customer node stores sealed blocks. Its local model reads content only while carrying out a task that a user or a policy allows. The Wise Data relay forwards sealed traffic</td></tr>
-<tr><td>2. Where are files, prompts, indexes, logs and outputs kept?</td><td>Files and outputs are kept in the customer’s encrypted workspace, on its devices and node. Prompts to a local model stay on the customer’s hardware. The exact location of search indexes and logs is stated per deployment in its security overview</td></tr>
-<tr><td>3. Who controls the encryption keys?</td><td>The customer. Keys are generated on the user’s device. Wise Data never receives them and cannot decrypt customer content</td></tr>
-<tr><td>4. What can Wise Data personnel access?</td><td>Not customer content. The relay sees connection metadata: the recipient’s identifier, IP addresses, times and size classes. Any access to customer hardware during setup or support is granted by the customer’s IT and agreed in the deployment scope</td></tr>
-<tr><td>5. Which outside model providers may receive prompts or context?</td><td>Only a provider the customer chooses and connects. It can read the prompts and context it receives. Optional web search for agents sends the search words through the relay to Brave Search</td></tr>
-<tr><td>6. How are identity, roles, permissions and approvals enforced?</td><td>People sign in with passkeys. Each agent has defined permissions, tools and data scope. Sending, sharing, deleting, payments, signing in and running tools wait for a person, every time. One control stops every agent. Removing a person from a team space changes its key</td></tr>
-<tr><td>7. What audit logs exist?</td><td>Agent steps and approvals are recorded in an activity trail the customer can review. Use of AI beyond the device is logged in the user’s vault. Signature steps in Wise Sign are recorded in a verifiable trail</td></tr>
-<tr><td>8. Which cryptography is used where?</td><td>AES-256-GCM for content on the device. Hybrid X25519 with ML-KEM-768 key establishment in supported sealed-sharing flows; other flows are classical. Hybrid ML-DSA-65 with Ed25519 signatures on origin records only. TLS on every connection</td></tr>
-<tr><td>9. Which audits, certifications and tests are complete?</td><td>None is complete, and no certification is held. A penetration test is being scoped and ISO/IEC 27001 preparation is under way. We aim to complete independent audits by March 2027</td></tr>
-<tr><td>10. Which documents can be shared?</td><td>Public: the Trust Center, vulnerability disclosure policy, subprocessor list and DPA summary. Under NDA: a security overview per deployment, with key management and metadata exposure. On request: a completed security questionnaire and the full DPA template</td></tr>
+<tr><td>1. Які дані зберігаються, обробляються та передаються?</td><td>Файли й повідомлення шифруються на пристрої користувача до передачі. Вузол клієнта зберігає запечатані блоки. Його локальна модель читає вміст лише під час завдання, дозволеного користувачем або правилом. Ретранслятор Wise Data пересилає запечатаний трафік</td></tr>
+<tr><td>2. Де зберігаються файли, запити, індекси, журнали та результати?</td><td>Файли й результати зберігаються в зашифрованому просторі клієнта на його пристроях і вузлі. Запити до локальної моделі лишаються на обладнанні клієнта. Точне місце індексів і журналів зазначається для кожного розгортання в огляді безпеки</td></tr>
+<tr><td>3. Хто керує ключами шифрування?</td><td>Клієнт. Ключі створюються на пристрої користувача. Wise Data ніколи їх не отримує й не може розшифрувати вміст клієнта</td></tr>
+<tr><td>4. До чого мають доступ співробітники Wise Data?</td><td>Не до вмісту клієнта. Ретранслятор бачить метадані з’єднань: ідентифікатор одержувача, IP-адреси, час і класи розміру. Будь-який доступ до обладнання клієнта під час налаштування чи підтримки надає його ІТ і це узгоджується в обсязі</td></tr>
+<tr><td>5. Які зовнішні постачальники моделей можуть отримувати запити чи контекст?</td><td>Лише той, кого обере й підключить клієнт. Він може читати отримані запити та контекст. Необов’язковий вебпошук агентів передає пошукові слова через ретранслятор у Brave Search</td></tr>
+<tr><td>6. Як забезпечуються ідентифікація, ролі, права та погодження?</td><td>Вхід за passkey. Кожен агент має визначені права, інструменти та обсяг даних. Надсилання, поширення, видалення, платежі, вхід і запуск інструментів щоразу чекають на людину. Один перемикач зупиняє всіх агентів. Вилучення людини з командного простору змінює її ключ</td></tr>
+<tr><td>7. Які журнали аудиту є?</td><td>Кроки агентів і погодження записуються в журнал, який клієнт може переглянути. Використання ШІ поза пристроєм фіксується в сховищі користувача. Кроки підписання у Wise Sign записуються в перевірний слід</td></tr>
+<tr><td>8. Яка криптографія де використовується?</td><td>AES-256-GCM для вмісту на пристрої. Гібридне встановлення ключів X25519 з ML-KEM-768 у підтримуваних сценаріях запечатаного обміну; інші сценарії класичні. Гібридні підписи ML-DSA-65 з Ed25519 лише для записів походження. TLS на кожному з’єднанні</td></tr>
+<tr><td>9. Які аудити, сертифікації та тести завершені?</td><td>Жоден не завершений, сертифікацій немає. Тест на проникнення планується, триває підготовка до ISO/IEC 27001. Ми прагнемо завершити незалежні аудити до березня 2027 року</td></tr>
+<tr><td>10. Які документи можна надати?</td><td>Публічні: Trust Center, політика розкриття вразливостей, список субпідрядників і резюме DPA. За NDA: огляд безпеки для кожного розгортання з керуванням ключами та метаданими. За запитом: заповнена анкета безпеки та повний шаблон DPA</td></tr>
 </table></div>
-<p>Deployment and data controls depend on the selected architecture. Write to <a href="mailto:be@wisedata.sg">be@wisedata.sg</a> with “Due diligence” in the subject to discuss deployment requirements.</p></section>
+<p>Контроль розгортання та даних залежить від обраної архітектури. Напишіть на <a href="mailto:be@wisedata.sg">be@wisedata.sg</a> з темою «Due diligence», щоб обговорити вимоги до розгортання.</p></section>
 </div></main>
 <footer><div class="wrap">
   <div class="ft">
