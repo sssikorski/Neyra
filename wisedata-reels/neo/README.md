@@ -17,4 +17,4 @@ The author of the reference is not known to us. Before paid advertising, either 
 
 ## People
 
-`person(who, x, bottom, R, t, { mood, brow, look, st, talk })`. The same pair of eyes, plus hair, skin and shoulders. Agents never have a body, people always do.
+`people.js`: `person(who, x, bottom, R, t, { mood, brow, look, st, talk, tilt, blank })`. Business people drawn as the agents' relatives: the same rounded head, a suit as one flat mass, a face of two short strokes and a thin mouth. Agents never have a body, people always do. Blue is kept for the client. The first cartoon version with large ring eyes was rejected as too childish; `sheet/make2.py` draws the options that were compared.
