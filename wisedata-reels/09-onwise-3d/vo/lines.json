@@ -1,0 +1,127 @@
+[
+ {
+  "id": "intro",
+  "file": "vo/00_intro.wav",
+  "dur": 6.93,
+  "sentences": [
+   {
+    "text": "This is OnWise: one messenger for your team, your clients and your own AI departments, from Finance to Sales.",
+    "start": 0.0,
+    "dur": 6.88
+   }
+  ]
+ },
+ {
+  "id": "decisions",
+  "file": "vo/01_decisions.wav",
+  "dur": 9.884,
+  "sentences": [
+   {
+    "text": "By morning, your agents have summarised the meetings, found the promises and drafted the replies, and everything that needs your answer waits in one list, money and risk first.",
+    "start": 0.0,
+    "dur": 9.834
+   }
+  ]
+ },
+ {
+  "id": "client",
+  "file": "vo/02_client.wav",
+  "dur": 7.898,
+  "sentences": [
+   {
+    "text": "Open a client, and OnWise shows where things stand: the deal, what you owe, and who is late, with a reminder already drafted in your voice.",
+    "start": 0.0,
+    "dur": 7.848
+   }
+  ]
+ },
+ {
+  "id": "share",
+  "file": "vo/03_share.wav",
+  "dur": 6.624,
+  "sentences": [
+   {
+    "text": "When their office asks for your numbers, you choose exactly what leaves.",
+    "start": 0.0,
+    "dur": 3.568
+   },
+   {
+    "text": "The rest stays in your office, and every share is logged.",
+    "start": 3.848,
+    "dur": 2.726
+   }
+  ]
+ },
+ {
+  "id": "times",
+  "file": "vo/04_times.wav",
+  "dur": 5.513,
+  "sentences": [
+   {
+    "text": "Rina wants a call, so you send three free times, and the one she picks lands in both calendars.",
+    "start": 0.0,
+    "dur": 5.463
+   }
+  ]
+ },
+ {
+  "id": "deal",
+  "file": "vo/05_deal.wav",
+  "dur": 6.9,
+  "sentences": [
+   {
+    "text": "A new deal opens right in the chat, with its terms in one card and the limits inside which your agent may settle for you.",
+    "start": 0.0,
+    "dur": 6.85
+   }
+  ]
+ },
+ {
+  "id": "ask",
+  "file": "vo/06_ask.wav",
+  "dur": 5.159,
+  "sentences": [
+   {
+    "text": "And when you simply ask what needs you today, OnWise clears it in one go, once you say OK.",
+    "start": 0.0,
+    "dur": 5.109
+   }
+  ]
+ },
+ {
+  "id": "secure",
+  "file": "vo/07_secure.wav",
+  "dur": 8.406,
+  "sentences": [
+   {
+    "text": "Messages, calls, deals and documents on OnWise are encrypted, and the files you share are protected with hybrid post-quantum encryption.",
+    "start": 0.0,
+    "dur": 8.356
+   }
+  ]
+ },
+ {
+  "id": "result",
+  "file": "vo/08_result.wav",
+  "dur": 2.799,
+  "sentences": [
+   {
+    "text": "OnWise. You talk. Your agents talk. Work moves.",
+    "start": 0.0,
+    "dur": 2.749
+   }
+  ]
+ },
+ {
+  "id": "brand",
+  "file": "vo/09_brand.wav",
+  "dur": 3.429,
+  "sentences": [
+   {
+    "text": "Wise Data. See how it works at wisedata.sg.",
+    "start": 0.0,
+    "dur": 3.379
+   }
+  ]
+ }
+]
