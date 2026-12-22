@@ -5,7 +5,8 @@
     "legalName": "Wise Data Pte. Ltd.",
     "city": "Singapore",
     "uen": "202317584K",
-    "email": "hello@onwise.ai"
+    "email": "be@wisedata.sg",
+    "address": "883 North Bridge Road, #17-05, Southbank, Singapore 198785"
   },
   "signup": {
     "_comment": "Get OnWise buttons open a dialog that asks about Wise Office first. Set signInUrl to send the sign-in step to the app's web sign-in; empty means the email goes to /api/lead (kind signin).",
@@ -80,6 +81,18 @@
         {
           "label": "Privacy",
           "href": "/privacy"
+        },
+        {
+          "label": "Acceptable use",
+          "href": "/acceptable-use"
+        },
+        {
+          "label": "Cookies",
+          "href": "/cookies"
+        },
+        {
+          "label": "Refunds",
+          "href": "/refunds"
         }
       ]
     }

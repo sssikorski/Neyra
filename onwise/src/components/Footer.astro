@@ -19,7 +19,7 @@ const { company } = site;
     ))}
   </div>
   <div class="container-site flex flex-col gap-2 border-t border-line/70 py-6 text-[14px] text-ink-2 md:flex-row md:items-center md:justify-between">
-    <p>© {new Date().getFullYear()} {company.legalName}, {company.city}. UEN {company.uen}.</p>
+    <p>© {new Date().getFullYear()} {company.legalName}, UEN {company.uen}. {company.address}.</p>
     <p><a href={`mailto:${company.email}`} class="hover:text-ink">{company.email}</a></p>
   </div>
 </footer>

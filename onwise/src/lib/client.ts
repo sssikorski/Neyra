@@ -20,7 +20,7 @@ async function sendLead(data: Record<string, string>): Promise<void> {
   if (!v.ok) throw new Error(v.error);
   if (v.spam) return;
   const lead = v.lead;
-  const fail = 'Could not send. Please try again, or write to hello@onwise.ai.';
+  const fail = 'Could not send. Please try again, or write to be@wisedata.sg.';
   const url = WEB3FORMS_KEY ? 'https://api.web3forms.com/submit' : '/api/lead';
   const body = WEB3FORMS_KEY
     ? { access_key: WEB3FORMS_KEY, subject: SUBJECTS[lead.kind] || 'OnWise: new lead', from_name: 'onwise.ai', botcheck: '', ...lead }

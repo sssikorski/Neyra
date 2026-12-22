@@ -704,3 +704,18 @@ dialog::backdrop { background: rgb(10 11 15 / 0.45); backdrop-filter: blur(4px);
   .step-tick { display: grid; place-items: center; width: 18px; height: 18px; border-radius: 50%; background: var(--color-accent); color: #fff; font-size: 11px; font-weight: 800; animation: tick 6s var(--ease-spring) infinite both; animation-delay: calc(var(--j) * .7s); }
   @keyframes tick { 0%, 6% { transform: scale(0); } 14%, 92% { transform: scale(1); } 100% { transform: scale(0); } }
 }
+
+/* Legal pages */
+@layer components {
+  .legal { font-size: 16px; line-height: 1.6; color: var(--color-ink-2); overflow-wrap: break-word; }
+  .legal h2 { margin-top: 40px; scroll-margin-top: 80px; font-size: 22px; line-height: 1.2; color: var(--color-ink); }
+  .legal p, .legal ul, .legal table { margin-top: 12px; }
+  .legal ul { list-style: disc; padding-left: 20px; }
+  .legal li { margin-top: 6px; }
+  .legal a { color: var(--color-accent); text-decoration: underline; text-underline-offset: 3px; }
+  .legal strong { color: var(--color-ink); font-weight: 600; }
+  .legal table { width: 100%; border-collapse: collapse; font-size: 15px; background: #fff; border-radius: 16px; overflow: hidden; }
+  .legal th, .legal td { text-align: left; vertical-align: top; padding: 10px 14px; border-top: 1px solid var(--color-line); }
+  .legal th { color: var(--color-ink); border-top: 0; }
+  .legal td:first-child { width: 34%; color: var(--color-ink); font-weight: 500; }
+}

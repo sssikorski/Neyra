@@ -1,5 +1,5 @@
 ---
-import LegalDraft from '../components/LegalDraft.astro';
-import { frontmatter as fm } from '../content/legal/privacy.md';
+import Legal from '../components/Legal.astro';
+import * as doc from '../content/legal/privacy.md';
 ---
-<LegalDraft title={fm.title} description={fm.description} sections={fm.sections} />
+<Legal doc={doc} />
