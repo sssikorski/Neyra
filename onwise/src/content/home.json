@@ -4,7 +4,7 @@
     "description": "Your team, your clients and your AI agents in one encrypted messenger. Agents draft, follow up and track. You approve and sign in the same chat."
   },
   "hero": {
-    "eyebrow": "Members only. The encrypted business messenger.",
+    "eyebrow": "The encrypted messenger with an AI office inside",
     "headline": "Close deals faster.",
     "sub": "Go home on time.",
     "line": "Your team, your clients and your AI agents in one encrypted chat. Agents do the work. You make the call.",
@@ -27,7 +27,7 @@
         "action": "Nudge"
       }
     ],
-    "note": "Your company joins through Wise Office."
+    "note": "Comes with Wise Office. Encrypted by default."
   },
   "story": {
     "eyebrow": "How it works",
@@ -155,7 +155,7 @@
     }
   },
   "pricingTeaser": {
-    "eyebrow": "OnWise for members",
+    "eyebrow": "Pricing",
     "title": "Free with Wise Office. Pro when you want more.",
     "link": {
       "label": "See full pricing",
@@ -413,11 +413,11 @@
     ]
   },
   "club": {
-    "eyebrow": "Wise Office membership",
-    "title": "Members only. That is the point.",
-    "lead": "There is no open sign-up. A company joins through Wise Office, and so did the one you are talking to.",
-    "inside": "Inside",
-    "outside": "Outside",
+    "eyebrow": "Who you meet here",
+    "title": "Know who is on the other side.",
+    "lead": "OnWise comes with Wise Office. The company you write to runs on it too.",
+    "inside": "Here",
+    "outside": "Not here",
     "gate": [
       {
         "t": "Unknown numbers"
@@ -434,6 +434,6 @@
         "in": true
       }
     ],
-    "link": "See what membership includes"
+    "link": "See Wise Office"
   }
 }

@@ -1,13 +1,13 @@
 {
  "seo": {
-  "title": "Wise Office: the membership behind OnWise | OnWise",
-  "description": "Wise Office is the company membership behind OnWise: a private AI office for your team and a members-only network. From US$39 per person a month, for teams of 10 and up."
+  "title": "Wise Office: the private AI office behind OnWise | OnWise",
+  "description": "Wise Office: AI agents and ready apps for mail, files, documents, signatures, calls and messaging, encrypted on your own devices. From US$39 per person a month. OnWise is included."
  },
  "hero": {
-  "eyebrow": "Wise Office membership",
-  "title": "The private club for companies that do business.",
-  "sub": "From US$39 per person a month.",
-  "lead": "One membership gives your team a private AI office, and opens OnWise, where members meet, agree and sign.",
+  "eyebrow": "Wise Office",
+  "title": "Agentic intelligence, built around your company.",
+  "sub": "Private AI workspace, post-quantum encrypted on your own devices.",
+  "lead": "Agents and ready apps for mail, files, documents, signatures and calls, in one environment you control. The companies that run on it meet in OnWise.",
   "primary": "Get Wise Office",
   "secondary": "See plans",
   "points": [
@@ -23,10 +23,11 @@
     "t": "Signed and approved",
     "d": "Payments, sending and sharing wait for a person. Origin records signed with ML-DSA-65 + Ed25519."
    }
-  ]
+  ],
+  "price": "From US$39 per person a month. OnWise is included."
  },
  "plans": {
-  "eyebrow": "Membership plans",
+  "eyebrow": "Plans",
   "title": "Pay per person. Start with ten.",
   "lead": "All apps, all agents and OnWise Free in each plan. Choose how much we set up for you.",
   "featuredLabel": "Recommended",
@@ -48,7 +49,7 @@
     "facts": [
      "For 10 to 50 people",
      "All apps and agents",
-     "Members-only network"
+     "OnWise for each person"
     ],
     "example": {
      "label": "10 people, a month",
@@ -734,18 +735,18 @@
   ]
  },
  "order": {
-  "eyebrow": "Join",
-  "title": "Bring your company in.",
+  "eyebrow": "Order",
+  "title": "Get Wise Office",
   "lead": "Choose a plan and tell us about your office. A person from Wise Data replies with the order form. No charge is made here.",
   "submit": "Send order",
   "done": "Thanks. We will reply with the order form.",
   "doneSub": "A person from Wise Data replies by email."
  },
  "fit": {
-  "eyebrow": "Who gets in",
-  "title": "Made for companies. Not for all of them.",
+  "eyebrow": "Who it is for",
+  "title": "Built for companies that close deals.",
   "yes": {
-   "t": "Join if",
+   "t": "A good fit if",
    "items": [
     "You close deals with other companies",
     "You want agents to do the work and people to approve it",
@@ -754,7 +755,7 @@
    ]
   },
   "no": {
-   "t": "Skip it if",
+   "t": "Not the right fit if",
    "items": [
     "You want a chat app for friends",
     "You plan to send mass messages",
@@ -784,11 +785,11 @@
   "newTitle": "Wise Office",
   "price": "US$39",
   "unit": "per person a month",
-  "line": "Office, agents and the network, in one membership.",
+  "line": "Office, agents and OnWise, in one place.",
   "note": "Public US list prices per person, paid yearly, December 2026: Microsoft 365 Business Standard with Copilot Business, Slack Business+, ChatGPT Business Standard seat. Features differ. Names are trademarks of their owners. Wise Office Team, from 10 people, launch and hardware not included."
  },
  "member": {
-  "kind": "Member company",
+  "kind": "Wise Office",
   "name": "Your company",
   "price": {
    "USD": "US$39",

@@ -31,6 +31,7 @@ const first = c.apps.groups[0].items[0];
         <a href="#order" class="btn btn-primary btn-shine">{c.hero.primary}</a>
         <a href="#plans" class="btn btn-secondary">{c.hero.secondary}</a>
       </div>
+      <p class="rise mt-5 text-balance text-[15px] font-semibold" style="--i:3">{c.hero.price}</p>
       <ul class="mx-auto mt-14 grid max-w-5xl gap-3 text-left md:grid-cols-3">
         {c.hero.points.map((p, i) => (
           <li class="card reveal p-6" style={`--d:${i * 70}ms`}>
@@ -138,7 +139,7 @@ const first = c.apps.groups[0].items[0];
       <div class="reveal">
         <p class="eyebrow">OnWise included</p>
         <h2 id="inc-h" class="h-section mt-3">Your office meets the companies you work with.</h2>
-        <p class="lead mt-4">Wise Office is where your business works. OnWise is the encrypted messenger where your office meets clients, partners and other companies’ offices. Each person on your team gets OnWise Free, and can go Pro in the app.</p>
+        <p class="lead mt-4">Wise Office is where your business works. OnWise is the encrypted messenger where your office meets clients, partners and other companies’ offices. Each person on your team gets OnWise Free, and can go Pro in the app. The company on the other side runs on Wise Office too.</p>
         <div class="mt-8 flex flex-col gap-3 sm:flex-row">
           <a href="/" class="btn btn-secondary">See OnWise</a>
           <a href="/pricing" class="link-arrow self-center text-accent">OnWise Free and Pro</a>
