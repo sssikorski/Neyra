@@ -1,0 +1,24 @@
+---
+/** Fields a bank or a government office sees in place of plans and team size. Off until the switch turns them on. */
+import office from '../content/office.json';
+import { site } from '../lib/site';
+interface Props { id: string }
+const { id } = Astro.props;
+const a = office.audience;
+---
+{(['bank', 'government'] as const).map((k) => (
+  <div class="grid gap-4" data-for={k} hidden>
+    <p class="aud-note"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.5 5 6.2v5.3c0 4.3 2.9 7.5 7 9 4.1-1.5 7-4.7 7-9V6.2Z" /><path d="m9 12 2.2 2.2L15.2 10" /></svg><span><b>{a[k].note.t}</b>{a[k].note.d}</span></p>
+    <div class="grid gap-4 sm:grid-cols-2">
+      <div><label class="label" for={`${id}-${k}-name`}>Name</label><input class="field" id={`${id}-${k}-name`} name="name" autocomplete="name" required maxlength="120" disabled /></div>
+      <div><label class="label" for={`${id}-${k}-email`}>Work email</label><input class="field" id={`${id}-${k}-email`} name="email" type="email" autocomplete="email" required maxlength="200" disabled /></div>
+      <div><label class="label" for={`${id}-${k}-org`}>{a[k].org}</label><input class="field" id={`${id}-${k}-org`} name="company" autocomplete="organization" required maxlength="160" disabled /></div>
+      <div><label class="label" for={`${id}-${k}-role`}>{a[k].role}</label><input class="field" id={`${id}-${k}-role`} name="role" autocomplete="organization-title" required maxlength="80" placeholder={a[k].rolePh} disabled /></div>
+      <div><label class="label" for={`${id}-${k}-dep`}>{a.deployment.label}</label><select class="field" id={`${id}-${k}-dep`} name="deployment" required disabled><option value="">Choose</option>{a.deployment.options.map((o) => <option value={o}>{o}</option>)}</select></div>
+      {k === 'government'
+        ? <div><label class="label" for={`${id}-${k}-buy`}>{a.buying.label}</label><select class="field" id={`${id}-${k}-buy`} name="buying" required disabled><option value="">Choose</option>{a.buying.options.map((o) => <option value={o}>{o}</option>)}</select></div>
+        : <div><label class="label" for={`${id}-${k}-country`}>Country</label><select class="field" id={`${id}-${k}-country`} name="country" autocomplete="country-name" required disabled><option value="">Choose</option>{site.countries.map((c) => <option value={c}>{c}</option>)}</select></div>}
+    </div>
+    <div><label class="label" for={`${id}-${k}-goal`}>{a[k].goal}</label><textarea class="field min-h-[110px] resize-y" id={`${id}-${k}-goal`} name="goal" required maxlength="2000" placeholder={a[k].goalPh} disabled></textarea></div>
+  </div>
+))}

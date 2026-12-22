@@ -1,24 +1,32 @@
 // Interactive phone demo: hotspots over real app screens, iOS-like transitions, a self-running tour.
 
-type Kind = 'tab' | 'push' | 'back' | 'seg' | 'toast' | 'expand' | 'collapse';
+// sheet slides up over the screen, pop fades in on top of it; both close with back.
+type Kind = 'tab' | 'push' | 'back' | 'seg' | 'toast' | 'expand' | 'collapse' | 'sheet' | 'pop';
 // expand/collapse: the screen opens a block in place. split = [y where it opens, height it adds].
 interface Hot { id: string; label: string; rect: [number, number, number, number]; go?: string; kind: Kind; toast?: string; split?: [number, number] }
 type Rect = [number, number, number, number];
 interface FxSwitch { type: 'switch'; id: string; label: string; rect: Rect; on: boolean; toastOn: string; toastOff: string }
-interface FxStepper { type: 'stepper'; id: string; label: string; value: Rect; minus: Rect; plus: Rect; values: string[]; index: number; bg: string; toast: string }
+interface FxStepper { type: 'stepper'; id: string; label: string; value: Rect; minus: Rect; plus: Rect; values: string[]; index: number; bg: string; dbg?: string; toast: string }
 interface FxRadar { type: 'radar'; cx: number; cy: number; r: number }
 type Fx = FxSwitch | FxStepper | FxRadar;
-interface Config {
-  screens: Record<string, { bg: string; alt: string; fxKey?: string }>;
+/** public/screens/app.json, made by the capture script and shared by all phones on the page. */
+interface AppData {
+  screens: Record<string, { bg: string; dbg: string; alt: string; fxKey?: string }>;
   hotspots: Record<string, Hot[]>;
   fx: Record<string, Fx[]>;
-  tour: [string, string][];
-  start: string;
 }
+interface Config { tour: [string, string][]; start: string }
 export interface PhoneApi { go: (id: string, kind?: Kind) => void }
 
-// The preview build can swap in its own image source (for example data URIs).
-const screenSrc = (id: string) => (window as unknown as { __screenSrc?: (id: string) => string }).__screenSrc?.(id) ?? `/screens/${id}.webp`;
+// The single-file preview brings its own screens and map.
+interface Preview { __screenSrc?: (id: string, dark: boolean) => string; __appData?: Promise<AppData> }
+const preview = () => window as unknown as Preview;
+const isDark = () => document.documentElement.dataset.theme === 'dark';
+const screenSrc = (id: string) => preview().__screenSrc?.(id, isDark()) ?? `/screens/${isDark() ? 'dark/' : ''}${id}.webp`;
+let data: Promise<AppData> | null = null;
+const loadData = () => (data ??= preview().__appData ?? fetch('/screens/app.json').then((r) => r.json() as Promise<AppData>));
+/** A dark top of the screen needs a light status bar. */
+const fgFor = (hex: string) => (parseInt(hex.slice(1, 3), 16) * 0.3 + parseInt(hex.slice(3, 5), 16) * 0.6 + parseInt(hex.slice(5, 7), 16) * 0.1 < 120 ? '#FFFFFF' : '#0A0B0F');
 
 const W = 390;
 const H = 844;
@@ -28,7 +36,8 @@ const EASE = 'cubic-bezier(.2,.9,.25,1)';
 function initPhone(root: HTMLElement) {
   const cfgEl = root.querySelector<HTMLScriptElement>('[data-app-config]');
   if (!cfgEl) return;
-  const cfg = JSON.parse(cfgEl.textContent || '{}') as Config;
+  const cfg = { screens: {}, hotspots: {}, fx: {}, ...JSON.parse(cfgEl.textContent || '{}') } as Config & AppData;
+  let ready = false;
   const stage = root.querySelector<HTMLElement>('.app-stage')!;
   const screenEl = root.querySelector<HTMLElement>('.device-screen')!;
   const hotLayer = root.querySelector<HTMLElement>('.app-hotspots')!;
@@ -37,7 +46,7 @@ function initPhone(root: HTMLElement) {
   const toggle = root.querySelector<HTMLButtonElement>('[data-tour-toggle]');
 
   let current = cfg.start;
-  let stack: string[] = [cfg.start];
+  let stack: { id: string; kind: Kind }[] = [{ id: cfg.start, kind: 'tab' }];
   let busy = false;
   let pending: [string, Kind, [number, number]?] | null = null;
 
@@ -97,7 +106,8 @@ function initPhone(root: HTMLElement) {
         const idx = () => (fxState.has(key) ? (fxState.get(key) as number) : f.index);
         const val = document.createElement('span');
         val.className = 'fx-value';
-        val.style.background = f.bg;
+        val.style.setProperty('--vl', f.bg);
+        val.style.setProperty('--vd', f.dbg || f.bg);
         val.setAttribute('aria-live', 'polite');
         place(val, f.value);
         const paint = () => { val.textContent = f.values[idx()]; };
@@ -123,6 +133,22 @@ function initPhone(root: HTMLElement) {
     }
   }
 
+  /** Load the screens one tap away, so they open at once. */
+  const loaded = new Set<string>();
+  function preload(id: string) {
+    const conn = (navigator as Navigator & { connection?: { saveData?: boolean } }).connection;
+    if (conn?.saveData) return;
+    const next = (cfg.hotspots[id] || []).flatMap((h) => (h.go ? [h.go] : []));
+    const run = () => [...new Set(next)].forEach((n) => {
+      const src = screenSrc(n);
+      if (loaded.has(src)) return;
+      loaded.add(src);
+      new Image().src = src;
+    });
+    if ('requestIdleCallback' in window) window.requestIdleCallback(run, { timeout: 1500 });
+    else setTimeout(run, 400);
+  }
+
   function layerFor(id: string) {
     const layer = document.createElement('div');
     layer.className = 'app-layer';
@@ -144,20 +170,26 @@ function initPhone(root: HTMLElement) {
     toastTimer = window.setTimeout(() => toast.classList.remove('is-on'), 1900);
   }
 
+  let leaving: Kind = 'push'; // how the screen we go back from was opened
   async function go(id: string, kind: Kind = 'tab', split?: [number, number]) {
-    if (!cfg.screens[id]) return;
+    if (!ready || !cfg.screens[id]) return;
     if (busy) { pending = [id, kind, split]; return; }
     if (id === current && kind !== 'back') return;
     busy = true;
     const old = stage.querySelector<HTMLElement>('.app-layer.is-current')!;
     const { layer, img } = layerFor(id);
     try { await img.decode(); } catch { /* show anyway */ }
-    if (kind === 'back' || kind === 'expand') old.before(layer); else old.after(layer);
+    if ((kind === 'back' && leaving !== 'pop') || kind === 'expand') old.before(layer); else old.after(layer);
     layer.classList.add('is-current');
     old.classList.remove('is-current');
-    screenEl.style.setProperty('--screen-bg', cfg.screens[id].bg);
+    const sc = cfg.screens[id];
+    screenEl.style.setProperty('--bl', sc.bg);
+    screenEl.style.setProperty('--bd', sc.dbg);
+    screenEl.style.setProperty('--fl', fgFor(sc.bg));
+    screenEl.style.setProperty('--fd', fgFor(sc.dbg));
     current = id;
     renderHotspots();
+    preload(id);
     const motion = !reduced() && typeof layer.animate === 'function';
     if (motion) {
       const d = kind === 'seg' ? 260 : kind === 'tab' ? 320 : 480;
@@ -177,6 +209,12 @@ function initPhone(root: HTMLElement) {
         layer.style.boxShadow = '-12px 0 32px rgb(10 11 15 / .12)';
         old.animate([{ transform: 'translateX(0)', filter: 'brightness(1)' }, { transform: 'translateX(-28%)', filter: 'brightness(.92)' }], { duration: d, easing: EASE, fill: 'forwards' });
         a = layer.animate([{ transform: 'translateX(100%)' }, { transform: 'translateX(0)' }], { duration: d, easing: EASE });
+      } else if (kind === 'sheet') {
+        a = layer.animate([{ transform: 'translateY(100%)' }, { transform: 'translateY(0)' }], { duration: d, easing: EASE });
+      } else if (kind === 'pop' || (kind === 'back' && leaving === 'pop')) {
+        a = layer.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 220, easing: 'ease-out' });
+      } else if (kind === 'back' && leaving === 'sheet') {
+        a = old.animate([{ transform: 'translateY(0)' }, { transform: 'translateY(100%)' }], { duration: d, easing: EASE, fill: 'forwards' });
       } else if (kind === 'back') {
         old.style.boxShadow = '-12px 0 32px rgb(10 11 15 / .12)';
         layer.animate([{ transform: 'translateX(-28%)', filter: 'brightness(.92)' }, { transform: 'translateX(0)', filter: 'brightness(1)' }], { duration: d, easing: EASE });
@@ -195,14 +233,13 @@ function initPhone(root: HTMLElement) {
   function act(h: Hot) {
     if (h.kind === 'toast') return showToast(h.toast || 'Done');
     if (h.kind === 'back') {
-      if (stack.length > 1) stack.pop();
-      const target = stack[stack.length - 1] || 'chats';
-      return go(target, 'back');
+      if (stack.length > 1) leaving = stack.pop()!.kind;
+      else stack = [{ id: h.go || 'chats', kind: 'tab' }];
+      return go(stack[stack.length - 1].id, 'back');
     }
-    if (h.kind === 'tab') stack = [h.go!];
-    else if (h.kind === 'seg') stack[stack.length - 1] = h.go!;
-    else if (h.kind === 'push') stack.push(h.go!);
-    else stack[stack.length - 1] = h.go!;
+    if (h.kind === 'tab') stack = [{ id: h.go!, kind: 'tab' }];
+    else if (h.kind === 'push' || h.kind === 'sheet' || h.kind === 'pop') stack.push({ id: h.go!, kind: h.kind });
+    else stack[stack.length - 1].id = h.go!;
     return go(h.go!, h.kind, h.split);
   }
 
@@ -228,11 +265,11 @@ function initPhone(root: HTMLElement) {
   }
 
   function tick() {
-    if (!cfg.tour.length || pausedByUser || !visible || document.hidden || reduced()) return;
+    if (!ready || !cfg.tour.length || pausedByUser || !visible || document.hidden || reduced()) return;
     if (Date.now() < idleUntil) return schedule(idleUntil - Date.now());
     const [screen, hotId] = cfg.tour[step % cfg.tour.length];
     if (current !== screen) {
-      stack = [screen];
+      stack = [{ id: screen, kind: 'tab' }];
       go(screen, 'seg');
       return schedule(700);
     }
@@ -271,29 +308,41 @@ function initPhone(root: HTMLElement) {
     if (!pausedByUser) { idleUntil = 0; schedule(400); }
   });
 
-  let preloaded = false;
+  let waiting: (() => void) | null = null;
+  const start = () => loadData().then((d) => {
+    if (ready) return;
+    Object.assign(cfg, d);
+    ready = true;
+    const first = stage.querySelector<HTMLElement>('.app-layer.is-current');
+    if (first) buildFx(first, current);
+    renderHotspots();
+    waiting?.();
+    waiting = null;
+    if (visible) preload(current);
+  }).catch(() => { data = null; });
+  // The map of screens loads a little before the phone comes into view.
+  const near = new IntersectionObserver((es) => { if (es.some((e) => e.isIntersecting)) { near.disconnect(); start(); } }, { rootMargin: '600px 0px' });
+  near.observe(root);
   const io = new IntersectionObserver((entries) => {
     for (const e of entries) {
       visible = e.isIntersecting;
-      if (visible && !preloaded) {
-        preloaded = true;
-        const ids = Object.keys(cfg.screens);
-        const load = () => ids.forEach((id) => { const i = new Image(); i.src = screenSrc(id); });
-        if ('requestIdleCallback' in window) window.requestIdleCallback(load, { timeout: 2500 });
-        else setTimeout(load, 600);
-      }
+      if (visible && ready) preload(current);
       if (visible && cfg.tour.length) schedule(step === 0 ? 2200 : 1200);
       else clearTimeout(timer);
     }
   }, { threshold: 0.35 });
   io.observe(root);
+  window.addEventListener('themechange', () => {
+    stage.querySelectorAll<HTMLImageElement>('.app-layer > img:not(.scr-l):not(.scr-d)').forEach((img) => { img.src = screenSrc(img.closest<HTMLElement>('.app-layer')!.dataset.screen!); });
+    if (ready && visible) preload(current);
+  });
   document.addEventListener('visibilitychange', () => { if (!document.hidden && visible) schedule(1200); });
 
-  const first = stage.querySelector<HTMLElement>('.app-layer.is-current');
-  if (first) buildFx(first, cfg.start);
-  renderHotspots();
   (root as HTMLElement & { __app?: PhoneApi }).__app = {
-    go: (id, kind = 'seg') => { stack = [id]; go(id, kind); },
+    go: (id, kind = 'seg') => {
+      const run = () => { stack = [{ id, kind: 'tab' }]; go(id, kind); };
+      if (ready) run(); else waiting = run;
+    },
   };
 }
 

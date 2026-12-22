@@ -24,4 +24,7 @@ const c = office.plans;
     </article>
   ))}
 </div>
-<p class="wp-gov">{c.gov.text} <a href="#order" class="font-semibold text-accent">{c.gov.link}</a></p>
+<div class="wp-gov">
+  <p>{c.gov.text}</p>
+  <p class="gov-links"><a href="#order" class="btn btn-secondary btn-sm" data-audience="bank">{c.gov.bank}</a><a href="#order" class="btn btn-secondary btn-sm" data-audience="government">{c.gov.government}</a></p>
+</div>

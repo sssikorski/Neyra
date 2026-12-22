@@ -7,15 +7,15 @@
  */
 import { site } from '../lib/site';
 ---
-<dialog id="get-dialog" class="get-dialog m-auto w-[min(520px,calc(100vw-24px))] rounded-[28px] bg-white p-0 text-ink shadow-lift" aria-labelledby="get-title" data-signin-url={site.signup.signInUrl}>
+<dialog id="get-dialog" class="get-dialog m-auto w-[min(520px,calc(100vw-24px))] rounded-[28px] bg-card p-0 text-ink shadow-lift" aria-labelledby="get-title" data-signin-url={site.signup.signInUrl}>
   <div class="max-h-[calc(100dvh-24px)] overflow-y-auto p-6 sm:p-8">
     <div class="flex items-center justify-between gap-4">
       <button type="button" class="get-back flex h-10 w-10 items-center justify-center rounded-full bg-soft" data-get-back aria-label="Back" hidden>
-        <svg width="14" height="14" viewBox="0 0 14 14" aria-hidden="true"><path d="M9 2 4 7l5 5" stroke="#0A0B0F" stroke-width="1.8" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        <svg width="14" height="14" viewBox="0 0 14 14" aria-hidden="true"><path d="M9 2 4 7l5 5" stroke="currentColor" stroke-width="1.8" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>
       </button>
       <span class="get-plan chip chip-neutral" data-get-plan>OnWise</span>
       <button type="button" class="ml-auto flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-soft" data-close aria-label="Close">
-        <svg width="14" height="14" viewBox="0 0 14 14" aria-hidden="true"><path d="M2 2l10 10M12 2L2 12" stroke="#0A0B0F" stroke-width="1.8" stroke-linecap="round"/></svg>
+        <svg width="14" height="14" viewBox="0 0 14 14" aria-hidden="true"><path d="M2 2l10 10M12 2L2 12" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
       </button>
     </div>
 
@@ -67,14 +67,15 @@ import { site } from '../lib/site';
       <h2 class="mt-5 text-[28px] leading-tight tracking-[-0.03em]">Wise Office is your way in.</h2>
       <p class="mt-2 text-ink-2">Your company’s private AI office: agents, encrypted files, documents, signatures and meetings, set up with the Wise Data team.</p>
       <ul class="mt-5 grid gap-2 text-[15px]">
-        <li class="flex gap-2.5"><svg class="mt-[3px] shrink-0" width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="8" fill="#E6ECFE"/><path d="M4.8 8.2l2.1 2.1 4.3-4.5" stroke="#2C55F0" stroke-width="1.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>From US$39 per person a month, for 10 people and up</li>
-        <li class="flex gap-2.5"><svg class="mt-[3px] shrink-0" width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="8" fill="#E6ECFE"/><path d="M4.8 8.2l2.1 2.1 4.3-4.5" stroke="#2C55F0" stroke-width="1.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>16 apps and agents, encrypted on your devices</li>
-        <li class="flex gap-2.5"><svg class="mt-[3px] shrink-0" width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="8" fill="#E6ECFE"/><path d="M4.8 8.2l2.1 2.1 4.3-4.5" stroke="#2C55F0" stroke-width="1.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>OnWise Free for your team, Pro in the app</li>
+        <li class="flex gap-2.5"><svg class="mt-[3px] shrink-0" width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="8" fill="var(--accent-soft)"/><path d="M4.8 8.2l2.1 2.1 4.3-4.5" stroke="var(--color-accent)" stroke-width="1.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>From US$39 per person a month, for 10 people and up</li>
+        <li class="flex gap-2.5"><svg class="mt-[3px] shrink-0" width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="8" fill="var(--accent-soft)"/><path d="M4.8 8.2l2.1 2.1 4.3-4.5" stroke="var(--color-accent)" stroke-width="1.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>16 apps and agents, encrypted on your devices</li>
+        <li class="flex gap-2.5"><svg class="mt-[3px] shrink-0" width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="8" fill="var(--accent-soft)"/><path d="M4.8 8.2l2.1 2.1 4.3-4.5" stroke="var(--color-accent)" stroke-width="1.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>OnWise Free for your team, Pro in the app</li>
       </ul>
       <div class="mt-6 grid gap-3 sm:grid-cols-2">
         <a href="/office#order" class="btn btn-primary" data-close-nav>Get Wise Office</a>
         <a href="/office" class="btn btn-secondary" data-close-nav>See Wise Office</a>
       </div>
+      <p class="mt-5 text-center text-[15px] text-ink-2">Bank or government? <a href="/office?for=bank#order" class="font-semibold text-accent" data-audience="bank" data-close-nav>Talk to us</a></p>
     </section>
   </div>
 </dialog>
@@ -87,10 +88,10 @@ import { site } from '../lib/site';
   }
   .get-view:not([hidden]) { animation: view-in .35s cubic-bezier(.2, .9, .25, 1); }
   @keyframes view-in { from { opacity: 0; transform: translateX(16px); } to { opacity: 1; transform: none; } }
-  .get-choice { display: flex; align-items: center; gap: 14px; width: 100%; padding: 16px; border-radius: 20px; background: #F4F5F7; text-align: left; cursor: pointer; transition: background-color .2s, transform .3s var(--ease-spring); }
-  .get-choice:hover { background: #ECEEF2; }
+  .get-choice { display: flex; align-items: center; gap: 14px; width: 100%; padding: 16px; border-radius: 20px; background: var(--well); text-align: left; cursor: pointer; transition: background-color .2s, transform .3s var(--ease-spring); }
+  .get-choice:hover { background: var(--well); }
   .get-choice:active { transform: scale(.985); }
-  .get-choice-icon { display: grid; place-items: center; width: 44px; height: 44px; flex: none; border-radius: 14px; background: var(--color-ink); color: #fff; }
+  .get-choice-icon { display: grid; place-items: center; width: 44px; height: 44px; flex: none; border-radius: 14px; background: var(--color-ink); color: var(--on-ink); }
   .get-choice-logo { width: 44px; height: 44px; flex: none; border-radius: 12px; }
   .get-choice-icon svg { width: 20px; height: 20px; }
   .get-chev { width: 16px; height: 16px; color: var(--color-ink-2); flex: none; }

@@ -28,7 +28,7 @@ const def = pricing.defaultCurrency as 'SGD' | 'USD';
         <ul class="mt-6 space-y-2.5 text-[15px]">
           {p.features.map((f) => (
             <li class="flex gap-2.5">
-              <svg class="mt-[3px] shrink-0" width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="8" fill="#E6ECFE"/><path d="M4.8 8.2l2.1 2.1 4.3-4.5" stroke="#2C55F0" stroke-width="1.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              <svg class="mt-[3px] shrink-0" width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="8" fill="var(--accent-soft)"/><path d="M4.8 8.2l2.1 2.1 4.3-4.5" stroke="var(--color-accent)" stroke-width="1.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>
               <span>{f}</span>
             </li>
           ))}

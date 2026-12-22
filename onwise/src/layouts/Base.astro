@@ -40,7 +40,16 @@ const plausibleSrc = import.meta.env.PUBLIC_PLAUSIBLE_SRC || 'https://plausible.
     <meta property="og:image:height" content="630" />
     <meta name="twitter:card" content="summary_large_image" />
 
-    <script is:inline>document.documentElement.classList.remove('no-js');</script>
+    <script is:inline>
+      (function (d) {
+        d.classList.remove('no-js');
+        var t = null;
+        try { t = localStorage.getItem('theme'); } catch (e) {}
+        if (t !== 'dark' && t !== 'light') t = matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+        d.dataset.theme = t;
+        document.querySelector('meta[name="theme-color"]').content = t === 'dark' ? '#1A1B1F' : '#E9ECF4';
+      })(document.documentElement);
+    </script>
     {plausibleDomain && (
       <>
         <script is:inline defer data-domain={plausibleDomain} src={plausibleSrc}></script>
@@ -49,7 +58,7 @@ const plausibleSrc = import.meta.env.PUBLIC_PLAUSIBLE_SRC || 'https://plausible.
     )}
   </head>
   <body>
-    <a href="#main" class="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-50 focus:rounded-full focus:bg-ink focus:px-4 focus:py-2 focus:text-white">Skip to content</a>
+    <a href="#main" class="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-50 focus:rounded-full focus:bg-ink focus:px-4 focus:py-2 focus:text-[var(--on-ink)]">Skip to content</a>
     <Nav />
     <main id="main">
       <slot />

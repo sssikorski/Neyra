@@ -129,7 +129,8 @@
   ],
   "gov": {
    "text": "Bank or government? You get an isolated deployment on your own terms.",
-   "link": "Talk to us"
+   "bank": "I’m a bank",
+   "government": "I’m from government"
   },
   "footnote": "Billed in Singapore dollars. US dollar prices at US$1 = S$1.35. Hardware and outside AI providers you connect are costed separately and stated before you commit."
  },
@@ -815,5 +816,67 @@
   ],
   "cta": "See Wise Office plans",
   "note": "Team plan, billed yearly. OnWise Free included. Launch is a one-off."
+ },
+ "audience": {
+  "_comment": "Order and contact forms change with who is writing. Bank and government see no plans or prices.",
+  "legend": "Who is this for?",
+  "company": {
+   "tab": "Company",
+   "title": "Get Wise Office",
+   "lead": "Choose a plan and tell us about your office. A person from Wise Data replies with the order form. No charge is made here.",
+   "submit": "Send order",
+   "done": "Thanks. We will reply with the order form."
+  },
+  "bank": {
+   "tab": "Bank",
+   "title": "Wise Office for your bank",
+   "lead": "Tell us what you need. A person from Wise Data replies to set a time.",
+   "submit": "Talk to us",
+   "done": "Thanks. We will reply to set a time.",
+   "note": {
+    "t": "Your own isolated deployment",
+    "d": "On your terms, quoted for your bank. No plan to pick."
+   },
+   "org": "Bank or institution",
+   "orgPh": "",
+   "role": "Your role",
+   "rolePh": "For example: head of operations",
+   "goal": "What should it help with?",
+   "goalPh": "For example: prepare credit memos in our own template."
+  },
+  "government": {
+   "tab": "Government",
+   "title": "Wise Office for your agency",
+   "lead": "Tell us what your agency needs. A person from Wise Data replies to set a time.",
+   "submit": "Talk to us",
+   "done": "Thanks. We will reply to set a time.",
+   "note": {
+    "t": "Your own isolated deployment",
+    "d": "On your terms, quoted for your agency. No plan to pick."
+   },
+   "org": "Ministry or agency",
+   "orgPh": "",
+   "role": "Department and role",
+   "rolePh": "For example: digital services, project lead",
+   "goal": "What does your agency need?",
+   "goalPh": "For example: a private AI workspace for 200 officers."
+  },
+  "deployment": {
+   "label": "Where should it run?",
+   "options": [
+    "Our own servers",
+    "A private cloud",
+    "Not decided yet"
+   ]
+  },
+  "buying": {
+   "label": "How will you buy?",
+   "options": [
+    "Tender",
+    "Direct purchase",
+    "Start with a pilot",
+    "Not decided yet"
+   ]
+  }
  }
 }

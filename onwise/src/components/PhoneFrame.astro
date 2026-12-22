@@ -5,6 +5,7 @@
  * For a clickable phone use AppPhone.astro.
  */
 import Device from './Device.astro';
+import Screen from './Screen.astro';
 import app from '../content/app.json';
 import type { ScreenId } from '../lib/screens';
 
@@ -17,11 +18,11 @@ interface Props {
   dark?: boolean;
 }
 const { screen, alt, eager = false, caption = 'Demo companies and data', class: cls = '', dark = false } = Astro.props;
-const bg = (app.screens as Record<string, { bg: string }>)[screen]?.bg ?? '#E9ECF4';
+const s = (app.screens as Record<string, { bg: string; dbg?: string }>)[screen];
 ---
 <figure class={`phone-still ${cls}`}>
-  <Device bg={bg} dark={dark}>
-    <img src={`/screens/${screen}.webp`} alt={alt} width="390" height="844" loading={eager ? 'eager' : 'lazy'} decoding="async" fetchpriority={eager ? 'high' : undefined} />
+  <Device bg={s?.bg} dbg={s?.dbg} dark={dark}>
+    <Screen id={screen} alt={alt} />
   </Device>
   {caption && <figcaption class={`mt-5 text-center text-[13px] ${dark ? 'text-[#C5C9D3]' : 'text-ink-2'}`}><span class="chip chip-example">Example</span> <span class="ml-1">{caption}</span></figcaption>}
 </figure>

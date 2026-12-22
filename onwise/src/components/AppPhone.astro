@@ -2,9 +2,11 @@
 /**
  * Interactive phone: real OnWise Light screens with clickable hotspots
  * (tab bar, folders, top icons, rows, back) and a self-running tour that
- * pauses when the visitor taps. Config lives in src/content/app.json.
+ * pauses when the visitor taps. Screens used on the pages and the tour live in
+ * src/content/app.json; the full map of taps is public/screens/app.json, loaded on demand.
  */
 import Device from './Device.astro';
+import Screen from './Screen.astro';
 import app from '../content/app.json';
 
 interface Props {
@@ -19,15 +21,15 @@ const { start = 'chats', tour = true, eager = false, class: cls = '', dark = fal
 
 // the tour begins on the screen the phone opens with
 const at = Math.max(0, app.tour.findIndex(([sc]) => sc === start));
-const config = { screens: app.screens, hotspots: app.hotspots, fx: app.fx, tour: tour ? [...app.tour.slice(at), ...app.tour.slice(0, at)] : [], start };
+const config = { tour: tour ? [...app.tour.slice(at), ...app.tour.slice(0, at)] : [], start };
 const s = app.screens[start];
 ---
 <figure class={`app-phone ${cls}`} data-app-phone>
   <div class="app-phone-float">
-    <Device bg={s.bg} dark={dark}>
+    <Device bg={s.bg} dbg={s.dbg} dark={dark}>
       <div class="app-stage" role="group" aria-roledescription="interactive demo" aria-label="OnWise app demo with example data. Use the buttons on the screen to move around.">
         <div class="app-layer is-current" data-screen={start}>
-          <img src={`/screens/${start}.webp`} alt={s.alt} width="390" height="844" loading={eager ? 'eager' : 'lazy'} fetchpriority={eager ? 'high' : undefined} decoding="async" />
+          <Screen id={start} />
         </div>
         <div class="app-hotspots"></div>
         <span class="app-tap" aria-hidden="true"></span>
@@ -57,11 +59,15 @@ const s = app.screens[start];
   }
   .app-hot:focus-visible { outline: 2px solid var(--color-accent); outline-offset: 0; }
   /* Live overlays */
-  .fx-switch { -webkit-tap-highlight-color: transparent; position: absolute; z-index: 3; border-radius: 99px; background: #E3E5EA; cursor: pointer; transition: background-color .25s ease; }
+  .fx-switch { -webkit-tap-highlight-color: transparent; position: absolute; z-index: 3; border-radius: 99px; background: var(--fx-off); cursor: pointer; transition: background-color .25s ease; }
   .fx-switch::after { content: ''; position: absolute; top: 9%; left: 5%; height: 82%; aspect-ratio: 1; border-radius: 50%; background: #fff; box-shadow: 0 1px 3px rgb(10 11 15 / .25); transition: transform .35s var(--ease-spring); }
-  .fx-switch[aria-checked="true"] { background: #2C55F0; }
+  .fx-switch[aria-checked="true"] { background: var(--color-accent); }
   .fx-switch[aria-checked="true"]::after { transform: translateX(84%); }
-  .fx-value { position: absolute; z-index: 3; display: flex; align-items: center; justify-content: center; font-size: 3.4cqw; font-weight: 700; color: #0A0B0F; font-feature-settings: "tnum"; }
+  .fx-value { position: absolute; z-index: 3; display: flex; align-items: center; justify-content: center; font-size: 3.4cqw; font-weight: 700; color: var(--color-ink); background: var(--vl); font-feature-settings: "tnum"; }
+  html[data-theme="dark"] .fx-value { background: var(--vd); }
+  .app-stage { --fx-off: #E3E5EA; }
+  html[data-theme="dark"] .app-stage { --fx-off: #3A3C43; }
+  html[data-theme="dark"] .fx-radar-sweep { mix-blend-mode: screen; }
   .fx-step { position: absolute; z-index: 3; border-radius: 50%; cursor: pointer; background: transparent; -webkit-tap-highlight-color: transparent; }
   .fx-radar { position: absolute; z-index: 1; border-radius: 50%; overflow: hidden; pointer-events: none; }
   .fx-radar-sweep { position: absolute; inset: 0; border-radius: 50%; background: conic-gradient(from 0deg, rgb(44 85 240 / 0) 0deg, rgb(44 85 240 / 0) 290deg, rgb(44 85 240 / .28) 358deg, rgb(44 85 240 / .5) 360deg); animation: fx-spin 4s linear infinite; mix-blend-mode: multiply; }
@@ -92,7 +98,7 @@ const s = app.screens[start];
   .app-toast::before { content: ''; width: 4.4cqw; height: 4.4cqw; border-radius: 50%; background: #13804F url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='m4.5 8.3 2.3 2.2 4.7-5' fill='none' stroke='white' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/80% no-repeat; flex: none; }
   .app-toast.is-on { opacity: 1; transform: translateY(0) scale(1); }
   .app-caption { margin-top: 22px; display: flex; align-items: center; justify-content: center; gap: 8px; font-size: 13px; color: var(--color-ink-2); }
-  .app-tour-btn { display: inline-flex; align-items: center; justify-content: center; width: 32px; height: 32px; border-radius: 50%; background: #fff; box-shadow: inset 0 0 0 1px var(--color-line); color: var(--color-ink); cursor: pointer; transition: transform .3s var(--ease-spring); }
+  .app-tour-btn { display: inline-flex; align-items: center; justify-content: center; width: 32px; height: 32px; border-radius: 50%; background: var(--surface); box-shadow: inset 0 0 0 1px var(--color-line); color: var(--color-ink); cursor: pointer; transition: transform .3s var(--ease-spring); }
   .app-tour-btn:active { transform: scale(.9); }
   .app-tour-btn svg { width: 12px; height: 12px; fill: currentColor; }
   .app-tour-btn .i-play, .app-tour-btn[aria-pressed="true"] .i-pause { display: none; }

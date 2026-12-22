@@ -1,0 +1,8 @@
+---
+/** One app screen in both themes. CSS shows the one that matches; the hidden one is lazy, so it is not downloaded. */
+import app from '../content/app.json';
+interface Props { id: string; alt?: string }
+const { id, alt = (app.screens as Record<string, { alt: string }>)[id]?.alt ?? '' } = Astro.props;
+---
+<img class="scr-l" src={`/screens/${id}.webp`} alt={alt} width="390" height="844" loading="lazy" decoding="async" />
+<img class="scr-d" src={`/screens/dark/${id}.webp`} alt={alt} width="390" height="844" loading="lazy" decoding="async" />

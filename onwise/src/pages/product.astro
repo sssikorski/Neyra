@@ -25,7 +25,7 @@ import c from '../content/product.json';
           <p class="eyebrow">{s.eyebrow} <span class="ml-1 text-ink-2">· {s.plan}</span></p>
           <h2 id={`${s.id}-h`} class="h-section mt-3">{s.title}</h2>
           <p class="lead mt-4">{s.lead}</p>
-          <ul class="mt-7 divide-y divide-line/70 rounded-[24px] bg-white px-5 shadow-soft">
+          <ul class="mt-7 divide-y divide-line/70 rounded-[24px] bg-card px-5 shadow-soft">
             {s.items.map((it) => (
               <li class="py-3.5 text-[16px]">{it.t}<StatusTag status={it.s} /></li>
             ))}

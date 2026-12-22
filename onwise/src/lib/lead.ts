@@ -15,6 +15,9 @@ export interface Lead {
   plan?: string;
   people?: string;
   about?: string;
+  audience?: 'company' | 'bank' | 'government';
+  deployment?: string;
+  buying?: string;
 }
 
 export type LeadResult =
@@ -24,6 +27,7 @@ export type LeadResult =
 
 const LIMITS: Record<string, number> = {
   name: 120, email: 200, company: 160, country: 80, role: 80, teamSize: 20, goal: 2000, plan: 40, people: 20, about: 2000,
+  audience: 20, deployment: 80, buying: 80,
 };
 
 const EMAIL = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
@@ -39,7 +43,11 @@ export function validateLead(input: Record<string, unknown>): LeadResult {
   const kind = input.kind === 'demo' || input.kind === 'waitlist' || input.kind === 'signin' || input.kind === 'order' ? input.kind : null;
   if (!kind) return { ok: false, error: 'Unknown form.' };
 
-  const required = kind === 'demo'
+  // Banks and government offices get their own questions, with no plan or team size.
+  const institution = (kind === 'demo' || kind === 'order') && (input.audience === 'bank' || input.audience === 'government');
+  const required = institution
+    ? ['name', 'email', 'company', 'role', 'deployment', 'goal', input.audience === 'bank' ? 'country' : 'buying']
+    : kind === 'demo'
     ? ['name', 'email', 'company', 'teamSize', 'country', 'goal']
     : kind === 'signin'
       ? ['email']

@@ -6,14 +6,15 @@ effective: 22 December 2026
 
 ## 1. In short
 
-onwise.ai does not set cookies, does not store data in your browser and does not use analytics, advertising or tracking tools. Fonts and other files are served from our own site.
+onwise.ai does not set cookies and does not use analytics, advertising or tracking tools. If you switch between the light and dark theme, your browser remembers that choice, and it is not sent to us. Fonts and other files are served from our own site.
 
 ## 2. What the website does use
 
 | Technology | Use |
 |---|---|
 | Cookies | None set by onwise.ai |
-| Local or session storage | Not used |
+| Local storage | One entry, `theme`, with the value `light` or `dark`. It is written only when you tap the theme switch, stays in your browser and is not sent to us. You can clear it in your browser settings |
+| Session storage | Not used |
 | Analytics or advertising tracking | Not used |
 | Server logs | Our hosting provider, GitHub, records technical request data such as IP address, pages requested and time, to deliver the site and keep it secure |
 

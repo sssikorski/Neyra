@@ -13,7 +13,7 @@ const { company } = site;
   <article class="container-site max-w-3xl pt-12 pb-20 md:pt-20 md:pb-28">
     <h1 class="h-section">{title}</h1>
     <p class="mt-3 text-[15px] text-ink-2">{company.legalName}, UEN {company.uen}. Effective {effective}.</p>
-    <nav aria-label="Sections" class="mt-8 rounded-[24px] bg-white p-5 md:p-6">
+    <nav aria-label="Sections" class="mt-8 rounded-[24px] bg-card p-5 md:p-6">
       <ul class="grid gap-1.5 text-[15px] text-ink-2 sm:grid-cols-2">
         {heads.map((h: any) => <li><a class="hover:text-ink" href={`#${h.slug}`}>{h.text}</a></li>)}
       </ul>

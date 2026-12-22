@@ -3,6 +3,7 @@
 import { initAppPhones } from './app-phone';
 import { initAllInOne, initFinder, initLimit, initOffice, initStory } from './motion';
 
+import { initAudience, initTheme } from './theme-audience';
 import { validateLead } from './lead';
 
 const WEB3FORMS_KEY = import.meta.env.PUBLIC_WEB3FORMS_KEY as string | undefined;
@@ -23,7 +24,7 @@ async function sendLead(data: Record<string, string>): Promise<void> {
   const fail = 'Could not send. Please try again, or write to be@wisedata.sg.';
   const url = WEB3FORMS_KEY ? 'https://api.web3forms.com/submit' : '/api/lead';
   const body = WEB3FORMS_KEY
-    ? { access_key: WEB3FORMS_KEY, subject: SUBJECTS[lead.kind] || 'OnWise: new lead', from_name: 'onwise.ai', botcheck: '', ...lead }
+    ? { access_key: WEB3FORMS_KEY, subject: lead.audience === 'bank' ? 'OnWise: bank request' : lead.audience === 'government' ? 'OnWise: government request' : SUBJECTS[lead.kind] || 'OnWise: new lead', from_name: 'onwise.ai', botcheck: '', ...lead }
     : { ...lead };
   const res = await fetch(url, { method: 'POST', headers: { 'content-type': 'application/json', accept: 'application/json' }, body: JSON.stringify(body) }).catch(() => null);
   const json = res ? await res.json().catch(() => ({})) : {};
@@ -138,7 +139,7 @@ function initEvents() {
 
 function validate(form: HTMLFormElement): string | null {
   let first: HTMLElement | null = null;
-  form.querySelectorAll<HTMLInputElement | HTMLSelectElement | HTMLTextAreaElement>('[required]').forEach((el) => {
+  form.querySelectorAll<HTMLInputElement | HTMLSelectElement | HTMLTextAreaElement>('[required]:not(:disabled)').forEach((el) => {
     const ok = el.checkValidity() && el.value.trim() !== '';
     el.setAttribute('aria-invalid', ok ? 'false' : 'true');
     if (!ok && !first) first = el;
@@ -220,6 +221,8 @@ function initCurrency() {
 }
 
 export function initSite() {
+  initTheme();
+  initAudience();
   initAppPhones();
   initAllInOne();
   initFinder();
