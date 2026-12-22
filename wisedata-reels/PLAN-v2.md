@@ -657,6 +657,52 @@
 | and it's done. | удовлетворение, пик ролика | 9 |
 | Make every meeting count. Get OnWise at onwise.ai. | решимость | 7 |
 
+### 33. The Most Dangerous File
+
+**Ghostdrive Enterprise** · для кого: владелец, продажи, юристы · 50,2 с (135 слов) · готов, тёмный фон, `33-final-final`
+
+- **Идея:** самый опасный файл в компании называется final.
+- **Что покупает клиент:** уверенность, что клиенту уходит правильный файл.
+- **Проверить:** версии файлов, поиск по материалам компании, доступ по правам, шифрование на устройстве: страница Ghostdrive на wisedata.sg. Пост-квантовое гибридное шифрование сказано только про ключ при передаче файла. Договор и имена файлов это пример.
+
+**Шкала эмоций**
+
+| Фраза | Чувство зрителя | Сила |
+|---|---|---|
+| The most dangerous file in your company is called final. | улыбка, узнавание | 7 |
+| Because there's also final two, final new, and final, use this one. | смех, узнавание | 5 |
+| And on the biggest deal of the year, somebody sends the wrong one. | тревога | 7 |
+| Same logo. Same layout. Last year's price. And your client signs it. | холод внутри | 8 |
+| Ghostdrive Enterprise keeps your files in one place, with every version in order. | облегчение | 6 |
+| You ask a question, and it finds the right file. You decide who can open it, and nobody else can. | контроль | 6 |
+| Each file is encrypted on your device before it moves. And when you share it, the key travels under hybrid post-quantum encryption. | защищённость | 4 |
+| Now picture the next big deal. You ask for the contract, and one file comes back. | ожидание | 7 |
+| The right one. | спокойная уверенность, пик ролика | 9 |
+| Send it once, and send it right. Start with a free diagnosis at wisedata.sg. | решимость | 7 |
+
+### 34. Gone by Friday
+
+**OnWise, сделки и подпись** · для кого: владелец, продажи · 45,6 с (123 слова) · готов, белый фон, `34-by-friday`
+
+- **Идея:** сделки умирают не от «нет», а от ожидания.
+- **Что покупает клиент:** сделку, закрытую в том же разговоре.
+- **Проверить:** карточка сделки, согласие обеих сторон, договор в чате, подпись через Face ID: onwise.ai. Про шифрование сказано «encrypted», без пост-квантового. Tidal Foods и сумма это пример.
+
+**Шкала эмоций**
+
+| Фраза | Чувство зрителя | Сила |
+|---|---|---|
+| Your client said yes on Monday. By Friday, the deal was gone. | укол, узнавание | 7 |
+| Nobody said no. The terms stayed in a chat, the contract went to email, and the signature waited for a printer. | досада | 6 |
+| Deals don't die from a no. They die from waiting. | правда, которая бьёт | 8 |
+| With OnWise, that yes becomes a deal on the spot. | облегчение | 6 |
+| Price, dates and deposit sit on one card, and both sides agree to the same thing. | ясность | 6 |
+| The contract is right there in the chat. They look at the phone, and it's signed. | удивление, лёгкость | 7 |
+| The chat, the deal and the document are all encrypted. | защищённость | 4 |
+| Now picture the next yes. You're still on the call, still saying thank you, | ожидание | 7 |
+| and the deal is closed. | удовлетворение, пик ролика | 9 |
+| Close it while it's warm. Get OnWise at onwise.ai. | решимость | 7 |
+
 ## 6. Порядок выпуска
 
 Боль, деньги и доверие чередуем, чтобы лента не повторялась.
