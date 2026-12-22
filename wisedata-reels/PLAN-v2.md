@@ -492,6 +492,30 @@
 | They can't buy the year you're ahead. | триумф, пик ролика | 9 | пик: твёрдо и спокойно, как факт |
 | Start that year today, with a free diagnosis at wisedata.sg. | решимость действовать | 8 | тёплое приглашение, живо |
 
+### 26. The Nicer Chair
+
+**Wise Office, Big Dream** · для кого: владелец, CEO · 49 с (139 слов) · утверждён, снят в `26-nicer-chair`
+
+- **Идея:** вы не в отпуске, вы просто работаете из кресла получше.
+- **Что покупает клиент:** первый настоящий отпуск и бизнес, который не держится на нём одном.
+- **Проверить:** «три решения, две минуты» это пример, не замер. Работа без хозяина требует собственного узла компании, поэтому в тексте есть «hardware you own». Цифру про отпуск владельцев не берём: первоисточник опроса не найден.
+
+**Шкала эмоций** (правило для всех роликов: `EMOTION-SCALE.md`)
+
+| Фраза | Чувство зрителя | Сила | Подача |
+|---|---|---|---|
+| You're not on holiday. You're just working from a nicer chair. | усмешка и укол | 6 | сухая ирония, лёгкая улыбка |
+| One quick call by the pool, one quick email at dinner, and your family has learned to wait. | вина | 7 | легко, потом серьёзно |
+| If the business stops when you stop, you don't own a business. You own a job. | удар правдой | 8 | прямо, ударение на «job» |
+| Wise Office gives you a team of AI agents that keeps working when you don't. | надежда | 6 | теплее и живее |
+| They prepare the offers, the invoices and the reports from what your company already knows, and a reviewer checks the work. | уверенность | 5 | легко, в темпе |
+| Whatever carries money or risk waits for your yes. | контроль | 5 | спокойно, ударение на «your yes» |
+| So your working day on holiday becomes three decisions and two minutes. | облегчение | 7 | с улыбкой |
+| It's encrypted, and it runs on hardware you own. | защищённость | 4 | ровно и твёрдо |
+| Now picture the last evening. Your daughter asks, do you have to work? | тепло, ожидание | 8 | тепло и просто, вопрос мягко |
+| And you say no. | ком в горле, пик ролика | 9 | просто и уверенно, перед фразой пауза |
+| Give yourself that holiday. Start with a free diagnosis at wisedata.sg. | решимость | 7 | тёплое приглашение |
+
 ## 6. Порядок выпуска
 
 Боль, деньги и доверие чередуем, чтобы лента не повторялась.

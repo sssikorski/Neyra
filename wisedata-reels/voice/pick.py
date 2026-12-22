@@ -28,7 +28,7 @@ for r in R:
     print(f"{r['id']:7s} take {c[1]} of {len(C)} | cost {c[0]:.2f} | match {m['match']:.2f} | {m['hz']:.0f} Hz, moves {m['move']:.0f} st | {c[2]:.1f} w/s (want {r['pace']}) | gap {m['gap']:.2f} | {'TEXT ' + str(round(c[4], 2)) + ' ' + m['heard'] if c[4] > .02 else 'text ok'}")
     a, sr = sf.read(c[5]); k = np.clip(r["pace"] / c[2], 1.05, 1.12) if r["level"] >= 8 and r["cue"] != "brand" else np.clip(r["pace"] / c[2], 1.14, 1.2)      # a slow take is tightened a little; the strongest lines keep their weight
     if k > 1.02: a = np.frombuffer(subprocess.run(["ffmpeg", "-v", "error", "-i", c[5], "-af", f"atempo={k:.3f}", "-f", "f32le", "-ac", "1", "-ar", str(sr), "-"], capture_output=True, check=True).stdout, np.float32).astype(float).copy()
-    e = np.convolve(np.abs(a), np.ones(480) / 480, "same"); on = np.where(e > .012)[0]; loud = np.where(e > 10 ** (-23 / 20) * np.percentile(e, 97))[0]; a = a[max(0, on[0] - 1600, loud[0] - int(.09 * sr)):on[-1] + 1900]      # a breath before the first word is cut off; a[:240] *= np.linspace(0, 1, 240); a[-900:] *= np.linspace(1, 0, 900)
+    e = np.convolve(np.abs(a), np.ones(480) / 480, "same"); on = np.where(e > .012)[0]; loud = np.where(e > 10 ** (-23 / 20) * np.percentile(e, 97))[0]; a = a[max(0, on[0] - 1600, loud[0] - int(.09 * sr)):on[-1] + 1900]; a[:240] *= np.linspace(0, 1, 240); a[-900:] *= np.linspace(1, 0, 900)      # a breath before the first word is cut off
     # long holes inside a line are shortened to 0.32 s unless the score asks to keep them
     if not r.get("keep_pauses"):
         e = np.convolve(np.abs(a), np.ones(480) / 480, "same") > .01; idx = np.where(e)[0]; holes = [(i, j) for i, j in zip(idx, idx[1:]) if j - i > .34 * sr]

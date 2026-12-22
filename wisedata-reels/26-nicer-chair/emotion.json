@@ -1,0 +1,123 @@
+[
+ {
+  "id": "hook",
+  "cue": "hook",
+  "text": "You're not on holiday. You're just working from a nicer chair.",
+  "viewer_feels": "усмешка и укол",
+  "level": 6,
+  "pace": 3.0,
+  "pause_before": 0.15,
+  "direction": "Dry, knowing irony with a slight smile, to a friend. Plain and certain on the first sentence, then amused, stress on 'nicer'.",
+  "gain": 0
+ },
+ {
+  "id": "wait",
+  "cue": "wait",
+  "text": "One quick call by the pool, one quick email at dinner, and your family has learned to wait.",
+  "viewer_feels": "вина",
+  "level": 7,
+  "pace": 3.0,
+  "pause_before": 0.45,
+  "direction": "Starts light and casual, then the smile goes away. Honest and a little heavy on 'your family has learned to wait'. Clear full voice.",
+  "gain": -0.3
+ },
+ {
+  "id": "job",
+  "cue": "job",
+  "text": "If the business stops when you stop, you don't own a business. You own a job.",
+  "viewer_feels": "удар правдой",
+  "level": 8,
+  "pace": 2.9,
+  "pause_before": 0.5,
+  "direction": "Direct and serious, a hard truth said with respect. Firm. A short stop before the last sentence, strong stress on 'job'.",
+  "gain": 0.8
+ },
+ {
+  "id": "team",
+  "cue": "team",
+  "text": "Wise Office gives you a team of AI agents that keeps working when you don't.",
+  "viewer_feels": "надежда",
+  "level": 6,
+  "pace": 3.3,
+  "pause_before": 0.55,
+  "direction": "Warm and brighter, the good news arrives. Confident, energetic, stress on 'keeps working'.",
+  "gain": 0.3
+ },
+ {
+  "id": "prep",
+  "cue": "prep",
+  "text": "They prepare the offers, the invoices and the reports from what your company already knows, and a reviewer checks the work.",
+  "viewer_feels": "уверенность",
+  "level": 5,
+  "pace": 3.6,
+  "pause_before": 0.3,
+  "direction": "Easy, brisk and assured, a clear list with a light rhythm, moving forward all the time.",
+  "gain": 0
+ },
+ {
+  "id": "yes",
+  "cue": "yes",
+  "text": "Whatever carries money or risk waits for your yes.",
+  "viewer_feels": "контроль",
+  "level": 5,
+  "pace": 3.1,
+  "pause_before": 0.35,
+  "direction": "Calm, reassuring and steady, clean stress on 'your yes'.",
+  "gain": 0
+ },
+ {
+  "id": "three",
+  "cue": "yes",
+  "text": "So your working day on holiday becomes three decisions and two minutes.",
+  "viewer_feels": "облегчение",
+  "level": 7,
+  "pace": 3.1,
+  "pause_before": 0.25,
+  "direction": "Relief and a real smile in the voice, easy natural pace, stress on 'three decisions' and on 'two minutes', the word 'and' clearly spoken.",
+  "gain": 0.3
+ },
+ {
+  "id": "enc",
+  "cue": "enc",
+  "text": "It's encrypted, and it runs on hardware you own.",
+  "viewer_feels": "защищённость",
+  "level": 4,
+  "pace": 3.2,
+  "pause_before": 0.35,
+  "direction": "Even, solid and calm, a plain fact. Stress on 'you own'.",
+  "gain": -0.3
+ },
+ {
+  "id": "eve",
+  "cue": "eve",
+  "text": "Now picture the last evening. Your daughter asks, do you have to work?",
+  "viewer_feels": "тепло, ожидание",
+  "level": 8,
+  "pace": 2.7,
+  "pause_before": 0.6,
+  "direction": "Warm and gentle, a tender memory told simply in a clear full voice. The question is soft and hopeful, like a child asking.",
+  "gain": -0.6
+ },
+ {
+  "id": "no",
+  "cue": "eve",
+  "text": "And you say no.",
+  "viewer_feels": "ком в горле, пик ролика",
+  "level": 9,
+  "pace": 2.2,
+  "pause_before": 0.85,
+  "direction": "Simple, warm and certain, with a quiet smile. Clear full voice, clean stress on 'no', falling to rest.",
+  "gain": 0.6
+ },
+ {
+  "id": "brand",
+  "cue": "brand",
+  "text": "Give yourself that holiday. Start with a free diagnosis at wisedata.sg.",
+  "viewer_feels": "решимость",
+  "level": 7,
+  "pace": 3.0,
+  "pause_before": 1.35,
+  "direction": "A warm, sincere invitation with a smile, confident and moving forward.",
+  "gain": 0.4
+ }
+]
