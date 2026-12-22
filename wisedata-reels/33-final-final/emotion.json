@@ -1,0 +1,112 @@
+[
+ {
+  "id": "hook",
+  "cue": "hook",
+  "text": "The most dangerous file in your company is called final.",
+  "viewer_feels": "улыбка, узнавание",
+  "level": 7,
+  "pace": 2.7,
+  "pause_before": 0.15,
+  "direction": "Dry, knowing irony, a short beat before the last word, stress on 'final'.",
+  "gain": 0.2
+ },
+ {
+  "id": "ver",
+  "cue": "ver",
+  "text": "Because there's also final two, final new, and final, use this one.",
+  "viewer_feels": "смех, узнавание",
+  "level": 5,
+  "pace": 2.8,
+  "pause_before": 0.45,
+  "direction": "Light and amused, listing them one by one, each name distinct, deadpan on the last.",
+  "gain": -0.2
+ },
+ {
+  "id": "send",
+  "cue": "send",
+  "text": "And on the biggest deal of the year, somebody sends the wrong one.",
+  "viewer_feels": "тревога",
+  "level": 7,
+  "pace": 2.9,
+  "pause_before": 0.45,
+  "direction": "The smile goes, serious and slower, stress on 'wrong'.",
+  "gain": 0.1
+ },
+ {
+  "id": "cost",
+  "cue": "cost",
+  "text": "Same logo. Same layout. Last year's price. And your client signs it.",
+  "viewer_feels": "холод внутри",
+  "level": 8,
+  "pace": 2.6,
+  "pause_before": 0.5,
+  "direction": "Heavy and factual, three short facts, then full weight on the last sentence.",
+  "gain": 0.4
+ },
+ {
+  "id": "gho",
+  "cue": "gho",
+  "text": "Ghostdrive Enterprise keeps your files in one place, with every version in order.",
+  "viewer_feels": "облегчение",
+  "level": 6,
+  "pace": 2.9,
+  "pause_before": 0.6,
+  "direction": "Calm, warm and confident, the relief of a clear answer.",
+  "gain": 0
+ },
+ {
+  "id": "ask",
+  "cue": "gho",
+  "text": "You ask a question, and it finds the right file. You decide who can open it, and nobody else can.",
+  "viewer_feels": "контроль",
+  "level": 6,
+  "pace": 3.1,
+  "pause_before": 0.3,
+  "direction": "Clear and assured, steady, stress on 'right file' and on 'you decide'.",
+  "gain": 0
+ },
+ {
+  "id": "enc",
+  "cue": "enc",
+  "text": "Each file is encrypted on your device before it moves. And when you share it, the key travels under hybrid post-quantum encryption.",
+  "viewer_feels": "защищённость",
+  "level": 4,
+  "pace": 3.0,
+  "pause_before": 0.4,
+  "direction": "Quiet confidence, factual, unhurried.",
+  "gain": -0.2
+ },
+ {
+  "id": "pic",
+  "cue": "pic",
+  "text": "Now picture the next big deal. You ask for the contract, and one file comes back.",
+  "viewer_feels": "ожидание",
+  "level": 7,
+  "pace": 2.8,
+  "pause_before": 0.55,
+  "direction": "Inviting and slower, building quietly towards the next line.",
+  "gain": 0.1
+ },
+ {
+  "id": "right",
+  "cue": "pic",
+  "text": "The right one.",
+  "viewer_feels": "спокойная уверенность, пик ролика",
+  "level": 9,
+  "pace": 2.2,
+  "pause_before": 0.6,
+  "direction": "Low, certain and satisfied, full voice, a small smile.",
+  "gain": 0.4
+ },
+ {
+  "id": "brand",
+  "cue": "brand",
+  "text": "Send it once, and send it right. Start with a free diagnosis at wisedata.sg.",
+  "viewer_feels": "решимость",
+  "level": 7,
+  "pace": 2.9,
+  "pause_before": 1.0,
+  "direction": "Direct, warm and decisive, an invitation.",
+  "gain": 0.1
+ }
+]

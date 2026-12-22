@@ -27,6 +27,7 @@ def bars_from(t0, t1):                                     # bar start times on 
 def mtof(m): return 440 * 2 ** ((m - 69) / 12)
 CHORDS = [[50, 53, 57, 62], [46, 50, 53, 58], [53, 57, 60, 65], [48, 52, 55, 60]]   # Dm Bb F C (midi)
 ROOTS = [38, 34, 41, 36]
+if K0.get("_major"): CHORDS = [CHORDS[i] for i in (2, 3, 0, 1)]; ROOTS = [41, 36, 38, 34]      # F C Dm Bb: the same bed, brighter
 
 def fft_filter(x, lo=None, hi=None, order=2):
     X = np.fft.rfft(x, axis=0); f = np.fft.rfftfreq(len(x), 1 / SR)[:, None] if x.ndim == 2 else np.fft.rfftfreq(len(x), 1 / SR)

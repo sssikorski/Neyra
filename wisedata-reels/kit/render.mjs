@@ -11,7 +11,7 @@ import fs from 'fs';
 import path from 'path';
 import url from 'url';
 const dir = process.cwd();                                // run from a reel's folder
-const root = path.dirname(dir), FPS = 30;
+const root = path.dirname(dir), FPS = +(process.env.FPS || 30);
 const args = process.argv.slice(2);
 const stills = args.includes('--stills') ? args[args.indexOf('--stills') + 1] : null;
 const [pi, pn] = (args.includes('--part') ? args[args.indexOf('--part') + 1] : '0/1').split('/').map(Number);

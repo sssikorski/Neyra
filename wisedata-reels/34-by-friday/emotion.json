@@ -1,0 +1,113 @@
+[
+ {
+  "id": "hook",
+  "cue": "hook",
+  "text": "Your client said yes on Monday. By Friday, the deal was gone.",
+  "viewer_feels": "укол, узнавание",
+  "level": 7,
+  "pace": 2.8,
+  "pause_before": 0.15,
+  "direction": "Dry and direct, bright on the first sentence, then flat and lower on the second.",
+  "gain": 0.2
+ },
+ {
+  "id": "why",
+  "cue": "why",
+  "text": "Nobody said no. The terms stayed in a chat, the contract went to email, and the signature waited for a printer.",
+  "viewer_feels": "досада",
+  "level": 6,
+  "pace": 3.0,
+  "pause_before": 0.45,
+  "direction": "Matter-of-fact storytelling, a hint of irony, each step distinct.",
+  "gain": -0.1
+ },
+ {
+  "id": "cold",
+  "cue": "cold",
+  "text": "Deals don't die from a no. They die from waiting.",
+  "viewer_feels": "правда, которая бьёт",
+  "level": 8,
+  "pace": 2.4,
+  "pause_before": 0.5,
+  "direction": "Strong and certain, full weight, stress on 'waiting'.",
+  "gain": 0.4
+ },
+ {
+  "id": "onw",
+  "cue": "onw",
+  "text": "On OnWise, that yes becomes a deal on the spot.",
+  "viewer_feels": "облегчение",
+  "level": 6,
+  "pace": 2.9,
+  "pause_before": 0.6,
+  "direction": "Warm and lively, the relief of a simple answer, stress on 'on the spot'.",
+  "gain": 0
+ },
+ {
+  "id": "card",
+  "cue": "onw",
+  "text": "Price, dates and deposit sit on one card, and both sides agree to the same thing.",
+  "viewer_feels": "ясность",
+  "level": 6,
+  "pace": 3.1,
+  "pause_before": 0.3,
+  "direction": "Clear and assured, steady rhythm.",
+  "gain": 0
+ },
+ {
+  "id": "sign",
+  "cue": "sign",
+  "text": "The contract is right there in the chat. They look at the phone, and it's signed.",
+  "viewer_feels": "удивление, лёгкость",
+  "level": 7,
+  "pace": 2.9,
+  "pause_before": 0.4,
+  "direction": "Light and quick, then a satisfied, simple finish on 'signed'.",
+  "gain": 0.1
+ },
+ {
+  "id": "enc",
+  "cue": "enc",
+  "text": "The chat, the deal and the document are all encrypted.",
+  "viewer_feels": "защищённость",
+  "level": 4,
+  "pace": 3.0,
+  "pause_before": 0.4,
+  "direction": "Quiet confidence, factual.",
+  "gain": -0.2
+ },
+ {
+  "id": "pic",
+  "cue": "pic",
+  "text": "Now picture the next yes. You're still on the call, still saying thank you,",
+  "viewer_feels": "ожидание",
+  "level": 7,
+  "pace": 2.9,
+  "pause_before": 0.55,
+  "direction": "Inviting, a smile in the voice, rising towards the next line.",
+  "gain": 0.1
+ },
+ {
+  "id": "done",
+  "cue": "pic",
+  "text": "and the deal is closed.",
+  "viewer_feels": "удовлетворение, пик ролика",
+  "level": 9,
+  "pace": 2.3,
+  "pause_before": 0.5,
+  "direction": "Low, certain and satisfied, full voice.",
+  "gain": 0.4
+ },
+ {
+  "id": "brand",
+  "cue": "brand",
+  "text": "Close it while it's warm. Get OnWise at onwise.ai.",
+  "viewer_feels": "решимость",
+  "level": 7,
+  "pace": 2.8,
+  "pause_before": 1.0,
+  "direction": "Direct, warm and decisive, an invitation.",
+  "gain": 0.1,
+  "say": "Close it while it's warm. Get OnWise at onwise dot AI."
+ }
+]
