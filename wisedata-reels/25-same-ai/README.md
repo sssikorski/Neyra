@@ -4,7 +4,7 @@
 
 **Big Dream:** become the company competitors cannot copy. Everyone can buy the same AI; what a company has learned is the part nobody can buy.
 
-First reel with a cast: the founder, the competitor, the newest hire and the robot. All are drawn from shapes in `body.js` (`human()`, `robot()`), with blinking, breathing, moods and gestures, so they can be reused.
+First reel with a cast: the founder, the competitor, the newest hire and the agent, drawn from shapes in `body.js` (`human()`, `robot()`). Second version of the cast: slim figures in plain suits with one line of light, and agents of dark glass with a lit edge and floating hands. The first, cartoon-like cast was replaced after review; so was the abstract cursor idea in `../25-style-test`.
 
 ## Facts
 
