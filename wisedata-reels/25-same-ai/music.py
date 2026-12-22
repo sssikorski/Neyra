@@ -198,7 +198,9 @@ vv = np.minimum(1, v / (np.percentile(v[v > 1e-3], 70) + 1e-9))
 for i in range(0, N, 48):                          # control rate 1 kHz is plenty
     x = vv[i]; y = (a_att if x > y else a_rel) ** 48 * y + (1 - (a_att if x > y else a_rel) ** 48) * x; env[i:i + 48] = y
 duck = (1 - .5 * env)[:, None]
-out = music * duck + fx
+hold = np.ones(N)                                  # the emotional scale: the music holds its breath before the strongest lines, then answers
+for k0, a1, low, lift in (("adv", .5, .12, 1.0), ("lear", .35, .3, 1.12), ("cant", .7, .06, 1.18)): hold *= np.interp(T, [K0[k0] - a1 - .25, K0[k0] - a1, K0[k0] + .02, K0[k0] + .3, K0[k0] + 3.5], [1, low, low, lift, 1])
+out = music * duck * hold[:, None] + fx
 out *= np.clip((DUR - T) / .6, 0, 1)[:, None]
 out = out[I0:]; out[:int(.15 * SR)] *= np.linspace(0, 1, int(.15 * SR))[:, None]
 out = out / np.max(np.abs(out)) * .85

@@ -443,7 +443,7 @@
 
 ### 25. You Both Bought the Same AI
 
-**Wise Office, Big Dream** · для кого: владелец, CEO, у которого AI уже есть · 57 с (159 слов) · снят в `25-same-ai` по прямому поручению · мужской голос
+**Wise Office, Big Dream** · для кого: владелец, CEO, у которого AI уже есть · 60 с (159 слов) · снят в `25-same-ai` по прямому поручению · мужской голос
 
 > You and your biggest competitor just bought the same AI.
 >
@@ -471,6 +471,26 @@
 - **На экране:** двум владельцам привозят одинаковых роботов, преимущество равно нулю → у робота бейдж «Day 1», и он каждый день спрашивает одно и то же → 56% CEO без результата → мозг компании, бейджи меняются на «Knows us» → через год новичок отвечает как лучший сотрудник, а конкурент всё ещё печатает контекст → лестница длиной в год.
 - **Почему сработает:** говорит с теми, кто уже купил AI и разочарован. Не спорит с их покупкой, а объясняет, чего в ней не хватает.
 - **Проверить:** «next year» это образ цели, а не замеренный результат. Конкурентов по именам не называем.
+
+**Шкала эмоций** (правило для всех роликов: `EMOTION-SCALE.md`)
+
+| Фраза | Чувство зрителя | Сила | Подача |
+|---|---|---|---|
+| You and your biggest competitor just bought the same AI. | тревога: «это про меня» | 6 | тихо, близко, как неприятная правда |
+| So where's your advantage? | укол | 7 | прямой вызов, в глаза |
+| It's brilliant, but it still works like it's day one. | восхищение, потом досада | 5 | восхищение, которое сдувается |
+| It doesn't know your clients, your prices, or why you lost the last deal. | раздражение, узнавание | 7 | нарастающая досада, в конце тише |
+| And more than half of CEOs say AI has brought them no extra revenue and no lower costs. | холод, потеря | 7 | сухо и тяжело, как плохая новость |
+| Anyone can rent a brain. | пренебрежение | 4 | почти пожимая плечами |
+| Your advantage is everything your company has learned. | гордость, перелом | 8 | перелом: тепло и гордость |
+| Wise Office turns your contracts, your deals and your decisions into one company brain, and every agent starts from it. | удивление, подъём | 7 | живо, с нарастанием |
+| Correct it once, and the next task starts from there. | облегчение | 5 | легко, с улыбкой |
+| It's encrypted, it runs on hardware you own, and it stays yours. | защищённость | 6 | спокойно и твёрдо |
+| Now picture next year. Your newest hire answers like your best one, | мечта | 8 | мечта вслух |
+| while your competitor is still typing, let me give you some context. | злорадная улыбка | 6 | ирония |
+| They can buy the same AI tomorrow. | вызов | 5 | небрежно |
+| They can't buy the year you're ahead. | триумф, пик ролика | 10 | пик: медленно, тихий триумф |
+| Start that year today, with a free diagnosis at wisedata.sg. | решимость действовать | 8 | тёплое приглашение, живо |
 
 ## 6. Порядок выпуска
 

@@ -1,0 +1,168 @@
+[
+ {
+  "id": "hook",
+  "cue": "hook",
+  "text": "You and your biggest competitor just bought the same AI.",
+  "viewer_feels": "тревога: «это про меня»",
+  "level": 6,
+  "pace": 3.1,
+  "pause_before": 0.15,
+  "direction": "Low and close, like telling a friend something uncomfortable. Serious, a little tense, a tiny pause before 'the same AI', stress on 'same'.",
+  "gain": -0.8
+ },
+ {
+  "id": "edge",
+  "cue": "edge",
+  "text": "So where's your advantage?",
+  "viewer_feels": "укол",
+  "level": 7,
+  "pace": 2.0,
+  "pause_before": 0.4,
+  "direction": "A direct challenge, eye to eye. Quiet but sharp, rising on 'advantage', then silence.",
+  "gain": 0.6
+ },
+ {
+  "id": "day1",
+  "cue": "day",
+  "text": "It's brilliant, but it still works like it's day one.",
+  "viewer_feels": "восхищение, потом досада",
+  "level": 5,
+  "pace": 3.2,
+  "pause_before": 0.45,
+  "direction": "Low, relaxed voice. Impressed on 'brilliant', then dry and disappointed, falling on 'day one'. Unhurried.",
+  "gain": 0
+ },
+ {
+  "id": "day2",
+  "cue": "day",
+  "text": "It doesn't know your clients, your prices, or why you lost the last deal.",
+  "viewer_feels": "раздражение, узнавание",
+  "level": 7,
+  "pace": 2.8,
+  "pause_before": 0.12,
+  "direction": "Growing frustration, each item heavier than the one before. 'Why you lost the last deal' hurts: lower, slower.",
+  "gain": 0.3
+ },
+ {
+  "id": "stat",
+  "cue": "stat",
+  "text": "And more than half of CEOs say AI has brought them no extra revenue and no lower costs.",
+  "viewer_feels": "холод, потеря",
+  "level": 7,
+  "pace": 3.2,
+  "pause_before": 0.48,
+  "direction": "Grave and matter of fact, like bad news. Firm stress on 'no extra revenue' and on 'no lower costs'. Keep moving, no dragging.",
+  "gain": 0
+ },
+ {
+  "id": "turn1",
+  "cue": "turn",
+  "text": "Anyone can rent a brain.",
+  "viewer_feels": "пренебрежение",
+  "level": 4,
+  "pace": 2.7,
+  "pause_before": 0.5,
+  "direction": "Dismissive, almost a shrug, with a half smile.",
+  "gain": -1.5
+ },
+ {
+  "id": "turn2",
+  "cue": "turn",
+  "text": "Your advantage is everything your company has learned.",
+  "viewer_feels": "гордость, перелом",
+  "level": 8,
+  "pace": 3.0,
+  "pause_before": 0.3,
+  "direction": "The turning point. Warm, proud, sincere conviction, voice opens up and grows on 'everything your company has learned'.",
+  "gain": 1.2
+ },
+ {
+  "id": "brain",
+  "cue": "brain",
+  "text": "Wise Office turns your contracts, your deals and your decisions into one company brain, and every agent starts from it.",
+  "viewer_feels": "удивление, подъём",
+  "level": 7,
+  "pace": 3.2,
+  "pause_before": 0.42,
+  "direction": "Low, warm voice, lively and quick, excited to show how it works. Runs through the list without pausing, then wonder on 'one company brain'.",
+  "gain": 0.4
+ },
+ {
+  "id": "learn",
+  "cue": "learn",
+  "text": "Correct it once, and the next task starts from there.",
+  "viewer_feels": "облегчение",
+  "level": 5,
+  "pace": 3.0,
+  "pause_before": 0.42,
+  "direction": "Relief and ease, light, with a smile, as if a weight has just been lifted.",
+  "gain": -0.8
+ },
+ {
+  "id": "own",
+  "cue": "own",
+  "text": "It's encrypted, it runs on hardware you own, and it stays yours.",
+  "viewer_feels": "защищённость",
+  "level": 6,
+  "pace": 3.2,
+  "pause_before": 0.42,
+  "direction": "Calm, solid and protective. Steady certainty, firm and final on 'it stays yours'.",
+  "gain": 0
+ },
+ {
+  "id": "dream1",
+  "cue": "dream",
+  "text": "Now picture next year. Your newest hire answers like your best one,",
+  "viewer_feels": "мечта",
+  "level": 8,
+  "pace": 2.9,
+  "pause_before": 0.55,
+  "direction": "Dreaming out loud, soft and warm, a real smile in the voice, wonder rising on 'like your best one'.",
+  "gain": -1
+ },
+ {
+  "id": "dream2",
+  "cue": "dream",
+  "text": "while your competitor is still typing, let me give you some context.",
+  "viewer_feels": "злорадная улыбка",
+  "level": 6,
+  "pace": 3.4,
+  "pause_before": 0.2,
+  "direction": "Amused and playful irony. Say 'let me give you some context' as a tired imitation of someone typing the same thing again.",
+  "gain": -0.3
+ },
+ {
+  "id": "buy1",
+  "cue": "buy",
+  "text": "They can buy the same AI tomorrow.",
+  "viewer_feels": "вызов",
+  "level": 5,
+  "pace": 3.3,
+  "pause_before": 0.5,
+  "direction": "Relaxed and unimpressed, tossing it away.",
+  "gain": -1.5
+ },
+ {
+  "id": "buy2",
+  "cue": "buy",
+  "text": "They can't buy the year you're ahead.",
+  "viewer_feels": "триумф, пик ролика",
+  "level": 10,
+  "pace": 2.1,
+  "pause_before": 0.5,
+  "direction": "Low, slow and certain, almost under the breath. Quiet triumph, no shouting. Heavy stress on 'can't', hold the pause, then 'the year you're ahead' lands with pride. Deep chest voice.",
+  "say": "They can't buy... the year you're ahead.",
+  "gain": 1.6
+ },
+ {
+  "id": "brand",
+  "cue": "brand",
+  "text": "Start that year today, with a free diagnosis at wisedata.sg.",
+  "viewer_feels": "решимость действовать",
+  "level": 8,
+  "pace": 2.7,
+  "pause_before": 0.42,
+  "direction": "Low, warm voice, lively and quick, like inviting a friend to come along right now. Fluent, no pauses, stress on 'today'.",
+  "gain": 0.6
+ }
+]

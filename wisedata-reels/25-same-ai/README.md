@@ -1,6 +1,6 @@
 # Reel 25: You Both Bought the Same AI (Wise Office)
 
-9:16, 30 fps, 56.7 s. English. Script 25 in `../PLAN-v2.md`.
+9:16, 30 fps, 60 s. English. Script 25 in `../PLAN-v2.md`.
 
 **Big Dream:** become the company competitors cannot copy. Everyone can buy the same AI; what a company has learned is the part nobody can buy.
 
@@ -15,10 +15,15 @@ First reel with a cast: the founder, the competitor, the newest hire and the age
 - "Next year" is a picture of the goal, not a measured result. Names and prices are examples, labelled "Example data".
 - No competitor is named. "Still works like it's day one" is about AI without company knowledge, not about one product.
 
+## Emotional scale
+
+`emotion.json` holds what the viewer should feel on each line, how strong, and how the narrator says it. The rule for all reels is in `../EMOTION-SCALE.md`.
+
 ## Build
 
 ```
-python voiceover.py 1 PART.txt PART.wav     # recorded in two parts, joined into vo/take_a.wav
+python ../voice/direct.py . TAKES 1,2,3      # several directed takes of every line, from emotion.json
+python ../voice/pick.py . TAKES WHISPER BASE # picks the best takes, writes vo/take_a.wav (final: day1=3 hook=1)
 python align.py WHISPER vo/take_a.wav script.txt vo/words_a.json
 python timeline.py && python mk.py          # body.js + drawing kit -> scene.js
 node render.mjs --events && node render.mjs --layout

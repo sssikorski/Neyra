@@ -1,7 +1,9 @@
 """Take + word times -> timeline_a.json and out/vo_a.wav. The take is cut only in the middle of real silences."""
 import json, os, math, numpy as np, soundfile as sf
 CUES = ["hook", "edge", "day", "stat", "turn", "brain", "learn", "next", "own", "dream", "buy", "brand"]
-GAP = {"hook": .3, "edge": .45, "day": .75, "stat": .65, "turn": .75, "brain": .7, "learn": .8, "next": .85, "own": 1.0, "dream": .75, "buy": .7, "brand": .7}; TAIL = 1.7; LEAD = .3
+GAP = {"next": .32}
+for r in json.load(open("emotion.json")): GAP.setdefault(r["cue"], r["pause_before"])      # pauses come from the emotional scale
+TAIL = 1.05; LEAD = .15
 def load(take, words, script):
     a, sr = sf.read(take, dtype="float32"); W = json.load(open(words)); env = np.convolve(np.abs(a), np.ones(240) / 240, "same"); L, i = [], 0
     for line in open(script).read().strip().split("\n"): n = len(line.split()); L.append(W[i:i + n]); i += n
