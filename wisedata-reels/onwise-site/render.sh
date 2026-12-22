@@ -1,0 +1,9 @@
+#!/bin/sh
+# sh render.sh a|m : four parts, join, mix, checks
+set -e
+[ "$1" = m ] && Z=1320x2868 N=OnWise_Site_mobile_1320x2868 || Z=2560x1440 N=OnWise_Site_desktop_2560x1440
+mkdir -p out/$1; for i in 0 1 2 3; do SIZE=$Z OUT=out/$1 node ../kit/render.mjs --variant $1 --part $i/4 > out/$1/r$i.log 2>&1 & done; wait
+[ -f out/music_a.wav ] && [ out/music_a.wav -nt timeline_a.json ] || python3 ../kit/music.py a
+printf "file 'part_%s.mp4'\n" 0 1 2 3 > out/$1/l.lst; ffmpeg -v error -y -f concat -i out/$1/l.lst -c copy out/video_a.mp4; sh ../kit/mix.sh a $N.mp4
+ffmpeg -hide_banner -i $N.mp4 -vf "scale=320:-2,blackdetect=d=.1:pix_th=.03,freezedetect=n=-55dB:d=1" -af ebur128=peak=true -f null - 2>&1 | tr '\r' '\n' > out/$1/q.txt
+grep -oE '(black|freeze)_start: ?[0-9.]+' out/$1/q.txt || echo "no black, no freeze"; tail -n 14 out/$1/q.txt | grep -E 'I:|Peak:'; ffprobe -v error -show_entries stream=codec_type,width,height,duration,nb_frames -of csv=p=0 $N.mp4; ls -la $N.mp4

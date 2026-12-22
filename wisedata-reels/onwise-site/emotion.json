@@ -1,0 +1,223 @@
+[
+ {
+  "id": "hook",
+  "cue": "hook",
+  "text": "Count the apps it takes to close one deal.",
+  "viewer_feels": "любопытство",
+  "level": 6,
+  "pace": 2.9,
+  "pause_before": 0.15,
+  "direction": "Calm, knowing and close, a quiet challenge with a slight smile, stress on 'one deal'.",
+  "gain": 0.2
+ },
+ {
+  "id": "apps",
+  "cue": "hook",
+  "text": "A messenger. An inbox. A calendar. A signing tool. And a chatbot that has never heard of your company.",
+  "viewer_feels": "узнавание, усмешка",
+  "level": 6,
+  "pace": 2.9,
+  "pause_before": 0.35,
+  "direction": "Counting them one by one, dry and light, each one distinct. Amused irony on the chatbot.",
+  "gain": 0
+ },
+ {
+  "id": "this",
+  "cue": "this",
+  "text": "This is OnWise. One encrypted messenger, with an AI office inside.",
+  "viewer_feels": "ясность, открытие",
+  "level": 8,
+  "pace": 2.7,
+  "pause_before": 0.9,
+  "direction": "The big reveal of a keynote: simple, confident and bright, stress on 'One' and on 'inside'.",
+  "gain": 0.6
+ },
+ {
+  "id": "list",
+  "cue": "list",
+  "text": "Your team, your clients and your AI agents, all in one list.",
+  "viewer_feels": "порядок",
+  "level": 6,
+  "pace": 3.0,
+  "pause_before": 0.6,
+  "direction": "Warm, clear and assured, stress on 'one list'.",
+  "gain": 0.1
+ },
+ {
+  "id": "wake",
+  "cue": "wake",
+  "text": "You wake up, and the night shift is already done.",
+  "viewer_feels": "приятное удивление",
+  "level": 7,
+  "pace": 2.9,
+  "pause_before": 0.75,
+  "direction": "Warm storytelling with a smile, stress on 'already done'.",
+  "gain": 0.2
+ },
+ {
+  "id": "draft",
+  "cue": "wake",
+  "text": "Replies are drafted, payments are matched, and the few things that need you are waiting on top. You tap yes, or you challenge it.",
+  "viewer_feels": "облегчение",
+  "level": 6,
+  "pace": 3.2,
+  "pause_before": 0.35,
+  "direction": "Light and brisk, clear rhythm, a small lift on 'yes'.",
+  "gain": 0
+ },
+ {
+  "id": "ask",
+  "cue": "ask",
+  "text": "Need an answer? Just ask. Where are we with Nusa Studio?",
+  "viewer_feels": "любопытство",
+  "level": 6,
+  "pace": 3.0,
+  "pause_before": 0.75,
+  "direction": "Conversational and curious, the question natural.",
+  "gain": 0
+ },
+ {
+  "id": "ans",
+  "cue": "ask",
+  "text": "Two lines, from your own chats, with the source.",
+  "viewer_feels": "доверие",
+  "level": 7,
+  "pace": 2.9,
+  "pause_before": 0.5,
+  "direction": "Quiet satisfaction, precise, stress on 'with the source'.",
+  "gain": 0.2
+ },
+ {
+  "id": "find",
+  "cue": "find",
+  "text": "Need a new client? Say it in one sentence.",
+  "viewer_feels": "надежда",
+  "level": 7,
+  "pace": 3.0,
+  "pause_before": 0.8,
+  "direction": "Bright and inviting, stress on 'one sentence'.",
+  "gain": 0.2
+ },
+ {
+  "id": "match",
+  "cue": "find",
+  "text": "Your agent searches the network, compares real companies with a record you can check, and brings you the one that fits.",
+  "viewer_feels": "азарт, уверенность",
+  "level": 7,
+  "pace": 3.2,
+  "pause_before": 0.35,
+  "direction": "Building energy, moving forward, landing warmly on 'the one that fits'.",
+  "gain": 0.2
+ },
+ {
+  "id": "call",
+  "cue": "call",
+  "text": "You talk, you call, and when you hang up, the notes are ready.",
+  "viewer_feels": "облегчение",
+  "level": 6,
+  "pace": 3.0,
+  "pause_before": 0.7,
+  "direction": "Easy and warm, stress on 'ready'.",
+  "gain": 0
+ },
+ {
+  "id": "prom",
+  "cue": "call",
+  "text": "Someone says, numbers by Monday, and it becomes a promise, with a date and a nudge.",
+  "viewer_feels": "улыбка",
+  "level": 6,
+  "pace": 3.1,
+  "pause_before": 0.4,
+  "direction": "Light and amused, stress on 'promise'.",
+  "gain": 0
+ },
+ {
+  "id": "deal",
+  "cue": "deal",
+  "text": "Then, the deal. Price, terms and deposit on one card, and both sides see the same thing.",
+  "viewer_feels": "собранность",
+  "level": 7,
+  "pace": 3.0,
+  "pause_before": 1.1,
+  "direction": "Focused and confident, stress on 'one card' and on 'the same thing'.",
+  "gain": 0.2
+ },
+ {
+  "id": "limit",
+  "cue": "deal",
+  "text": "Your agent can negotiate for you, but only inside the limits you set.",
+  "viewer_feels": "контроль",
+  "level": 7,
+  "pace": 3.0,
+  "pause_before": 0.4,
+  "direction": "Assured and calm, clean stress on 'you set'.",
+  "gain": 0.1
+ },
+ {
+  "id": "sign",
+  "cue": "sign",
+  "text": "And you sign with Face ID, right in the chat where it all began.",
+  "viewer_feels": "радость, завершение",
+  "level": 8,
+  "pace": 2.8,
+  "pause_before": 0.7,
+  "direction": "Satisfied and warm, a smile, stress on 'where it all began'.",
+  "gain": 0.4
+ },
+ {
+  "id": "face",
+  "cue": "face",
+  "text": "You always know what your agents are doing. One look. Searching. Working. Done.",
+  "viewer_feels": "лёгкость, симпатия",
+  "level": 6,
+  "pace": 2.8,
+  "pause_before": 0.95,
+  "direction": "Friendly and playful but composed, each word on its own beat.",
+  "gain": 0
+ },
+ {
+  "id": "need",
+  "cue": "face",
+  "text": "And this one means, it needs you.",
+  "viewer_feels": "тепло",
+  "level": 6,
+  "pace": 2.8,
+  "pause_before": 0.4,
+  "direction": "A small smile, gentle, stress on 'you'.",
+  "gain": 0
+ },
+ {
+  "id": "enc",
+  "cue": "enc",
+  "text": "Your messages, calls, deals and documents are encrypted. Agents read only what you allow. And nothing is signed or paid without your yes.",
+  "viewer_feels": "защищённость",
+  "level": 7,
+  "pace": 3.0,
+  "pause_before": 0.85,
+  "direction": "Even, solid and calm, plain facts, every word clear. Firm stress on 'your yes'.",
+  "gain": 0.2
+ },
+ {
+  "id": "home",
+  "cue": "home",
+  "text": "So the work keeps moving, and you go home on time.",
+  "viewer_feels": "свобода, пик ролика",
+  "level": 9,
+  "pace": 2.7,
+  "pause_before": 1.0,
+  "direction": "The dream arrives: warm, simple and certain, a quiet smile. Clear full voice, clean stress on 'home'.",
+  "gain": 0.6
+ },
+ {
+  "id": "brand",
+  "cue": "brand",
+  "text": "OnWise. Agents do the work. You make the call. Get it at onwise.ai.",
+  "viewer_feels": "решимость",
+  "level": 8,
+  "pace": 2.7,
+  "pause_before": 1.1,
+  "direction": "Confident and warm, three clean statements, then a sincere invitation.",
+  "gain": 0.4,
+  "say": "OnWise. Agents do the work. You make the call. Get it at onwise dot AI."
+ }
+]
