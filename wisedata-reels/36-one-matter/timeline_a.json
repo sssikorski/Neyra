@@ -1,10 +1,10 @@
 {
- "dur": 87.03,
+ "dur": 87.81,
  "t0": 0.03333333333333333,
  "cues": {
   "hook": {
    "start": 0.2,
-   "end": 9.215,
+   "end": 8.135,
    "text": "A new arbitration lands on your desk. Four thousand documents, six years of emails, and one condition from the client: nothing leaves the firm.",
    "words": [
     [
@@ -13,1017 +13,1017 @@
     ],
     [
      "new",
-     0.333
+     0.316
     ],
     [
      "arbitration",
-     0.493
+     0.496
     ],
     [
      "lands",
-     1.013
+     0.996
     ],
     [
      "on",
-     1.493
+     1.396
     ],
     [
      "your",
-     1.833
+     1.616
     ],
     [
      "desk.",
-     2.053
+     1.776
     ],
     [
      "Four",
-     2.813
+     2.476
     ],
     [
      "thousand",
-     3.113
+     2.736
     ],
     [
      "documents,",
-     3.413
+     2.996
     ],
     [
      "six",
-     4.473
+     3.876
     ],
     [
      "years",
-     4.573
+     3.976
     ],
     [
      "of",
-     4.913
+     4.256
     ],
     [
      "emails,",
-     5.173
+     4.436
     ],
     [
      "and",
-     5.833
+     5.196
     ],
     [
      "one",
-     5.973
+     5.356
     ],
     [
      "condition",
-     6.233
+     5.536
     ],
     [
      "from",
-     6.613
+     5.896
     ],
     [
      "the",
-     6.933
+     6.176
     ],
     [
      "client:",
-     7.093
+     6.316
     ],
     [
      "nothing",
-     7.873
+     7.016
     ],
     [
      "leaves",
-     8.093
+     7.196
     ],
     [
      "the",
-     8.493
+     7.496
     ],
     [
      "firm.",
-     8.733
+     7.716
     ]
    ]
   },
   "ques": {
-   "start": 9.815,
-   "end": 13.975,
+   "start": 8.735,
+   "end": 12.895,
    "text": "Your firm already has AI. The question is which matters you can use it on.",
    "words": [
     [
      "Your",
-     9.905
+     8.83
     ],
     [
      "firm",
-     9.965
+     8.89
     ],
     [
      "already",
-     10.245
+     9.19
     ],
     [
      "has",
-     10.585
+     9.51
     ],
     [
      "AI.",
-     10.885
+     9.81
     ],
     [
      "The",
-     11.665
+     10.57
     ],
     [
      "question",
-     11.745
+     10.67
     ],
     [
      "is",
-     11.985
+     10.91
     ],
     [
      "which",
-     12.565
+     11.45
     ],
     [
      "matters",
-     12.685
+     11.61
     ],
     [
      "you",
-     12.945
+     11.87
     ],
     [
      "can",
-     13.205
+     12.13
     ],
     [
      "use",
-     13.325
+     12.25
     ],
     [
      "it",
-     13.505
+     12.43
     ],
     [
      "on.",
-     13.605
+     12.53
     ]
    ]
   },
   "ans": {
-   "start": 14.575,
-   "end": 23.105,
+   "start": 13.495,
+   "end": 22.025,
    "text": "Wise Office runs on the firm's own server. The files are encrypted, the keys are yours, and outside AI stays off unless you connect it.",
    "words": [
     [
      "Wise",
-     14.698
+     13.602
     ],
     [
      "Office",
-     15.058
+     13.962
     ],
     [
      "runs",
-     15.338
+     14.262
     ],
     [
      "on",
-     15.698
+     14.602
     ],
     [
      "the",
-     15.898
+     14.822
     ],
     [
      "firm's",
-     16.018
+     14.942
     ],
     [
      "own",
-     16.398
+     15.302
     ],
     [
      "server.",
-     16.678
+     15.582
     ],
     [
      "The",
-     17.418
+     16.342
     ],
     [
      "files",
-     17.518
+     16.442
     ],
     [
      "are",
-     17.818
+     16.722
     ],
     [
      "encrypted,",
-     17.978
+     16.902
     ],
     [
      "the",
-     18.658
+     17.582
     ],
     [
      "keys",
-     18.818
+     17.722
     ],
     [
      "are",
-     19.118
+     18.022
     ],
     [
      "yours,",
-     19.418
+     18.342
     ],
     [
      "and",
-     20.158
+     19.102
     ],
     [
      "outside",
-     20.278
+     19.202
     ],
     [
      "AI",
-     20.718
+     19.642
     ],
     [
      "stays",
-     21.138
+     20.042
     ],
     [
      "off",
-     21.578
+     20.502
     ],
     [
      "unless",
-     21.998
+     20.922
     ],
     [
      "you",
-     22.398
+     21.322
     ],
     [
      "connect",
-     22.618
+     21.522
     ],
     [
      "it.",
-     22.838
+     21.762
     ]
    ]
   },
   "chr": {
-   "start": 23.805,
-   "end": 31.694,
+   "start": 22.725,
+   "end": 30.614,
    "text": "Ask for a chronology. You get a first draft, and every entry opens the document it came from. Your associate checks it, instead of typing it.",
    "words": [
     [
      "Ask",
-     23.873
+     22.777
     ],
     [
      "for",
-     24.033
+     22.957
     ],
     [
      "a",
-     24.253
+     23.157
     ],
     [
      "chronology.",
-     24.373
+     23.297
     ],
     [
      "You",
-     25.053
+     23.977
     ],
     [
      "get",
-     25.133
+     24.037
     ],
     [
      "a",
-     25.213
+     24.137
     ],
     [
      "first",
-     25.333
+     24.257
     ],
     [
      "draft,",
-     25.493
+     24.417
     ],
     [
      "and",
-     26.173
+     25.077
     ],
     [
      "every",
-     26.293
+     25.217
     ],
     [
      "entry",
-     26.633
+     25.557
     ],
     [
      "opens",
-     26.973
+     25.897
     ],
     [
      "the",
-     27.293
+     26.217
     ],
     [
      "document",
-     27.513
+     26.437
     ],
     [
      "it",
-     27.813
+     26.717
     ],
     [
      "came",
-     27.973
+     26.897
     ],
     [
      "from.",
-     28.133
+     27.057
     ],
     [
      "Your",
-     28.373
+     27.297
     ],
     [
      "associate",
-     28.973
+     27.917
     ],
     [
      "checks",
-     29.553
+     28.477
     ],
     [
      "it,",
-     30.033
+     28.957
     ],
     [
      "instead",
-     30.433
+     29.357
     ],
     [
      "of",
-     30.913
+     29.817
     ],
     [
      "typing",
-     31.073
+     29.997
     ],
     [
      "it.",
-     31.333
+     30.257
     ]
    ]
   },
   "con": {
-   "start": 32.394,
-   "end": 37.539,
+   "start": 31.314,
+   "end": 36.459,
    "text": "Ask how the contract differs from your playbook. Each departure is flagged, for a lawyer to assess.",
    "words": [
     [
      "Ask",
-     32.622
+     31.547
     ],
     [
      "how",
-     32.622
+     31.547
     ],
     [
      "the",
-     32.782
+     31.707
     ],
     [
      "contract",
-     32.902
+     31.827
     ],
     [
      "differs",
-     33.342
+     32.267
     ],
     [
      "from",
-     33.622
+     32.567
     ],
     [
      "your",
-     33.902
+     32.827
     ],
     [
      "playbook.",
-     34.062
+     32.987
     ],
     [
      "Each",
-     34.802
+     33.727
     ],
     [
      "departure",
-     34.922
+     33.847
     ],
     [
      "is",
-     35.322
+     34.247
     ],
     [
      "flagged,",
-     35.582
+     34.507
     ],
     [
      "for",
-     35.902
+     34.827
     ],
     [
      "a",
-     36.342
+     35.267
     ],
     [
      "lawyer",
-     36.482
+     35.387
     ],
     [
      "to",
-     36.642
+     35.547
     ],
     [
      "assess.",
-     36.902
+     35.827
     ]
    ]
   },
   "bri": {
-   "start": 38.239,
-   "end": 47.042,
+   "start": 37.159,
+   "end": 45.962,
    "text": "Ask for a briefing. One agent writes, another reviews, and weak work goes back before you see it. Wise Office prepares. Lawyers decide.",
    "words": [
     [
      "Ask",
-     38.346
+     37.27
     ],
     [
      "for",
-     38.466
+     37.39
     ],
     [
      "a",
-     38.686
+     37.61
     ],
     [
      "briefing.",
-     38.806
+     37.71
     ],
     [
      "One",
-     39.546
+     38.45
     ],
     [
      "agent",
-     39.626
+     38.55
     ],
     [
      "writes,",
-     39.886
+     38.81
     ],
     [
      "another",
-     40.486
+     39.41
     ],
     [
      "reviews,",
-     40.706
+     39.63
     ],
     [
      "and",
-     41.646
+     40.57
     ],
     [
      "weak",
-     41.726
+     40.65
     ],
     [
      "work",
-     41.946
+     40.87
     ],
     [
      "goes",
-     42.226
+     41.15
     ],
     [
      "back",
-     42.426
+     41.35
     ],
     [
      "before",
-     42.766
+     41.67
     ],
     [
      "you",
-     43.086
+     41.99
     ],
     [
      "see",
-     43.226
+     42.15
     ],
     [
      "it.",
-     43.446
+     42.37
     ],
     [
      "Wise",
-     44.386
+     43.29
     ],
     [
      "Office",
-     44.526
+     43.45
     ],
     [
      "prepares.",
-     44.806
+     43.73
     ],
     [
      "Lawyers",
-     45.946
+     44.87
     ],
     [
      "decide.",
-     46.226
+     45.15
     ]
    ]
   },
   "out": {
-   "start": 47.742,
-   "end": 55.548,
+   "start": 46.662,
+   "end": 55.161,
    "text": "Redact a page, and what was under the black box is gone from the file. Send the engagement letter, and every step of the signature is recorded.",
    "words": [
     [
      "Redact",
-     47.893
+     46.751
     ],
     [
      "a",
-     48.113
+     46.991
     ],
     [
      "page,",
-     48.273
+     47.171
     ],
     [
      "and",
-     49.053
+     47.991
     ],
     [
      "what",
-     49.053
+     48.071
     ],
     [
      "was",
-     49.213
+     48.231
     ],
     [
      "under",
-     49.353
+     48.391
     ],
     [
      "the",
-     49.633
+     48.591
     ],
     [
      "black",
-     49.773
+     48.711
     ],
     [
      "box",
-     49.993
+     48.951
     ],
     [
      "is",
-     50.233
+     49.391
     ],
     [
      "gone",
-     50.433
+     49.871
     ],
     [
      "from",
-     50.653
+     50.131
     ],
     [
      "the",
-     50.853
+     50.351
     ],
     [
      "file.",
-     51.013
+     50.491
     ],
     [
      "Send",
-     51.913
+     51.511
     ],
     [
      "the",
-     52.153
+     51.771
     ],
     [
      "engagement",
-     52.333
+     51.951
     ],
     [
      "letter,",
-     52.653
+     52.271
     ],
     [
      "and",
-     53.233
+     52.851
     ],
     [
      "every",
-     53.493
+     53.111
     ],
     [
      "step",
-     53.813
+     53.431
     ],
     [
      "of",
-     54.073
+     53.691
     ],
     [
      "the",
-     54.233
+     53.851
     ],
     [
      "signature",
-     54.393
+     54.011
     ],
     [
      "is",
-     54.693
+     54.291
     ],
     [
      "recorded.",
-     54.993
+     54.611
     ]
    ]
   },
   "call": {
-   "start": 56.248,
-   "end": 63.961,
+   "start": 55.861,
+   "end": 63.574,
    "text": "OnWise runs on the same server. After a call, it drafts what was decided, who promised what, and by when. You review it first.",
    "words": [
     [
      "OnWise",
-     56.367
+     55.945
     ],
     [
      "runs",
-     56.727
+     56.345
     ],
     [
      "on",
-     57.027
+     56.625
     ],
     [
      "the",
-     57.247
+     56.865
     ],
     [
      "same",
-     57.367
+     56.985
     ],
     [
      "server.",
-     57.567
+     57.185
     ],
     [
      "After",
-     58.007
+     57.625
     ],
     [
      "a",
-     58.507
+     58.125
     ],
     [
      "call,",
-     58.687
+     58.305
     ],
     [
      "it",
-     59.307
+     58.925
     ],
     [
      "drafts",
-     59.507
+     59.145
     ],
     [
      "what",
-     59.807
+     59.425
     ],
     [
      "was",
-     60.027
+     59.645
     ],
     [
      "decided,",
-     60.167
+     59.785
     ],
     [
      "who",
-     60.947
+     60.545
     ],
     [
      "promised",
-     61.067
+     60.665
     ],
     [
      "what,",
-     61.387
+     61.005
     ],
     [
      "and",
-     61.967
+     61.545
     ],
     [
      "by",
-     62.107
+     61.725
     ],
     [
      "when.",
-     62.287
+     61.905
     ],
     [
      "You",
-     62.987
+     62.605
     ],
     [
      "review",
-     63.067
+     62.685
     ],
     [
      "it",
-     63.287
+     62.905
     ],
     [
      "first.",
-     63.487
+     63.105
     ]
    ]
   },
   "log": {
-   "start": 64.661,
-   "end": 73.659,
+   "start": 64.274,
+   "end": 73.272,
    "text": "And when the client asks how AI was used on their matter, you have an answer. Every request that went beyond your own devices is in the log.",
    "words": [
     [
      "And",
-     64.718
+     64.336
     ],
     [
      "when",
-     64.818
+     64.436
     ],
     [
      "the",
-     64.958
+     64.576
     ],
     [
      "client",
-     65.118
+     64.736
     ],
     [
      "asks",
-     65.418
+     65.036
     ],
     [
      "how",
-     65.898
+     65.496
     ],
     [
      "AI",
-     66.218
+     65.836
     ],
     [
      "was",
-     66.618
+     66.216
     ],
     [
      "used",
-     66.858
+     66.476
     ],
     [
      "on",
-     67.238
+     66.856
     ],
     [
      "their",
-     67.538
+     67.156
     ],
     [
      "matter,",
-     67.738
+     67.356
     ],
     [
      "you",
-     68.398
+     67.996
     ],
     [
      "have",
-     68.538
+     68.156
     ],
     [
      "an",
-     68.758
+     68.356
     ],
     [
      "answer.",
-     68.878
+     68.496
     ],
     [
      "Every",
-     69.478
+     69.096
     ],
     [
      "request",
-     69.738
+     69.356
     ],
     [
      "that",
-     70.178
+     69.776
     ],
     [
      "went",
-     70.438
+     70.056
     ],
     [
      "beyond",
-     70.598
+     70.216
     ],
     [
      "your",
-     70.978
+     70.596
     ],
     [
      "own",
-     71.218
+     70.836
     ],
     [
      "devices",
-     71.498
+     71.116
     ],
     [
      "is",
-     72.058
+     71.676
     ],
     [
      "in",
-     72.658
+     72.276
     ],
     [
      "the",
-     72.998
+     72.596
     ],
     [
      "log.",
-     73.198
+     72.816
     ]
    ]
   },
   "fin": {
-   "start": 74.459,
-   "end": 80.975,
+   "start": 74.072,
+   "end": 81.746,
    "text": "The file stays in the firm. The judgment stays with the lawyer. And your best people get back to the argument.",
    "words": [
     [
      "The",
-     74.479
+     74.097
     ],
     [
      "file",
-     74.579
+     74.197
     ],
     [
      "stays",
-     74.979
+     74.597
     ],
     [
      "in",
-     75.519
+     75.137
     ],
     [
      "the",
-     75.939
+     75.557
     ],
     [
      "firm.",
-     76.059
+     75.677
     ],
     [
      "The",
-     76.899
+     76.537
     ],
     [
      "judgment",
-     77.039
+     76.697
     ],
     [
      "stays",
-     77.299
+     77.057
     ],
     [
      "with",
-     77.839
+     77.697
     ],
     [
      "the",
-     78.159
+     78.137
     ],
     [
      "lawyer.",
-     78.319
+     78.317
     ],
     [
      "And",
-     78.919
+     78.857
     ],
     [
      "your",
-     79.099
+     79.097
     ],
     [
      "best",
-     79.219
+     79.257
     ],
     [
      "people",
-     79.439
+     79.577
     ],
     [
      "get",
-     79.759
+     80.057
     ],
     [
      "back",
-     79.959
+     80.497
     ],
     [
      "to",
-     80.199
+     80.797
     ],
     [
      "the",
-     80.339
+     81.037
     ],
     [
      "argument.",
-     80.459
+     81.177
     ]
    ]
   },
   "brand": {
-   "start": 81.975,
-   "end": 85.985,
+   "start": 82.746,
+   "end": 86.756,
    "text": "Start with one closed matter, at wisedata.sg.",
    "words": [
     [
      "Start",
-     82.007
+     82.78
     ],
     [
      "with",
-     82.327
+     83.1
     ],
     [
      "one",
-     82.547
+     83.32
     ],
     [
      "closed",
-     82.787
+     83.56
     ],
     [
      "matter,",
-     83.127
+     83.9
     ],
     [
      "at",
-     83.467
+     84.22
     ],
     [
      "wisedata.sg.",
-     83.827
+     84.6
     ]
    ]
   }
