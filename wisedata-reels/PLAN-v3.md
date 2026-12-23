@@ -97,7 +97,7 @@
 | They liked you. They liked the price. They said, let me think about it. Then your week got busy, and nine days went by. | узнавание | 7 | спокойно, ровный темп, пауза 0,3 с |
 | A client never tells you they're leaving. They just stop writing. | тревога | 8 | тише, медленнее, пауза 0,6 с |
 | So ask OnWise one question: which deals have gone quiet? | интерес | 6 | спокойно, ровный темп, пауза 0,3 с |
-| Your sales agent finds every one, and shows you the last thing they asked for. The follow-up is already drafted, from your own conversation. | облегчение | 6 | легко, чуть быстрее, пауза 0,2 с |
+| Your sales agent finds all of them, and shows you the last thing they asked for. The follow-up is already drafted, from your own conversation. | облегчение | 6 | легко, чуть быстрее, пауза 0,2 с |
 | You change a word, and you tap send. | контроль | 7 | легко, чуть быстрее, пауза 0,2 с |
 | Every message is encrypted, and nothing goes out without your OK. | безопасность | 5 | спокойно, ровный темп, пауза 0,3 с |
 | Now picture tomorrow morning. A name you'd given up on is at the top of your chats. | предвкушение | 6 | тише, медленнее, пауза 0,6 с |

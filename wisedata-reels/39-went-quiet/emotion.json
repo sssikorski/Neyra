@@ -1,0 +1,156 @@
+[
+ {
+  "id": "los",
+  "cue": "hook",
+  "text": "You didn't lose that client.",
+  "viewer_feels": "неожиданность",
+  "level": 6,
+  "pace": 2.4,
+  "pause_before": 0.2,
+  "direction": "Low, calm and slow, unhurried, every word separate, stress on 'lose'.",
+  "gain": 0
+ },
+ {
+  "id": "for",
+  "cue": "hook",
+  "text": "You forgot to call them back.",
+  "viewer_feels": "укол",
+  "level": 8,
+  "pace": 2.4,
+  "pause_before": 0.35,
+  "direction": "Low, calm and honest, slow, almost gentle, every word separate, stress on 'forgot'.",
+  "gain": 0.3
+ },
+ {
+  "id": "lik",
+  "cue": "pain",
+  "text": "They liked you. They liked the price. They said, let me think about it.",
+  "viewer_feels": "тепло, узнавание",
+  "level": 6,
+  "pace": 2.6,
+  "pause_before": 0.5,
+  "direction": "Warm, confident, conversational, one business owner to another. Light and warm, three simple memories, even rhythm.",
+  "gain": 0
+ },
+ {
+  "id": "bus",
+  "cue": "pain",
+  "text": "Then your week got busy, and nine days went by.",
+  "viewer_feels": "досада",
+  "level": 7,
+  "pace": 2.5,
+  "pause_before": 0.4,
+  "direction": "Low, honest, a little slower, stress on 'nine days'.",
+  "gain": 0.1
+ },
+ {
+  "id": "lea",
+  "cue": "turn",
+  "text": "A client never tells you they're leaving. They just stop writing.",
+  "viewer_feels": "тревога",
+  "level": 8,
+  "pace": 2.3,
+  "pause_before": 0.6,
+  "direction": "Low, quiet and serious, unhurried, a short pause between the sentences, stress on 'stop writing'.",
+  "gain": 0.2
+ },
+ {
+  "id": "ask",
+  "cue": "ask",
+  "text": "So ask OnWise one question: which deals have gone quiet?",
+  "viewer_feels": "интерес",
+  "level": 6,
+  "pace": 2.5,
+  "pause_before": 0.7,
+  "direction": "Warm, confident, conversational, one business owner to another. Brighter, clear and direct, the question is said simply, stress on 'one' and 'quiet'.",
+  "gain": 0.2
+ },
+ {
+  "id": "fnd",
+  "cue": "fnd",
+  "text": "Your sales agent finds all of them, and shows you the last thing they asked for.",
+  "viewer_feels": "облегчение",
+  "level": 6,
+  "pace": 2.8,
+  "pause_before": 0.5,
+  "direction": "Warm, confident, conversational, one business owner to another. Light, clear and practical, stress on 'all of them'.",
+  "gain": 0
+ },
+ {
+  "id": "dra",
+  "cue": "fnd",
+  "text": "The follow-up is already drafted, from your own conversation.",
+  "viewer_feels": "приятное удивление",
+  "level": 7,
+  "pace": 2.7,
+  "pause_before": 0.4,
+  "direction": "Warm, confident, conversational, one business owner to another. A pleasant discovery, a slight smile, stress on 'already'.",
+  "gain": 0.1
+ },
+ {
+  "id": "ctl",
+  "cue": "ctl",
+  "text": "You change a word, and you tap send.",
+  "viewer_feels": "контроль",
+  "level": 7,
+  "pace": 2.6,
+  "pause_before": 0.5,
+  "direction": "Warm, confident, conversational, one business owner to another. Quick and light, landing firmly on 'send'.",
+  "gain": 0.1
+ },
+ {
+  "id": "enc",
+  "cue": "enc",
+  "text": "Every message is encrypted, and nothing goes out without your OK.",
+  "viewer_feels": "безопасность",
+  "level": 5,
+  "pace": 2.8,
+  "pause_before": 0.6,
+  "direction": "Warm, confident, conversational, one business owner to another. Calm and solid, stress on 'encrypted' and 'your'.",
+  "gain": 0
+ },
+ {
+  "id": "mor",
+  "cue": "dream",
+  "text": "Now picture tomorrow morning. A name you'd given up on is at the top of your chats.",
+  "viewer_feels": "предвкушение",
+  "level": 6,
+  "pace": 2.4,
+  "pause_before": 0.8,
+  "direction": "Slow and warm, quiet, unhurried, painting a picture, stress on 'top'.",
+  "gain": 0.1
+ },
+ {
+  "id": "say",
+  "cue": "dream",
+  "text": "It says: perfect timing. When do we start?",
+  "viewer_feels": "радость, пик",
+  "level": 9,
+  "pace": 2.2,
+  "pause_before": 0.6,
+  "direction": "Warm and bright, a real smile in the voice, a clear pause after 'says', clean stress on 'perfect timing' and on 'start'.",
+  "gain": 0.4
+ },
+ {
+  "id": "bac",
+  "cue": "brand",
+  "text": "Go back for the deals you almost won.",
+  "viewer_feels": "решимость",
+  "level": 8,
+  "pace": 2.3,
+  "pause_before": 0.8,
+  "direction": "Low, calm and firm, very slow and deliberate, a short pause after 'deals', full weight on 'almost won'.",
+  "gain": 0.3
+ },
+ {
+  "id": "get",
+  "cue": "brand",
+  "text": "Get OnWise at onwise.ai.",
+  "viewer_feels": "уверенность",
+  "level": 6,
+  "pace": 2.5,
+  "pause_before": 0.35,
+  "direction": "Warm, confident, conversational, one business owner to another. Friendly and clear invitation.",
+  "gain": 0
+ }
+]
