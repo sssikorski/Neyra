@@ -2,6 +2,7 @@
 
 import { initAppPhones } from './app-phone';
 import { initAgents } from './agents';
+import { initFilm } from './film';
 import { initAllInOne, initFinder, initLimit, initOffice, initStory } from './motion';
 
 import { initAudience, initTheme } from './theme-audience';
@@ -231,6 +232,7 @@ export function initSite() {
   initStory();
   initOffice();
   initAgents();
+  initFilm();
   initGetDialog();
   initDialogs();
   initEvents();
