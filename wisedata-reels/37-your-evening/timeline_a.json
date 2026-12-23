@@ -1,10 +1,11 @@
 {
- "dur": 60.91,
- "t0": 0,
+ "dur": 55.55,
+ "t0": 0.03333333333333333,
  "cues": {
   "hook": {
    "start": 0.2,
-   "text": "",
+   "end": 4.604,
+   "text": "You own the company. But your phone owns your evening.",
    "words": [
     [
      "You",
@@ -12,602 +13,601 @@
     ],
     [
      "own",
-     0.617
+     0.516
     ],
     [
      "the",
-     1.033
+     0.896
     ],
     [
      "company.",
-     1.45
+     1.136
     ],
     [
      "But",
-     2.217
+     1.996
     ],
     [
      "your",
-     2.617
+     2.176
     ],
     [
      "phone",
-     3.017
+     2.376
     ],
     [
      "owns",
-     3.417
+     2.756
     ],
     [
      "your",
-     3.817
+     3.496
     ],
     [
      "evening.",
-     4.217
+     3.856
     ]
-   ],
-   "end": 4.617
+   ]
   },
   "pain": {
-   "start": 5.117,
-   "text": "",
+   "start": 5.104,
+   "end": 11.675,
+   "text": "It's nine at night. Forty-seven unread messages, dinner is getting cold, and someone you love just asked: are you listening?",
    "words": [
     [
      "It's",
-     5.117
+     5.146
     ],
     [
      "nine",
-     5.487
+     5.326
     ],
     [
      "at",
-     5.857
+     5.526
     ],
     [
      "night.",
-     6.228
+     5.686
     ],
     [
      "Forty-seven",
-     6.598
+     6.326
     ],
     [
      "unread",
-     6.969
+     6.706
     ],
     [
      "messages,",
-     7.339
+     7.186
     ],
     [
      "dinner",
-     7.709
+     8.106
     ],
     [
      "is",
-     8.08
+     8.206
     ],
     [
      "getting",
-     8.45
+     8.446
     ],
     [
      "cold,",
-     8.82
+     8.606
     ],
     [
      "and",
-     9.191
+     9.146
     ],
     [
      "someone",
-     9.561
+     9.246
     ],
     [
      "you",
-     9.931
+     9.606
     ],
     [
      "love",
-     10.302
+     9.766
     ],
     [
      "just",
-     10.672
+     9.946
     ],
     [
      "asked:",
-     11.043
+     10.146
     ],
     [
      "are",
-     11.413
+     10.886
     ],
     [
      "you",
-     11.783
+     10.966
     ],
     [
      "listening?",
-     12.154
+     11.126
     ]
-   ],
-   "end": 12.524
+   ]
   },
   "turn": {
-   "start": 13.124,
-   "text": "",
+   "start": 12.275,
+   "end": 14.899,
+   "text": "Most of those messages never needed you.",
    "words": [
     [
      "Most",
-     13.124
+     12.275
     ],
     [
      "of",
-     13.541
+     12.526
     ],
     [
      "those",
-     13.957
+     12.686
     ],
     [
      "messages",
-     14.374
+     12.846
     ],
     [
      "never",
-     14.791
+     13.306
     ],
     [
      "needed",
-     15.207
+     14.066
     ],
     [
      "you.",
-     15.624
+     14.546
     ]
-   ],
-   "end": 16.041
+   ]
   },
   "onw": {
-   "start": 16.641,
-   "text": "",
+   "start": 15.499,
+   "end": 22.136,
+   "text": "With OnWise, your agents read the chats while you're in meetings. They catch every promise, and draft the replies in your voice.",
    "words": [
     [
      "With",
-     16.641
+     15.526
     ],
     [
      "OnWise,",
-     16.998
+     15.686
     ],
     [
      "your",
-     17.355
+     16.506
     ],
     [
      "agents",
-     17.712
+     16.646
     ],
     [
      "read",
-     18.069
+     16.986
     ],
     [
      "the",
-     18.426
+     17.226
     ],
     [
      "chats",
-     18.784
+     17.386
     ],
     [
      "while",
-     19.141
+     17.606
     ],
     [
      "you're",
-     19.498
+     17.886
     ],
     [
      "in",
-     19.855
+     18.026
     ],
     [
      "meetings.",
-     20.212
+     18.166
     ],
     [
      "They",
-     20.569
+     18.826
     ],
     [
      "catch",
-     20.926
+     18.966
     ],
     [
      "every",
-     21.284
+     19.186
     ],
     [
      "promise,",
-     21.641
+     19.566
     ],
     [
      "and",
-     21.998
+     19.946
     ],
     [
      "draft",
-     22.355
+     20.446
     ],
     [
      "the",
-     22.712
+     20.726
     ],
     [
      "replies",
-     23.069
+     20.886
     ],
     [
      "in",
-     23.426
+     21.246
     ],
     [
      "your",
-     23.784
+     21.446
     ],
     [
      "voice.",
-     24.141
+     21.566
     ]
-   ],
-   "end": 24.498
+   ]
   },
   "ask": {
-   "start": 25.098,
-   "text": "",
+   "start": 22.736,
+   "end": 28.255,
+   "text": "So you ask one question: what needs me today? And forty-seven becomes three.",
    "words": [
     [
      "So",
-     25.098
+     22.834
     ],
     [
      "you",
-     25.498
+     23.054
     ],
     [
      "ask",
-     25.898
+     23.254
     ],
     [
      "one",
-     26.298
+     23.494
     ],
     [
      "question:",
-     26.698
+     23.754
     ],
     [
      "what",
-     27.098
+     24.674
     ],
     [
      "needs",
-     27.498
+     24.834
     ],
     [
      "me",
-     27.898
+     25.134
     ],
     [
      "today?",
-     28.298
+     25.394
     ],
     [
      "And",
-     29.098
+     26.314
     ],
     [
      "forty-seven",
-     29.533
+     26.494
     ],
     [
      "becomes",
-     29.967
+     26.994
     ],
     [
      "three.",
-     30.402
+     27.594
     ]
-   ],
-   "end": 30.837
+   ]
   },
   "list": {
-   "start": 31.337,
-   "text": "",
+   "start": 28.755,
+   "end": 35.946,
+   "text": "A price to approve, a contract to sign, a client to call. You tap, you sign, you call, and you're done.",
    "words": [
     [
      "A",
-     31.337
+     28.776
     ],
     [
      "price",
-     31.722
+     28.856
     ],
     [
      "to",
-     32.106
+     29.036
     ],
     [
      "approve,",
-     32.491
+     29.256
     ],
     [
      "a",
-     32.875
+     29.916
     ],
     [
      "contract",
-     33.26
+     30.076
     ],
     [
      "to",
-     33.645
+     30.476
     ],
     [
      "sign,",
-     34.029
+     30.636
     ],
     [
      "a",
-     34.414
+     30.936
     ],
     [
      "client",
-     34.799
+     31.376
     ],
     [
      "to",
-     35.183
+     31.676
     ],
     [
      "call.",
-     35.568
+     31.856
     ],
     [
      "You",
-     36.302
+     32.576
     ],
     [
      "tap,",
-     36.66
+     32.736
     ],
     [
      "you",
-     37.017
+     33.476
     ],
     [
      "sign,",
-     37.374
+     33.516
     ],
     [
      "you",
-     37.731
+     34.216
     ],
     [
      "call,",
-     38.088
+     34.376
     ],
     [
      "and",
-     38.445
+     35.056
     ],
     [
      "you're",
-     38.802
+     35.296
     ],
     [
      "done.",
-     39.16
+     35.496
     ]
-   ],
-   "end": 39.517
+   ]
   },
   "enc": {
-   "start": 40.117,
-   "text": "",
+   "start": 36.546,
+   "end": 41.173,
+   "text": "Every message and every call is encrypted, and nothing goes out without your OK.",
    "words": [
     [
      "Every",
-     40.117
+     36.612
     ],
     [
      "message",
-     40.474
+     36.892
     ],
     [
      "and",
-     40.831
+     37.272
     ],
     [
      "every",
-     41.188
+     37.472
     ],
     [
      "call",
-     41.545
+     37.772
     ],
     [
      "is",
-     41.902
+     38.032
     ],
     [
      "encrypted,",
-     42.26
+     38.192
     ],
     [
      "and",
-     42.617
+     38.992
     ],
     [
      "nothing",
-     42.974
+     39.212
     ],
     [
      "goes",
-     43.331
+     39.492
     ],
     [
      "out",
-     43.688
+     39.732
     ],
     [
      "without",
-     44.045
+     40.032
     ],
     [
      "your",
-     44.402
+     40.312
     ],
     [
      "OK.",
-     44.76
+     40.592
     ]
-   ],
-   "end": 45.117
+   ]
   },
   "dream": {
-   "start": 45.917,
-   "text": "",
+   "start": 41.973,
+   "end": 50.516,
+   "text": "Now picture tonight. It's nine o'clock again. The phone is on the shelf, dinner is hot, and you heard every word.",
    "words": [
     [
      "Now",
-     45.917
+     42.142
     ],
     [
      "picture",
-     46.351
+     42.222
     ],
     [
      "tonight.",
-     46.786
+     42.582
     ],
     [
      "It's",
-     47.221
+     43.742
     ],
     [
      "nine",
-     47.656
+     44.022
     ],
     [
      "o'clock",
-     48.091
+     44.382
     ],
     [
      "again.",
-     48.525
+     44.882
     ],
     [
      "The",
-     49.46
+     46.122
     ],
     [
      "phone",
-     49.877
+     46.282
     ],
     [
      "is",
-     50.293
+     46.582
     ],
     [
      "on",
-     50.71
+     46.882
     ],
     [
      "the",
-     51.127
+     47.062
     ],
     [
      "shelf,",
-     51.543
+     47.222
     ],
     [
      "dinner",
-     51.96
+     47.962
     ],
     [
      "is",
-     52.377
+     48.062
     ],
     [
      "hot,",
-     52.793
+     48.322
     ],
     [
      "and",
-     53.21
+     48.882
     ],
     [
      "you",
-     53.627
+     49.042
     ],
     [
      "heard",
-     54.043
+     49.222
     ],
     [
      "every",
-     54.46
+     49.562
     ],
     [
      "word.",
-     54.877
+     50.022
     ]
-   ],
-   "end": 55.293
+   ]
   },
   "brand": {
-   "start": 56.093,
-   "text": "",
+   "start": 51.316,
+   "end": 54.496,
+   "text": "Take your evening back. Get OnWise at onwise.ai.",
    "words": [
     [
      "Take",
-     56.093
+     51.328
     ],
     [
      "your",
-     56.548
+     51.468
     ],
     [
      "evening",
-     57.003
+     51.608
     ],
     [
      "back.",
-     57.457
+     51.808
     ],
     [
      "Get",
-     58.262
+     52.608
     ],
     [
      "OnWise",
-     58.662
+     52.748
     ],
     [
      "at",
-     59.062
+     53.208
     ],
     [
      "onwise.ai.",
-     59.462
+     53.348
     ]
-   ],
-   "end": 59.862
+   ]
   }
  }
 }

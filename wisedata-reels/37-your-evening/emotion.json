@@ -7,7 +7,7 @@
   "level": 5,
   "pace": 2.4,
   "pause_before": 0.2,
-  "direction": "Warm, confident, conversational, one business owner to another. Simple and proud, clean stress on 'own'.",
+  "direction": "Low, calm, confident voice, unhurried. A simple statement of fact, clean stress on 'own'.",
   "gain": 0
  },
  {
@@ -29,7 +29,7 @@
   "level": 8,
   "pace": 2.7,
   "pause_before": 0.5,
-  "direction": "Warm, confident, conversational, one business owner to another. Quiet and honest, each item heavier than the last, the question said gently.",
+  "direction": "Low, quiet and honest, unhurried, the same calm tone to the end, each item heavier than the last.",
   "gain": 0
  },
  {
@@ -128,7 +128,7 @@
   "level": 9,
   "pace": 2.4,
   "pause_before": 0.5,
-  "direction": "Warm, confident, conversational, one business owner to another. Tender and happy, unhurried, clean stress on 'every word'.",
+  "direction": "Low, warm and slow, take your time, a short pause after 'shelf' and after 'hot', clean stress on 'every word'.",
   "gain": 0.4
  },
  {
@@ -139,7 +139,7 @@
   "level": 8,
   "pace": 2.2,
   "pause_before": 0.8,
-  "direction": "Warm, confident, conversational, one business owner to another. Firm and warm, stress on 'your'.",
+  "direction": "Low, calm and firm, slow and deliberate, every word separate, full weight on 'back'.",
   "gain": 0.3
  },
  {
