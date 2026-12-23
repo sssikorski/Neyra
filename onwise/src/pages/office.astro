@@ -7,7 +7,7 @@ import UseCases from '../components/UseCases.astro';
  * (plans, apps, use cases, order), in this site's style. Copy lives in office.json.
  */
 import Base from '../layouts/Base.astro';
-import AppPhone from '../components/AppPhone.astro';
+import PhoneFrame from '../components/PhoneFrame.astro';
 import AppIcon from '../components/AppIcon.astro';
 import CurrencyToggle from '../components/CurrencyToggle.astro';
 import OfficePlans from '../components/OfficePlans.astro';
@@ -153,7 +153,7 @@ const first = c.apps.groups[0].items[0];
           <a href="/pricing" class="link-arrow self-center text-accent">OnWise Free and Pro</a>
         </div>
       </div>
-      <div class="reveal mx-auto w-full max-w-[300px]"><AppPhone start="office" tour={false} /></div>
+      <div class="reveal mx-auto w-full max-w-[300px]"><PhoneFrame screen="office" /></div>
     </div>
   </section>
 

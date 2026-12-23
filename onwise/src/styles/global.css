@@ -245,7 +245,7 @@ dialog::backdrop { background: rgb(10 11 15 / 0.55); backdrop-filter: blur(4px);
   .phone-enter { perspective: 1400px; }
   .phone-enter > * { animation: phone-in 1.4s var(--ease-sheet) .25s both; transform-origin: 50% 80%; }
   @keyframes phone-in { from { opacity: 0; transform: translateY(80px) rotateX(18deg) scale(.94); } to { opacity: 1; transform: none; } }
-  .app-phone-float { animation: float 7s ease-in-out 1.8s infinite; }
+  .phone-float { animation: float 7s ease-in-out 1.8s infinite; }
   @keyframes float { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-10px); } }
 
   /* Notification cards around the hero phone */
@@ -299,6 +299,11 @@ dialog::backdrop { background: rgb(10 11 15 / 0.55); backdrop-filter: blur(4px);
   @media (min-width: 768px) { .story { grid-template-columns: minmax(280px, 360px) 1fr; gap: 64px; } }
   @media (min-width: 1024px) { .story { grid-template-columns: 1fr minmax(320px, 380px); } .story-phone { order: 2; } }
   .story-phone .device { max-width: 300px; margin-inline: auto; }
+  .story-shots img { position: absolute; inset: 0 0 auto; width: 100%; height: auto; opacity: 0; transition: opacity .45s ease; }
+  .story-shots .is-on img { opacity: 1; }
+  .phone-still img { -webkit-user-drag: none; user-select: none; pointer-events: none; }
+  /* Small screens: each product section shows the top of its screen, so the page stays short. */
+  @media (max-width: 767px) { .phone-peek { max-height: 430px; overflow: clip; padding: 0 28px; -webkit-mask-image: linear-gradient(#000 72%, transparent); mask-image: linear-gradient(#000 72%, transparent); } }
   @media (max-width: 767px) { .story-phone .device { max-width: 250px; } }
   .story-panel { position: relative; }
   .story-steps { display: grid; gap: 4px; }
@@ -510,7 +515,7 @@ dialog::backdrop { background: rgb(10 11 15 / 0.55); backdrop-filter: blur(4px);
   .aurora-header { inset: -40% -10% auto; height: 160%; opacity: .7; }
   .aurora-header span:nth-child(1) { right: 20%; top: 0; }
 }
-@layer components { .app-phone:hover .app-phone-float, .app-phone:focus-within .app-phone-float { animation-play-state: paused; } }
+@layer components { .app-phone:hover .app-phone-float, .app-phone:focus-within .phone-float { animation-play-state: paused; } }
 @media (max-width: 767px) { .approve-stage { height: 290px; } .approve-card { top: 70px; } }
 
 /* ================= All in one ================= */
@@ -1283,11 +1288,6 @@ html[data-theme="dark"] { --flat: #2A2B2F; --color-bg-top: #222326; }
     .demo[data-state="full"]:not(.is-paused) .demo-stage:not(:hover, :focus-within) .demo-ctl { opacity: 0; }
   }
 
-  .demo-chaps { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px 10px; margin-top: 14px; }
-  .demo-chaps button { width: 100%; padding: 10px 0; text-align: left; font-size: 13px; line-height: 1.25; color: var(--color-ink-2); cursor: pointer; transition: color .2s; }
-  .demo-chaps button:is(:hover, [aria-current]) { color: var(--color-ink); }
-  .demo-bar { display: block; height: 2px; margin-bottom: 9px; border-radius: 2px; background: rgb(var(--tint) / .12); overflow: hidden; }
-  .demo-bar i { display: block; height: 100%; background: var(--color-ink); transform: scaleX(0); transform-origin: 0 50%; }
   .demo-note { margin-top: 10px; font-size: 13px; color: var(--color-ink-2); }
 
   @media (min-width: 768px) {
@@ -1297,9 +1297,6 @@ html[data-theme="dark"] { --flat: #2A2B2F; --color-bg-top: #222326; }
     .demo-watch { left: auto; right: 24px; bottom: 24px; height: 46px; padding: 0 20px; font-size: 15px; }
     .demo-ctl { right: 24px; bottom: 24px; }
     .demo[data-state="preview"] .demo-ctl { right: auto; left: 24px; bottom: 64px; }
-    .demo-chaps { display: flex; gap: 10px; margin-top: 18px; }
-    .demo-chaps li { flex: 1 1 0; min-width: 118px; }
-    .demo-chaps button { font-size: 14px; }
   }
   /* the screen opens up as it scrolls in */
   @supports (animation-timeline: view()) {

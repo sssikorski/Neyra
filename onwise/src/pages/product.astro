@@ -1,9 +1,10 @@
 ---
 import Base from '../layouts/Base.astro';
 import PageHeader from '../components/PageHeader.astro';
-import AppPhone from '../components/AppPhone.astro';
+import PhoneFrame from '../components/PhoneFrame.astro';
 import StatusTag from '../components/StatusTag.astro';
 import CtaButton from '../components/CtaButton.astro';
+import type { ScreenId } from '../lib/screens';
 import c from '../content/product.json';
 ---
 <Base title={c.seo.title} description={c.seo.description}>
@@ -12,11 +13,6 @@ import c from '../content/product.json';
       {c.sections.map((s) => <a href={`#${s.id}`} class="btn btn-secondary btn-sm">{s.eyebrow}</a>)}
     </nav>
   </PageHeader>
-
-  <!-- Phones get one interactive phone here instead of one per section. -->
-  <div class="container-site md:hidden">
-    <div class="mx-auto max-w-[270px] pb-4"><AppPhone start="chats" eager /></div>
-  </div>
 
   {c.sections.map((s, i) => (
     <section id={s.id} class="section scroll-mt-16" aria-labelledby={`${s.id}-h`}>
@@ -31,8 +27,9 @@ import c from '../content/product.json';
             ))}
           </ul>
         </div>
-        <div class={`reveal hidden md:block ${i % 2 ? 'md:order-1' : ''}`}>
-          <div class="mx-auto max-w-[330px]"><AppPhone start={s.screen as 'chats'} tour={false} hint={i === 0} /></div>
+        <div class={`reveal ${i % 2 ? 'md:order-1' : ''}`}>
+          <div class="phone-peek mx-auto max-w-[330px]"><PhoneFrame screen={s.screen as ScreenId} caption={false} /></div>
+          {i === 0 && <p class="mt-5 text-center text-[13px] text-ink-2"><span class="chip chip-example">Example</span> <span class="ml-1">Demo companies and data</span></p>}
         </div>
       </div>
     </section>

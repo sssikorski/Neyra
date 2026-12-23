@@ -1,100 +1,20 @@
 {
- "_note": "Screens the pages open with, and the tour. The full map of taps is public/screens/app.json, made from the app by the capture script.",
+ "_note": "The app screens the site shows, one per section.",
  "screens": {
-  "chats": {
-   "bg": "#e9ecf4",
-   "dbg": "#212325",
-   "alt": "Chats, Office folder: the CEO agent and the Finance, Operations, Sales and Marketing departments."
-  },
-  "team": {
-   "bg": "#e9ecf4",
-   "dbg": "#212325",
-   "alt": "Chats, Team folder: the Q4 close room and the Finance team."
-  },
-  "people": {
-   "bg": "#e9ecf4",
-   "dbg": "#212325",
-   "alt": "Chats, People folder: direct chats with people."
-  },
-  "companies": {
-   "bg": "#e9ecf4",
-   "dbg": "#212325",
-   "alt": "Chats, Companies folder: Client X renewal, Nusa Studio and Tidal Pay."
-  },
-  "calls": {
-   "bg": "#e9ecf4",
-   "dbg": "#212325",
-   "alt": "Calls: incoming, missed and video calls."
-  },
-  "contacts": {
-   "bg": "#e9ecf4",
-   "dbg": "#212325",
-   "alt": "Contacts: people, companies and agents, with a birthday reminder."
-  },
-  "profile": {
-   "bg": "#e9ecf4",
-   "dbg": "#212325",
-   "alt": "The company profile of Wise Data: verified, deals closed, offer replies, reputation and partners."
-  },
-  "you": {
-   "bg": "#e9ecf4",
-   "dbg": "#212325",
-   "alt": "A personal profile: deals closed, offer replies, reputation, followers and partners."
-  },
-  "ceo": {
-   "bg": "#e9ecf4",
-   "dbg": "#212325",
-   "alt": "Chat with the CEO agent: access requests waiting for your Accept or Decline."
-  },
-  "finance": {
-   "bg": "#e9ecf4",
-   "dbg": "#212325",
-   "alt": "Chat with the Finance department: a promise found in a message, with Add to Promises."
-  },
-  "clientx": {
-   "bg": "#e9ecf4",
-   "dbg": "#212325",
-   "alt": "The Client X renewal chat: where things stand, the deal and meeting times."
-  },
-  "kevin": {
-   "bg": "#e9ecf4",
-   "dbg": "#212325",
-   "alt": "A chat with a new contact who followed you with a message."
-  },
-  "tidal": {
-   "bg": "#e9ecf4",
-   "dbg": "#212325",
-   "alt": "A chat with Tidal Pay, with Share my times to book a call."
-  },
-  "invite": {
-   "bg": "#e9ecf4",
-   "dbg": "#212325",
-   "alt": "A deal room invitation from Nusa Studio in the chat, with Open, Join and Decline."
-  },
   "deal": {
    "bg": "#e9ecf4",
    "dbg": "#212325",
    "alt": "A deal room with Nusa Studio: steps, agreed terms and agent negotiation inside your limits."
-  },
-  "promises": {
-   "bg": "#e9ecf4",
-   "dbg": "#212325",
-   "alt": "Promises: what you owe and what is owed to you, with Nudge buttons."
   },
   "decisions": {
    "bg": "#e9ecf4",
    "dbg": "#212325",
    "alt": "Decisions: an overnight summary of what your agents did, ordered money and risk first."
   },
-  "history": {
+  "gpt": {
    "bg": "#e9ecf4",
    "dbg": "#212325",
-   "alt": "History: approvals can be taken back for a few seconds."
-  },
-  "discover": {
-   "bg": "#f3f5f7",
-   "dbg": "#212325",
-   "alt": "Discover: a radar of companies worth your attention today."
+   "alt": "OnWise answers where things stand with Client X, with sources."
   },
   "office": {
    "bg": "#e9ecf4",
@@ -102,165 +22,20 @@
    "alt": "Your organization, Team set: Finance, Operations, Sales and Marketing switched on.",
    "fxKey": "office"
   },
-  "gpt": {
+  "promises": {
    "bg": "#e9ecf4",
    "dbg": "#212325",
-   "alt": "OnWise answers where things stand with Client X, with sources."
+   "alt": "Promises: what you owe and what is owed to you, with Nudge buttons."
   },
-  "insights": {
+  "discover": {
    "bg": "#f3f5f7",
    "dbg": "#212325",
-   "alt": "Profile insights: profile views, search, potential deals, closed deals, followers and partners over four weeks."
+   "alt": "Discover: a radar of companies worth your attention today."
   },
-  "analytics": {
+  "clientx": {
    "bg": "#e9ecf4",
    "dbg": "#212325",
-   "alt": "Analytics: person-hours given back this week, tasks done, work done on their own and results by department."
-  },
-  "dec-next": {
-   "bg": "#e9ecf4",
-   "dbg": "#212325",
-   "alt": "Decisions, Now and next: one decision at a time with Share, Challenge this, Hand off and Later."
-  },
-  "org-solo": {
-   "bg": "#e9ecf4",
-   "dbg": "#212325",
-   "alt": "Your organization, Solo set: Finance and Sales on.",
-   "fxKey": "org-solo"
-  },
-  "org-business": {
-   "bg": "#e9ecf4",
-   "dbg": "#212325",
-   "alt": "Your organization, Business set: six departments.",
-   "fxKey": "org-business"
-  },
-  "org-enterprise": {
-   "bg": "#e9ecf4",
-   "dbg": "#212325",
-   "alt": "Your organization, Enterprise set: all nine departments.",
-   "fxKey": "org-enterprise"
-  },
-  "office-hl": {
-   "bg": "#e9ecf4",
-   "dbg": "#212325",
-   "alt": "Your organization with CEO highlights open, Team set: Finance, Operations, Sales and Marketing switched on.",
-   "fxKey": "office"
-  },
-  "org-solo-hl": {
-   "bg": "#e9ecf4",
-   "dbg": "#212325",
-   "alt": "Your organization with CEO highlights open, Solo set: Finance and Sales on.",
-   "fxKey": "org-solo"
-  },
-  "org-business-hl": {
-   "bg": "#e9ecf4",
-   "dbg": "#212325",
-   "alt": "Your organization with CEO highlights open, Business set: six departments.",
-   "fxKey": "org-business"
-  },
-  "org-enterprise-hl": {
-   "bg": "#e9ecf4",
-   "dbg": "#212325",
-   "alt": "Your organization with CEO highlights open, Enterprise set: all nine departments.",
-   "fxKey": "org-enterprise"
+   "alt": "The Client X renewal chat: where things stand, the deal and meeting times."
   }
- },
- "tour": [
-  [
-   "chats",
-   "top-decisions"
-  ],
-  [
-   "decisions",
-   "to-next"
-  ],
-  [
-   "dec-next",
-   "challenge"
-  ],
-  [
-   "dec-next",
-   "to-promises"
-  ],
-  [
-   "promises",
-   "nudge"
-  ],
-  [
-   "promises",
-   "tab-chats"
-  ],
-  [
-   "chats",
-   "seg-companies"
-  ],
-  [
-   "companies",
-   "row-nusa"
-  ],
-  [
-   "invite",
-   "join"
-  ],
-  [
-   "deal",
-   "stepper:disc:plus"
-  ],
-  [
-   "deal",
-   "back"
-  ],
-  [
-   "companies",
-   "top-org"
-  ],
-  [
-   "office",
-   "org-highlights"
-  ],
-  [
-   "office-hl",
-   "org-highlights"
-  ],
-  [
-   "office",
-   "seg-solo"
-  ],
-  [
-   "org-solo",
-   "switch:sw-operations"
-  ],
-  [
-   "org-solo",
-   "back"
-  ],
-  [
-   "companies",
-   "tab-profile"
-  ],
-  [
-   "profile",
-   "discover"
-  ],
-  [
-   "discover",
-   "dot-kl"
-  ],
-  [
-   "discover",
-   "tab-chats"
-  ],
-  [
-   "chats",
-   "row-ceo"
-  ],
-  [
-   "ceo",
-   "accept"
-  ],
-  [
-   "ceo",
-   "back"
-  ]
- ]
+ }
 }

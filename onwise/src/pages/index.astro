@@ -4,7 +4,10 @@ import Demo from '../components/Demo.astro';
 import Departments from '../components/Departments.astro';
 import Agent from '../components/Agent.astro';
 import Base from '../layouts/Base.astro';
-import AppPhone from '../components/AppPhone.astro';
+import PhoneFrame from '../components/PhoneFrame.astro';
+import Device from '../components/Device.astro';
+import Screen from '../components/Screen.astro';
+import app from '../content/app.json';
 import CtaButton from '../components/CtaButton.astro';
 import PricingCards from '../components/PricingCards.astro';
 import CurrencyToggle from '../components/CurrencyToggle.astro';
@@ -53,7 +56,7 @@ const { hero, demo, outcomes, club, allInOne, story, limit, bento, compare, cont
         <button type="button" class="hero-agent" data-agent-play="listening happy curious loves surprised gotit excited" aria-label="Your agent. Tap for another mood.">
           <Agent mood="listening" moods={['happy', 'curious', 'loves', 'surprised', 'gotit', 'excited']} size="100px" />
         </button>
-        <div class="phone-enter"><AppPhone start="deal" eager /></div>
+        <div class="phone-enter"><div class="phone-float"><PhoneFrame screen="deal" /></div></div>
       </div>
     </div>
   </section>
@@ -82,7 +85,14 @@ const { hero, demo, outcomes, club, allInOne, story, limit, bento, compare, cont
 
       <div class="story mt-12 md:mt-16" data-story>
         <div class="story-phone">
-          <AppPhone start="decisions" tour={false} hint={false} />
+          <Device bg={app.screens.decisions.bg} dbg={app.screens.decisions.dbg}>
+            <div class="story-shots">
+              {story.steps.map((s, i) => {
+                const { bg, dbg } = (app.screens as Record<string, { bg: string; dbg: string }>)[s.screen];
+                return <div class={i === 0 ? 'is-on' : ''} data-shot={s.screen} data-bg={bg} data-dbg={dbg} aria-hidden={i === 0 ? undefined : 'true'}><Screen id={s.screen} /></div>;
+              })}
+            </div>
+          </Device>
         </div>
         <div class="story-panel">
           <div class="story-bars" aria-hidden="true">

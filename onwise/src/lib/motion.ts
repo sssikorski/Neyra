@@ -1,6 +1,5 @@
 // Motion on the home page: the all-in-one conversation, the agent limit, and the story with a phone.
 import { setMood } from './agents';
-import type { PhoneApi } from './app-phone';
 
 /** All in one: ten tool tiles fly in and dock, then one conversation plays, one tool per message. */
 export function initAllInOne() {
@@ -145,13 +144,16 @@ export function initStory() {
   story.style.setProperty('--story-ms', `${STEP_MS}ms`);
   const steps = Array.from(story.querySelectorAll<HTMLElement>('[data-step]'));
   const bars = Array.from(story.querySelectorAll<HTMLElement>('.story-bars span'));
-  const phone = story.querySelector<HTMLElement & { __app?: PhoneApi }>('[data-app-phone]');
+  const shots = Array.from(story.querySelectorAll<HTMLElement>('[data-shot]'));
+  const screen = story.querySelector<HTMLElement>('.device-screen');
+  /** A dark top of the screen needs a light status bar. */
+  const fgFor = (hex: string) => (parseInt(hex.slice(1, 3), 16) * 0.3 + parseInt(hex.slice(3, 5), 16) * 0.6 + parseInt(hex.slice(5, 7), 16) * 0.1 < 120 ? '#FFFFFF' : '#0A0B0F');
+  const loaded = (i: number) => Array.from(shots[i].querySelectorAll('img')).some((m) => m.naturalWidth > 0);
   const pauseBtn = story.querySelector<HTMLButtonElement>('[data-story-pause]');
   let active = 0;
   let timer = 0;
   let visible = false;
   let paused = matchMedia('(prefers-reduced-motion: reduce)').matches;
-  let holdUntil = 0;
   let waited = 0;
 
   const restart = (el: Element | undefined) => {
@@ -169,10 +171,11 @@ export function initStory() {
     bars.forEach((b, j) => { b.classList.remove('is-on'); b.classList.toggle('is-done', j < active); });
     restart(steps[active]);
     restart(bars[active]);
-    phone?.__app?.go(steps[active].dataset.step!, 'seg');
-    phone?.__app?.load([steps[(active + 1) % steps.length].dataset.step!]);
+    shots.forEach((s, j) => { s.classList.toggle('is-on', j === active); if (j === active) s.removeAttribute('aria-hidden'); else s.setAttribute('aria-hidden', 'true'); });
+    const { bg, dbg } = shots[active].dataset as { bg: string; dbg: string };
+    Object.entries({ '--bl': bg, '--bd': dbg, '--fl': fgFor(bg), '--fd': fgFor(dbg) }).forEach(([k, v]) => screen?.style.setProperty(k, v));
   };
-  const running = () => visible && !paused && !document.hidden && Date.now() >= holdUntil;
+  const running = () => visible && !paused && !document.hidden;
   const syncPaused = () => story.classList.toggle('is-paused', !running());
   const schedule = (ms = STEP_MS) => {
     clearTimeout(timer);
@@ -180,10 +183,7 @@ export function initStory() {
     if (!visible || paused || document.hidden) return;
     timer = window.setTimeout(() => {
       // On a slow connection the step waits for its screen, for up to five seconds more.
-      const next = steps[(active + 1) % steps.length].dataset.step!;
-      const api = phone?.__app;
-      if (running() && api && !api.has(next) && waited < 5000) {
-        api.load([next]);
+      if (running() && !loaded((active + 1) % steps.length) && waited < 5000) {
         waited += 250;
         return schedule(250);
       }
@@ -206,8 +206,6 @@ export function initStory() {
     const dx = e.clientX - x0;
     if (Math.abs(dx) > 40) { setActive(active + (dx < 0 ? 1 : -1)); schedule(); }
   });
-  // Tapping the phone holds the story so the visitor can look around.
-  phone?.addEventListener('pointerdown', () => { holdUntil = Date.now() + 10000; syncPaused(); schedule(10000); });
   pauseBtn?.addEventListener('click', () => {
     paused = !paused;
     pauseBtn.setAttribute('aria-pressed', String(paused));
@@ -216,7 +214,7 @@ export function initStory() {
   });
   if (paused) pauseBtn?.setAttribute('aria-pressed', 'true');
   new IntersectionObserver((entries) => {
-    for (const e of entries) { visible = e.isIntersecting; if (visible) phone?.__app?.load(steps.map((s) => s.dataset.step!)); schedule(); }
+    for (const e of entries) { visible = e.isIntersecting; schedule(); }
   }, { threshold: 0.4 }).observe(story);
   document.addEventListener('visibilitychange', () => schedule());
 }

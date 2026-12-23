@@ -2,7 +2,7 @@
 /**
  * A still phone: one real app screen in the titanium Device frame.
  * Screens live in public/screens/<id>.webp (780x1688, the prototype at 2x).
- * For a clickable phone use AppPhone.astro.
+ * Nothing in it can be tapped: the site shows one screen per section, the rest is in the product.
  */
 import Device from './Device.astro';
 import Screen from './Screen.astro';
@@ -11,13 +11,12 @@ import type { ScreenId } from '../lib/screens';
 
 interface Props {
   screen: ScreenId;
-  alt: string;
-  eager?: boolean;
+  alt?: string;
   caption?: string | false;
   class?: string;
   dark?: boolean;
 }
-const { screen, alt, eager = false, caption = 'Demo companies and data', class: cls = '', dark = false } = Astro.props;
+const { screen, alt, caption = 'Demo companies and data', class: cls = '', dark = false } = Astro.props;
 const s = (app.screens as Record<string, { bg: string; dbg?: string }>)[screen];
 ---
 <figure class={`phone-still ${cls}`}>
