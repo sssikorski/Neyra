@@ -1,0 +1,156 @@
+[
+ {
+  "id": "own",
+  "cue": "hook",
+  "text": "You own the company.",
+  "viewer_feels": "гордость",
+  "level": 5,
+  "pace": 2.4,
+  "pause_before": 0.2,
+  "direction": "Warm, confident, conversational, one business owner to another. Simple and proud, clean stress on 'own'.",
+  "gain": 0
+ },
+ {
+  "id": "pho",
+  "cue": "hook",
+  "text": "But your phone owns your evening.",
+  "viewer_feels": "укол, узнавание",
+  "level": 8,
+  "pace": 2.5,
+  "pause_before": 0.35,
+  "direction": "Warm, confident, conversational, one business owner to another. The twist, a little lower, stress on 'phone' and on 'evening'.",
+  "gain": 0.3
+ },
+ {
+  "id": "nine",
+  "cue": "pain",
+  "text": "It's nine at night. Forty-seven unread messages, dinner is getting cold, and someone you love just asked: are you listening?",
+  "viewer_feels": "вина, усталость",
+  "level": 8,
+  "pace": 2.7,
+  "pause_before": 0.5,
+  "direction": "Warm, confident, conversational, one business owner to another. Quiet and honest, each item heavier than the last, the question said gently.",
+  "gain": 0
+ },
+ {
+  "id": "most",
+  "cue": "turn",
+  "text": "Most of those messages never needed you.",
+  "viewer_feels": "неожиданность",
+  "level": 7,
+  "pace": 2.4,
+  "pause_before": 0.6,
+  "direction": "Warm, confident, conversational, one business owner to another. A calm discovery, stress on 'never'.",
+  "gain": 0.2
+ },
+ {
+  "id": "onw",
+  "cue": "onw",
+  "text": "With OnWise, your agents read the chats while you're in meetings. They catch every promise, and draft the replies in your voice.",
+  "viewer_feels": "облегчение, интерес",
+  "level": 6,
+  "pace": 2.8,
+  "pause_before": 0.6,
+  "direction": "Warm, confident, conversational, one business owner to another. Brighter and lighter, clear and practical, stress on 'every promise' and 'your voice'.",
+  "gain": 0.2
+ },
+ {
+  "id": "ask",
+  "cue": "ask",
+  "text": "So you ask one question: what needs me today?",
+  "viewer_feels": "ясность",
+  "level": 7,
+  "pace": 2.5,
+  "pause_before": 0.6,
+  "direction": "Warm, confident, conversational, one business owner to another. Direct, the question is said simply, stress on 'one' and 'me'.",
+  "gain": 0.1
+ },
+ {
+  "id": "thr",
+  "cue": "ask",
+  "text": "And forty-seven becomes three.",
+  "viewer_feels": "удивление, радость",
+  "level": 8,
+  "pace": 2.3,
+  "pause_before": 0.4,
+  "direction": "Warm, confident, conversational, one business owner to another. Satisfying reveal, a slight smile, clean stress on 'three'.",
+  "gain": 0.4
+ },
+ {
+  "id": "lst",
+  "cue": "list",
+  "text": "A price to approve, a contract to sign, a client to call.",
+  "viewer_feels": "контроль",
+  "level": 5,
+  "pace": 2.6,
+  "pause_before": 0.5,
+  "direction": "Warm, confident, conversational, one business owner to another. Three quick clear items, even rhythm.",
+  "gain": 0
+ },
+ {
+  "id": "done",
+  "cue": "list",
+  "text": "You tap, you sign, you call, and you're done.",
+  "viewer_feels": "лёгкость, азарт",
+  "level": 7,
+  "pace": 2.8,
+  "pause_before": 0.35,
+  "direction": "Warm, confident, conversational, one business owner to another. Quick and light, landing firmly on 'done'.",
+  "gain": 0.2
+ },
+ {
+  "id": "enc",
+  "cue": "enc",
+  "text": "Every message and every call is encrypted, and nothing goes out without your OK.",
+  "viewer_feels": "спокойствие",
+  "level": 5,
+  "pace": 2.8,
+  "pause_before": 0.6,
+  "direction": "Warm, confident, conversational, one business owner to another. Calm and solid, stress on 'encrypted' and 'your'.",
+  "gain": 0
+ },
+ {
+  "id": "ton",
+  "cue": "dream",
+  "text": "Now picture tonight. It's nine o'clock again.",
+  "viewer_feels": "предвкушение",
+  "level": 6,
+  "pace": 2.3,
+  "pause_before": 0.8,
+  "direction": "Warm, confident, conversational, one business owner to another. Slow down, warm, painting a picture.",
+  "gain": 0.1
+ },
+ {
+  "id": "din",
+  "cue": "dream",
+  "text": "The phone is on the shelf, dinner is hot, and you heard every word.",
+  "viewer_feels": "тепло, счастье, пик ролика",
+  "level": 9,
+  "pace": 2.4,
+  "pause_before": 0.5,
+  "direction": "Warm, confident, conversational, one business owner to another. Tender and happy, unhurried, clean stress on 'every word'.",
+  "gain": 0.4
+ },
+ {
+  "id": "take",
+  "cue": "brand",
+  "text": "Take your evening back.",
+  "viewer_feels": "решимость",
+  "level": 8,
+  "pace": 2.2,
+  "pause_before": 0.8,
+  "direction": "Warm, confident, conversational, one business owner to another. Firm and warm, stress on 'your'.",
+  "gain": 0.3
+ },
+ {
+  "id": "get",
+  "cue": "brand",
+  "text": "Get OnWise at onwise.ai.",
+  "viewer_feels": "уверенность",
+  "level": 6,
+  "pace": 2.5,
+  "pause_before": 0.35,
+  "direction": "Warm, confident, conversational, one business owner to another. Friendly and clear invitation.",
+  "gain": 0
+ }
+]
