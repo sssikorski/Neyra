@@ -6,6 +6,15 @@
 export type Dept = 'finance' | 'sales' | 'marketing' | 'people' | 'legal' | 'operations' | 'client' | 'it' | 'content';
 interface Props { dept: Dept; size?: string; order?: number; sign?: boolean; class?: string }
 const { dept, size = '96px', order = 0, sign = false, class: cls = '' } = Astro.props;
+// How each one looks at the world while it rests: counting, thrilled, amazed, happy, doubtful, calm, winking, watchful, dreaming.
+const EYES: Partial<Record<Dept, { e: number[][]; p: number[][]; clip?: string }>> = {
+  finance: { e: [[83, 114, 23], [117, 114, 23]], p: [[83, 121, 11], [117, 121, 11]] },
+  marketing: { e: [[76, 106, 30], [124, 106, 30]], p: [[76, 106, 7], [124, 106, 7]] },
+  legal: { e: [[80, 108, 27], [120, 108, 27]], p: [[80, 111, 13], [120, 111, 13]], clip: 'doubt' },
+  it: { e: [[79, 110, 28], [121, 110, 28]], p: [[79, 110, 12], [121, 110, 12]], clip: 'slit' },
+  content: { e: [[78, 112, 20], [119, 106, 31]], p: [[82, 103, 9], [125, 93, 14]] },
+};
+const round = EYES[dept];
 const BODY = 'M100 19C155 19 176 40 176 95S155 171 100 171 24 150 24 95 45 19 100 19Z';
 const GEAR = 'M' + Array.from({ length: 160 }, (_, i) => { const a = (i / 160) * Math.PI * 2; const r = 35 + 6.5 * Math.tanh(3 * Math.cos(8 * a)); return `${(100 + r * Math.sin(a)).toFixed(1)} ${(96 - r * Math.cos(a)).toFixed(1)}`; }).join('L') + 'Z';
 ---
@@ -15,9 +24,15 @@ const GEAR = 'M' + Array.from({ length: 160 }, (_, i) => { const a = (i / 160) *
     <g class="ag-bob"><g class="ag-pop">
       <path class="ag-body" d={BODY} />
       <path class="ag-rim" d={BODY} />
-      <g class="crew-eyes"><g class="ag-look"><g class="is-on"><g class="ag-blink">
-        <circle cx="81.5" cy="112" r="26" fill="#fff" /><circle cx="118.5" cy="112" r="26" fill="#fff" />
-        <g class="ag-pupils"><circle cx="83.5" cy="114" r="12.5" fill="#000" /><circle cx="121" cy="114" r="12.5" fill="#000" /></g>
+      <g class="crew-eyes"><g class="ag-look"><g class="is-on"><g class="crew-e">
+        {round && <g clip-path={round.clip ? `url(#ag-${round.clip})` : undefined}><g class="ag-blink">
+          {round.e.map(([cx, cy, r]) => <circle cx={cx} cy={cy} r={r} fill="#fff" />)}
+          <g class="ag-pupils"><g class="crew-pp">{round.p.map(([cx, cy, r]) => <circle cx={cx} cy={cy} r={r} fill="#000" />)}</g></g>
+        </g></g>}
+        {dept === 'sales' && <g class="ag-blink"><rect x="48" y="84" width="55" height="42" rx="20" fill="#fff" transform="rotate(-4)" style="transform-origin:center" /><rect x="97" y="84" width="55" height="42" rx="20" fill="#fff" transform="rotate(4)" style="transform-origin:center" /><path d="M62 112C62 94 91 94 91 112ZM109 112C109 94 138 94 138 112Z" fill="#000" /></g>}
+        {dept === 'people' && <path d="M62 116v-3a19 19 0 0 1 38 0v3-3a19 19 0 0 1 38 0v3" class="ag-l" stroke-width="10.500" />}
+        {dept === 'operations' && <path d="M62 104v3a19 19 0 0 0 38 0v-3 3a19 19 0 0 0 38 0v-3" class="ag-l" stroke-width="10.500" />}
+        {dept === 'client' && <><circle cx="81" cy="110" r="26" fill="#fff" /><circle cx="84" cy="110" r="12.500" fill="#000" /><g class="crew-wink"><circle cx="121" cy="110" r="26" fill="#fff" /><circle cx="124" cy="110" r="12.500" fill="#000" /></g><path class="ag-l crew-winked" d="M113 112q17-11 34 0" stroke-width="10" /></>}
       </g></g></g></g>
       <g class="crew-sign"><g class="crew-m">
         {dept === 'finance' && <><path class="ag-l" stroke-width="11.5" d="M122 79c-3-9-12-13-22-13-13 0-22 6-22 15.500 0 20 45 9 45 30 0 10-10 16-23 16-11 0-20-5-23-14" /><path class="ag-l" stroke-width="11.5" d="M100 54v12M100 128v12" /></>}

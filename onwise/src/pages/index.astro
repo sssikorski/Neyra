@@ -1,6 +1,6 @@
 ---
 import Crew from '../components/Crew.astro';
-import Film from '../components/Film.astro';
+import Demo from '../components/Demo.astro';
 import Departments from '../components/Departments.astro';
 import Agent from '../components/Agent.astro';
 import Base from '../layouts/Base.astro';
@@ -16,7 +16,7 @@ import Compare from '../components/Compare.astro';
 import home from '../content/home.json';
 import { EVENTS } from '../lib/site';
 
-const { hero, film, outcomes, club, allInOne, story, limit, bento, compare, control, pricingTeaser, finalCta } = home;
+const { hero, demo, outcomes, club, allInOne, story, limit, bento, compare, control, pricingTeaser, finalCta } = home;
 ---
 <Base title={home.seo.title} description={home.seo.description}>
   <!-- Hero -->
@@ -32,7 +32,7 @@ const { hero, film, outcomes, club, allInOne, story, limit, bento, compare, cont
         <p class="rise lead mt-6 max-w-[34rem]" style="--i:3"><b>{hero.line.split(/(?<=\.) /)[0]}</b> {hero.line.split(/(?<=\.) /).slice(1).join(' ')}</p>
         <div class="rise mt-9 flex flex-col gap-3 sm:flex-row" style="--i:4">
           <CtaButton label={hero.primary} event={EVENTS.heroCta} class="btn-shine" />
-          <a href="#film" class="btn btn-secondary" data-film-open><svg aria-hidden="true" viewBox="0 0 16 16" class="h-3.5 w-3.5"><path d="M4 2.6v10.800a.6.6 0 0 0 .9.5l8.600-5.400a.6.6 0 0 0 0-1L4.900 2.100a.6.6 0 0 0-.9.5Z" fill="currentColor"/></svg>{hero.secondary} <span class="font-normal text-ink-2">{film.length}</span></a>
+          <a href="#demo" class="btn btn-secondary" data-demo-open><svg aria-hidden="true" viewBox="0 0 16 16" class="h-3.5 w-3.5"><path d="M4 2.6v10.800a.6.6 0 0 0 .9.5l8.600-5.400a.6.6 0 0 0 0-1L4.900 2.100a.6.6 0 0 0-.9.5Z" fill="currentColor"/></svg>{hero.secondary} <span class="font-normal text-ink-2">{demo.length}</span></a>
         </div>
         <p class="rise mt-4 flex items-center gap-2 text-[14px] text-ink-2" style="--i:4.5"><svg aria-hidden="true" viewBox="0 0 16 16" class="h-4 w-4 text-accent"><rect x="3" y="7" width="10" height="7" rx="2" fill="currentColor"/><path d="M5.5 7V5a2.5 2.5 0 0 1 5 0v2" fill="none" stroke="currentColor" stroke-width="1.6"/></svg>{hero.note}</p>
       </div>
@@ -58,7 +58,7 @@ const { hero, film, outcomes, club, allInOne, story, limit, bento, compare, cont
     </div>
   </section>
 
-  <Film data={film} />
+  <Demo data={demo} />
 
   <!-- Outcomes first, then the tool that delivers them, then how it differs from the apps people use now -->
   <Departments />

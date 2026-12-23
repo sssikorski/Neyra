@@ -9,7 +9,7 @@
     "sub": "Go home on time.",
     "line": "Your team, your clients and your AI agents in one encrypted chat. Agents do the work. You make the call.",
     "primary": "Get OnWise",
-    "secondary": "Watch the film",
+    "secondary": "See how it works",
     "cards": [
       {
         "who": "Sales agent",
@@ -29,12 +29,12 @@
     ],
     "note": "Comes with Wise Office. Encrypted by default."
   },
-  "film": {
-    "eyebrow": "The film",
+  "demo": {
+    "eyebrow": "See OnWise at work",
     "title": "From hello to signed.",
     "strong": "One working day in OnWise.",
     "lead": "Your agents prepare the work, you say yes, and you go home on time.",
-    "watch": "Watch with sound",
+    "watch": "Play with sound",
     "length": "1:45",
     "chapters": [
       [

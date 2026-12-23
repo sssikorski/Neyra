@@ -1087,6 +1087,27 @@ html[data-theme="dark"] {
 
   @media (prefers-reduced-motion: reduce) { .crew.is-live :is(.crew-eyes, .crew-sign) { animation: none !important; } }
 
+  /* each pair of eyes has its own temper */
+  .crew-e, .crew-pp, .crew-wink { transform-origin: center; }
+  .crew-winked { opacity: 0; }
+  .crew-finance.is-live .crew-pp { animation: crew-count 2.4s steps(1, end) infinite; }
+  .crew-sales.is-live .crew-e { animation: ag-hop 1s ease-in-out infinite; }
+  .crew-marketing.is-live .crew-e { animation: ag-wide 2.6s var(--ease-spring) infinite; }
+  .crew-people.is-live .crew-e { animation: ag-giggle 2s ease-in-out infinite; }
+  .crew-legal.is-live .crew-pp { animation: crew-side 4.6s ease-in-out infinite; }
+  .crew-operations.is-live .crew-e { animation: crew-yes 3.4s ease-in-out infinite; }
+  .crew-client.is-live .crew-wink { animation: crew-wink 3.2s ease-in-out infinite; }
+  .crew-client.is-live .crew-winked { animation: crew-winked 3.2s linear infinite; }
+  .crew-it.is-live .crew-pp { animation: crew-scan 3.6s ease-in-out infinite; }
+  .crew-content.is-live .crew-pp { animation: crew-dream 5s ease-in-out infinite; }
+  @keyframes crew-count { 0% { transform: translateX(-7px); } 25% { transform: translateX(-2px); } 50% { transform: translateX(3px); } 75% { transform: translateX(8px); } }
+  @keyframes crew-yes { 0%, 50%, 100% { transform: none; } 62%, 80% { transform: translateY(7px); } 71% { transform: translateY(-1px); } }
+  @keyframes crew-wink { 0%, 55%, 85%, 100% { transform: none; } 60%, 80% { transform: scaleY(0); } }
+  @keyframes crew-winked { 0%, 58%, 82%, 100% { opacity: 0; } 59%, 81% { opacity: 1; } }
+  @keyframes crew-side { 0%, 40%, 100% { transform: translateX(5px); } 52%, 88% { transform: translateX(-9px); } }
+  @keyframes crew-scan { 0%, 12%, 88%, 100% { transform: translateX(-13px); } 38%, 62% { transform: translateX(13px); } }
+  @keyframes crew-dream { 0%, 100% { transform: translate(-6px, 0); } 50% { transform: translate(3px, -3px); } }
+
   /* each sign has one small habit */
   .crew-finance.is-live .crew-m { animation: crew-coin 3.2s ease-in-out infinite; }
   .crew-sales.is-live .crew-m { animation: crew-rise 2s ease-in-out infinite; }
@@ -1219,55 +1240,55 @@ html[data-theme="dark"] { --flat: #2A2B2F; --color-bg-top: #222326; }
 }
 @media (max-width: 767px) { .final-cta.has-crew { padding-bottom: 104px; } }
 
-/* ================= The film ================= */
+/* ================= The product demo ================= */
 @layer components {
-  .film-stage { position: relative; margin-top: 32px; display: flex; flex-wrap: wrap; align-items: center; gap: 12px 8px; }
-  .film-frame { flex: 0 0 calc(100% + 16px); margin-inline: -8px; aspect-ratio: 4 / 3; border-radius: 22px; overflow: hidden; background: #F7F7F5; box-shadow: 0 0 0 1px rgb(var(--tint) / .07); }
+  .demo-stage { position: relative; margin-top: 32px; display: flex; flex-wrap: wrap; align-items: center; gap: 12px 8px; }
+  .demo-frame { flex: 0 0 calc(100% + 16px); margin-inline: -8px; aspect-ratio: 4 / 3; border-radius: 22px; overflow: hidden; background: #F7F7F5; box-shadow: 0 0 0 1px rgb(var(--tint) / .07); }
   /* the action sits in the middle of the picture, so phones can crop the empty sides */
-  .film-frame video { display: block; width: 100%; height: 100%; object-fit: cover; cursor: pointer; }
-  .film-stage:fullscreen { background: #F7F7F5; }
-  .film-stage:fullscreen .film-frame { flex-basis: 100%; width: 100%; height: 100%; margin: 0; border-radius: 0; aspect-ratio: auto; box-shadow: none; }
-  .film-stage:fullscreen video { object-fit: contain; }
-  .film-stage:fullscreen .film-ctl, .film-stage:fullscreen .film-watch { position: absolute; right: 24px; bottom: 24px; }
-  .film-watch, .film-ctl button { color: #0A0B0F; background: #fff; box-shadow: 0 0 0 1px rgb(10 11 15 / .07), 0 10px 24px -10px rgb(10 11 15 / .3); cursor: pointer; transition: transform .3s var(--ease-spring), background-color .2s; }
-  .film-watch { display: inline-flex; align-items: center; gap: 8px; height: 44px; padding: 0 16px; border-radius: 99px; background: #0A0B0F; color: #fff; font-size: 14.5px; font-weight: 560; white-space: nowrap; }
-  .film-watch svg { width: 13px; height: 13px; }
-  .film-len { color: rgb(255 255 255 / .66); font-variant-numeric: tabular-nums; font-weight: 450; }
-  .film-ctl { display: flex; gap: 8px; transition: opacity .3s; }
-  .film-ctl button { display: grid; place-items: center; width: 44px; height: 44px; border-radius: 50%; }
-  .film-ctl svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 1.500; stroke-linecap: round; }
-  .film:not(.is-paused) .i-play, .film.is-paused .i-pause, .film:not(.is-muted) .i-off, .film.is-muted .i-on { display: none; }
-  .film[data-state="film"] .film-watch, .film:is([data-state="idle"], [data-state="ended"]) .film-ctl { display: none; }
-  .film[data-state="preview"] .film-ctl button:not([data-film-pause]) { display: none; }
-  @media (max-width: 767px) { html[data-theme="dark"] .film-stage:not(:fullscreen) .film-watch { background: #F4F5F7; color: #0A0B0F; } html[data-theme="dark"] .film-stage:not(:fullscreen) .film-len { color: #5B616E; } }
+  .demo-frame video { display: block; width: 100%; height: 100%; object-fit: cover; cursor: pointer; }
+  .demo-stage:fullscreen { background: #F7F7F5; }
+  .demo-stage:fullscreen .demo-frame { flex-basis: 100%; width: 100%; height: 100%; margin: 0; border-radius: 0; aspect-ratio: auto; box-shadow: none; }
+  .demo-stage:fullscreen video { object-fit: contain; }
+  .demo-stage:fullscreen .demo-ctl, .demo-stage:fullscreen .demo-watch { position: absolute; right: 24px; bottom: 24px; }
+  .demo-watch, .demo-ctl button { color: #0A0B0F; background: #fff; box-shadow: 0 0 0 1px rgb(10 11 15 / .07), 0 10px 24px -10px rgb(10 11 15 / .3); cursor: pointer; transition: transform .3s var(--ease-spring), background-color .2s; }
+  .demo-watch { display: inline-flex; align-items: center; gap: 8px; height: 44px; padding: 0 16px; border-radius: 99px; background: #0A0B0F; color: #fff; font-size: 14.5px; font-weight: 560; white-space: nowrap; }
+  .demo-watch svg { width: 13px; height: 13px; }
+  .demo-len { color: rgb(255 255 255 / .66); font-variant-numeric: tabular-nums; font-weight: 450; }
+  .demo-ctl { display: flex; gap: 8px; transition: opacity .3s; }
+  .demo-ctl button { display: grid; place-items: center; width: 44px; height: 44px; border-radius: 50%; }
+  .demo-ctl svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 1.500; stroke-linecap: round; }
+  .demo:not(.is-paused) .i-play, .demo.is-paused .i-pause, .demo:not(.is-muted) .i-off, .demo.is-muted .i-on { display: none; }
+  .demo[data-state="full"] .demo-watch, .demo:is([data-state="idle"], [data-state="ended"]) .demo-ctl { display: none; }
+  .demo[data-state="preview"] .demo-ctl button:not([data-demo-pause]) { display: none; }
+  @media (max-width: 767px) { html[data-theme="dark"] .demo-stage:not(:fullscreen) .demo-watch { background: #F4F5F7; color: #0A0B0F; } html[data-theme="dark"] .demo-stage:not(:fullscreen) .demo-len { color: #5B616E; } }
   @media (hover: hover) {
-    .film-watch:hover, .film-ctl button:hover { transform: scale(1.05); }
-    .film[data-state="film"]:not(.is-paused) .film-stage:not(:hover, :focus-within) .film-ctl { opacity: 0; }
+    .demo-watch:hover, .demo-ctl button:hover { transform: scale(1.05); }
+    .demo[data-state="full"]:not(.is-paused) .demo-stage:not(:hover, :focus-within) .demo-ctl { opacity: 0; }
   }
 
-  .film-chaps { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px 10px; margin-top: 14px; }
-  .film-chaps button { width: 100%; padding: 10px 0; text-align: left; font-size: 13px; line-height: 1.25; color: var(--color-ink-2); cursor: pointer; transition: color .2s; }
-  .film-chaps button:is(:hover, [aria-current]) { color: var(--color-ink); }
-  .film-bar { display: block; height: 2px; margin-bottom: 9px; border-radius: 2px; background: rgb(var(--tint) / .12); overflow: hidden; }
-  .film-bar i { display: block; height: 100%; background: var(--color-ink); transform: scaleX(0); transform-origin: 0 50%; }
-  .film-note { margin-top: 10px; font-size: 13px; color: var(--color-ink-2); }
+  .demo-chaps { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px 10px; margin-top: 14px; }
+  .demo-chaps button { width: 100%; padding: 10px 0; text-align: left; font-size: 13px; line-height: 1.25; color: var(--color-ink-2); cursor: pointer; transition: color .2s; }
+  .demo-chaps button:is(:hover, [aria-current]) { color: var(--color-ink); }
+  .demo-bar { display: block; height: 2px; margin-bottom: 9px; border-radius: 2px; background: rgb(var(--tint) / .12); overflow: hidden; }
+  .demo-bar i { display: block; height: 100%; background: var(--color-ink); transform: scaleX(0); transform-origin: 0 50%; }
+  .demo-note { margin-top: 10px; font-size: 13px; color: var(--color-ink-2); }
 
   @media (min-width: 768px) {
-    .film-stage { margin-top: 48px; }
-    .film-watch, .film-ctl { position: absolute; }
-    .film-frame { flex-basis: 100%; margin-inline: 0; aspect-ratio: 16 / 9; border-radius: 28px; }
-    .film-watch { left: auto; right: 24px; bottom: 24px; height: 46px; padding: 0 20px; font-size: 15px; }
-    .film-ctl { right: 24px; bottom: 24px; }
-    .film[data-state="preview"] .film-ctl { right: auto; left: 24px; bottom: 64px; }
-    .film-chaps { display: flex; gap: 10px; margin-top: 18px; }
-    .film-chaps li { flex: 1 1 0; min-width: 118px; }
-    .film-chaps button { font-size: 14px; }
+    .demo-stage { margin-top: 48px; }
+    .demo-watch, .demo-ctl { position: absolute; }
+    .demo-frame { flex-basis: 100%; margin-inline: 0; aspect-ratio: 16 / 9; border-radius: 28px; }
+    .demo-watch { left: auto; right: 24px; bottom: 24px; height: 46px; padding: 0 20px; font-size: 15px; }
+    .demo-ctl { right: 24px; bottom: 24px; }
+    .demo[data-state="preview"] .demo-ctl { right: auto; left: 24px; bottom: 64px; }
+    .demo-chaps { display: flex; gap: 10px; margin-top: 18px; }
+    .demo-chaps li { flex: 1 1 0; min-width: 118px; }
+    .demo-chaps button { font-size: 14px; }
   }
   /* the screen opens up as it scrolls in */
   @supports (animation-timeline: view()) {
     @media (prefers-reduced-motion: no-preference) {
-      .film-stage:not(:fullscreen) { animation: film-open linear both; animation-timeline: view(); animation-range: entry 0% cover 45%; }
+      .demo-stage:not(:fullscreen) { animation: demo-open linear both; animation-timeline: view(); animation-range: entry 0% cover 45%; }
     }
   }
-  @keyframes film-open { from { transform: scale(.9); } to { transform: none; } }
+  @keyframes demo-open { from { transform: scale(.9); } to { transform: none; } }
 }
