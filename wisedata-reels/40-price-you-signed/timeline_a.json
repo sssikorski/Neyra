@@ -1,10 +1,10 @@
 {
- "dur": 61.59,
+ "dur": 58.78,
  "t0": 0.03333333333333333,
  "cues": {
   "hook": {
    "start": 0.2,
-   "end": 4.95,
+   "end": 4.72,
    "text": "Your supplier raised the price. They told you in an invoice.",
    "words": [
     [
@@ -13,614 +13,614 @@
     ],
     [
      "supplier",
-     0.6
+     0.414
     ],
     [
      "raised",
-     1.0
+     0.934
     ],
     [
      "the",
-     1.4
+     1.494
     ],
     [
      "price.",
-     1.8
+     1.714
     ],
     [
      "They",
-     2.55
+     2.694
     ],
     [
      "told",
-     2.95
+     2.794
     ],
     [
      "you",
-     3.35
+     3.094
     ],
     [
      "in",
-     3.75
+     3.474
     ],
     [
      "an",
-     4.15
+     3.654
     ],
     [
      "invoice.",
-     4.55
+     3.854
     ]
    ]
   },
   "pain": {
-   "start": 5.45,
-   "end": 11.845,
+   "start": 5.22,
+   "end": 10.786,
    "text": "You signed for one price, and you're paying another. It's small enough to miss, every month.",
    "words": [
     [
      "You",
-     5.45
+     5.285
     ],
     [
      "signed",
-     5.818
+     5.345
     ],
     [
      "for",
-     6.186
+     5.665
     ],
     [
      "one",
-     6.554
+     5.965
     ],
     [
      "price,",
-     6.922
+     6.205
     ],
     [
      "and",
-     7.29
+     6.945
     ],
     [
      "you're",
-     7.658
+     7.125
     ],
     [
      "paying",
-     8.026
+     7.265
     ],
     [
      "another.",
-     8.394
+     7.425
     ],
     [
      "It's",
-     9.162
+     8.305
     ],
     [
      "small",
-     9.545
+     8.545
     ],
     [
      "enough",
-     9.929
+     8.825
     ],
     [
      "to",
-     10.312
+     9.065
     ],
     [
      "miss,",
-     10.695
+     9.305
     ],
     [
      "every",
-     11.079
+     9.585
     ],
     [
      "month.",
-     11.462
+     10.385
     ]
    ]
   },
   "turn": {
-   "start": 12.445,
-   "end": 17.399,
+   "start": 11.786,
+   "end": 16.999,
    "text": "The contract is in one folder, the invoices in another, and nobody reads both.",
    "words": [
     [
      "The",
-     12.445
+     11.813
     ],
     [
      "contract",
-     12.799
+     11.933
     ],
     [
      "is",
-     13.153
+     12.433
     ],
     [
      "in",
-     13.507
+     12.753
     ],
     [
      "one",
-     13.861
+     12.913
     ],
     [
      "folder,",
-     14.215
+     13.133
     ],
     [
      "the",
-     14.568
+     13.953
     ],
     [
      "invoices",
-     14.922
+     14.073
     ],
     [
      "in",
-     15.276
+     14.813
     ],
     [
      "another,",
-     15.63
+     14.973
     ],
     [
      "and",
-     15.984
+     15.653
     ],
     [
      "nobody",
-     16.338
+     15.893
     ],
     [
      "reads",
-     16.691
+     16.153
     ],
     [
      "both.",
-     17.045
+     16.533
     ]
    ]
   },
   "ask": {
-   "start": 18.099,
-   "end": 23.892,
+   "start": 17.699,
+   "end": 23.84,
    "text": "In Wise Office, you write one line: show me every supplier who charges more than we agreed.",
    "words": [
     [
      "In",
-     18.099
+     17.731
     ],
     [
      "Wise",
-     18.44
+     17.871
     ],
     [
      "Office,",
-     18.781
+     18.231
     ],
     [
      "you",
-     19.121
+     18.671
     ],
     [
      "write",
-     19.462
+     18.731
     ],
     [
      "one",
-     19.803
+     18.971
     ],
     [
      "line:",
-     20.144
+     19.311
     ],
     [
      "show",
-     20.484
+     20.111
     ],
     [
      "me",
-     20.825
+     20.191
     ],
     [
      "every",
-     21.166
+     20.331
     ],
     [
      "supplier",
-     21.507
+     20.791
     ],
     [
      "who",
-     21.847
+     21.291
     ],
     [
      "charges",
-     22.188
+     21.771
     ],
     [
      "more",
-     22.529
+     22.211
     ],
     [
      "than",
-     22.87
+     22.791
     ],
     [
      "we",
-     23.21
+     22.991
     ],
     [
      "agreed.",
-     23.551
+     23.171
     ]
    ]
   },
   "fnd": {
-   "start": 24.392,
-   "end": 27.336,
+   "start": 24.34,
+   "end": 27.732,
    "text": "Agents put every contract next to its invoices.",
    "words": [
     [
      "Agents",
-     24.392
+     24.432
     ],
     [
      "put",
-     24.76
+     24.672
     ],
     [
      "every",
-     25.128
+     25.032
     ],
     [
      "contract",
-     25.496
+     25.432
     ],
     [
      "next",
-     25.864
+     26.032
     ],
     [
      "to",
-     26.232
+     26.332
     ],
     [
      "its",
-     26.6
+     26.572
     ],
     [
      "invoices.",
-     26.968
+     26.732
     ]
    ]
   },
   "lst": {
-   "start": 27.836,
-   "end": 34.913,
+   "start": 28.232,
+   "end": 33.939,
    "text": "And there's your list: the supplier, the price you signed, the price you pay, and the page that proves it.",
    "words": [
     [
      "And",
-     27.836
+     28.232
     ],
     [
      "there's",
-     28.19
+     28.388
     ],
     [
      "your",
-     28.543
+     28.648
     ],
     [
      "list:",
-     28.897
+     28.788
     ],
     [
      "the",
-     29.251
+     29.388
     ],
     [
      "supplier,",
-     29.605
+     29.488
     ],
     [
      "the",
-     29.959
+     30.208
     ],
     [
      "price",
-     30.313
+     30.308
     ],
     [
      "you",
-     30.667
+     30.488
     ],
     [
      "signed,",
-     31.02
+     30.688
     ],
     [
      "the",
-     31.374
+     30.988
     ],
     [
      "price",
-     31.728
+     31.448
     ],
     [
      "you",
-     32.082
+     31.668
     ],
     [
      "pay,",
-     32.436
+     31.848
     ],
     [
      "and",
-     32.79
+     32.488
     ],
     [
      "the",
-     33.143
+     32.568
     ],
     [
      "page",
-     33.497
+     32.668
     ],
     [
      "that",
-     33.851
+     32.988
     ],
     [
      "proves",
-     34.205
+     33.228
     ],
     [
      "it.",
-     34.559
+     33.568
     ]
    ]
   },
   "ctl": {
-   "start": 35.413,
-   "end": 40.197,
+   "start": 34.439,
+   "end": 38.24,
    "text": "The letter asking for a credit is drafted. It waits for your yes.",
    "words": [
     [
      "The",
-     35.413
+     34.529
     ],
     [
      "letter",
-     35.781
+     34.569
     ],
     [
      "asking",
-     36.149
+     34.749
     ],
     [
      "for",
-     36.517
+     35.109
     ],
     [
      "a",
-     36.885
+     35.389
     ],
     [
      "credit",
-     37.253
+     35.509
     ],
     [
      "is",
-     37.621
+     35.789
     ],
     [
      "drafted.",
-     37.989
+     36.049
     ],
     [
      "It",
-     38.357
+     36.889
     ],
     [
      "waits",
-     38.725
+     37.009
     ],
     [
      "for",
-     39.093
+     37.229
     ],
     [
      "your",
-     39.461
+     37.509
     ],
     [
      "yes.",
-     39.829
+     37.669
     ]
    ]
   },
   "enc": {
-   "start": 40.797,
-   "end": 43.627,
+   "start": 38.84,
+   "end": 42.17,
    "text": "Your contracts stay encrypted, on hardware you own.",
    "words": [
     [
      "Your",
-     40.797
+     38.886
     ],
     [
      "contracts",
-     41.151
+     38.986
     ],
     [
      "stay",
-     41.504
+     39.486
     ],
     [
      "encrypted,",
-     41.858
+     39.846
     ],
     [
      "on",
-     42.212
+     40.326
     ],
     [
      "hardware",
-     42.566
+     40.806
     ],
     [
      "you",
-     42.92
+     41.206
     ],
     [
      "own.",
-     43.274
+     41.506
     ]
    ]
   },
   "dream": {
-   "start": 44.427,
-   "end": 52.827,
+   "start": 42.97,
+   "end": 51.521,
    "text": "Now picture your next call with that supplier. You don't raise your voice. You just read them page nine.",
    "words": [
     [
      "Now",
-     44.427
+     43.263
     ],
     [
      "picture",
-     44.827
+     43.603
     ],
     [
      "your",
-     45.227
+     43.763
     ],
     [
      "next",
-     45.627
+     44.023
     ],
     [
      "call",
-     46.027
+     44.283
     ],
     [
      "with",
-     46.427
+     44.583
     ],
     [
      "that",
-     46.827
+     44.863
     ],
     [
      "supplier.",
-     47.227
+     45.083
     ],
     [
      "You",
-     48.227
+     46.663
     ],
     [
      "don't",
-     48.646
+     46.783
     ],
     [
      "raise",
-     49.064
+     47.323
     ],
     [
      "your",
-     49.482
+     47.683
     ],
     [
      "voice.",
-     49.9
+     47.963
     ],
     [
      "You",
-     50.318
+     48.923
     ],
     [
      "just",
-     50.737
+     49.083
     ],
     [
      "read",
-     51.155
+     49.483
     ],
     [
      "them",
-     51.573
+     49.843
     ],
     [
      "page",
-     51.991
+     50.203
     ],
     [
      "nine.",
-     52.409
+     50.543
     ]
    ]
   },
   "brand": {
-   "start": 53.627,
-   "end": 58.794,
+   "start": 52.321,
+   "end": 57.729,
    "text": "Pay the price you signed. Start with a free diagnosis at wisedata.sg.",
    "words": [
     [
      "Pay",
-     53.627
+     52.365
     ],
     [
      "the",
-     54.066
+     52.625
     ],
     [
      "price",
-     54.504
+     52.885
     ],
     [
      "you",
-     54.942
+     53.165
     ],
     [
      "signed.",
-     55.38
+     53.425
     ],
     [
      "Start",
-     56.218
+     54.485
     ],
     [
      "with",
-     56.586
+     54.805
     ],
     [
      "a",
-     56.954
+     54.985
     ],
     [
      "free",
-     57.322
+     55.105
     ],
     [
      "diagnosis",
-     57.69
+     55.325
     ],
     [
      "at",
-     58.058
+     55.845
     ],
     [
      "wisedata.sg.",
-     58.426
+     56.185
     ]
    ]
   }

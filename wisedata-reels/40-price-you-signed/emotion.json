@@ -46,12 +46,12 @@
  {
   "id": "fol",
   "cue": "turn",
-  "text": "The contract is in one folder, the invoices in another, and nobody reads both.",
+  "text": "The contract is in one folder. The invoices are in another. And nobody reads both.",
   "viewer_feels": "тревога",
   "level": 8,
   "pace": 2.6,
   "pause_before": 1.0,
-  "direction": "Low, serious and steady, unhurried, a short pause before 'and nobody', stress on 'both'.",
+  "direction": "Low, serious and steady, unhurried, three short plain sentences, stress on 'both'.",
   "gain": 0.2
  },
  {
@@ -68,7 +68,7 @@
  {
   "id": "put",
   "cue": "fnd",
-  "text": "Agents put every contract next to its invoices.",
+  "text": "Your agents place every contract next to its invoices.",
   "viewer_feels": "облегчение",
   "level": 6,
   "pace": 2.5,

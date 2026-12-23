@@ -119,9 +119,9 @@
 |---|---|---|---|
 | Your supplier raised the price. They told you in an invoice. | укол | 8 | твёрдо, короткими фразами, пауза 0,5 с |
 | You signed for one price, and you're paying another. It's small enough to miss, every month. | узнавание, досада | 7 | спокойно, ровный темп, пауза 0,3 с |
-| The contract is in one folder, the invoices in another, and nobody reads both. | тревога | 8 | тише, медленнее, пауза 0,6 с |
+| The contract is in one folder. The invoices are in another. And nobody reads both. | тревога | 8 | тише, медленнее, пауза 0,6 с |
 | In Wise Office, you write one line: show me every supplier who charges more than we agreed. | интерес | 6 | спокойно, ровный темп, пауза 0,3 с |
-| Agents put every contract next to its invoices. | облегчение | 6 | легко, чуть быстрее, пауза 0,2 с |
+| Your agents place every contract next to its invoices. | облегчение | 6 | легко, чуть быстрее, пауза 0,2 с |
 | And there's your list: the supplier, the price you signed, the price you pay, and the page that proves it. | контроль, азарт | 7 | твёрдо, короткими фразами, пауза 0,5 с |
 | The letter asking for a credit is drafted. It waits for your yes. | спокойная власть | 6 | спокойно, ровный темп, пауза 0,3 с |
 | Your contracts stay encrypted, on hardware you own. | безопасность | 5 | спокойно, ровный темп, пауза 0,3 с |
