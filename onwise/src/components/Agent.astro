@@ -27,7 +27,6 @@ const on = (m: Mood) => (m === mood ? 'is-on' : '');
 ---
 <span class:list={['agent', still && 'is-still', cls]} data-agent data-mood={mood} style={`--as:${size};--ad:-${delay}s`} role={label ? 'img' : undefined} aria-label={label} aria-hidden={label ? undefined : 'true'}>
   <svg viewBox="10 4 180 186" focusable="false">
-    <ellipse class="ag-shadow" cx="100" cy="179" rx="70" ry="10" fill="url(#ag-shadow)" />
     <g class="ag-bob"><g class="ag-pop">
       <path class="ag-body" d={BODY} />
       {[...new Set(list.map((m) => glow[m]).filter(Boolean))].map((g) => <path class="ag-glow" data-glow={list.filter((m) => glow[m] === g).join(' ')} class:list={[glow[mood] === g && 'is-on']} d={BODY} fill={`url(#ag-${g})`} />)}

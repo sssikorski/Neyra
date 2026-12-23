@@ -224,6 +224,12 @@ export function initStory() {
 
 // Wise Office page: app tiles, use-case tabs and plan buttons that pick a plan in the order form.
 export function initOffice() {
+  // Plan extras: side by side they open together, so the cards stay level and easy to compare.
+  const extras = Array.from(document.querySelectorAll<HTMLDetailsElement>('[data-wp-more]'));
+  extras.forEach((d) => d.addEventListener('toggle', () => {
+    if (matchMedia('(min-width: 900px)').matches) extras.forEach((x) => { if (x.open !== d.open) x.open = d.open; });
+  }));
+
   const tabs = (root: Element | null, btnSel: string, key: string, panelAttr: string) => {
     if (!root) return;
     const btns = Array.from(root.querySelectorAll<HTMLElement>(btnSel));

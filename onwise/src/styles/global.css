@@ -789,6 +789,20 @@ dialog::backdrop { background: rgb(10 11 15 / 0.55); backdrop-filter: blur(4px);
   .wp-sum div { display: flex; justify-content: space-between; gap: 12px; padding: 10px 0; border-top: 1px solid var(--color-line); }
   .wp-sum dt { color: var(--color-ink-2); } .wp-sum dd { font-weight: 600; white-space: nowrap; }
   .is-main .wp-bill, .is-main .wp-sum dt { color: #D5DAE6; } .is-main .wp-sum div { border-color: rgb(255 255 255 / .16); }
+  /* extras stay folded, so the card shows one price */
+  .wp-more { border-top: 1px solid var(--color-line); font-size: 15px; }
+  .is-main .wp-more { border-color: rgb(255 255 255 / .16); }
+  .wp-more summary { display: flex; align-items: center; justify-content: space-between; gap: 12px; min-height: 48px; padding: 10px 0 0; cursor: pointer; list-style: none; }
+  .wp-more summary::-webkit-details-marker { display: none; }
+  .wp-more summary b { display: block; font-weight: 560; } .wp-more summary small { display: block; margin-top: 1px; font-size: 13.5px; color: var(--color-ink-2); }
+  .is-main .wp-more summary small { color: #D5DAE6; }
+  .wp-more summary svg { flex: none; width: 30px; height: 30px; padding: 8px; border-radius: 50%; background: rgb(var(--tint) / .06); fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; transition: transform .35s var(--ease-spring); }
+  .is-main .wp-more summary svg { background: rgb(255 255 255 / .16); }
+  .wp-more[open] summary svg { transform: rotate(45deg); }
+  .wp-more .wp-sum { padding-top: 12px; }
+  .wp-more { interpolate-size: allow-keywords; }
+  .wp-more::details-content { height: 0; overflow: hidden; transition: height .35s var(--ease-sheet), content-visibility .35s allow-discrete; }
+  .wp-more[open]::details-content { height: auto; }
   .wp-why { display: inline-flex; align-items: center; gap: 7px; margin: -10px 0; padding: 10px 0; color: inherit; text-align: left; cursor: pointer; }
   .wp-why svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 1.5; stroke-linecap: round; transition: transform .3s var(--ease-spring); }
   .wp-why:hover { color: var(--color-ink); } .is-main .wp-why:hover { color: #fff; } .wp-why:hover svg { transform: scale(1.12); }
@@ -966,11 +980,10 @@ html[data-theme="dark"] {
   .ag-f { opacity: 0; visibility: hidden; transform: scale(.55); transform-origin: center; transition: opacity .16s ease, transform .5s var(--ease-spring), visibility 0s .16s; }
   .ag-f.is-on { opacity: 1; visibility: visible; transform: none; transition-delay: .06s, .06s, 0s; }
   .agent:is([data-mood="thinking"], [data-mood="disabled"]) :is(.ag-body, .ag-rim) { opacity: 0; }
-  .agent[data-mood="disabled"] .ag-shadow { opacity: 0; }
   .ag-look { transform: translate(var(--lx), var(--ly)); transition: transform .25s ease-out; }
   .ag-pupils { transform: translate(calc(var(--lx) * .5), calc(var(--ly) * .5)); transition: transform .2s ease-out; }
   .ag-bob, .ag-pop { transform-origin: 50% 100%; }
-  .ag-shadow, .ag-blink, .ag-act, .ag-bar, .ag-heart, .ag-iris, .ag-wink, .ag-lid, .ag-z { transform-origin: center; }
+  .ag-blink, .ag-act, .ag-bar, .ag-heart, .ag-iris, .ag-wink, .ag-lid, .ag-z { transform-origin: center; }
   .ag-blob-a, .ag-blob-b { transform-origin: center; }
   .ag-blob-b { opacity: .3; transform: rotate(14deg) scale(1.05); }
   .ag-wink { transform: scaleY(0); }
@@ -979,7 +992,6 @@ html[data-theme="dark"] {
   .dark-section .ag-rim { stroke: rgb(255 255 255 / .2); }
 
   .is-live .ag-bob { animation: ag-bob 3.6s ease-in-out var(--ad) infinite; }
-  .is-live .ag-shadow { animation: ag-shadow 3.6s ease-in-out var(--ad) infinite; }
   .is-live.is-pop .ag-pop { animation: ag-pop .6s var(--ease-sheet); }
   .is-live .is-on .ag-blink { animation: ag-blink 4.8s linear var(--ad) infinite; }
   .is-live .ag-f-working.is-on .ag-act { animation: ag-type 1.5s ease-in-out infinite; }
@@ -1004,7 +1016,6 @@ html[data-theme="dark"] {
   .is-live .ag-f-thinking.is-on .ag-think { transform-origin: center; animation: ag-think 1.6s ease-in-out infinite; }
 
   @keyframes ag-bob { 0%, 100% { transform: none; } 50% { transform: translateY(-6px) scale(.99, 1.015); } }
-  @keyframes ag-shadow { 0%, 100% { transform: none; } 50% { transform: scaleX(.88); opacity: .7; } }
   @keyframes ag-pop { 0% { transform: none; } 22% { transform: scale(1.1, .86); } 52% { transform: translateY(-14px) scale(.94, 1.07); } 78% { transform: scale(1.04, .96); } 100% { transform: none; } }
   @keyframes ag-blink { 0%, 44%, 48%, 88%, 100% { transform: none; } 46%, 90%, 94% { transform: scaleY(.08); } 92% { transform: none; } }
   @keyframes ag-type { 0%, 100% { transform: none; } 25% { transform: translate(-7px, 2px); } 50% { transform: translateY(3px); } 75% { transform: translate(7px, 2px); } }
