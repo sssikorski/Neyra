@@ -762,3 +762,7 @@ Reel 09 is not redone: its drafts were rejected and 22 covers the subject. No "E
 ### 37. Your Phone Owns Your Evening
 
 OnWise, white, spring style, about 55 s. Grew out of script 16 (What Needs Me Today?). One dinner table, shown twice: with the phone and without it. See `37-your-evening/README.md`.
+
+### 38. Find the Fifty First
+
+Wise Office, dark, spring style, for CFOs, about 58 s. Grew out of script 15 (The Last Day of the Month). See `38-find-the-fifty/README.md`.

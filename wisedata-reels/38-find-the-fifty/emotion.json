@@ -1,0 +1,145 @@
+[
+ {
+  "id": "last",
+  "cue": "hook",
+  "text": "It's the last day of the month.",
+  "viewer_feels": "узнавание",
+  "level": 6,
+  "pace": 2.6,
+  "pause_before": 0.2,
+  "direction": "Low, calm, confident voice, one senior finance person to another. A plain fact, a hint of dread, stress on 'last'.",
+  "gain": 0
+ },
+ {
+  "id": "dinr",
+  "cue": "hook",
+  "text": "And your finance team just ordered dinner.",
+  "viewer_feels": "горькая улыбка",
+  "level": 8,
+  "pace": 2.5,
+  "pause_before": 0.35,
+  "direction": "Low, calm, confident voice, one senior finance person to another. Dry humour, unhurried, clean stress on 'dinner'.",
+  "gain": 0.3
+ },
+ {
+  "id": "four",
+  "cue": "pain",
+  "text": "Four hundred invoices. Fifty of them don't add up. And nobody knows which fifty.",
+  "viewer_feels": "тревога",
+  "level": 8,
+  "pace": 2.5,
+  "pause_before": 0.6,
+  "direction": "Low, calm, confident voice, one senior finance person to another. Three short facts, each heavier, stress on 'which'.",
+  "gain": 0.1
+ },
+ {
+  "id": "fine",
+  "cue": "turn",
+  "text": "So you pay smart people to check the ones that were fine.",
+  "viewer_feels": "укол, досада",
+  "level": 8,
+  "pace": 2.5,
+  "pause_before": 0.6,
+  "direction": "Low, calm, confident voice, one senior finance person to another. A quiet, sharp truth, unhurried, stress on 'fine'.",
+  "gain": 0.3
+ },
+ {
+  "id": "agt",
+  "cue": "agent",
+  "text": "In Wise Office, your finance agent reads every invoice, and checks it against the order and the ledger.",
+  "viewer_feels": "облегчение, интерес",
+  "level": 6,
+  "pace": 2.8,
+  "pause_before": 0.7,
+  "direction": "Low, calm, confident voice, one senior finance person to another. Brighter, clear and practical, stress on 'every invoice'.",
+  "gain": 0.1
+ },
+ {
+  "id": "mat",
+  "cue": "match",
+  "text": "Three hundred and fifty match. Done.",
+  "viewer_feels": "удовлетворение",
+  "level": 7,
+  "pace": 2.4,
+  "pause_before": 0.45,
+  "direction": "Low, calm, confident voice, one senior finance person to another. Satisfied, a full stop before 'Done'.",
+  "gain": 0.3
+ },
+ {
+  "id": "left",
+  "cue": "list",
+  "text": "And here are your fifty, each one with a reason: a wrong amount, a missing order, a supplier who billed you twice.",
+  "viewer_feels": "контроль, азарт",
+  "level": 7,
+  "pace": 2.8,
+  "pause_before": 0.5,
+  "direction": "Low, calm, confident voice, one senior finance person to another. Precise, three distinct items, a small smile on 'twice'.",
+  "gain": 0.1
+ },
+ {
+  "id": "pay",
+  "cue": "pay",
+  "text": "The payments are ready too, and they wait for your yes.",
+  "viewer_feels": "власть, спокойствие",
+  "level": 6,
+  "pace": 2.6,
+  "pause_before": 0.6,
+  "direction": "Low, calm, confident voice, one senior finance person to another. Calm and respectful, stress on 'your'.",
+  "gain": 0
+ },
+ {
+  "id": "enc",
+  "cue": "enc",
+  "text": "Salaries, margins and bank details stay encrypted, on hardware you own.",
+  "viewer_feels": "безопасность",
+  "level": 5,
+  "pace": 2.7,
+  "pause_before": 0.6,
+  "direction": "Low, calm, confident voice, one senior finance person to another. Calm and solid, stress on 'encrypted' and 'own'.",
+  "gain": 0
+ },
+ {
+  "id": "pic",
+  "cue": "dream",
+  "text": "Now picture the last day of the month. It's six o'clock.",
+  "viewer_feels": "предвкушение",
+  "level": 6,
+  "pace": 2.4,
+  "pause_before": 0.8,
+  "direction": "Low, calm, confident voice, one senior finance person to another. Slow and warm, painting a picture.",
+  "gain": 0.1
+ },
+ {
+  "id": "clo",
+  "cue": "dream",
+  "text": "The books are closed, and so is the office.",
+  "viewer_feels": "гордость, свобода, пик ролика",
+  "level": 9,
+  "pace": 2.2,
+  "pause_before": 0.5,
+  "direction": "Low, calm, confident voice, one senior finance person to another. Slow, warm and proud, a pause after 'closed', clean stress on 'office'.",
+  "gain": 0.5
+ },
+ {
+  "id": "find",
+  "cue": "brand",
+  "text": "Find the fifty first.",
+  "viewer_feels": "решимость",
+  "level": 8,
+  "pace": 2.2,
+  "pause_before": 0.8,
+  "direction": "Low, calm, confident voice, one senior finance person to another. Firm, slow and deliberate, stress on 'first'.",
+  "gain": 0.3
+ },
+ {
+  "id": "get",
+  "cue": "brand",
+  "text": "Start with a free diagnosis at wisedata.sg.",
+  "viewer_feels": "уверенность",
+  "level": 6,
+  "pace": 2.6,
+  "pause_before": 0.4,
+  "direction": "Low, calm, confident voice, one senior finance person to another. Friendly and clear invitation.",
+  "gain": 0
+ }
+]
