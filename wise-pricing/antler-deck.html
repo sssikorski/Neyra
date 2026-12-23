@@ -1,0 +1,583 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Wise Data for Antler</title>
+<style>
+@font-face{font-family:'Inter Tight';font-weight:400 700;src:url(assets/inter-tight.woff2) format('woff2')}
+@font-face{font-family:'IBM Plex Sans';font-weight:400 600;src:url(assets/plex-sans.woff2) format('woff2')}
+@font-face{font-family:'Plex Mono';font-weight:400;src:url(assets/plex-mono-400.woff2) format('woff2')}
+@font-face{font-family:'Plex Mono';font-weight:500;src:url(assets/plex-mono-500.woff2) format('woff2')}
+@page{size:338.67mm 190.5mm;margin:0}
+:root{
+  --ink:#05070D; --panel:#0A0D17;
+  --line:rgba(160,175,230,.13); --line2:rgba(160,175,230,.26);
+  --fg:#EEF1F8; --soft:#C3C9D9; --muted:#7E869C; --dim:#4E566B;
+  --accent:#8EA6FF; --live:#3DD68C;
+  --d:"Inter Tight",Arial,sans-serif; --b:"IBM Plex Sans",Arial,sans-serif; --m:"Plex Mono",ui-monospace,monospace;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{background:var(--ink)}
+body{font-family:var(--b);color:var(--fg);-webkit-print-color-adjust:exact;print-color-adjust:exact;font-feature-settings:"tnum" 1}
+svg{display:block}
+.slide{width:338.67mm;height:190.5mm;padding:13mm 19mm 10mm;background:var(--ink);position:relative;overflow:hidden;display:flex;flex-direction:column;break-after:page}
+.slide:last-child{break-after:auto}
+.ai{font-family:"IBM Plex Sans",sans-serif;font-weight:inherit;letter-spacing:0;display:inline!important;font-size:inherit!important;color:inherit!important;margin:0!important}
+h1 .ai,h2 .ai,.t .ai{font-weight:600}
+/* chrome */
+.hd{display:flex;justify-content:space-between;align-items:center;font-family:var(--m);font-size:7pt;letter-spacing:.22em;text-transform:uppercase;color:var(--dim)}
+.hd .n{color:var(--accent)}
+.hd img{height:6.4mm}
+.ft{margin-top:auto;display:flex;justify-content:space-between;align-items:flex-end;gap:12mm;padding-top:4mm}
+.ft .src{font-size:6.6pt;color:var(--dim);line-height:1.55;max-width:70em}
+.ft .pg{font-family:var(--m);font-size:6.8pt;letter-spacing:.2em;color:var(--dim)}
+/* type */
+.k{font-family:var(--m);font-size:6.8pt;letter-spacing:.2em;text-transform:uppercase;color:var(--muted)}
+.k.a{color:var(--accent)}
+h1{font-family:var(--d);font-weight:600;font-size:32pt;letter-spacing:-0.035em;line-height:1.02;margin-top:9mm}
+h1 em{font-style:normal;color:var(--muted)}
+.lead{font-size:11pt;color:var(--muted);line-height:1.55;max-width:46em;margin-top:4mm}
+.lead b{color:var(--soft);font-weight:500}
+.num{font-family:var(--d);font-weight:500;letter-spacing:-0.045em;line-height:.95}
+.num sup{font-family:var(--m);font-size:7pt;color:var(--accent);letter-spacing:0;vertical-align:top;margin-left:1mm;font-weight:400}
+.cols{display:grid;margin-top:auto}
+.cols>div{padding:0 7mm;border-left:1px solid var(--line)}
+.cols>div:first-child{padding-left:0;border-left:0}
+.cols>div:last-child{padding-right:0}
+.rule{border-top:1px solid var(--line)}
+p.t{font-size:10pt;color:var(--muted);line-height:1.55;margin-top:2.6mm}
+p.t b{color:var(--soft);font-weight:500}
+h3{font-family:var(--d);font-size:15pt;font-weight:600;letter-spacing:-0.02em;line-height:1.15}
+/* cover */
+.cover{flex:1;display:flex;flex-direction:column;justify-content:center}
+.cover h1{font-size:62pt;margin-top:5mm;letter-spacing:-0.045em;line-height:.96}
+.cover .lead{font-size:13pt;max-width:40em;margin-top:7mm}
+.facts{display:grid;grid-template-columns:repeat(4,1fr);border-top:1px solid var(--line);padding-top:5mm}
+.facts>div{padding-right:6mm}
+.facts b{display:block;font-family:var(--d);font-size:13pt;font-weight:600;letter-spacing:-0.01em}
+.facts span{display:block;font-size:9pt;color:var(--muted);margin-top:1mm}
+/* problem */
+.prob{grid-template-columns:repeat(3,1fr);margin-top:auto;margin-bottom:2mm}
+.prob .num{font-size:58pt}
+.prob h3{margin-top:6mm}
+/* solution */
+.sol{flex:1;display:grid;grid-template-columns:104mm 1fr;gap:14mm;margin-top:8mm;min-height:0}
+.sol h1{margin-top:0}
+.layers{display:flex;flex-direction:column;justify-content:center}
+.ly{display:grid;grid-template-columns:44mm 1fr;align-items:center;border-top:1px solid var(--line);padding:4.6mm 0}
+.ly:last-child{border-bottom:1px solid var(--line)}
+.ly .k{font-size:6.4pt}
+.ly .lb b{display:block;font-family:var(--d);font-size:12.5pt;font-weight:600;margin-top:1mm}
+.ly .items{display:flex;gap:7mm}
+.ly .items div b{display:block;font-family:var(--d);font-size:11.5pt;font-weight:600}
+.ly .items div span{display:block;font-size:8.6pt;color:var(--muted);margin-top:.6mm;line-height:1.35}
+.ly.hi .lb b{color:var(--accent)}
+.ly.base .items span{font-size:9.6pt;color:var(--soft)}
+.s3top{display:grid;grid-template-columns:1.45fr 1fr;gap:16mm;align-items:end}
+.s3top .lead{margin-top:0;max-width:none}
+.pg3{display:grid;grid-template-columns:1.55fr 1fr 1fr;gap:9mm;margin-top:auto}
+.grp .gh{border-top:2px solid var(--line2);padding-top:3.6mm}
+.grp.hi .gh{border-top-color:var(--accent)}
+.gh b{display:block;font-family:var(--d);font-size:17pt;font-weight:600;letter-spacing:-0.02em;margin-top:1.6mm}
+.gh>span:last-child{display:block;font-size:9pt;color:var(--muted);margin-top:1mm}
+.pl{display:grid;margin-top:5mm;row-gap:4.6mm}
+.pl.two{grid-template-columns:1fr 1fr;column-gap:7mm}
+.pi{display:grid;grid-template-columns:7.5mm 1fr;align-items:start}
+.pi svg{width:5mm;height:5mm;stroke:var(--accent);stroke-width:1.6;margin-top:.6mm}
+.pi b{display:block;font-family:var(--d);font-size:12pt;font-weight:600}
+.pi span{display:block;font-size:8.8pt;color:var(--muted);margin-top:.5mm}
+.fnd{display:grid;grid-template-columns:1.2fr 1fr 1fr 1fr 1fr;margin-top:9mm;border:1px solid var(--line2);border-radius:3mm}
+.fnd>div{padding:4mm 5mm;border-left:1px solid var(--line)}
+.fnd>div:first-child{border-left:0}
+.fnd .fl{display:flex;gap:3.4mm;align-items:center}
+.fnd .fl svg{width:7mm;height:7mm;stroke:var(--live);stroke-width:1.6}
+.fnd .fl b{font-family:var(--d);font-size:13pt;font-weight:600;margin-top:.6mm}
+.fnd b{display:block;font-size:10pt;font-weight:500;color:var(--fg)}
+.fnd span:not(.k){display:block;font-size:8.6pt;color:var(--muted);margin-top:.6mm}
+/* tech */
+.tech{flex:1;display:grid;grid-template-columns:1fr 1fr;gap:16mm;margin-top:9mm;min-height:0}
+.tech h1{margin-top:0;font-size:34pt}
+.pts{margin-top:5mm;display:flex;flex-direction:column;gap:4.4mm}
+.pts>div{display:grid;grid-template-columns:9mm 1fr;border-top:1px solid var(--line);padding-top:3.4mm}
+.pts em{font-style:normal;font-family:var(--m);font-size:7pt;color:var(--accent);margin-top:1mm}
+.pts b{display:block;font-family:var(--d);font-size:12pt;font-weight:600}
+.pts span{display:block;font-size:9.4pt;color:var(--muted);line-height:1.5;margin-top:.8mm}
+.vs{display:grid;grid-template-columns:1fr 1fr;border:1px solid var(--line);border-radius:3mm;overflow:hidden;align-self:center}
+.vs>div{padding:6mm 6mm 6.4mm}
+.vs>div+div{border-left:1px solid var(--line);background:rgba(142,166,255,.045)}
+.vs ul{list-style:none;margin-top:4mm}
+.vs li{font-size:10.4pt;color:var(--muted);padding:2.8mm 0;border-top:1px solid var(--line)}
+.vs .w li{color:var(--fg)}
+.vs .w .k{color:var(--live)}
+.vs .big{font-family:var(--d);font-size:22pt;font-weight:600;letter-spacing:-0.03em;margin-top:3mm}
+.vs .w .big{color:var(--live)}
+/* use cases */
+.uc{grid-template-columns:repeat(4,1fr)}
+.uc>div{display:flex;flex-direction:column;padding-top:5mm;border-top:1px solid var(--line2)}
+.cols.uc>div{border-left:0;padding-left:0;padding-right:6mm}
+.uc h3{margin-top:3.4mm;font-size:17pt}
+.uc .job{font-size:10.8pt;color:var(--soft);line-height:1.5;margin-top:3mm}
+.uc .safe{font-size:10pt;color:var(--muted);line-height:1.5;margin-top:2.6mm}
+.uc .deal{margin-top:auto;padding-top:5mm}
+.uc .deal .num{font-size:36pt}
+.uc .deal span{display:block;font-size:9.4pt;color:var(--muted);margin-top:1.2mm}
+/* market */
+.mk{flex:1;display:grid;grid-template-columns:1fr 1.15fr;gap:16mm;margin-top:8mm;min-height:0}
+.mk h1{margin-top:0}
+.stats{margin-top:auto}
+.stats>div{display:grid;grid-template-columns:42mm 1fr;align-items:baseline;border-top:1px solid var(--line);padding:4mm 0}
+.stats .num{font-size:30pt;color:var(--fg)!important}
+.stats span{font-size:9.6pt;color:var(--muted);line-height:1.45}
+.stats span b{color:var(--soft);font-weight:500}
+.chart{display:flex;flex-direction:column}
+.bars{flex:1;display:grid;grid-template-columns:repeat(3,1fr);gap:8mm;align-items:end;border-bottom:1px solid var(--line2);margin-top:5mm}
+.bars>div{display:flex;flex-direction:column;align-items:flex-start;height:100%;justify-content:flex-end}
+.bars .num{font-size:26pt}
+.bars .bar{width:100%;background:rgba(142,166,255,.16);border-top:2px solid var(--accent);margin-top:3mm}
+.bars>div:last-child .bar{background:rgba(142,166,255,.32)}
+.bars small{font-size:8.6pt;color:var(--muted);margin-top:1mm}
+.yrs{display:grid;grid-template-columns:repeat(3,1fr);gap:8mm;margin-top:2.6mm}
+.yrs b{display:block;font-family:var(--m);font-size:7pt;letter-spacing:.18em;text-transform:uppercase;color:var(--soft)}
+.yrs span{display:block;font-size:8.6pt;color:var(--muted);margin-top:.8mm;line-height:1.4}
+/* model */
+.md{flex:1;display:grid;grid-template-columns:1fr 1fr;gap:16mm;margin-top:8mm;min-height:0}
+.md h1{margin-top:0}
+.formula{font-family:var(--d);font-size:44pt;font-weight:500;letter-spacing:-0.045em;margin-top:8mm;line-height:1}
+.formula span{color:var(--muted)}
+.fcap{font-size:10pt;color:var(--muted);margin-top:3mm}
+.tbl{margin-top:7mm}
+.tbl>div{display:flex;justify-content:space-between;align-items:baseline;border-top:1px solid var(--line);padding:2.6mm 0}
+.tbl span{font-size:9.8pt;color:var(--muted)}
+.tbl b{font-family:var(--d);font-size:13pt;font-weight:600}
+.exp{display:flex;flex-direction:column;justify-content:center}
+.exp>div{display:grid;grid-template-columns:10mm 1fr auto;align-items:baseline;border-top:1px solid var(--line);padding:4.4mm 0}
+.exp>div:last-child{border-bottom:1px solid var(--line)}
+.exp em{font-style:normal;font-family:var(--m);font-size:7pt;color:var(--accent)}
+.exp b{display:block;font-family:var(--d);font-size:13pt;font-weight:600}
+.exp span{display:block;font-size:9.2pt;color:var(--muted);margin-top:.8mm}
+.exp i{font-style:normal;font-family:var(--d);font-size:14pt;font-weight:600;color:var(--soft)}
+.note{margin-top:5mm;font-size:9.6pt;color:var(--soft);line-height:1.5}
+.note b{color:var(--accent);font-weight:500}
+.plans{display:grid;grid-template-columns:repeat(4,1fr);margin-top:9mm}
+.plans>div{border-top:2px solid var(--line2);padding:4.6mm 7mm 0 0}
+.plans>div.hi{border-top-color:var(--accent)}
+.plans .num{font-size:46pt;margin-top:4mm}
+.plans .num small{font-size:24pt;color:var(--muted);margin-left:.6mm}
+.plans .per{display:block;font-size:9pt;color:var(--muted);margin-top:1.6mm}
+.plans b{display:block;font-family:var(--d);font-size:13pt;font-weight:600;margin-top:5mm}
+.plans .d{display:block;font-size:9.6pt;color:var(--muted);margin-top:1mm}
+.mfoot{grid-template-columns:repeat(3,1fr);border-top:1px solid var(--line);padding-top:4.6mm}
+.mfoot b{display:block;font-family:var(--d);font-size:12pt;font-weight:600}
+.mfoot span{display:block;font-size:9.4pt;color:var(--muted);line-height:1.5;margin-top:1.2mm}
+/* competition */
+.cp{flex:1;display:grid;grid-template-columns:104mm 1fr;gap:14mm;margin-top:8mm;min-height:0}
+.cp h1{margin-top:0}
+.chk{margin-top:7mm}
+.chk>div{display:flex;gap:3mm;align-items:baseline;border-top:1px solid var(--line);padding:3mm 0;font-size:10pt;color:var(--soft)}
+.chk em{font-style:normal;font-family:var(--m);font-size:7pt;color:var(--accent)}
+.mx{position:relative;border-left:1px solid var(--line2);border-bottom:1px solid var(--line2);margin:2mm 0 9mm 9mm}
+.mx .q{position:absolute;inset:0}
+.mx .q::before{content:"";position:absolute;left:50%;top:0;bottom:0;border-left:1px dashed var(--line)}
+.mx .q::after{content:"";position:absolute;top:50%;left:0;right:0;border-top:1px dashed var(--line)}
+.mx .ax{position:absolute;font-family:var(--m);font-size:6.6pt;letter-spacing:.18em;text-transform:uppercase;color:var(--muted)}
+.mx .ax.x{bottom:-6.4mm;right:0}
+.mx .ax.y{left:-6.4mm;top:0;transform-origin:left top;transform:rotate(-90deg) translateX(-100%)}
+.dot{position:absolute;display:flex;align-items:center;gap:2.4mm;transform:translate(-1.5mm,-50%)}
+.dot i{width:3mm;height:3mm;border-radius:50%;border:1.5px solid var(--muted);flex:0 0 auto}
+.dot b{font-family:var(--d);font-size:10.4pt;font-weight:600;color:var(--soft);white-space:nowrap}
+.dot span{display:block;font-size:7.8pt;color:var(--muted);font-weight:400;font-family:var(--b);margin-top:.3mm}
+.dot.us i{width:4.4mm;height:4.4mm;background:var(--accent);border-color:var(--accent)}
+.dot.us b{color:var(--fg);font-size:13pt}
+/* gtm */
+.gt{flex:1;display:flex;flex-direction:column;margin-top:8mm;min-height:0}
+.gt h1{margin-top:0}
+.flow{display:grid;grid-template-columns:repeat(4,1fr);margin-top:9mm}
+.flow>div{border-top:2px solid var(--line2);padding:4mm 6mm 0 0}
+.flow>div:last-child{border-top-color:var(--accent)}
+.flow em{font-style:normal;font-family:var(--m);font-size:7pt;color:var(--accent);letter-spacing:.16em}
+.flow b{display:block;font-family:var(--d);font-size:16pt;font-weight:600;margin-top:2mm}
+.flow span{display:block;font-size:10.6pt;color:var(--muted);line-height:1.5;margin-top:1.4mm}
+.tg{display:grid;grid-template-columns:1fr 1fr 1fr 1fr;margin-top:auto;border-top:1px solid var(--line);padding-top:5mm}
+.tg>div{padding-right:6mm}
+.tg .num{font-size:54pt}
+.tg span{display:block;font-size:10.2pt;color:var(--muted);margin-top:2mm;line-height:1.45}
+.chips{display:flex;gap:2mm;align-items:center;margin-top:7mm;flex-wrap:wrap}
+.chips i{font-style:normal;font-size:8.8pt;color:var(--soft);border:1px solid var(--line2);border-radius:999px;padding:.8mm 3.2mm}
+/* compliance */
+.cm{flex:1;display:grid;grid-template-columns:repeat(2,1fr);gap:14mm;margin-top:8mm;min-height:0}
+.cm>div{display:flex;flex-direction:column}
+.ph{border-top:2px solid var(--line2);padding-top:3.6mm}
+.cm>div:first-child .ph{border-top-color:var(--accent)}
+.ph b{display:block;font-family:var(--d);font-size:14pt;font-weight:600;margin-top:1.6mm}
+.ph span{display:block;font-size:9pt;color:var(--muted);margin-top:1mm}
+.it{border-top:1px solid var(--line);padding:2.6mm 0;margin-top:0}
+.ph+.it{margin-top:4mm}
+.it b{display:block;font-size:10.8pt;font-weight:500;color:var(--fg)}
+.it span{display:block;font-size:9.2pt;color:var(--muted);line-height:1.45;margin-top:.6mm}
+/* team */
+.tm{grid-template-columns:repeat(3,1fr);margin-top:auto}
+.tm ul{list-style:none;margin-top:4.6mm;border-top:1px solid var(--line)}
+.tm li{font-size:9.4pt;color:var(--muted);line-height:1.45;padding:2.2mm 0;border-bottom:1px solid var(--line)}
+.tm li b{color:var(--soft);font-weight:500}
+.tm .own{margin-top:3.6mm;font-size:9.6pt;color:var(--soft);line-height:1.5}
+.tm .own .k{display:block;margin-bottom:1.2mm}
+.brk{margin-top:5mm;display:grid;grid-template-columns:auto 1fr;gap:6mm;align-items:baseline;border-top:1px solid var(--line);padding-top:3.4mm;max-width:100%}
+.brk p{font-size:9.6pt;color:var(--muted);line-height:1.5}
+.brk p b{color:var(--soft);font-weight:500}
+.tm .nm{display:flex;gap:4.6mm;align-items:center}
+.tm .av{font-family:var(--d);font-size:20pt;font-weight:500;letter-spacing:-0.04em;color:var(--dim);width:13mm;height:13mm;border:1px solid var(--line2);border-radius:50%;display:flex;align-items:center;justify-content:center;flex:none}
+.tm .story{margin-top:5mm;font-size:10pt;color:var(--soft);line-height:1.6}
+.tm h3{font-size:16pt}
+.tm .role{font-family:var(--m);font-size:7pt;letter-spacing:.2em;text-transform:uppercase;color:var(--accent);margin-top:2mm}
+/* ask */
+.as{flex:1;display:grid;grid-template-columns:1fr 1.25fr;gap:16mm;margin-top:8mm;min-height:0}
+.as h1{margin-top:0}
+.uof>div{display:grid;grid-template-columns:34mm 1fr;align-items:start;border-top:1px solid var(--line);padding:4.6mm 0}
+.uof>div:last-child{border-bottom:1px solid var(--line)}
+.uof .num{font-size:40pt}
+.uof b{display:block;font-family:var(--d);font-size:13.5pt;font-weight:600;margin-top:1mm}
+.uof span{display:block;font-size:9.4pt;color:var(--muted);line-height:1.5;margin-top:1.2mm}
+.uof b.mi{font-family:var(--b);font-size:9.2pt;font-weight:500;color:var(--soft);margin-top:1.6mm}
+.ms{margin-top:7mm}
+.ms>div{display:flex;gap:3mm;font-size:10pt;color:var(--soft);border-top:1px solid var(--line);padding:2.6mm 0}
+.ms em{font-style:normal;font-family:var(--m);font-size:7pt;color:var(--accent);margin-top:.8mm}
+.contact{margin-top:auto;padding-top:5mm}
+.contact b{display:block;font-family:var(--d);font-size:20pt;font-weight:600;letter-spacing:-0.02em}
+.contact span{font-size:9pt;color:var(--muted)}
+/* antler additions */
+.stk{display:flex;flex-direction:column;justify-content:center}
+.tier{display:grid;grid-template-columns:50mm 1fr;gap:6mm;align-items:center;border:1px solid var(--line);border-radius:3mm;padding:5mm 6mm}
+.tier+.arr{height:6mm;margin-left:24mm;border-left:1px dashed var(--line2)}
+.tier.hi{border-color:var(--accent)}
+.tier b{display:block;font-family:var(--d);font-size:17pt;font-weight:600;letter-spacing:-0.02em;margin-top:1.2mm}
+.tier.hi b{color:var(--accent)}
+.tier p{font-size:9.8pt;color:var(--muted);line-height:1.5}
+.tier p strong{color:var(--soft);font-weight:500}
+.kh{margin-top:6mm;flex:1;display:flex;flex-direction:column;justify-content:center}
+.kh>div{display:grid;grid-template-columns:10mm 62mm 1fr 34mm;gap:5mm;align-items:baseline;border-top:1px solid var(--line);padding:3.6mm 0}
+.kh>div:last-child{border-bottom:1px solid var(--line)}
+.kh em{font-style:normal;font-family:var(--m);font-size:7pt;color:var(--accent)}
+.kh b{font-family:var(--d);font-size:12.5pt;font-weight:600}
+.kh span{font-size:9.6pt;color:var(--muted);line-height:1.5}
+.kh span strong{color:var(--soft);font-weight:500}
+.st{justify-self:end;font-family:var(--m);font-size:6.6pt;letter-spacing:.16em;text-transform:uppercase;border:1px solid var(--line2);border-radius:999px;padding:.8mm 2.8mm;color:var(--soft);white-space:nowrap}
+.st.ok{color:var(--live);border-color:rgba(61,214,140,.45)}
+.st.tp{color:var(--accent);border-color:rgba(142,166,255,.45)}
+.rd{display:grid;grid-template-columns:repeat(3,1fr);gap:9mm;margin-top:8mm}
+.rd>div .ph{border-top:2px solid var(--line2)}
+.rd>div:first-child .ph{border-top-color:var(--live)}
+.rd>div:nth-child(2) .ph{border-top-color:var(--accent)}
+.arrrow{display:grid;grid-template-columns:auto repeat(3,1fr);gap:8mm;align-items:baseline;margin-top:auto;border-top:1px solid var(--line);padding-top:4mm}
+.arrrow .num{font-size:30pt}
+.arrrow small{display:block;font-size:8.6pt;color:var(--muted);margin-top:1mm}
+.pt2{display:grid;grid-template-columns:1fr auto;align-items:baseline;border-top:1px solid var(--line);padding:3mm 0}
+.pt2:last-child{border-bottom:1px solid var(--line)}
+.pt2 b{font-family:var(--d);font-size:13pt;font-weight:600}
+.pt2 span{display:block;font-size:9pt;color:var(--muted);margin-top:.6mm}
+.pt2 i{font-style:normal;font-family:var(--d);font-size:18pt;font-weight:600;letter-spacing:-0.02em}
+.why>div{display:grid;grid-template-columns:9mm 1fr;border-top:1px solid var(--line);padding:3.4mm 0}
+.why em{font-style:normal;font-family:var(--m);font-size:7pt;color:var(--accent);margin-top:1mm}
+.why b{display:block;font-family:var(--d);font-size:12pt;font-weight:600}
+.why span{display:block;font-size:9.4pt;color:var(--muted);line-height:1.5;margin-top:.6mm}
+.ba{flex:1;display:grid;grid-template-columns:1fr 1.25fr;gap:14mm;margin-top:8mm;min-height:0}
+.ba h1{margin-top:0}
+.ba .vs{align-self:center}
+.ba .vs li{font-size:11.4pt;padding:3.4mm 0}
+.ba .vs .big{font-size:20pt}
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:9mm;margin-top:10mm}
+.steps>div{border-top:2px solid var(--line2);padding-top:5mm}
+.steps>div:last-child{border-top-color:var(--accent)}
+.steps svg{width:9mm;height:9mm;stroke:var(--accent);stroke-width:1.5}
+.steps em{display:block;font-style:normal;font-family:var(--m);font-size:7pt;color:var(--accent);letter-spacing:.16em;margin-top:5mm}
+.steps b{display:block;font-family:var(--d);font-size:19pt;font-weight:600;letter-spacing:-0.02em;margin-top:1.6mm;line-height:1.15}
+.steps span{display:block;font-size:10.8pt;color:var(--muted);line-height:1.55;margin-top:2.4mm}
+.hk{margin-top:auto;display:grid;grid-template-columns:auto 1fr auto;gap:8mm;align-items:center;border:1px solid var(--line2);border-radius:3mm;padding:5mm 7mm}
+.hk .num{font-size:30pt;color:var(--live)}
+.hk p{font-size:10.4pt;color:var(--muted);line-height:1.5}
+.hk p b{color:var(--fg);font-weight:500}
+.save{display:flex;gap:8mm;align-items:baseline;margin-top:auto;border-top:1px solid var(--line);padding-top:4mm}
+.save .num{font-size:40pt;color:var(--live)}
+.save p{font-size:10.4pt;color:var(--muted);line-height:1.5;max-width:52em}
+.save p b{color:var(--fg);font-weight:500}
+.wn{display:grid;grid-template-columns:repeat(3,1fr);gap:9mm;margin-top:auto}
+.wn>div{border-top:2px solid var(--line2);padding-top:4.6mm}
+.wn>div:nth-child(2){border-top-color:var(--accent)}
+.wn .num{font-size:50pt;margin-top:4mm}
+.wn h3{margin-top:4mm}
+.wn p{font-size:10pt;color:var(--muted);line-height:1.55;margin-top:2.4mm}
+.wn p b{color:var(--soft);font-weight:500}
+.reg{margin-top:6mm;border-top:1px solid var(--line);padding-top:3.4mm;font-size:9.8pt;color:var(--muted)}
+.reg b{color:var(--soft);font-weight:500}
+.cmpl{margin-top:auto}
+.cmpl>div{display:grid;grid-template-columns:36mm 1fr;border-top:1px solid var(--line);padding:2.4mm 0;font-size:9.4pt;color:var(--muted);line-height:1.45}
+.cmpl b{color:var(--soft);font-weight:500}
+.t3{display:grid;grid-template-columns:1fr 6mm 1.25fr 6mm 1fr;align-items:stretch;margin-top:8mm;flex:1;min-height:0}
+.t3 .ar{display:flex;align-items:center;justify-content:center;color:var(--dim);font-family:var(--m);font-size:12pt}
+.t3 .cd{border:1px solid var(--line2);border-radius:3mm;padding:5mm 5.4mm;display:flex;flex-direction:column}
+.t3 .cd.hi{border-color:var(--accent);background:rgba(142,166,255,.04)}
+.t3 .cd b.t{display:block;font-family:var(--d);font-size:19pt;font-weight:600;letter-spacing:-0.02em;margin-top:1.6mm}
+.t3 .cd.hi b.t{color:var(--accent)}
+.t3 .cd .s{font-size:9.4pt;color:var(--soft);margin-top:1mm}
+.t3 ul{list-style:none;margin-top:4mm}
+.t3 li{font-size:9.6pt;color:var(--muted);line-height:1.45;padding:2mm 0;border-top:1px solid var(--line)}
+.t3 li b{color:var(--fg);font-weight:500}
+.shots{display:grid;grid-template-columns:1fr 1fr;gap:5mm;align-content:center}
+.shot{border:1px solid var(--line2);border-radius:2.4mm;overflow:hidden;background:#fff}
+.shot img{display:block;width:100%}
+.shot+span,.cap{font-size:8pt;color:var(--muted);margin-top:1.6mm;display:block}
+.pv{flex:1;display:grid;grid-template-columns:1fr 1.5fr;gap:12mm;margin-top:8mm;min-height:0}
+.pv h1{margin-top:0}
+.try{margin-top:5mm;display:inline-flex;align-items:center;gap:3mm;border:1px solid var(--live);border-radius:999px;padding:1.6mm 4.6mm;font-family:var(--d);font-size:13pt;font-weight:600;color:var(--live);align-self:flex-start}
+.mods{margin-top:5mm}
+.mods>div{border-top:1px solid var(--line);padding:2.2mm 0;font-size:9.6pt;color:var(--muted)}
+.mods b{color:var(--fg);font-weight:500;margin-right:2mm}
+.seg{display:grid;grid-template-columns:repeat(4,1fr);gap:7mm;margin-top:7mm}
+.seg>div{border-top:2px solid var(--line2);padding-top:4mm}
+.seg>div:first-child,.seg>div:nth-child(2){border-top-color:var(--accent)}
+.seg h3{font-size:14pt;margin-top:2.6mm}
+.seg p{font-size:9.6pt;color:var(--muted);line-height:1.5;margin-top:1.6mm}
+.seg .num{font-size:30pt;margin-top:4mm}
+.seg small{display:block;font-size:8.6pt;color:var(--muted);margin-top:1mm}
+.mrow{display:grid;grid-template-columns:repeat(4,1fr);gap:7mm;margin-top:auto;border-top:1px solid var(--line);padding-top:4mm}
+.mrow .num{font-size:24pt}
+.mrow span{display:block;font-size:8.8pt;color:var(--muted);line-height:1.4;margin-top:1.4mm}
+.mrow span b{color:var(--soft);font-weight:500}
+.bud>div{display:grid;grid-template-columns:24mm 1fr;align-items:start;border-top:1px solid var(--line);padding:3.6mm 0}
+.bud>div:last-child{border-bottom:1px solid var(--line)}
+.bud .num{font-size:30pt}
+.bud .num small{display:block;font-family:var(--m);font-size:7pt;letter-spacing:.1em;color:var(--accent);margin-top:1.2mm}
+.bud b{display:block;font-family:var(--d);font-size:12.5pt;font-weight:600}
+.bud span{display:block;font-size:8.9pt;color:var(--muted);line-height:1.45;margin-top:.8mm}
+.bud b.mi{font-family:var(--b);font-size:8.9pt;font-weight:500;color:var(--soft);margin-top:1.2mm}
+.ap{display:grid;grid-template-columns:repeat(4,1fr);gap:7mm;margin-top:7mm}
+.ap .gh2{border-top:2px solid var(--line2);padding-top:3mm;font-family:var(--d);font-size:13pt;font-weight:600}
+.ap .gh2 .k{display:block;margin-bottom:1mm}
+.ap>div:first-child .gh2{border-top-color:var(--accent)}
+.ai2{display:grid;grid-template-columns:11mm 1fr;gap:3mm;align-items:center;margin-top:4mm}
+.ai2 i{width:11mm;height:11mm;border:1px solid var(--line2);border-radius:2.6mm;display:flex;align-items:center;justify-content:center;background:rgba(142,166,255,.05)}
+.ai2 i svg{width:5.4mm;height:5.4mm;stroke:var(--accent);stroke-width:1.6}
+.ai2 b{display:block;font-family:var(--d);font-size:11.4pt;font-weight:600}
+.ai2 b em{font-style:normal;font-family:var(--m);font-size:5.8pt;letter-spacing:.14em;color:var(--muted);border:1px solid var(--line2);border-radius:999px;padding:.2mm 1.6mm;margin-left:1.6mm;vertical-align:middle}
+.ai2 span{display:block;font-size:8.6pt;color:var(--muted);margin-top:.3mm;line-height:1.35}
+.stt{display:grid;grid-template-columns:repeat(3,1fr);gap:7mm;margin-top:auto;border-top:1px solid var(--line);padding-top:3.4mm}
+.stt div{font-size:9.4pt;color:var(--muted);line-height:1.45}
+.stt b{display:block;font-family:var(--m);font-size:6.8pt;letter-spacing:.2em;text-transform:uppercase;margin-bottom:1mm}
+p,li,span,b,h3,h4,.src,.story{text-wrap:pretty}
+h1,h2,h3,h4{text-wrap:balance}
+.ax{white-space:nowrap}
+p,li,span,b{text-wrap:balance}
+.story,.cover .lead{text-wrap:pretty}
+.src,.lead,p.t,.pts span,.uof span,.bud span,.job,.safe,.ft span,.hk{text-wrap:balance}
+</style>
+</head>
+<body>
+<!-- 01 COVER -->
+<section class="slide">
+  <div class="hd"><span>Wise Data <span style="color:var(--dim)">/</span> Singapore</span><img src="assets/wisedata-logo.png" alt="Wise Data"></div>
+  <div class="cover">
+    <span class="k a">Sovereign <span class="ai">AI</span> office. Post-quantum cybersecurity.</span>
+    <h1>Use <span class="ai">AI</span> at work.<br><em>Without giving away<br>your company.</em></h1>
+    <p class="lead"><b>Wise Office is a private <span class="ai">AI</span> office for companies that cannot afford a leak:</b> files, chat, documents and <span class="ai">AI</span> agents that execute work, on hardware the company controls. Wise Data holds the exclusive worldwide rights to bring Ghostdrive zero-knowledge, post-quantum cybersecurity to enterprises.</p>
+  </div>
+  <div class="facts">
+    <div><b>Sixteen products</b><span>Live at wiseoffice.ai</span></div>
+    <div><b>Exclusive rights</b><span>Ghostdrive for enterprises, worldwide</span></div>
+    <div><b>Zero-knowledge</b><span>Client-side encryption, we hold no keys</span></div>
+    <div><b>Post-quantum</b><span>Hybrid ML-KEM key exchange built in</span></div>
+  </div>
+  <div class="ft"><span class="src">Prepared for Antler, Inception Residency Singapore. December 2026. Confidential.</span><span class="pg">01 / 10</span></div>
+</section>
+
+<!-- 02 PROBLEM -->
+<section class="slide">
+  <div class="hd"><span><span class="n">02</span> &nbsp;The problem</span><span>Wise Office</span></div>
+  <h1>Your team already pastes contracts<br><em>into public <span class="ai">AI</span>.</em></h1>
+  <p class="lead">Employees want <span class="ai">AI</span> because it saves hours. So they send contracts, client files and financials to public chatbots and a dozen cloud tools. <b>The company loses control of its most sensitive data, and every vendor becomes a way in.</b></p>
+  <div class="cols prob">
+    <div><span class="k a">01 / Data leaves</span><div class="num" style="margin-top:5mm;font-size:58pt">57%<sup>1</sup></div><h3>Have put confidential data into public <span class="ai">AI</span>.</h3><p class="t">Contracts, client files and financials go to tools outside company policy, and nobody can pull them back.</p></div>
+    <div><span class="k a">02 / Clouds get breached</span><div class="num" style="margin-top:5mm;font-size:58pt">495<sup>2</sup></div><h3>Firms hit by one cloud attack.</h3><p class="t">In 2026, one ransomware attack on a cloud region in Japan reached 495 companies and local governments at once.</p></div>
+    <div><span class="k a">03 / Vendors hold the keys</span><div class="num" style="margin-top:5mm;font-size:58pt">81.3M<sup>3</sup></div><h3>Emails leaked from one provider.</h3><p class="t">A mail delivery service lost the addresses of up to 380 client companies in four days. The provider held the data.</p></div>
+  </div>
+  <div class="ft"><span class="src">1. TELUS Digital survey of 1,000 US employees at companies with 5,000+ staff, 2025. 2. IDC Frontier notices, October 2026. 3. PayCloud Holdings notice, 6 November 2026.</span><span class="pg">02 / 10</span></div>
+</section>
+
+<!-- 03 WHY NOW -->
+<section class="slide">
+  <div class="hd"><span><span class="n">03</span> &nbsp;Why now</span><span>Wise Office</span></div>
+  <h1>Three shifts make this possible<br><em>and necessary, now.</em></h1>
+  <p class="lead">Two years ago private <span class="ai">AI</span> needed a server room, agents only answered questions, and the encryption deadline felt distant. <b>All three have changed.</b></p>
+  <div class="wn">
+    <div><span class="k a">01 / Private <span class="ai">AI</span> got affordable</span><div class="num">$6,950<sup>1</sup></div><h3>A desk-sized <span class="ai">AI</span> computer.</h3><p>NVIDIA DGX Spark, with 128 GB of memory, runs strong open models inside the office. <b>Two years ago this took a server room.</b></p></div>
+    <div><span class="k a">02 / Agents start acting</span><div class="num">3%<sup>2</sup></div><h3>Run agent controls in production.</h3><p>Companies connect <span class="ai">AI</span> agents to email, files and payments <b>faster than they can govern them.</b></p></div>
+    <div><span class="k a">03 / Encryption deadline</span><div class="num">2030<sup>3</sup></div><h3>Today’s encryption expires.</h3><p>NIST deprecates RSA and ECC after 2030. <b>Data stolen today can be decrypted later</b>, so it must be protected now.</p></div>
+  </div>
+  <p class="reg"><b>Regulation follows.</b> Singapore PDPA, MAS technology risk guidelines and Indonesia’s PDP law put control of data on the board’s agenda.</p>
+  <div class="ft"><span class="src">1. NVIDIA DGX Spark 128 GB, US list price from October 2026; a 64 GB model starts at $4,999. 2. ETR, State of Security 2026. 3. NIST IR 8547, October 2026.</span><span class="pg">03 / 10</span></div>
+</section>
+
+<!-- 04 SOLUTION -->
+<section class="slide">
+  <div class="hd"><span><span class="n">04</span> &nbsp;The solution</span><span>Wise Office</span></div>
+  <div class="ba">
+    <div style="display:flex;flex-direction:column">
+      <h1>One private <span class="ai">AI</span> office.<br><em>Agents included.<br>Nothing readable leaks.</em></h1>
+      <p class="lead" style="font-size:10.4pt">Everything a company works in, plus sovereign <span class="ai">AI</span> and agents that execute work on its own hardware. <b>Teams get the speed of <span class="ai">AI</span>. The company keeps control of its data.</b></p>
+      <div class="cmpl">
+        <div><b>Cloud suites with <span class="ai">AI</span></b><span><span class="ai">AI</span> runs in the vendor’s cloud, on the vendor’s terms</span></div>
+        <div><b>Encrypted suites</b><span>Private, but no on-site <span class="ai">AI</span> or agents</span></div>
+        <div><b>Public <span class="ai">AI</span></b><span>Fast, but company data leaves</span></div>
+        <div><b style="color:var(--accent)">Wise Office</b><span style="color:var(--soft)">All of it, private, for one price per company</span></div>
+      </div>
+    </div>
+    <div class="vs">
+      <div><span class="k">Today</span><div class="big">Scattered</div><ul><li>Files in other people’s clouds</li><li>Contracts pasted into public <span class="ai">AI</span></li><li>Eight subscriptions, priced per user</li><li>Every vendor holds data or keys</li><li>Encryption that expires after 2030</li></ul></div>
+      <div class="w"><span class="k">With Wise Office</span><div class="big">Private</div><ul><li>One environment for the whole team</li><li>Sovereign <span class="ai">AI</span> and agents on own hardware</li><li>One price for the whole company</li><li>Zero-knowledge: only the company holds keys</li><li>Post-quantum encryption built in</li></ul></div>
+    </div>
+  </div>
+  <div class="ft"><span class="src">Categories based on public product information, December 2026.</span><span class="pg">04 / 10</span></div>
+</section>
+
+<!-- 05 HOW IT WORKS -->
+<section class="slide">
+  <div class="hd"><span><span class="n">05</span> &nbsp;How it works</span><span>Wise Office</span></div>
+  <h1>Zero-knowledge by design.<br><em>Ready for the post-quantum era.</em></h1>
+  <p class="lead">Works like the tools teams already know. <b>If our servers are breached, attackers get only ciphertext:</b> we hold no keys, no account database and no admin access.</p>
+  <div class="steps">
+    <div><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" > <rect width="18" height="11" x="3" y="11" rx="2" ry="2" /> <path d="M7 11V7a5 5 0 0 1 10 0v4" /> </svg><em>01 / Client-side encryption</em><b>Data is sealed on the employee’s device</b><span>Every file and message is encrypted before it leaves the laptop, with post-quantum hybrid key exchange. Keys never leave the company.</span></div>
+    <div><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" > <path d="M9.937 15.5A2 2 0 0 0 8.5 14.063l-6.135-1.582a.5.5 0 0 1 0-.962L8.5 9.936A2 2 0 0 0 9.937 8.5l1.582-6.135a.5.5 0 0 1 .963 0L14.063 8.5A2 2 0 0 0 15.5 9.937l6.135 1.581a.5.5 0 0 1 0 .964L15.5 14.063a2 2 0 0 0-1.437 1.437l-1.582 6.135a.5.5 0 0 1-.963 0z" /> <path d="M20 3v4" /> <path d="M22 5h-4" /> <path d="M4 17v2" /> <path d="M5 18H3" /> </svg><em>02 / Sovereign <span class="ai">AI</span></em><b><span class="ai">AI</span> works inside the company</b><span>Models run on the company’s own hardware and answer from its own encrypted knowledge base.</span></div>
+    <div><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" > <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2" /> <circle cx="9" cy="7" r="4" /> <polyline points="16 11 18 13 22 9" /> </svg><em>03 / Governed agents</em><b><span class="ai">AI</span> agents execute, a person approves</b><span>Agents do the work within set permissions. Payments, new recipients and deletions wait for a human.</span></div>
+  </div>
+  <div class="fnd" style="margin-top:auto">
+    <div class="fl"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" > <path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z" /> <path d="m9 12 2 2 4-4" /> </svg><div><span class="k">Core technology</span><b>Ghostdrive</b></div></div>
+    <div><b>Zero-knowledge</b><span>No keys or plaintext on our servers</span></div>
+    <div><b>Post-quantum hybrid</b><span>X25519 + ML-KEM-768, NIST FIPS 203</span></div>
+    <div><b>AES-256-GCM</b><span>Client-side, content split and padded</span></div>
+    <div><b>Proof of origin</b><span>Ed25519 + ML-DSA-65 signatures</span></div>
+  </div>
+  <div class="ft"><span class="src">Published standards only. Post-quantum key exchange protects mail and shared keys; signatures protect origin records. Traffic metadata such as timing stays visible. The proof network is in pilot on a testnet.</span><span class="pg">05 / 10</span></div>
+</section>
+
+<!-- 06 ENTERPRISE LAYER -->
+<section class="slide">
+  <div class="hd"><span><span class="n">06</span> &nbsp;Why Wise Data</span><span>Wise Office</span></div>
+  <h1>Ghostdrive is the engine.<br><em>We build each company’s office on it.</em></h1>
+  <p class="lead">No two companies work alike: different workflows, systems and regulators. Ghostdrive is adaptive by design, so <b>Wise Data, the only company with exclusive worldwide rights to sell it to enterprises,</b> shapes it into a Wise Office for each client.</p>
+  <div class="t3">
+    <div class="cd"><span class="k a">01 / Core technology</span><b class="t">Ghostdrive</b><span class="s">Post-quantum cybersecurity engine, built and live</span>
+      <ul><li><b>Zero-knowledge</b> encryption and storage</li><li><b>Post-quantum</b> key exchange and signatures</li><li><b><span class="ai">AI</span> agent runtime</b> with human approval</li></ul></div>
+    <div class="ar">&rarr;</div>
+    <div class="cd hi"><span class="k a">02 / Adaptive enterprise layer</span><b class="t">Wise Data</b><span class="s">Exclusive worldwide enterprise rights</span>
+      <ul><li><b>Use cases:</b> which agents, which approvals, for legal, finance or operations</li><li><b>Integrations:</b> identity, email, document and finance systems</li><li><b>Compliance:</b> audits, certifications and enterprise contracts</li><li><b>Deployment and support</b> from Singapore</li></ul></div>
+    <div class="ar">&rarr;</div>
+    <div class="cd"><span class="k a">03 / On the client’s premises</span><b class="t">Their Wise Office</b><span class="s">Keys, data and models stay inside</span>
+      <ul><li><b>NVIDIA DGX Spark</b> in the client’s office</li><li><b>Supplied and installed</b> with Eprom Data Systems, Singapore</li><li><b>One price</b> per company, not per user</li></ul></div>
+  </div>
+  <div class="ft"><span class="src">Wise Data holds the exclusive worldwide rights to sell Ghostdrive technology to enterprises. Hardware partner: Eprom Data Systems Pte. Ltd.</span><span class="pg">06 / 10</span></div>
+</section>
+
+<!-- 07 PRODUCT -->
+<section class="slide">
+  <div class="hd"><span><span class="n">07</span> &nbsp;Product</span><span>Wise Office</span></div>
+  <div class="s3top" style="grid-template-columns:1.9fr 1fr">
+    <h1>Wise Office: private <span class="ai">AI</span><br><em>and a complete office around it.</em></h1>
+    <p class="lead">Sixteen products on one encrypted foundation, <b>sealed on the company’s devices with post-quantum encryption.</b> The keys never leave them.</p>
+  </div>
+  <div class="ap">
+    <div><div class="gh2"><span class="k a">01</span>Private <span class="ai">AI</span></div>
+      <div class="ai2"><i><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" > <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2" /> <circle cx="9" cy="7" r="4" /> <polyline points="16 11 18 13 22 9" /> </svg></i><div><b>Agents</b><span>Do routine company work, a person approves</span></div></div>
+      <div class="ai2"><i><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" > <path d="m7 11 2-2-2-2" /> <path d="M11 13h4" /> <rect width="18" height="18" x="3" y="3" rx="2" ry="2" /> </svg></i><div><b>Terminal</b><span>Command line for vault and agents</span></div></div>
+      <div class="ai2"><i><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" > <path d="M21 8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16Z" /> <path d="m3.3 7 8.7 5 8.7-5" /> <path d="M12 22V12" /> </svg></i><div><b>City</b><span>Shared skills for the company’s agents</span></div></div>
+      <div class="ai2"><i><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" > <rect width="16" height="16" x="4" y="4" rx="2" /> <rect width="6" height="6" x="9" y="9" rx="1" /> <path d="M15 2v2" /> <path d="M15 20v2" /> <path d="M2 15h2" /> <path d="M2 9h2" /> <path d="M20 15h2" /> <path d="M20 9h2" /> <path d="M9 2v2" /> <path d="M9 20v2" /> </svg></i><div><b>Private compute</b><span>Models on the company’s own hardware</span></div></div>
+    </div>
+    <div><div class="gh2"><span class="k a">02</span>Workspace</div>
+      <div class="ai2"><i><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" > <rect width="8" height="5" x="14" y="17" rx="1" /> <path d="M10 20H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h3.9a2 2 0 0 1 1.69.9l.81 1.2a2 2 0 0 0 1.67.9H20a2 2 0 0 1 2 2v2.5" /> <path d="M20 17v-2a2 2 0 1 0-4 0v2" /> </svg></i><div><b>Drive</b><span>Files encrypted on the device</span></div></div>
+      <div class="ai2"><i><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" > <path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z" /> <path d="M14 2v4a2 2 0 0 0 2 2h4" /> <path d="M10 9H8" /> <path d="M16 13H8" /> <path d="M16 17H8" /> </svg></i><div><b>Docs</b><span>Documents, sheets and PDF</span></div></div>
+      <div class="ai2"><i><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" > <path d="M13.4 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-7.4" /> <path d="M2 6h4" /> <path d="M2 10h4" /> <path d="M2 14h4" /> <path d="M2 18h4" /> <path d="M21.378 5.626a1 1 0 1 0-3.004-3.004l-5.01 5.012a2 2 0 0 0-.506.854l-.837 2.87a.5.5 0 0 0 .62.62l2.87-.837a2 2 0 0 0 .854-.506z" /> </svg></i><div><b>Notes</b><span>Private notes the <span class="ai">AI</span> can use</span></div></div>
+      <div class="ai2"><i><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" > <rect width="20" height="16" x="2" y="4" rx="2" /> <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7" /> </svg></i><div><b>Mail</b><span>Post-quantum encrypted mail</span></div></div>
+    </div>
+    <div><div class="gh2"><span class="k a">03</span>Collaboration</div>
+      <div class="ai2"><i><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" > <path d="m16 13 5.223 3.482a.5.5 0 0 0 .777-.416V7.87a.5.5 0 0 0-.752-.432L16 10.5" /> <rect x="2" y="6" width="14" height="12" rx="2" /> </svg></i><div><b>Meet</b><span>End-to-end encrypted calls</span></div></div>
+      <div class="ai2"><i><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" > <path d="m21 17-2.156-1.868A.5.5 0 0 0 18 15.5v.5a1 1 0 0 1-1 1h-2a1 1 0 0 1-1-1c0-2.545-3.991-3.97-8.5-4a1 1 0 0 0 0 5c4.153 0 4.745-11.295 5.708-13.5a2.5 2.5 0 1 1 3.31 3.284" /> <path d="M3 21h18" /> </svg></i><div><b>Sign</b><span>Verifiable e-signatures</span></div></div>
+      <div class="ai2"><i><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" > <rect width="20" height="5" x="2" y="3" rx="1" /> <path d="M4 8v11a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8" /> <path d="M10 12h4" /> </svg></i><div><b>Data Room</b><span>Deal rooms for sensitive files</span></div></div>
+      <div class="ai2"><i><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" > <path d="M3 5v14" /> <path d="M21 12H7" /> <path d="m15 18 6-6-6-6" /> </svg></i><div><b>Transfer</b><span>Large files, device to device</span></div></div>
+    </div>
+    <div><div class="gh2"><span class="k a">04</span>Security and operations</div>
+      <div class="ai2"><i><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" > <path d="M2.586 17.414A2 2 0 0 0 2 18.828V21a1 1 0 0 0 1 1h3a1 1 0 0 0 1-1v-1a1 1 0 0 1 1-1h1a1 1 0 0 0 1-1v-1a1 1 0 0 1 1-1h.172a2 2 0 0 0 1.414-.586l.814-.814a6.5 6.5 0 1 0-4-4z" /> <circle cx="16.5" cy="7.5" r=".5" fill="currentColor" /> </svg></i><div><b>Vault</b><span>Passwords and passkeys</span></div></div>
+      <div class="ai2"><i><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" > <path d="M19.07 4.93A10 10 0 0 0 6.99 3.34" /> <path d="M4 6h.01" /> <path d="M2.29 9.62A10 10 0 1 0 21.31 8.35" /> <path d="M16.24 7.76A6 6 0 1 0 8.23 16.67" /> <path d="M12 18h.01" /> <path d="M17.99 11.66A6 6 0 0 1 15.77 16.67" /> <circle cx="12" cy="12" r="2" /> <path d="m13.41 10.59 5.66-5.66" /> </svg></i><div><b>Radar</b><span>Alerts on leaks and new devices</span></div></div>
+      <div class="ai2"><i><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" > <polyline points="16 18 22 12 16 6" /> <polyline points="8 6 2 12 8 18" /> </svg></i><div><b>Code</b><span>Git and CI on own machines</span></div></div>
+      <div class="ai2"><i><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" > <path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z" /> <path d="m9 12 2 2 4-4" /> </svg></i><div><b>Managed deployment</b><span>We install and run it for you</span></div></div>
+    </div>
+  </div>
+  <div class="stt">
+    <div><b style="color:var(--live)">Done</b>Sixteen products on the Ghostdrive engine, open for testing</div>
+    <div><b style="color:var(--accent)">Now</b>First pilots: use cases and implementation in discussion</div>
+    <div><b style="color:var(--muted)">Next</b>Security testing, certification and the first paid rollouts</div>
+  </div>
+  <div class="ft"><span class="src">Wise Office is the enterprise layer of Ghostdrive technology, deployed and supported by Wise Data. wiseoffice.ai</span><span class="pg">07 / 10</span></div>
+</section>
+
+<!-- 08 GO-TO-MARKET -->
+<section class="slide">
+  <div class="hd"><span><span class="n">08</span> &nbsp;Go-to-market</span><span>Wise Office</span></div>
+  <h1>Start where a leak costs most.<br><em>Expand from there.</em></h1>
+  <div class="seg">
+    <div><span class="k a">Entry / Law firms</span><h3>Privilege that survives <span class="ai">AI</span>.</h3><p>Agents review NDAs and redline contracts for a lawyer to approve.</p><div class="num">$2,900</div><small>a month, 40-person firm</small></div>
+    <div><span class="k a">Entry / Family offices</span><h3>Discretion as a service.</h3><p>Reports and KYC packs drafted from the office’s own records.</p><div class="num">$990</div><small>a month, 20-person office</small></div>
+    <div><span class="k a">Expand / Corporate finance</span><h3>Month-end close in days.</h3><p>Agents reconcile and flag; every payment waits for approval.</p><div class="num">$9,900</div><small>a month, 300-person company</small></div>
+    <div><span class="k a">Expand / Regulated groups</span><h3>Banks, government, health.</h3><p>An isolated Sovereign deployment of their own.</p><div class="num">$40K+</div><small>a month, Sovereign</small></div>
+  </div>
+  <div class="mrow">
+    <div><div class="num">2,000+<sup>1</sup></div><span><b>Single family offices</b> in Singapore</span></div>
+    <div><div class="num">371K<sup>2</sup></div><span><b>Enterprises in Singapore,</b> then Indonesia and Malaysia</span></div>
+    <div><div class="num">$555B<sup>3</sup></div><span><b>Asia/Pacific <span class="ai">AI</span> spending</b> by 2030</span></div>
+    <div><div class="num">56%</div><span><b>Less than eight subscriptions</b> for a 50-person company</span></div>
+  </div>
+  <div class="ft"><span class="src">Channels: founder-led sales, hardware partner Eprom Data Systems, IT integrators and industry associations. US$ list prices, billed annually; one price per company. 1. MAS, end 2025. 2. Singapore Department of Statistics, 2025. 3. IDC, September 2026. Savings: eight services at US list prices for 50 people ($6,628 a month) vs Business ($2,900).</span><span class="pg">08 / 10</span></div>
+</section>
+
+<!-- 09 TEAM -->
+<section class="slide">
+  <div class="hd"><span><span class="n">09</span> &nbsp;Team</span><span>Wise Office</span></div>
+  <h1>The team behind Wise Data.<br><em>Security, growth and regulated markets.</em></h1>
+  <div class="cols tm">
+    <div><div class="nm"><span class="av">RT</span><div><h3>Roman Tykhovskyy</h3><div class="role">Founder and CTO</div></div></div>
+      <p class="story">Roman has spent more than 25 years building systems that must stay secure under attack, from cybersecurity and cloud to distributed networks and <span class="ai">AI</span> agents. He is the architect of Ghostdrive: keys never leave the user and no server has to be trusted.</p>
+      <ul><li><b>25+ years</b> in cybersecurity, <span class="ai">AI</span> and distributed systems</li><li><b>Architect</b> of the Ghostdrive engine</li><li><b>Leads 369 <span class="ai">AI</span> agents</b> in one engineering system</li></ul></div>
+    <div><div class="nm"><span class="av">DK</span><div><h3>Dmytro Kolomiitsev</h3><div class="role">Co-founder and CEO</div></div></div>
+      <p class="story">Dmytro builds companies at the intersection of <span class="ai">AI</span>, data and fintech and takes them from idea to market. He co-founded a fractional real-estate investment platform in Indonesia and an <span class="ai">AI</span>-native film production platform, where he ran operations as COO.</p>
+      <ul><li><b>Company building</b> and product commercialisation</li><li><b>Go-to-market</b> and partnerships across Asia</li><li><b>Launched a venture</b> in Indonesia, our next market</li></ul></div>
+    <div><div class="nm"><span class="av">SN</span><div><h3>Ng Soo Yong</h3><div class="role">Co-founder and CFO</div></div></div>
+      <p class="story">Soo Yong has spent more than 15 years in strategic management, regulation, risk and business development across energy, infrastructure, fintech and asset management in Asia. He founded an electricity retail company and sold it in 2017.</p>
+      <ul><li><b>Advisor</b> to the Monetary Authority of Singapore (2021)</li><li><b>Founder with an exit</b> in electricity retail (2017)</li><li><b>MBA</b>, Chicago Booth. <b>BEc</b>, National University of Singapore</li></ul></div>
+  </div>
+  <div class="brk"><span class="k a">How we build</span><p>One CTO directs <b>369 <span class="ai">AI</span> agents</b> across code, tests and documentation, with human review of what ships. <b>The round adds an enterprise sales lead and a solutions engineer.</b></p></div>
+  <div class="ft"><span class="src"></span><span class="pg">09 / 10</span></div>
+</section>
+
+<!-- 10 ASK -->
+<section class="slide">
+  <div class="hd"><span><span class="n">10</span> &nbsp;The ask</span><img src="assets/wisedata-logo.png" alt="Wise Data"></div>
+  <div class="as">
+    <div style="display:flex;flex-direction:column">
+      <h1 style="font-size:28pt">Raising US$1.0M pre-seed.<br><em>Trust first, then growth.</em></h1>
+      <p class="lead" style="font-size:10.2pt">18 months to earn enterprise certifications and turn pilots into paying companies. <b>Antler’s residency investment would be the first cheque.</b></p>
+      <div class="why" style="margin-top:5mm">
+        <div><em>01</em><div><b>Path to the first 100 clients</b><span>Introductions to regulated companies and channel partners in Singapore.</span></div></div>
+        <div><em>02</em><div><b>Our next markets</b><span>Antler’s Southeast Asia network across Indonesia and Malaysia.</span></div></div>
+        <div><em>03</em><div><b>The rest of the round</b><span>Co-investors for the pre-seed and a seed round in 2028.</span></div></div>
+      </div>
+      <div class="contact"><b>be@wisedata.sg</b><span>Dmytro Kolomiitsev, Co-founder and CEO, Wise Data</span></div>
+    </div>
+    <div style="display:flex;flex-direction:column">
+      <span class="k a">Use of funds, 18 months</span>
+      <div class="bud" style="margin-top:3mm">
+        <div><div class="num">30%<small>$300K</small></div><div><b>Trust and compliance</b><span>CREST penetration tests, bug bounty, signed and reproducible releases, CSA Cyber Trust mark, ISO 27001, export-control and PDPA work, enterprise contracts, insurance.</span><b class="mi">Milestones: Cyber Trust mark and first penetration test report by month 6, ISO 27001 by month 12</b></div></div>
+        <div><div class="num">47%<small>$470K</small></div><div><b>Go-to-market</b><span>Enterprise sales lead and solutions engineer, eight DGX Spark pilot units, events, channel partners, Indonesia and Malaysia entry.</span><b class="mi">Milestone: 100 paying companies and $440K MRR by the end of 2027</b></div></div>
+        <div><div class="num">23%<small>$230K</small></div><div><b>Engineering and operations</b><span>Compute for 369 <span class="ai">AI</span> agents, infrastructure, finance and legal operations, contingency.</span><b class="mi">Milestone: enterprise integrations for the first three use cases</b></div></div>
+      </div>
+    </div>
+  </div>
+  <div class="ft"><span class="src">Wise Office runs on the client’s premises and we hold no client data, so no cloud certifications are needed. Budget built from 2025–2026 market prices: CREST penetration tests S$15K–35K per scope, ISO 27001 audit $7.5K–40K. Detailed budget on request. Targets are planning figures, not a guaranteed forecast.</span><span class="pg">10 / 10</span></div>
+</section>
+</body>
+</html>

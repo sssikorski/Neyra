@@ -1,0 +1,10 @@
+# Signing packs with personal data: never commit (public repo)
+wise-pricing/legal/signing/
+
+# Prospect lists (commercial, keep out of the public repo)
+reports/Атакованные компании Сингапур Индонезия.*
+research_notes/Атакованные компании Сингапур Индонезия/
+reports/Аудиты Neyra Labs для B2B и B2G.*
+research_notes/Аудиты Neyra Labs для B2B и B2G/
+reports/Wise Data против конкурентов.*
+research_notes/Wise Data против конкурентов/
