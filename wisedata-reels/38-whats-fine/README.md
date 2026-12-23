@@ -1,4 +1,4 @@
-# Reel 38: Find the Fifty First (Wise Office)
+# Reel 38: Stop Checking What's Fine (Wise Office)
 
 9:16, 60 fps, dark spring style. For CFOs and heads of finance. Pain: people stay late to check invoices that were fine. Grew out of script 15. Build: `../spring/README.md`. Emotional scale: `emotion.json`; the peak is "and so is the office".
 

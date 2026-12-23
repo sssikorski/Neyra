@@ -1,10 +1,11 @@
 {
- "dur": 62.32,
- "t0": 0,
+ "dur": 56.7,
+ "t0": 0.03333333333333333,
  "cues": {
   "hook": {
    "start": 0.2,
-   "text": "",
+   "end": 5.247,
+   "text": "It's the last day of the month. And your finance team just ordered dinner.",
    "words": [
     [
      "It's",
@@ -12,621 +13,620 @@
     ],
     [
      "the",
-     0.585
+     0.414
     ],
     [
      "last",
-     0.969
+     0.574
     ],
     [
      "day",
-     1.354
+     0.894
     ],
     [
      "of",
-     1.738
+     1.414
     ],
     [
      "the",
-     2.123
+     1.734
     ],
     [
      "month.",
-     2.508
+     1.894
     ],
     [
      "And",
-     3.242
+     2.794
     ],
     [
      "your",
-     3.642
+     2.794
     ],
     [
      "finance",
-     4.042
+     3.054
     ],
     [
      "team",
-     4.442
+     3.614
     ],
     [
      "just",
-     4.842
+     3.934
     ],
     [
      "ordered",
-     5.242
+     4.294
     ],
     [
      "dinner.",
-     5.642
+     4.654
     ]
-   ],
-   "end": 6.042
+   ]
   },
   "pain": {
-   "start": 6.642,
-   "text": "",
+   "start": 5.847,
+   "end": 10.866,
+   "text": "Four hundred invoices. Fifty of them don't add up. And nobody knows which fifty.",
    "words": [
     [
      "Four",
-     6.642
+     5.932
     ],
     [
      "hundred",
-     7.042
+     6.152
     ],
     [
      "invoices.",
-     7.442
+     6.372
     ],
     [
      "Fifty",
-     7.842
+     7.712
     ],
     [
      "of",
-     8.242
+     7.812
     ],
     [
      "them",
-     8.642
+     8.012
     ],
     [
      "don't",
-     9.042
+     8.192
     ],
     [
      "add",
-     9.442
+     8.492
     ],
     [
      "up.",
-     9.842
+     8.672
     ],
     [
      "And",
-     10.242
+     9.092
     ],
     [
      "nobody",
-     10.642
+     9.292
     ],
     [
      "knows",
-     11.042
+     9.532
     ],
     [
      "which",
-     11.442
+     9.912
     ],
     [
      "fifty.",
-     11.842
+     10.212
     ]
-   ],
-   "end": 12.242
+   ]
   },
   "turn": {
-   "start": 12.842,
-   "text": "",
+   "start": 11.466,
+   "end": 15.544,
+   "text": "So you pay smart people to check the ones that were fine.",
    "words": [
     [
      "So",
-     12.842
+     11.466
     ],
     [
      "you",
-     13.242
+     11.951
     ],
     [
      "pay",
-     13.642
+     12.311
     ],
     [
      "smart",
-     14.042
+     12.631
     ],
     [
      "people",
-     14.442
+     13.071
     ],
     [
      "to",
-     14.842
+     13.451
     ],
     [
      "check",
-     15.242
+     13.691
     ],
     [
      "the",
-     15.642
+     13.951
     ],
     [
      "ones",
-     16.042
+     14.151
     ],
     [
      "that",
-     16.442
+     14.451
     ],
     [
      "were",
-     16.842
+     14.691
     ],
     [
      "fine.",
-     17.242
+     14.871
     ]
-   ],
-   "end": 17.642
+   ]
   },
   "agent": {
-   "start": 18.342,
-   "text": "",
+   "start": 16.244,
+   "end": 21.981,
+   "text": "In Wise Office, your finance agent reads every invoice, and checks it against the order and the ledger.",
    "words": [
     [
      "In",
-     18.342
+     16.244
     ],
     [
      "Wise",
-     18.699
+     16.452
     ],
     [
      "Office,",
-     19.057
+     16.832
     ],
     [
      "your",
-     19.414
+     17.492
     ],
     [
      "finance",
-     19.771
+     17.672
     ],
     [
      "agent",
-     20.128
+     18.092
     ],
     [
      "reads",
-     20.485
+     18.432
     ],
     [
      "every",
-     20.842
+     18.752
     ],
     [
      "invoice,",
-     21.199
+     19.132
     ],
     [
      "and",
-     21.557
+     19.572
     ],
     [
      "checks",
-     21.914
+     20.112
     ],
     [
      "it",
-     22.271
+     20.372
     ],
     [
      "against",
-     22.628
+     20.592
     ],
     [
      "the",
-     22.985
+     20.792
     ],
     [
      "order",
-     23.342
+     20.992
     ],
     [
      "and",
-     23.699
+     21.192
     ],
     [
      "the",
-     24.057
+     21.432
     ],
     [
      "ledger.",
-     24.414
+     21.572
     ]
-   ],
-   "end": 24.771
+   ]
   },
   "match": {
-   "start": 25.221,
-   "text": "",
+   "start": 22.431,
+   "end": 24.71,
+   "text": "Three hundred and fifty match. Done.",
    "words": [
     [
      "Three",
-     25.221
+     22.699
     ],
     [
      "hundred",
-     25.638
+     22.784
     ],
     [
      "and",
-     26.054
+     22.869
     ],
     [
      "fifty",
-     26.471
+     22.954
     ],
     [
      "match.",
-     26.888
+     23.039
     ],
     [
      "Done.",
-     27.304
+     24.119
     ]
-   ],
-   "end": 27.721
+   ]
   },
   "list": {
-   "start": 28.221,
-   "text": "",
+   "start": 25.21,
+   "end": 33.659,
+   "text": "And here are your fifty, each one with a reason: a wrong amount, a missing order, a supplier who billed you twice.",
    "words": [
     [
      "And",
-     28.221
+     25.238
     ],
     [
      "here",
-     28.578
+     25.518
     ],
     [
      "are",
-     28.935
+     25.878
     ],
     [
      "your",
-     29.292
+     26.278
     ],
     [
      "fifty,",
-     29.649
+     26.598
     ],
     [
      "each",
-     30.007
+     27.358
     ],
     [
      "one",
-     30.364
+     27.638
     ],
     [
      "with",
-     30.721
+     27.978
     ],
     [
      "a",
-     31.078
+     28.338
     ],
     [
      "reason:",
-     31.435
+     28.638
     ],
     [
      "a",
-     31.792
+     28.958
     ],
     [
      "wrong",
-     32.149
+     29.418
     ],
     [
      "amount,",
-     32.507
+     29.658
     ],
     [
      "a",
-     32.864
+     30.418
     ],
     [
      "missing",
-     33.221
+     30.538
     ],
     [
      "order,",
-     33.578
+     30.778
     ],
     [
      "a",
-     33.935
+     31.438
     ],
     [
      "supplier",
-     34.292
+     31.598
     ],
     [
      "who",
-     34.649
+     31.998
     ],
     [
      "billed",
-     35.007
+     32.458
     ],
     [
      "you",
-     35.364
+     32.818
     ],
     [
      "twice.",
-     35.721
+     33.038
     ]
-   ],
-   "end": 36.078
+   ]
   },
   "pay": {
-   "start": 36.678,
-   "text": "",
+   "start": 34.259,
+   "end": 37.137,
+   "text": "The payments are ready too, and they wait for your yes.",
    "words": [
     [
      "The",
-     36.678
+     34.301
     ],
     [
      "payments",
-     37.063
+     34.381
     ],
     [
      "are",
-     37.447
+     34.661
     ],
     [
      "ready",
-     37.832
+     34.901
     ],
     [
      "too,",
-     38.216
+     35.081
     ],
     [
      "and",
-     38.601
+     35.821
     ],
     [
      "they",
-     38.986
+     35.901
     ],
     [
      "wait",
-     39.37
+     36.041
     ],
     [
      "for",
-     39.755
+     36.201
     ],
     [
      "your",
-     40.14
+     36.421
     ],
     [
      "yes.",
-     40.524
+     36.541
     ]
-   ],
-   "end": 40.909
+   ]
   },
   "enc": {
-   "start": 41.509,
-   "text": "",
+   "start": 37.737,
+   "end": 42.384,
+   "text": "Salaries, margins and bank details stay encrypted, on hardware you own.",
    "words": [
     [
      "Salaries,",
-     41.509
+     37.954
     ],
     [
      "margins",
-     41.879
+     38.594
     ],
     [
      "and",
-     42.25
+     39.154
     ],
     [
      "bank",
-     42.62
+     39.254
     ],
     [
      "details",
-     42.99
+     39.474
     ],
     [
      "stay",
-     43.361
+     39.874
     ],
     [
      "encrypted,",
-     43.731
+     40.214
     ],
     [
      "on",
-     44.101
+     40.674
     ],
     [
      "hardware",
-     44.472
+     41.134
     ],
     [
      "you",
-     44.842
+     41.574
     ],
     [
      "own.",
-     45.212
+     41.834
     ]
-   ],
-   "end": 45.583
+   ]
   },
   "dream": {
-   "start": 46.383,
-   "text": "",
+   "start": 43.184,
+   "end": 49.595,
+   "text": "Now picture the last day of the month. It's six o'clock. The books are closed, and so is the office.",
    "words": [
     [
      "Now",
-     46.383
+     43.329
     ],
     [
      "picture",
-     46.8
+     43.389
     ],
     [
      "the",
-     47.216
+     43.649
     ],
     [
      "last",
-     47.633
+     44.009
     ],
     [
      "day",
-     48.05
+     44.229
     ],
     [
      "of",
-     48.466
+     44.529
     ],
     [
      "the",
-     48.883
+     44.669
     ],
     [
      "month.",
-     49.3
+     44.769
     ],
     [
      "It's",
-     49.716
+     45.329
     ],
     [
      "six",
-     50.133
+     45.529
     ],
     [
      "o'clock.",
-     50.55
+     45.689
     ],
     [
      "The",
-     51.466
+     46.689
     ],
     [
      "books",
-     51.921
+     46.769
     ],
     [
      "are",
-     52.375
+     46.969
     ],
     [
      "closed,",
-     52.83
+     47.149
     ],
     [
      "and",
-     53.284
+     47.869
     ],
     [
      "so",
-     53.739
+     48.109
     ],
     [
      "is",
-     54.193
+     48.429
     ],
     [
      "the",
-     54.648
+     48.649
     ],
     [
      "office.",
-     55.103
+     48.809
     ]
-   ],
-   "end": 55.557
+   ]
   },
   "brand": {
-   "start": 56.357,
-   "text": "",
+   "start": 50.395,
+   "end": 55.647,
+   "text": "Find the fifty first. Start with a free diagnosis at wisedata.sg.",
    "words": [
     [
      "Find",
-     56.357
+     50.686
     ],
     [
      "the",
-     56.812
+     50.686
     ],
     [
      "fifty",
-     57.266
+     50.966
     ],
     [
      "first.",
-     57.721
+     51.456
     ],
     [
      "Start",
-     58.575
+     52.366
     ],
     [
      "with",
-     58.96
+     52.566
     ],
     [
      "a",
-     59.345
+     52.766
     ],
     [
      "free",
-     59.729
+     52.866
     ],
     [
      "diagnosis",
-     60.114
+     53.086
     ],
     [
      "at",
-     60.498
+     53.566
     ],
     [
      "wisedata.sg.",
-     60.883
+     53.926
     ]
-   ],
-   "end": 61.268
+   ]
   }
  }
 }

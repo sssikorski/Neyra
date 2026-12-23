@@ -7,7 +7,7 @@
   "level": 6,
   "pace": 2.6,
   "pause_before": 0.2,
-  "direction": "Low, calm, confident voice, one senior finance person to another. A plain fact, a hint of dread, stress on 'last'.",
+  "direction": "Low, calm, confident voice, one senior finance person to another. Slow and deliberate, a plain fact with a hint of dread, stress on 'last'.",
   "gain": 0
  },
  {
@@ -84,7 +84,7 @@
   "level": 6,
   "pace": 2.6,
   "pause_before": 0.6,
-  "direction": "Low, calm, confident voice, one senior finance person to another. Calm and respectful, stress on 'your'.",
+  "direction": "Low, calm, confident voice, one senior finance person to another. Slow and unhurried, a clear pause after 'too', respectful, stress on 'your'.",
   "gain": 0
  },
  {
@@ -117,18 +117,18 @@
   "level": 9,
   "pace": 2.2,
   "pause_before": 0.5,
-  "direction": "Low, calm, confident voice, one senior finance person to another. Slow, warm and proud, a pause after 'closed', clean stress on 'office'.",
+  "direction": "Low, calm, confident voice, one senior finance person to another. Very slow, warm and proud, a full pause after 'closed', then the second half as a quiet smile, clean stress on 'office'.",
   "gain": 0.5
  },
  {
-  "id": "find",
+  "id": "stop",
   "cue": "brand",
-  "text": "Find the fifty first.",
+  "text": "Stop checking what's fine.",
   "viewer_feels": "решимость",
   "level": 8,
   "pace": 2.2,
   "pause_before": 0.8,
-  "direction": "Low, calm, confident voice, one senior finance person to another. Firm, slow and deliberate, stress on 'first'.",
+  "direction": "Low, calm, confident voice, one senior finance person to another. Firm, slow and deliberate, stress on 'fine'.",
   "gain": 0.3
  },
  {
