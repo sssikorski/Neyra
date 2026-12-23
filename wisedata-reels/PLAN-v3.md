@@ -145,7 +145,7 @@
 | Your best candidate said yes. To someone else. | укол, горькая улыбка | 8 | твёрдо, короткими фразами, пауза 0,5 с |
 | You liked them on Tuesday. Then it took four days to find a time, and a week to write the offer. | узнавание | 7 | спокойно, ровный темп, пауза 0,3 с |
 | The best people are never free for long. | тревога | 7 | тише, медленнее, пауза 0,6 с |
-| With OnWise, your hiring agent suggests three times. You pick one, and you meet on a video call, right there. | облегчение, интерес | 6 | легко, чуть быстрее, пауза 0,2 с |
+| With OnWise, your hiring agent finds three free slots. You pick one, and you meet on a video call, right there. | облегчение, интерес | 6 | легко, чуть быстрее, пауза 0,2 с |
 | The notes write themselves while you talk. And the offer is drafted before the coffee gets cold. | удовольствие | 7 | легко, чуть быстрее, пауза 0,2 с |
 | You check the number, you approve it, and they sign on their phone. | контроль | 7 | спокойно, ровный темп, пауза 0,3 с |
 | The call, the notes and the offer are all encrypted. | безопасность | 5 | спокойно, ровный темп, пауза 0,3 с |
