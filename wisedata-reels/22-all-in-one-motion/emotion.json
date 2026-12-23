@@ -1,0 +1,113 @@
+[
+ {
+  "id": "hook",
+  "cue": "hook",
+  "text": "To close one deal, you open a messenger, an inbox, a CRM, a signing tool, and a chatbot that has never heard of your company.",
+  "viewer_feels": "узнавание, усталость",
+  "level": 7,
+  "pace": 3.0,
+  "pause_before": 0.15,
+  "direction": "Dry and knowing, counting the tools one by one, deadpan irony on the last one.",
+  "gain": 0.2
+ },
+ {
+  "id": "onw",
+  "cue": "onw",
+  "text": "OnWise is one messenger with your whole company inside.",
+  "viewer_feels": "облегчение, интерес",
+  "level": 6,
+  "pace": 2.7,
+  "pause_before": 0.6,
+  "direction": "Calm, clear and confident, stress on 'one'.",
+  "gain": 0
+ },
+ {
+  "id": "team",
+  "cue": "team",
+  "text": "We build an AI copy of your business: a CEO agent, then Finance, Sales, Legal and more, each running its own team of agents.",
+  "viewer_feels": "удивление",
+  "level": 7,
+  "pace": 3.0,
+  "pause_before": 0.45,
+  "direction": "Lively and assured, each department named with a clean beat.",
+  "gain": 0.1
+ },
+ {
+  "id": "brain",
+  "cue": "brain",
+  "text": "Ask anything, and it answers from your files, your deals, your conversations.",
+  "viewer_feels": "контроль",
+  "level": 6,
+  "pace": 2.9,
+  "pause_before": 0.45,
+  "direction": "Clear and warm, steady rhythm.",
+  "gain": 0
+ },
+ {
+  "id": "ask",
+  "cue": "ask",
+  "text": "Now write one line: find us a buyer in Jakarta.",
+  "viewer_feels": "азарт",
+  "level": 7,
+  "pace": 2.7,
+  "pause_before": 0.5,
+  "direction": "Curious and quick, a small smile, as if typing it.",
+  "gain": 0.1
+ },
+ {
+  "id": "match",
+  "cue": "match",
+  "text": "Sales searches the network and brings you a match. You talk, you call, and the notes write themselves.",
+  "viewer_feels": "лёгкость",
+  "level": 6,
+  "pace": 3.0,
+  "pause_before": 0.45,
+  "direction": "Light and moving, things going well.",
+  "gain": 0
+ },
+ {
+  "id": "legal",
+  "cue": "legal",
+  "text": "Legal drafts the contract, and your agents settle the details with theirs, inside the limits you set.",
+  "viewer_feels": "уверенность",
+  "level": 6,
+  "pace": 3.0,
+  "pause_before": 0.45,
+  "direction": "Assured and precise, stress on 'the limits you set'.",
+  "gain": 0
+ },
+ {
+  "id": "enc",
+  "cue": "enc",
+  "text": "It's all encrypted, and nothing is signed or paid without you.",
+  "viewer_feels": "защищённость",
+  "level": 4,
+  "pace": 2.9,
+  "pause_before": 0.45,
+  "direction": "Quiet confidence, factual.",
+  "gain": -0.2
+ },
+ {
+  "id": "sign",
+  "cue": "sign",
+  "text": "You sign, and the deal closes in the chat where it began.",
+  "viewer_feels": "удовлетворение, пик ролика",
+  "level": 9,
+  "pace": 2.5,
+  "pause_before": 0.6,
+  "direction": "Low, certain and satisfied, full voice, unhurried.",
+  "gain": 0.4
+ },
+ {
+  "id": "brand",
+  "cue": "brand",
+  "text": "Your whole company, in one chat. See it at onwise.ai.",
+  "viewer_feels": "решимость",
+  "level": 7,
+  "pace": 2.7,
+  "pause_before": 1.0,
+  "direction": "Direct, warm and decisive, an invitation.",
+  "gain": 0.1,
+  "say": "Your whole company, in one chat. See it at onwise dot AI."
+ }
+]

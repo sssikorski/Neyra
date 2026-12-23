@@ -1,0 +1,124 @@
+[
+ {
+  "id": "hook",
+  "cue": "hook",
+  "text": "The most expensive assistant in your company is you.",
+  "viewer_feels": "укол, узнавание",
+  "level": 8,
+  "pace": 2.6,
+  "pause_before": 0.15,
+  "direction": "Dry and direct, a short beat before the last word, stress on 'you'.",
+  "gain": 0.3
+ },
+ {
+  "id": "chase",
+  "cue": "chase",
+  "text": "You chase the replies, you check the invoices, you answer at eleven at night, and the day you stop, everything stops.",
+  "viewer_feels": "усталость",
+  "level": 6,
+  "pace": 3.0,
+  "pause_before": 0.5,
+  "direction": "Sympathetic, tired rhythm that builds, then flat and serious on the last part.",
+  "gain": 0
+ },
+ {
+  "id": "job",
+  "cue": "job",
+  "text": "You built a company to be free, and it became the one job you can't quit.",
+  "viewer_feels": "правда, которая бьёт",
+  "level": 8,
+  "pace": 2.7,
+  "pause_before": 0.5,
+  "direction": "Honest and heavy, full weight on 'can't quit'.",
+  "gain": 0.4
+ },
+ {
+  "id": "out",
+  "cue": "out",
+  "text": "So let's take you out of the middle.",
+  "viewer_feels": "облегчение",
+  "level": 6,
+  "pace": 2.7,
+  "pause_before": 0.6,
+  "direction": "Calm and warm, a clear turn, a small smile.",
+  "gain": 0
+ },
+ {
+  "id": "lead",
+  "cue": "lead",
+  "text": "With OnWise, finance, sales and operations each get an AI lead. They read what comes in, prepare the next step, and keep working while you sleep.",
+  "viewer_feels": "интерес, порядок",
+  "level": 6,
+  "pace": 3.0,
+  "pause_before": 0.45,
+  "direction": "Clear and assured, steady and moving.",
+  "gain": 0
+ },
+ {
+  "id": "wake",
+  "cue": "wake",
+  "text": "You wake up, and forty-seven messages are now three decisions, with money and risk first.",
+  "viewer_feels": "удивление",
+  "level": 7,
+  "pace": 2.8,
+  "pause_before": 0.5,
+  "direction": "Bright and pleased, stress on 'three decisions'.",
+  "gain": 0.1
+ },
+ {
+  "id": "tap",
+  "cue": "tap",
+  "text": "You see what's at stake, you tap approve, and you get on with your day.",
+  "viewer_feels": "лёгкость",
+  "level": 6,
+  "pace": 3.0,
+  "pause_before": 0.4,
+  "direction": "Light and quick, easy confidence.",
+  "gain": 0
+ },
+ {
+  "id": "enc",
+  "cue": "enc",
+  "text": "It's all encrypted, and nothing is paid or signed without you.",
+  "viewer_feels": "защищённость",
+  "level": 4,
+  "pace": 2.9,
+  "pause_before": 0.4,
+  "direction": "Quiet confidence, factual.",
+  "gain": -0.2
+ },
+ {
+  "id": "pic",
+  "cue": "pic",
+  "text": "Now picture tonight. You put the phone away, the company keeps moving,",
+  "viewer_feels": "ожидание",
+  "level": 7,
+  "pace": 2.7,
+  "pause_before": 0.55,
+  "direction": "Inviting and slower, building quietly towards the next line.",
+  "gain": 0.1
+ },
+ {
+  "id": "free",
+  "cue": "pic",
+  "text": "and you are free.",
+  "viewer_feels": "свобода, пик ролика",
+  "level": 9,
+  "pace": 2.1,
+  "pause_before": 0.5,
+  "direction": "Low, certain and satisfied, full voice, a small smile.",
+  "gain": 0.4
+ },
+ {
+  "id": "brand",
+  "cue": "brand",
+  "text": "Give yourself the evening back. Get OnWise at onwise.ai.",
+  "viewer_feels": "решимость",
+  "level": 7,
+  "pace": 2.7,
+  "pause_before": 1.0,
+  "direction": "Direct, warm and decisive, an invitation.",
+  "gain": 0.1,
+  "say": "Give yourself the evening back. Get OnWise at onwise dot AI."
+ }
+]
