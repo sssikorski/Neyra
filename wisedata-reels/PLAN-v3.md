@@ -107,7 +107,7 @@
 
 ### 40. Pay the Price You Signed
 
-**Wise Office**, тёмный фон, около 63 с. Для кого: операционный директор, закупки, владелец.
+**Wise Office**, тёмный фон, около 59 с. Для кого: операционный директор, закупки, владелец.
 
 - **Боль:** Поставщик поднял цену, и узнали об этом из счёта. Если вообще узнали.
 - **Фраза на экране:** «Show me every supplier who charges more than we agreed.»
@@ -118,10 +118,10 @@
 | Текст | Чувство | Сила | Как читать |
 |---|---|---|---|
 | Your supplier raised the price. They told you in an invoice. | укол | 8 | твёрдо, короткими фразами, пауза 0,5 с |
-| You signed for one price, and you're paying another. It's small enough to miss, and it comes every month. | узнавание, досада | 7 | спокойно, ровный темп, пауза 0,3 с |
-| The contract is in one folder. The invoices are in another. And nobody reads both. | тревога | 8 | тише, медленнее, пауза 0,6 с |
+| You signed for one price, and you're paying another. It's small enough to miss, every month. | узнавание, досада | 7 | спокойно, ровный темп, пауза 0,3 с |
+| The contract is in one folder, the invoices in another, and nobody reads both. | тревога | 8 | тише, медленнее, пауза 0,6 с |
 | In Wise Office, you write one line: show me every supplier who charges more than we agreed. | интерес | 6 | спокойно, ровный темп, пауза 0,3 с |
-| Agents read the contracts, read the invoices, and put them side by side. | облегчение | 6 | легко, чуть быстрее, пауза 0,2 с |
+| Agents put every contract next to its invoices. | облегчение | 6 | легко, чуть быстрее, пауза 0,2 с |
 | And there's your list: the supplier, the price you signed, the price you pay, and the page that proves it. | контроль, азарт | 7 | твёрдо, короткими фразами, пауза 0,5 с |
 | The letter asking for a credit is drafted. It waits for your yes. | спокойная власть | 6 | спокойно, ровный темп, пауза 0,3 с |
 | Your contracts stay encrypted, on hardware you own. | безопасность | 5 | спокойно, ровный темп, пауза 0,3 с |
@@ -254,7 +254,7 @@
 **Wise Office**, тёмный фон, около 59 с. Для кого: CEO, владелец.
 
 - **Боль:** Вопрос на пять секунд стоит команде недели.
-- **Фраза на экране:** «Why did costs rise this month?»
+- **Фраза на экране:** «Why did costs rise?»
 - **Главный предмет:** вопрос из четырёх слов, который разбирает команду на части
 - **Что нового:** вопрос сам становится механизмом, без лишних карточек
 - **Подпись к посту:** Four words can cost your team a week.
