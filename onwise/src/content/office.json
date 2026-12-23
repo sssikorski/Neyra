@@ -101,9 +101,9 @@
     "featured": true,
     "facts": [
      "For 25 people and up",
-     "Agents set up around your workflows",
+     "Agents that follow your workflows",
      "Approval rules for each team",
-     "Set up on your own node"
+     "Can run on your own node"
     ],
     "example": {
      "label": "25 people, a month",
