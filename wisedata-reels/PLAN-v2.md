@@ -750,3 +750,7 @@ The five earlier OnWise reels are rebuilt in the style of `onwise-agent` (white,
 | 34 Gone by Friday | `34-by-friday-motion` | nothing |
 
 Reel 09 is not redone: its drafts were rejected and 22 covers the subject. No "Example data" label on any video from now on.
+
+### 35. Already Written (23 Dec 2026)
+
+**Wise Office**, dark spring style, 57 s, 60 fps, folder `35-already-written`. A new version of script 13. It takes the place of 12, "You Can't Ban It", which would have repeated Reel 30. Peak: "and your client is already reading yours."
