@@ -51,7 +51,7 @@
 |---|---|---|---|---|
 | 39 (готов) | [The Deal That Went Quiet](39-went-quiet/README.md) | OnWise | владелец, руководитель продаж | вернуть замолчавших клиентов |
 | 40 (готов) | [Pay the Price You Signed](40-price-you-signed/README.md) | Wise Office | операционный директор, закупки, владелец | сверить счета поставщиков с договорами |
-| 41 | Hire Them While They Still Want You | OnWise | владелец, HR-директор | закрыть вакансию: встреча, заметки, оффер |
+| 41 (готов) | [Hire Them While They Still Want You](41-hire-them/README.md) | OnWise | владелец, HR-директор | закрыть вакансию: встреча, заметки, оффер |
 
 **Волна 2. Время, за которое платят дважды**
 
