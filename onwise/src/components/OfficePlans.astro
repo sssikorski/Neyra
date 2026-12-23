@@ -1,5 +1,5 @@
 ---
-/** Wise Office plans: outcome, one price, what is different, one-off launch. All copy and prices in office.json (plans). */
+/** Wise Office plans: outcome, one price, what is different, one-time setup with an explanation. All copy and prices in office.json (plans). */
 import office from '../content/office.json';
 import pricing from '../content/pricing.json';
 const def = pricing.defaultCurrency as 'USD' | 'SGD';
@@ -19,11 +19,30 @@ const c = office.plans;
       </ul>
       <dl class="wp-sum">
         <div><dt>{p.example.label}</dt><dd><span data-price data-usd={p.example.USD} data-sgd={p.example.SGD}>{p.example[def]}</span></dd></div>
-        <div><dt>{p.launch.label}</dt><dd><span data-price data-usd={p.launch.USD} data-sgd={p.launch.SGD}>{p.launch[def]}</span></dd></div>
+        <div><dt><button type="button" class="wp-why" data-open={`setup-${p.id}`} aria-haspopup="dialog" aria-label={`${p.launch.label}, ${p.name}: what is it?`}>{p.launch.label}<svg aria-hidden="true" viewBox="0 0 18 18"><circle cx="9" cy="9" r="7.6" /><path d="M9 8.300v4.200M9 5.500v.1" /></svg></button></dt><dd><span data-price data-usd={p.launch.USD} data-sgd={p.launch.SGD}>{p.launch[def]}</span></dd></div>
       </dl>
     </article>
   ))}
 </div>
+{c.items.map((p: any) => (
+  <dialog id={`setup-${p.id}`} class="sheet m-auto w-[min(460px,calc(100vw-24px))] rounded-[28px] bg-card p-0 text-ink shadow-lift" aria-labelledby={`setup-${p.id}-h`}>
+    <div class="max-h-[calc(100dvh-24px)] overflow-y-auto p-6 sm:p-8">
+      <div class="flex items-center justify-between gap-4">
+        <span class="chip chip-neutral">{p.name}</span>
+        <button type="button" class="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-soft" data-close aria-label="Close"><svg width="14" height="14" viewBox="0 0 14 14" aria-hidden="true"><path d="M2 2l10 10M12 2L2 12" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></button>
+      </div>
+      <h2 id={`setup-${p.id}-h`} class="mt-4 text-[28px] leading-tight">{c.setup.title}</h2>
+      {p.id === 'enterprise' ? <p class="mt-1 text-[17px]">{c.setup.quoted}</p> : <p class="mt-1 text-[20px]"><span data-price data-usd={p.launch.USD} data-sgd={p.launch.SGD}>{p.launch[def]}</span></p>}
+      <p class="mt-4 text-pretty text-ink-2">{c.setup.text}</p>
+      <h3 class="mt-6 text-[16px]">{c.setup.gets}</h3>
+      <ul class="wp-facts wp-setup">
+        {(c.setup.plans as Record<string, string[]>)[p.id].map((f) => <li><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="8" class="wp-dot" /><path d="M4.8 8.2l2.1 2.1 4.3-4.5" /></svg><span>{f}</span></li>)}
+      </ul>
+      <p class="mt-6 text-pretty text-[14px] text-ink-2">{c.setup.not}</p>
+      <button type="button" class="btn btn-primary mt-6 w-full" data-close>{c.setup.close}</button>
+    </div>
+  </dialog>
+))}
 <div class="wp-gov">
   <p>{c.gov.text}</p>
   <p class="gov-links"><a href="#order" class="btn btn-secondary btn-sm" data-audience="bank">{c.gov.bank}</a><a href="#order" class="btn btn-secondary btn-sm" data-audience="government">{c.gov.government}</a></p>

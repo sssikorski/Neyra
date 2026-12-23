@@ -31,6 +31,19 @@
   "title": "Pay per person. Start with ten.",
   "lead": "All apps, all agents and OnWise Free in each plan. Choose how much we set up for you.",
   "featuredLabel": "Recommended",
+  "setup": {
+   "title": "One-time setup",
+   "text": "We set up your office before your team starts. You pay for it once, separately from the monthly price.",
+   "gets": "What we do",
+   "not": "Not included: hardware and outside AI providers you connect. You see their cost before you commit.",
+   "close": "Got it",
+   "plans": {
+    "team": ["Your company and roles", "Your AI departments", "OnWise for each person"],
+    "business": ["Your company, roles and AI departments", "Your first workflow, with agents set up around it", "Approval rules for each team", "Your own node"],
+    "enterprise": ["Your own nodes and AI models", "Setup together with your IT team", "Files moved, approval rules set, teams trained"]
+   },
+   "quoted": "Priced for your company, in the order form."
+  },
   "items": [
    {
     "id": "team",
@@ -57,7 +70,7 @@
      "SGD": "S$526.50"
     },
     "launch": {
-     "label": "Launch, once",
+     "label": "One-time setup",
      "USD": "US$1,500",
      "SGD": "S$2,025"
     }
@@ -89,7 +102,7 @@
      "SGD": "S$1,653.75"
     },
     "launch": {
-     "label": "Launch, first workflow included",
+     "label": "One-time setup",
      "USD": "US$4,900",
      "SGD": "S$6,615"
     }
@@ -121,7 +134,7 @@
      "SGD": "By order form"
     },
     "launch": {
-     "label": "Launch, once",
+     "label": "One-time setup",
      "USD": "Quoted",
      "SGD": "Quoted"
     }
@@ -787,7 +800,7 @@
   "price": "US$39",
   "unit": "per person a month",
   "line": "Office, agents and OnWise, in one place.",
-  "note": "Public US list prices per person, paid yearly, December 2026: Microsoft 365 Business Standard with Copilot Business, Slack Business+, ChatGPT Business Standard seat. Features differ. Names are trademarks of their owners. Wise Office Team, from 10 people, launch and hardware not included."
+  "note": "Public US list prices per person, paid yearly, December 2026: Microsoft 365 Business Standard with Copilot Business, Slack Business+, ChatGPT Business Standard seat. Features differ. Names are trademarks of their owners. Wise Office Team, from 10 people, one-time setup and hardware not included."
  },
  "member": {
   "kind": "Wise Office",
@@ -815,7 +828,7 @@
    }
   ],
   "cta": "See Wise Office plans",
-  "note": "Team plan, billed yearly. OnWise Free included. Launch is a one-off."
+  "note": "Team plan, billed yearly. OnWise Free included. Setup is paid once."
  },
  "audience": {
   "_comment": "Order and contact forms change with who is writing. Bank and government see no plans or prices.",
