@@ -1,0 +1,134 @@
+[
+ {
+  "id": "hook",
+  "cue": "hook",
+  "text": "The proposal that wins your next client is already written. Your team just can't find it.",
+  "viewer_feels": "укол, любопытство",
+  "level": 7,
+  "pace": 2.9,
+  "pause_before": 0.15,
+  "direction": "Direct and knowing, a slight smile. Stress on 'already written', then drier on the second sentence.",
+  "gain": 0.2
+ },
+ {
+  "id": "blank",
+  "cue": "blank",
+  "text": "So they start again from a blank page, and there goes the week.",
+  "viewer_feels": "усталость, узнавание",
+  "level": 5,
+  "pace": 2.9,
+  "pause_before": 0.45,
+  "direction": "Matter of fact, a little weary, stress on 'blank page'.",
+  "gain": -0.2
+ },
+ {
+  "id": "lost",
+  "cue": "lost",
+  "text": "And on Friday the client writes: sorry, we went with someone else.",
+  "viewer_feels": "холод, потеря",
+  "level": 7,
+  "pace": 2.8,
+  "pause_before": 0.45,
+  "direction": "Slower and lower, serious. Read the client's words politely and plainly.",
+  "gain": 0
+ },
+ {
+  "id": "late",
+  "cue": "late",
+  "text": "You weren't too expensive. You were late.",
+  "viewer_feels": "правда, которая бьёт",
+  "level": 8,
+  "pace": 2.4,
+  "pause_before": 0.5,
+  "direction": "Two short facts with full weight, calm and firm. Strong stress on 'late'.",
+  "gain": 0.5
+ },
+ {
+  "id": "turn",
+  "cue": "turn",
+  "text": "So stop starting from zero.",
+  "viewer_feels": "решимость, поворот",
+  "level": 6,
+  "pace": 2.7,
+  "pause_before": 0.55,
+  "direction": "Bright and certain, a clear turn upwards, stress on 'zero'.",
+  "gain": 0.3
+ },
+ {
+  "id": "line",
+  "cue": "line",
+  "text": "In Wise Office, you write one line: draft this from the last three we won.",
+  "viewer_feels": "интерес, лёгкость",
+  "level": 6,
+  "pace": 2.9,
+  "pause_before": 0.4,
+  "direction": "Confident and easy, a smile, stress on 'one line' and on 'won'.",
+  "gain": 0
+ },
+ {
+  "id": "work",
+  "cue": "work",
+  "text": "One agent studies the client, another finds the terms that worked, and a third one writes. A reviewer scores it, and anything below eighty-five goes back.",
+  "viewer_feels": "уверенность",
+  "level": 6,
+  "pace": 3.1,
+  "pause_before": 0.4,
+  "direction": "Brisk and rhythmic, building step by step, each agent distinct, then firm on 'goes back'.",
+  "gain": 0
+ },
+ {
+  "id": "sign",
+  "cue": "sign",
+  "text": "You make it yours, you approve it, and your client signs from a link.",
+  "viewer_feels": "контроль, гордость",
+  "level": 6,
+  "pace": 3.0,
+  "pause_before": 0.4,
+  "direction": "Assured and warm, stress on 'yours' and on 'signs'.",
+  "gain": 0.2
+ },
+ {
+  "id": "enc",
+  "cue": "enc",
+  "text": "Your prices and your past deals stay encrypted, on hardware you own.",
+  "viewer_feels": "защищённость",
+  "level": 4,
+  "pace": 2.9,
+  "pause_before": 0.4,
+  "direction": "Even, solid and calm, a plain fact. Stress on 'you own'.",
+  "gain": -0.3
+ },
+ {
+  "id": "pic",
+  "cue": "pic",
+  "text": "Now picture Monday. Everyone else is still looking for last year's file,",
+  "viewer_feels": "ожидание",
+  "level": 7,
+  "pace": 2.8,
+  "pause_before": 0.55,
+  "direction": "Warm and calm, painting a picture, unhurried, in a clear full voice.",
+  "gain": -0.2
+ },
+ {
+  "id": "read",
+  "cue": "pic",
+  "text": "and your client is already reading yours.",
+  "viewer_feels": "победа, пик ролика",
+  "level": 9,
+  "pace": 2.5,
+  "pause_before": 0.45,
+  "direction": "Simple, certain and proud, with a quiet smile. Clear full voice, clean stress on 'yours'.",
+  "gain": 0.6
+ },
+ {
+  "id": "brand",
+  "cue": "brand",
+  "text": "Be the first one they read. Start with a free diagnosis at wisedata.sg.",
+  "viewer_feels": "решимость",
+  "level": 7,
+  "pace": 2.8,
+  "pause_before": 1.0,
+  "direction": "Confident and warm, a clear call to act, with a smile.",
+  "gain": 0.4
+ }
+]

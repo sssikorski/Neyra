@@ -17,3 +17,7 @@ python ../spring/mk.py && node ../kit/render.mjs --events && node ../kit/render.
 FPS=60 node ../kit/render.mjs --part 0/4            # 0..3
 sh ../kit/finish.sh OUT.mp4
 ```
+
+## Dark theme
+
+Reels for Wise Data, Wise Office and Ghostdrive put `//THEME night` at the top of `body.js`. `night.js` then translates every colour, gives agents and people a rim of light and ends on the Wise Data logo and wisedata.sg. The scenes are written the same way as for the light theme. First used in `../35-already-written`.
