@@ -754,3 +754,7 @@ Reel 09 is not redone: its drafts were rejected and 22 covers the subject. No "E
 ### 35. Already Written (23 Dec 2026)
 
 **Wise Office**, dark spring style, 57 s, 60 fps, folder `35-already-written`. A new version of script 13. It takes the place of 12, "You Can't Ban It", which would have repeated Reel 30. Peak: "and your client is already reading yours."
+
+## Film 36: One Matter (Wise Office and OnWise for law firms), done
+
+88 s, 9:16, 60 fps. One arbitration in six chapters, white documents on dark blue, no cartoon people, the agent only as a small sign and at the end. See `36-one-matter/README.md`.
