@@ -5,7 +5,7 @@
 ## Facts
 
 - One agent writes, another reviews, below 85 the work goes back; nothing is sent or paid without approval: wisedata.sg.
-- The report and all numbers are examples, labelled "Example data".
+- The report and all numbers are examples.
 
 ## Emotional scale
 

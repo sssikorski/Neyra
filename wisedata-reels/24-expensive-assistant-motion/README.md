@@ -5,4 +5,4 @@
 ## Facts
 
 - An AI lead per department, overnight work, decisions with money and risk first, approval by a person: onwise.ai.
-- 47 messages, 3 decisions, S$14,000 and names are examples, labelled on screen.
+- 47 messages, 3 decisions, S$14,000 and names are examples.

@@ -30,3 +30,7 @@ Compared earlier and kept in `sheet/`: `strokes.js` (stroke eyes) and `detailed.
 ## The agent never changes
 
 Since 22 Dec 2026 the agent is always black and always the same shape; only its eyes and the symbols inside change. `pure.py` enforces it when `mk.py` builds a reel. Reels 28–30 were rendered before that.
+
+## No "Example data" label
+
+The videos are ads: never put "Example data" on them. A real market number keeps its source line.

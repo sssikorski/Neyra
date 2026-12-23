@@ -6,4 +6,4 @@
 
 - Agent departments, answers from files, deals and chats, partner search, call notes, contracts, agents settling details inside set limits, Face ID signing: onwise.ai.
 - "Encrypted", with no post-quantum claim.
-- Tidal Foods, amounts and dates are examples, labelled on screen.
+- Tidal Foods, amounts and dates are examples.

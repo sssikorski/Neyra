@@ -6,7 +6,7 @@
 
 - File versions, search over company material, access by permission, encryption on the device before a file moves: the Ghostdrive pages on wisedata.sg.
 - "Hybrid post-quantum" is said only about the key of a shared file.
-- The contract and the file names are examples, labelled "Example data".
+- The contract and the file names are examples.
 
 ## Emotional scale
 

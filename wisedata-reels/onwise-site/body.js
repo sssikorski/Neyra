@@ -102,7 +102,7 @@ function captions(t) { if (!CH) build(); for (const p of CH) { const a = Math.mi
 // ---------- the film ----------
 function draw(t) { CLAIMS = []; x.setTransform(1, 0, 0, 1, 0, 0); x.globalAlpha = 1; x.fillStyle = PAPER; x.fillRect(0, 0, c.width, c.height); x.setTransform(SC, 0, 0, SC, 0, 0);
   if (t < K.thi + .75) { hookS(t); dealNote(t); } windowS(t); if (t > K.enc - .1 && t < K.home + .3) encS(t); if (t > K.home) homeS(t); if (t > K.brand) endS(t); HERO(t); captions(t);
-  A(Math.min(1, leave(t, K.brand, .2)) * cl(t / .4), () => { if (M) T('Example data', 660, 2790, 32, { a: 'c', w: 400, c: '#A6A6A0', ls: 0 }); else T('Example data', 60, 1036, 22, { w: 400, c: '#A6A6A0', ls: 0 }); const k = M ? 74 : 44, y = M ? 170 : 58, w = TW('OnWise', k * .86, 600) + k * 1.2, l = M ? FX - w / 2 : 60; x.drawImage(IMG.mark, l, y - k / 2, k, k); U('OnWise', l + k * 1.2, y + 2, k * .86, { w: 600 }); }); }
+ }
 window.draw = t => draw(t);
 const img = s => new Promise((ok, no) => { const im = new Image(); im.onload = () => ok(im); im.onerror = no; im.src = s; });
 window.ready = (async () => { const J = await (await fetch('timeline_a.json')).json(); C = J.cues; DUR = J.dur; IMG.mark = await img('../brand/logos/onwise-mark-ink.png'); keys(); Object.assign(K, sound()); window.K = K; return DUR; })();

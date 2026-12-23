@@ -8,5 +8,5 @@ warm white sheet, one line of text, blue only as the accent.
 - **The character is always black and always the same shape.** Only its eyes and the symbols inside change.
   `pure()` in `mk.py` removes the tints, the "thinking" blob, the "disabled" outline and the squash from `../neo/cast.js`.
 - The window only scrolls; at "where it all began" it scrolls back to the first line of the deal.
-- Names and numbers are examples, labelled "Example data" on screen.
+- Names and numbers are examples on screen.
 - `embed.html`: code for the site (phone file under 768 px, desktop file above). Not tested on the live page.
