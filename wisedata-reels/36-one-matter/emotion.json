@@ -1,0 +1,167 @@
+[
+ {
+  "id": "matter",
+  "cue": "hook",
+  "text": "A new arbitration lands on your desk. Four thousand documents, six years of emails, and one condition from the client: nothing leaves the firm.",
+  "viewer_feels": "собранность, тяжесть дела",
+  "level": 6,
+  "pace": 2.7,
+  "pause_before": 0.2,
+  "direction": "Measured and assured, one senior professional briefing another. Factual, a clear pause before the condition, firm stress on 'nothing'.",
+  "gain": 0
+ },
+ {
+  "id": "ques",
+  "cue": "ques",
+  "text": "Your firm already has AI. The question is which matters you can use it on.",
+  "viewer_feels": "узнавание, сомнение",
+  "level": 7,
+  "pace": 2.7,
+  "pause_before": 0.6,
+  "direction": "Measured and assured, one senior professional briefing another. Direct and thoughtful, stress on 'which matters'.",
+  "gain": 0.2
+ },
+ {
+  "id": "ans",
+  "cue": "ans",
+  "text": "Wise Office runs on the firm's own server. The files are encrypted, the keys are yours, and outside AI stays off unless you connect it.",
+  "viewer_feels": "облегчение",
+  "level": 6,
+  "pace": 2.8,
+  "pause_before": 0.6,
+  "direction": "Measured and assured, one senior professional briefing another. Clear and solid, three plain facts, stress on 'own server' and 'yours'.",
+  "gain": 0
+ },
+ {
+  "id": "chr",
+  "cue": "chr",
+  "text": "Ask for a chronology. You get a first draft, and every entry opens the document it came from.",
+  "viewer_feels": "интерес",
+  "level": 5,
+  "pace": 2.8,
+  "pause_before": 0.7,
+  "direction": "Measured and assured, one senior professional briefing another. Practical, showing how it works, stress on 'every entry'.",
+  "gain": 0
+ },
+ {
+  "id": "chk",
+  "cue": "chr",
+  "text": "Your associate checks it, instead of typing it.",
+  "viewer_feels": "облегчение, лёгкость",
+  "level": 6,
+  "pace": 2.7,
+  "pause_before": 0.4,
+  "direction": "Measured and assured, one senior professional briefing another. Warm, a slight smile, stress on 'checks' and on 'typing'.",
+  "gain": 0.2
+ },
+ {
+  "id": "con",
+  "cue": "con",
+  "text": "Ask how the contract differs from your playbook. Each departure is flagged, for a lawyer to assess.",
+  "viewer_feels": "контроль",
+  "level": 5,
+  "pace": 2.8,
+  "pause_before": 0.7,
+  "direction": "Measured and assured, one senior professional briefing another. Practical and precise, stress on 'flagged'.",
+  "gain": 0
+ },
+ {
+  "id": "bri",
+  "cue": "bri",
+  "text": "Ask for a briefing. One agent writes, another reviews, and weak work goes back before you see it.",
+  "viewer_feels": "уверенность",
+  "level": 5,
+  "pace": 2.8,
+  "pause_before": 0.7,
+  "direction": "Measured and assured, one senior professional briefing another. Steady rhythm, step by step, firm on 'goes back'.",
+  "gain": 0
+ },
+ {
+  "id": "dec",
+  "cue": "bri",
+  "text": "Wise Office prepares. Lawyers decide.",
+  "viewer_feels": "уважение, достоинство",
+  "level": 8,
+  "pace": 2.3,
+  "pause_before": 0.5,
+  "direction": "Measured and assured, one senior professional briefing another. Two short sentences with full weight, calm and certain, stress on 'decide'.",
+  "gain": 0.4
+ },
+ {
+  "id": "red",
+  "cue": "out",
+  "text": "Redact a page, and what was under the black box is gone from the file.",
+  "viewer_feels": "спокойствие",
+  "level": 5,
+  "pace": 2.8,
+  "pause_before": 0.7,
+  "direction": "Measured and assured, one senior professional briefing another. Plain and exact, stress on 'gone'.",
+  "gain": 0
+ },
+ {
+  "id": "sig",
+  "cue": "out",
+  "text": "Send the engagement letter, and every step of the signature is recorded.",
+  "viewer_feels": "порядок",
+  "level": 5,
+  "pace": 2.8,
+  "pause_before": 0.45,
+  "direction": "Measured and assured, one senior professional briefing another. Plain and exact, stress on 'every step'.",
+  "gain": 0
+ },
+ {
+  "id": "call",
+  "cue": "call",
+  "text": "OnWise runs on the same server. After a call, it drafts what was decided, who promised what, and by when. You review it first.",
+  "viewer_feels": "лёгкость, порядок",
+  "level": 6,
+  "pace": 2.8,
+  "pause_before": 0.7,
+  "direction": "Measured and assured, one senior professional briefing another. Clear and easy, listing three things distinctly, stress on 'you' at the end.",
+  "gain": 0
+ },
+ {
+  "id": "log",
+  "cue": "log",
+  "text": "And when the client asks how AI was used on their matter, you have an answer. Every request that went beyond your own devices is in the log.",
+  "viewer_feels": "защищённость, готовность",
+  "level": 7,
+  "pace": 2.8,
+  "pause_before": 0.7,
+  "direction": "Measured and assured, one senior professional briefing another. Calm confidence, stress on 'you have an answer' and on 'in the log'.",
+  "gain": 0.2
+ },
+ {
+  "id": "file",
+  "cue": "fin",
+  "text": "The file stays in the firm.",
+  "viewer_feels": "спокойная сила, пик фильма",
+  "level": 9,
+  "pace": 2.4,
+  "pause_before": 0.8,
+  "direction": "Measured and assured, one senior professional briefing another. Low, calm and certain, full weight, clean stress on 'stays'.",
+  "gain": 0.5
+ },
+ {
+  "id": "judg",
+  "cue": "fin",
+  "text": "The judgment stays with the lawyer. And your best people get back to the argument.",
+  "viewer_feels": "гордость за профессию",
+  "level": 8,
+  "pace": 2.6,
+  "pause_before": 0.45,
+  "direction": "Measured and assured, one senior professional briefing another. Warm and proud, unhurried, stress on 'lawyer' and on 'argument'.",
+  "gain": 0.3
+ },
+ {
+  "id": "brand",
+  "cue": "brand",
+  "text": "Start with one closed matter, at wisedata.sg.",
+  "viewer_feels": "готовность попробовать",
+  "level": 6,
+  "pace": 2.6,
+  "pause_before": 1.0,
+  "direction": "Measured and assured, one senior professional briefing another. A calm, friendly invitation, stress on 'one'.",
+  "gain": 0.2
+ }
+]
