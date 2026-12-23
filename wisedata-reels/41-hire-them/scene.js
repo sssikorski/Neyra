@@ -170,8 +170,9 @@ const chair = (X, k = 1, a = 1) => A(a, () => at(X, FL, () => { x.scale(k, k); b
 // ---------- the yes, and the empty chair ----------
 function yes0(t) { if (t > K.pain + .4) return; const G = K.pain, o = 1 - EOUT(seg(t, G - .1, G + .15)), dn = 520 * EIN(seg(t, G - .15, G + .2)), go = tr(t, [[0, 0], [K.els, 1]], 1.25, .82);
   A(o, () => { chair(462); clipTo(FL, () => { person('vet', 214, FL + dn, 168, t, { seq: [[-9, 'happy'], [K.els + .15, 'surprised']], look: [1.1, 0] }); const p = spr(t - K.els - .1, 1.5, .8); if (p > .01) person('boss', 942 + 340 * (1 - p), FL + dn, 150, t, { seq: [[-9, 'happy']], look: [-1.1, 0] }); }); });
-  clipTo(FL, () => person('you', lerp(500, 690, go), FL + dn, 168, t, { seq: [[-9, 'happy']], look: [tr(t, [[0, -1], [K.els, 1.1]], 2, .8), 0], tilt: .05 * go })); A(o, () => desk0());
-  says(t, -1, G - .05, lerp(500, 670, go), 920, 'Yes!', 0, 92); }
+  clipTo(FL, () => person('you', lerp(500, 690, go), FL + dn, 168, t, { seq: [[-9, 'happy']], look: [tr(t, [[0, -1], [K.els, 1.1]], 2, .8), 0], tilt: .05 * go, jump: t < K.els })); A(o, () => desk0());
+  const cf = 1 - seg(t, K.els - .05, K.els + .2); if (cf > 0) A(cf, () => { for (let i = 0; i < 46; i++) { const v = .55 + hash(i + 5) * .5, y = 640 + ((hash(i) * 900 + t * 330 * v) % 900), X = 40 + hash(i + 60) * 1000 + 26 * Math.sin(t * 3 + i); A(cl((1540 - y) / 160) * cl((y - 640) / 80), () => at(X, y, () => { x.rotate(t * (2 + hash(i + 9) * 3) + i); x.scale(1, Math.cos(t * 5 + i)); box(-13, -8, 26, 16, 4, [BLUE, BLK, AMB, '#8FB4FF', '#A8D8B9'][i % 5]); })); } });
+  at(0, -10 * Math.abs(Math.sin(t * 4)) * cf, () => says(t, -1, G - .05, lerp(500, 670, go), 920, 'Yes!', 0, 92)); }
 // ---------- the days between hello and the offer ----------
 const DAY = [['Tue', 3], ['Wed', 4], ['Thu', 5], ['Fri', 6], ['Mon', 9], ['Tue', 10], ['Wed', 11], ['Thu', 12], ['Fri', 13], ['Mon', 16]];
 function days(t) { if (t < K.pain || t > K.drop + .3) return; const G = K.drop - .05, e = EIN(seg(t, G - .1, G + .2)), at4 = i => K.four + .05 + (i - 1) * .2, at5 = i => K.wek + .05 + (i - 5) * .2, p = spr(t - K.pain, 1.7, .72);
