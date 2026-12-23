@@ -80,8 +80,6 @@ Screens are real prototype screenshots (390x844 @2x, WebP). Replace a file to up
 | `public/screens/discover.webp` | Product (Profile and Discover) |
 | `public/screens/ceo.webp` | spare: CEO agent chat |
 
-Each phone has an "Example: Demo companies and data" caption. Turn it off with `caption={false}` once screens show real data.
-
 ## Switching from waitlist to real sign-up
 
 In `src/content/site.json` set `signup.mode` to `"link"` and `signup.url` to the sign-up URL (and `signInUrl`).

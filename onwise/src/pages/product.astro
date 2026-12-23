@@ -28,8 +28,7 @@ import c from '../content/product.json';
           </ul>
         </div>
         <div class={`reveal ${i % 2 ? 'md:order-1' : ''}`}>
-          <div class="phone-peek mx-auto max-w-[330px]"><PhoneFrame screen={s.screen as ScreenId} caption={false} /></div>
-          {i === 0 && <p class="mt-5 text-center text-[13px] text-ink-2"><span class="chip chip-example">Example</span> <span class="ml-1">Demo companies and data</span></p>}
+          <div class="phone-peek mx-auto max-w-[330px]"><PhoneFrame screen={s.screen as ScreenId} /></div>
         </div>
       </div>
     </section>

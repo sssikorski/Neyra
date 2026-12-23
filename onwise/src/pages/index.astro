@@ -46,7 +46,7 @@ const { hero, demo, outcomes, club, allInOne, story, limit, bento, compare, cont
             <li class={`hero-card hero-card-${i}`}>
               <Crew dept={(['sales', 'finance'] as const)[i]} size="42px" order={i} />
               <span class="min-w-0">
-                <span class="block text-[12px] font-semibold text-ink-2">{c.who} <span class="chip chip-example ml-1">Example</span></span>
+                <span class="block text-[12px] font-semibold text-ink-2">{c.who}</span>
                 <span class="block truncate text-[14px] font-semibold">{c.what}</span>
               </span>
               <span class={`hero-card-action ${c.action === 'Done' ? 'is-done' : ''}`}>{c.action}</span>
@@ -113,7 +113,6 @@ const { hero, demo, outcomes, club, allInOne, story, limit, bento, compare, cont
           <button type="button" class="story-pause" data-story-pause aria-pressed="false"><span class="sr-only">Pause</span><svg aria-hidden="true" viewBox="0 0 16 16" class="i-pause"><rect x="4" y="3" width="3" height="10" rx="1"/><rect x="9" y="3" width="3" height="10" rx="1"/></svg><svg aria-hidden="true" viewBox="0 0 16 16" class="i-play"><path d="M5 3.3v9.4c0 .6.7 1 1.2.6l7-4.7c.4-.3.4-.9 0-1.2l-7-4.7C5.7 2.3 5 2.7 5 3.3Z"/></svg></button>
         </div>
       </div>
-      <p class="mt-10 text-center text-[13px] text-ink-2"><span class="chip chip-example">Example</span> <span class="ml-1">Real app screens with demo companies and data.</span></p>
     </div>
   </section>
 
@@ -133,7 +132,7 @@ const { hero, demo, outcomes, club, allInOne, story, limit, bento, compare, cont
             <div class="bento-visual" aria-hidden="true">
               {t.id === 'terms' && (
                 <div class="mini">
-                  <p class="mini-head"><span>Product design sprint</span><span class="chip chip-example">Example</span></p>
+                  <p class="mini-head"><span>Product design sprint</span></p>
                   <div class="mini-row"><span>Four weeks, two rounds</span><span class="tag tag-ok">Agreed</span></div>
                   <div class="mini-row"><span>Fixed fee, half upfront</span><span class="tag tag-ok">Agreed</span></div>
                   <div class="mini-row term-row-flash"><span>Discount up to 4%</span><span class="term-flip"><span class="tag tag-open">Open</span><span class="tag tag-ok">Agreed</span></span></div>
@@ -141,7 +140,7 @@ const { hero, demo, outcomes, club, allInOne, story, limit, bento, compare, cont
               )}
               {t.id === 'steps' && (
                 <div class="mini">
-                  <p class="mini-head"><span>Kawan Logistics</span><span class="chip chip-example">Example</span></p>
+                  <p class="mini-head"><span>Kawan Logistics</span></p>
                   {['Estimate approved', 'Act signed', 'Shipment on its way'].map((s, j) => <div class="mini-row step-row" style={`--j:${j}`}><span>{s}</span><span class="step-tick">✓</span></div>)}
                 </div>
               )}
@@ -159,7 +158,7 @@ const { hero, demo, outcomes, club, allInOne, story, limit, bento, compare, cont
               )}
               {t.id === 'compare' && (
                 <div class="mini">
-                  <p class="mini-head"><span>Terms compared</span><span class="chip chip-example">Example</span></p>
+                  <p class="mini-head"><span>Terms compared</span></p>
                   <div class="cmp"><span></span><span class="cmp-h">You</span><span class="cmp-h">Them</span></div>
                   <div class="cmp"><span>Price</span><span>S$14k</span><span>S$14k</span></div>
                   <div class="cmp"><span>Delivery</span><span>14 days</span><span class="cmp-gap">21 days</span></div>
@@ -177,7 +176,7 @@ const { hero, demo, outcomes, club, allInOne, story, limit, bento, compare, cont
               )}
               {t.id === 'stand' && (
                 <div class="mini">
-                  <p class="mini-head"><span>Where things stand</span><span class="chip chip-example">Example</span></p>
+                  <p class="mini-head"><span>Where things stand</span></p>
                   {[['Last message', '14 days ago'], ['Promises', '1 owed to you'], ['Next meeting', 'Thu 10:00']].map(([k, v], j) => (
                     <div class="mini-row stand" style={`--j:${j}`}><span class="text-ink-2">{k}</span><b class="font-semibold">{v}</b></div>
                   ))}
@@ -229,7 +228,7 @@ const { hero, demo, outcomes, club, allInOne, story, limit, bento, compare, cont
           { src: 'Finance agent', t: 'Pay the Kinto Cloud invoice', d: 'S$4,200, due tomorrow.', b: 'Pay with Face ID' },
         ].map((c, i) => (
           <div class={`approve-card approve-card-${i}`}>
-            <p class="approve-top text-[12px] font-semibold text-ink-2"><Agent mood="needs" moods={['done']} size="44px" still /><span>{c.src} <span class="chip chip-example ml-1">Example</span></span></p>
+            <p class="approve-top text-[12px] font-semibold text-ink-2"><Agent mood="needs" moods={['done']} size="44px" still /><span>{c.src}</span></p>
             <p class="mt-1.5 text-[17px] font-semibold leading-tight tracking-[-0.02em] text-ink">{c.t}</p>
             <p class="mt-1 text-[14px] text-ink-2">{c.d}</p>
             <div class="mt-4 flex gap-2">

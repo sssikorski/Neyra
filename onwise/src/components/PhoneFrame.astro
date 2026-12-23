@@ -12,16 +12,14 @@ import type { ScreenId } from '../lib/screens';
 interface Props {
   screen: ScreenId;
   alt?: string;
-  caption?: string | false;
   class?: string;
   dark?: boolean;
 }
-const { screen, alt, caption = 'Demo companies and data', class: cls = '', dark = false } = Astro.props;
+const { screen, alt, class: cls = '', dark = false } = Astro.props;
 const s = (app.screens as Record<string, { bg: string; dbg?: string }>)[screen];
 ---
 <figure class={`phone-still ${cls}`}>
   <Device bg={s?.bg} dbg={s?.dbg} dark={dark}>
     <Screen id={screen} alt={alt} />
   </Device>
-  {caption && <figcaption class={`mt-5 text-center text-[13px] ${dark ? 'text-[#C5C9D3]' : 'text-ink-2'}`}><span class="chip chip-example">Example</span> <span class="ml-1">{caption}</span></figcaption>}
 </figure>

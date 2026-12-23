@@ -31,7 +31,7 @@ const drop = [-14, 9, -6, 12, -10, 7, 14, -8, 10];
           </div>
           <div class="crew-ui" aria-hidden="true">
             <div class="crew-sheet">
-              <p class="crew-sheet-h"><span>{d.head}</span><span class="chip chip-example">Example</span></p>
+              <p class="crew-sheet-h"><span>{d.head}</span></p>
               {d.rows.map(([t, s], j) => <p class="crew-line" style={`--j:${j}`}><span>{t}</span><span class:list={['crew-tag', s === 'Needs you' && 'is-you']}>{s}</span></p>)}
             </div>
             <p class="crew-say"><Crew dept={d.id as Dept} size="38px" sign /><span><b>{d.name}</b><span>{d.say}</span></span></p>

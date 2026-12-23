@@ -119,7 +119,6 @@
   .chip-live { background: rgb(var(--ok) / 0.1); color: var(--color-live); }
   .chip-accent { background: rgb(var(--acc) / 0.1); color: var(--accent-text); }
   .chip-neutral { background: var(--color-soft); color: var(--color-ink-2); }
-  .chip-example { background: var(--surface); color: var(--color-ink-2); box-shadow: inset 0 0 0 1px var(--color-line); height: 20px; padding: 0 8px; font-size: 11px; }
 
   .eyebrow {
     font-size: 13px;
@@ -1288,7 +1287,6 @@ html[data-theme="dark"] { --flat: #2A2B2F; --color-bg-top: #222326; }
     .demo[data-state="full"]:not(.is-paused) .demo-stage:not(:hover, :focus-within) .demo-ctl { opacity: 0; }
   }
 
-  .demo-note { margin-top: 10px; font-size: 13px; color: var(--color-ink-2); }
 
   @media (min-width: 768px) {
     .demo-stage { margin-top: 48px; }
