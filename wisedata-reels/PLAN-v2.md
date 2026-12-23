@@ -736,3 +736,17 @@
 - [Buffer, How the Instagram algorithm works](https://buffer.com/resources/instagram-algorithms/)
 - [Speed-to-lead statistics, checked](https://www.synapsa.ai/blog/speed-to-lead-statistics/)
 - Факты о продукте: wisedata.sg, прочитан 22 декабря 2026
+
+### OnWise reels in the spring style (23 Dec 2026)
+
+The five earlier OnWise reels are rebuilt in the style of `onwise-agent` (white, 60 fps, springs, words as the stage; kit in `spring/`). The older versions stay in their folders; use the new ones.
+
+| Reel | Folder | Changed in the text |
+|---|---|---|
+| 22 Your Whole Company, in One Chat | `22-all-in-one-motion` | shorter script, new voice with an emotional scale |
+| 24 The Most Expensive Assistant | `24-expensive-assistant-motion` | new voice with an emotional scale, ends on onwise.ai |
+| 27 The Free Bank | `27-free-bank-motion` | last line only, ends on onwise.ai |
+| 32 The Most Expensive Hour | `32-expensive-hour-motion` | nothing |
+| 34 Gone by Friday | `34-by-friday-motion` | nothing |
+
+Reel 09 is not redone: its drafts were rejected and 22 covers the subject. No "Example data" label on any video from now on.
