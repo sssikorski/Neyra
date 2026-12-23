@@ -1,14 +1,14 @@
 ---
 /**
  * A department's agent. Same black head as our main agent; the eyes turn into the sign of its job and back.
- * `sign` keeps the sign on (small avatars). In the department row the picked agent keeps it too.
+ * `sign` keeps the sign on (small avatars). In the department row a picked agent shows its sign at once, then goes on switching.
  */
 export type Dept = 'finance' | 'sales' | 'marketing' | 'people' | 'legal' | 'operations' | 'client' | 'it' | 'content';
 interface Props { dept: Dept; size?: string; order?: number; sign?: boolean; class?: string }
 const { dept, size = '96px', order = 0, sign = false, class: cls = '' } = Astro.props;
-// How each one looks at the world while it rests: counting, thrilled, amazed, happy, doubtful, calm, winking, watchful, dreaming.
+// How each one looks at the world while it rests: plain (our standard look), thrilled, amazed, happy, doubtful, calm, winking, watchful, dreaming.
 const EYES: Partial<Record<Dept, { e: number[][]; p: number[][]; clip?: string }>> = {
-  finance: { e: [[83, 114, 23], [117, 114, 23]], p: [[83, 121, 11], [117, 121, 11]] },
+  finance: { e: [[81.5, 120, 26], [118.5, 120, 26]], p: [[83.5, 122, 12.5], [121, 122, 12.5]] },
   marketing: { e: [[76, 106, 30], [124, 106, 30]], p: [[76, 106, 7], [124, 106, 7]] },
   legal: { e: [[80, 108, 27], [120, 108, 27]], p: [[80, 111, 13], [120, 111, 13]], clip: 'doubt' },
   it: { e: [[79, 110, 28], [121, 110, 28]], p: [[79, 110, 12], [121, 110, 12]], clip: 'slit' },

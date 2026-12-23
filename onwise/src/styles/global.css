@@ -1074,14 +1074,16 @@ html[data-theme="dark"] {
   .crew-eyes { opacity: 0; }
   .crew.is-live:not(.is-sign) .crew-eyes { animation: crew-eyes 10s calc(var(--o) * .45s - 2.4s) infinite both; }
   .crew.is-live:not(.is-sign) .crew-sign { animation: crew-sign 10s calc(var(--o) * .45s - 2.4s) infinite both; }
-  .crew-b[aria-pressed="true"] .crew.is-live .crew-eyes { animation: crew-shut .18s ease-in both; }
-  .crew-b[aria-pressed="true"] .crew.is-live .crew-sign { animation: crew-open .6s .14s var(--ease-spring) both; }
+  .crew-b.is-picked .crew.is-live .crew-eyes { animation: crew-eyes-now 10s -4.2s infinite both; }
+  .crew-b.is-picked .crew.is-live .crew-sign { animation: crew-sign-now 10s -4.2s infinite both; }
   @media (hover: hover) {
     .crew-b:hover .crew.is-live .crew-eyes { animation: crew-shut .18s ease-in both; }
     .crew-b:hover .crew.is-live .crew-sign { animation: crew-open .6s .14s var(--ease-spring) both; }
   }
   @keyframes crew-eyes { 0%, 42% { opacity: 1; transform: none; } 44% { opacity: 1; transform: scale(1.06, .06); } 44.1%, 91.9% { opacity: 0; transform: scale(1.06, .06); } 92% { opacity: 1; transform: scale(1.06, .06); } 94.5% { opacity: 1; transform: scale(.98, 1.06); } 96%, 100% { opacity: 1; transform: none; } }
   @keyframes crew-sign { 0%, 43.9% { opacity: 0; transform: scale(.9, .06); } 44% { opacity: 1; transform: scale(.9, .06); } 47% { opacity: 1; transform: scale(1.03, 1.1); } 49%, 90% { opacity: 1; transform: none; } 91.9% { opacity: 1; transform: scale(.9, .06); } 92%, 100% { opacity: 0; transform: scale(.9, .06); } }
+  @keyframes crew-eyes-now { 0%, 42% { opacity: 1; transform: none; } 44% { opacity: 1; transform: scale(1.06, .06); } 44.1%, 91.9% { opacity: 0; transform: scale(1.06, .06); } 92% { opacity: 1; transform: scale(1.06, .06); } 94.5% { opacity: 1; transform: scale(.98, 1.06); } 96%, 100% { opacity: 1; transform: none; } }
+  @keyframes crew-sign-now { 0%, 43.9% { opacity: 0; transform: scale(.9, .06); } 44% { opacity: 1; transform: scale(.9, .06); } 47% { opacity: 1; transform: scale(1.03, 1.1); } 49%, 90% { opacity: 1; transform: none; } 91.9% { opacity: 1; transform: scale(.9, .06); } 92%, 100% { opacity: 0; transform: scale(.9, .06); } }
   @keyframes crew-shut { from { opacity: 1; transform: none; } 99% { opacity: 1; transform: scale(1.06, .06); } to { opacity: 0; } }
   @keyframes crew-open { from { opacity: 0; transform: scale(.9, .06); } 1% { opacity: 1; } to { opacity: 1; transform: none; } }
 
@@ -1090,7 +1092,6 @@ html[data-theme="dark"] {
   /* each pair of eyes has its own temper */
   .crew-e, .crew-pp, .crew-wink { transform-origin: center; }
   .crew-winked { opacity: 0; }
-  .crew-finance.is-live .crew-pp { animation: crew-count 2.4s steps(1, end) infinite; }
   .crew-sales.is-live .crew-e { animation: ag-hop 1s ease-in-out infinite; }
   .crew-marketing.is-live .crew-e { animation: ag-wide 2.6s var(--ease-spring) infinite; }
   .crew-people.is-live .crew-e { animation: ag-giggle 2s ease-in-out infinite; }
@@ -1100,10 +1101,9 @@ html[data-theme="dark"] {
   .crew-client.is-live .crew-winked { animation: crew-winked 3.2s linear infinite; }
   .crew-it.is-live .crew-pp { animation: crew-scan 3.6s ease-in-out infinite; }
   .crew-content.is-live .crew-pp { animation: crew-dream 5s ease-in-out infinite; }
-  @keyframes crew-count { 0% { transform: translateX(-7px); } 25% { transform: translateX(-2px); } 50% { transform: translateX(3px); } 75% { transform: translateX(8px); } }
   @keyframes crew-yes { 0%, 50%, 100% { transform: none; } 62%, 80% { transform: translateY(7px); } 71% { transform: translateY(-1px); } }
-  @keyframes crew-wink { 0%, 55%, 85%, 100% { transform: none; } 60%, 80% { transform: scaleY(0); } }
-  @keyframes crew-winked { 0%, 58%, 82%, 100% { opacity: 0; } 59%, 81% { opacity: 1; } }
+  @keyframes crew-wink { 0%, 32%, 90%, 100% { transform: none; } 37%, 85% { transform: scaleY(0); } }
+  @keyframes crew-winked { 0%, 35%, 87%, 100% { opacity: 0; } 36%, 86% { opacity: 1; } }
   @keyframes crew-side { 0%, 40%, 100% { transform: translateX(5px); } 52%, 88% { transform: translateX(-9px); } }
   @keyframes crew-scan { 0%, 12%, 88%, 100% { transform: translateX(-13px); } 38%, 62% { transform: translateX(13px); } }
   @keyframes crew-dream { 0%, 100% { transform: translate(-6px, 0); } 50% { transform: translate(3px, -3px); } }

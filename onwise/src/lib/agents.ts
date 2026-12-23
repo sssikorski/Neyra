@@ -81,7 +81,7 @@ export function initAgents() {
     const panels = Array.from(root.querySelectorAll<HTMLElement>('[data-crew-panel]'));
     let timer = 0;
     const pick = (i: number) => {
-      btns.forEach((b, j) => b.setAttribute('aria-pressed', String(j === i)));
+      btns.forEach((b, j) => { b.setAttribute('aria-pressed', String(j === i)); b.classList.toggle('is-picked', j === i); });
       panels.forEach((p, j) => { p.hidden = j !== i; });
       const a = btns[i].querySelector<HTMLElement>('[data-agent]')!;
       a.classList.remove('is-pop');
