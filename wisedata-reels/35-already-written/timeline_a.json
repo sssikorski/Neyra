@@ -1,10 +1,11 @@
 {
- "dur": 59.9,
- "t0": 0,
+ "dur": 57.25,
+ "t0": 0.0,
  "cues": {
   "hook": {
    "start": 0.15,
-   "text": "",
+   "end": 4.655,
+   "text": "The proposal that wins your next client is already written. Your team just can't find it.",
    "words": [
     [
      "The",
@@ -12,680 +13,679 @@
     ],
     [
      "proposal",
-     0.495
+     0.285
     ],
     [
      "that",
-     0.84
+     0.645
     ],
     [
      "wins",
-     1.184
+     0.925
     ],
     [
      "your",
-     1.529
+     1.105
     ],
     [
      "next",
-     1.874
+     1.305
     ],
     [
      "client",
-     2.219
+     1.545
     ],
     [
      "is",
-     2.564
+     1.905
     ],
     [
      "already",
-     2.909
+     2.185
     ],
     [
      "written.",
-     3.253
+     2.525
     ],
     [
      "Your",
-     3.598
+     3.285
     ],
     [
      "team",
-     3.943
+     3.385
     ],
     [
      "just",
-     4.288
+     3.645
     ],
     [
      "can't",
-     4.633
+     3.925
     ],
     [
      "find",
-     4.978
+     4.285
     ],
     [
      "it.",
-     5.322
+     4.425
     ]
-   ],
-   "end": 5.667
+   ]
   },
   "blank": {
-   "start": 6.117,
-   "text": "",
+   "start": 5.105,
+   "end": 9.194,
+   "text": "So they start again from a blank page, and there goes the week.",
    "words": [
     [
      "So",
-     6.117
+     5.238
     ],
     [
      "they",
-     6.462
+     5.518
     ],
     [
      "start",
-     6.807
+     5.898
     ],
     [
      "again",
-     7.152
+     6.218
     ],
     [
      "from",
-     7.497
+     6.618
     ],
     [
      "a",
-     7.841
+     6.978
     ],
     [
      "blank",
-     8.186
+     7.138
     ],
     [
      "page,",
-     8.531
+     7.338
     ],
     [
      "and",
-     8.876
+     8.178
     ],
     [
      "there",
-     9.221
+     8.318
     ],
     [
      "goes",
-     9.566
+     8.478
     ],
     [
      "the",
-     9.91
+     8.698
     ],
     [
      "week.",
-     10.255
+     8.898
     ]
-   ],
-   "end": 10.6
+   ]
   },
   "lost": {
-   "start": 11.05,
-   "text": "",
+   "start": 9.644,
+   "end": 13.347,
+   "text": "And on Friday the client writes: sorry, we went with someone else.",
    "words": [
     [
      "And",
-     11.05
+     9.704
     ],
     [
      "on",
-     11.407
+     9.784
     ],
     [
      "Friday",
-     11.764
+     9.944
     ],
     [
      "the",
-     12.121
+     10.364
     ],
     [
      "client",
-     12.479
+     10.504
     ],
     [
      "writes:",
-     12.836
+     10.764
     ],
     [
      "sorry,",
-     13.193
+     11.824
     ],
     [
      "we",
-     13.55
+     12.164
     ],
     [
      "went",
-     13.907
+     12.264
     ],
     [
      "with",
-     14.264
+     12.424
     ],
     [
      "someone",
-     14.621
+     12.584
     ],
     [
      "else.",
-     14.979
+     12.864
     ]
-   ],
-   "end": 15.336
+   ]
   },
   "late": {
-   "start": 15.836,
-   "text": "",
+   "start": 13.847,
+   "end": 16.196,
+   "text": "You weren't too expensive. You were late.",
    "words": [
     [
      "You",
-     15.836
+     13.859
     ],
     [
      "weren't",
-     16.252
+     14.059
     ],
     [
      "too",
-     16.669
+     14.379
     ],
     [
      "expensive.",
-     17.086
+     14.539
     ],
     [
      "You",
-     17.502
+     15.399
     ],
     [
      "were",
-     17.919
+     15.619
     ],
     [
      "late.",
-     18.336
+     15.799
     ]
-   ],
-   "end": 18.752
+   ]
   },
   "turn": {
-   "start": 19.302,
-   "text": "",
+   "start": 16.746,
+   "end": 19.026,
+   "text": "So stop starting from zero.",
    "words": [
     [
      "So",
-     19.302
+     16.746
     ],
     [
      "stop",
-     19.673
+     16.973
     ],
     [
      "starting",
-     20.043
+     17.393
     ],
     [
      "from",
-     20.413
+     17.932
     ],
     [
      "zero.",
-     20.784
+     18.213
     ]
-   ],
-   "end": 21.154
+   ]
   },
   "line": {
-   "start": 21.554,
-   "text": "",
+   "start": 19.426,
+   "end": 24.242,
+   "text": "In Wise Office, you write one line: draft this from the last three we won.",
    "words": [
     [
      "In",
-     21.554
+     19.426
     ],
     [
      "Wise",
-     21.899
+     19.636
     ],
     [
      "Office,",
-     22.244
+     19.996
     ],
     [
      "you",
-     22.589
+     20.616
     ],
     [
      "write",
-     22.934
+     20.796
     ],
     [
      "one",
-     23.278
+     20.976
     ],
     [
      "line:",
-     23.623
+     21.256
     ],
     [
      "draft",
-     23.968
+     22.136
     ],
     [
      "this",
-     24.313
+     22.176
     ],
     [
      "from",
-     24.658
+     22.476
     ],
     [
      "the",
-     25.003
+     22.776
     ],
     [
      "last",
-     25.347
+     22.916
     ],
     [
      "three",
-     25.692
+     23.156
     ],
     [
      "we",
-     26.037
+     23.516
     ],
     [
      "won.",
-     26.382
+     23.736
     ]
-   ],
-   "end": 26.727
+   ]
   },
   "work": {
-   "start": 27.127,
-   "text": "",
+   "start": 24.642,
+   "end": 32.853,
+   "text": "One agent studies the client, another finds the terms that worked, and a third one writes. A reviewer scores it, and anything below eighty-five goes back.",
    "words": [
     [
      "One",
-     27.127
+     24.65
     ],
     [
      "agent",
-     27.449
+     24.85
     ],
     [
      "studies",
-     27.772
+     25.09
     ],
     [
      "the",
-     28.094
+     25.51
     ],
     [
      "client,",
-     28.417
+     25.71
     ],
     [
      "another",
-     28.74
+     26.31
     ],
     [
      "finds",
-     29.062
+     26.59
     ],
     [
      "the",
-     29.385
+     26.95
     ],
     [
      "terms",
-     29.707
+     27.15
     ],
     [
      "that",
-     30.03
+     27.39
     ],
     [
      "worked,",
-     30.352
+     27.55
     ],
     [
      "and",
-     30.675
+     28.01
     ],
     [
      "a",
-     30.998
+     28.21
     ],
     [
      "third",
-     31.32
+     28.35
     ],
     [
      "one",
-     31.643
+     28.57
     ],
     [
      "writes.",
-     31.965
+     28.79
     ],
     [
      "A",
-     32.288
+     29.11
     ],
     [
      "reviewer",
-     32.611
+     29.59
     ],
     [
      "scores",
-     32.933
+     29.87
     ],
     [
      "it,",
-     33.256
+     30.25
     ],
     [
      "and",
-     33.578
+     30.79
     ],
     [
      "anything",
-     33.901
+     30.85
     ],
     [
      "below",
-     34.223
+     31.19
     ],
     [
      "eighty-five",
-     34.546
+     31.55
     ],
     [
      "goes",
-     34.869
+     31.95
     ],
     [
      "back.",
-     35.191
+     32.41
     ]
-   ],
-   "end": 35.514
+   ]
   },
   "sign": {
-   "start": 35.914,
-   "text": "",
+   "start": 33.253,
+   "end": 37.438,
+   "text": "You make it yours, you approve it, and your client signs from a link.",
    "words": [
     [
      "You",
-     35.914
+     33.268
     ],
     [
      "make",
-     36.247
+     33.468
     ],
     [
      "it",
-     36.58
+     33.648
     ],
     [
      "yours,",
-     36.914
+     33.828
     ],
     [
      "you",
-     37.247
+     34.588
     ],
     [
      "approve",
-     37.58
+     34.788
     ],
     [
      "it,",
-     37.914
+     35.128
     ],
     [
      "and",
-     38.247
+     35.508
     ],
     [
      "your",
-     38.58
+     35.708
     ],
     [
      "client",
-     38.914
+     35.888
     ],
     [
      "signs",
-     39.247
+     36.228
     ],
     [
      "from",
-     39.58
+     36.648
     ],
     [
      "a",
-     39.914
+     37.008
     ],
     [
      "link.",
-     40.247
+     37.128
     ]
-   ],
-   "end": 40.58
+   ]
   },
   "enc": {
-   "start": 40.98,
-   "text": "",
+   "start": 37.838,
+   "end": 42.03,
+   "text": "Your prices and your past deals stay encrypted, on hardware you own.",
    "words": [
     [
      "Your",
-     40.98
+     37.885
     ],
     [
      "prices",
-     41.325
+     37.985
     ],
     [
      "and",
-     41.67
+     38.345
     ],
     [
      "your",
-     42.015
+     38.825
     ],
     [
      "past",
-     42.36
+     38.985
     ],
     [
      "deals",
-     42.705
+     39.205
     ],
     [
      "stay",
-     43.049
+     39.525
     ],
     [
      "encrypted,",
-     43.394
+     40.025
     ],
     [
      "on",
-     43.739
+     40.525
     ],
     [
      "hardware",
-     44.084
+     40.965
     ],
     [
      "you",
-     44.429
+     41.365
     ],
     [
      "own.",
-     44.774
+     41.605
     ]
-   ],
-   "end": 45.118
+   ]
   },
   "pic": {
-   "start": 45.668,
-   "text": "",
+   "start": 42.58,
+   "end": 50.37,
+   "text": "Now picture Monday. Everyone else is still looking for last year's file, and your client is already reading yours.",
    "words": [
     [
      "Now",
-     45.668
+     42.891
     ],
     [
      "picture",
-     46.025
+     42.891
     ],
     [
      "Monday.",
-     46.383
+     43.311
     ],
     [
      "Everyone",
-     46.74
+     44.591
     ],
     [
      "else",
-     47.097
+     44.831
     ],
     [
      "is",
-     47.454
+     45.091
     ],
     [
      "still",
-     47.811
+     45.291
     ],
     [
      "looking",
-     48.168
+     45.491
     ],
     [
      "for",
-     48.525
+     45.731
     ],
     [
      "last",
-     48.883
+     45.911
     ],
     [
      "year's",
-     49.24
+     46.171
     ],
     [
      "file,",
-     49.597
+     46.511
     ],
     [
      "and",
-     50.404
+     47.191
     ],
     [
      "your",
-     50.804
+     47.551
     ],
     [
      "client",
-     51.204
+     47.711
     ],
     [
      "is",
-     51.604
+     48.171
     ],
     [
      "already",
-     52.004
+     48.471
     ],
     [
      "reading",
-     52.404
+     49.011
     ],
     [
      "yours.",
-     52.804
+     49.551
     ]
-   ],
-   "end": 53.204
+   ]
   },
   "brand": {
-   "start": 54.204,
-   "text": "",
+   "start": 51.37,
+   "end": 56.202,
+   "text": "Be the first one they read. Start with a free diagnosis at wisedata.sg.",
    "words": [
     [
      "Be",
-     54.204
+     51.37
     ],
     [
      "the",
-     54.561
+     51.483
     ],
     [
      "first",
-     54.918
+     51.623
     ],
     [
      "one",
-     55.275
+     51.823
     ],
     [
      "they",
-     55.633
+     52.043
     ],
     [
      "read.",
-     55.99
+     52.183
     ],
     [
      "Start",
-     56.347
+     52.903
     ],
     [
      "with",
-     56.704
+     53.023
     ],
     [
      "a",
-     57.061
+     53.163
     ],
     [
      "free",
-     57.418
+     53.283
     ],
     [
      "diagnosis",
-     57.775
+     53.483
     ],
     [
      "at",
-     58.133
+     53.943
     ],
     [
      "wisedata.sg.",
-     58.49
+     54.343
     ]
-   ],
-   "end": 58.847
+   ]
   }
  }
 }
