@@ -1,0 +1,156 @@
+[
+ {
+  "id": "str",
+  "cue": "hook",
+  "text": "Every business on this street is losing money in the same place.",
+  "viewer_feels": "любопытство",
+  "level": 7,
+  "pace": 2.6,
+  "pause_before": 0.2,
+  "direction": "Dry and calm, letting the listener in on a secret, stress on 'every' and on 'same place'.",
+  "gain": 0
+ },
+ {
+  "id": "cha",
+  "cue": "hook",
+  "text": "In a chat.",
+  "viewer_feels": "укол",
+  "level": 8,
+  "pace": 2.0,
+  "pause_before": 0.5,
+  "direction": "Low, dry and honest, slow, stress on 'chat'.",
+  "gain": 0.3
+ },
+ {
+  "id": "tes",
+  "cue": "pain",
+  "text": "One study tested more than two thousand companies. Almost one in four never answered a new customer at all.",
+  "viewer_feels": "тревога",
+  "level": 8,
+  "pace": 2.6,
+  "pause_before": 0.6,
+  "direction": "Warm, confident, conversational, one business owner to another. Serious, clear, stress on 'one in four' and on 'never'.",
+  "gain": 0
+ },
+ {
+  "id": "los",
+  "cue": "loss",
+  "text": "Lose just one customer a week, at two thousand dollars each, and that's a hundred thousand a year.",
+  "viewer_feels": "шок",
+  "level": 8,
+  "pace": 2.5,
+  "pause_before": 0.6,
+  "direction": "Slow and clear, simple arithmetic said aloud, full weight on 'a hundred thousand a year'.",
+  "gain": 0.2
+ },
+ {
+  "id": "onw",
+  "cue": "onw",
+  "text": "OnWise is one messenger, with your AI team inside. And it works behind every door.",
+  "viewer_feels": "облегчение",
+  "level": 7,
+  "pace": 2.7,
+  "pause_before": 0.8,
+  "direction": "Warm, confident, conversational, one business owner to another. Brighter and lighter, stress on 'one messenger' and on 'every door'.",
+  "gain": 0.1
+ },
+ {
+  "id": "pro",
+  "cue": "pro",
+  "text": "The property agency gets a question at ten at night. The reply is drafted a minute later.",
+  "viewer_feels": "удовольствие",
+  "level": 6,
+  "pace": 2.8,
+  "pause_before": 0.5,
+  "direction": "Warm, confident, conversational, one business owner to another. Light and practical, stress on 'a minute later'.",
+  "gain": 0
+ },
+ {
+  "id": "res",
+  "cue": "res",
+  "text": "At the restaurant, a message becomes an order, with a price and a date.",
+  "viewer_feels": "интерес",
+  "level": 6,
+  "pace": 2.8,
+  "pause_before": 0.35,
+  "direction": "Warm, confident, conversational, one business owner to another. Light, a little quicker, stress on 'order'.",
+  "gain": 0
+ },
+ {
+  "id": "bui",
+  "cue": "bui",
+  "text": "On the building site, extra work agreed on a call is written down, so it gets paid.",
+  "viewer_feels": "азарт",
+  "level": 7,
+  "pace": 2.8,
+  "pause_before": 0.35,
+  "direction": "Warm, confident, conversational, one business owner to another. Pleased, stress on 'written down' and on 'paid'.",
+  "gain": 0
+ },
+ {
+  "id": "exp",
+  "cue": "exp",
+  "text": "The exporter's call is translated live.",
+  "viewer_feels": "азарт",
+  "level": 7,
+  "pace": 2.8,
+  "pause_before": 0.35,
+  "direction": "Warm, confident, conversational, one business owner to another. Quick and bright, stress on 'live'.",
+  "gain": 0
+ },
+ {
+  "id": "stu",
+  "cue": "stu",
+  "text": "And the studio's contract is signed, right in the chat.",
+  "viewer_feels": "радость",
+  "level": 7,
+  "pace": 2.8,
+  "pause_before": 0.35,
+  "direction": "Warm, confident, conversational, one business owner to another. Quick and bright, landing on 'right in the chat'.",
+  "gain": 0
+ },
+ {
+  "id": "enc",
+  "cue": "ctl",
+  "text": "You approve what matters, and every chat is encrypted.",
+  "viewer_feels": "контроль",
+  "level": 5,
+  "pace": 2.6,
+  "pause_before": 0.5,
+  "direction": "Warm, confident, conversational, one business owner to another. Calm and solid, stress on 'you approve' and on 'encrypted'.",
+  "gain": 0
+ },
+ {
+  "id": "doo",
+  "cue": "dream",
+  "text": "Now picture your own door. You lock it at six. And not one customer is forgotten.",
+  "viewer_feels": "тепло, пик",
+  "level": 9,
+  "pace": 2.1,
+  "pause_before": 0.8,
+  "direction": "Slow and warm, unhurried, a real pause after each sentence, a smile in the voice on 'not one customer is forgotten'.",
+  "gain": 0.3
+ },
+ {
+  "id": "sto",
+  "cue": "brand",
+  "text": "Whatever you sell, stop losing it in a chat.",
+  "viewer_feels": "решимость",
+  "level": 8,
+  "pace": 2.4,
+  "pause_before": 1.5,
+  "direction": "Low, calm and firm, deliberate, stress on 'stop'.",
+  "gain": 0.3
+ },
+ {
+  "id": "get",
+  "cue": "brand",
+  "text": "Get OnWise at onwise.ai.",
+  "viewer_feels": "уверенность",
+  "level": 6,
+  "pace": 2.5,
+  "pause_before": 0.4,
+  "direction": "Warm, confident, conversational, one business owner to another. Friendly and clear invitation.",
+  "gain": 0
+ }
+]
