@@ -1,0 +1,101 @@
+[
+ {
+  "id": "on",
+  "cue": "hook",
+  "text": "On the third of September, three of the world's biggest AI services went down at the same time.",
+  "viewer_feels": "шок",
+  "level": 8,
+  "pace": 2.6,
+  "pause_before": 0.2,
+  "direction": "Calm, measured and authoritative, a senior executive speaking quietly to a board, unhurried, no salesmanship. Like the first line of a news report, stress on 'at the same time'.",
+  "gain": 0
+ },
+ {
+  "id": "eve",
+  "cue": "why",
+  "text": "Every company that depended on them did the same thing. It waited.",
+  "viewer_feels": "бессилие",
+  "level": 7,
+  "pace": 2.4,
+  "pause_before": 0.6,
+  "direction": "Calm, measured and authoritative, a senior executive speaking quietly to a board, unhurried, no salesmanship. A real pause before 'It waited', flat.",
+  "gain": 0
+ },
+ {
+  "id": "two",
+  "cue": "loss",
+  "text": "Two hundred people, one hour each. That's two hundred hours of salary, with nothing to show for it.",
+  "viewer_feels": "потеря",
+  "level": 8,
+  "pace": 2.5,
+  "pause_before": 0.6,
+  "direction": "Calm, measured and authoritative, a senior executive speaking quietly to a board, unhurried, no salesmanship. Plain arithmetic said aloud, full weight on 'two hundred hours of salary'.",
+  "gain": 0.1
+ },
+ {
+  "id": "whe",
+  "cue": "rent",
+  "text": "When you rent intelligence, you also rent its outages, its prices and its rules.",
+  "viewer_feels": "осознание",
+  "level": 7,
+  "pace": 2.4,
+  "pause_before": 0.6,
+  "direction": "Calm, measured and authoritative, a senior executive speaking quietly to a board, unhurried, no salesmanship. Stress on 'rent', then an even list of three.",
+  "gain": 0
+ },
+ {
+  "id": "own",
+  "cue": "turn",
+  "text": "Wise Data runs AI on hardware you own. It can begin with one small machine, and grow to your own GPU servers.",
+  "viewer_feels": "облегчение",
+  "level": 5,
+  "pace": 2.6,
+  "pause_before": 0.8,
+  "direction": "Calm, measured and authoritative, a senior executive speaking quietly to a board, unhurried, no salesmanship. A little brighter, stress on 'you own'.",
+  "gain": 0
+ },
+ {
+  "id": "enc",
+  "cue": "enc",
+  "text": "Your files are encrypted. Outside models stay off, unless you connect one.",
+  "viewer_feels": "контроль",
+  "level": 5,
+  "pace": 2.4,
+  "pause_before": 0.5,
+  "direction": "Calm, measured and authoritative, a senior executive speaking quietly to a board, unhurried, no salesmanship. Solid, stress on 'off' and on 'you'.",
+  "gain": 0
+ },
+ {
+  "id": "pic",
+  "cue": "dream",
+  "text": "Picture the next outage. The connection drops, and your agents keep working.",
+  "viewer_feels": "спокойствие, пик",
+  "level": 8,
+  "pace": 2.2,
+  "pause_before": 0.8,
+  "direction": "Calm, measured and authoritative, a senior executive speaking quietly to a board, unhurried, no salesmanship. Slower and warmer, a pause after 'drops', quiet pride on 'keep working'.",
+  "gain": 0.2
+ },
+ {
+  "id": "ans",
+  "cue": "brand",
+  "text": "Own what you depend on.",
+  "viewer_feels": "решимость",
+  "level": 7,
+  "pace": 2.3,
+  "pause_before": 1.4,
+  "direction": "Calm, measured and authoritative, a senior executive speaking quietly to a board, unhurried, no salesmanship. Low and firm, stress on 'own'.",
+  "gain": 0.2
+ },
+ {
+  "id": "dem",
+  "cue": "brand",
+  "text": "Start with a free diagnosis at wisedata.sg.",
+  "viewer_feels": "уверенность",
+  "level": 5,
+  "pace": 2.5,
+  "pause_before": 0.5,
+  "direction": "Calm, measured and authoritative, a senior executive speaking quietly to a board, unhurried, no salesmanship. A courteous, composed invitation.",
+  "gain": 0
+ }
+]

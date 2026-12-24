@@ -1,0 +1,9 @@
+Some of the data being stolen today can't be read yet. The people taking it are prepared to wait.
+Singapore's cyber agency expects it's already happening: take encrypted data now, and open it when quantum computers are ready.
+A contract you sign today, confidential for ten years, has to hold until twenty thirty-six.
+Client records. Patents. Government files.
+Wise Data is designed for that transition. When you share a file in Ghostdrive, its key is protected twice: by today's encryption, and by post-quantum encryption.
+An attacker would have to break both.
+And your files stay encrypted, on hardware you own.
+Picture twenty thirty-six. A client asks if that contract is still private. You planned for that question ten years ago.
+Protect what has to last. Start with a free diagnosis at wisedata.sg.

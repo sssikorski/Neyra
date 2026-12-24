@@ -1,0 +1,101 @@
+[
+ {
+  "id": "tea",
+  "cue": "hook",
+  "text": "Teams spend a quarter of their working time looking for answers.",
+  "viewer_feels": "удар",
+  "level": 8,
+  "pace": 2.4,
+  "pause_before": 0.2,
+  "direction": "Calm, measured and authoritative, a senior executive speaking quietly to a board, unhurried, no salesmanship. Plain and serious, stress on 'a quarter'.",
+  "gain": 0
+ },
+ {
+  "id": "ina",
+  "cue": "loss",
+  "text": "In a company of a hundred, that's twenty-five salaries. At five thousand dollars a month, it's one and a half million dollars a year.",
+  "viewer_feels": "потеря",
+  "level": 9,
+  "pace": 2.5,
+  "pause_before": 0.6,
+  "direction": "Calm, measured and authoritative, a senior executive speaking quietly to a board, unhurried, no salesmanship. Plain arithmetic said aloud, unhurried, full weight on 'one and a half million dollars'.",
+  "gain": 0.1
+ },
+ {
+  "id": "it",
+  "cue": "why",
+  "text": "It never appears in a report, because it happens ten minutes at a time.",
+  "viewer_feels": "узнавание",
+  "level": 7,
+  "pace": 2.4,
+  "pause_before": 0.6,
+  "direction": "Calm, measured and authoritative, a senior executive speaking quietly to a board, unhurried, no salesmanship. Quiet and knowing, stress on 'ten minutes at a time'.",
+  "gain": 0
+ },
+ {
+  "id": "so",
+  "cue": "turn",
+  "text": "So we built a diagnosis, and it's free. Describe your company the way you would brief a consultant.",
+  "viewer_feels": "облегчение, интерес",
+  "level": 5,
+  "pace": 2.5,
+  "pause_before": 0.8,
+  "direction": "Calm, measured and authoritative, a senior executive speaking quietly to a board, unhurried, no salesmanship. A little brighter, stress on 'free'.",
+  "gain": 0
+ },
+ {
+  "id": "min",
+  "cue": "res",
+  "text": "In two minutes, you see which processes AI can take over, which of our products cover them today, and what we would build for you.",
+  "viewer_feels": "ясность",
+  "level": 6,
+  "pace": 2.7,
+  "pause_before": 0.5,
+  "direction": "Calm, measured and authoritative, a senior executive speaking quietly to a board, unhurried, no salesmanship. An even list of three, stress on 'two minutes'.",
+  "gain": 0
+ },
+ {
+  "id": "enc",
+  "cue": "enc",
+  "text": "And when you begin, your files stay encrypted, on hardware you own.",
+  "viewer_feels": "контроль",
+  "level": 5,
+  "pace": 2.5,
+  "pause_before": 0.5,
+  "direction": "Calm, measured and authoritative, a senior executive speaking quietly to a board, unhurried, no salesmanship. Solid, stress on 'you own'.",
+  "gain": 0
+ },
+ {
+  "id": "pic",
+  "cue": "dream",
+  "text": "Picture a company where someone asks a question, and the answer is already there.",
+  "viewer_feels": "лёгкость, пик",
+  "level": 8,
+  "pace": 2.2,
+  "pause_before": 0.8,
+  "direction": "Calm, measured and authoritative, a senior executive speaking quietly to a board, unhurried, no salesmanship. Slower and warmer, a pause before 'and the answer'.",
+  "gain": 0.2
+ },
+ {
+  "id": "ans",
+  "cue": "brand",
+  "text": "Find out where the time goes.",
+  "viewer_feels": "решимость",
+  "level": 7,
+  "pace": 2.3,
+  "pause_before": 1.4,
+  "direction": "Calm, measured and authoritative, a senior executive speaking quietly to a board, unhurried, no salesmanship. Low and firm, stress on 'where'.",
+  "gain": 0.2
+ },
+ {
+  "id": "dem",
+  "cue": "brand",
+  "text": "Start with a free diagnosis at wisedata.sg.",
+  "viewer_feels": "уверенность",
+  "level": 5,
+  "pace": 2.5,
+  "pause_before": 0.5,
+  "direction": "Calm, measured and authoritative, a senior executive speaking quietly to a board, unhurried, no salesmanship. A courteous, composed invitation.",
+  "gain": 0
+ }
+]

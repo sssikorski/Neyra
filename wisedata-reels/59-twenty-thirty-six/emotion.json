@@ -1,0 +1,112 @@
+[
+ {
+  "id": "som",
+  "cue": "hook",
+  "text": "Some of the data being stolen today can't be read yet. The people taking it are prepared to wait.",
+  "viewer_feels": "тревога",
+  "level": 8,
+  "pace": 2.5,
+  "pause_before": 0.2,
+  "direction": "Calm, measured and authoritative, a senior executive speaking quietly to a board, unhurried, no salesmanship. Quiet and serious, a pause after 'yet', colder on 'prepared to wait'.",
+  "gain": 0
+ },
+ {
+  "id": "sin",
+  "cue": "stat",
+  "text": "Singapore's cyber agency expects it's already happening: take encrypted data now, and open it when quantum computers are ready.",
+  "viewer_feels": "удар",
+  "level": 8,
+  "pace": 2.6,
+  "pause_before": 0.6,
+  "direction": "Calm, measured and authoritative, a senior executive speaking quietly to a board, unhurried, no salesmanship. Stress on 'already happening' and on 'quantum computers'.",
+  "gain": 0
+ },
+ {
+  "id": "aco",
+  "cue": "loss",
+  "text": "A contract you sign today, confidential for ten years, has to hold until twenty thirty-six.",
+  "viewer_feels": "осознание",
+  "level": 8,
+  "pace": 2.5,
+  "pause_before": 0.6,
+  "direction": "Calm, measured and authoritative, a senior executive speaking quietly to a board, unhurried, no salesmanship. Stress on 'ten years', full weight on 'twenty thirty-six'.",
+  "gain": 0.1
+ },
+ {
+  "id": "cli",
+  "cue": "what",
+  "text": "Client records. Patents. Government files.",
+  "viewer_feels": "тревога",
+  "level": 7,
+  "pace": 2.0,
+  "pause_before": 0.5,
+  "direction": "Calm, measured and authoritative, a senior executive speaking quietly to a board, unhurried, no salesmanship. Three separate items, each a little lower.",
+  "gain": 0
+ },
+ {
+  "id": "wis",
+  "cue": "turn",
+  "text": "Wise Data is designed for that transition. When you share a file in Ghostdrive, its key is protected twice: by today's encryption, and by post-quantum encryption.",
+  "viewer_feels": "ясность",
+  "level": 5,
+  "pace": 2.6,
+  "pause_before": 0.8,
+  "direction": "Calm, measured and authoritative, a senior executive speaking quietly to a board, unhurried, no salesmanship. A little brighter, precise, stress on 'protected twice'.",
+  "gain": 0
+ },
+ {
+  "id": "ana",
+  "cue": "both",
+  "text": "An attacker would have to break both.",
+  "viewer_feels": "уверенность",
+  "level": 6,
+  "pace": 2.3,
+  "pause_before": 0.5,
+  "direction": "Calm, measured and authoritative, a senior executive speaking quietly to a board, unhurried, no salesmanship. Quiet and sure, stress on 'both'.",
+  "gain": 0.1
+ },
+ {
+  "id": "enc",
+  "cue": "enc",
+  "text": "And your files stay encrypted, on hardware you own.",
+  "viewer_feels": "контроль",
+  "level": 5,
+  "pace": 2.4,
+  "pause_before": 0.5,
+  "direction": "Calm, measured and authoritative, a senior executive speaking quietly to a board, unhurried, no salesmanship. Solid, stress on 'you own'.",
+  "gain": 0
+ },
+ {
+  "id": "pic",
+  "cue": "dream",
+  "text": "Picture twenty thirty-six. A client asks if that contract is still private. You planned for that question ten years ago.",
+  "viewer_feels": "гордость, пик",
+  "level": 8,
+  "pace": 2.4,
+  "pause_before": 0.8,
+  "direction": "Calm, measured and authoritative, a senior executive speaking quietly to a board, unhurried, no salesmanship. Slower, the client's question asked plainly, quiet pride on 'ten years ago'.",
+  "gain": 0.2
+ },
+ {
+  "id": "ans",
+  "cue": "brand",
+  "text": "Protect what has to last.",
+  "viewer_feels": "решимость",
+  "level": 7,
+  "pace": 2.3,
+  "pause_before": 1.4,
+  "direction": "Calm, measured and authoritative, a senior executive speaking quietly to a board, unhurried, no salesmanship. Low and firm, stress on 'last'.",
+  "gain": 0.2
+ },
+ {
+  "id": "dem",
+  "cue": "brand",
+  "text": "Start with a free diagnosis at wisedata.sg.",
+  "viewer_feels": "уверенность",
+  "level": 5,
+  "pace": 2.5,
+  "pause_before": 0.5,
+  "direction": "Calm, measured and authoritative, a senior executive speaking quietly to a board, unhurried, no salesmanship. A courteous, composed invitation.",
+  "gain": 0
+ }
+]

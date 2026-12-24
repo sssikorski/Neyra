@@ -9,6 +9,7 @@ TL = json.load(open(f"timeline_{VER}.json")); C = TL["cues"]; DUR = TL["dur"]
 SR = 48000; N = int(DUR * SR); T = np.arange(N) / SR
 rng = np.random.default_rng(27)
 K0 = json.load(open(f"events_{VER}.json")); BPM = K0.get("_bpm", 100); BEAT = 60 / BPM; BAR = 4 * BEAT
+CALM = K0.get("_calm")                                             # the enterprise series: no drums, long notes, few of them
 IMP = K0["_drop"] + .15; END = K0["_end"]; TOP = C["brand"]["start"] - .05            # the beat stops for the last evening, the melody stays
 
 def wf(cue, pre, n=0):
@@ -73,12 +74,16 @@ pad = (pad_dark * (1 - mixp) + pad_bright * mixp) * lvl
 def pluck(f, dec=.16):
     n = int(.5 * SR); t = np.arange(n) / SR
     return (np.sin(2 * np.pi * f * t) + .3 * np.sin(2 * np.pi * 2 * f * t) * np.exp(-t * 20) + .15 * np.sin(2 * np.pi * 3 * f * t) * np.exp(-t * 30)) * np.exp(-t / dec) * np.minimum(1, t / .002)
+def felt(f):                                                       # a soft piano-like note
+    n = int(3.2 * SR); t = np.arange(n) / SR
+    return sum(a * np.sin(2 * np.pi * f * h * t * (1 + .0004 * h * h)) * np.exp(-t * d) for h, a, d in ((1, 1, 1.3), (2, .34, 2.4), (3, .12, 4), (4, .05, 6))) * np.minimum(1, t / .012)
 PATTERN = [0, 2, 1, 3, 2, 1, 3, 2, 0, 2, 1, 3, 2, 3, 1, 2]
 for k, b in bars_from(.4, TOP):
     ch = CHORDS[k % 4]
-    for i in range(16):
-        tt = b + i * BEAT / 4
+    for i in range(4 if CALM else 16):
+        tt = b + i * BEAT * (1 if CALM else .25)
         if tt < .4 or tt >= TOP: continue
+        if CALM: place(arp, tt, felt(mtof(ch[PATTERN[i]] + 12)), (.075 if tt < DROP else .11) * (1 if i % 2 == 0 else .7), .25 * np.sin(i * 1.9)); continue
         g = .045 if tt < DROP else .07 if tt < END else .04
         acc = 1.25 if i % 4 == 0 else 1.
         place(arp, tt, pluck(mtof(ch[PATTERN[i]] + 12)), g * acc, .35 * np.sin(i * .8))
@@ -87,6 +92,8 @@ arp = fft_filter(arp, lo=180, hi=5000)
 # BASS — 8th-note pulse from the drop
 for k, b in bars_from(DROP, END):
     f = mtof(ROOTS[k % 4]); n = int(BEAT / 2 * SR * .95); t = np.arange(n) / SR
+    if CALM:
+        n = int(BAR * SR); t = np.arange(n) / SR; b1 = max(b, DROP); place(bass, b1, np.sin(2 * np.pi * f * t) * adsr(n, .5, .8, .75, 1.0), .2); continue
     for i in range(8):
         tt = b + i * BEAT / 2
         if tt < DROP or tt >= END: continue
@@ -162,6 +169,8 @@ for ev in K0["_sfx"]:
     if kind == "swell": swell(at, p or .6, .075)
     elif kind == "pop": place(fx, at, pop(p or 500), .14, q)
     elif kind == "bell": bell(at, p or 74, .055, 1.1, q)
+    elif kind == "tick": place(fx, at, pop(900), .05, q)
+    elif kind == "glass": bell(at, (62, 65, 69, 74)[int(p or 0) % 4], .06, 1.8, .15 * (int(p or 0) - 1.5)); place(fx, at, boom(), .07)
     elif kind == "low": bell(at, 63, .05, 1.1); bell(at + .1, 62, .05, 1.3)
     elif kind == "boom": place(fx, at, boom(), p or .28)
     elif kind == "slam": slam(at)
@@ -178,12 +187,12 @@ for ev in K0["_sfx"]:
     elif kind == "type":
         for i in range(int(p * 12)): place(fx, at + i / 12 + .02 * (i % 3), pop(2500 + rng.integers(0, 600)), .026, -.1)
     else: raise SystemExit("unknown sound " + kind)
-place(fx, .02, boom(), .16); place(fx, s("brand") - .1, boom(), .26); [bell(K0["brand"] + .3 + i * .1, [74, 77, 81][i], .055, 1.3) for i in range(3)]; tap(K0["url"], .08)
+place(fx, .02, boom(), .16); place(fx, s("brand") - .1, boom(), .26); [bell(K0["brand"] + .3 + i * .1, [74, 77, 81][i], .03 if CALM else .055, 1.3) for i in range(3)]; CALM or tap(K0["url"], .08)
 for m, g in [(38, .2), (50, .14), (57, .12), (62, .1), (64, .07), (69, .06)]:
     n = int((DUR - s("brand")) * SR); place(fx, s("brand"), saw(mtof(m), n) * adsr(n, .02, 1.5, .5, 1.2), g * .4)
 fx = fft_filter(fx, lo=30, hi=12000)
 
-music = pad + arp + bass + drums * .9
+music = pad + arp + bass + drums * (0 if CALM else .9)
 # ---------------- ducking under the voice ----------------
 I0 = int(round(TL["t0"] * SR)); vo, _ = sf.read(f"out/vo_{VER}.wav"); vo = np.vstack([np.zeros((I0, 2)), vo])[:N]; vo = np.vstack([vo, np.zeros((N - len(vo), 2))]); v = np.abs(vo).mean(1)
 win = int(.03 * SR); v = np.convolve(v, np.ones(win) / win, "same")

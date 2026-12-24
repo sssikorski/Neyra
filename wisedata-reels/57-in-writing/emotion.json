@@ -1,0 +1,112 @@
+[
+ {
+  "id": "ask",
+  "cue": "hook",
+  "text": "Ask your AI supplier one question. Will you put the result in writing?",
+  "viewer_feels": "вызов",
+  "level": 8,
+  "pace": 2.4,
+  "pause_before": 0.2,
+  "direction": "Calm, measured and authoritative, a senior executive speaking quietly to a board, unhurried, no salesmanship. A pause after the first sentence, then the question asked plainly.",
+  "gain": 0
+ },
+ {
+  "id": "lar",
+  "cue": "stat",
+  "text": "Large companies can trace less than one dollar in five of their AI token spending to a result.",
+  "viewer_feels": "удар",
+  "level": 7,
+  "pace": 2.6,
+  "pause_before": 0.6,
+  "direction": "Calm, measured and authoritative, a senior executive speaking quietly to a board, unhurried, no salesmanship. Stress on 'less than one dollar in five'.",
+  "gain": 0
+ },
+ {
+  "id": "beg",
+  "cue": "turn",
+  "text": "We begin with one process, and one number: what it costs you today.",
+  "viewer_feels": "ясность",
+  "level": 5,
+  "pace": 2.4,
+  "pause_before": 0.7,
+  "direction": "Calm, measured and authoritative, a senior executive speaking quietly to a board, unhurried, no salesmanship. A little brighter, stress on 'one number' and on 'today'.",
+  "gain": 0
+ },
+ {
+  "id": "thr",
+  "cue": "loss",
+  "text": "Three people, ten hours a week each. That's almost fifty-eight thousand dollars a year.",
+  "viewer_feels": "потеря",
+  "level": 8,
+  "pace": 2.5,
+  "pause_before": 0.5,
+  "direction": "Calm, measured and authoritative, a senior executive speaking quietly to a board, unhurried, no salesmanship. Plain arithmetic said aloud, full weight on 'fifty-eight thousand dollars'.",
+  "gain": 0.1
+ },
+ {
+  "id": "the",
+  "cue": "run",
+  "text": "Then agents do the same work, on your own files, and your team judges the quality.",
+  "viewer_feels": "порядок",
+  "level": 5,
+  "pace": 2.6,
+  "pause_before": 0.6,
+  "direction": "Calm, measured and authoritative, a senior executive speaking quietly to a board, unhurried, no salesmanship. Even and practical, stress on 'your team'.",
+  "gain": 0
+ },
+ {
+  "id": "ifi",
+  "cue": "gate",
+  "text": "If it misses the result we agreed in writing, we keep working on it, at no extra charge.",
+  "viewer_feels": "честность, пик доверия",
+  "level": 8,
+  "pace": 2.4,
+  "pause_before": 0.6,
+  "direction": "Calm, measured and authoritative, a senior executive speaking quietly to a board, unhurried, no salesmanship. Firm and honest, stress on 'agreed in writing' and on 'no extra charge'.",
+  "gain": 0.2
+ },
+ {
+  "id": "enc",
+  "cue": "enc",
+  "text": "Your files stay encrypted, on hardware you own.",
+  "viewer_feels": "контроль",
+  "level": 5,
+  "pace": 2.4,
+  "pause_before": 0.5,
+  "direction": "Calm, measured and authoritative, a senior executive speaking quietly to a board, unhurried, no salesmanship. Solid, stress on 'you own'.",
+  "gain": 0
+ },
+ {
+  "id": "pic",
+  "cue": "dream",
+  "text": "Picture your next board meeting. One page. Before, and after.",
+  "viewer_feels": "уверенность, пик",
+  "level": 8,
+  "pace": 2.1,
+  "pause_before": 0.8,
+  "direction": "Calm, measured and authoritative, a senior executive speaking quietly to a board, unhurried, no salesmanship. Slower, short sentences with real pauses, quiet pride on 'after'.",
+  "gain": 0.2
+ },
+ {
+  "id": "ans",
+  "cue": "brand",
+  "text": "Get the result in writing.",
+  "viewer_feels": "решимость",
+  "level": 7,
+  "pace": 2.3,
+  "pause_before": 1.4,
+  "direction": "Calm, measured and authoritative, a senior executive speaking quietly to a board, unhurried, no salesmanship. Low and firm, stress on 'in writing'.",
+  "gain": 0.2
+ },
+ {
+  "id": "dem",
+  "cue": "brand",
+  "text": "Start with a free diagnosis at wisedata.sg.",
+  "viewer_feels": "уверенность",
+  "level": 5,
+  "pace": 2.5,
+  "pause_before": 0.5,
+  "direction": "Calm, measured and authoritative, a senior executive speaking quietly to a board, unhurried, no salesmanship. A courteous, composed invitation.",
+  "gain": 0
+ }
+]

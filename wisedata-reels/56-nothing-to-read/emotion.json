@@ -1,0 +1,101 @@
+[
+ {
+  "id": "the",
+  "cue": "hook",
+  "text": "The average data breach in Southeast Asia now costs more than four million US dollars.",
+  "viewer_feels": "удар",
+  "level": 8,
+  "pace": 2.5,
+  "pause_before": 0.2,
+  "direction": "Calm, measured and authoritative, a senior executive speaking quietly to a board, unhurried, no salesmanship. Plain and serious, full weight on 'four million'.",
+  "gain": 0
+ },
+ {
+  "id": "aft",
+  "cue": "why",
+  "text": "First come the lawyers. Then the regulator. Then the clients who don't come back.",
+  "viewer_feels": "потеря",
+  "level": 8,
+  "pace": 2.4,
+  "pause_before": 0.6,
+  "direction": "Calm, measured and authoritative, a senior executive speaking quietly to a board, unhurried, no salesmanship. Three steps, each heavier than the last.",
+  "gain": 0.1
+ },
+ {
+  "id": "ran",
+  "cue": "who",
+  "text": "And in Singapore, ransomware falls hardest on smaller companies.",
+  "viewer_feels": "тревога",
+  "level": 7,
+  "pace": 2.4,
+  "pause_before": 0.5,
+  "direction": "Calm, measured and authoritative, a senior executive speaking quietly to a board, unhurried, no salesmanship. Quiet and serious, stress on 'smaller companies'.",
+  "gain": 0
+ },
+ {
+  "id": "you",
+  "cue": "pivot",
+  "text": "You can't promise that nobody will ever get in. You can decide what they'll find.",
+  "viewer_feels": "поворот",
+  "level": 7,
+  "pace": 2.4,
+  "pause_before": 0.6,
+  "direction": "Calm, measured and authoritative, a senior executive speaking quietly to a board, unhurried, no salesmanship. A real pause between the sentences, stress on 'you can decide'.",
+  "gain": 0
+ },
+ {
+  "id": "gho",
+  "cue": "turn",
+  "text": "With Ghostdrive Enterprise, each file is encrypted on your device, before it moves. The key stays with you.",
+  "viewer_feels": "облегчение",
+  "level": 5,
+  "pace": 2.5,
+  "pause_before": 0.8,
+  "direction": "Calm, measured and authoritative, a senior executive speaking quietly to a board, unhurried, no salesmanship. A little brighter, stress on 'before it moves' and on 'with you'.",
+  "gain": 0
+ },
+ {
+  "id": "nob",
+  "cue": "us",
+  "text": "You decide who can open it. Nobody else can, and that includes us.",
+  "viewer_feels": "доверие",
+  "level": 6,
+  "pace": 2.4,
+  "pause_before": 0.5,
+  "direction": "Calm, measured and authoritative, a senior executive speaking quietly to a board, unhurried, no salesmanship. Solid and honest, a short pause, stress on 'includes us'.",
+  "gain": 0
+ },
+ {
+  "id": "pic",
+  "cue": "dream",
+  "text": "Picture the worst morning of the year. Someone has your files. And there's nothing in them they can read.",
+  "viewer_feels": "спокойствие, пик",
+  "level": 8,
+  "pace": 2.3,
+  "pause_before": 0.8,
+  "direction": "Calm, measured and authoritative, a senior executive speaking quietly to a board, unhurried, no salesmanship. Slower, a pause after 'your files', calm relief on the last sentence.",
+  "gain": 0.2
+ },
+ {
+  "id": "ans",
+  "cue": "brand",
+  "text": "Leave them nothing to read.",
+  "viewer_feels": "решимость",
+  "level": 7,
+  "pace": 2.3,
+  "pause_before": 1.4,
+  "direction": "Calm, measured and authoritative, a senior executive speaking quietly to a board, unhurried, no salesmanship. Low and firm, stress on 'nothing'.",
+  "gain": 0.2
+ },
+ {
+  "id": "dem",
+  "cue": "brand",
+  "text": "Start with a free diagnosis at wisedata.sg.",
+  "viewer_feels": "уверенность",
+  "level": 5,
+  "pace": 2.5,
+  "pause_before": 0.5,
+  "direction": "Calm, measured and authoritative, a senior executive speaking quietly to a board, unhurried, no salesmanship. A courteous, composed invitation.",
+  "gain": 0
+ }
+]

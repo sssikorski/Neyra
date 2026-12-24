@@ -1,0 +1,8 @@
+On the third of September, three of the world's biggest AI services went down at the same time.
+Every company that depended on them did the same thing. It waited.
+Two hundred people, one hour each. That's two hundred hours of salary, with nothing to show for it.
+When you rent intelligence, you also rent its outages, its prices and its rules.
+Wise Data runs AI on hardware you own. It can begin with one small machine, and grow to your own GPU servers.
+Your files are encrypted. Outside models stay off, unless you connect one.
+Picture the next outage. The connection drops, and your agents keep working.
+Own what you depend on. Start with a free diagnosis at wisedata.sg.

@@ -1,0 +1,101 @@
+[
+ {
+  "id": "an",
+  "cue": "hook",
+  "text": "An AI agent can send an email, move a file, or prepare a payment. The question is, who approved it?",
+  "viewer_feels": "тревога",
+  "level": 8,
+  "pace": 2.5,
+  "pause_before": 0.2,
+  "direction": "Calm, measured and authoritative, a senior executive speaking quietly to a board, unhurried, no salesmanship. An even list, a pause, then the question asked plainly.",
+  "gain": 0
+ },
+ {
+  "id": "thr",
+  "cue": "stat",
+  "text": "In Singapore, three in ten companies have no access controls for their AI agents.",
+  "viewer_feels": "удар",
+  "level": 8,
+  "pace": 2.5,
+  "pause_before": 0.6,
+  "direction": "Calm, measured and authoritative, a senior executive speaking quietly to a board, unhurried, no salesmanship. Stress on 'three in ten' and on 'no access controls'.",
+  "gain": 0
+ },
+ {
+  "id": "one",
+  "cue": "loss",
+  "text": "One agent, two hundred actions a day. If one in a hundred is wrong, that's more than seven hundred mistakes a year, in your company's name.",
+  "viewer_feels": "потеря",
+  "level": 8,
+  "pace": 2.6,
+  "pause_before": 0.6,
+  "direction": "Calm, measured and authoritative, a senior executive speaking quietly to a board, unhurried, no salesmanship. Plain arithmetic said aloud, full weight on 'seven hundred mistakes', then on 'your company's name'.",
+  "gain": 0.1
+ },
+ {
+  "id": "per",
+  "cue": "turn",
+  "text": "With Wise Data, every agent has defined permissions. It sees what you allow, and nothing else.",
+  "viewer_feels": "облегчение",
+  "level": 5,
+  "pace": 2.5,
+  "pause_before": 0.8,
+  "direction": "Calm, measured and authoritative, a senior executive speaking quietly to a board, unhurried, no salesmanship. A little brighter, stress on 'you allow'.",
+  "gain": 0
+ },
+ {
+  "id": "bef",
+  "cue": "gate",
+  "text": "Before it sends, pays, shares or deletes, it stops, and waits for a person.",
+  "viewer_feels": "контроль",
+  "level": 6,
+  "pace": 2.4,
+  "pause_before": 0.5,
+  "direction": "Calm, measured and authoritative, a senior executive speaking quietly to a board, unhurried, no salesmanship. An even list, a pause around 'it stops', stress on 'a person'.",
+  "gain": 0
+ },
+ {
+  "id": "rec",
+  "cue": "rec",
+  "text": "Every step is recorded. One control stops every agent.",
+  "viewer_feels": "порядок",
+  "level": 5,
+  "pace": 2.3,
+  "pause_before": 0.5,
+  "direction": "Calm, measured and authoritative, a senior executive speaking quietly to a board, unhurried, no salesmanship. Two short solid sentences.",
+  "gain": 0
+ },
+ {
+  "id": "pic",
+  "cue": "dream",
+  "text": "Picture the audit. They ask who approved it. You show them the name, the date and the time.",
+  "viewer_feels": "уверенность, пик",
+  "level": 8,
+  "pace": 2.3,
+  "pause_before": 0.8,
+  "direction": "Calm, measured and authoritative, a senior executive speaking quietly to a board, unhurried, no salesmanship. Slower, a pause after the question, quiet certainty on the list.",
+  "gain": 0.2
+ },
+ {
+  "id": "ans",
+  "cue": "brand",
+  "text": "Keep the last word.",
+  "viewer_feels": "решимость",
+  "level": 7,
+  "pace": 2.2,
+  "pause_before": 1.4,
+  "direction": "Calm, measured and authoritative, a senior executive speaking quietly to a board, unhurried, no salesmanship. Low and firm, stress on 'last'.",
+  "gain": 0.2
+ },
+ {
+  "id": "dem",
+  "cue": "brand",
+  "text": "Start with a free diagnosis at wisedata.sg.",
+  "viewer_feels": "уверенность",
+  "level": 5,
+  "pace": 2.5,
+  "pause_before": 0.5,
+  "direction": "Calm, measured and authoritative, a senior executive speaking quietly to a board, unhurried, no salesmanship. A courteous, composed invitation.",
+  "gain": 0
+ }
+]

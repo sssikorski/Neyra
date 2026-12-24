@@ -1,0 +1,532 @@
+{
+ "dur": 53.14,
+ "t0": 0.03333333333333333,
+ "cues": {
+  "hook": {
+   "start": 0.2,
+   "end": 5.183,
+   "text": "Most companies didn't choose their AI. It arrived, one subscription at a time.",
+   "words": [
+    [
+     "Most",
+     0.2
+    ],
+    [
+     "companies",
+     0.583
+    ],
+    [
+     "didn't",
+     0.967
+    ],
+    [
+     "choose",
+     1.35
+    ],
+    [
+     "their",
+     1.733
+    ],
+    [
+     "AI.",
+     2.117
+    ],
+    [
+     "It",
+     2.5
+    ],
+    [
+     "arrived,",
+     2.883
+    ],
+    [
+     "one",
+     3.267
+    ],
+    [
+     "subscription",
+     3.65
+    ],
+    [
+     "at",
+     4.033
+    ],
+    [
+     "a",
+     4.417
+    ],
+    [
+     "time.",
+     4.8
+    ]
+   ]
+  },
+  "stat": {
+   "start": 5.783,
+   "end": 10.199,
+   "text": "Today, almost four in ten AI conversations at work contain sensitive data.",
+   "words": [
+    [
+     "Today,",
+     5.783
+    ],
+    [
+     "almost",
+     6.151
+    ],
+    [
+     "four",
+     6.519
+    ],
+    [
+     "in",
+     6.887
+    ],
+    [
+     "ten",
+     7.255
+    ],
+    [
+     "AI",
+     7.623
+    ],
+    [
+     "conversations",
+     7.991
+    ],
+    [
+     "at",
+     8.359
+    ],
+    [
+     "work",
+     8.727
+    ],
+    [
+     "contain",
+     9.095
+    ],
+    [
+     "sensitive",
+     9.463
+    ],
+    [
+     "data.",
+     9.831
+    ]
+   ]
+  },
+  "loss": {
+   "start": 10.799,
+   "end": 18.159,
+   "text": "Fifty people, ten questions a day. That's close to two hundred sensitive messages, every day, on servers you don't control.",
+   "words": [
+    [
+     "Fifty",
+     10.799
+    ],
+    [
+     "people,",
+     11.167
+    ],
+    [
+     "ten",
+     11.535
+    ],
+    [
+     "questions",
+     11.903
+    ],
+    [
+     "a",
+     12.271
+    ],
+    [
+     "day.",
+     12.639
+    ],
+    [
+     "That's",
+     13.007
+    ],
+    [
+     "close",
+     13.375
+    ],
+    [
+     "to",
+     13.743
+    ],
+    [
+     "two",
+     14.111
+    ],
+    [
+     "hundred",
+     14.479
+    ],
+    [
+     "sensitive",
+     14.847
+    ],
+    [
+     "messages,",
+     15.215
+    ],
+    [
+     "every",
+     15.583
+    ],
+    [
+     "day,",
+     15.951
+    ],
+    [
+     "on",
+     16.319
+    ],
+    [
+     "servers",
+     16.687
+    ],
+    [
+     "you",
+     17.055
+    ],
+    [
+     "don't",
+     17.423
+    ],
+    [
+     "control.",
+     17.791
+    ]
+   ]
+  },
+  "turn": {
+   "start": 18.959,
+   "end": 24.111,
+   "text": "Wise Data builds it the other way round. One private environment, in four layers.",
+   "words": [
+    [
+     "Wise",
+     18.959
+    ],
+    [
+     "Data",
+     19.327
+    ],
+    [
+     "builds",
+     19.695
+    ],
+    [
+     "it",
+     20.063
+    ],
+    [
+     "the",
+     20.431
+    ],
+    [
+     "other",
+     20.799
+    ],
+    [
+     "way",
+     21.167
+    ],
+    [
+     "round.",
+     21.535
+    ],
+    [
+     "One",
+     21.903
+    ],
+    [
+     "private",
+     22.271
+    ],
+    [
+     "environment,",
+     22.639
+    ],
+    [
+     "in",
+     23.007
+    ],
+    [
+     "four",
+     23.375
+    ],
+    [
+     "layers.",
+     23.743
+    ]
+   ]
+  },
+  "run": {
+   "start": 24.611,
+   "end": 27.411,
+   "text": "Run. The models, on hardware you own.",
+   "words": [
+    [
+     "Run.",
+     24.611
+    ],
+    [
+     "The",
+     25.011
+    ],
+    [
+     "models,",
+     25.411
+    ],
+    [
+     "on",
+     25.811
+    ],
+    [
+     "hardware",
+     26.211
+    ],
+    [
+     "you",
+     26.611
+    ],
+    [
+     "own.",
+     27.011
+    ]
+   ]
+  },
+  "rem": {
+   "start": 27.811,
+   "end": 30.611,
+   "text": "Remember. Your files, encrypted, under defined access.",
+   "words": [
+    [
+     "Remember.",
+     27.811
+    ],
+    [
+     "Your",
+     28.211
+    ],
+    [
+     "files,",
+     28.611
+    ],
+    [
+     "encrypted,",
+     29.011
+    ],
+    [
+     "under",
+     29.411
+    ],
+    [
+     "defined",
+     29.811
+    ],
+    [
+     "access.",
+     30.211
+    ]
+   ]
+  },
+  "work": {
+   "start": 31.011,
+   "end": 34.211,
+   "text": "Work. Agents that prepare, and people who approve.",
+   "words": [
+    [
+     "Work.",
+     31.011
+    ],
+    [
+     "Agents",
+     31.411
+    ],
+    [
+     "that",
+     31.811
+    ],
+    [
+     "prepare,",
+     32.211
+    ],
+    [
+     "and",
+     32.611
+    ],
+    [
+     "people",
+     33.011
+    ],
+    [
+     "who",
+     33.411
+    ],
+    [
+     "approve.",
+     33.811
+    ]
+   ]
+  },
+  "talk": {
+   "start": 34.611,
+   "end": 38.445,
+   "text": "Talk. Your teams and your partners, in one secure place.",
+   "words": [
+    [
+     "Talk.",
+     34.611
+    ],
+    [
+     "Your",
+     34.995
+    ],
+    [
+     "teams",
+     35.378
+    ],
+    [
+     "and",
+     35.761
+    ],
+    [
+     "your",
+     36.145
+    ],
+    [
+     "partners,",
+     36.528
+    ],
+    [
+     "in",
+     36.911
+    ],
+    [
+     "one",
+     37.295
+    ],
+    [
+     "secure",
+     37.678
+    ],
+    [
+     "place.",
+     38.061
+    ]
+   ]
+  },
+  "dream": {
+   "start": 39.245,
+   "end": 44.263,
+   "text": "Picture one system that knows your company, and answers only to you.",
+   "words": [
+    [
+     "Picture",
+     39.245
+    ],
+    [
+     "one",
+     39.663
+    ],
+    [
+     "system",
+     40.081
+    ],
+    [
+     "that",
+     40.499
+    ],
+    [
+     "knows",
+     40.917
+    ],
+    [
+     "your",
+     41.336
+    ],
+    [
+     "company,",
+     41.754
+    ],
+    [
+     "and",
+     42.172
+    ],
+    [
+     "answers",
+     42.59
+    ],
+    [
+     "only",
+     43.008
+    ],
+    [
+     "to",
+     43.426
+    ],
+    [
+     "you.",
+     43.845
+    ]
+   ]
+  },
+  "brand": {
+   "start": 45.663,
+   "end": 50.339,
+   "text": "Built around your company. Start with a free diagnosis at wisedata.sg.",
+   "words": [
+    [
+     "Built",
+     45.663
+    ],
+    [
+     "around",
+     46.063
+    ],
+    [
+     "your",
+     46.463
+    ],
+    [
+     "company.",
+     46.863
+    ],
+    [
+     "Start",
+     47.763
+    ],
+    [
+     "with",
+     48.131
+    ],
+    [
+     "a",
+     48.499
+    ],
+    [
+     "free",
+     48.867
+    ],
+    [
+     "diagnosis",
+     49.235
+    ],
+    [
+     "at",
+     49.603
+    ],
+    [
+     "wisedata.sg.",
+     49.971
+    ]
+   ]
+  }
+ }
+}

@@ -1,0 +1,112 @@
+[
+ {
+  "id": "eve",
+  "cue": "hook",
+  "text": "In Singapore, one employee in a hundred leaves every month.",
+  "viewer_feels": "факт",
+  "level": 7,
+  "pace": 2.4,
+  "pause_before": 0.2,
+  "direction": "Calm, measured and authoritative, a senior executive speaking quietly to a board, unhurried, no salesmanship. Plain and serious, stress on 'one in a hundred'.",
+  "gain": 0
+ },
+ {
+  "id": "twh",
+  "cue": "loss",
+  "text": "In a company of two hundred, that's twenty-four people a year, and everything they knew.",
+  "viewer_feels": "потеря",
+  "level": 8,
+  "pace": 2.5,
+  "pause_before": 0.6,
+  "direction": "Calm, measured and authoritative, a senior executive speaking quietly to a board, unhurried, no salesmanship. Plain arithmetic said aloud, stress on 'twenty-four people', lower on 'everything they knew'.",
+  "gain": 0.1
+ },
+ {
+  "id": "wha",
+  "cue": "why",
+  "text": "What a client was promised. Why a price was set. What was learned when a deal was lost.",
+  "viewer_feels": "узнавание",
+  "level": 7,
+  "pace": 2.4,
+  "pause_before": 0.6,
+  "direction": "Calm, measured and authoritative, a senior executive speaking quietly to a board, unhurried, no salesmanship. Three separate thoughts, each a little lower.",
+  "gain": 0
+ },
+ {
+  "id": "non",
+  "cue": "hand",
+  "text": "None of it is in the handover.",
+  "viewer_feels": "потеря",
+  "level": 8,
+  "pace": 2.2,
+  "pause_before": 0.5,
+  "direction": "Calm, measured and authoritative, a senior executive speaking quietly to a board, unhurried, no salesmanship. Flat, quiet and heavy.",
+  "gain": 0.1
+ },
+ {
+  "id": "gho",
+  "cue": "turn",
+  "text": "Ghostdrive Enterprise gives your company a memory of its own. Every contract, every version, every decision, in one place.",
+  "viewer_feels": "облегчение",
+  "level": 5,
+  "pace": 2.6,
+  "pause_before": 0.8,
+  "direction": "Calm, measured and authoritative, a senior executive speaking quietly to a board, unhurried, no salesmanship. A little brighter, stress on 'a memory of its own'.",
+  "gain": 0
+ },
+ {
+  "id": "ask",
+  "cue": "ask",
+  "text": "Your people ask a question, and the answer comes with its source.",
+  "viewer_feels": "ясность",
+  "level": 5,
+  "pace": 2.5,
+  "pause_before": 0.5,
+  "direction": "Calm, measured and authoritative, a senior executive speaking quietly to a board, unhurried, no salesmanship. Stress on 'its source'.",
+  "gain": 0
+ },
+ {
+  "id": "enc",
+  "cue": "enc",
+  "text": "Each file is encrypted on your device, and opens only for the people you choose.",
+  "viewer_feels": "контроль",
+  "level": 5,
+  "pace": 2.5,
+  "pause_before": 0.5,
+  "direction": "Calm, measured and authoritative, a senior executive speaking quietly to a board, unhurried, no salesmanship. Solid, stress on 'you choose'.",
+  "gain": 0
+ },
+ {
+  "id": "com",
+  "cue": "dream",
+  "text": "Your competitors can buy the same AI. They can't buy what your company has learned.",
+  "viewer_feels": "гордость, пик",
+  "level": 8,
+  "pace": 2.3,
+  "pause_before": 0.8,
+  "direction": "Calm, measured and authoritative, a senior executive speaking quietly to a board, unhurried, no salesmanship. Slower, a real pause between the sentences, stress on 'can't buy'.",
+  "gain": 0.2
+ },
+ {
+  "id": "ans",
+  "cue": "brand",
+  "text": "Build a company that remembers.",
+  "viewer_feels": "решимость",
+  "level": 7,
+  "pace": 2.3,
+  "pause_before": 1.4,
+  "direction": "Calm, measured and authoritative, a senior executive speaking quietly to a board, unhurried, no salesmanship. Low and firm, stress on 'remembers'.",
+  "gain": 0.2
+ },
+ {
+  "id": "dem",
+  "cue": "brand",
+  "text": "Start with a free diagnosis at wisedata.sg.",
+  "viewer_feels": "уверенность",
+  "level": 5,
+  "pace": 2.5,
+  "pause_before": 0.5,
+  "direction": "Calm, measured and authoritative, a senior executive speaking quietly to a board, unhurried, no salesmanship. A courteous, composed invitation.",
+  "gain": 0
+ }
+]

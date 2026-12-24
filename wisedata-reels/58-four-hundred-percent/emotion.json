@@ -1,0 +1,112 @@
+[
+ {
+  "id": "sin",
+  "cue": "hook",
+  "text": "Singapore is offering your company a four hundred percent tax deduction on AI.",
+  "viewer_feels": "интерес",
+  "level": 8,
+  "pace": 2.5,
+  "pause_before": 0.2,
+  "direction": "Calm, measured and authoritative, a senior executive speaking quietly to a board, unhurried, no salesmanship. Composed, stress on 'four hundred percent'.",
+  "gain": 0
+ },
+ {
+  "id": "it",
+  "cue": "stat",
+  "text": "It covers up to fifty thousand dollars of qualifying spend a year, for the years of assessment twenty twenty-seven and twenty twenty-eight.",
+  "viewer_feels": "ясность",
+  "level": 6,
+  "pace": 2.7,
+  "pause_before": 0.6,
+  "direction": "Calm, measured and authoritative, a senior executive speaking quietly to a board, unhurried, no salesmanship. Precise and clear, stress on 'fifty thousand dollars' and on 'qualifying'.",
+  "gain": 0
+ },
+ {
+  "id": "spe",
+  "cue": "loss",
+  "text": "Spend fifty thousand, and deduct two hundred thousand. That can save thirty-four thousand dollars in tax. A normal deduction saves eight and a half.",
+  "viewer_feels": "выгода",
+  "level": 8,
+  "pace": 2.6,
+  "pause_before": 0.6,
+  "direction": "Calm, measured and authoritative, a senior executive speaking quietly to a board, unhurried, no salesmanship. Plain arithmetic said aloud, full weight on 'thirty-four thousand dollars', then dry on 'eight and a half'.",
+  "gain": 0.1
+ },
+ {
+  "id": "but",
+  "cue": "trap",
+  "text": "But a deduction is only worth having if the system earns its place.",
+  "viewer_feels": "трезвость",
+  "level": 7,
+  "pace": 2.4,
+  "pause_before": 0.6,
+  "direction": "Calm, measured and authoritative, a senior executive speaking quietly to a board, unhurried, no salesmanship. Sober, stress on 'earns its place'.",
+  "gain": 0
+ },
+ {
+  "id": "sta",
+  "cue": "turn",
+  "text": "Wise Data starts with the process that costs you the most, measures it, and puts agents to work on it.",
+  "viewer_feels": "облегчение",
+  "level": 5,
+  "pace": 2.6,
+  "pause_before": 0.8,
+  "direction": "Calm, measured and authoritative, a senior executive speaking quietly to a board, unhurried, no salesmanship. A little brighter, stress on 'costs you the most'.",
+  "gain": 0
+ },
+ {
+  "id": "sof",
+  "cue": "lines",
+  "text": "Software, setup and hardware are quoted as separate lines, so your tax adviser can see what qualifies.",
+  "viewer_feels": "порядок",
+  "level": 5,
+  "pace": 2.6,
+  "pause_before": 0.5,
+  "direction": "Calm, measured and authoritative, a senior executive speaking quietly to a board, unhurried, no salesmanship. Practical, stress on 'separate lines'.",
+  "gain": 0
+ },
+ {
+  "id": "enc",
+  "cue": "enc",
+  "text": "And your files stay encrypted, on hardware you own.",
+  "viewer_feels": "контроль",
+  "level": 5,
+  "pace": 2.4,
+  "pause_before": 0.5,
+  "direction": "Calm, measured and authoritative, a senior executive speaking quietly to a board, unhurried, no salesmanship. Solid, stress on 'you own'.",
+  "gain": 0
+ },
+ {
+  "id": "pic",
+  "cue": "dream",
+  "text": "Picture the year end. Your team has its hours back, and the tax bill is lower.",
+  "viewer_feels": "удовлетворение, пик",
+  "level": 8,
+  "pace": 2.2,
+  "pause_before": 0.8,
+  "direction": "Calm, measured and authoritative, a senior executive speaking quietly to a board, unhurried, no salesmanship. Slower and warmer, a pause after 'year end'.",
+  "gain": 0.2
+ },
+ {
+  "id": "ans",
+  "cue": "brand",
+  "text": "Put the deduction to work.",
+  "viewer_feels": "решимость",
+  "level": 7,
+  "pace": 2.3,
+  "pause_before": 1.4,
+  "direction": "Calm, measured and authoritative, a senior executive speaking quietly to a board, unhurried, no salesmanship. Low and firm, stress on 'to work'.",
+  "gain": 0.2
+ },
+ {
+  "id": "dem",
+  "cue": "brand",
+  "text": "Start with a free diagnosis at wisedata.sg.",
+  "viewer_feels": "уверенность",
+  "level": 5,
+  "pace": 2.5,
+  "pause_before": 0.5,
+  "direction": "Calm, measured and authoritative, a senior executive speaking quietly to a board, unhurried, no salesmanship. A courteous, composed invitation.",
+  "gain": 0
+ }
+]

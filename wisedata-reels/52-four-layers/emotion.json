@@ -1,0 +1,123 @@
+[
+ {
+  "id": "mos",
+  "cue": "hook",
+  "text": "Most companies didn't choose their AI. It arrived, one subscription at a time.",
+  "viewer_feels": "узнавание",
+  "level": 7,
+  "pace": 2.4,
+  "pause_before": 0.2,
+  "direction": "Calm, measured and authoritative, a senior executive speaking quietly to a board, unhurried, no salesmanship. A short pause after the first sentence, lower on 'one subscription at a time'.",
+  "gain": 0
+ },
+ {
+  "id": "fou",
+  "cue": "stat",
+  "text": "Today, almost four in ten AI conversations at work contain sensitive data.",
+  "viewer_feels": "тревога",
+  "level": 7,
+  "pace": 2.5,
+  "pause_before": 0.6,
+  "direction": "Calm, measured and authoritative, a senior executive speaking quietly to a board, unhurried, no salesmanship. Stress on 'four in ten'.",
+  "gain": 0
+ },
+ {
+  "id": "fif",
+  "cue": "loss",
+  "text": "Fifty people, ten questions a day. That's close to two hundred sensitive messages, every day, on servers you don't control.",
+  "viewer_feels": "потеря",
+  "level": 8,
+  "pace": 2.5,
+  "pause_before": 0.6,
+  "direction": "Calm, measured and authoritative, a senior executive speaking quietly to a board, unhurried, no salesmanship. Plain arithmetic said aloud, full weight on 'two hundred', then on 'you don't control'.",
+  "gain": 0.1
+ },
+ {
+  "id": "bui",
+  "cue": "turn",
+  "text": "Wise Data builds it the other way round. One private environment, in four layers.",
+  "viewer_feels": "ясность",
+  "level": 5,
+  "pace": 2.5,
+  "pause_before": 0.8,
+  "direction": "Calm, measured and authoritative, a senior executive speaking quietly to a board, unhurried, no salesmanship. A little brighter, stress on 'one private environment'.",
+  "gain": 0
+ },
+ {
+  "id": "run",
+  "cue": "run",
+  "text": "Run. The models, on hardware you own.",
+  "viewer_feels": "контроль",
+  "level": 5,
+  "pace": 2.3,
+  "pause_before": 0.5,
+  "direction": "Calm, measured and authoritative, a senior executive speaking quietly to a board, unhurried, no salesmanship. The first word stands alone, then a short pause.",
+  "gain": 0
+ },
+ {
+  "id": "rem",
+  "cue": "rem",
+  "text": "Remember. Your files, encrypted, under defined access.",
+  "viewer_feels": "безопасность",
+  "level": 5,
+  "pace": 2.3,
+  "pause_before": 0.4,
+  "direction": "Calm, measured and authoritative, a senior executive speaking quietly to a board, unhurried, no salesmanship. The first word stands alone, then a short pause.",
+  "gain": 0
+ },
+ {
+  "id": "wor",
+  "cue": "work",
+  "text": "Work. Agents that prepare, and people who approve.",
+  "viewer_feels": "порядок",
+  "level": 5,
+  "pace": 2.3,
+  "pause_before": 0.4,
+  "direction": "Calm, measured and authoritative, a senior executive speaking quietly to a board, unhurried, no salesmanship. The first word stands alone, then a short pause, stress on 'people'.",
+  "gain": 0
+ },
+ {
+  "id": "tal",
+  "cue": "talk",
+  "text": "Talk. Your teams and your partners, in one secure place.",
+  "viewer_feels": "связь",
+  "level": 5,
+  "pace": 2.4,
+  "pause_before": 0.4,
+  "direction": "Calm, measured and authoritative, a senior executive speaking quietly to a board, unhurried, no salesmanship. The first word stands alone, then a short pause.",
+  "gain": 0
+ },
+ {
+  "id": "pic",
+  "cue": "dream",
+  "text": "Picture one system that knows your company, and answers only to you.",
+  "viewer_feels": "уверенность, пик",
+  "level": 8,
+  "pace": 2.2,
+  "pause_before": 0.8,
+  "direction": "Calm, measured and authoritative, a senior executive speaking quietly to a board, unhurried, no salesmanship. Slower and warmer, stress on 'only to you'.",
+  "gain": 0.2
+ },
+ {
+  "id": "ans",
+  "cue": "brand",
+  "text": "Built around your company.",
+  "viewer_feels": "решимость",
+  "level": 7,
+  "pace": 2.3,
+  "pause_before": 1.4,
+  "direction": "Calm, measured and authoritative, a senior executive speaking quietly to a board, unhurried, no salesmanship. Low and firm.",
+  "gain": 0.2
+ },
+ {
+  "id": "dem",
+  "cue": "brand",
+  "text": "Start with a free diagnosis at wisedata.sg.",
+  "viewer_feels": "уверенность",
+  "level": 5,
+  "pace": 2.5,
+  "pause_before": 0.5,
+  "direction": "Calm, measured and authoritative, a senior executive speaking quietly to a board, unhurried, no salesmanship. A courteous, composed invitation.",
+  "gain": 0
+ }
+]

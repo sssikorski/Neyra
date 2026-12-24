@@ -1,0 +1,8 @@
+An AI agent can send an email, move a file, or prepare a payment. The question is, who approved it?
+In Singapore, three in ten companies have no access controls for their AI agents.
+One agent, two hundred actions a day. If one in a hundred is wrong, that's more than seven hundred mistakes a year, in your company's name.
+With Wise Data, every agent has defined permissions. It sees what you allow, and nothing else.
+Before it sends, pays, shares or deletes, it stops, and waits for a person.
+Every step is recorded. One control stops every agent.
+Picture the audit. They ask who approved it. You show them the name, the date and the time.
+Keep the last word. Start with a free diagnosis at wisedata.sg.
