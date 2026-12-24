@@ -1,0 +1,13 @@
+An AI agent can send an email, move a file or prepare a payment. Who approved it?
+
+SAP and Oxford Economics found that 30% of companies in Singapore have no access controls for their AI agents. Take one agent with 200 actions a day and one mistake in a hundred. That's 730 mistakes a year, in your company's name.
+
+With Wise Data, every agent has defined permissions. Before it sends, pays, shares or deletes, it waits for a person. Every step is recorded, and one control stops every agent.
+
+When the auditor asks, you show the name, the date and the time.
+
+Save this for your next risk meeting.
+
+Start with a free diagnosis: link in bio.
+
+#WiseData #AIGovernance #RiskManagement #Singapore

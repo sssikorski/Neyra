@@ -1,0 +1,11 @@
+Some of the data being stolen today can't be read yet. The people taking it are prepared to wait.
+
+Singapore's Cyber Security Agency has warned about it: attackers take encrypted data now and open it when quantum computers are ready. A contract you sign today, confidential for ten years, has to hold until 2036.
+
+When you share a file in Ghostdrive, its key is protected twice: by today's encryption and by post-quantum encryption. An attacker would have to break both.
+
+What does your company hold that must still be private in 2036?
+
+Start with a free diagnosis: link in bio.
+
+#WiseData #PostQuantum #CyberSecurity #Singapore
