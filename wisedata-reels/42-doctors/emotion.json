@@ -24,7 +24,7 @@
  {
   "id": "fif",
   "cue": "loss",
-  "text": "At fifteen minutes a visit, nine hours is thirty-six patients. Every week. For every doctor.",
+  "text": "At fifteen minutes each, nine hours is thirty-six patients. Every week. For every doctor.",
   "viewer_feels": "шок",
   "level": 8,
   "pace": 2.4,
@@ -93,9 +93,9 @@
   "text": "Now picture six o'clock. The last patient leaves. And ten minutes later, so does the doctor.",
   "viewer_feels": "тепло, пик",
   "level": 9,
-  "pace": 2.2,
+  "pace": 2.0,
   "pause_before": 0.8,
-  "direction": "Slow and warm, painting a picture, a smile in the voice on 'so does the doctor'.",
+  "direction": "Slow and warm, unhurried, a real pause after each sentence, painting a picture, a smile in the voice on 'so does the doctor'.",
   "gain": 0.3
  },
  {

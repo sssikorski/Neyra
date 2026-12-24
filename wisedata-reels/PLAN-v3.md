@@ -169,7 +169,7 @@
 |---|---|---|---|
 | The most expensive typist in your clinic is a doctor. | укол | 8 | твёрдо, короткими фразами, пауза 0,5 с |
 | Doctors lose about nine hours a week to admin. And they say almost half of it is unnecessary. | узнавание, досада | 7 | медленно, цифра отдельно, пауза после неё 0,5 с |
-| At fifteen minutes a visit, nine hours is thirty-six patients. Every week. For every doctor. | шок | 8 | медленно, цифра отдельно, пауза после неё 0,5 с |
+| At fifteen minutes each, nine hours is thirty-six patients. Every week. For every doctor. | шок | 8 | медленно, цифра отдельно, пауза после неё 0,5 с |
 | That's revenue you never see, and patients who book somewhere else. | потеря | 8 | тише, медленнее, пауза 0,6 с |
 | So Wise Office works on the clinic's own computer. You ask for a referral letter, and an agent drafts it from the clinic's own documents. | облегчение | 6 | спокойно, ровный темп, пауза 0,3 с |
 | The doctor reads it, corrects it, and signs it. | доверие | 6 | спокойно, ровный темп, пауза 0,3 с |

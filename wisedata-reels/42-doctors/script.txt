@@ -1,6 +1,6 @@
 The most expensive typist in your clinic is a doctor.
 Doctors lose about nine hours a week to admin. And they say almost half of it is unnecessary.
-At fifteen minutes a visit, nine hours is thirty-six patients. Every week. For every doctor. That's revenue you never see, and patients who book somewhere else.
+At fifteen minutes each, nine hours is thirty-six patients. Every week. For every doctor. That's revenue you never see, and patients who book somewhere else.
 So Wise Office works on the clinic's own computer. You ask for a referral letter, and an agent drafts it from the clinic's own documents.
 The doctor reads it, corrects it, and signs it.
 Patient files are encrypted, and the AI model runs inside your clinic.
