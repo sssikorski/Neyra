@@ -1,10 +1,10 @@
 {
- "dur": 55.27,
+ "dur": 51.38,
  "t0": 0.03333333333333333,
  "cues": {
   "hook": {
    "start": 0.2,
-   "end": 5.183,
+   "end": 4.955,
    "text": "Ask your AI supplier one question. Will you put the result in writing?",
    "words": [
     [
@@ -13,543 +13,543 @@
     ],
     [
      "your",
-     0.583
+     0.455
     ],
     [
      "AI",
-     0.967
+     0.675
     ],
     [
      "supplier",
-     1.35
+     1.175
     ],
     [
      "one",
-     1.733
+     1.615
     ],
     [
      "question.",
-     2.117
+     2.075
     ],
     [
      "Will",
-     2.5
+     3.115
     ],
     [
      "you",
-     2.883
+     3.155
     ],
     [
      "put",
-     3.267
+     3.355
     ],
     [
      "the",
-     3.65
+     3.575
     ],
     [
      "result",
-     4.033
+     3.755
     ],
     [
      "in",
-     4.417
+     4.115
     ],
     [
      "writing?",
-     4.8
+     4.435
     ]
    ]
   },
   "stat": {
-   "start": 5.783,
-   "end": 12.153,
+   "start": 5.555,
+   "end": 11.818,
    "text": "Large companies can trace less than one dollar in five of their AI token spending to a result.",
    "words": [
     [
      "Large",
-     5.783
+     5.732
     ],
     [
      "companies",
-     6.137
+     5.952
     ],
     [
      "can",
-     6.491
+     6.412
     ],
     [
      "trace",
-     6.845
+     6.712
     ],
     [
      "less",
-     7.199
+     7.032
     ],
     [
      "than",
-     7.553
+     7.312
     ],
     [
      "one",
-     7.906
+     7.552
     ],
     [
      "dollar",
-     8.26
+     7.842
     ],
     [
      "in",
-     8.614
+     8.132
     ],
     [
      "five",
-     8.968
+     8.532
     ],
     [
      "of",
-     9.322
+     8.933
     ],
     [
      "their",
-     9.676
+     9.172
     ],
     [
      "AI",
-     10.029
+     9.352
     ],
     [
      "token",
-     10.383
+     9.852
     ],
     [
      "spending",
-     10.737
+     10.172
     ],
     [
      "to",
-     11.091
+     10.672
     ],
     [
      "a",
-     11.445
+     11.012
     ],
     [
      "result.",
-     11.799
+     11.152
     ]
    ]
   },
   "turn": {
-   "start": 12.853,
-   "end": 17.836,
+   "start": 12.518,
+   "end": 16.87,
    "text": "We begin with one process, and one number: what it costs you today.",
    "words": [
     [
      "We",
-     12.853
+     12.549
     ],
     [
      "begin",
-     13.236
+     12.669
     ],
     [
      "with",
-     13.619
+     12.949
     ],
     [
      "one",
-     14.003
+     13.389
     ],
     [
      "process,",
-     14.386
+     13.629
     ],
     [
      "and",
-     14.769
+     14.089
     ],
     [
      "one",
-     15.153
+     14.629
     ],
     [
      "number:",
-     15.536
+     14.889
     ],
     [
      "what",
-     15.919
+     15.489
     ],
     [
      "it",
-     16.303
+     15.589
     ],
     [
      "costs",
-     16.686
+     15.729
     ],
     [
      "you",
-     17.069
+     16.049
     ],
     [
      "today.",
-     17.453
+     16.369
     ]
    ]
   },
   "loss": {
-   "start": 18.336,
-   "end": 23.488,
+   "start": 17.37,
+   "end": 22.722,
    "text": "Three people, ten hours a week each. That's almost fifty-eight thousand dollars a year.",
    "words": [
     [
      "Three",
-     18.336
+     17.4
     ],
     [
      "people,",
-     18.704
+     17.58
     ],
     [
      "ten",
-     19.072
+     18.24
     ],
     [
      "hours",
-     19.44
+     18.5
     ],
     [
      "a",
-     19.808
+     18.92
     ],
     [
      "week",
-     20.176
+     19.14
     ],
     [
      "each.",
-     20.544
+     19.28
     ],
     [
      "That's",
-     20.912
+     19.98
     ],
     [
      "almost",
-     21.28
+     20.2
     ],
     [
      "fifty-eight",
-     21.648
+     20.56
     ],
     [
      "thousand",
-     22.016
+     20.953
     ],
     [
      "dollars",
-     22.384
+     21.347
     ],
     [
      "a",
-     22.752
+     21.74
     ],
     [
      "year.",
-     23.12
+     22.22
     ]
    ]
   },
   "run": {
-   "start": 24.088,
-   "end": 29.749,
+   "start": 23.322,
+   "end": 27.857,
    "text": "Then agents do the same work, on your own files, and your team judges the quality.",
    "words": [
     [
      "Then",
-     24.088
+     23.36
     ],
     [
      "agents",
-     24.442
+     23.48
     ],
     [
      "do",
-     24.796
+     23.78
     ],
     [
      "the",
-     25.149
+     24.0
     ],
     [
      "same",
-     25.503
+     24.14
     ],
     [
      "work,",
-     25.857
+     24.34
     ],
     [
      "on",
-     26.211
+     24.66
     ],
     [
      "your",
-     26.565
+     25.02
     ],
     [
      "own",
-     26.919
+     25.14
     ],
     [
      "files,",
-     27.273
+     25.32
     ],
     [
      "and",
-     27.626
+     25.7
     ],
     [
      "your",
-     27.98
+     26.22
     ],
     [
      "team",
-     28.334
+     26.44
     ],
     [
      "judges",
-     28.688
+     26.72
     ],
     [
      "the",
-     29.042
+     27.08
     ],
     [
      "quality.",
-     29.396
+     27.3
     ]
    ]
   },
   "gate": {
-   "start": 30.349,
-   "end": 37.249,
+   "start": 28.457,
+   "end": 33.813,
    "text": "If it misses the result we agreed in writing, we keep working on it, at no extra charge.",
    "words": [
     [
      "If",
-     30.349
+     28.457
     ],
     [
      "it",
-     30.733
+     28.59
     ],
     [
      "misses",
-     31.116
+     28.71
     ],
     [
      "the",
-     31.499
+     28.97
     ],
     [
      "result",
-     31.883
+     29.21
     ],
     [
      "we",
-     32.266
+     29.53
     ],
     [
      "agreed",
-     32.649
+     29.75
     ],
     [
      "in",
-     33.033
+     30.05
     ],
     [
      "writing,",
-     33.416
+     30.27
     ],
     [
      "we",
-     33.799
+     30.57
     ],
     [
      "keep",
-     34.183
+     31.03
     ],
     [
      "working",
-     34.566
+     31.25
     ],
     [
      "on",
-     34.949
+     31.59
     ],
     [
      "it,",
-     35.333
+     31.87
     ],
     [
      "at",
-     35.716
+     32.07
     ],
     [
      "no",
-     36.099
+     32.39
     ],
     [
      "extra",
-     36.483
+     32.67
     ],
     [
      "charge.",
-     36.866
+     33.07
     ]
    ]
   },
   "enc": {
-   "start": 37.749,
-   "end": 40.816,
+   "start": 34.313,
+   "end": 37.925,
    "text": "Your files stay encrypted, on hardware you own.",
    "words": [
     [
      "Your",
-     37.749
+     34.48
     ],
     [
      "files",
-     38.133
+     34.52
     ],
     [
      "stay",
-     38.516
+     34.98
     ],
     [
      "encrypted,",
-     38.899
+     35.34
     ],
     [
      "on",
-     39.283
+     35.88
     ],
     [
      "hardware",
-     39.666
+     36.4
     ],
     [
      "you",
-     40.049
+     36.9
     ],
     [
      "own.",
-     40.433
+     37.26
     ]
    ]
   },
   "dream": {
-   "start": 41.616,
-   "end": 45.997,
+   "start": 38.725,
+   "end": 42.598,
    "text": "Picture your next board meeting. One page. Before, and after.",
    "words": [
     [
      "Picture",
-     41.616
+     38.842
     ],
     [
      "your",
-     42.054
+     38.882
     ],
     [
      "next",
-     42.492
+     39.162
     ],
     [
      "board",
-     42.93
+     39.362
     ],
     [
      "meeting.",
-     43.368
+     39.562
     ],
     [
      "One",
-     43.807
+     40.142
     ],
     [
      "page.",
-     44.245
+     40.362
     ],
     [
      "Before,",
-     44.683
+     41.142
     ],
     [
      "and",
-     45.121
+     41.462
     ],
     [
      "after.",
-     45.559
+     42.042
     ]
    ]
   },
   "brand": {
-   "start": 47.397,
-   "end": 52.473,
+   "start": 43.998,
+   "end": 50.326,
    "text": "Get the result in writing. Start with a free diagnosis at wisedata.sg.",
    "words": [
     [
      "Get",
-     47.397
+     44.048
     ],
     [
      "the",
-     47.797
+     44.168
     ],
     [
      "result",
-     48.197
+     44.368
     ],
     [
      "in",
-     48.597
+     44.668
     ],
     [
      "writing.",
-     48.997
+     45.068
     ],
     [
      "Start",
-     49.897
+     46.188
     ],
     [
      "with",
-     50.265
+     46.508
     ],
     [
      "a",
-     50.633
+     46.728
     ],
     [
      "free",
-     51.001
+     46.868
     ],
     [
      "diagnosis",
-     51.369
+     47.108
     ],
     [
      "at",
-     51.737
+     47.688
     ],
     [
      "wisedata.sg.",
-     52.105
+     48.348
     ]
    ]
   }

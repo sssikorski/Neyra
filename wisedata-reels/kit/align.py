@@ -25,6 +25,9 @@ for op, i0, i1, j0, j1 in difflib.SequenceMatcher(None, W, H, autojunk=False).ge
         if i1 > i0 and j1 > j0:
             s, e = heard[j0][1], heard[j1 - 1][2]; d = (e - s) / (i1 - i0)
             for k in range(i1 - i0): t[i0 + k] = (s + d * k, s + d * (k + 1))
+# "one dollar" can be heard as "$1": a word left without a time takes the second half of the word before it
+for i in range(1, len(t)):
+    if not t[i] and t[i - 1] and t[i - 1][1] - t[i - 1][0] > .25: s, e = t[i - 1]; t[i - 1] = (s, (s + e) / 2); t[i] = ((s + e) / 2, e)
 assert all(t), [script[i] for i, v in enumerate(t) if not v]
 json.dump([[w, round(float(s), 3), round(float(e), 3)] for w, (s, e) in zip(script, t)], open(sys.argv[4], "w"))
 print("differences from the script:", miss or "none")
