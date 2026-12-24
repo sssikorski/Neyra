@@ -1,5 +1,5 @@
 {
- "dur": 60.51,
+ "dur": 61.82,
  "t0": 0.03333333333333333,
  "cues": {
   "hook": {
@@ -21,7 +21,7 @@
     ],
     [
      "typist",
-     1.366
+     1.346
     ],
     [
      "in",
@@ -68,7 +68,7 @@
     ],
     [
      "nine",
-     6.08
+     6.06
     ],
     [
      "hours",
@@ -130,522 +130,518 @@
   },
   "loss": {
    "start": 11.199,
-   "end": 21.513,
-   "text": "At fifteen minutes a visit, nine hours is thirty-six patients. Every week. For every doctor. That's revenue you never see, and patients who book somewhere else.",
+   "end": 21.3,
+   "text": "At fifteen minutes each, nine hours is thirty-six patients. Every week. For every doctor. That's revenue you never see, and patients who book somewhere else.",
    "words": [
     [
      "At",
-     11.222
+     11.24
     ],
     [
      "fifteen",
-     11.322
+     11.38
     ],
     [
      "minutes",
-     11.762
+     11.86
     ],
     [
-     "a",
-     12.042
-    ],
-    [
-     "visit,",
-     12.262
+     "each,",
+     12.08
     ],
     [
      "nine",
-     12.802
+     12.86
     ],
     [
      "hours",
-     13.022
+     13.14
     ],
     [
      "is",
-     13.362
+     13.44
     ],
     [
      "thirty-six",
-     13.622
+     13.66
     ],
     [
      "patients.",
-     14.042
+     14.02
     ],
     [
      "Every",
-     15.182
+     14.98
     ],
     [
      "week.",
-     15.502
+     15.34
     ],
     [
      "For",
-     15.822
+     15.82
     ],
     [
      "every",
-     16.142
+     15.98
     ],
     [
      "doctor.",
-     16.482
+     16.34
     ],
     [
      "That's",
-     17.522
+     17.38
     ],
     [
      "revenue",
-     17.902
+     17.68
     ],
     [
      "you",
-     18.282
+     18.06
     ],
     [
      "never",
-     18.542
+     18.34
     ],
     [
      "see,",
-     18.822
+     18.6
     ],
     [
      "and",
-     19.482
+     19.26
     ],
     [
      "patients",
-     19.742
+     19.52
     ],
     [
      "who",
-     20.162
+     19.94
     ],
     [
      "book",
-     20.362
+     20.16
     ],
     [
      "somewhere",
-     20.522
+     20.32
     ],
     [
      "else.",
-     20.942
+     20.72
     ]
    ]
   },
   "draft": {
-   "start": 22.313,
-   "end": 30.576,
+   "start": 22.1,
+   "end": 30.363,
    "text": "So Wise Office works on the clinic's own computer. You ask for a referral letter, and an agent drafts it from the clinic's own documents.",
    "words": [
     [
      "So",
-     22.364
+     22.221
     ],
     [
      "Wise",
-     23.124
+     22.861
     ],
     [
      "Office",
-     23.284
+     23.121
     ],
     [
      "works",
-     23.644
+     23.441
     ],
     [
      "on",
-     23.964
+     23.761
     ],
     [
      "the",
-     24.184
+     23.981
     ],
     [
      "clinic's",
-     24.304
+     24.101
     ],
     [
      "own",
-     24.724
+     24.501
     ],
     [
      "computer.",
-     24.944
+     24.721
     ],
     [
      "You",
-     25.704
+     25.521
     ],
     [
      "ask",
-     25.924
+     25.701
     ],
     [
      "for",
-     26.164
+     25.961
     ],
     [
      "a",
-     26.404
+     26.201
     ],
     [
      "referral",
-     26.544
+     26.321
     ],
     [
      "letter,",
-     26.824
+     26.621
     ],
     [
      "and",
-     27.384
+     27.141
     ],
     [
      "an",
-     27.524
+     27.321
     ],
     [
      "agent",
-     27.644
+     27.441
     ],
     [
      "drafts",
-     28.004
+     27.801
     ],
     [
      "it",
-     28.384
+     28.181
     ],
     [
      "from",
-     28.604
+     28.381
     ],
     [
      "the",
-     28.764
+     28.541
     ],
     [
      "clinic's",
-     28.924
+     28.701
     ],
     [
      "own",
-     29.384
+     29.161
     ],
     [
      "documents.",
-     29.704
+     29.501
     ]
    ]
   },
   "ctl": {
-   "start": 30.976,
-   "end": 33.901,
+   "start": 30.763,
+   "end": 33.688,
    "text": "The doctor reads it, corrects it, and signs it.",
    "words": [
     [
      "The",
-     30.976
+     30.763
     ],
     [
      "doctor",
-     31.075
+     30.872
     ],
     [
      "reads",
-     31.415
+     31.212
     ],
     [
      "it,",
-     31.735
+     31.532
     ],
     [
      "corrects",
-     32.375
+     32.152
     ],
     [
      "it,",
-     32.715
+     32.492
     ],
     [
      "and",
-     33.095
+     32.872
     ],
     [
      "signs",
-     33.215
+     33.012
     ],
     [
      "it.",
-     33.535
+     33.312
     ]
    ]
   },
   "enc": {
-   "start": 34.401,
-   "end": 38.517,
+   "start": 34.188,
+   "end": 38.304,
    "text": "Patient files are encrypted, and the AI model runs inside your clinic.",
    "words": [
     [
      "Patient",
-     34.672
+     34.329
     ],
     [
      "files",
-     34.732
+     34.529
     ],
     [
      "are",
-     35.112
+     34.889
     ],
     [
      "encrypted,",
-     35.452
+     35.229
     ],
     [
      "and",
-     36.312
+     36.089
     ],
     [
      "the",
-     36.352
+     36.129
     ],
     [
      "AI",
-     36.452
+     36.249
     ],
     [
      "model",
-     36.772
+     36.549
     ],
     [
      "runs",
-     37.072
+     36.849
     ],
     [
      "inside",
-     37.452
+     37.249
     ],
     [
      "your",
-     37.952
+     37.749
     ],
     [
      "clinic.",
-     38.132
+     37.929
     ]
    ]
   },
   "gain": {
-   "start": 39.217,
-   "end": 45.798,
+   "start": 39.004,
+   "end": 45.585,
    "text": "Win back just a third of those hours, and each doctor has room for twelve more patients a week.",
    "words": [
     [
      "Win",
-     39.418
+     39.215
     ],
     [
      "back",
-     39.498
+     39.295
     ],
     [
      "just",
-     39.778
+     39.575
     ],
     [
      "a",
-     40.078
+     39.875
     ],
     [
      "third",
-     40.418
+     40.215
     ],
     [
      "of",
-     40.758
+     40.535
     ],
     [
      "those",
-     40.998
+     40.775
     ],
     [
      "hours,",
-     41.218
+     41.015
     ],
     [
      "and",
-     42.118
+     41.855
     ],
     [
      "each",
-     42.378
+     42.155
     ],
     [
      "doctor",
-     42.718
+     42.495
     ],
     [
      "has",
-     43.058
+     42.875
     ],
     [
      "room",
-     43.378
+     43.155
     ],
     [
      "for",
-     43.618
+     43.415
     ],
     [
      "twelve",
-     43.898
+     43.695
     ],
     [
      "more",
-     44.218
+     44.015
     ],
     [
      "patients",
-     44.558
+     44.335
     ],
     [
      "a",
-     45.058
+     44.855
     ],
     [
      "week.",
-     45.458
+     45.255
     ]
    ]
   },
   "dream": {
-   "start": 46.598,
-   "end": 52.249,
+   "start": 46.385,
+   "end": 53.566,
    "text": "Now picture six o'clock. The last patient leaves. And ten minutes later, so does the doctor.",
    "words": [
     [
      "Now",
-     46.694
+     46.43
     ],
     [
      "picture",
-     46.814
+     47.05
     ],
     [
      "six",
-     47.074
+     47.25
     ],
     [
      "o'clock.",
-     47.434
+     47.73
     ],
     [
      "The",
-     48.094
+     48.53
     ],
     [
      "last",
-     48.234
+     48.69
     ],
     [
      "patient",
-     48.474
+     49.05
     ],
     [
      "leaves.",
-     48.834
+     49.59
     ],
     [
      "And",
-     49.634
+     50.35
     ],
     [
      "ten",
-     49.914
+     50.77
     ],
     [
      "minutes",
-     50.134
+     51.03
     ],
     [
      "later,",
-     50.374
+     51.33
     ],
     [
      "so",
-     51.254
+     52.29
     ],
     [
      "does",
-     51.394
+     52.47
     ],
     [
      "the",
-     51.574
+     52.71
     ],
     [
      "doctor.",
-     51.734
+     52.91
     ]
    ]
   },
   "brand": {
-   "start": 53.849,
-   "end": 59.456,
+   "start": 55.166,
+   "end": 60.773,
    "text": "Let doctors be doctors. Start with a free diagnosis at wisedata.sg.",
    "words": [
     [
      "Let",
-     54.006
+     55.31
     ],
     [
      "doctors",
-     54.146
+     55.47
     ],
     [
      "be",
-     54.706
+     56.01
     ],
     [
      "doctors.",
-     55.106
+     56.43
     ],
     [
      "Start",
-     56.486
+     57.79
     ],
     [
      "with",
-     56.746
+     58.05
     ],
     [
      "a",
-     56.886
+     58.21
     ],
     [
      "free",
-     56.986
+     58.29
     ],
     [
      "diagnosis",
-     57.146
+     58.49
     ],
     [
      "at",
-     57.586
+     58.95
     ],
     [
      "wisedata.sg.",
-     57.986
+     59.31
     ]
    ]
   }
