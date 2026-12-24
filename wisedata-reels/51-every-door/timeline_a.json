@@ -1,10 +1,10 @@
 {
- "dur": 65.5,
+ "dur": 65.09,
  "t0": 0.03333333333333333,
  "cues": {
   "hook": {
    "start": 0.2,
-   "end": 6.16,
+   "end": 5.745,
    "text": "Every business on this street is losing money in the same place. It's in the chat.",
    "words": [
     [
@@ -13,7 +13,7 @@
     ],
     [
      "business",
-     0.494
+     0.514
     ],
     [
      "on",
@@ -41,7 +41,7 @@
     ],
     [
      "in",
-     2.714
+     2.694
     ],
     [
      "the",
@@ -49,7 +49,7 @@
     ],
     [
      "same",
-     3.194
+     3.174
     ],
     [
      "place.",
@@ -61,708 +61,708 @@
     ],
     [
      "in",
-     5.274
+     5.074
     ],
     [
      "the",
-     5.574
+     5.174
     ],
     [
      "chat.",
-     5.714
+     5.334
     ]
    ]
   },
   "pain": {
-   "start": 6.76,
-   "end": 13.535,
+   "start": 6.345,
+   "end": 13.12,
    "text": "One study tested more than two thousand companies. Almost one in four never answered a new customer at all.",
    "words": [
     [
      "One",
-     6.897
+     6.386
     ],
     [
      "study",
-     7.017
+     6.626
     ],
     [
      "tested",
-     7.377
+     6.966
     ],
     [
      "more",
-     7.817
+     7.406
     ],
     [
      "than",
-     8.097
+     7.686
     ],
     [
      "two",
-     8.317
+     7.906
     ],
     [
      "thousand",
-     8.617
+     8.226
     ],
     [
      "companies.",
-     9.077
+     8.646
     ],
     [
      "Almost",
-     10.057
+     9.646
     ],
     [
      "one",
-     10.317
+     9.866
     ],
     [
      "in",
-     10.637
+     10.206
     ],
     [
      "four",
-     10.757
+     10.346
     ],
     [
      "never",
-     11.117
+     10.706
     ],
     [
      "answered",
-     11.637
+     11.226
     ],
     [
      "a",
-     12.157
+     11.746
     ],
     [
      "new",
-     12.317
+     11.906
     ],
     [
      "customer",
-     12.477
+     12.066
     ],
     [
      "at",
-     12.917
+     12.506
     ],
     [
      "all.",
-     13.097
+     12.686
     ]
    ]
   },
   "loss": {
-   "start": 14.135,
-   "end": 20.482,
+   "start": 13.72,
+   "end": 20.067,
    "text": "Lose just one customer a week, at two thousand dollars each, and that's a hundred thousand a year.",
    "words": [
     [
      "Lose",
-     14.219
+     13.788
     ],
     [
      "just",
-     14.359
+     13.968
     ],
     [
      "one",
-     14.719
+     14.328
     ],
     [
      "customer",
-     15.079
+     14.668
     ],
     [
      "a",
-     15.599
+     15.168
     ],
     [
      "week,",
-     15.759
+     15.348
     ],
     [
      "at",
-     15.999
+     15.588
     ],
     [
      "two",
-     16.379
+     15.968
     ],
     [
      "thousand",
-     16.599
+     16.188
     ],
     [
      "dollars",
-     16.859
+     16.398
     ],
     [
      "each,",
-     17.119
+     16.608
     ],
     [
      "and",
-     18.059
+     17.568
     ],
     [
      "that's",
-     18.219
+     17.808
     ],
     [
      "a",
-     18.499
+     18.088
     ],
     [
      "hundred",
-     18.912
+     18.488
     ],
     [
      "thousand",
-     19.326
+     18.888
     ],
     [
      "a",
-     19.739
+     19.288
     ],
     [
      "year.",
-     20.039
+     19.628
     ]
    ]
   },
   "onw": {
-   "start": 21.282,
-   "end": 26.849,
+   "start": 20.867,
+   "end": 26.434,
    "text": "OnWise is one messenger, with your AI team inside. And it works behind every door.",
    "words": [
     [
      "OnWise",
-     21.349
+     20.978
     ],
     [
      "is",
-     21.809
+     21.398
     ],
     [
      "one",
-     22.149
+     21.718
     ],
     [
      "messenger,",
-     22.469
+     22.058
     ],
     [
      "with",
-     22.869
+     22.458
     ],
     [
      "your",
-     23.369
+     22.938
     ],
     [
      "AI",
-     23.549
+     23.118
     ],
     [
      "team",
-     23.889
+     23.478
     ],
     [
      "inside.",
-     24.209
+     23.778
     ],
     [
      "And",
-     24.869
+     24.398
     ],
     [
      "it",
-     25.109
+     24.698
     ],
     [
      "works",
-     25.209
+     24.798
     ],
     [
      "behind",
-     25.469
+     25.058
     ],
     [
      "every",
-     25.909
+     25.498
     ],
     [
      "door.",
-     26.389
+     25.978
     ]
    ]
   },
   "pro": {
-   "start": 27.349,
-   "end": 31.779,
+   "start": 26.934,
+   "end": 31.364,
    "text": "The property agency gets a question at ten at night. The reply is drafted a minute later.",
    "words": [
     [
      "The",
-     27.349
+     26.934
     ],
     [
      "property",
-     27.497
+     27.066
     ],
     [
      "agency",
-     27.797
+     27.386
     ],
     [
      "gets",
-     28.197
+     27.786
     ],
     [
      "a",
-     28.477
+     28.066
     ],
     [
      "question",
-     28.657
+     28.246
     ],
     [
      "at",
-     28.857
+     28.446
     ],
     [
      "ten",
-     29.177
+     28.746
     ],
     [
      "at",
-     29.357
+     28.926
     ],
     [
      "night.",
-     29.497
+     29.086
     ],
     [
      "The",
-     29.697
+     29.286
     ],
     [
      "reply",
-     30.057
+     29.646
     ],
     [
      "is",
-     30.377
+     29.966
     ],
     [
      "drafted",
-     30.617
+     30.206
     ],
     [
      "a",
-     30.917
+     30.506
     ],
     [
      "minute",
-     31.157
+     30.726
     ],
     [
      "later.",
-     31.297
+     30.866
     ]
    ]
   },
   "res": {
-   "start": 32.129,
-   "end": 35.956,
+   "start": 31.714,
+   "end": 35.541,
    "text": "At the restaurant, a message becomes an order, with a price and a date.",
    "words": [
     [
      "At",
-     32.238
+     31.807
     ],
     [
      "the",
-     32.258
+     31.847
     ],
     [
      "restaurant,",
-     32.398
+     31.987
     ],
     [
      "a",
-     33.078
+     32.647
     ],
     [
      "message",
-     33.138
+     32.727
     ],
     [
      "becomes",
-     33.418
+     33.007
     ],
     [
      "an",
-     33.798
+     33.367
     ],
     [
      "order,",
-     34.058
+     33.627
     ],
     [
      "with",
-     34.298
+     33.887
     ],
     [
      "a",
-     34.678
+     34.267
     ],
     [
      "price",
-     34.798
+     34.387
     ],
     [
      "and",
-     35.118
+     34.707
     ],
     [
      "a",
-     35.538
+     35.127
     ],
     [
      "date.",
-     35.638
+     35.227
     ]
    ]
   },
   "bui": {
-   "start": 36.306,
-   "end": 40.724,
+   "start": 35.891,
+   "end": 40.309,
    "text": "On the building site, extra work agreed on a call is written down, so it gets paid.",
    "words": [
     [
      "On",
-     36.369
+     35.958
     ],
     [
      "the",
-     36.509
+     36.078
     ],
     [
      "building",
-     36.649
+     36.218
     ],
     [
      "site,",
-     36.829
+     36.418
     ],
     [
      "extra",
-     37.349
+     36.938
     ],
     [
      "work",
-     37.589
+     37.178
     ],
     [
      "agreed",
-     37.849
+     37.438
     ],
     [
      "on",
-     38.249
+     37.818
     ],
     [
      "a",
-     38.449
+     38.018
     ],
     [
      "call",
-     38.569
+     38.158
     ],
     [
      "is",
-     38.809
+     38.398
     ],
     [
      "written",
-     39.009
+     38.598
     ],
     [
      "down,",
-     39.209
+     38.798
     ],
     [
      "so",
-     39.769
+     39.378
     ],
     [
      "it",
-     39.969
+     39.558
     ],
     [
      "gets",
-     40.089
+     39.678
     ],
     [
      "paid.",
-     40.249
+     39.838
     ]
    ]
   },
   "exp": {
-   "start": 41.074,
-   "end": 42.962,
+   "start": 40.659,
+   "end": 42.547,
    "text": "The exporter's call is translated live.",
    "words": [
     [
      "The",
-     41.074
+     40.661
     ],
     [
      "exporter's",
-     41.212
+     40.781
     ],
     [
      "call",
-     41.692
+     41.281
     ],
     [
      "is",
-     41.852
+     41.441
     ],
     [
      "translated",
-     42.032
+     41.621
     ],
     [
      "live.",
-     42.412
+     42.001
     ]
    ]
   },
   "stu": {
-   "start": 43.312,
-   "end": 46.483,
+   "start": 42.897,
+   "end": 46.068,
    "text": "And the studio's contract is signed, right in the chat.",
    "words": [
     [
      "And",
-     43.363
+     42.952
     ],
     [
      "the",
-     43.463
+     43.032
     ],
     [
      "studio's",
-     43.643
+     43.212
     ],
     [
      "contract",
-     44.103
+     43.692
     ],
     [
      "is",
-     44.563
+     44.132
     ],
     [
      "signed,",
-     44.803
+     44.372
     ],
     [
      "right",
-     45.183
+     44.752
     ],
     [
      "in",
-     45.703
+     45.292
     ],
     [
      "the",
-     45.963
+     45.552
     ],
     [
      "chat.",
-     46.123
+     45.732
     ]
    ]
   },
   "ctl": {
-   "start": 46.983,
-   "end": 50.673,
+   "start": 46.568,
+   "end": 50.258,
    "text": "You approve what matters, and every chat is encrypted.",
    "words": [
     [
      "You",
-     47.005
+     46.574
     ],
     [
      "approve",
-     47.165
+     46.754
     ],
     [
      "what",
-     47.585
+     47.154
     ],
     [
      "matters,",
-     47.945
+     47.534
     ],
     [
      "and",
-     48.725
+     48.294
     ],
     [
      "every",
-     48.945
+     48.534
     ],
     [
      "chat",
-     49.285
+     48.854
     ],
     [
      "is",
-     49.645
+     49.234
     ],
     [
      "encrypted.",
-     49.965
+     49.554
     ]
    ]
   },
   "dream": {
-   "start": 51.473,
-   "end": 57.814,
+   "start": 51.058,
+   "end": 57.399,
    "text": "Now picture your own door. You lock it at six. And not one customer is forgotten.",
    "words": [
     [
      "Now",
-     51.635
+     51.204
     ],
     [
      "picture",
-     52.235
+     51.844
     ],
     [
      "your",
-     52.415
+     52.004
     ],
     [
      "own",
-     52.935
+     52.504
     ],
     [
      "door.",
-     53.215
+     52.784
     ],
     [
      "You",
-     53.875
+     53.444
     ],
     [
      "lock",
-     54.055
+     53.644
     ],
     [
      "it",
-     54.315
+     53.884
     ],
     [
      "at",
-     54.515
+     54.104
     ],
     [
      "six.",
-     54.775
+     54.364
     ],
     [
      "And",
-     55.675
+     55.264
     ],
     [
      "not",
-     55.875
+     55.464
     ],
     [
      "one",
-     56.055
+     55.644
     ],
     [
      "customer",
-     56.435
+     56.024
     ],
     [
      "is",
-     56.835
+     56.424
     ],
     [
      "forgotten.",
-     57.195
+     56.784
     ]
    ]
   },
   "brand": {
-   "start": 59.314,
-   "end": 64.455,
+   "start": 58.899,
+   "end": 64.04,
    "text": "Whatever you sell, stop losing it in a chat. Get OnWise at onwise.ai.",
    "words": [
     [
      "Whatever",
-     59.314
+     58.899
     ],
     [
      "you",
-     59.532
+     59.122
     ],
     [
      "sell,",
-     59.793
+     59.382
     ],
     [
      "stop",
-     60.692
+     60.282
     ],
     [
      "losing",
-     60.852
+     60.422
     ],
     [
      "it",
-     61.172
+     60.762
     ],
     [
      "in",
-     61.433
+     61.022
     ],
     [
      "a",
-     61.573
+     61.162
     ],
     [
      "chat.",
-     61.753
+     61.322
     ],
     [
      "Get",
-     62.652
+     62.242
     ],
     [
      "OnWise",
-     62.753
+     62.342
     ],
     [
      "at",
-     63.172
+     62.762
     ],
     [
      "onwise.ai.",
-     63.312
+     62.902
     ]
    ]
   }
