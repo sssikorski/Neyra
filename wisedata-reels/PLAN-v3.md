@@ -203,7 +203,7 @@
 | Make sure yes means yes. | решимость | 8 | твёрдо, короткими фразами, пауза 0,5 с |
 | Get OnWise at onwise.ai. | уверенность | 6 | уверенно, просто, до конца фразы |
 
-### 44. Let It Work. Don't Let It Pay.
+### 44. Let It Work. Don't Let It Pay. (готов)
 
 **Wise Office**, тёмный фон, около 61 с. Для кого: финансовая компания, family office, CFO, риск-менеджер.
 
