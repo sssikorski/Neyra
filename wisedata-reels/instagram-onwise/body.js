@@ -10,8 +10,7 @@ const mixd = (L, Y, z, wd = 960) => { const gap = z * .24, w0 = L.reduce((a, [s]
 
 const SKY = '#8FB0FF', NAVY = '#0A0A0A', WH = '#fff';
 let ON = 0; // 0 white, 1 blue, 2 black
-const logo = () => { const s = 48, k = UW('OnWise', s, 600); x.save(); if (ON) x.filter = 'invert(1)'; x.drawImage(IMG.mark, CX - (k + 64) / 2, 1604, 50, 50); x.restore(); U('OnWise', CX - (k + 64) / 2 + 64, 1630, s, { w: 600, c: ON ? WH : BLK }); };
-const bg = n => { ON = n; x.fillStyle = [ '#F8F8F6', BLUE, NAVY][n]; x.fillRect(0, 0, W, H); };
+const bg = n => { ON = n; x.fillStyle = [ '#F8F8F6', BLUE, NAVY][n]; x.fillRect(0, 0, W, H); x.translate(0, 40); }; // no logo and no product name on covers: the picture sits in the middle of the grid crop
 // headline: lines from y, the last one (or the marked one) in the accent colour
 const headline = (L, Y, z, acc, lh = 1.04) => { const q = Math.min(...L.map(s => Math.min(z, z * 940 / UW(s, z, 700)))); L.forEach((s, i) => U(s, CX, Y + i * q * lh, q, { a: 'c', w: 700, c: acc.includes(i) ? [BLUE, NAVY, SKY][ON] : ON ? WH : BLK })); };
 const sheet = (X, Y, w0, h0, r, f, rot = 0) => at(X, Y, () => { x.rotate(rot); shadow(() => box(-w0 / 2, -h0 / 2, w0, h0, r, WH), .16, 70, 26); f(-w0 / 2, -h0 / 2); });
@@ -44,4 +43,4 @@ const COVER = {
     sheet(CX, 1160, 840, 740, 60, (l, t0) => { x.save(); rr(l + 40, t0 + 40, 760, 400, 40); x.fillStyle = '#DDE6FF'; x.fill(); x.clip(); face('you', -195, t0 + 442, 118, 'happy'); face('vet', 195, t0 + 442, 118, 'happy'); box(-3, t0 + 40, 6, 400, 0, WH); x.restore();
       at(-205, t0 + 540, () => { box(-175, -62, 350, 124, 40, '#EEF1F8'); for (let i = 0; i < 5; i++) at(-104 + i * 52, 0, () => { x.fillStyle = '#8D94A6'; x.beginPath(); if (i % 3 === 0) x.rect(-16, -16, 32, 32); else if (i % 3 === 1) x.arc(0, 0, 17, 0, 7); else { x.moveTo(0, -18); x.lineTo(19, 15); x.lineTo(-19, 15); } x.closePath(); x.fill(); }); }); at(205, t0 + 540, () => { box(-175, -62, 350, 124, 40, NAVY); U('Yes, 40 cm', 0, 2, 56, { a: 'c', w: 600, c: WH }); }); at(0, t0 + 540, () => { x.lineWidth = 9; x.lineCap = x.lineJoin = 'round'; x.strokeStyle = BLUE; x.beginPath(); x.moveTo(-9, -15); x.lineTo(9, 0); x.lineTo(-9, 15); x.stroke(); }); U('Both sides agreed', 0, t0 + 668, 48, { a: 'c', c: G }); }); },
 };
-frame = t => { CLAIMS = []; x.setTransform(1, 0, 0, 1, 0, 0); x.globalAlpha = 1; COVER[Math.round(t)](); logo(); };
+frame = t => { CLAIMS = []; x.setTransform(1, 0, 0, 1, 0, 0); x.globalAlpha = 1; COVER[Math.round(t)](); };

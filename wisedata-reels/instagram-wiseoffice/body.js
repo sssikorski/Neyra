@@ -5,8 +5,7 @@ function keys() { K = { drop: 1e3 }; }
 const stage = () => {}, heroKeys = () => ({ in: 1e3, keys: [[0, 0, 0, 1]], look: [[0, 0, 0]], seq: [[-9, 'happy']] }), sound = () => ({});
 const TT = 1.2, G = '#5E6670', INKW = '#11161C', IND = '#4F61EC', DEEP = '#414FD6', LILA = '#A9B4FF', NIGHT = '#080D2B', WH = '#fff', PALE = '#ECEEFE', LNW = '#E3E3DD';
 let ON = 0; // 0 paper, 1 blue, 2 night
-const logo = () => { const s = 62, h = 82, m = h * 1.037, a = UW('Wise Office', s, 700), X = CX - (m + 22 + a) / 2; woMark(X, 1618 - h / 2, h); U('Wise Office', X + m + 22, 1620, s, { w: 700, c: ON ? '#F5F4FF' : INKW }); };
-const bg = n => { ON = n; x.fillStyle = ['#F5F4EF', IND, NIGHT][n]; x.fillRect(0, 0, W, H); };
+const bg = n => { ON = n; x.fillStyle = ['#F5F4EF', IND, NIGHT][n]; x.fillRect(0, 0, W, H); x.translate(0, 40); }; // no logo and no product name on covers: the picture sits in the middle of the grid crop
 const headline = (L, Y, z, acc, lh = 1.04) => { const q = Math.min(...L.map(s => Math.min(z, z * 940 / UW(s, z, 700)))); L.forEach((s, i) => U(s, CX, Y + i * q * lh, q, { a: 'c', w: 700, c: acc.includes(i) ? [DEEP, WH, LILA][ON] : ON ? WH : INKW })); };
 const sheet = (X, Y, w0, h0, r, f, rot = 0) => at(X, Y, () => { x.rotate(rot); shadow(() => box(-w0 / 2, -h0 / 2, w0, h0, r, WH), .16, 70, 26); f(-w0 / 2, -h0 / 2); });
 const face = (who, X, Y, R, st, lk = [0, 0]) => person(who, X, Y, R, TT, { seed: 3, seq: [[-9, st]], look: lk });
@@ -36,4 +35,4 @@ const COVER = {
     { const s = 'Why did costs rise?', z = 56, k = UW(s, z, 600) + 96; at(970 - k / 2, 790, () => { box(-k / 2, -66, k, 132, 60, IND); U(s, 0, 2, z, { a: 'c', c: WH, w: 600 }); }); }
     sheet(CX, 1230, 860, 620, 56, (l, t0) => { I('The answer', l + 56, t0 + 92, 72, { w: 700 }); [['Freight', .9, '+S$3,400'], ['Overtime', .82, '+S$3,100'], ['Paid twice', .16, '+S$480']].forEach(([a, v, b], i) => { const Y = t0 + 216 + i * 122; I(a, l + 56, Y, 50, { c: G }); box(l + 316, Y - 32, 230 * v, 64, 18, IND); I(b, l + 804, Y, 56, { a: 'r', w: 700 }); }); I('Checked by a second agent', l + 126, t0 + 556, 48, { c: G }); ok(l + 86, t0 + 554, 28); }); bot(190, 850, 100, 'curious', [.6, 0]); },
 };
-frame = t => { CLAIMS = []; x.setTransform(1, 0, 0, 1, 0, 0); x.globalAlpha = 1; COVER[Math.round(t)](); logo(); };
+frame = t => { CLAIMS = []; x.setTransform(1, 0, 0, 1, 0, 0); x.globalAlpha = 1; COVER[Math.round(t)](); };
