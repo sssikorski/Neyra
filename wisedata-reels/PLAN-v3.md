@@ -156,218 +156,238 @@
 
 ### 42. Let Doctors Be Doctors
 
-**Wise Office**, тёмный фон, около 57 с. Для кого: владелец клиники, главный врач.
+**Wise Office**, тёмный фон, около 65 с. Для кого: владелец клиники, главный врач.
 
 - **Боль:** Самая дорогая машинистка в клинике — это врач.
 - **Фраза на экране:** «Draft the referral letter for this patient.»
 - **Главный предмет:** стопка писем, которая растёт между врачом и пациентом и исчезает
 - **Что нового:** спокойный вариант стиля: меньше шуток, больше тишины
 - **Подпись к посту:** The most expensive typist in your clinic is a doctor.
+- **Цена бездействия:** 36 приёмов в неделю на каждого врача. Девять часов бумаг, 15 минут на приём: 9 × 4 = 36.
 
 | Текст | Чувство | Сила | Как читать |
 |---|---|---|---|
 | The most expensive typist in your clinic is a doctor. | укол | 8 | твёрдо, короткими фразами, пауза 0,5 с |
-| The last patient left at six. It's eight now, and the doctor is still writing. A referral. A summary. A form for the insurer. | узнавание, усталость | 7 | тише, медленнее, пауза 0,6 с |
-| Nobody studied medicine to fill in forms. | досада | 8 | твёрдо, короткими фразами, пауза 0,5 с |
-| And you can't paste a patient into a public chatbot. | тревога | 7 | спокойно, ровный темп, пауза 0,3 с |
+| Doctors lose about nine hours a week to admin. And they say almost half of it is unnecessary. | узнавание, досада | 7 | медленно, цифра отдельно, пауза после неё 0,5 с |
+| At fifteen minutes a visit, nine hours is thirty-six patients. Every week. For every doctor. | шок | 8 | медленно, цифра отдельно, пауза после неё 0,5 с |
+| That's revenue you never see, and patients who book somewhere else. | потеря | 8 | тише, медленнее, пауза 0,6 с |
 | So Wise Office works on the clinic's own computer. You ask for a referral letter, and an agent drafts it from the clinic's own documents. | облегчение | 6 | спокойно, ровный темп, пауза 0,3 с |
-| The doctor reads it, corrects it, and signs it. Every medical decision stays with the doctor. | доверие | 6 | спокойно, ровный темп, пауза 0,3 с |
+| The doctor reads it, corrects it, and signs it. | доверие | 6 | спокойно, ровный темп, пауза 0,3 с |
 | Patient files are encrypted, and the AI model runs inside your clinic. | безопасность | 5 | спокойно, ровный темп, пауза 0,3 с |
-| Now picture the last patient of the day, leaving at six. | предвкушение | 6 | тише, медленнее, пауза 0,6 с |
-| And ten minutes later, so does the doctor. | тепло, пик | 9 | светло, с улыбкой, без вздохов, пауза 0,8 с |
+| Win back just a third of those hours, and each doctor has room for twelve more patients a week. | азарт | 8 | медленно, цифра отдельно, пауза после неё 0,5 с |
+| Now picture six o'clock. The last patient leaves. And ten minutes later, so does the doctor. | тепло, пик | 9 | светло, с улыбкой, без вздохов, пауза 0,8 с |
 | Let doctors be doctors. | решимость | 8 | твёрдо, короткими фразами, пауза 0,5 с |
 | Start with a free diagnosis at wisedata.sg. | уверенность | 6 | уверенно, просто, до конца фразы |
 
 ### 43. Make Sure Yes Means Yes
 
-**OnWise**, белый фон, около 53 с. Для кого: экспортёр, импортёр, компания с командами в разных странах.
+**OnWise**, белый фон, около 62 с. Для кого: экспортёр, импортёр, компания с командами в разных странах.
 
 - **Боль:** Все кивали. Половина не поняла.
 - **Фраза на экране:** «Translate this call, and write down what we agreed.»
 - **Главный предмет:** коробка: её размер меняется по дороге от одного собеседника к другому
 - **Что нового:** звук и слова на экране переходят с одного языка на другой
 - **Подпись к посту:** Everybody on that call nodded. Half of them didn't understand.
+- **Цена бездействия:** Каждый второй руководитель. Плюс потери истории: товар, вторая отправка, клиент.
 
 | Текст | Чувство | Сила | Как читать |
 |---|---|---|---|
 | Everybody on that call nodded. Half of them didn't understand you. | укол, усмешка | 8 | твёрдо, короткими фразами, пауза 0,5 с |
-| You speak one language, your supplier speaks another, and everyone was too polite to say so. | узнавание | 7 | спокойно, ровный темп, пауза 0,3 с |
 | So they shipped what they heard. Four thousand boxes, in the wrong size. | ужас, горькая улыбка | 8 | тише, медленнее, пауза 0,6 с |
-| The most expensive word in business is a polite yes. | вывод | 8 | твёрдо, короткими фразами, пауза 0,5 с |
+| And it's not just you. In one global survey, half of executives said misunderstandings had stood in the way of a major deal. | узнавание | 7 | медленно, цифра отдельно, пауза после неё 0,5 с |
+| Count it. You pay for the boxes. You pay to ship them twice. And the client never orders again. | потеря, нарастание | 8 | твёрдо, короткими фразами, пауза 0,5 с |
 | With OnWise, you speak your language, they speak theirs, and the call is translated live. | облегчение | 7 | легко, чуть быстрее, пауза 0,2 с |
 | Then the size, the price and the date go on one card, and both sides agree to the same thing. | контроль | 7 | спокойно, ровный темп, пауза 0,3 с |
 | The call is encrypted, and so is the deal. | безопасность | 5 | спокойно, ровный темп, пауза 0,3 с |
-| Now picture a country where you don't speak a word of the language. | предвкушение | 6 | тише, медленнее, пауза 0,6 с |
-| And you just closed your first deal there. | гордость, пик | 9 | светло, с улыбкой, без вздохов, пауза 0,8 с |
+| Now picture a country where you don't speak a word of the language. And you just closed your first deal there. | гордость, пик | 9 | светло, с улыбкой, без вздохов, пауза 0,8 с |
 | Make sure yes means yes. | решимость | 8 | твёрдо, короткими фразами, пауза 0,5 с |
 | Get OnWise at onwise.ai. | уверенность | 6 | уверенно, просто, до конца фразы |
 
 ### 44. Let It Work. Don't Let It Pay.
 
-**Wise Office**, тёмный фон, около 54 с. Для кого: финансовая компания, family office, CFO, риск-менеджер.
+**Wise Office**, тёмный фон, около 61 с. Для кого: финансовая компания, family office, CFO, риск-менеджер.
 
 - **Боль:** AI быстрый и умный, и поэтому страшно подпускать его к деньгам.
 - **Фраза на экране:** «Prepare the transfer for this invoice.»
 - **Главный предмет:** одна кнопка «Да»: весь экран останавливается и ждёт человека
 - **Что нового:** самый большой стоп-кадр в серии: движение замирает намеренно
 - **Подпись к посту:** Would you give a stranger your company's bank login?
+- **Цена бездействия:** Больше S$150 000 на один случай (S$63,9 млн ÷ 414). При марже 10% это около S$1,5 млн новых продаж, чтобы отбить потерю.
 
 | Текст | Чувство | Сила | Как читать |
 |---|---|---|---|
 | Would you give a stranger your company's bank login? Then why give it to an AI? | вызов | 8 | твёрдо, короткими фразами, пауза 0,5 с |
-| It's quick. It's clever. And one night it could pay the wrong account, and tell you it went well. | тревога | 8 | тише, медленнее, пауза 0,6 с |
-| So stop asking how smart it is. Ask who says yes. | перелом | 8 | твёрдо, короткими фразами, пауза 0,5 с |
+| In 2026, fake business emails in Singapore cost more than a hundred and fifty thousand dollars a case, on average. | тревога | 8 | медленно, цифра отдельно, пауза после неё 0,5 с |
+| At a ten percent margin, you need one and a half million in new sales just to earn that back. | шок | 9 | медленно, цифра отдельно, пауза после неё 0,5 с |
+| So stop asking how smart your AI is. Ask who says yes. | перелом | 8 | твёрдо, короткими фразами, пауза 0,5 с |
 | In Wise Office, an agent prepares the transfer: the amount, the account and the reason. And then it stops. | интерес | 6 | спокойно, ровный темп, пауза 0,3 с |
-| It waits for a person. Every payment. Every time. No setting turns that off. | спокойная власть | 7 | твёрдо, короткими фразами, пауза 0,5 с |
-| And one button stops every agent at once. | контроль | 7 | спокойно, ровный темп, пауза 0,3 с |
+| It waits for a person. Every payment. Every time. | спокойная власть | 7 | твёрдо, короткими фразами, пауза 0,5 с |
 | Your data is encrypted, on hardware you own. | безопасность | 5 | спокойно, ровный темп, пауза 0,3 с |
-| Now picture your auditor across the table, asking: who approved this? | напряжение | 7 | тише, медленнее, пауза 0,6 с |
-| And you just turn the screen around. | уверенность, пик | 9 | светло, с улыбкой, без вздохов, пауза 0,8 с |
+| Now picture your auditor across the table, asking: who approved this? And you just turn the screen around. | уверенность, пик | 9 | светло, с улыбкой, без вздохов, пауза 0,8 с |
 | Let it work. Don't let it pay. | решимость | 8 | твёрдо, короткими фразами, пауза 0,5 с |
 | Start with a free diagnosis at wisedata.sg. | уверенность | 6 | уверенно, просто, до конца фразы |
 
 ### 45. That Was Fast
 
-**OnWise**, белый фон, около 54 с. Для кого: владелец, руководитель сервиса.
+**OnWise**, белый фон, около 55 с. Для кого: владелец, руководитель сервиса.
 
 - **Боль:** Лучший клиент спросил три раза и пошёл узнавать цену у конкурента.
 - **Фраза на экране:** «Answer today's client questions, and show me the refunds.»
 - **Главный предмет:** одно сообщение «Where is my shipment?», которое растёт с каждым днём
 - **Что нового:** вес сообщения виден физически: оно продавливает экран
 - **Подпись к посту:** Monday they asked nicely. Today they're asking your competitor.
+- **Цена бездействия:** Больше половины покупателей уходили после плохого опыта. Теряется не один заказ, а все следующие.
 
 | Текст | Чувство | Сила | Как читать |
 |---|---|---|---|
-| Your best client just asked the same question for the third time: where is my shipment? | узнавание, неловкость | 7 | спокойно, ровный темп, пауза 0,3 с |
-| On Monday they asked nicely. On Wednesday they asked again. Today they're asking your competitor for a price. | укол, нарастание | 8 | твёрдо, короткими фразами, пауза 0,5 с |
-| Your team isn't rude. Your team is buried. | сочувствие | 7 | тише, медленнее, пауза 0,6 с |
+| Your best client just asked for the third time: where is my shipment? | узнавание, неловкость | 7 | спокойно, ровный темп, пауза 0,3 с |
+| On Monday they asked nicely. Today they're asking your competitor for a price. | укол | 8 | твёрдо, короткими фразами, пауза 0,5 с |
+| More than half of consumers have stopped buying from a brand after a bad experience. | тревога | 7 | медленно, цифра отдельно, пауза после неё 0,5 с |
+| And you don't lose one order. You lose every order they would have placed for the next five years. | потеря | 8 | тише, медленнее, пауза 0,6 с |
 | With OnWise, your service agent finds the order and drafts the reply. Your team reads it and sends it. | облегчение | 6 | легко, чуть быстрее, пауза 0,2 с |
-| Three questions came in. Two answers are ready. The third is a refund, so it waits for you. | контроль | 7 | спокойно, ровный темп, пауза 0,3 с |
-| Every chat is encrypted, and no money goes back without your yes. | безопасность | 5 | спокойно, ровный темп, пауза 0,3 с |
-| Now picture the next time they ask. They write to you at nine. | предвкушение | 6 | тише, медленнее, пауза 0,6 с |
-| At five past nine they write again: that was fast. | радость, пик | 9 | светло, с улыбкой, без вздохов, пауза 0,8 с |
+| Refunds wait for your yes, and every chat is encrypted. | контроль, безопасность | 5 | спокойно, ровный темп, пауза 0,3 с |
+| Now picture the next time they ask. They write at nine. At five past nine they write again: that was fast. | радость, пик | 9 | светло, с улыбкой, без вздохов, пауза 0,8 с |
 | Clients forgive a delay. They don't forgive silence. | решимость | 8 | твёрдо, короткими фразами, пауза 0,5 с |
 | Get OnWise at onwise.ai. | уверенность | 6 | уверенно, просто, до конца фразы |
 
 ### 46. Four Words, One Week
 
-**Wise Office**, тёмный фон, около 59 с. Для кого: CEO, владелец.
+**Wise Office**, тёмный фон, около 62 с. Для кого: CEO, владелец.
 
 - **Боль:** Вопрос на пять секунд стоит команде недели.
 - **Фраза на экране:** «Why did costs rise?»
 - **Главный предмет:** вопрос из четырёх слов, который разбирает команду на части
 - **Что нового:** вопрос сам становится механизмом, без лишних карточек
 - **Подпись к посту:** Four words can cost your team a week.
+- **Цена бездействия:** 47% времени финансовых аналитиков уходит на сбор и проверку данных: почти каждый второй оплаченный час.
 
 | Текст | Чувство | Сила | Как читать |
 |---|---|---|---|
 | Four words can cost your team a week: why did costs rise? | укол, любопытство | 8 | твёрдо, короткими фразами, пауза 0,5 с |
-| You ask it in a meeting, and it takes five seconds. Then three people open eleven spreadsheets, and their real work stops. | узнавание, вина | 7 | спокойно, ровный темп, пауза 0,3 с |
-| On Friday you get your answer. And it's about last month. | досада | 8 | тише, медленнее, пауза 0,6 с |
-| In Wise Office, you type the same four words. | интерес | 6 | спокойно, ровный темп, пауза 0,3 с |
-| An agent compares this month with the last one, and writes down what changed. A second agent reviews it. | облегчение | 6 | легко, чуть быстрее, пауза 0,2 с |
+| On average, finance planning teams spend forty-seven percent of their time collecting and checking data. | узнавание | 7 | медленно, цифра отдельно, пауза после неё 0,5 с |
+| You pay for two analysts. And one of them is looking for numbers. | укол | 8 | твёрдо, короткими фразами, пауза 0,5 с |
+| And while they look, the mistake gets paid again. This month, and next month. | потеря | 8 | тише, медленнее, пауза 0,6 с |
+| In Wise Office, you type the same four words. An agent compares the months and writes down what changed. A second agent reviews it. | облегчение | 6 | легко, чуть быстрее, пауза 0,2 с |
 | And it fits on one page: freight went up, overtime doubled, and one subscription was paid twice. | ясность, азарт | 7 | твёрдо, короткими фразами, пауза 0,5 с |
-| Your finance team confirms it, and you fix it today. | контроль | 7 | спокойно, ровный темп, пауза 0,3 с |
-| Your numbers stay encrypted, on hardware you own. | безопасность | 5 | спокойно, ровный темп, пауза 0,3 с |
-| Now picture the next meeting. Somebody asks why. | предвкушение | 6 | тише, медленнее, пауза 0,6 с |
-| And nobody says, let me get back to you. | свобода, пик | 9 | светло, с улыбкой, без вздохов, пауза 0,8 с |
+| Your finance team confirms it, and your numbers stay encrypted, on hardware you own. | контроль, безопасность | 5 | спокойно, ровный темп, пауза 0,3 с |
+| Now picture the next meeting. Somebody asks why. And nobody says, let me get back to you. | свобода, пик | 9 | светло, с улыбкой, без вздохов, пауза 0,8 с |
 | Get the answer while it still matters. | решимость | 8 | твёрдо, короткими фразами, пауза 0,5 с |
 | Start with a free diagnosis at wisedata.sg. | уверенность | 6 | уверенно, просто, до конца фразы |
 
 ### 47. Check the Record
 
-**OnWise**, белый фон, около 59 с. Для кого: владелец, развитие бизнеса.
+**OnWise**, белый фон, около 58 с. Для кого: владелец, развитие бизнеса.
 
 - **Боль:** Партнёра выбирают по красивому сайту, а узнают после предоплаты.
 - **Фраза на экране:** «Find us a design studio in Singapore.»
 - **Главный предмет:** рукопожатие: сначала с красивой обложкой, потом с настоящей историей
 - **Что нового:** профиль компании раскрывается как предмет с двумя сторонами
 - **Подпись к посту:** You're about to trust a company because their website looks nice.
+- **Цена бездействия:** Каждая третья организация за три года потеряла деньги или репутацию из-за сторонней компании.
 
 | Текст | Чувство | Сила | Как читать |
 |---|---|---|---|
 | You're about to trust a company because their website looks nice. | укол, усмешка | 8 | твёрдо, короткими фразами, пауза 0,5 с |
-| You need a partner by next month. So you search, you ask a friend, and you pick the one with the best photos. | узнавание | 7 | спокойно, ровный темп, пауза 0,3 с |
-| And you find out who they really are after you've paid the deposit. | тревога | 8 | тише, медленнее, пауза 0,6 с |
+| In three years, one in three organisations lost money or reputation because of a third party. | тревога | 8 | медленно, цифра отдельно, пауза после неё 0,5 с |
+| And the deposit is the cheap part. The expensive part is the months you lose, and the launch you miss. | потеря | 8 | тише, медленнее, пауза 0,6 с |
 | With OnWise, you write one line: find us a design studio in Singapore. | интерес | 6 | спокойно, ровный темп, пауза 0,3 с |
-| Your agent compares the companies, and brings you the ones that fit. | облегчение | 6 | легко, чуть быстрее, пауза 0,2 с |
-| And you see their record: the deals they closed, and what their partners said about them. | доверие | 7 | твёрдо, короткими фразами, пауза 0,5 с |
-| You say hello, you talk, and you agree the terms in the same chat. All of it encrypted. | контроль, безопасность | 6 | спокойно, ровный темп, пауза 0,3 с |
-| Now picture the partner you'll still be working with in ten years. | предвкушение | 7 | тише, медленнее, пауза 0,6 с |
-| You met them on a Tuesday, in a chat. | тепло, пик | 9 | светло, с улыбкой, без вздохов, пауза 0,8 с |
+| Your agent compares the companies, and shows you their record: the deals they closed, and what their partners said about them. | доверие | 7 | легко, чуть быстрее, пауза 0,2 с |
+| You talk and agree the terms in the same chat, and all of it is encrypted. | контроль, безопасность | 6 | спокойно, ровный темп, пауза 0,3 с |
+| Now picture the partner you'll still be working with in ten years. You met them on a Tuesday, in a chat. | тепло, пик | 9 | светло, с улыбкой, без вздохов, пауза 0,8 с |
 | Check the record. Then shake the hand. | решимость | 8 | твёрдо, короткими фразами, пауза 0,5 с |
 | Get OnWise at onwise.ai. | уверенность | 6 | уверенно, просто, до конца фразы |
 
 ### 48. Stop Selling Overtime
 
-**Wise Office**, тёмный фон, около 53 с. Для кого: партнёр бухгалтерской или аудиторской фирмы.
+**Wise Office**, тёмный фон, около 61 с. Для кого: партнёр бухгалтерской или аудиторской фирмы.
 
 - **Боль:** Лучший бухгалтер в сезон ищет чек, а не думает.
 - **Фраза на экране:** «Prepare this reconciliation, and list what's missing.»
 - **Главный предмет:** один потерянный чек среди тысяч бумаг
 - **Что нового:** камера впервые проходит сквозь архив за одним листом
 - **Подпись к посту:** It's filing season, and your best accountant is looking for a receipt.
+- **Цена бездействия:** 50 часов в неделю на команду из десяти, если каждый теряет по пять. Это больше одной ставки.
 
 | Текст | Чувство | Сила | Как читать |
 |---|---|---|---|
 | It's filing season, and your best accountant is looking for a receipt. | узнавание, горькая улыбка | 8 | твёрдо, короткими фразами, пауза 0,5 с |
-| One PDF, in one client's email, from last March. | усталость | 7 | тише, медленнее, пауза 0,6 с |
-| Your clients pay for that person's judgement. And you're spending it on search. | укол | 8 | твёрдо, короткими фразами, пауза 0,5 с |
-| In Wise Office, you write: prepare this reconciliation. | интерес | 6 | спокойно, ровный темп, пауза 0,3 с |
-| An agent collects the documents for each account, and lists what's missing. The questions for the client are drafted, in one message instead of nine. | облегчение | 7 | легко, чуть быстрее, пауза 0,2 с |
-| Your accountant checks every figure, and nothing is posted without them. | доверие | 6 | спокойно, ровный темп, пауза 0,3 с |
-| Client files are encrypted, and the AI runs on hardware you own. | безопасность | 5 | спокойно, ровный темп, пауза 0,3 с |
-| Now picture the busiest week of your year. | предвкушение | 6 | тише, медленнее, пауза 0,6 с |
-| Your people do the work they trained for, and at six, they go home. | свобода, пик | 9 | светло, с улыбкой, без вздохов, пауза 0,8 с |
+| Seven in ten accountants say they spend too much time gathering documents from clients. | узнавание | 7 | медленно, цифра отдельно, пауза после неё 0,5 с |
+| Say it's five hours a week, in a team of ten. That's fifty hours you pay for, and can't bill. | шок | 8 | медленно, цифра отдельно, пауза после неё 0,5 с |
+| Your clients pay for judgement. And you're spending it on search. | укол | 8 | твёрдо, короткими фразами, пауза 0,5 с |
+| In Wise Office, an agent collects the documents for each account, lists what's missing, and drafts one message to the client instead of nine. | облегчение | 7 | легко, чуть быстрее, пауза 0,2 с |
+| Your accountant checks every figure. Client files are encrypted, on hardware you own. | доверие, безопасность | 5 | спокойно, ровный темп, пауза 0,3 с |
+| Win those hours back, and it's like hiring one more person, without hiring anyone. | азарт | 8 | медленно, цифра отдельно, пауза после неё 0,5 с |
+| Now picture the busiest week of your year. And at six, your people go home. | свобода, пик | 9 | светло, с улыбкой, без вздохов, пауза 0,8 с |
 | Sell your judgement. Stop selling overtime. | решимость | 8 | твёрдо, короткими фразами, пауза 0,5 с |
 | Start with a free diagnosis at wisedata.sg. | уверенность | 6 | уверенно, просто, до конца фразы |
 
 ### 49. Get Paid for What You Think
 
-**Wise Office**, тёмный фон, около 55 с. Для кого: партнёр консалтинга, агентства.
+**Wise Office**, тёмный фон, около 63 с. Для кого: партнёр консалтинга, агентства.
 
 - **Боль:** Клиент платит за мышление, а получает копипаст.
 - **Фраза на экране:** «Brief me on this market.»
 - **Главный предмет:** сорок слайдов складываются в один
 - **Что нового:** развязка на пустом экране: один слайд и тишина
 - **Подпись к посту:** Your client pays for your best brain. They're getting copy and paste.
+- **Цена бездействия:** Около 130 часов в неделю на десять человек (32% от 400). Десять из них по S$300: S$156 000 в год.
 
 | Текст | Чувство | Сила | Как читать |
 |---|---|---|---|
 | Your client pays for your best brain. And they're getting your best copy and paste. | укол | 8 | твёрдо, короткими фразами, пауза 0,5 с |
-| Monday, research. Tuesday, more research. By Thursday there are forty slides, and nobody has had time to think. | узнавание, нарастание | 7 | легко, чуть быстрее, пауза 0,2 с |
-| In Wise Office, you write one line: brief me on this market. | интерес | 6 | спокойно, ровный темп, пауза 0,3 с |
-| Agents research it on the web, read what your client sent you, and write a first draft. A reviewer checks it before you see it. | облегчение | 6 | легко, чуть быстрее, пауза 0,2 с |
-| It's still Monday, and you're already arguing with it. | азарт, улыбка | 8 | твёрдо, короткими фразами, пауза 0,5 с |
-| Each client has a separate space with its own key, so rivals never meet. Every file is encrypted. | безопасность | 5 | спокойно, ровный темп, пауза 0,3 с |
-| Now picture Thursday. You walk in with one slide. | предвкушение | 7 | тише, медленнее, пауза 0,6 с |
-| The room goes quiet, and the client says: do that. | гордость, пик | 9 | светло, с улыбкой, без вздохов, пауза 0,8 с |
+| On average, almost a third of a professional firm's hours never reach an invoice. | тревога | 7 | медленно, цифра отдельно, пауза после неё 0,5 с |
+| In a team of ten, that's about a hundred and thirty hours. Every week. | шок | 8 | медленно, цифра отдельно, пауза после неё 0,5 с |
+| Bill just ten of them, at three hundred dollars an hour, and that's more than a hundred and fifty thousand a year. | упущенная выгода | 9 | медленно, цифра отдельно, пауза после неё 0,5 с |
+| In Wise Office, you write one line: brief me on this market. Agents do the research and write a first draft, and a reviewer checks it before you see it. | облегчение | 6 | легко, чуть быстрее, пауза 0,2 с |
+| Each client has a separate space with its own key, and every file is encrypted. | безопасность | 5 | спокойно, ровный темп, пауза 0,3 с |
+| Now picture Thursday. You walk in with one slide. The room goes quiet, and the client says: do that. | гордость, пик | 9 | светло, с улыбкой, без вздохов, пауза 0,8 с |
 | Get paid for what you think. | решимость | 8 | твёрдо, короткими фразами, пауза 0,5 с |
 | Start with a free diagnosis at wisedata.sg. | уверенность | 6 | уверенно, просто, до конца фразы |
 
 ### 50. Let the Cargo Move
 
-**Wise Office**, тёмный фон, около 58 с. Для кого: трейдер и экспортёр агропродукции.
+**Wise Office**, тёмный фон, около 62 с. Для кого: трейдер и экспортёр агропродукции.
 
 - **Боль:** Груз готов, покупатель готов, а сделка стоит из-за бумаг.
 - **Фраза на экране:** «Prepare the file for this lot.»
 - **Главный предмет:** контейнер, который держит на месте один вопрос
 - **Что нового:** крупный предмет с настоящим весом: контейнер отрывается от земли
 - **Подпись к посту:** The cargo is ready. The buyer is ready. The paperwork isn't.
+- **Цена бездействия:** До 50 листов и 30 участников на одну отправку. 30 партий по три дня: 90 рабочих дней на бумаги.
 
 | Текст | Чувство | Сила | Как читать |
 |---|---|---|---|
 | The cargo is ready. The buyer is ready. And the deal is stuck on one question: where was it grown? | напряжение | 8 | твёрдо, короткими фразами, пауза 0,5 с |
-| There's a map somewhere. There's a certificate on someone's phone, and a harvest sheet at the farm. | узнавание | 7 | спокойно, ровный темп, пауза 0,3 с |
-| Your team spends days putting it together. For one lot. And you have thirty more. | тревога | 8 | тише, медленнее, пауза 0,6 с |
-| In Wise Office, you write: prepare the file for this lot. | интерес | 6 | спокойно, ровный темп, пауза 0,3 с |
-| An agent reads the records, puts the plots, the dates and the certificates in order, and tells you what's missing. | облегчение | 7 | легко, чуть быстрее, пауза 0,2 с |
-| Your team checks it, and the buyer gets a link that expires when you decide. | контроль | 7 | спокойно, ровный темп, пауза 0,3 с |
-| Your prices and contracts stay encrypted, on hardware you own. | безопасность | 5 | спокойно, ровный темп, пауза 0,3 с |
-| Now picture the next buyer. They ask where it was grown. | предвкушение | 6 | тише, медленнее, пауза 0,6 с |
-| And you ask where to send it. | уверенность, пик | 9 | светло, с улыбкой, без вздохов, пауза 0,8 с |
+| One shipment can mean fifty sheets of paper, passed between thirty different parties. | узнавание | 7 | медленно, цифра отдельно, пауза после неё 0,5 с |
+| Say it takes your team three days a lot, and you have thirty lots. That's ninety days of work, and none of it is trade. | шок | 8 | медленно, цифра отдельно, пауза после неё 0,5 с |
+| And while the paper travels, your money sits in the container. | потеря | 8 | тише, медленнее, пауза 0,6 с |
+| In Wise Office, you write: prepare the file for this lot. An agent puts the plots, the dates and the certificates in order, and tells you what's missing. | облегчение | 7 | легко, чуть быстрее, пауза 0,2 с |
+| Your team checks it, and your prices and contracts stay encrypted, on hardware you own. | контроль, безопасность | 5 | спокойно, ровный темп, пауза 0,3 с |
+| Now picture the next buyer. They ask where it was grown. And you ask where to send it. | уверенность, пик | 9 | светло, с улыбкой, без вздохов, пауза 0,8 с |
 | Let the cargo move. | решимость | 8 | твёрдо, короткими фразами, пауза 0,5 с |
 | Start with a free diagnosis at wisedata.sg. | уверенность | 6 | уверенно, просто, до конца фразы |
+
+## 4. Цифры: сколько стоит ничего не менять
+
+С ролика 42 каждый сценарий показывает не только юзкейс, но и упущенную выгоду. Порядок: **боль → средняя цифра по рынку → сколько это у вас → решение → сколько вернёте → картинка.**
+
+- Рыночная цифра всегда с источником, страной и годом на экране.
+- Пересчёт («девять часов = 36 приёмов») показываем на экране как формулу, чтобы зритель проверил его сам и подставил свои числа.
+- Что вернётся, говорим условием: «win back just a third…». Измеренных результатов наших клиентов пока нет, и мы их не изображаем.
+
+| Ролик | Цифра | Источник на экране |
+|---|---|---|
+| 42 | около 9 часов администрирования в неделю, 47% врачи считают лишними | CMA and CFIB, Canada, 2026, 1,924 physicians |
+| 43 | 49% руководителей: недопонимание мешало крупной сделке | Economist Intelligence Unit, 2012, 572 executives |
+| 44 | 414 случаев, S$63,9 млн с 1 января 2026 | Singapore Police Force, 2 December 2026 |
+| 45 | 52% перестали покупать у бренда после плохого опыта | PwC Customer Experience Survey, US, 2025 |
+| 46 | 47% времени на сбор и проверку данных | FP&A Trends Survey, 2026, 475 respondents |
+| 47 | треть организаций понесла денежный или репутационный ущерб за три года | KPMG Third-Party Risk Survey, 2026, 851 respondents |
+| 48 | 69% бухгалтеров тратят слишком много времени на сбор документов | Canopy, US, 2022, 150 accountants |
+| 49 | 67,6% оплачиваемых часов, минимум за всё время наблюдений | SPI Research, 2026 benchmark |
+| 50 | до 50 листов и до 30 участников на одну отправку | McKinsey, 2022 |
+
+Сверено 24 декабря 2026 по выдаче поиска; сами страницы из рабочей среды не открывались. Перед рендером ролика источник ещё раз открыть. Исследование для ролика 43 старое, год обязательно оставить на экране.
 
 ## 5. Как выпускаем
 
