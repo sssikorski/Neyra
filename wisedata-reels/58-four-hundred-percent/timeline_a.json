@@ -1,10 +1,10 @@
 {
- "dur": 62.87,
+ "dur": 62.57,
  "t0": 0.03333333333333333,
  "cues": {
   "hook": {
    "start": 0.2,
-   "end": 4.984,
+   "end": 5.47,
    "text": "Singapore is offering your company a four hundred percent tax deduction on AI.",
    "words": [
     [
@@ -13,347 +13,347 @@
     ],
     [
      "is",
-     0.568
+     0.638
     ],
     [
      "offering",
-     0.936
+     1.018
     ],
     [
      "your",
-     1.304
+     1.378
     ],
     [
      "company",
-     1.672
+     1.578
     ],
     [
      "a",
-     2.04
+     1.978
     ],
     [
      "four",
-     2.408
+     2.258
     ],
     [
      "hundred",
-     2.776
+     2.645
     ],
     [
      "percent",
-     3.144
+     3.031
     ],
     [
      "tax",
-     3.512
+     3.418
     ],
     [
      "deduction",
-     3.88
+     3.758
     ],
     [
      "on",
-     4.248
+     4.378
     ],
     [
      "AI.",
-     4.616
+     4.718
     ]
    ]
   },
   "stat": {
-   "start": 5.584,
-   "end": 13.08,
+   "start": 6.07,
+   "end": 14.088,
    "text": "It covers up to fifty thousand dollars of qualifying spend a year, for the years of assessment twenty twenty-seven and twenty twenty-eight.",
    "words": [
     [
      "It",
-     5.584
+     6.173
     ],
     [
      "covers",
-     5.925
+     6.193
     ],
     [
      "up",
-     6.265
+     6.513
     ],
     [
      "to",
-     6.606
+     6.753
     ],
     [
      "fifty",
-     6.947
+     6.913
     ],
     [
      "thousand",
-     7.288
+     7.24
     ],
     [
      "dollars",
-     7.628
+     7.566
     ],
     [
      "of",
-     7.969
+     7.893
     ],
     [
      "qualifying",
-     8.31
+     8.373
     ],
     [
      "spend",
-     8.651
+     8.933
     ],
     [
      "a",
-     8.991
+     9.313
     ],
     [
      "year,",
-     9.332
+     9.633
     ],
     [
      "for",
-     9.673
+     9.933
     ],
     [
      "the",
-     10.014
+     10.373
     ],
     [
      "years",
-     10.354
+     10.473
     ],
     [
      "of",
-     10.695
+     10.753
     ],
     [
      "assessment",
-     11.036
+     11.093
     ],
     [
      "twenty",
-     11.377
+     11.473
     ],
     [
      "twenty-seven",
-     11.717
+     12.003
     ],
     [
      "and",
-     12.058
+     12.533
     ],
     [
      "twenty",
-     12.399
+     13.113
     ],
     [
      "twenty-eight.",
-     12.74
+     13.543
     ]
    ]
   },
   "loss": {
-   "start": 13.68,
-   "end": 22.173,
+   "start": 14.688,
+   "end": 23.612,
    "text": "Spend fifty thousand, and deduct two hundred thousand. That can save thirty-four thousand dollars in tax. A normal deduction saves eight and a half.",
    "words": [
     [
      "Spend",
-     13.68
+     14.969
     ],
     [
      "fifty",
-     14.034
+     15.089
     ],
     [
      "thousand,",
-     14.388
+     15.599
     ],
     [
      "and",
-     14.742
+     16.109
     ],
     [
      "deduct",
-     15.096
+     16.409
     ],
     [
      "two",
-     15.45
+     16.729
     ],
     [
      "hundred",
-     15.803
+     17.216
     ],
     [
      "thousand.",
-     16.157
+     17.702
     ],
     [
      "That",
-     16.511
+     18.249
     ],
     [
      "can",
-     16.865
+     18.449
     ],
     [
      "save",
-     17.219
+     18.629
     ],
     [
      "thirty-four",
-     17.573
+     18.909
     ],
     [
      "thousand",
-     17.926
+     19.296
     ],
     [
      "dollars",
-     18.28
+     19.682
     ],
     [
      "in",
-     18.634
+     20.069
     ],
     [
      "tax.",
-     18.988
+     20.509
     ],
     [
      "A",
-     19.342
+     21.329
     ],
     [
      "normal",
-     19.696
+     21.449
     ],
     [
      "deduction",
-     20.05
+     21.749
     ],
     [
      "saves",
-     20.403
+     22.249
     ],
     [
      "eight",
-     20.757
+     22.649
     ],
     [
      "and",
-     21.111
+     22.949
     ],
     [
      "a",
-     21.465
+     23.189
     ],
     [
      "half.",
-     21.819
+     23.289
     ]
    ]
   },
   "trap": {
-   "start": 22.773,
-   "end": 27.756,
+   "start": 24.212,
+   "end": 28.638,
    "text": "But a deduction is only worth having if the system earns its place.",
    "words": [
     [
      "But",
-     22.773
+     24.212
     ],
     [
      "a",
-     23.156
+     24.404
     ],
     [
      "deduction",
-     23.539
+     24.664
     ],
     [
      "is",
-     23.923
+     25.024
     ],
     [
      "only",
-     24.306
+     25.364
     ],
     [
      "worth",
-     24.689
+     25.664
     ],
     [
      "having",
-     25.073
+     25.944
     ],
     [
      "if",
-     25.456
+     26.444
     ],
     [
      "the",
-     25.839
+     26.944
     ],
     [
      "system",
-     26.223
+     27.124
     ],
     [
      "earns",
-     26.606
+     27.464
     ],
     [
      "its",
-     26.989
+     27.764
     ],
     [
      "place.",
-     27.373
+     27.984
     ]
    ]
   },
   "turn": {
-   "start": 28.556,
-   "end": 35.633,
+   "start": 29.438,
+   "end": 34.485,
    "text": "Wise Data starts with the process that costs you the most, measures it, and puts agents to work on it.",
    "words": [
     [
      "Wise",
-     28.556
+     29.447
     ],
     [
      "Data",
-     28.91
+     29.767
     ],
     [
      "starts",
-     29.264
+     29.967
     ],
     [
      "with",
-     29.617
+     30.267
     ],
     [
      "the",
-     29.971
+     30.487
     ],
     [
      "process",
-     30.325
+     30.607
     ],
     [
      "that",
-     30.679
+     30.947
     ],
     [
      "costs",
-     31.033
+     31.187
     ],
     [
      "you",
@@ -361,291 +361,291 @@
     ],
     [
      "the",
-     31.741
+     31.627
     ],
     [
      "most,",
-     32.094
+     31.707
     ],
     [
      "measures",
-     32.448
+     32.367
     ],
     [
      "it,",
-     32.802
+     32.666
     ],
     [
      "and",
-     33.156
+     33.186
     ],
     [
      "puts",
-     33.51
+     33.287
     ],
     [
      "agents",
-     33.864
+     33.446
     ],
     [
      "to",
-     34.217
+     33.707
     ],
     [
      "work",
-     34.571
+     33.946
     ],
     [
      "on",
-     34.925
+     34.086
     ],
     [
      "it.",
-     35.279
+     34.267
     ]
    ]
   },
   "lines": {
-   "start": 36.133,
-   "end": 42.148,
+   "start": 34.985,
+   "end": 41.866,
    "text": "Software, setup and hardware are quoted as separate lines, so your tax adviser can see what qualifies.",
    "words": [
     [
      "Software,",
-     36.133
+     35.551
     ],
     [
      "setup",
-     36.487
+     35.731
     ],
     [
      "and",
-     36.841
+     36.271
     ],
     [
      "hardware",
-     37.194
+     36.471
     ],
     [
      "are",
-     37.548
+     36.931
     ],
     [
      "quoted",
-     37.902
+     37.191
     ],
     [
      "as",
-     38.256
+     37.551
     ],
     [
      "separate",
-     38.61
+     37.851
     ],
     [
      "lines,",
-     38.964
+     38.211
     ],
     [
      "so",
-     39.317
+     38.731
     ],
     [
      "your",
-     39.671
+     39.191
     ],
     [
      "tax",
-     40.025
+     39.371
     ],
     [
      "adviser",
-     40.379
+     39.731
     ],
     [
      "can",
-     40.733
+     40.051
     ],
     [
      "see",
-     41.087
+     40.371
     ],
     [
      "what",
-     41.441
+     40.691
     ],
     [
      "qualifies.",
-     41.794
+     40.931
     ]
    ]
   },
   "enc": {
-   "start": 42.648,
-   "end": 46.098,
+   "start": 42.366,
+   "end": 46.334,
    "text": "And your files stay encrypted, on hardware you own.",
    "words": [
     [
      "And",
-     42.648
+     42.447
     ],
     [
      "your",
-     43.032
+     42.627
     ],
     [
      "files",
-     43.415
+     42.847
     ],
     [
      "stay",
-     43.798
+     43.267
     ],
     [
      "encrypted,",
-     44.182
+     43.627
     ],
     [
      "on",
-     44.565
+     44.127
     ],
     [
      "hardware",
-     44.948
+     44.727
     ],
     [
      "you",
-     45.332
+     45.187
     ],
     [
      "own.",
-     45.715
+     45.767
     ]
    ]
   },
   "dream": {
-   "start": 46.898,
-   "end": 53.589,
+   "start": 47.134,
+   "end": 53.535,
    "text": "Picture the year end. Your team has its hours back, and the tax bill is lower.",
    "words": [
     [
      "Picture",
-     46.898
+     47.459
     ],
     [
      "the",
-     47.316
+     47.459
     ],
     [
      "year",
-     47.735
+     47.779
     ],
     [
      "end.",
-     48.153
+     48.259
     ],
     [
      "Your",
-     48.571
+     49.279
     ],
     [
      "team",
-     48.989
+     49.439
     ],
     [
      "has",
-     49.407
+     49.899
     ],
     [
      "its",
-     49.826
+     50.419
     ],
     [
      "hours",
-     50.244
+     50.599
     ],
     [
      "back,",
-     50.662
+     50.979
     ],
     [
      "and",
-     51.08
+     51.499
     ],
     [
      "the",
-     51.498
+     51.899
     ],
     [
      "tax",
-     51.916
+     52.039
     ],
     [
      "bill",
-     52.335
+     52.439
     ],
     [
      "is",
-     52.753
+     52.719
     ],
     [
      "lower.",
-     53.171
+     52.919
     ]
    ]
   },
   "brand": {
-   "start": 54.989,
-   "end": 60.065,
+   "start": 54.935,
+   "end": 61.518,
    "text": "Put the deduction to work. Start with a free diagnosis at wisedata.sg.",
    "words": [
     [
      "Put",
-     54.989
+     55.005
     ],
     [
      "the",
-     55.389
+     55.165
     ],
     [
      "deduction",
-     55.789
+     55.405
     ],
     [
      "to",
-     56.189
+     55.845
     ],
     [
      "work.",
-     56.589
+     56.265
     ],
     [
      "Start",
-     57.489
+     56.705
     ],
     [
      "with",
-     57.857
+     57.685
     ],
     [
      "a",
-     58.225
+     57.925
     ],
     [
      "free",
-     58.593
+     58.045
     ],
     [
      "diagnosis",
-     58.961
+     58.285
     ],
     [
      "at",
-     59.329
+     58.865
     ],
     [
      "wisedata.sg.",
-     59.697
+     59.525
     ]
    ]
   }
