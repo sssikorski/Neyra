@@ -1,0 +1,112 @@
+[
+ {
+  "id": "str",
+  "cue": "hook",
+  "text": "Would you give a stranger your company's bank login? Then why give it to an AI?",
+  "viewer_feels": "вызов",
+  "level": 8,
+  "pace": 2.6,
+  "pause_before": 0.2,
+  "direction": "Dry and direct, a real question, then a beat, then lower on 'why give it to an AI'.",
+  "gain": 0
+ },
+ {
+  "id": "cas",
+  "cue": "pain",
+  "text": "In 2026, fake business emails in Singapore cost more than a hundred and fifty thousand dollars a case, on average.",
+  "viewer_feels": "тревога",
+  "level": 8,
+  "pace": 2.6,
+  "pause_before": 0.7,
+  "direction": "Warm, confident, conversational, one business owner to another. Serious, clear, stress on 'a hundred and fifty thousand dollars'.",
+  "gain": 0
+ },
+ {
+  "id": "mar",
+  "cue": "loss",
+  "text": "At a ten percent margin, you need one and a half million in new sales, just to earn that back.",
+  "viewer_feels": "шок",
+  "level": 9,
+  "pace": 2.6,
+  "pause_before": 0.6,
+  "direction": "Slow and clear, simple arithmetic said aloud, full weight on 'one and a half million'.",
+  "gain": 0.2
+ },
+ {
+  "id": "who",
+  "cue": "turn",
+  "text": "So stop asking how smart your AI is. Ask who says yes.",
+  "viewer_feels": "перелом",
+  "level": 8,
+  "pace": 2.4,
+  "pause_before": 0.7,
+  "direction": "Firm and calm, a beat between the sentences, full stress on 'who says yes'.",
+  "gain": 0.2
+ },
+ {
+  "id": "pre",
+  "cue": "draft",
+  "text": "In Wise Office, an agent prepares the transfer: the amount, the account and the reason. And then it stops.",
+  "viewer_feels": "интерес",
+  "level": 6,
+  "pace": 2.7,
+  "pause_before": 0.8,
+  "direction": "Warm, confident, conversational, one business owner to another. Lighter and clear, then a small pause and slower on 'and then it stops'.",
+  "gain": 0.1
+ },
+ {
+  "id": "wai",
+  "cue": "wait",
+  "text": "It waits for a person. Every payment. Every time.",
+  "viewer_feels": "спокойная власть",
+  "level": 7,
+  "pace": 2.2,
+  "pause_before": 0.6,
+  "direction": "Calm authority, short sentences, stress on 'person' and on both 'every'.",
+  "gain": 0.1
+ },
+ {
+  "id": "enc",
+  "cue": "enc",
+  "text": "Your data is encrypted, on hardware you own.",
+  "viewer_feels": "безопасность",
+  "level": 5,
+  "pace": 2.6,
+  "pause_before": 0.5,
+  "direction": "Warm, confident, conversational, one business owner to another. Calm and solid, stress on 'encrypted' and on 'you own'.",
+  "gain": 0
+ },
+ {
+  "id": "aud",
+  "cue": "dream",
+  "text": "Now picture your auditor across the table, asking: who approved this? And you just turn the screen around.",
+  "viewer_feels": "уверенность, пик",
+  "level": 9,
+  "pace": 2.4,
+  "pause_before": 0.8,
+  "direction": "Slow and warm, unhurried, a real pause after 'who approved this', a quiet smile in the voice on 'turn the screen around'.",
+  "gain": 0.3
+ },
+ {
+  "id": "let",
+  "cue": "brand",
+  "text": "Let it work. Don't let it pay.",
+  "viewer_feels": "решимость",
+  "level": 8,
+  "pace": 2.2,
+  "pause_before": 1.5,
+  "direction": "Low, calm and firm, deliberate, stress on 'work' and on 'pay'.",
+  "gain": 0.3
+ },
+ {
+  "id": "sta",
+  "cue": "brand",
+  "text": "Start with a free diagnosis at wisedata.sg.",
+  "viewer_feels": "уверенность",
+  "level": 6,
+  "pace": 2.6,
+  "pause_before": 0.4,
+  "direction": "Warm, confident, conversational, one business owner to another. Friendly and clear invitation.",
+  "gain": 0
+ }
+]

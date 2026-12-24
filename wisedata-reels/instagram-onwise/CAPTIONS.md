@@ -139,3 +139,21 @@ Get OnWise: link in bio.
 *Harvard Business Review, March 2011, companies in the US.
 
 #OnWise #SmallBusiness #CustomerService #AIagents
+
+## 10. Make Sure Yes Means Yes (18 января)
+
+Everybody on that call nodded. Half of them didn't understand.
+
+You said 40 cm. They heard 40 inches. Four thousand boxes later, everyone finds out.
+
+In a global survey of 572 executives, about half said misunderstandings had stood in the way of a major deal across borders.*
+
+In OnWise, you speak your language, they speak theirs, and the call is translated live. Then size, price and date go on one card, and both sides agree to the same thing.
+
+What was your most expensive misunderstanding? Tell us in the comments.
+
+Get OnWise: link in bio.
+
+*Economist Intelligence Unit, 2012.
+
+#OnWise #Export #GlobalBusiness #InternationalTrade

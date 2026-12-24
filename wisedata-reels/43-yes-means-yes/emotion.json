@@ -1,0 +1,112 @@
+[
+ {
+  "id": "nod",
+  "cue": "hook",
+  "text": "Everybody on that call nodded. Half of them didn't understand you.",
+  "viewer_feels": "укол, усмешка",
+  "level": 8,
+  "pace": 2.6,
+  "pause_before": 0.2,
+  "direction": "Dry and calm, a hint of a smile, stress on 'nodded', then slower and honest on 'didn't understand you'.",
+  "gain": 0
+ },
+ {
+  "id": "box",
+  "cue": "pain",
+  "text": "So they shipped what they heard. Four thousand boxes, in the wrong size.",
+  "viewer_feels": "ужас, горькая улыбка",
+  "level": 8,
+  "pace": 2.5,
+  "pause_before": 0.6,
+  "direction": "Low and dry, bitter smile, full weight on 'wrong size'.",
+  "gain": 0.2
+ },
+ {
+  "id": "sur",
+  "cue": "stat",
+  "text": "And it's not just you. In one global survey, half of executives said misunderstandings had stood in the way of a major deal.",
+  "viewer_feels": "узнавание",
+  "level": 7,
+  "pace": 2.7,
+  "pause_before": 0.6,
+  "direction": "Warm, confident, conversational, one business owner to another. Serious, clear, stress on 'half of executives' and on 'major deal'.",
+  "gain": 0
+ },
+ {
+  "id": "cou",
+  "cue": "loss",
+  "text": "Count it. You pay for the boxes. You pay to ship them twice. And the client never orders again.",
+  "viewer_feels": "потеря",
+  "level": 8,
+  "pace": 2.5,
+  "pause_before": 0.6,
+  "direction": "Firm, adding up a bill aloud, each sentence a little heavier, full weight on 'never orders again'.",
+  "gain": 0.2
+ },
+ {
+  "id": "onw",
+  "cue": "onw",
+  "text": "With OnWise, you speak your language, they speak theirs, and the call is translated live.",
+  "viewer_feels": "облегчение",
+  "level": 7,
+  "pace": 2.8,
+  "pause_before": 0.8,
+  "direction": "Warm, confident, conversational, one business owner to another. Brighter and lighter, stress on 'your', on 'theirs' and on 'live'.",
+  "gain": 0.1
+ },
+ {
+  "id": "crd",
+  "cue": "card",
+  "text": "Then the size, the price and the date go on one card, and both sides agree to the same thing.",
+  "viewer_feels": "контроль",
+  "level": 7,
+  "pace": 2.8,
+  "pause_before": 0.45,
+  "direction": "Warm, confident, conversational, one business owner to another. Clear and assured, stress on 'one card' and on 'the same thing'.",
+  "gain": 0
+ },
+ {
+  "id": "enc",
+  "cue": "enc",
+  "text": "The call is encrypted, and so is the deal.",
+  "viewer_feels": "безопасность",
+  "level": 5,
+  "pace": 2.6,
+  "pause_before": 0.45,
+  "direction": "Warm, confident, conversational, one business owner to another. Calm and solid, stress on 'encrypted'.",
+  "gain": 0
+ },
+ {
+  "id": "cty",
+  "cue": "dream",
+  "text": "Now picture a country where you don't speak a word of the language. And you just closed your first deal there.",
+  "viewer_feels": "гордость, пик",
+  "level": 9,
+  "pace": 2.3,
+  "pause_before": 0.8,
+  "direction": "Slow and warm, unhurried, a real pause after the first sentence, a smile in the voice on 'your first deal there'.",
+  "gain": 0.3
+ },
+ {
+  "id": "yes",
+  "cue": "brand",
+  "text": "Make sure yes means yes.",
+  "viewer_feels": "решимость",
+  "level": 8,
+  "pace": 2.2,
+  "pause_before": 1.5,
+  "direction": "Low, calm and firm, deliberate, stress on both words 'yes'.",
+  "gain": 0.3
+ },
+ {
+  "id": "get",
+  "cue": "brand",
+  "text": "Get OnWise at onwise.ai.",
+  "viewer_feels": "уверенность",
+  "level": 6,
+  "pace": 2.5,
+  "pause_before": 0.4,
+  "direction": "Warm, confident, conversational, one business owner to another. Friendly and clear invitation.",
+  "gain": 0
+ }
+]

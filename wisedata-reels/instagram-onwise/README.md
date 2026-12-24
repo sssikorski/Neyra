@@ -13,6 +13,7 @@
 | 7 | пн 11 января | 27 Free Bank | You opened a bank by accident. You lend your clients money, and you charge them nothing. |
 | 8 | ср 13 января | 24 Expensive Assistant | The most expensive assistant in your company is you. What would you hand over first? |
 | 9 | пт 15 января | 51 Behind Every Door | текст в CAPTIONS.md |
+| 10 | пн 18 января | 43 Make Sure Yes Means Yes | текст в CAPTIONS.md |
 
 Полные тексты постов: [CAPTIONS.md](CAPTIONS.md).
 
