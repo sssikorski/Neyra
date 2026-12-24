@@ -1,10 +1,10 @@
 {
- "dur": 53.74,
+ "dur": 50.66,
  "t0": 0.03333333333333333,
  "cues": {
   "hook": {
    "start": 0.2,
-   "end": 6.569,
+   "end": 5.37,
    "text": "On the third of September, three of the world's biggest AI services went down at the same time.",
    "words": [
     [
@@ -13,528 +13,528 @@
     ],
     [
      "the",
-     0.554
+     0.356
     ],
     [
      "third",
-     0.908
+     0.476
     ],
     [
      "of",
-     1.262
+     0.756
     ],
     [
      "September,",
-     1.615
+     0.876
     ],
     [
      "three",
-     1.969
+     1.736
     ],
     [
      "of",
-     2.323
+     1.876
     ],
     [
      "the",
-     2.677
+     1.996
     ],
     [
      "world's",
-     3.031
+     2.116
     ],
     [
      "biggest",
-     3.385
+     2.456
     ],
     [
      "AI",
-     3.738
+     2.736
     ],
     [
      "services",
-     4.092
+     3.096
     ],
     [
      "went",
-     4.446
+     3.576
     ],
     [
      "down",
-     4.8
+     3.936
     ],
     [
      "at",
-     5.154
+     4.276
     ],
     [
      "the",
-     5.508
+     4.416
     ],
     [
      "same",
-     5.862
+     4.576
     ],
     [
      "time.",
-     6.215
+     4.796
     ]
    ]
   },
   "why": {
-   "start": 7.169,
-   "end": 11.769,
+   "start": 5.97,
+   "end": 10.025,
    "text": "Every company that depended on them did the same thing. It waited.",
    "words": [
     [
      "Every",
-     7.169
+     6.026
     ],
     [
      "company",
-     7.553
+     6.306
     ],
     [
      "that",
-     7.936
+     6.666
     ],
     [
      "depended",
-     8.319
+     6.986
     ],
     [
      "on",
-     8.703
+     7.306
     ],
     [
      "them",
-     9.086
+     7.606
     ],
     [
      "did",
-     9.469
+     7.826
     ],
     [
      "the",
-     9.853
+     8.046
     ],
     [
      "same",
-     10.236
+     8.286
     ],
     [
      "thing.",
-     10.619
+     8.606
     ],
     [
      "It",
-     11.003
+     9.326
     ],
     [
      "waited.",
-     11.386
+     9.426
     ]
    ]
   },
   "loss": {
-   "start": 12.369,
-   "end": 18.993,
+   "start": 10.625,
+   "end": 16.545,
    "text": "Two hundred people, one hour each. That's two hundred hours of salary, with nothing to show for it.",
    "words": [
     [
      "Two",
-     12.369
+     10.841
     ],
     [
      "hundred",
-     12.737
+     10.881
     ],
     [
      "people,",
-     13.105
+     11.181
     ],
     [
      "one",
-     13.473
+     11.981
     ],
     [
      "hour",
-     13.841
+     12.121
     ],
     [
      "each.",
-     14.209
+     12.321
     ],
     [
      "That's",
-     14.577
+     13.061
     ],
     [
      "two",
-     14.945
+     13.341
     ],
     [
      "hundred",
-     15.313
+     13.521
     ],
     [
      "hours",
-     15.681
+     13.781
     ],
     [
      "of",
-     16.049
+     14.101
     ],
     [
      "salary,",
-     16.417
+     14.321
     ],
     [
      "with",
-     16.785
+     15.041
     ],
     [
      "nothing",
-     17.153
+     15.261
     ],
     [
      "to",
-     17.521
+     15.561
     ],
     [
      "show",
-     17.889
+     15.861
     ],
     [
      "for",
-     18.257
+     16.061
     ],
     [
      "it.",
-     18.625
+     16.301
     ]
    ]
   },
   "rent": {
-   "start": 19.593,
-   "end": 24.96,
+   "start": 17.145,
+   "end": 22.125,
    "text": "When you rent intelligence, you also rent its outages, its prices and its rules.",
    "words": [
     [
      "When",
-     19.593
+     17.164
     ],
     [
      "you",
-     19.977
+     17.284
     ],
     [
      "rent",
-     20.36
+     17.404
     ],
     [
      "intelligence,",
-     20.743
+     17.584
     ],
     [
      "you",
-     21.127
+     18.624
     ],
     [
      "also",
-     21.51
+     18.784
     ],
     [
      "rent",
-     21.893
+     19.104
     ],
     [
      "its",
-     22.277
+     19.424
     ],
     [
      "outages,",
-     22.66
+     19.604
     ],
     [
      "its",
-     23.043
+     20.384
     ],
     [
      "prices",
-     23.427
+     20.484
     ],
     [
      "and",
-     23.81
+     21.204
     ],
     [
      "its",
-     24.193
+     21.384
     ],
     [
      "rules.",
-     24.577
+     21.564
     ]
    ]
   },
   "turn": {
-   "start": 25.76,
-   "end": 33.545,
+   "start": 22.925,
+   "end": 30.005,
    "text": "Wise Data runs AI on hardware you own. It can begin with one small machine, and grow to your own GPU servers.",
    "words": [
     [
      "Wise",
-     25.76
+     23.261
     ],
     [
      "Data",
-     26.114
+     23.261
     ],
     [
      "runs",
-     26.468
+     23.541
     ],
     [
      "AI",
-     26.821
+     23.921
     ],
     [
      "on",
-     27.175
+     24.401
     ],
     [
      "hardware",
-     27.529
+     24.681
     ],
     [
      "you",
-     27.883
+     25.041
     ],
     [
      "own.",
-     28.237
+     25.261
     ],
     [
      "It",
-     28.591
+     25.901
     ],
     [
      "can",
-     28.945
+     26.041
     ],
     [
      "begin",
-     29.298
+     26.161
     ],
     [
      "with",
-     29.652
+     26.401
     ],
     [
      "one",
-     30.006
+     26.561
     ],
     [
      "small",
-     30.36
+     26.841
     ],
     [
      "machine,",
-     30.714
+     27.141
     ],
     [
      "and",
-     31.068
+     27.501
     ],
     [
      "grow",
-     31.421
+     27.981
     ],
     [
      "to",
-     31.775
+     28.221
     ],
     [
      "your",
-     32.129
+     28.401
     ],
     [
      "own",
-     32.483
+     28.521
     ],
     [
      "GPU",
-     32.837
+     28.761
     ],
     [
      "servers.",
-     33.191
+     29.121
     ]
    ]
   },
   "enc": {
-   "start": 34.045,
-   "end": 38.645,
+   "start": 30.505,
+   "end": 36.393,
    "text": "Your files are encrypted. Outside models stay off, unless you connect one.",
    "words": [
     [
      "Your",
-     34.045
+     30.505
     ],
     [
      "files",
-     34.428
+     30.689
     ],
     [
      "are",
-     34.811
+     31.209
     ],
     [
      "encrypted.",
-     35.195
+     31.669
     ],
     [
      "Outside",
-     35.578
+     33.169
     ],
     [
      "models",
-     35.961
+     33.169
     ],
     [
      "stay",
-     36.345
+     33.649
     ],
     [
      "off,",
-     36.728
+     34.109
     ],
     [
      "unless",
-     37.111
+     34.949
     ],
     [
      "you",
-     37.495
+     35.209
     ],
     [
      "connect",
-     37.878
+     35.549
     ],
     [
      "one.",
-     38.261
+     35.849
     ]
    ]
   },
   "dream": {
-   "start": 39.445,
-   "end": 44.463,
+   "start": 37.193,
+   "end": 42.036,
    "text": "Picture the next outage. The connection drops, and your agents keep working.",
    "words": [
     [
      "Picture",
-     39.445
+     37.333
     ],
     [
      "the",
-     39.863
+     37.433
     ],
     [
      "next",
-     40.281
+     37.793
     ],
     [
      "outage.",
-     40.699
+     38.073
     ],
     [
      "The",
-     41.117
+     38.933
     ],
     [
      "connection",
-     41.535
+     39.073
     ],
     [
      "drops,",
-     41.954
+     39.373
     ],
     [
      "and",
-     42.372
+     40.333
     ],
     [
      "your",
-     42.79
+     40.433
     ],
     [
      "agents",
-     43.208
+     40.553
     ],
     [
      "keep",
-     43.626
+     40.993
     ],
     [
      "working.",
-     44.045
+     41.353
     ]
    ]
   },
   "brand": {
-   "start": 45.863,
-   "end": 50.939,
+   "start": 43.436,
+   "end": 49.615,
    "text": "Own what you depend on. Start with a free diagnosis at wisedata.sg.",
    "words": [
     [
      "Own",
-     45.863
+     43.59
     ],
     [
      "what",
-     46.263
+     43.69
     ],
     [
      "you",
-     46.663
+     43.93
     ],
     [
      "depend",
-     47.063
+     44.11
     ],
     [
      "on.",
-     47.463
+     44.45
     ],
     [
      "Start",
-     48.363
+     45.51
     ],
     [
      "with",
-     48.731
+     45.81
     ],
     [
      "a",
-     49.099
+     46.01
     ],
     [
      "free",
-     49.467
+     46.15
     ],
     [
      "diagnosis",
-     49.835
+     46.39
     ],
     [
      "at",
-     50.203
+     46.97
     ],
     [
      "wisedata.sg.",
-     50.571
+     47.63
     ]
    ]
   }
