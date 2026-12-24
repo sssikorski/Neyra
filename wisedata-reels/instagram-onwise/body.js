@@ -1,4 +1,4 @@
-//NAME OnWise Instagram: marketing covers for posts 4 to 9. draw(n) paints cover n.
+//NAME OnWise Instagram: feature covers for the nine posts, white, black and blue only. draw(n) paints cover n.
 const TEXT = [['brand', [['One line.', { hide: 1 }], ['onwise.ai.', { hide: 1 }]]]];
 function keys() { K = { drop: 1e3 }; }
 const stage = () => {}, heroKeys = () => ({ in: 1e3, keys: [[0, 0, 0, 1]], look: [[0, 0, 0]], seq: [[-9, 'happy']] }), sound = () => ({});
@@ -7,27 +7,38 @@ const TT = 2.2, G = '#6F7480';
 const big = (s, Y, z, c0 = BLK, wd = 960) => { const q = Math.min(z, z * wd / UW(s, z, 700)); U(s, CX, Y, q, { a: 'c', w: 700, c: c0 }); return q; };
 // a line with words in two colours: [[text, colour], ...]
 const mixd = (L, Y, z, wd = 960) => { const gap = z * .24, w0 = L.reduce((a, [s]) => a + UW(s, z, 700), 0) + gap * (L.length - 1), q = Math.min(1, wd / w0); let X = CX - w0 * q / 2; for (const [s, c0] of L) { U(s, X, Y, z * q, { w: 700, c: c0 }); X += (UW(s, z, 700) + gap) * q; } };
-const logo = () => { const s = 48, k = UW('OnWise', s, 600); x.drawImage(IMG.mark, CX - (k + 64) / 2, 1604, 50, 50); U('OnWise', CX - (k + 64) / 2 + 64, 1630, s, { w: 600 }); };
-const web = (X, Y, r, dir) => { x.save(); x.translate(X, Y); x.scale(dir, 1); x.lineWidth = 3; x.strokeStyle = '#B9BDC8'; for (let i = 0; i < 5; i++) { const a = i / 4 * 1.571; x.beginPath(); x.moveTo(0, 0); x.lineTo(Math.cos(a) * r, Math.sin(a) * r); x.stroke(); } for (let j = 1; j < 5; j++) { x.beginPath(); for (let i = 0; i < 5; i++) { const a = i / 4 * 1.571, q = r * j / 4.6, X1 = Math.cos(a) * q, Y1 = Math.sin(a) * q; if (!i) x.moveTo(X1, Y1); else { const m = (i - .5) / 4 * 1.571; x.quadraticCurveTo(Math.cos(m) * q * .84, Math.sin(m) * q * .84, X1, Y1); } } x.stroke(); } x.restore(); };
-const coin = (X, Y, r, a) => at(X, Y, () => { x.rotate(a); x.beginPath(); x.ellipse(0, r * .16, r, r * .72, 0, 0, 7); x.fillStyle = '#B97A12'; x.fill(); x.beginPath(); x.ellipse(0, 0, r, r * .72, 0, 0, 7); x.fillStyle = '#FFC94A'; x.fill(); x.beginPath(); x.ellipse(0, 0, r * .74, r * .5, 0, 0, 7); x.lineWidth = r * .08; x.strokeStyle = '#DFA022'; x.stroke(); U('$', 0, r * .03, r * .78, { a: 'c', w: 700, c: '#B97A12' }); });
-const face = (who, X, Y, R, st, lk = [0, 0], o = {}) => person(who, X, Y, R, TT, { seed: 3, seq: [[-9, st]], look: lk, ...o });
+
+const SKY = '#8FB0FF', NAVY = '#0A0A0A', WH = '#fff';
+let ON = 0; // 0 white, 1 blue, 2 black
+const logo = () => { const s = 48, k = UW('OnWise', s, 600); x.save(); if (ON) x.filter = 'invert(1)'; x.drawImage(IMG.mark, CX - (k + 64) / 2, 1604, 50, 50); x.restore(); U('OnWise', CX - (k + 64) / 2 + 64, 1630, s, { w: 600, c: ON ? WH : BLK }); };
+const bg = n => { ON = n; x.fillStyle = [ '#F8F8F6', BLUE, NAVY][n]; x.fillRect(0, 0, W, H); };
+// headline: lines from y, the last one (or the marked one) in the accent colour
+const headline = (L, Y, z, acc, lh = 1.04) => { const q = Math.min(...L.map(s => Math.min(z, z * 940 / UW(s, z, 700)))); L.forEach((s, i) => U(s, CX, Y + i * q * lh, q, { a: 'c', w: 700, c: acc.includes(i) ? [BLUE, NAVY, SKY][ON] : ON ? WH : BLK })); };
+const sheet = (X, Y, w0, h0, r, f, rot = 0) => at(X, Y, () => { x.rotate(rot); shadow(() => box(-w0 / 2, -h0 / 2, w0, h0, r, WH), .16, 70, 26); f(-w0 / 2, -h0 / 2); });
+const face = (who, X, Y, R, st, lk = [0, 0]) => person(who, X, Y, R, TT, { seed: 3, seq: [[-9, st]], look: lk });
+const bot = (X, Y, R, st = 'happy', lk = [0, 0]) => agent(X, Y, R, TT, { seed: 1, seq: [[-9, st]], lx: lk[0], ly: lk[1] });
+const ok = (X, Y, r) => { x.beginPath(); x.arc(X, Y, r, 0, 7); x.fillStyle = BLUE; x.fill(); ico('check', X, Y, r * 1.15, WH, 3); };
+const row = (Y, s, w0 = 740, sub) => sheet(CX, Y, w0, 118, 38, (l, t0) => { U(s, l + 44, t0 + 61, 52, { w: 600 }); ok(l + w0 - 64, t0 + 59, 32); });
+const shop = (X, Y, k, n, fc, ac, h) => at(X, Y, () => { x.scale(k, k); box(-92, -h, 184, h, [10, 10, 0, 0], fc); for (let r = 0; -h + 24 + r * 58 < -238; r++) for (let c = 0; c < 3; c++) box(-70 + c * 52, -h + 24 + r * 58, 36, 38, 6, WH); U(n, 0, -195, 25, { a: 'c', w: 600 }); box(-83, -152, 166, 142, 6, '#FBFBFD'); box(26, -112, 44, 102, 5, ac); for (let i = 0; i < 8; i++) { x.beginPath(); x.moveTo(-92 + i * 23, -176); x.lineTo(-69 + i * 23, -176); x.lineTo(-69 + i * 23, -154); x.arc(-80.5 + i * 23, -154, 11.5, 0, 3.1416); x.closePath(); x.fillStyle = i % 2 ? WH : ac; x.fill(); } });
 const COVER = {
-  4() { mixd([['1', RED], ['meeting.', BLK]], 360, 190); mixd([['6', RED], ['salaries.', BLK]], 555, 190); mixd([['0', RED], ['results.', BLK]], 750, 190);
-    ['you', 'vet', 'hire', 'asha', 'boss', 'noor'].forEach((p, i) => face(p, 214 + (i % 3) * 326, 1205 + Math.floor(i / 3) * 340, 124, i === 4 ? 'surprised' : 'sleepy', [0, 0])); },
-  5() { big('S$48,000', 390, 250, RED); big('lost waiting for', 600, 130); big('one signature.', 745, 130);
-    at(650, 1170, () => { x.rotate(.05); shadow(() => box(-330, -330, 660, 690, 34, '#fff'), .16, 80, 30); U('Contract', -270, -238, 80, { w: 700 }); [1, .86, .94, .7].forEach((v, i) => box(-270, -150 + i * 56, 540 * v, 22, 11, '#DEDFDC')); web(330, -330, 210, -1); box(-60, 262, 330, 6, 3, BLK); U('Sign here', -60, 304, 44, { c: G }); at(110, 176, () => { x.rotate(-.1); label('Day 5', 78, RED); }); });
-    x.save(); x.beginPath(); x.rect(0, 900, W, 640); x.clip(); face('vet', 215, 1540, 160, 'sleepy', [1, .3]); x.restore(); },
-  6() { big('Hired.', 400, 262); mixd([['By', BLK], ['your', BLK]], 600, 150); big('competitor.', 755, 175, RED);
-    at(CX, 1545, () => { x.scale(1.62, 1.62); box(-150, -400, 300, 320, [100, 100, 46, 46], '#D3D6DE'); box(-114, -364, 228, 246, [74, 74, 32, 32], '#BFC3CE'); box(-172, -112, 344, 66, 32, '#D3D6DE'); box(-14, -50, 28, 50, 0, '#A9AEBB'); box(-110, -14, 220, 16, 8, '#A9AEBB'); at(0, -236, () => { x.rotate(-.06); shadow(() => box(-128, -62, 256, 124, 16, '#fff'), .2, 26, 8); U('Reserved for your', 0, -22, 28, { a: 'c', c: G }); U('best candidate', 0, 20, 34, { a: 'c', w: 700 }); }); });
-    at(826, 985, () => { x.rotate(.08); label('11 days later', 54, RED); }); },
-  7() { big('Your money is', 340, 150); face('boss', CX, 850, 148, 'surprised', [0, .8]); big('66', 1070, 700, RED, 1000); big('days late.', 1430, 190);
-    U('Average delay when a customer in Singapore pays late. Coface, 2026', CX, 1552, 31, { a: 'c', c: G }); },
-  8() { big('Fire your most', 350, 150); big('expensive assistant.', 505, 150); box(CX - 26, 590, 52, 170, 0, BLUE);
-    at(CX, 1130, () => { shadow(() => box(-300, -390, 600, 790, 60, '#fff'), .16, 80, 30); box(-70, -350, 140, 30, 15, '#D9DBE2'); x.save(); rr(-210, -280, 420, 400, 44); x.fillStyle = '#DDE6FF'; x.fill(); x.clip(); face('boss', 0, 110, 128, 'sleepy'); x.restore(); U('You, 24 hours a day', 0, 332, 50, { a: 'c', w: 600 });
-      at(30, 156, () => { x.rotate(-.12); x.globalAlpha = .96; box(-330, -104, 660, 208, 30, '#F8F8F6'); x.lineWidth = 16; x.strokeStyle = RED; rr(-318, -92, 636, 184, 22); x.stroke(); U('FIRED', 0, 6, 178, { a: 'c', w: 700, c: RED }); }); }); },
-  9() { big('S$104,000', 385, 230, RED); big('a year, lost in', 590, 140); big('unanswered chats.', 745, 140);
-    [[215, 1300, 74, -.3], [330, 1450, 88, .2], [150, 1455, 62, .5], [760, 1450, 86, -.2], [880, 1310, 70, .4], [935, 1450, 64, -.5]].forEach(([X, Y, r, a]) => coin(X, Y, r, a));
-    at(CX, 1180, () => { x.rotate(-.07); x.scale(.9, .9); shadow(() => box(-215, -300, 430, 640, 70, BLK), .2, 70, 26); box(-193, -278, 386, 596, 52, '#F4F5F9'); [['Hello?', 0], ['Can you help?', 1], ['Anyone there?', 2], ['Never mind.', 3]].forEach(([s, i]) => { const k = UW(s, 42, 600) + 56; shadow(() => box(-168, -240 + i * 126, k, 92, 30, i === 3 ? RED : '#fff'), .08, 20, 6); U(s, -140, -192 + i * 126, 42, { w: 600, c: i === 3 ? '#fff' : BLK }); }); at(205, -290, () => { x.beginPath(); x.arc(0, 0, 78, 0, 7); x.fillStyle = RED; x.fill(); U('52', 0, 4, 84, { a: 'c', w: 700, c: '#fff' }); }); });
-    [[425, 1490, 66, -.2], [655, 1490, 70, .3], [540, 1505, 72, .1]].forEach(([X, Y, r, a]) => coin(X, Y, r, a)); },
+  1() { bg(0); headline(['47 chats.', '3 decisions.'], 400, 200, [1]); bot(CX, 860, 150); row(1130, 'Approve the price'); row(1270, 'Sign the contract'); row(1410, 'Call the client'); },
+  2() { bg(2); headline(['Your whole', 'company', 'in one chat.'], 370, 180, [2]);
+    sheet(CX, 1200, 700, 640, 80, () => { bot(0, -110, 128); [['Finance', -170, 106], ['Sales', 170, 106], ['Legal', -170, 222], ['Clients', 170, 222]].forEach(([s, X, Y]) => { box(X - 150, Y - 48, 300, 96, 48, s === 'Clients' ? BLUE : '#EEF2FF'); U(s, X, Y + 2, 50, { a: 'c', w: 600, c: s === 'Clients' ? WH : BLK }); }); }); },
+  3() { bg(0); headline(['It remembers', 'every client.'], 400, 170, [1]);
+    { const s = 'Which deals went quiet?', z = 54, k = UW(s, z, 600) + 84; at(996 - k / 2, 830, () => { bubble(-k / 2, -62, k, 124, 1); U(s, 0, 2, z, { a: 'c', c: WH, w: 600 }); }); }
+    bot(200, 1090, 116, 'happy'); sheet(670, 1210, 680, 480, 50, (l, t0) => { U('Hana', l + 50, t0 + 84, 74, { w: 700 }); U('Quiet for 9 days', l + 50, t0 + 160, 46, { c: G }); box(l + 50, t0 + 212, 580, 3, 1, '#E3E5EA'); U('Follow-up is ready', l + 50, t0 + 278, 54, { w: 600 }); box(l + 50, t0 + 336, 580, 104, 52, BLUE); U('Send', 0, t0 + 390, 54, { a: 'c', w: 600, c: WH }); }); },
+  4() { bg(1); headline(['Calls that write', 'their own notes.'], 400, 160, []);
+    sheet(CX, 1110, 800, 860, 60, (l, t0) => { box(l + 50, t0 + 50, 700, 150, 75, NAVY); ico('phone', l + 126, t0 + 125, 62, WH, 2); for (let i = 0; i < 19; i++) { const h = 22 + 74 * Math.abs(Math.sin(i * 1.9) * Math.cos(i * .53)); box(l + 206 + i * 26, t0 + 125 - h / 2, 12, h, 6, SKY); } U('Notes', l + 54, t0 + 280, 48, { c: G }); [['Send the price', 'Asha, today'], ['Book the venue', 'Ben, Tuesday'], ['Sign the contract', 'You, Friday']].forEach(([a, b], i) => { const Y = t0 + 385 + i * 158; ok(l + 88, Y + 24, 34); U(a, l + 152, Y, 58, { w: 700 }); U(b, l + 152, Y + 58, 42, { c: G }); }); }); },
+  5() { bg(0); headline(['Signed', 'in the chat.'], 400, 220, [1]);
+    sheet(640, 1160, 660, 760, 44, (l, t0) => { U('Contract', l + 60, t0 + 100, 86, { w: 700 }); [1, .86, .94, .7].forEach((v, i) => box(l + 60, t0 + 190 + i * 58, 540 * v, 22, 11, '#DEE1E8')); box(l + 60, t0 + 540, 540, 150, 75, BLUE); ico('check', l + 180, t0 + 615, 74, WH, 3); U('Signed', l + 240, t0 + 617, 80, { w: 700, c: WH }); }, .035); face('vet', 215, 1545, 150, 'happy'); },
+  6() { bg(1); headline(['Interview, offer,', 'signature.', 'One chat.'], 370, 160, []);
+    sheet(CX, 1170, 800, 740, 60, (l, t0) => { x.save(); rr(l + 40, t0 + 40, 720, 420, 40); x.fillStyle = '#DDE6FF'; x.fill(); x.clip(); face('you', -185, t0 + 462, 122, 'happy'); face('hire', 185, t0 + 462, 122, 'happy'); box(-3, t0 + 40, 6, 420, 0, WH); x.restore(); U('Your offer', l + 50, t0 + 540, 66, { w: 700 }); U('Start: Monday', l + 50, t0 + 612, 46, { c: G }); box(l + 440, t0 + 520, 310, 120, 60, NAVY); ico('check', l + 510, t0 + 580, 52, WH, 3); U('Signed', l + 556, t0 + 582, 54, { w: 600, c: WH }); }); },
+  7() { bg(0); headline(['Invoices that', 'chase', 'themselves.'], 370, 180, [1, 2]);
+    sheet(CX, 1270, 760, 480, 54, (l, t0) => { U('Invoice', l + 56, t0 + 150, 48, { c: G }); U('S$12,000', l + 56, t0 + 250, 136, { w: 700 }); box(l + 56, t0 + 340, 648, 100, 50, '#EEF2FF'); U('Reminder sent', l + 100, t0 + 392, 50, { w: 600 }); ok(l + 650, t0 + 390, 30); }); bot(CX, 975, 128); },
+  8() { bg(2); headline(['An AI team', 'that works', 'while you sleep.'], 370, 170, [2]);
+    x.save(); x.beginPath(); x.arc(865, 850, 84, 0, 7); x.fillStyle = '#F4F1E4'; x.fill(); x.beginPath(); x.arc(826, 822, 78, 0, 7); x.fillStyle = NAVY; x.fill(); x.restore();
+    [['Finance', 'Invoices checked'], ['Sales', 'Replies drafted'], ['Operations', 'Week planned']].forEach(([a, b], i) => sheet(CX, 1040 + i * 196, 820, 172, 50, (l, t0) => { bot(l + 100, t0 + 86, 56, 'happy'); U(a, l + 194, t0 + 58, 42, { c: G }); U(b, l + 194, t0 + 114, 56, { w: 700 }); ok(l + 742, t0 + 86, 34); })); },
+  9() { bg(0); headline(['One messenger.', 'Any business.'], 400, 170, [1]); bot(CX, 870, 178);
+    [['Property', '#DCE4FA', BLUE, 400], ['Restaurant', '#E6E9F1', NAVY, 330], ['Builder', '#DCE4FA', BLUE, 445], ['Exporter', '#E6E9F1', NAVY, 370], ['Studio', '#DCE4FA', BLUE, 415]].forEach(([n, f, a, h], i) => shop(CX + (i - 2) * 200, 1550, 1.03, n, f, a, h)); box(0, 1550, W, 8, 0, BLK); },
 };
-frame = t => { CLAIMS = []; x.setTransform(1, 0, 0, 1, 0, 0); x.globalAlpha = 1; x.fillStyle = '#F8F8F6'; x.fillRect(0, 0, W, H); COVER[Math.round(t)](); logo(); };
+frame = t => { CLAIMS = []; x.setTransform(1, 0, 0, 1, 0, 0); x.globalAlpha = 1; COVER[Math.round(t)](); logo(); };
