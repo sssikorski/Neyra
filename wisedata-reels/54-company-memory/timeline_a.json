@@ -1,10 +1,10 @@
 {
- "dur": 55.62,
+ "dur": 51.42,
  "t0": 0.03333333333333333,
  "cues": {
   "hook": {
    "start": 0.2,
-   "end": 4.033,
+   "end": 3.735,
    "text": "In Singapore, one employee in a hundred leaves every month.",
    "words": [
     [
@@ -13,547 +13,547 @@
     ],
     [
      "Singapore,",
-     0.583
+     0.353
     ],
     [
      "one",
-     0.967
+     1.353
     ],
     [
      "employee",
-     1.35
+     1.393
     ],
     [
      "in",
-     1.733
+     1.793
     ],
     [
      "a",
-     2.117
+     2.113
     ],
     [
      "hundred",
-     2.5
+     2.233
     ],
     [
      "leaves",
-     2.883
+     2.533
     ],
     [
      "every",
-     3.267
+     2.893
     ],
     [
      "month.",
-     3.65
+     3.373
     ]
    ]
   },
   "loss": {
-   "start": 4.633,
-   "end": 10.153,
+   "start": 4.335,
+   "end": 9.621,
    "text": "In a company of two hundred, that's twenty-four people a year, and everything they knew.",
    "words": [
     [
      "In",
-     4.633
+     4.398
     ],
     [
      "a",
-     5.001
+     4.438
     ],
     [
      "company",
-     5.369
+     4.578
     ],
     [
      "of",
-     5.737
+     4.798
     ],
     [
      "two",
-     6.105
+     5.118
     ],
     [
      "hundred,",
-     6.473
+     5.338
     ],
     [
      "that's",
-     6.841
+     6.098
     ],
     [
      "twenty-four",
-     7.209
+     6.398
     ],
     [
      "people",
-     7.577
+     6.938
     ],
     [
      "a",
-     7.945
+     7.318
     ],
     [
      "year,",
-     8.313
+     7.538
     ],
     [
      "and",
-     8.681
+     8.158
     ],
     [
      "everything",
-     9.049
+     8.318
     ],
     [
      "they",
-     9.417
+     8.758
     ],
     [
      "knew.",
-     9.785
+     9.198
     ]
    ]
   },
   "why": {
-   "start": 10.753,
-   "end": 17.653,
+   "start": 10.221,
+   "end": 15.05,
    "text": "What a client was promised. Why a price was set. What was learned when a deal was lost.",
    "words": [
     [
      "What",
-     10.753
+     10.266
     ],
     [
      "a",
-     11.137
+     10.386
     ],
     [
      "client",
-     11.52
+     10.526
     ],
     [
      "was",
-     11.903
+     10.766
     ],
     [
      "promised.",
-     12.287
+     10.986
     ],
     [
      "Why",
-     12.67
+     11.826
     ],
     [
      "a",
-     13.053
+     12.026
     ],
     [
      "price",
-     13.437
+     12.166
     ],
     [
      "was",
-     13.82
+     12.406
     ],
     [
      "set.",
-     14.203
+     12.606
     ],
     [
      "What",
-     14.587
+     13.086
     ],
     [
      "was",
-     14.97
+     13.246
     ],
     [
      "learned",
-     15.353
+     13.406
     ],
     [
      "when",
-     15.737
+     13.726
     ],
     [
      "a",
-     16.12
+     13.946
     ],
     [
      "deal",
-     16.503
+     14.086
     ],
     [
      "was",
-     16.887
+     14.226
     ],
     [
      "lost.",
-     17.27
+     14.446
     ]
    ]
   },
   "hand": {
-   "start": 18.153,
-   "end": 21.081,
+   "start": 15.55,
+   "end": 17.745,
    "text": "None of it is in the handover.",
    "words": [
     [
      "None",
-     18.153
+     15.778
     ],
     [
      "of",
-     18.572
+     15.898
     ],
     [
      "it",
-     18.99
+     16.098
     ],
     [
      "is",
-     19.408
+     16.238
     ],
     [
      "in",
-     19.826
+     16.518
     ],
     [
      "the",
-     20.244
+     16.818
     ],
     [
      "handover.",
-     20.662
+     17.038
     ]
    ]
   },
   "turn": {
-   "start": 21.881,
-   "end": 28.604,
+   "start": 18.545,
+   "end": 25.829,
    "text": "Ghostdrive Enterprise gives your company a memory of its own. Every contract, every version, every decision, in one place.",
    "words": [
     [
      "Ghostdrive",
-     21.881
+     18.545
     ],
     [
      "Enterprise",
-     22.234
+     18.98
     ],
     [
      "gives",
-     22.588
+     19.44
     ],
     [
      "your",
-     22.942
+     19.72
     ],
     [
      "company",
-     23.296
+     19.98
     ],
     [
      "a",
-     23.65
+     20.28
     ],
     [
      "memory",
-     24.004
+     20.52
     ],
     [
      "of",
-     24.358
+     20.78
     ],
     [
      "its",
-     24.711
+     21.04
     ],
     [
      "own.",
-     25.065
+     21.18
     ],
     [
      "Every",
-     25.419
+     21.84
     ],
     [
      "contract,",
-     25.773
+     22.0
     ],
     [
      "every",
-     26.127
+     22.86
     ],
     [
      "version,",
-     26.481
+     23.04
     ],
     [
      "every",
-     26.834
+     23.88
     ],
     [
      "decision,",
-     27.188
+     24.06
     ],
     [
      "in",
-     27.542
+     24.72
     ],
     [
      "one",
-     27.896
+     24.98
     ],
     [
      "place.",
-     28.25
+     25.24
     ]
    ]
   },
   "ask": {
-   "start": 29.104,
-   "end": 33.52,
+   "start": 26.329,
+   "end": 30.849,
    "text": "Your people ask a question, and the answer comes with its source.",
    "words": [
     [
      "Your",
-     29.104
+     26.391
     ],
     [
      "people",
-     29.472
+     26.611
     ],
     [
      "ask",
-     29.84
+     26.951
     ],
     [
      "a",
-     30.208
+     27.331
     ],
     [
      "question,",
-     30.576
+     27.671
     ],
     [
      "and",
-     30.944
+     28.491
     ],
     [
      "the",
-     31.312
+     28.631
     ],
     [
      "answer",
-     31.68
+     28.731
     ],
     [
      "comes",
-     32.048
+     29.151
     ],
     [
      "with",
-     32.416
+     29.611
     ],
     [
      "its",
-     32.784
+     29.951
     ],
     [
      "source.",
-     33.152
+     30.171
     ]
    ]
   },
   "enc": {
-   "start": 34.02,
-   "end": 39.54,
+   "start": 31.349,
+   "end": 35.999,
    "text": "Each file is encrypted on your device, and opens only for the people you choose.",
    "words": [
     [
      "Each",
-     34.02
+     31.349
     ],
     [
      "file",
-     34.388
+     31.543
     ],
     [
      "is",
-     34.756
+     31.964
     ],
     [
      "encrypted",
-     35.124
+     32.344
     ],
     [
      "on",
-     35.492
+     32.683
     ],
     [
      "your",
-     35.86
+     32.963
     ],
     [
      "device,",
-     36.228
+     33.084
     ],
     [
      "and",
-     36.596
+     33.404
     ],
     [
      "opens",
-     36.964
+     33.924
     ],
     [
      "only",
-     37.332
+     34.263
     ],
     [
      "for",
-     37.7
+     34.644
     ],
     [
      "the",
-     38.068
+     34.903
     ],
     [
      "people",
-     38.436
+     35.004
     ],
     [
      "you",
-     38.804
+     35.204
     ],
     [
      "choose.",
-     39.172
+     35.424
     ]
    ]
   },
   "dream": {
-   "start": 40.34,
-   "end": 46.34,
+   "start": 36.799,
+   "end": 42.711,
    "text": "Your competitors can buy the same AI. They can't buy what your company has learned.",
    "words": [
     [
      "Your",
-     40.34
+     36.952
     ],
     [
      "competitors",
-     40.74
+     37.092
     ],
     [
      "can",
-     41.14
+     37.712
     ],
     [
      "buy",
-     41.54
+     38.332
     ],
     [
      "the",
-     41.94
+     38.632
     ],
     [
      "same",
-     42.34
+     38.852
     ],
     [
      "AI.",
-     42.74
+     39.212
     ],
     [
      "They",
-     43.14
+     40.252
     ],
     [
      "can't",
-     43.54
+     40.352
     ],
     [
      "buy",
-     43.94
+     40.732
     ],
     [
      "what",
-     44.34
+     40.992
     ],
     [
      "your",
-     44.74
+     41.212
     ],
     [
      "company",
-     45.14
+     41.432
     ],
     [
      "has",
-     45.54
+     41.792
     ],
     [
      "learned.",
-     45.94
+     42.112
     ]
    ]
   },
   "brand": {
-   "start": 47.74,
-   "end": 52.816,
+   "start": 44.111,
+   "end": 50.369,
    "text": "Build a company that remembers. Start with a free diagnosis at wisedata.sg.",
    "words": [
     [
      "Build",
-     47.74
+     44.216
     ],
     [
      "a",
-     48.14
+     44.256
     ],
     [
      "company",
-     48.54
+     44.436
     ],
     [
      "that",
-     48.94
+     44.656
     ],
     [
      "remembers.",
-     49.34
+     44.956
     ],
     [
      "Start",
-     50.24
+     46.196
     ],
     [
      "with",
-     50.608
+     46.556
     ],
     [
      "a",
-     50.976
+     46.776
     ],
     [
      "free",
-     51.344
+     46.896
     ],
     [
      "diagnosis",
-     51.712
+     47.136
     ],
     [
      "at",
-     52.08
+     47.716
     ],
     [
      "wisedata.sg.",
-     52.448
+     48.376
     ]
    ]
   }
