@@ -36,7 +36,6 @@ terms_service = [
 <tr><td>Ghostdrive Enterprise and support</td><td>As quoted in a written proposal</td><td>As set out in the proposal</td></tr>
 </table></div>
 <p>Prices are in US dollars. Taxes, including Singapore Goods and Services Tax where it applies, are added where the law requires them and shown on the invoice. Current prices are published on <a href="/office/pricing/">wisedata.sg/office/pricing</a>; a change in price applies only from your next billing period, and we tell you at least 30 days before.</p>
-<p>For the first process we set up, we measure it before and after. If it misses the result agreed with you in writing, we keep working on it at no extra charge.</p>
 <p>If you already pay for a plan, your price and terms do not change.</p>
 <p>AI model costs are not included when you use your own API key with another provider: that provider bills you directly under its own terms.</p>"""),
 
