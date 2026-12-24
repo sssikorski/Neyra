@@ -13,12 +13,12 @@
  {
   "id": "cha",
   "cue": "hook",
-  "text": "In a chat.",
+  "text": "It's in the chat.",
   "viewer_feels": "укол",
   "level": 8,
-  "pace": 2.0,
+  "pace": 2.6,
   "pause_before": 0.5,
-  "direction": "Low, dry and honest, slow, stress on 'chat'.",
+  "direction": "Low, dry and honest, clear and natural, stress on 'chat'.",
   "gain": 0.3
  },
  {
@@ -38,9 +38,9 @@
   "text": "Lose just one customer a week, at two thousand dollars each, and that's a hundred thousand a year.",
   "viewer_feels": "шок",
   "level": 8,
-  "pace": 2.5,
+  "pace": 2.8,
   "pause_before": 0.6,
-  "direction": "Slow and clear, simple arithmetic said aloud, full weight on 'a hundred thousand a year'.",
+  "direction": "Warm, confident, conversational, one business owner to another. Simple arithmetic said aloud at a natural pace, stress on 'one customer' and full weight on 'a hundred thousand a year'.",
   "gain": 0.2
  },
  {
@@ -137,9 +137,9 @@
   "text": "Whatever you sell, stop losing it in a chat.",
   "viewer_feels": "решимость",
   "level": 8,
-  "pace": 2.4,
+  "pace": 2.2,
   "pause_before": 1.5,
-  "direction": "Low, calm and firm, deliberate, stress on 'stop'.",
+  "direction": "Low, calm and firm, slow and deliberate, a short pause after 'sell', stress on 'stop'.",
   "gain": 0.3
  },
  {
