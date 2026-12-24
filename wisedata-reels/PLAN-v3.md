@@ -179,7 +179,7 @@
 | Let doctors be doctors. | решимость | 8 | твёрдо, короткими фразами, пауза 0,5 с |
 | Start with a free diagnosis at wisedata.sg. | уверенность | 6 | уверенно, просто, до конца фразы |
 
-### 43. Make Sure Yes Means Yes
+### 43. Make Sure Yes Means Yes (готов)
 
 **OnWise**, белый фон, около 62 с. Для кого: экспортёр, импортёр, компания с командами в разных странах.
 
