@@ -7,4 +7,4 @@
 - Our own arithmetic, shown as a formula: 9 hours ÷ 15 minutes = 36 visits; a third of 9 hours = 3 hours = 12 visits. 15 minutes a visit is an assumption. "Win back" is a condition, not a measured result.
 - One sentence for the agent: "Draft the referral letter for this patient."
 - Facts (wisedata.sg): works on the clinic's own hardware, drafts from its documents, a person checks and signs, files are encrypted. The doctor, the patient and the letter are part of the story.
-- Last screen: Wise Data, one agent, wisedata.sg.
+- Last screen: Wise Office logo, one agent, wiseoffice.ai.

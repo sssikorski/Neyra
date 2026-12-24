@@ -6,4 +6,4 @@ The doctor reads it, corrects it, and signs it.
 Patient files are encrypted, and the AI model runs inside your clinic.
 Win back just a third of those hours, and each doctor has room for twelve more patients a week.
 Now picture six o'clock. The last patient leaves. And ten minutes later, so does the doctor.
-Let doctors be doctors. Start with a free diagnosis at wisedata.sg.
+Let doctors be doctors. Book a demo at wiseoffice.ai.

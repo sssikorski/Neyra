@@ -1,0 +1,134 @@
+[
+ {
+  "id": "hook",
+  "cue": "hook",
+  "text": "AI will lie to you. Politely, in perfect English, with a number in bold.",
+  "viewer_feels": "улыбка и холодок",
+  "level": 7,
+  "pace": 2.9,
+  "pause_before": 0.15,
+  "direction": "Dry and certain on the first sentence, then amused irony, each detail distinct, stress on 'lie'.",
+  "gain": 0.2
+ },
+ {
+  "id": "sign",
+  "cue": "sign",
+  "text": "And you'll sign it, because it looks right.",
+  "viewer_feels": "укол",
+  "level": 7,
+  "pace": 2.8,
+  "pause_before": 0.45,
+  "direction": "Direct and honest, lower, stress on 'looks'.",
+  "gain": 0
+ },
+ {
+  "id": "stat",
+  "cue": "stat",
+  "text": "In one global study, more than half of people who use AI at work said it had led them into mistakes.",
+  "viewer_feels": "узнавание",
+  "level": 7,
+  "pace": 2.8,
+  "pause_before": 0.5,
+  "direction": "Warm, confident, conversational, one business owner to another. Serious, clear, stress on 'more than half' and on 'mistakes'.",
+  "gain": 0
+ },
+ {
+  "id": "lost",
+  "cue": "lost",
+  "text": "Quote forty-three thousand instead of forty-eight, and you just gave away five thousand dollars. In one line.",
+  "viewer_feels": "потеря",
+  "level": 8,
+  "pace": 2.6,
+  "pause_before": 0.6,
+  "direction": "Firm and clear, simple arithmetic said aloud, full weight on 'five thousand dollars', then dry on 'in one line'.",
+  "gain": 0.2
+ },
+ {
+  "id": "so",
+  "cue": "so",
+  "text": "So we never let one AI check itself.",
+  "viewer_feels": "решение",
+  "level": 6,
+  "pace": 3.0,
+  "pause_before": 0.55,
+  "direction": "Firm and brighter, a confident principle, stress on 'never'.",
+  "gain": 0.3
+ },
+ {
+  "id": "team",
+  "cue": "team",
+  "text": "In Wise Office, one agent writes, and another one reviews. If the work scores below eighty-five, it goes back before you ever see it.",
+  "viewer_feels": "уверенность",
+  "level": 6,
+  "pace": 3.3,
+  "pause_before": 0.35,
+  "direction": "Clear and assured, explaining something simple, moving forward, stress on 'another' and on 'goes back'.",
+  "gain": 0.1
+ },
+ {
+  "id": "you",
+  "cue": "you",
+  "text": "And the last word is yours. Nothing is sent, and nothing is paid, until you approve it.",
+  "viewer_feels": "контроль",
+  "level": 7,
+  "pace": 3.1,
+  "pause_before": 0.4,
+  "direction": "Calm, steady and respectful, clean stress on 'yours' and on 'you'.",
+  "gain": 0.2
+ },
+ {
+  "id": "enc",
+  "cue": "enc",
+  "text": "All of it encrypted, on hardware you own.",
+  "viewer_feels": "защищённость",
+  "level": 4,
+  "pace": 3.0,
+  "pause_before": 0.35,
+  "direction": "Even, solid and calm, a plain fact.",
+  "gain": -0.3
+ },
+ {
+  "id": "pic",
+  "cue": "pic",
+  "text": "Now picture the next report with your name on it. Someone asks, are you sure?",
+  "viewer_feels": "напряжение",
+  "level": 7,
+  "pace": 3.0,
+  "pause_before": 0.55,
+  "direction": "Building a scene, calm and slightly tense, the question sounds sceptical.",
+  "gain": -0.2
+ },
+ {
+  "id": "yes",
+  "cue": "pic",
+  "text": "And you are.",
+  "viewer_feels": "спокойная уверенность, пик ролика",
+  "level": 9,
+  "pace": 2.4,
+  "pause_before": 0.7,
+  "direction": "Simple, warm and certain, with a quiet smile. Clear full voice, clean stress on 'are'.",
+  "gain": 0.6
+ },
+ {
+  "id": "nam",
+  "cue": "brand",
+  "text": "Put your name on work you trust.",
+  "viewer_feels": "решимость",
+  "level": 8,
+  "pace": 2.6,
+  "pause_before": 1.4,
+  "direction": "Low, calm and firm, stress on 'your name' and on 'trust'.",
+  "gain": 0.3
+ },
+ {
+  "id": "dem",
+  "cue": "brand",
+  "text": "Book a demo at wiseoffice.ai.",
+  "viewer_feels": "уверенность",
+  "level": 6,
+  "pace": 2.6,
+  "pause_before": 0.4,
+  "direction": "Warm, confident, conversational, one business owner to another. Friendly and clear invitation.",
+  "gain": 0
+ }
+]
