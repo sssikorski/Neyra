@@ -1,10 +1,10 @@
 {
- "dur": 53.14,
+ "dur": 54.47,
  "t0": 0.03333333333333333,
  "cues": {
   "hook": {
    "start": 0.2,
-   "end": 5.183,
+   "end": 4.641,
    "text": "Most companies didn't choose their AI. It arrived, one subscription at a time.",
    "words": [
     [
@@ -13,518 +13,518 @@
     ],
     [
      "companies",
-     0.583
+     0.392
     ],
     [
      "didn't",
-     0.967
+     0.712
     ],
     [
      "choose",
-     1.35
+     1.152
     ],
     [
      "their",
-     1.733
+     1.352
     ],
     [
      "AI.",
-     2.117
+     1.552
     ],
     [
      "It",
-     2.5
+     2.352
     ],
     [
      "arrived,",
-     2.883
+     2.432
     ],
     [
      "one",
-     3.267
+     2.812
     ],
     [
      "subscription",
-     3.65
+     3.332
     ],
     [
      "at",
-     4.033
+     3.752
     ],
     [
      "a",
-     4.417
+     4.092
     ],
     [
      "time.",
-     4.8
+     4.212
     ]
    ]
   },
   "stat": {
-   "start": 5.783,
-   "end": 10.199,
+   "start": 5.241,
+   "end": 10.463,
    "text": "Today, almost four in ten AI conversations at work contain sensitive data.",
    "words": [
     [
      "Today,",
-     5.783
+     5.569
     ],
     [
      "almost",
-     6.151
+     6.069
     ],
     [
      "four",
-     6.519
+     6.269
     ],
     [
      "in",
-     6.887
+     6.709
     ],
     [
      "ten",
-     7.255
+     7.029
     ],
     [
      "AI",
-     7.623
+     7.309
     ],
     [
      "conversations",
-     7.991
+     7.789
     ],
     [
      "at",
-     8.359
+     8.289
     ],
     [
      "work",
-     8.727
+     8.629
     ],
     [
      "contain",
-     9.095
+     8.949
     ],
     [
      "sensitive",
-     9.463
+     9.429
     ],
     [
      "data.",
-     9.831
+     9.989
     ]
    ]
   },
   "loss": {
-   "start": 10.799,
-   "end": 18.159,
+   "start": 11.063,
+   "end": 18.751,
    "text": "Fifty people, ten questions a day. That's close to two hundred sensitive messages, every day, on servers you don't control.",
    "words": [
     [
      "Fifty",
-     10.799
+     11.178
     ],
     [
      "people,",
-     11.167
+     11.358
     ],
     [
      "ten",
-     11.535
+     12.098
     ],
     [
      "questions",
-     11.903
+     12.238
     ],
     [
      "a",
-     12.271
+     12.658
     ],
     [
      "day.",
-     12.639
+     12.878
     ],
     [
      "That's",
-     13.007
+     13.378
     ],
     [
      "close",
-     13.375
+     13.658
     ],
     [
      "to",
-     13.743
+     13.858
     ],
     [
      "two",
-     14.111
+     14.138
     ],
     [
      "hundred",
-     14.479
+     14.358
     ],
     [
      "sensitive",
-     14.847
+     14.578
     ],
     [
      "messages,",
-     15.215
+     15.298
     ],
     [
      "every",
-     15.583
+     16.198
     ],
     [
      "day,",
-     15.951
+     16.498
     ],
     [
      "on",
-     16.319
+     16.738
     ],
     [
      "servers",
-     16.687
+     17.018
     ],
     [
      "you",
-     17.055
+     17.458
     ],
     [
      "don't",
-     17.423
+     17.798
     ],
     [
      "control.",
-     17.791
+     18.158
     ]
    ]
   },
   "turn": {
-   "start": 18.959,
-   "end": 24.111,
+   "start": 19.551,
+   "end": 24.326,
    "text": "Wise Data builds it the other way round. One private environment, in four layers.",
    "words": [
     [
      "Wise",
-     18.959
+     19.783
     ],
     [
      "Data",
-     19.327
+     19.843
     ],
     [
      "builds",
-     19.695
+     20.103
     ],
     [
      "it",
-     20.063
+     20.423
     ],
     [
      "the",
-     20.431
+     20.623
     ],
     [
      "other",
-     20.799
+     20.723
     ],
     [
      "way",
-     21.167
+     20.963
     ],
     [
      "round.",
-     21.535
+     21.203
     ],
     [
      "One",
-     21.903
+     21.843
     ],
     [
      "private",
-     22.271
+     22.083
     ],
     [
      "environment,",
-     22.639
+     22.423
     ],
     [
      "in",
-     23.007
+     22.943
     ],
     [
      "four",
-     23.375
+     23.423
     ],
     [
      "layers.",
-     23.743
+     23.723
     ]
    ]
   },
   "run": {
-   "start": 24.611,
-   "end": 27.411,
+   "start": 24.826,
+   "end": 27.8,
    "text": "Run. The models, on hardware you own.",
    "words": [
     [
      "Run.",
-     24.611
+     24.948
     ],
     [
      "The",
-     25.011
+     25.128
     ],
     [
      "models,",
-     25.411
+     25.628
     ],
     [
      "on",
-     25.811
+     26.048
     ],
     [
      "hardware",
-     26.211
+     26.608
     ],
     [
      "you",
-     26.611
+     27.028
     ],
     [
      "own.",
-     27.011
+     27.248
     ]
    ]
   },
   "rem": {
-   "start": 27.811,
-   "end": 30.611,
+   "start": 28.2,
+   "end": 32.087,
    "text": "Remember. Your files, encrypted, under defined access.",
    "words": [
     [
      "Remember.",
-     27.811
+     28.2
     ],
     [
      "Your",
-     28.211
+     28.483
     ],
     [
      "files,",
-     28.611
+     29.083
     ],
     [
      "encrypted,",
-     29.011
+     29.483
     ],
     [
      "under",
-     29.411
+     30.303
     ],
     [
      "defined",
-     29.811
+     30.963
     ],
     [
      "access.",
-     30.211
+     31.323
     ]
    ]
   },
   "work": {
-   "start": 31.011,
-   "end": 34.211,
+   "start": 32.487,
+   "end": 35.608,
    "text": "Work. Agents that prepare, and people who approve.",
    "words": [
     [
      "Work.",
-     31.011
+     32.487
     ],
     [
      "Agents",
-     31.411
+     32.74
     ],
     [
      "that",
-     31.811
+     33.34
     ],
     [
      "prepare,",
-     32.211
+     33.54
     ],
     [
      "and",
-     32.611
+     33.92
     ],
     [
      "people",
-     33.011
+     34.5
     ],
     [
      "who",
-     33.411
+     34.82
     ],
     [
      "approve.",
-     33.811
+     35.02
     ]
    ]
   },
   "talk": {
-   "start": 34.611,
-   "end": 38.445,
+   "start": 36.008,
+   "end": 40.001,
    "text": "Talk. Your teams and your partners, in one secure place.",
    "words": [
     [
      "Talk.",
-     34.611
+     36.183
     ],
     [
      "Your",
-     34.995
+     36.263
     ],
     [
      "teams",
-     35.378
+     36.763
     ],
     [
      "and",
-     35.761
+     37.143
     ],
     [
      "your",
-     36.145
+     37.463
     ],
     [
      "partners,",
-     36.528
+     37.643
     ],
     [
      "in",
-     36.911
+     38.063
     ],
     [
      "one",
-     37.295
+     38.623
     ],
     [
      "secure",
-     37.678
+     38.883
     ],
     [
      "place.",
-     38.061
+     39.263
     ]
    ]
   },
   "dream": {
-   "start": 39.245,
-   "end": 44.263,
+   "start": 40.801,
+   "end": 45.663,
    "text": "Picture one system that knows your company, and answers only to you.",
    "words": [
     [
      "Picture",
-     39.245
+     41.051
     ],
     [
      "one",
-     39.663
+     41.051
     ],
     [
      "system",
-     40.081
+     41.471
     ],
     [
      "that",
-     40.499
+     42.031
     ],
     [
      "knows",
-     40.917
+     42.311
     ],
     [
      "your",
-     41.336
+     42.611
     ],
     [
      "company,",
-     41.754
+     42.871
     ],
     [
      "and",
-     42.172
+     43.311
     ],
     [
      "answers",
-     42.59
+     43.831
     ],
     [
      "only",
-     43.008
+     44.331
     ],
     [
      "to",
-     43.426
+     44.811
     ],
     [
      "you.",
-     43.845
+     45.191
     ]
    ]
   },
   "brand": {
-   "start": 45.663,
-   "end": 50.339,
+   "start": 47.063,
+   "end": 53.422,
    "text": "Built around your company. Start with a free diagnosis at wisedata.sg.",
    "words": [
     [
      "Built",
-     45.663
+     47.173
     ],
     [
      "around",
-     46.063
+     47.273
     ],
     [
      "your",
-     46.463
+     47.633
     ],
     [
      "company.",
-     46.863
+     48.013
     ],
     [
      "Start",
-     47.763
+     49.273
     ],
     [
      "with",
-     48.131
+     49.613
     ],
     [
      "a",
-     48.499
+     49.813
     ],
     [
      "free",
-     48.867
+     49.953
     ],
     [
      "diagnosis",
-     49.235
+     50.193
     ],
     [
      "at",
-     49.603
+     50.793
     ],
     [
      "wisedata.sg.",
-     49.971
+     51.433
     ]
    ]
   }
