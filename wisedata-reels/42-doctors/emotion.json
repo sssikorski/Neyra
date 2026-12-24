@@ -1,0 +1,123 @@
+[
+ {
+  "id": "typ",
+  "cue": "hook",
+  "text": "The most expensive typist in your clinic is a doctor.",
+  "viewer_feels": "укол",
+  "level": 8,
+  "pace": 2.5,
+  "pause_before": 0.2,
+  "direction": "Dry and calm, a small smile, stress on 'typist' and on 'doctor'.",
+  "gain": 0
+ },
+ {
+  "id": "nin",
+  "cue": "pain",
+  "text": "Doctors lose about nine hours a week to admin. And they say almost half of it is unnecessary.",
+  "viewer_feels": "досада",
+  "level": 7,
+  "pace": 2.6,
+  "pause_before": 0.6,
+  "direction": "Warm, confident, conversational, one clinic owner to another. Honest, stress on 'nine hours' and on 'unnecessary'.",
+  "gain": 0
+ },
+ {
+  "id": "fif",
+  "cue": "loss",
+  "text": "At fifteen minutes a visit, nine hours is thirty-six patients. Every week. For every doctor.",
+  "viewer_feels": "шок",
+  "level": 8,
+  "pace": 2.4,
+  "pause_before": 0.6,
+  "direction": "Slow and clear, simple arithmetic said aloud, full weight on 'thirty-six patients', then two short beats.",
+  "gain": 0.2
+ },
+ {
+  "id": "rev",
+  "cue": "loss",
+  "text": "That's revenue you never see, and patients who book somewhere else.",
+  "viewer_feels": "потеря",
+  "level": 8,
+  "pace": 2.4,
+  "pause_before": 0.6,
+  "direction": "Low, serious and quiet, stress on 'never' and on 'somewhere else'.",
+  "gain": 0.2
+ },
+ {
+  "id": "wis",
+  "cue": "draft",
+  "text": "So Wise Office works on the clinic's own computer. You ask for a referral letter, and an agent drafts it from the clinic's own documents.",
+  "viewer_feels": "облегчение",
+  "level": 6,
+  "pace": 2.7,
+  "pause_before": 0.8,
+  "direction": "Warm, confident, conversational, one clinic owner to another. Brighter and lighter, clear and practical, stress on 'own computer'.",
+  "gain": 0.1
+ },
+ {
+  "id": "rea",
+  "cue": "ctl",
+  "text": "The doctor reads it, corrects it, and signs it.",
+  "viewer_feels": "доверие",
+  "level": 6,
+  "pace": 2.5,
+  "pause_before": 0.4,
+  "direction": "Warm, confident, conversational, one clinic owner to another. Three calm clear steps, landing on 'signs it'.",
+  "gain": 0
+ },
+ {
+  "id": "enc",
+  "cue": "enc",
+  "text": "Patient files are encrypted, and the AI model runs inside your clinic.",
+  "viewer_feels": "безопасность",
+  "level": 5,
+  "pace": 2.6,
+  "pause_before": 0.5,
+  "direction": "Warm, confident, conversational, one clinic owner to another. Calm and solid, stress on 'encrypted' and 'inside'.",
+  "gain": 0
+ },
+ {
+  "id": "win",
+  "cue": "gain",
+  "text": "Win back just a third of those hours, and each doctor has room for twelve more patients a week.",
+  "viewer_feels": "азарт",
+  "level": 8,
+  "pace": 2.6,
+  "pause_before": 0.7,
+  "direction": "Warm, confident, conversational, one clinic owner to another. Energetic and convinced, stress on 'just a third' and on 'twelve more patients'.",
+  "gain": 0.1
+ },
+ {
+  "id": "six",
+  "cue": "dream",
+  "text": "Now picture six o'clock. The last patient leaves. And ten minutes later, so does the doctor.",
+  "viewer_feels": "тепло, пик",
+  "level": 9,
+  "pace": 2.2,
+  "pause_before": 0.8,
+  "direction": "Slow and warm, painting a picture, a smile in the voice on 'so does the doctor'.",
+  "gain": 0.3
+ },
+ {
+  "id": "let",
+  "cue": "brand",
+  "text": "Let doctors be doctors.",
+  "viewer_feels": "решимость",
+  "level": 8,
+  "pace": 2.1,
+  "pause_before": 1.6,
+  "direction": "Low, calm and firm, slow and deliberate, stress on 'be'.",
+  "gain": 0.3
+ },
+ {
+  "id": "sta",
+  "cue": "brand",
+  "text": "Start with a free diagnosis at wisedata.sg.",
+  "viewer_feels": "уверенность",
+  "level": 6,
+  "pace": 2.5,
+  "pause_before": 0.4,
+  "direction": "Warm, confident, conversational, one clinic owner to another. Friendly and clear invitation.",
+  "gain": 0
+ }
+]
