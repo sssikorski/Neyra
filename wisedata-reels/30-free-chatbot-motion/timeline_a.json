@@ -1,10 +1,10 @@
 {
- "dur": 56.1,
- "t0": 0.03333333333333333,
+ "dur": 57.24,
+ "t0": 0.0,
  "cues": {
   "hook": {
    "start": 0.15,
-   "end": 4.602,
+   "end": 5.155,
    "text": "Right now, someone on your team is pasting a client's contract into a free chatbot.",
    "words": [
     [
@@ -13,674 +13,674 @@
     ],
     [
      "now,",
-     0.447
+     0.408
     ],
     [
      "someone",
-     0.744
+     0.988
     ],
     [
      "on",
-     1.04
+     1.328
     ],
     [
      "your",
-     1.337
+     1.588
     ],
     [
      "team",
-     1.634
+     1.768
     ],
     [
      "is",
-     1.931
+     2.068
     ],
     [
      "pasting",
-     2.227
+     2.288
     ],
     [
      "a",
-     2.524
+     2.688
     ],
     [
      "client's",
-     2.821
+     2.808
     ],
     [
      "contract",
-     3.118
+     3.288
     ],
     [
      "into",
-     3.415
+     3.748
     ],
     [
      "a",
-     3.711
+     4.068
     ],
     [
      "free",
-     4.008
+     4.268
     ],
     [
      "chatbot.",
-     4.305
+     4.508
     ]
    ]
   },
   "ban": {
-   "start": 5.052,
-   "end": 8.118,
+   "start": 5.605,
+   "end": 7.813,
    "text": "You banned it. So they do it on their phone.",
    "words": [
     [
      "You",
-     5.052
+     5.65
     ],
     [
      "banned",
-     5.358
+     5.81
     ],
     [
      "it.",
-     5.665
+     6.15
     ],
     [
      "So",
-     5.972
+     6.47
     ],
     [
      "they",
-     6.278
+     6.67
     ],
     [
      "do",
-     6.585
+     6.81
     ],
     [
      "it",
-     6.892
+     6.93
     ],
     [
      "on",
-     7.198
+     7.03
     ],
     [
      "their",
-     7.505
+     7.15
     ],
     [
      "phone.",
-     7.812
+     7.31
     ]
    ]
   },
   "stat": {
-   "start": 8.568,
-   "end": 14.031,
+   "start": 8.263,
+   "end": 14.286,
    "text": "Two in three office workers have used AI their company never approved. One in three typed in customer data.",
    "words": [
     [
      "Two",
-     8.568
+     8.436
     ],
     [
      "in",
-     8.856
+     8.556
     ],
     [
      "three",
-     9.143
+     8.816
     ],
     [
      "office",
-     9.431
+     9.156
     ],
     [
      "workers",
-     9.718
+     9.516
     ],
     [
      "have",
-     10.006
+     9.776
     ],
     [
      "used",
-     10.293
+     9.996
     ],
     [
      "AI",
-     10.581
+     10.236
     ],
     [
      "their",
-     10.868
+     10.516
     ],
     [
      "company",
-     11.156
+     10.736
     ],
     [
      "never",
-     11.443
+     11.056
     ],
     [
      "approved.",
-     11.731
+     11.416
     ],
     [
      "One",
-     12.018
+     12.196
     ],
     [
      "in",
-     12.306
+     12.356
     ],
     [
      "three",
-     12.593
+     12.476
     ],
     [
      "typed",
-     12.881
+     12.816
     ],
     [
      "in",
-     13.168
+     13.236
     ],
     [
      "customer",
-     13.456
+     13.436
     ],
     [
      "data.",
-     13.743
+     13.776
     ]
    ]
   },
   "good": {
-   "start": 14.481,
-   "end": 19.229,
+   "start": 14.736,
+   "end": 18.82,
    "text": "And they're not bad people. They're your best people. They just want to finish by six.",
    "words": [
     [
      "And",
-     14.481
+     14.76
     ],
     [
      "they're",
-     14.778
+     14.9
     ],
     [
      "not",
-     15.074
+     15.02
     ],
     [
      "bad",
-     15.371
+     15.16
     ],
     [
      "people.",
-     15.668
+     15.42
     ],
     [
      "They're",
-     15.965
+     16.1
     ],
     [
      "your",
-     16.261
+     16.26
     ],
     [
      "best",
-     16.558
+     16.38
     ],
     [
      "people.",
-     16.855
+     16.62
     ],
     [
      "They",
-     17.152
+     17.26
     ],
     [
      "just",
-     17.449
+     17.38
     ],
     [
      "want",
-     17.745
+     17.6
     ],
     [
      "to",
-     18.042
+     17.76
     ],
     [
      "finish",
-     18.339
+     17.88
     ],
     [
      "by",
-     18.636
+     18.04
     ],
     [
      "six.",
-     18.932
+     18.28
     ]
    ]
   },
   "fine": {
-   "start": 19.829,
-   "end": 25.963,
+   "start": 19.42,
+   "end": 25.807,
    "text": "But in Singapore, the fine for failing to protect customer data can reach a million dollars, or more.",
    "words": [
     [
      "But",
-     19.829
+     19.42
     ],
     [
      "in",
-     20.17
+     19.535
     ],
     [
      "Singapore,",
-     20.511
+     19.675
     ],
     [
      "the",
-     20.851
+     20.655
     ],
     [
      "fine",
-     21.192
+     20.755
     ],
     [
      "for",
-     21.533
+     21.095
     ],
     [
      "failing",
-     21.874
+     21.355
     ],
     [
      "to",
-     22.214
+     21.635
     ],
     [
      "protect",
-     22.555
+     21.855
     ],
     [
      "customer",
-     22.896
+     22.175
     ],
     [
      "data",
-     23.237
+     22.655
     ],
     [
      "can",
-     23.577
+     23.055
     ],
     [
      "reach",
-     23.918
+     23.495
     ],
     [
      "a",
-     24.259
+     23.695
     ],
     [
      "million",
-     24.6
+     23.895
     ],
     [
      "dollars,",
-     24.94
+     24.155
     ],
     [
      "or",
-     25.281
+     24.655
     ],
     [
      "more.",
-     25.622
+     25.275
     ]
    ]
   },
   "give": {
-   "start": 26.463,
-   "end": 30.269,
+   "start": 26.307,
+   "end": 30.098,
    "text": "So don't take AI away from them. Give them one that's yours.",
    "words": [
     [
      "So",
-     26.463
+     26.307
     ],
     [
      "don't",
-     26.78
+     26.637
     ],
     [
      "take",
-     27.097
+     27.077
     ],
     [
      "AI",
-     27.414
+     27.277
     ],
     [
      "away",
-     27.731
+     27.637
     ],
     [
      "from",
-     28.049
+     27.977
     ],
     [
      "them.",
-     28.366
+     28.217
     ],
     [
      "Give",
-     28.683
+     28.657
     ],
     [
      "them",
-     29.0
+     28.797
     ],
     [
      "one",
-     29.318
+     28.977
     ],
     [
      "that's",
-     29.635
+     29.177
     ],
     [
      "yours.",
-     29.952
+     29.477
     ]
    ]
   },
   "own": {
-   "start": 30.619,
-   "end": 35.219,
+   "start": 30.448,
+   "end": 36.274,
    "text": "Wise Office reads the contract, checks the numbers and writes the reply, on hardware your company owns.",
    "words": [
     [
      "Wise",
-     30.619
+     30.448
     ],
     [
      "Office",
-     30.89
+     30.696
     ],
     [
      "reads",
-     31.161
+     31.036
     ],
     [
      "the",
-     31.431
+     31.396
     ],
     [
      "contract,",
-     31.702
+     31.616
     ],
     [
      "checks",
-     31.972
+     32.316
     ],
     [
      "the",
-     32.243
+     32.576
     ],
     [
      "numbers",
-     32.514
+     32.776
     ],
     [
      "and",
-     32.784
+     33.196
     ],
     [
      "writes",
-     33.055
+     33.356
     ],
     [
      "the",
-     33.325
-    ],
-    [
-     "reply,",
      33.596
     ],
     [
+     "reply,",
+     33.756
+    ],
+    [
      "on",
-     33.866
+     34.436
     ],
     [
      "hardware",
-     34.137
+     34.616
     ],
     [
      "your",
-     34.408
+     35.196
     ],
     [
      "company",
-     34.678
+     35.296
     ],
     [
      "owns.",
-     34.949
+     35.596
     ]
    ]
   },
   "enc": {
-   "start": 35.569,
-   "end": 39.594,
+   "start": 36.624,
+   "end": 41.783,
    "text": "Your files are encrypted, and what you share is protected with hybrid post-quantum encryption.",
    "words": [
     [
      "Your",
-     35.569
+     36.655
     ],
     [
      "files",
-     35.857
+     36.775
     ],
     [
      "are",
-     36.144
+     37.135
     ],
     [
      "encrypted,",
-     36.432
+     37.415
     ],
     [
      "and",
-     36.719
+     38.315
     ],
     [
      "what",
-     37.007
+     38.415
     ],
     [
      "you",
-     37.294
+     38.555
     ],
     [
      "share",
-     37.582
+     38.735
     ],
     [
      "is",
-     37.869
+     38.975
     ],
     [
      "protected",
-     38.157
+     39.175
     ],
     [
      "with",
-     38.444
+     39.555
     ],
     [
      "hybrid",
-     38.732
+     39.835
     ],
     [
      "post-quantum",
-     39.019
+     40.235
     ],
     [
      "encryption.",
-     39.307
+     41.095
     ]
    ]
   },
   "pic": {
-   "start": 40.144,
-   "end": 46.896,
+   "start": 42.333,
+   "end": 49.494,
    "text": "Now picture your biggest client asking, where does our data go? And you say, nowhere. It stays right here.",
    "words": [
     [
      "Now",
-     40.144
+     42.468
     ],
     [
      "picture",
-     40.451
+     42.508
     ],
     [
      "your",
-     40.758
+     42.708
     ],
     [
      "biggest",
-     41.064
+     43.028
     ],
     [
      "client",
-     41.371
+     43.288
     ],
     [
      "asking,",
-     41.678
+     43.668
     ],
     [
      "where",
-     41.984
+     44.568
     ],
     [
      "does",
-     42.291
+     44.648
     ],
     [
      "our",
-     42.598
+     44.788
     ],
     [
      "data",
-     42.904
+     44.948
     ],
     [
      "go?",
-     43.211
+     45.188
     ],
     [
      "And",
-     44.268
+     46.268
     ],
     [
      "you",
-     44.596
+     46.468
     ],
     [
      "say,",
-     44.925
+     46.588
     ],
     [
      "nowhere.",
-     45.253
+     47.208
     ],
     [
      "It",
-     45.582
+     48.088
     ],
     [
      "stays",
-     45.911
+     48.208
     ],
     [
      "right",
-     46.239
+     48.508
     ],
     [
      "here.",
-     46.568
+     48.888
     ]
    ]
   },
   "brand": {
-   "start": 48.296,
-   "end": 53.296,
+   "start": 50.894,
+   "end": 56.195,
    "text": "Give your team an AI you can trust. Book a demo at wiseoffice.ai.",
    "words": [
     [
      "Give",
-     48.296
+     50.958
     ],
     [
      "your",
-     48.65
+     51.078
     ],
     [
      "team",
-     49.004
+     51.318
     ],
     [
      "an",
-     49.358
+     51.678
     ],
     [
      "AI",
-     49.712
+     51.998
     ],
     [
      "you",
-     50.066
+     52.418
     ],
     [
      "can",
-     50.419
+     52.738
     ],
     [
      "trust.",
-     50.773
+     52.958
     ],
     [
      "Book",
-     51.527
+     54.058
     ],
     [
      "a",
-     51.881
+     54.178
     ],
     [
      "demo",
-     52.235
+     54.318
     ],
     [
      "at",
-     52.589
+     54.498
     ],
     [
      "wiseoffice.ai.",
-     52.942
+     54.738
     ]
    ]
   }

@@ -177,7 +177,7 @@ endcard = t => { if (t < K.brand) return; pop(t, K.brand + .1, 1e3, CX, 330, () 
 //NAME Reel 42: Let Doctors Be Doctors, spring style
 //THEME night
 //BRAND office
-const TEXT = [['hook', [['The most expensive typist|in your clinic', { size: 92 }], ['is !a! !doctor.!', { size: 150 }]]], ['pain', ['Doctors lose about|!nine! !hours! a week', 'to admin.', 'And they say|almost half of it', ['is !unnecessary.!', { size: 124 }]]],
+const TEXT = [['hook', [['The most expensive typist|in your clinic', { size: 92 }], ['is !a! !doctor.!', { size: 150 }]]], ['pain', ['Doctors lose about|!nine! !hours! a week|to admin.', 'And they say|almost half of it', ['is !unnecessary.!', { size: 124 }]]],
   ['loss', ['At fifteen|minutes each,', 'nine hours is', ['!thirty-six! !patients.!', { size: 112 }], 'Every week.', 'For every doctor.', 'That\'s revenue|you !never! !see,!', 'and patients who book|!somewhere! !else.!']],
   ['draft', ['So Wise Office works|on the clinic\'s', '*own* *computer.*', 'You ask for|a referral letter,', 'and an agent|*drafts* *it*', 'from the clinic\'s|own documents.']], ['ctl', ['The doctor reads it,', 'corrects it,', 'and *signs* *it.*']], ['enc', ['Patient files|are *encrypted,*', 'and the AI model runs', '*inside* *your* *clinic.*']],
   ['gain', ['Win back just|*a* *third* of those hours,', 'and each doctor|has room for', ['*twelve* *more*|*patients* a week.', { size: 124 }]]], ['dream', ['Now picture|six o\'clock.', 'The last patient|leaves.', 'And ten minutes later,', ['so does|*the* *doctor.*', { size: 140 }]]], ['brand', [['Let doctors|be doctors.', { y: ENDY, keep: 1, size: 140 }], ['Book a demo|at wiseoffice.ai.', { hide: 1 }]]]];
