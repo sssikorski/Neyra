@@ -54,6 +54,7 @@
 <meta name="twitter:title" content="Ghostdrive | 受控的公司文件与知识">
 <meta name="twitter:description" content="找到团队所需信息，并掌控背后的文件。Ghostdrive 按设定的访问权限存储、整理和共享业务文件，作为经批准工作流的上下文。">
 <script type="application/ld+json" id="wd-ld">{"@context": "https://schema.org", "@graph": [{"@type": "Organization", "@id": "https://wisedata.sg/#org", "name": "Wise Data Pte. Ltd.", "url": "https://wisedata.sg/"}, {"@type": "SoftwareApplication", "name": "Ghostdrive Enterprise", "applicationCategory": "BusinessApplication", "operatingSystem": "Web, macOS", "url": "https://wisedata.sg/ghostdrive/", "publisher": {"@id": "https://wisedata.sg/#org"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Wise Data", "item": "https://wisedata.sg/"}, {"@type": "ListItem", "position": 2, "name": "Ghostdrive Enterprise", "item": "https://wisedata.sg/ghostdrive/"}]}]}</script>
+<link rel="stylesheet" href="/assets/motion.62033cbb43.css">
 <style id="l10n-nav">.brand{flex:0 0 auto}.logo{flex:0 0 auto;object-fit:contain}@media (max-width:520px){.logo{height:21px}.nav-r{gap:5px}.nav-r .burger{height:38px;padding:0 9px 0 11px;gap:5px;font-size:12.5px}.nav-r .btn{height:38px;padding:0 11px;font-size:12.5px;white-space:nowrap}.nav-r .lsw-b{height:38px;padding:0 9px}}@media (max-width:420px){.nav-r .burger{font-size:12px;padding:0 7px 0 9px}.nav-r .btn{font-size:12px;padding:0 8px}.nav-r .lsw-b{padding:0 7px}.nav-r{gap:3px}}@media (max-width:370px){.nav-r .btn-primary{display:none}}</style><style id="l10n-css">h1,h2,h3,h4,p,li,b,em,span,a,label,button{overflow-wrap:break-word}p,li{hyphens:auto}.hm-stat,.hm-stats>*{min-width:0}[class*="we-"]{min-width:0}.we-cc,.we-pass-h{max-width:100%}.we-pane-h{flex-wrap:wrap}.we-live{white-space:normal}.we-pane-h,.we-pane-h b{min-width:0;white-space:normal;overflow-wrap:anywhere}</style>
 </head>
 <body data-view="gd">
@@ -92,7 +93,7 @@
       
     </div>
   </div>
-</header>
+<i class="mo-prog" aria-hidden="true"></i></header>
 
 
 
@@ -135,7 +136,7 @@
 
 <!-- WHY -->
 <section class="band bt" id="gd-why">
-  <div class="wrap">
+  <div class="wrap mo-hd">
     <h2>AI 需要您的知识。<br>您的知识需要一把锁。</h2>
     <p class="lede">AI 能读取的越多，就越有用。这也正是风险所在。大多数公司最终只能在有用的 AI 和私密的数据之间二选一。</p>
     <div class="edc4 gd3">
@@ -148,7 +149,7 @@
 
 <!-- HOW -->
 <section class="band bt" id="gd-how">
-  <div class="wrap">
+  <div class="wrap mo-hd">
     <h2>离开之前即已密封。<br>保存在您的节点上。</h2>
     <p class="lede">Ghostdrive 如何一步步保护文件。</p>
     <ol class="gsteps">
@@ -168,7 +169,7 @@
 
 <!-- LAYER -->
 <section class="band bt" id="gd-layer">
-  <div class="wrap">
+  <div class="wrap mo-hd">
     <h2>Ghostdrive 是引擎。<br>Wise Data 让它成为企业级。</h2>
     <p class="lede">Ghostdrive 为隐私而生。企业还需要硬件、部署、智能体和一支可随时联系的团队。这正是我们增加的一层。</p>
     <div class="dmd gly">
@@ -255,7 +256,7 @@
       <div class="ft-col ft-ct"><span class="ft-h">联系我们</span>
         <a class="ft-line" href="mailto:be@wisedata.sg"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m4 7 8 6 8-6"/></svg>be@wisedata.sg</a>
         <a class="ft-line" href="tel:+6590214767"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A15 15 0 0 1 3 6a2 2 0 0 1 2-2z"/></svg>+65 9021 4767</a>
-        <a class="btn btn-ghost ft-cta" href="#h-contact">预约简报</a>
+        <a class="btn btn-ghost ft-cta" href="/zh/#h-contact">预约简报</a>
       </div>
     </div>
     <div class="ft-base">
@@ -354,7 +355,7 @@ function route(first){
   let h=location.hash,v=pathView();
   if(!v){v=viewFor(h);if(v!==OWN){const id=h.replace('#','');location.replace(PATHS[v]+(ROOT.includes(id)?'':h));return}if(v!=='home'){const id=h.replace('#','');history.replaceState(null,'',PATHS[v]+(ROOT.includes(id)?'':h));h=location.hash}}
   const changed=v!==cur;cur=v;body.dataset.view=v;
-  document.title=TITLES[v];
+  
   if(changed){
     dispatchEvent(new Event('resize'));
     dispatchEvent(new CustomEvent('viewchange',{detail:v}));
@@ -394,7 +395,7 @@ const els=document.querySelectorAll('.dc-rv');
 if(RM||!('IntersectionObserver' in window)){els.forEach(el=>el.classList.add('in'));return}
 const tween=el=>{const to=+el.dataset.to,dec=+(el.dataset.dec||0),pre=el.dataset.pre||'',suf=el.dataset.suf||'';
   const t0=performance.now(),dur=1400;function f(t){const k=Math.min(1,(t-t0)/dur),e=1-Math.pow(1-k,3);el.textContent=pre+(to*e).toFixed(dec)+suf;if(k<1)requestAnimationFrame(f)}requestAnimationFrame(f)};
-const io=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return;const el=e.target;el.classList.add('in');const n=el.querySelector('.dcs-n');if(n&&n.dataset.to)tween(n);io.unobserve(el)}),{threshold:.2});
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return;const el=e.target;el.classList.add('in');const n=el.querySelector('.dcs-n');if(n&&n.dataset.to)tween(n);io.unobserve(el)}),{threshold:0,rootMargin:'99999px 0px -5% 0px'});
 els.forEach((el,i)=>{el.style.transitionDelay=((i%4)*90)+'ms';io.observe(el)});
 })();
 /* ===== Ghostdrive page ===== */
@@ -1168,6 +1169,7 @@ function toForm(){
   var f=document.querySelector('#hmForm input');if(f&&matchMedia('(pointer: fine)').matches)setTimeout(function(){f.focus({preventScroll:true})},50)}
 })();
 </script>
+<script src="/assets/motion.02915a7dca.js" defer></script>
 <script id="l10n-navfit">(function(){function f(){var n=document.querySelector(".nav-r"),c=n&&n.querySelector(".btn-primary");if(!c)return;c.style.display="";if(innerWidth<=520&&n.getBoundingClientRect().right>document.documentElement.clientWidth-8)c.style.display="none"}f();addEventListener("resize",f);if(document.fonts&&document.fonts.ready)document.fonts.ready.then(f)})();</script>
 </body>
 </html>

@@ -52,3 +52,9 @@ Every language is a word-for-word copy of the built English page: `l10n/l10n.py`
 - Hero headlines use `HERO:<aria-label>` entries: lines split by `|`, words by spaces, `*` marks highlighted words.
 - Legal pages (`/legal/ /privacy/ /terms/ /terms-of-service/ /cookies/ /refunds/ /dpa/`) stay English.
 - Translations need native-speaker review before relying on them.
+
+## Motion layer
+
+`motion/` holds the shared design and motion layer: `motion.css`, `motion.js`, `scenes.py` (wordless SVG scenes) and
+`apply_motion.py`, which places them on every page after `split_views.py` and before translation. Run the full `build.sh`
+after any change. Scenes run only while on screen; with reduced motion or without scripts every page is complete and still.

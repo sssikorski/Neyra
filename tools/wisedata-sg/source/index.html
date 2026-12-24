@@ -3059,6 +3059,12 @@ body.dg-lock{overflow:hidden}
 
 
 
+
+
+
+
+
+
 <!-- DG-START -->
 <!-- OPERATIONS DIAGNOSIS -->
 <section class="band bt dg" id="h-diag" aria-labelledby="dgTitle">
@@ -4349,7 +4355,7 @@ const els=document.querySelectorAll('.dc-rv');
 if(RM||!('IntersectionObserver' in window)){els.forEach(el=>el.classList.add('in'));return}
 const tween=el=>{const to=+el.dataset.to,dec=+(el.dataset.dec||0),pre=el.dataset.pre||'',suf=el.dataset.suf||'';
   const t0=performance.now(),dur=1400;function f(t){const k=Math.min(1,(t-t0)/dur),e=1-Math.pow(1-k,3);el.textContent=pre+(to*e).toFixed(dec)+suf;if(k<1)requestAnimationFrame(f)}requestAnimationFrame(f)};
-const io=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return;const el=e.target;el.classList.add('in');const n=el.querySelector('.dcs-n');if(n&&n.dataset.to)tween(n);io.unobserve(el)}),{threshold:.2});
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return;const el=e.target;el.classList.add('in');const n=el.querySelector('.dcs-n');if(n&&n.dataset.to)tween(n);io.unobserve(el)}),{threshold:0,rootMargin:'99999px 0px -5% 0px'});
 els.forEach((el,i)=>{el.style.transitionDelay=((i%4)*90)+'ms';io.observe(el)});
 })();
 /* ===== Ghostdrive page ===== */
