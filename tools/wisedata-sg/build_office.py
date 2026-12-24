@@ -327,7 +327,7 @@ m += faq([
  {'q': 'Can we try it first?', 'a': 'Yes. Start with one workflow in a scoped pilot, measured against criteria agreed before work starts. Then extend it team by team.'},
  {'q': 'What does our own node do?', 'a': 'Business and Enterprise include your own node, so Wise Office works at the edge. The node, on hardware your company runs, keeps the workspace’s encrypted files and runs routines while everyone is away; your people’s devices reach it directly or through our relay, which cannot open your files. Your IT starts it; in early access our team helps.'},
  {'q': 'Which AI does the work?', 'a': 'The one you choose: a model on your devices, on your node, or a provider with your own API key. A provider you connect bills you directly.'},
- {'q': 'How do we pay?', 'a': 'By card through Stripe or by invoice, in US dollars. Plans are billed yearly; Team can also be billed monthly. Card billing opens to early customers first; until then, plans start on request.'},
+ {'q': 'How do we pay?', 'a': 'By card through Stripe or by invoice, in Singapore dollars. Plans are billed yearly; Team can also be billed monthly. Card billing opens to early customers first; until then, plans start on request.'},
  {'q': 'Can we cancel?', 'a': 'Yes. The plan stays active until the end of the period you paid for, a year or a month, and does not renew after that. Within 14 days of your first payment, you can ask for a full refund.'},
  {'q': 'Who is the contract with?', 'a': 'Wise Data Pte. Ltd. (UEN 202317584K), a Singapore company.'}])
 m += cta()
@@ -356,7 +356,7 @@ steps = [('A use-case session', 'We find the first pieces of work worth handing 
          ('Your deployment design', 'Your agents, their permissions, the approvals they wait for, and where it all runs.'),
          ('A pilot', 'One department tries it on real work, measured against criteria agreed up front.'),
          ('A security briefing', 'Your IT gets the architecture, the cryptography and the list of what our servers can see.'),
-         ('One contract', 'An order form with Wise Data Pte. Ltd. under Singapore law, the plan billed in US dollars.'),
+         ('One contract', 'An order form with Wise Data Pte. Ltd. under Singapore law, the plan billed in Singapore dollars.'),
          ('Your nodes, started', 'Your IT starts the company’s nodes with our help, and we help your team sign in and hire the first agents.')]
 m += '<section class="band bt"><div class="wrap"><span class="kc-h">Rollout</span><h2>From first call to live.</h2><div class="path" style="margin-top:30px;max-width:760px">%s</div></div></section>' % ''.join(
     '<div><span class="w">STEP %d</span><div><b>%s.</b><span class="s">%s</span></div></div>' % (i + 1, e(a), e(b)) for i, (a, b) in enumerate(steps))
