@@ -1,10 +1,10 @@
 {
- "dur": 56.72,
+ "dur": 54.95,
  "t0": 0.03333333333333333,
  "cues": {
   "hook": {
    "start": 0.2,
-   "end": 7.56,
+   "end": 7.15,
    "text": "An AI agent can send an email, move a file, or prepare a payment. The question is, who approved it?",
    "words": [
     [
@@ -13,560 +13,560 @@
     ],
     [
      "AI",
-     0.568
+     0.372
     ],
     [
      "agent",
-     0.936
+     0.692
     ],
     [
      "can",
-     1.304
+     1.012
     ],
     [
      "send",
-     1.672
+     1.232
     ],
     [
      "an",
-     2.04
+     1.452
     ],
     [
      "email,",
-     2.408
+     1.632
     ],
     [
      "move",
-     2.776
+     2.452
     ],
     [
      "a",
-     3.144
+     2.572
     ],
     [
      "file,",
-     3.512
+     2.752
     ],
     [
      "or",
-     3.88
+     3.452
     ],
     [
      "prepare",
-     4.248
+     3.792
     ],
     [
      "a",
-     4.616
+     4.432
     ],
     [
      "payment.",
-     4.984
+     4.652
     ],
     [
      "The",
-     5.352
+     5.272
     ],
     [
      "question",
-     5.72
+     5.372
     ],
     [
      "is,",
-     6.088
+     5.612
     ],
     [
      "who",
-     6.456
+     6.392
     ],
     [
      "approved",
-     6.824
+     6.492
     ],
     [
      "it?",
-     7.192
+     6.912
     ]
    ]
   },
   "stat": {
-   "start": 8.16,
-   "end": 13.312,
+   "start": 7.75,
+   "end": 13.699,
    "text": "In Singapore, three in ten companies have no access controls for their AI agents.",
    "words": [
     [
      "In",
-     8.16
+     7.776
     ],
     [
      "Singapore,",
-     8.528
+     7.936
     ],
     [
      "three",
-     8.896
+     9.016
     ],
     [
      "in",
-     9.264
+     9.136
     ],
     [
      "ten",
-     9.632
+     9.296
     ],
     [
      "companies",
-     10.0
+     9.636
     ],
     [
      "have",
-     10.368
+     10.156
     ],
     [
      "no",
-     10.736
+     10.496
     ],
     [
      "access",
-     11.104
+     10.756
     ],
     [
      "controls",
-     11.472
+     11.216
     ],
     [
      "for",
-     11.84
+     11.716
     ],
     [
      "their",
-     12.208
+     12.276
     ],
     [
      "AI",
-     12.576
+     12.436
     ],
     [
      "agents.",
-     12.944
+     12.896
     ]
    ]
   },
   "loss": {
-   "start": 13.912,
-   "end": 23.112,
+   "start": 14.299,
+   "end": 22.769,
    "text": "One agent, two hundred actions a day. If one in a hundred is wrong, that's more than seven hundred mistakes a year, in your company's name.",
    "words": [
     [
      "One",
-     13.912
+     14.315
     ],
     [
      "agent,",
-     14.266
+     14.535
     ],
     [
      "two",
-     14.62
+     15.155
     ],
     [
      "hundred",
-     14.974
+     15.295
     ],
     [
      "actions",
-     15.327
+     15.435
     ],
     [
      "a",
-     15.681
+     15.915
     ],
     [
      "day.",
-     16.035
+     16.115
     ],
     [
      "If",
-     16.389
+     16.635
     ],
     [
      "one",
-     16.743
+     16.775
     ],
     [
      "in",
-     17.097
+     17.035
     ],
     [
      "a",
-     17.45
+     17.155
     ],
     [
      "hundred",
-     17.804
+     17.285
     ],
     [
      "is",
-     18.158
+     17.415
     ],
     [
      "wrong,",
-     18.512
+     17.695
     ],
     [
      "that's",
-     18.866
+     18.435
     ],
     [
      "more",
-     19.22
+     18.735
     ],
     [
      "than",
-     19.574
+     18.875
     ],
     [
      "seven",
-     19.927
+     19.055
     ],
     [
      "hundred",
-     20.281
+     19.335
     ],
     [
      "mistakes",
-     20.635
+     19.615
     ],
     [
      "a",
-     20.989
+     20.095
     ],
     [
      "year,",
-     21.343
+     20.435
     ],
     [
      "in",
-     21.697
+     20.775
     ],
     [
      "your",
-     22.05
+     21.355
     ],
     [
      "company's",
-     22.404
+     21.695
     ],
     [
      "name.",
-     22.758
+     22.295
     ]
    ]
   },
   "turn": {
-   "start": 23.912,
-   "end": 29.8,
+   "start": 23.569,
+   "end": 29.429,
    "text": "With Wise Data, every agent has defined permissions. It sees what you allow, and nothing else.",
    "words": [
     [
      "With",
-     23.912
+     23.569
     ],
     [
      "Wise",
-     24.28
+     23.761
     ],
     [
      "Data,",
-     24.648
+     24.041
     ],
     [
      "every",
-     25.016
+     24.701
     ],
     [
      "agent",
-     25.384
+     25.001
     ],
     [
      "has",
-     25.752
+     25.341
     ],
     [
      "defined",
-     26.12
+     25.561
     ],
     [
      "permissions.",
-     26.488
+     25.981
     ],
     [
      "It",
-     26.856
+     26.961
     ],
     [
      "sees",
-     27.224
+     27.161
     ],
     [
      "what",
-     27.592
+     27.421
     ],
     [
      "you",
-     27.96
+     27.601
     ],
     [
      "allow,",
-     28.328
+     27.741
     ],
     [
      "and",
-     28.696
+     28.401
     ],
     [
      "nothing",
-     29.064
+     28.621
     ],
     [
      "else.",
-     29.432
+     28.901
     ]
    ]
   },
   "gate": {
-   "start": 30.3,
-   "end": 35.667,
+   "start": 29.929,
+   "end": 35.357,
    "text": "Before it sends, pays, shares or deletes, it stops, and waits for a person.",
    "words": [
     [
      "Before",
-     30.3
+     29.929
     ],
     [
      "it",
-     30.683
+     30.206
     ],
     [
      "sends,",
-     31.067
+     30.426
     ],
     [
      "pays,",
-     31.45
+     30.866
     ],
     [
      "shares",
-     31.833
+     31.566
     ],
     [
      "or",
-     32.217
+     32.126
     ],
     [
      "deletes,",
-     32.6
+     32.166
     ],
     [
      "it",
-     32.983
+     32.946
     ],
     [
      "stops,",
-     33.367
+     33.066
     ],
     [
      "and",
-     33.75
+     33.386
     ],
     [
      "waits",
-     34.133
+     34.046
     ],
     [
      "for",
-     34.517
+     34.266
     ],
     [
      "a",
-     34.9
+     34.726
     ],
     [
      "person.",
-     35.283
+     34.866
     ]
    ]
   },
   "rec": {
-   "start": 36.167,
-   "end": 39.767,
+   "start": 35.857,
+   "end": 40.296,
    "text": "Every step is recorded. One control stops every agent.",
    "words": [
     [
      "Every",
-     36.167
+     36.135
     ],
     [
      "step",
-     36.567
+     36.175
     ],
     [
      "is",
-     36.967
+     36.455
     ],
     [
      "recorded.",
-     37.367
+     36.815
     ],
     [
      "One",
-     37.767
+     37.735
     ],
     [
      "control",
-     38.167
+     37.915
     ],
     [
      "stops",
-     38.567
+     38.375
     ],
     [
      "every",
-     38.967
+     39.095
     ],
     [
      "agent.",
-     39.367
+     39.715
     ]
    ]
   },
   "dream": {
-   "start": 40.567,
-   "end": 47.767,
+   "start": 41.096,
+   "end": 46.814,
    "text": "Picture the audit. They ask who approved it. You show them the name, the date and the time.",
    "words": [
     [
      "Picture",
-     40.567
+     41.421
     ],
     [
      "the",
-     40.967
+     41.421
     ],
     [
      "audit.",
-     41.367
+     41.721
     ],
     [
      "They",
-     41.767
+     42.501
     ],
     [
      "ask",
-     42.167
+     42.561
     ],
     [
      "who",
-     42.567
+     42.841
     ],
     [
      "approved",
-     42.967
+     43.061
     ],
     [
      "it.",
-     43.367
+     43.461
     ],
     [
      "You",
-     43.767
+     44.021
     ],
     [
      "show",
-     44.167
+     44.141
     ],
     [
      "them",
-     44.567
+     44.381
     ],
     [
      "the",
-     44.967
+     44.541
     ],
     [
      "name,",
-     45.367
+     44.701
     ],
     [
      "the",
-     45.767
+     45.521
     ],
     [
      "date",
-     46.167
+     45.541
     ],
     [
      "and",
-     46.567
+     46.001
     ],
     [
      "the",
-     46.967
+     46.101
     ],
     [
      "time.",
-     47.367
+     46.221
     ]
    ]
   },
   "brand": {
-   "start": 49.167,
-   "end": 53.915,
+   "start": 48.214,
+   "end": 53.895,
    "text": "Keep the last word. Start with a free diagnosis at wisedata.sg.",
    "words": [
     [
      "Keep",
-     49.167
+     48.281
     ],
     [
      "the",
-     49.585
+     48.381
     ],
     [
      "last",
-     50.003
+     48.541
     ],
     [
      "word.",
-     50.421
+     48.761
     ],
     [
      "Start",
-     51.339
+     49.921
     ],
     [
      "with",
-     51.707
+     50.081
     ],
     [
      "a",
-     52.075
+     50.301
     ],
     [
      "free",
-     52.443
+     50.421
     ],
     [
      "diagnosis",
-     52.811
+     50.661
     ],
     [
      "at",
-     53.179
+     51.261
     ],
     [
      "wisedata.sg.",
-     53.547
+     51.901
     ]
    ]
   }

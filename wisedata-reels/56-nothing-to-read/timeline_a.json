@@ -1,10 +1,10 @@
 {
- "dur": 52.57,
+ "dur": 49.87,
  "t0": 0.03333333333333333,
  "cues": {
   "hook": {
    "start": 0.2,
-   "end": 5.72,
+   "end": 5.755,
    "text": "The average data breach in Southeast Asia now costs more than four million US dollars.",
    "words": [
     [
@@ -13,508 +13,508 @@
     ],
     [
      "average",
-     0.568
+     0.338
     ],
     [
      "data",
-     0.936
+     0.718
     ],
     [
      "breach",
-     1.304
+     0.978
     ],
     [
      "in",
-     1.672
+     1.198
     ],
     [
      "Southeast",
-     2.04
+     1.478
     ],
     [
      "Asia",
-     2.408
+     1.758
     ],
     [
      "now",
-     2.776
+     2.318
     ],
     [
      "costs",
-     3.144
+     2.838
     ],
     [
      "more",
-     3.512
+     3.158
     ],
     [
      "than",
-     3.88
+     3.498
     ],
     [
      "four",
-     4.248
+     3.698
     ],
     [
      "million",
-     4.616
+     4.138
     ],
     [
      "US",
-     4.984
+     4.618
     ],
     [
      "dollars.",
-     5.352
+     5.118
     ]
    ]
   },
   "why": {
-   "start": 6.32,
-   "end": 11.687,
+   "start": 6.355,
+   "end": 11.423,
    "text": "First come the lawyers. Then the regulator. Then the clients who don't come back.",
    "words": [
     [
      "First",
-     6.32
+     6.78
     ],
     [
      "come",
-     6.703
+     6.9
     ],
     [
      "the",
-     7.087
+     7.2
     ],
     [
      "lawyers.",
-     7.47
+     7.34
     ],
     [
      "Then",
-     7.853
+     8.2
     ],
     [
      "the",
-     8.237
+     8.52
     ],
     [
      "regulator.",
-     8.62
+     8.76
     ],
     [
      "Then",
-     9.003
+     9.6
     ],
     [
      "the",
-     9.387
+     9.78
     ],
     [
      "clients",
-     9.77
+     9.94
     ],
     [
      "who",
-     10.153
+     10.26
     ],
     [
      "don't",
-     10.537
+     10.52
     ],
     [
      "come",
-     10.92
+     10.8
     ],
     [
      "back.",
-     11.303
+     10.98
     ]
    ]
   },
   "who": {
-   "start": 12.187,
-   "end": 15.637,
+   "start": 11.923,
+   "end": 15.459,
    "text": "And in Singapore, ransomware falls hardest on smaller companies.",
    "words": [
     [
      "And",
-     12.187
+     11.971
     ],
     [
      "in",
-     12.57
+     12.071
     ],
     [
      "Singapore,",
-     12.953
+     12.191
     ],
     [
      "ransomware",
-     13.337
+     13.191
     ],
     [
      "falls",
-     13.72
+     13.411
     ],
     [
      "hardest",
-     14.103
+     13.831
     ],
     [
      "on",
-     14.487
+     14.191
     ],
     [
      "smaller",
-     14.87
+     14.431
     ],
     [
      "companies.",
-     15.253
+     14.791
     ]
    ]
   },
   "pivot": {
-   "start": 16.237,
-   "end": 21.987,
+   "start": 16.059,
+   "end": 20.713,
    "text": "You can't promise that nobody will ever get in. You can decide what they'll find.",
    "words": [
     [
      "You",
-     16.237
+     16.112
     ],
     [
      "can't",
-     16.62
+     16.272
     ],
     [
      "promise",
-     17.003
+     16.772
     ],
     [
      "that",
-     17.387
+     17.172
     ],
     [
      "nobody",
-     17.77
+     17.452
     ],
     [
      "will",
-     18.153
+     17.833
     ],
     [
      "ever",
-     18.537
+     18.092
     ],
     [
      "get",
-     18.92
+     18.352
     ],
     [
      "in.",
-     19.303
+     18.553
     ],
     [
      "You",
-     19.687
+     19.112
     ],
     [
      "can",
-     20.07
+     19.252
     ],
     [
      "decide",
-     20.453
+     19.432
     ],
     [
      "what",
-     20.837
+     19.812
     ],
     [
      "they'll",
-     21.22
+     20.013
     ],
     [
      "find.",
-     21.603
+     20.252
     ]
    ]
   },
   "turn": {
-   "start": 22.787,
-   "end": 29.411,
+   "start": 21.513,
+   "end": 28.258,
    "text": "With Ghostdrive Enterprise, each file is encrypted on your device, before it moves. The key stays with you.",
    "words": [
     [
      "With",
-     22.787
+     21.557
     ],
     [
      "Ghostdrive",
-     23.155
+     21.697
     ],
     [
      "Enterprise,",
-     23.523
+     22.217
     ],
     [
      "each",
-     23.891
+     23.317
     ],
     [
      "file",
-     24.259
+     23.537
     ],
     [
      "is",
-     24.627
+     23.857
     ],
     [
      "encrypted",
-     24.995
+     24.077
     ],
     [
      "on",
-     25.363
+     24.477
     ],
     [
      "your",
-     25.731
+     24.797
     ],
     [
      "device,",
-     26.099
+     24.957
     ],
     [
      "before",
-     26.467
+     25.337
     ],
     [
      "it",
-     26.835
+     26.037
     ],
     [
      "moves.",
-     27.203
+     26.217
     ],
     [
      "The",
-     27.571
+     26.997
     ],
     [
      "key",
-     27.939
+     27.137
     ],
     [
      "stays",
-     28.307
+     27.297
     ],
     [
      "with",
-     28.675
+     27.637
     ],
     [
      "you.",
-     29.043
+     27.877
     ]
    ]
   },
   "us": {
-   "start": 29.911,
-   "end": 34.894,
+   "start": 28.758,
+   "end": 34.721,
    "text": "You decide who can open it. Nobody else can, and that includes us.",
    "words": [
     [
      "You",
-     29.911
+     28.758
     ],
     [
      "decide",
-     30.294
+     28.996
     ],
     [
      "who",
-     30.677
+     29.496
     ],
     [
      "can",
-     31.061
+     29.996
     ],
     [
      "open",
-     31.444
+     30.196
     ],
     [
      "it.",
-     31.827
+     30.496
     ],
     [
      "Nobody",
-     32.211
+     30.716
     ],
     [
      "else",
-     32.594
+     31.316
     ],
     [
      "can,",
-     32.977
+     31.756
     ],
     [
      "and",
-     33.361
+     32.556
     ],
     [
      "that",
-     33.744
+     32.776
     ],
     [
      "includes",
-     34.127
+     33.036
     ],
     [
      "us.",
-     34.511
+     33.616
     ]
    ]
   },
   "dream": {
-   "start": 35.694,
-   "end": 43.294,
+   "start": 35.521,
+   "end": 40.751,
    "text": "Picture the worst morning of the year. Someone has your files. And there's nothing in them they can read.",
    "words": [
     [
      "Picture",
-     35.694
+     35.715
     ],
     [
      "the",
-     36.094
+     35.715
     ],
     [
      "worst",
-     36.494
+     35.975
     ],
     [
      "morning",
-     36.894
+     36.195
     ],
     [
      "of",
-     37.294
+     36.575
     ],
     [
      "the",
-     37.694
+     36.715
     ],
     [
      "year.",
-     38.094
+     36.835
     ],
     [
      "Someone",
-     38.494
+     37.515
     ],
     [
      "has",
-     38.894
+     37.775
     ],
     [
      "your",
-     39.294
+     38.015
     ],
     [
      "files.",
-     39.694
+     38.175
     ],
     [
      "And",
-     40.094
+     38.975
     ],
     [
      "there's",
-     40.494
+     39.155
     ],
     [
      "nothing",
-     40.894
+     39.395
     ],
     [
      "in",
-     41.294
+     39.595
     ],
     [
      "them",
-     41.694
+     39.855
     ],
     [
      "they",
-     42.094
+     40.015
     ],
     [
      "can",
-     42.494
+     40.155
     ],
     [
      "read.",
-     42.894
+     40.295
     ]
    ]
   },
   "brand": {
-   "start": 44.694,
-   "end": 49.77,
+   "start": 42.151,
+   "end": 48.82,
    "text": "Leave them nothing to read. Start with a free diagnosis at wisedata.sg.",
    "words": [
     [
      "Leave",
-     44.694
+     42.359
     ],
     [
      "them",
-     45.094
+     42.519
     ],
     [
      "nothing",
-     45.494
+     42.839
     ],
     [
      "to",
-     45.894
+     43.219
     ],
     [
      "read.",
-     46.294
+     43.599
     ],
     [
      "Start",
-     47.194
+     44.799
     ],
     [
      "with",
-     47.562
+     45.019
     ],
     [
      "a",
-     47.93
+     45.219
     ],
     [
      "free",
-     48.298
+     45.359
     ],
     [
      "diagnosis",
-     48.666
+     45.599
     ],
     [
      "at",
-     49.034
+     46.179
     ],
     [
      "wisedata.sg.",
-     49.402
+     46.839
     ]
    ]
   }
