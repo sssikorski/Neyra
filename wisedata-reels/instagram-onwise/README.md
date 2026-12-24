@@ -1,0 +1,16 @@
+# OnWise в Instagram: порядок первых восьми роликов
+
+Обложки лежат рядом, 1080 × 1920; главное помещается в сетку профиля 3:4.
+
+| № | Когда | Ролик | Подпись |
+|---|---|---|---|
+| 1 | пн 28 декабря | 37 Your Evening | You own the company. Your phone owns your evening. Send this to someone who answers messages at dinner. |
+| 2 | вт 29 декабря | 22 All in One | One deal. Five apps. Or your whole company in one chat. This is OnWise. |
+| 3 | ср 30 декабря | 39 Went Quiet | You didn't lose that client. You forgot to call them back. Who went quiet on you this month? |
+| 4 | пн 4 января | 32 Expensive Hour | You just paid six people to forget something. Send this to whoever runs your Monday meeting. |
+| 5 | ср 6 января | 34 By Friday | Your client said yes on Monday. By Friday, the deal was gone. Nobody said no. |
+| 6 | пт 8 января | 41 Hire Them | Your best candidate said yes. To someone else. Send this to whoever runs your hiring. |
+| 7 | пн 11 января | 27 Free Bank | You opened a bank by accident. You lend your clients money, and you charge them nothing. |
+| 8 | ср 13 января | 24 Expensive Assistant | The most expensive assistant in your company is you. What would you hand over first? |
+
+Закрепить: 22, 37, 39. Дальше в ленту идут новые ролики OnWise: 43, 45, 47.
