@@ -1,10 +1,10 @@
 {
- "dur": 58.43,
+ "dur": 57.5,
  "t0": 0.03333333333333333,
  "cues": {
   "hook": {
    "start": 0.2,
-   "end": 7.192,
+   "end": 5.893,
    "text": "Some of the data being stolen today can't be read yet. The people taking it are prepared to wait.",
    "words": [
     [
@@ -13,583 +13,583 @@
     ],
     [
      "of",
-     0.568
+     0.498
     ],
     [
      "the",
-     0.936
+     0.658
     ],
     [
      "data",
-     1.304
+     0.798
     ],
     [
      "being",
-     1.672
+     1.038
     ],
     [
      "stolen",
-     2.04
+     1.298
     ],
     [
      "today",
-     2.408
+     1.698
     ],
     [
      "can't",
-     2.776
+     2.178
     ],
     [
      "be",
-     3.144
+     2.578
     ],
     [
      "read",
-     3.512
+     2.738
     ],
     [
      "yet.",
-     3.88
+     2.978
     ],
     [
      "The",
-     4.248
+     3.758
     ],
     [
      "people",
-     4.616
+     3.778
     ],
     [
      "taking",
-     4.984
+     4.058
     ],
     [
      "it",
-     5.352
+     4.418
     ],
     [
      "are",
-     5.72
+     4.658
     ],
     [
      "prepared",
-     6.088
+     4.858
     ],
     [
      "to",
-     6.456
+     5.218
     ],
     [
      "wait.",
-     6.824
+     5.498
     ]
    ]
   },
   "stat": {
-   "start": 7.792,
-   "end": 14.515,
+   "start": 6.493,
+   "end": 14.05,
    "text": "Singapore's cyber agency expects it's already happening: take encrypted data now, and open it when quantum computers are ready.",
    "words": [
     [
      "Singapore's",
-     7.792
+     6.73
     ],
     [
      "cyber",
-     8.146
+     7.27
     ],
     [
      "agency",
-     8.5
+     7.59
     ],
     [
      "expects",
-     8.854
+     8.03
     ],
     [
      "it's",
-     9.207
+     8.55
     ],
     [
      "already",
-     9.561
+     8.99
     ],
     [
      "happening:",
-     9.915
+     9.29
     ],
     [
      "take",
-     10.269
+     10.15
     ],
     [
      "encrypted",
-     10.623
+     10.31
     ],
     [
      "data",
-     10.977
+     10.67
     ],
     [
      "now,",
-     11.33
+     11.03
     ],
     [
      "and",
-     11.684
+     11.37
     ],
     [
      "open",
-     12.038
+     11.87
     ],
     [
      "it",
-     12.392
+     12.15
     ],
     [
      "when",
-     12.746
+     12.37
     ],
     [
      "quantum",
-     13.1
+     12.63
     ],
     [
      "computers",
-     13.454
+     13.01
     ],
     [
      "are",
-     13.807
+     13.51
     ],
     [
      "ready.",
-     14.161
+     13.73
     ]
    ]
   },
   "loss": {
-   "start": 15.115,
-   "end": 20.635,
+   "start": 14.65,
+   "end": 20.327,
    "text": "A contract you sign today, confidential for ten years, has to hold until twenty thirty-six.",
    "words": [
     [
      "A",
-     15.115
+     14.69
     ],
     [
      "contract",
-     15.483
+     14.79
     ],
     [
      "you",
-     15.851
+     15.21
     ],
     [
      "sign",
-     16.219
+     15.41
     ],
     [
      "today,",
-     16.587
+     15.67
     ],
     [
      "confidential",
-     16.955
+     16.53
     ],
     [
      "for",
-     17.323
+     16.81
     ],
     [
      "ten",
-     17.691
+     17.15
     ],
     [
      "years,",
-     18.059
+     17.37
     ],
     [
      "has",
-     18.427
+     17.87
     ],
     [
      "to",
-     18.795
+     18.25
     ],
     [
      "hold",
-     19.163
+     18.47
     ],
     [
      "until",
-     19.531
+     18.73
     ],
     [
      "twenty",
-     19.899
+     19.01
     ],
     [
      "thirty-six.",
-     20.267
+     19.49
     ]
    ]
   },
   "what": {
-   "start": 21.135,
-   "end": 23.435,
+   "start": 20.827,
+   "end": 23.652,
    "text": "Client records. Patents. Government files.",
    "words": [
     [
      "Client",
-     21.135
+     20.971
     ],
     [
      "records.",
-     21.595
+     21.151
     ],
     [
      "Patents.",
-     22.055
+     21.911
     ],
     [
      "Government",
-     22.515
+     22.831
     ],
     [
      "files.",
-     22.975
+     22.831
     ]
    ]
   },
   "turn": {
-   "start": 24.235,
-   "end": 33.435,
+   "start": 24.452,
+   "end": 33.623,
    "text": "Wise Data is designed for that transition. When you share a file in Ghostdrive, its key is protected twice: by today's encryption, and by post-quantum encryption.",
    "words": [
     [
      "Wise",
-     24.235
+     24.667
     ],
     [
      "Data",
-     24.589
+     24.787
     ],
     [
      "is",
-     24.943
+     25.027
     ],
     [
      "designed",
-     25.297
+     25.287
     ],
     [
      "for",
-     25.65
+     25.687
     ],
     [
      "that",
-     26.004
+     25.947
     ],
     [
      "transition.",
-     26.358
+     26.147
     ],
     [
      "When",
-     26.712
+     27.087
     ],
     [
      "you",
-     27.066
+     27.187
     ],
     [
      "share",
-     27.42
+     27.347
     ],
     [
      "a",
-     27.774
+     27.527
     ],
     [
      "file",
-     28.127
+     27.707
     ],
     [
      "in",
-     28.481
+     27.947
     ],
     [
      "Ghostdrive,",
-     28.835
+     28.207
     ],
     [
      "its",
-     29.189
+     28.867
     ],
     [
      "key",
-     29.543
+     29.047
     ],
     [
      "is",
-     29.897
+     29.267
     ],
     [
      "protected",
-     30.25
+     29.487
     ],
     [
      "twice:",
-     30.604
+     29.827
     ],
     [
      "by",
-     30.958
+     30.487
     ],
     [
      "today's",
-     31.312
+     30.827
     ],
     [
      "encryption,",
-     31.666
+     31.207
     ],
     [
      "and",
-     32.02
+     31.547
     ],
     [
      "by",
-     32.374
+     32.127
     ],
     [
      "post-quantum",
-     32.727
+     32.267
     ],
     [
      "encryption.",
-     33.081
+     32.947
     ]
    ]
   },
   "both": {
-   "start": 33.935,
-   "end": 36.735,
+   "start": 34.123,
+   "end": 35.844,
    "text": "An attacker would have to break both.",
    "words": [
     [
      "An",
-     33.935
+     34.193
     ],
     [
      "attacker",
-     34.335
+     34.253
     ],
     [
      "would",
-     34.735
+     34.653
     ],
     [
      "have",
-     35.135
+     34.893
     ],
     [
      "to",
-     35.535
+     35.033
     ],
     [
      "break",
-     35.935
+     35.193
     ],
     [
      "both.",
-     36.335
+     35.393
     ]
    ]
   },
   "enc": {
-   "start": 37.235,
-   "end": 40.685,
+   "start": 36.344,
+   "end": 40.312,
    "text": "And your files stay encrypted, on hardware you own.",
    "words": [
     [
      "And",
-     37.235
+     36.444
     ],
     [
      "your",
-     37.618
+     36.624
     ],
     [
      "files",
-     38.002
+     36.824
     ],
     [
      "stay",
-     38.385
+     37.244
     ],
     [
      "encrypted,",
-     38.768
+     37.604
     ],
     [
      "on",
-     39.152
+     38.624
     ],
     [
      "hardware",
-     39.535
+     38.704
     ],
     [
      "you",
-     39.918
+     39.564
     ],
     [
      "own.",
-     40.302
+     39.744
     ]
    ]
   },
   "dream": {
-   "start": 41.485,
-   "end": 49.152,
+   "start": 41.112,
+   "end": 48.793,
    "text": "Picture twenty thirty-six. A client asks if that contract is still private. You planned for that question ten years ago.",
    "words": [
     [
      "Picture",
-     41.485
+     41.416
     ],
     [
      "twenty",
-     41.868
+     41.416
     ],
     [
      "thirty-six.",
-     42.252
+     41.936
     ],
     [
      "A",
-     42.635
+     42.996
     ],
     [
      "client",
-     43.018
+     43.116
     ],
     [
      "asks",
-     43.402
+     43.396
     ],
     [
      "if",
-     43.785
+     43.816
     ],
     [
      "that",
-     44.168
+     44.156
     ],
     [
      "contract",
-     44.552
+     44.356
     ],
     [
      "is",
-     44.935
+     44.836
     ],
     [
      "still",
-     45.318
+     45.056
     ],
     [
      "private.",
-     45.702
+     45.356
     ],
     [
      "You",
-     46.085
+     46.176
     ],
     [
      "planned",
-     46.468
+     46.336
     ],
     [
      "for",
-     46.852
+     46.676
     ],
     [
      "that",
-     47.235
+     46.936
     ],
     [
      "question",
-     47.618
+     47.136
     ],
     [
      "ten",
-     48.002
+     47.556
     ],
     [
      "years",
-     48.385
+     47.916
     ],
     [
      "ago.",
-     48.768
+     48.256
     ]
    ]
   },
   "brand": {
-   "start": 50.552,
-   "end": 55.628,
+   "start": 50.193,
+   "end": 56.455,
    "text": "Protect what has to last. Start with a free diagnosis at wisedata.sg.",
    "words": [
     [
      "Protect",
-     50.552
+     50.256
     ],
     [
      "what",
-     50.952
+     50.556
     ],
     [
      "has",
-     51.352
+     50.796
     ],
     [
      "to",
-     51.752
+     50.996
     ],
     [
      "last.",
-     52.152
+     51.196
     ],
     [
      "Start",
-     53.052
+     52.316
     ],
     [
      "with",
-     53.42
+     52.656
     ],
     [
      "a",
-     53.788
+     52.856
     ],
     [
      "free",
-     54.156
+     52.996
     ],
     [
      "diagnosis",
-     54.524
+     53.216
     ],
     [
      "at",
-     54.892
+     53.796
     ],
     [
      "wisedata.sg.",
-     55.26
+     54.476
     ]
    ]
   }
