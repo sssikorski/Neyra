@@ -409,3 +409,7 @@
 ### 51. Behind Every Door (готов)
 
 OnWise, белый, вне очереди: девятый пост в Instagram, пять видов бизнеса в одном ролике. Сценарий: [51-every-door/script.txt](51-every-door/script.txt), шкала: [emotion.json](51-every-door/emotion.json), описание: [README](51-every-door/README.md).
+
+### 52–60. Wise Data, первая девятка для wisedata.sg
+
+Стиль сайта, без персонажа, спокойный тон для крупных покупателей. Порядок, даты и обложки: [instagram-wisedata](instagram-wisedata/README.md). Исследование, оценки идей и источники: [STRATEGY.md](instagram-wisedata/STRATEGY.md).
