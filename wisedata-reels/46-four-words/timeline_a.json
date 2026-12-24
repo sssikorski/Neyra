@@ -1,10 +1,10 @@
 {
- "dur": 57.53,
+ "dur": 54.78,
  "t0": 0.03333333333333333,
  "cues": {
   "hook": {
    "start": 0.2,
-   "end": 4.616,
+   "end": 5.343,
    "text": "Four words can cost your team a week: why did costs rise?",
    "words": [
     [
@@ -13,607 +13,607 @@
     ],
     [
      "words",
-     0.568
+     0.831
     ],
     [
      "can",
-     0.936
+     1.331
     ],
     [
      "cost",
-     1.304
+     1.631
     ],
     [
      "your",
-     1.672
+     1.971
     ],
     [
      "team",
-     2.04
+     2.211
     ],
     [
      "a",
-     2.408
+     2.591
     ],
     [
      "week:",
-     2.776
+     2.851
     ],
     [
      "why",
-     3.144
+     3.571
     ],
     [
      "did",
-     3.512
+     3.691
     ],
     [
      "costs",
-     3.88
+     3.931
     ],
     [
      "rise?",
-     4.248
+     4.391
     ]
    ]
   },
   "stat": {
-   "start": 5.216,
-   "end": 10.145,
+   "start": 5.943,
+   "end": 11.424,
    "text": "On average, finance planning teams spend forty-seven percent of their time collecting and checking data.",
    "words": [
     [
      "On",
-     5.216
+     5.973
     ],
     [
      "average,",
-     5.545
+     6.113
     ],
     [
      "finance",
-     5.873
+     6.913
     ],
     [
      "planning",
-     6.202
+     7.133
     ],
     [
      "teams",
-     6.53
+     7.473
     ],
     [
      "spend",
-     6.859
+     7.853
     ],
     [
      "forty-seven",
-     7.187
+     8.133
     ],
     [
      "percent",
-     7.516
+     8.583
     ],
     [
      "of",
-     7.845
+     9.033
     ],
     [
      "their",
-     8.173
+     9.273
     ],
     [
      "time",
-     8.502
+     9.433
     ],
     [
      "collecting",
-     8.83
+     9.733
     ],
     [
      "and",
-     9.159
+     10.273
     ],
     [
      "checking",
-     9.487
+     10.633
     ],
     [
      "data.",
-     9.816
+     10.913
     ]
    ]
   },
   "two": {
-   "start": 10.745,
-   "end": 15.529,
+   "start": 12.024,
+   "end": 15.928,
    "text": "You pay for two analysts. And one of them is looking for numbers.",
    "words": [
     [
      "You",
-     10.745
+     12.024
     ],
     [
      "pay",
-     11.113
+     12.204
     ],
     [
      "for",
-     11.481
+     12.464
     ],
     [
      "two",
-     11.849
+     12.804
     ],
     [
      "analysts.",
-     12.217
+     13.024
     ],
     [
      "And",
-     12.585
+     14.004
     ],
     [
      "one",
-     12.953
+     14.244
     ],
     [
      "of",
-     13.321
+     14.444
     ],
     [
      "them",
-     13.689
+     14.544
     ],
     [
      "is",
-     14.057
+     14.644
     ],
     [
      "looking",
-     14.425
+     14.784
     ],
     [
      "for",
-     14.793
+     14.984
     ],
     [
      "numbers.",
-     15.161
+     15.264
     ]
    ]
   },
   "twice": {
-   "start": 16.129,
-   "end": 21.281,
+   "start": 16.528,
+   "end": 21.308,
    "text": "And while they look, the mistake gets paid again. This month, and next month.",
    "words": [
     [
      "And",
-     16.129
+     16.558
     ],
     [
      "while",
-     16.497
+     16.698
     ],
     [
      "they",
-     16.865
+     16.898
     ],
     [
      "look,",
-     17.233
+     17.098
     ],
     [
      "the",
-     17.601
+     17.578
     ],
     [
      "mistake",
-     17.969
+     17.738
     ],
     [
      "gets",
-     18.337
+     18.118
     ],
     [
      "paid",
-     18.705
+     18.418
     ],
     [
      "again.",
-     19.073
+     18.738
     ],
     [
      "This",
-     19.441
+     19.518
     ],
     [
      "month,",
-     19.809
+     19.778
     ],
     [
      "and",
-     20.177
+     20.038
     ],
     [
      "next",
-     20.545
+     20.538
     ],
     [
      "month.",
-     20.913
+     20.838
     ]
    ]
   },
   "ask": {
-   "start": 22.081,
-   "end": 29.694,
+   "start": 22.108,
+   "end": 29.63,
    "text": "In Wise Office, you type the same four words. An agent compares the months and writes down what changed. A second agent reviews it.",
    "words": [
     [
      "In",
-     22.081
+     22.108
     ],
     [
      "Wise",
-     22.398
+     22.303
     ],
     [
      "Office,",
-     22.715
+     22.603
     ],
     [
      "you",
-     23.032
+     23.183
     ],
     [
      "type",
-     23.35
+     23.383
     ],
     [
      "the",
-     23.667
+     23.583
     ],
     [
      "same",
-     23.984
+     23.783
     ],
     [
      "four",
-     24.301
+     24.023
     ],
     [
      "words.",
-     24.619
+     24.323
     ],
     [
      "An",
-     24.936
+     25.103
     ],
     [
      "agent",
-     25.253
+     25.223
     ],
     [
      "compares",
-     25.57
+     25.523
     ],
     [
      "the",
-     25.887
+     25.963
     ],
     [
      "months",
-     26.205
+     26.203
     ],
     [
      "and",
-     26.522
+     26.463
     ],
     [
      "writes",
-     26.839
+     26.863
     ],
     [
      "down",
-     27.156
+     27.063
     ],
     [
      "what",
-     27.474
+     27.303
     ],
     [
      "changed.",
-     27.791
+     27.503
     ],
     [
      "A",
-     28.108
+     27.883
     ],
     [
      "second",
-     28.425
+     28.323
     ],
     [
      "agent",
-     28.743
+     28.623
     ],
     [
      "reviews",
-     29.06
+     28.983
     ],
     [
      "it.",
-     29.377
+     29.303
     ]
    ]
   },
   "page": {
-   "start": 30.144,
-   "end": 35.73,
+   "start": 30.08,
+   "end": 35.567,
    "text": "And it fits on one page: freight went up, overtime doubled, and one subscription was paid twice.",
    "words": [
     [
      "And",
-     30.144
+     30.103
     ],
     [
      "it",
-     30.473
+     30.223
     ],
     [
      "fits",
-     30.802
+     30.343
     ],
     [
      "on",
-     31.13
+     30.503
     ],
     [
      "one",
-     31.459
+     30.723
     ],
     [
      "page:",
-     31.787
+     30.943
     ],
     [
      "freight",
-     32.116
+     31.783
     ],
     [
      "went",
-     32.444
+     31.863
     ],
     [
      "up,",
-     32.773
+     32.003
     ],
     [
      "overtime",
-     33.102
+     32.843
     ],
     [
      "doubled,",
-     33.43
+     32.843
     ],
     [
      "and",
-     33.759
+     33.503
     ],
     [
      "one",
-     34.087
+     33.603
     ],
     [
      "subscription",
-     34.416
+     33.823
     ],
     [
      "was",
-     34.744
+     34.243
     ],
     [
      "paid",
-     35.073
+     34.563
     ],
     [
      "twice.",
-     35.402
+     34.843
     ]
    ]
   },
   "enc": {
-   "start": 36.18,
-   "end": 40.78,
+   "start": 36.017,
+   "end": 40.799,
    "text": "Your finance team confirms it, and your numbers stay encrypted, on hardware you own.",
    "words": [
     [
      "Your",
-     36.18
+     36.075
     ],
     [
      "finance",
-     36.509
+     36.195
     ],
     [
      "team",
-     36.837
+     36.555
     ],
     [
      "confirms",
-     37.166
+     36.835
     ],
     [
      "it,",
-     37.494
+     37.235
     ],
     [
      "and",
-     37.823
+     37.675
     ],
     [
      "your",
-     38.152
+     37.815
     ],
     [
      "numbers",
-     38.48
+     37.955
     ],
     [
      "stay",
-     38.809
+     38.255
     ],
     [
      "encrypted,",
-     39.137
+     38.575
     ],
     [
      "on",
-     39.466
+     39.395
     ],
     [
      "hardware",
-     39.794
+     39.495
     ],
     [
      "you",
-     40.123
+     40.235
     ],
     [
      "own.",
-     40.452
+     40.375
     ]
    ]
   },
   "dream": {
-   "start": 41.58,
-   "end": 48.38,
+   "start": 41.599,
+   "end": 47.303,
    "text": "Now picture the next meeting. Somebody asks why. And nobody says, let me get back to you.",
    "words": [
     [
      "Now",
-     41.58
+     41.666
     ],
     [
      "picture",
-     41.98
+     41.786
     ],
     [
      "the",
-     42.38
+     42.026
     ],
     [
      "next",
-     42.78
+     42.306
     ],
     [
      "meeting.",
-     43.18
+     42.506
     ],
     [
      "Somebody",
-     43.58
+     43.366
     ],
     [
      "asks",
-     43.98
+     43.566
     ],
     [
      "why.",
-     44.38
+     44.246
     ],
     [
      "And",
-     44.78
+     45.006
     ],
     [
      "nobody",
-     45.18
+     45.106
     ],
     [
      "says,",
-     45.58
+     45.326
     ],
     [
      "let",
-     45.98
+     46.206
     ],
     [
      "me",
-     46.38
+     46.406
     ],
     [
      "get",
-     46.78
+     46.526
     ],
     [
      "back",
-     47.18
+     46.666
     ],
     [
      "to",
-     47.58
+     46.906
     ],
     [
      "you.",
-     47.98
+     47.086
     ]
    ]
   },
   "brand": {
-   "start": 49.88,
-   "end": 54.733,
+   "start": 48.803,
+   "end": 53.731,
    "text": "Get the answer while it still matters. Book a demo at wiseoffice.ai.",
    "words": [
     [
      "Get",
-     49.88
+     48.835
     ],
     [
      "the",
-     50.263
+     48.975
     ],
     [
      "answer",
-     50.647
+     49.155
     ],
     [
      "while",
-     51.03
+     49.495
     ],
     [
      "it",
-     51.413
+     49.895
     ],
     [
      "still",
-     51.797
+     50.075
     ],
     [
      "matters.",
-     52.18
+     50.415
     ],
     [
      "Book",
-     52.963
+     51.495
     ],
     [
      "a",
-     53.317
+     51.695
     ],
     [
      "demo",
-     53.671
+     51.855
     ],
     [
      "at",
-     54.025
+     52.055
     ],
     [
      "wiseoffice.ai.",
-     54.379
+     52.275
     ]
    ]
   }
