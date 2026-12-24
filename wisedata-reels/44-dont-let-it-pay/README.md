@@ -6,4 +6,4 @@
 - Source on screen: Singapore Police Force, 2 December 2026, business email compromise since 1 January 2026: S$63.9M ÷ 414 cases = about S$154,000. Checked through search results.
 - Our own arithmetic: S$150,000 ÷ 10% margin = S$1.5M of new sales. The margin is an assumption.
 - The email, the transfer and the names are part of the story.
-- Last screen: Wise Data, one agent, wisedata.sg.
+- Last screen: Wise Office logo, one agent, wiseoffice.ai.
