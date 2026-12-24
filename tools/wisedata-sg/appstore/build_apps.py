@@ -31,8 +31,8 @@ def _read(*parts: str) -> str:
         return f.read()
 
 
-CSS = '\n'.join([_read(HERE, 'apps.css'), _read(DIAG, 'diag.css'), _read(HERE, 'usecases.css'), plans.CSS + '.aps-prod .aps-plan{display:block;grid-area:plan;padding:0;border:0;background:none;max-width:none}'
-                 '.aps-prod{grid-template-columns:minmax(0,1fr)!important;grid-template-areas:"id" "facts" "fit" "plan"!important}'])
+CSS = '\n'.join([_read(HERE, 'apps.css'), _read(DIAG, 'diag.css'), _read(HERE, 'usecases.css'), plans.CSS + '.aps-wrap .aps-plan{display:block;margin-top:56px;padding:0;border:0;background:none;max-width:none;scroll-margin-top:90px}'
+                 '.aps-prod{grid-template-columns:minmax(0,1fr)!important;grid-template-areas:"id" "facts" "fit"!important}'])
 BRIEF_PROMPT = _read(DIAG, 'prompt_brief.txt').strip()
 JS = '\n'.join([_read(HERE, 'apps.js'), _read(HERE, 'usecases.js'),
                  'window.DG_PROMPT=' + json.dumps(BRIEF_PROMPT, ensure_ascii=False).replace('</', '<\\/') + ';', _read(DIAG, 'keywords.js'), _read(DIAG, 'diag.js'), plans.JS])
@@ -230,7 +230,6 @@ def product_header() -> str:
     </div>
     <ul class="aps-ben">{''.join('<li><span class="aps-ico aps-ico-s">%s</span><div><b>%s</b><span>%s</span></div></li>' % (glyph(i), e(t), e(x)) for i, t, x in o['benefits'])}</ul>
     <div class="aps-fit">{diag_block()}</div>
-    {plan_picker()}
   </section>"""
 
 
@@ -309,6 +308,7 @@ def page() -> str:
   <div class="aps-list" id="aps-list" data-f="all">
   {''.join(layer(x) for x in LAYERS)}
   </div>
+  {plan_picker()}
   {usecases.render()}
 </section>"""
     url = 'https://wisedata.sg/apps/'
