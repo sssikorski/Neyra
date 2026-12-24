@@ -277,11 +277,11 @@ for slug, s in C['solutions'].items():
 plans = SRC[SRC.index('<div class="wz"'):]
 plans = plans[:plans.index('<p class="wo-more">')]
 m = hero([('Wise Office', '/office/'), ('Pricing', None)], 'Pricing', 'Three plans. Priced to your team.',
-         'A price per person for the Wise Office apps and agents, plus a one-time setup. Hardware and any outside AI provider are shown as separate cost lines.',
+         'A price per person for the Wise Office apps and agents, plus an optional one-time setup. Hardware and any outside AI provider are shown as separate cost lines.',
          [('Discuss a workflow', '/office/#start', 'btn-primary')])
-m += '<section class="band bt"><div class="wrap"><span class="kc-h">Plans</span><h2>Three plans.<br>Priced to your team.</h2>%s<p class="fine wo-pnote">Plans start on request, by order form.</p></div></section>' % plans.strip()
+m += '<section class="band bt"><div class="wrap">%s</div></section>' % plans.strip()
 
-COSTS = [('Wise Data subscription', 'The Wise Office plan for the apps and agent workflows: per person for Team and Business, per company for Enterprise, plus a one-time setup. What your plan covers is set out in the order form.'),
+COSTS = [('Wise Data subscription', 'The Wise Office plan for the apps and agent workflows: per person for Team and Business, per company for Enterprise, plus an optional one-time setup. What your plan covers is set out in the order form.'),
          ('Infrastructure', 'Hardware your company owns, such as a Mac mini to start or a DGX Spark for larger local models, plus installation, networking and operation. Wise Data does not host your data or rent you compute.'),
          ('External AI services', 'Optional. If you connect an outside model provider, you contract with that provider and it bills your own account directly. Wise Data does not bill you for that usage.'),
          ('Implementation and support', 'Integration with your systems, data migration, training and ongoing support where your scope needs them. Quoted in the proposal after scoping.')]
@@ -321,7 +321,7 @@ m += ('<section class="band bt" id="pilot"><div class="wrap"><span class="kc-h">
     ''.join('<li><span class="dw-n">%02d</span><b>%s</b><p>%s</p></li>' % (i + 1, e(a), e(b)) for i, (a, b) in enumerate(PILOT)),
     ''.join('<li>%s</li>' % e(x) for x in GETS))
 m += faq([
- {'q': 'What does a plan cover?', 'a': 'The Wise Office apps and agent workflows for the whole company, under human approval. Team and Business are priced per person, Enterprise per company, each with a one-time setup. No token bills from us. Hardware, implementation beyond setup and any outside AI provider you connect are separate cost lines, shown in the proposal. The exact inclusions are set out in your order form.'},
+ {'q': 'What does a plan cover?', 'a': 'The Wise Office apps and agent workflows for the whole company, under human approval. Team and Business are priced per person, Enterprise per company. Setup by our team is optional and paid once. No token bills from us. Hardware, implementation beyond setup and any outside AI provider you connect are separate cost lines, shown in the proposal. The exact inclusions are set out in your order form.'},
  {'q': 'Do you configure Wise Office around our work?', 'a': 'Yes. We start from one workflow: we map how your team handles it today, then configure assistants, access rules and review steps around it. Integrations with other systems depend on what your systems support and are agreed during scoping. Bespoke development, where needed, is quoted separately.'},
  {'q': 'Which plan fits us?', 'a': 'Team for 10 to 50 people, Business from 25 when the work follows your own processes, Enterprise from 100. Banks and government: talk to us about an isolated deployment.'},
  {'q': 'Can we try it first?', 'a': 'Yes. Start with one workflow in a scoped pilot, measured against criteria agreed before work starts. Then extend it team by team.'},

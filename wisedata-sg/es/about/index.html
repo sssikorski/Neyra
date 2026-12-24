@@ -30,7 +30,7 @@
 <link rel="stylesheet" href="/fonts/fonts.css">
 <style>
 :root{--ink:#05070D;--panel:#0A0E19;--line:rgba(132,156,255,.15);--line-strong:rgba(132,156,255,.32);--fg:#EEF1FA;--muted:#9AA2B8;--dim:#808AA2;--blue:#2C55F0;--blue-hi:#7B97FF;
---f-display:"Inter Tight","Helvetica Neue",Arial,sans-serif;--f-body:"IBM Plex Sans","Helvetica Neue",Arial,sans-serif;--f-mono:"IBM Plex Mono",ui-monospace,Menlo,monospace}
+--f-display:"Inter Tight","Helvetica Neue",Arial,sans-serif;--f-body:"Inter Tight","Helvetica Neue",Arial,sans-serif;--f-mono:"Inter Tight","Helvetica Neue",Arial,sans-serif}
 *{box-sizing:border-box}
 html{background:var(--ink);scroll-behavior:smooth}
 body{margin:0;background:var(--ink);color:var(--fg);font-family:var(--f-body);font-size:16.5px;line-height:1.7;-webkit-font-smoothing:antialiased}
@@ -83,7 +83,7 @@ footer nav a[aria-current]{text-decoration:underline;text-underline-offset:4px}
 <style id="lsw-css">
 /* LSW-CSS */
 .lsw{position:relative;display:inline-flex;margin-inline-start:8px;flex:none}
-.lsw-b{display:inline-flex;align-items:center;justify-content:center;gap:6px;height:40px;min-width:40px;padding:0 10px;border-radius:999px;border:1px solid rgba(132,156,255,.32);background:rgba(10,14,25,.6);color:#EEF1FA;font:600 13px/1 "IBM Plex Sans",Arial,sans-serif;letter-spacing:.04em;cursor:pointer;-webkit-tap-highlight-color:transparent;transition:background .2s,border-color .2s,transform .12s}
+.lsw-b{display:inline-flex;align-items:center;justify-content:center;gap:6px;height:40px;min-width:40px;padding:0 10px;border-radius:999px;border:1px solid rgba(132,156,255,.32);background:rgba(10,14,25,.6);color:#EEF1FA;font:600 13px/1 "Inter Tight",Arial,sans-serif;letter-spacing:.04em;cursor:pointer;-webkit-tap-highlight-color:transparent;transition:background .2s,border-color .2s,transform .12s}
 .lsw-b:hover{border-color:#7B97FF;color:#fff}
 .lsw-b:focus-visible{outline:2px solid #7B97FF;outline-offset:2px}
 .lsw-b:active{transform:scale(.96)}
@@ -92,7 +92,7 @@ footer nav a[aria-current]{text-decoration:underline;text-underline-offset:4px}
 @media(min-width:720px){.lsw-b span{display:inline}.lsw-b{padding:0 14px}}
 .lsw-m{position:absolute;inset-inline-end:0;top:calc(100% + 10px);z-index:200;width:230px;max-height:min(70vh,480px);overflow:auto;background:#0A0E19;border:1px solid rgba(132,156,255,.32);border-radius:16px;padding:6px;box-shadow:0 18px 50px rgba(0,0,0,.55)}
 .lsw-m[hidden]{display:none}
-.lsw-m a{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px 12px;border-radius:10px;color:#C9CFDF;font:500 15px/1.2 "IBM Plex Sans",Arial,sans-serif;text-decoration:none}
+.lsw-m a{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px 12px;border-radius:10px;color:#C9CFDF;font:500 15px/1.2 "Inter Tight",Arial,sans-serif;text-decoration:none}
 .lsw-m a:hover,.lsw-m a:focus-visible{background:rgba(44,85,240,.18);color:#fff;outline:none}
 .lsw-m a[aria-current="true"]{color:#fff;background:rgba(44,85,240,.28)}
 .lsw-m a[aria-current="true"]::after{content:"✓";color:#7B97FF}
@@ -102,7 +102,7 @@ footer nav a[aria-current]{text-decoration:underline;text-underline-offset:4px}
 /* LSW-CSS-END */
 </style>
 <style id="aps-nav-css">
-.aps-nb{display:inline-flex;align-items:center;justify-content:center;gap:7px;height:40px;min-width:40px;padding:0 10px;margin-inline-start:8px;flex:none;border-radius:999px;border:1px solid rgba(132,156,255,.32);background:rgba(10,14,25,.6);color:#EEF1FA;font:600 13px/1 "IBM Plex Sans",Arial,sans-serif;letter-spacing:.02em;text-decoration:none;transition:background .2s,border-color .2s,transform .12s;-webkit-tap-highlight-color:transparent}
+.aps-nb{display:inline-flex;align-items:center;justify-content:center;gap:7px;height:40px;min-width:40px;padding:0 10px;margin-inline-start:8px;flex:none;border-radius:999px;border:1px solid rgba(132,156,255,.32);background:rgba(10,14,25,.6);color:#EEF1FA;font:600 13px/1 "Inter Tight",Arial,sans-serif;letter-spacing:.02em;text-decoration:none;transition:background .2s,border-color .2s,transform .12s;-webkit-tap-highlight-color:transparent}
 .aps-nb:hover{border-color:#7B97FF;color:#fff}
 .aps-nb:focus-visible{outline:2px solid #7B97FF;outline-offset:2px}
 .aps-nb:active{transform:scale(.96)}
@@ -141,7 +141,7 @@ footer nav a[aria-current]{text-decoration:underline;text-underline-offset:4px}
 <p>Atendemos a empresas de Singapur y del Sudeste Asiático, desde fundadores y firmas profesionales hasta equipos más grandes que necesitan mantener los datos de sus clientes bajo su propio control.</p></section><section id="products"><h2>2. Qué ofrecemos</h2>
 <div class="tw"><table>
 <tr><th>Producto</th><th>Qué hace</th><th>Disponibilidad</th></tr>
-<tr><td><a href="/es/office/">Wise Office</a></td><td>Una oficina de IA privada: los agentes investigan y redactan a partir de los archivos cifrados de la empresa, y una persona aprueba lo importante</td><td>Acceso anticipado, planes de pago desde S$53 por persona al mes</td></tr>
+<tr><td><a href="/es/office/">Wise Office</a></td><td>Una oficina de IA privada: los agentes investigan y redactan a partir de los archivos cifrados de la empresa, y una persona aprueba lo importante</td><td>Early access, paid plans from S$52.65 per person a month</td></tr>
 <tr><td><a href="/es/ghostdrive/">Ghostdrive Enterprise</a></td><td>Almacenamiento y memoria cifrados para la IA de la empresa, instalados en las propias máquinas de la empresa</td><td>Pilotos</td></tr>
 <tr><td><a href="/es/onwise/">OnWise</a></td><td>Un mensajero para un equipo, sus agentes de IA y las empresas con las que trabaja</td><td>Gratis, con un plan Pro de pago</td></tr>
 </table></div></section><section id="money"><h2>3. Cómo obtenemos ingresos</h2>

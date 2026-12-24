@@ -29,7 +29,7 @@ PAGES = [
 
 CSS = """
 :root{--ink:#05070D;--panel:#0A0E19;--line:rgba(132,156,255,.15);--line-strong:rgba(132,156,255,.32);--fg:#EEF1FA;--muted:#9AA2B8;--dim:#808AA2;--blue:#2C55F0;--blue-hi:#7B97FF;
---f-display:"Inter Tight","Helvetica Neue",Arial,sans-serif;--f-body:"IBM Plex Sans","Helvetica Neue",Arial,sans-serif;--f-mono:"IBM Plex Mono",ui-monospace,Menlo,monospace}
+--f-display:"Inter Tight","Helvetica Neue",Arial,sans-serif;--f-body:"Inter Tight","Helvetica Neue",Arial,sans-serif;--f-mono:"Inter Tight","Helvetica Neue",Arial,sans-serif}
 *{box-sizing:border-box}
 html{background:var(--ink);scroll-behavior:smooth}
 body{margin:0;background:var(--ink);color:var(--fg);font-family:var(--f-body);font-size:16.5px;line-height:1.7;-webkit-font-smoothing:antialiased}

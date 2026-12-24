@@ -208,14 +208,9 @@ SPARK_SVG = ('<svg viewBox="0 0 24 24" fill="none" stroke="#7B97FF" stroke-width
              '<path d="M12 3l1.9 5.1L19 10l-5.1 1.9L12 17l-1.9-5.1L5 10l5.1-1.9z"/><path d="M19 15l.8 2.2L22 18l-2.2.8L19 21l-.8-2.2L16 18l2.2-.8z"/></svg>')
 
 
-def buy_button(p: dict) -> str:
-    return '<button type="button" class="btn %s" data-buy="office" data-plan="%s">%s</button>' % (
-        'btn-primary' if p.get('main') else 'btn-ghost', e(p['name']), e(OFFICE['buy']))
-
-
 def plan_picker() -> str:
     return ('<div class="aps-plan" id="plans"><p class="aps-match" id="aps-match" hidden>Suggested for your use case</p>%s</div>'
-            % plans.cards(buy_button))
+            % plans.cards())
 
 
 def product_header() -> str:
@@ -269,37 +264,6 @@ def sheet() -> str:
 </div>"""
 
 
-def order_dialog() -> str:
-    opts = ''.join('<label class="aps-opt"><input type="radio" name="plan" value="{n}"{chk}>'
-                   '<span><b>{n}</b><b>{pr}</b><i>{per}</i><small>{fit}</small></span></label>'.format(
-                       n=e(p['name']), pr=e(p['price']), per=e(p['unit']), fit=e(p['fit']),
-                       chk=' checked' if i == 1 else '') for i, p in enumerate(plans.PLANS))
-    return f"""<div class="aps-m" id="aps-m" hidden data-key="{e(FORM_KEY)}">
-  <div class="aps-mb" data-close></div>
-  <div class="aps-dlg" role="dialog" aria-modal="true" aria-labelledby="aps-mt">
-    <button type="button" class="aps-x" data-close aria-label="Close">{CLOSE_SVG}</button>
-    <span class="aps-k">Order</span>
-    <h2 id="aps-mt">{e(OFFICE['buy'])}</h2>
-    <form id="aps-form" novalidate>
-      <fieldset class="aps-fs"><legend>Plan</legend>{opts}</fieldset>
-      <div class="aps-two">
-        <label>Name<input name="name" autocomplete="name" required></label>
-        <label>Work email<input name="email" type="email" autocomplete="email" required></label>
-      </div>
-      <div class="aps-two">
-        <label>Company<input name="company" autocomplete="organization"></label>
-        <label><span>People <span class="aps-o">(optional)</span></span><input name="people" inputmode="numeric"></label>
-      </div>
-      <label><span>About your office <span class="aps-o">(optional)</span></span><textarea name="usecase" rows="3"></textarea></label>
-      <input type="checkbox" name="botcheck" tabindex="-1" autocomplete="off" aria-hidden="true" class="aps-hp">
-      <button class="btn btn-primary" type="submit">Send order</button>
-      <p class="aps-note" id="aps-note" role="status"></p>
-      <p class="aps-fine">{e(DATA['order_note'])} See our <a href="/privacy/">Privacy Policy</a>.</p>
-    </form>
-  </div>
-</div>"""
-
-
 def page() -> str:
     p = DATA['page']
     main = f"""<section class="aps-wrap">
@@ -342,7 +306,6 @@ def page() -> str:
 {main}
 </main>
 {sheet()}
-{order_dialog()}
 {FOOTER}
 <script>
 {MENU_JS}

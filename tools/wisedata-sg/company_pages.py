@@ -30,9 +30,9 @@ terms_service = [
  ('prices', 'Plans and prices', """
 <div class="tw"><table>
 <tr><th>Plan</th><th>Price</th><th>Billing</th></tr>
-<tr><td>Wise Office Team</td><td>US$39 per person a month billed yearly, or US$49 billed monthly; minimum 10 people; setup US$1,500 once</td><td>Yearly or monthly, in advance</td></tr>
-<tr><td>Wise Office Business</td><td>US$49 per person a month; minimum 25 people; setup US$4,900 once, first process included</td><td>Billed yearly in advance</td></tr>
-<tr><td>Wise Office Enterprise</td><td>From US$5,900 a month for one company, from 100 people; setup as quoted</td><td>Billed yearly in advance, under an order form</td></tr>
+<tr><td>Wise Office Team</td><td>US$39 per person a month billed yearly, or US$49 billed monthly; minimum 10 people; optional setup US$1,500 once</td><td>Yearly or monthly, in advance</td></tr>
+<tr><td>Wise Office Business</td><td>US$49 per person a month; minimum 25 people; optional setup US$4,900 once, first process included</td><td>Billed yearly in advance</td></tr>
+<tr><td>Wise Office Enterprise</td><td>From US$5,900 a month for one company, from 100 people; optional setup as quoted</td><td>Billed yearly in advance, under an order form</td></tr>
 <tr><td>Ghostdrive Enterprise and support</td><td>As quoted in a written proposal</td><td>As set out in the proposal</td></tr>
 </table></div>
 <p>Prices are in US dollars. Taxes, including Singapore Goods and Services Tax where it applies, are added where the law requires them and shown on the invoice. Current prices are published on <a href="/office/pricing/">wisedata.sg/office/pricing</a>; a change in price applies only from your next billing period, and we tell you at least 30 days before.</p>

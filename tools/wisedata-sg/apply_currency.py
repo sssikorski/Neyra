@@ -12,8 +12,8 @@ import glob, os, re
 HERE = os.path.dirname(os.path.abspath(__file__))
 OUT = os.environ.get('WD_OUT', os.path.join(HERE, '..', '..', 'wisedata-sg'))
 RATE = 1.35
-FIXED = {'39': 'S$53', '49': 'S$66', '58': 'S$79', '390': 'S$530', '490': 'S$660', '975': 'S$1,325', '1,225': 'S$1,650',
-         '1,500': 'S$2,025', '4,900': 'S$6,615', '5,900': 'S$7,965'}
+FIXED = {'39': 'S$52.65', '49': 'S$66.15', '390': 'S$526.50', '1,225': 'S$1,653.75', '1,500': 'S$2,025',
+         '4,900': 'S$6,615', '5,900': 'S$7,965'}
 NUM = re.compile(r'US\$(?!1 = )(\d+(?:,\d{3})*(?:\.\d+)?)')
 LEGAL = {'terms-of-service', 'refunds', 'about', 'contact', 'privacy', 'terms', 'cookies', 'legal'}
 

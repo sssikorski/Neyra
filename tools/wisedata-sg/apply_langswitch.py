@@ -23,7 +23,7 @@ GLOBE = ('<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="cu
 
 CSS = """/* LSW-CSS */
 .lsw{position:relative;display:inline-flex;margin-inline-start:8px;flex:none}
-.lsw-b{display:inline-flex;align-items:center;justify-content:center;gap:6px;height:40px;min-width:40px;padding:0 10px;border-radius:999px;border:1px solid rgba(132,156,255,.32);background:rgba(10,14,25,.6);color:#EEF1FA;font:600 13px/1 "IBM Plex Sans",Arial,sans-serif;letter-spacing:.04em;cursor:pointer;-webkit-tap-highlight-color:transparent;transition:background .2s,border-color .2s,transform .12s}
+.lsw-b{display:inline-flex;align-items:center;justify-content:center;gap:6px;height:40px;min-width:40px;padding:0 10px;border-radius:999px;border:1px solid rgba(132,156,255,.32);background:rgba(10,14,25,.6);color:#EEF1FA;font:600 13px/1 "Inter Tight",Arial,sans-serif;letter-spacing:.04em;cursor:pointer;-webkit-tap-highlight-color:transparent;transition:background .2s,border-color .2s,transform .12s}
 .lsw-b:hover{border-color:#7B97FF;color:#fff}
 .lsw-b:focus-visible{outline:2px solid #7B97FF;outline-offset:2px}
 .lsw-b:active{transform:scale(.96)}
@@ -32,7 +32,7 @@ CSS = """/* LSW-CSS */
 @media(min-width:720px){.lsw-b span{display:inline}.lsw-b{padding:0 14px}}
 .lsw-m{position:absolute;inset-inline-end:0;top:calc(100% + 10px);z-index:200;width:230px;max-height:min(70vh,480px);overflow:auto;background:#0A0E19;border:1px solid rgba(132,156,255,.32);border-radius:16px;padding:6px;box-shadow:0 18px 50px rgba(0,0,0,.55)}
 .lsw-m[hidden]{display:none}
-.lsw-m a{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px 12px;border-radius:10px;color:#C9CFDF;font:500 15px/1.2 "IBM Plex Sans",Arial,sans-serif;text-decoration:none}
+.lsw-m a{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px 12px;border-radius:10px;color:#C9CFDF;font:500 15px/1.2 "Inter Tight",Arial,sans-serif;text-decoration:none}
 .lsw-m a:hover,.lsw-m a:focus-visible{background:rgba(44,85,240,.18);color:#fff;outline:none}
 .lsw-m a[aria-current="true"]{color:#fff;background:rgba(44,85,240,.28)}
 .lsw-m a[aria-current="true"]::after{content:"✓";color:#7B97FF}

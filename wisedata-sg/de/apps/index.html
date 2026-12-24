@@ -412,39 +412,117 @@ body.dg-lock{overflow:hidden}
 .auc-n{unicode-bidi:plaintext}[dir=rtl] .auc-n{text-align:right}
 
 
-.wz{margin-top:28px;text-align:left}
-.wz-anchor{max-width:62ch;font-size:16px;line-height:1.5;color:var(--muted)}
-.wz-anchor b{color:var(--fg)}
-.wz-anchor small{display:block;margin-top:4px;font-size:12px;color:var(--dim)}
-.wz-bar{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between;margin-top:20px}
-.wz-bill{display:inline-flex;gap:4px;padding:4px;border-radius:999px;border:1px solid var(--line-strong);background:var(--panel)}
-.wz-bill button{font:600 13px/1 var(--f-display);color:var(--muted);background:none;border:0;border-radius:999px;padding:9px 14px;cursor:pointer}
-.wz-bill button[aria-pressed="true"]{background:var(--blue);color:#fff}
-.wz-bar .cur-tg{margin:0}
-.wz-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:16px;align-items:stretch}
-.wz-card{display:flex;flex-direction:column;min-width:0;padding:24px 22px;border-radius:22px;border:1px solid var(--line-strong);background:linear-gradient(180deg,#0D1222,#090C16)}
-.wz-card.wz-main{border-color:var(--blue);background:radial-gradient(120% 70% at 100% 0%,rgba(44,85,240,.26),transparent 62%),#0B1020;box-shadow:0 24px 60px -34px rgba(44,85,240,.8)}
-.wz-card h3{display:flex;justify-content:space-between;gap:10px;align-items:baseline;margin:0;font:600 20px/1.2 var(--f-display)}
-.wz-card h3 span{font:600 11px/1.3 var(--f-mono);letter-spacing:.1em;text-transform:uppercase;color:var(--blue-hi);text-align:right}
-.wz-line{margin:10px 0 0;min-height:2.8em;font-size:15px;line-height:1.4;color:var(--muted)}
-.wz-price{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 8px;margin-top:18px}
-.wz-price i{font-style:normal;font-size:14px;color:var(--muted)}
-.wz-price b{font:600 clamp(38px,3.6vw,50px)/1 var(--f-display);letter-spacing:-.03em;color:var(--fg)}
-.wz-billed{margin:10px 0 0;font-size:13px;color:var(--dim)}
-.wz-sum{margin:14px 0 0;padding:10px 12px;border-radius:12px;border:1px solid var(--line);background:#070A14;font:600 14px/1.3 var(--f-display);color:#dfe6ff}
-.wz-card ul{list-style:none;margin:18px 0 0;padding:0;display:grid;gap:9px;font-size:14px;line-height:1.4}
-.wz-card li{position:relative;padding-inline-start:18px}
-.wz-card li::before{content:"";position:absolute;inset-inline-start:0;top:.45em;width:7px;height:7px;border-radius:2px;background:var(--blue-hi)}
-.wz-hw{margin:14px 0 18px;font-size:12.5px;line-height:1.4;color:var(--dim)}
-.wz-card .btn{margin-top:auto;justify-content:center;width:100%}
-.wz [data-b="m"]{display:none}
-.wz[data-bill="m"] [data-b="m"]{display:revert}
-.wz[data-bill="m"] [data-b="y"]{display:none}
-.wz-after{display:grid;gap:8px;margin-top:18px;font-size:14.5px;line-height:1.5;color:var(--muted)}
-.wz-after b{color:var(--fg)}
-.wz-after a{color:var(--blue-hi);text-decoration:underline}
+.wz{margin-top:8px;text-align:start}
+.wz *{box-sizing:border-box}
+.wz-head{display:flex;flex-wrap:wrap;gap:20px;align-items:flex-end;justify-content:space-between}
+.wz-head>div:first-child{max-width:40rem}
+.wz-eye{margin:0;font-size:14px;font-weight:500;color:var(--muted)}
+.wz-h{margin:10px 0 0;font:600 clamp(28px,4.4vw,44px)/1.12 var(--f-display);letter-spacing:-.04em;color:var(--fg)}
+.wz-lead{margin:14px 0 0;font-size:clamp(16px,1.5vw,19px);line-height:1.5;color:var(--muted)}
+.wz-head .cur-tg{margin:0}
+.wz-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:40px;align-items:stretch}
+.wz-card{display:flex;flex-direction:column;min-width:0;padding:30px;border-radius:32px;background:#0D111F;box-shadow:inset 0 0 0 1px var(--line)}
+.wz-card.wz-main{background:radial-gradient(100% 70% at 100% 0,#2C55F0 0,rgba(44,85,240,0) 70%),#111729;box-shadow:inset 0 0 0 1px rgba(123,151,255,.45),0 30px 70px -36px rgba(44,85,240,.9)}
+.wz-name{display:flex;justify-content:space-between;align-items:center;gap:10px;min-height:28px;margin:0;font-size:16px;font-weight:600;color:var(--blue-hi)}
+.wz-main .wz-name{color:#fff}
+.wz-tag{padding:5px 11px;border-radius:99px;background:#fff;color:#0a0b0f;font-size:12px;font-weight:700}
+.wz-out{margin:8px 0 0;font:600 1.6rem/1.1 var(--f-display);letter-spacing:-.04em;color:var(--fg)}
+.wz-price{margin:26px 0 0;font:600 clamp(2.7rem,4.6vw,4rem)/1 var(--f-display);letter-spacing:-.055em;white-space:nowrap;color:var(--fg)}
+.wz-price small{font-size:17px;letter-spacing:-.01em}
+.wz-unit{margin:8px 0 0;font-size:16px;font-weight:600;color:var(--fg)}
+.wz-bill{margin:2px 0 0;font-size:14px;color:var(--muted)}
+.wz-card .btn{width:100%;justify-content:center;margin-top:20px;border-radius:28px;min-height:50px}
+.wz-main .btn-primary{background:#fff;color:#0a0b0f}
+.wz-facts{list-style:none;display:grid;gap:11px;margin:24px 0 0;padding:0;font-size:16px;line-height:1.4;color:var(--fg)}
+.wz-facts li{display:flex;gap:10px}
+.wz-facts svg{flex:none;width:16px;height:16px;margin-top:3px}
+.wz-facts circle{fill:rgba(123,151,255,.18)}
+.wz-facts path{fill:none;stroke:var(--blue-hi);stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+.wz-main .wz-facts circle{fill:rgba(255,255,255,.18)}
+.wz-main .wz-facts path{stroke:#fff}
+.wz-sum{margin:0;padding-top:24px;font-size:15px}
+.wz-facts+.wz-sum{margin-top:auto}
+.wz-sum div{display:flex;justify-content:space-between;gap:12px;padding:10px 0;border-top:1px solid var(--line-strong)}
+.wz-sum dt{color:var(--muted)}
+.wz-sum dd{margin:0;font-weight:600;white-space:nowrap;color:var(--fg)}
+.wz-more{border-top:1px solid var(--line-strong)}
+.wz-more summary{display:flex;justify-content:space-between;align-items:center;gap:12px;min-height:56px;padding-top:10px;cursor:pointer;list-style:none;font-size:15px;color:var(--fg)}
+.wz-more summary::-webkit-details-marker{display:none}
+.wz-more summary b{display:block;font-weight:600}
+.wz-more summary small{display:block;font-size:13.5px;color:var(--muted)}
+.wz-more summary i{flex:none;display:grid;place-items:center;width:32px;height:32px;border-radius:99px;background:rgba(255,255,255,.08);font-style:normal;font-size:20px;line-height:1;transition:transform .2s}
+.wz-more[open] summary i{transform:rotate(45deg)}
+.wz-more .wz-sum{padding-top:10px}
+.wz-why{display:inline-flex;align-items:center;gap:7px;padding:0;border:0;background:none;color:inherit;font:inherit;text-align:start;cursor:pointer}
+.wz-why::after{content:"i";display:grid;place-items:center;width:16px;height:16px;border-radius:99px;border:1.5px solid currentColor;font-size:10px;font-weight:700}
+.wz-pop{width:min(460px,calc(100vw - 24px));padding:28px;border:1px solid var(--line-strong);border-radius:28px;background:#0D111F;color:var(--fg)}
+.wz-pop::backdrop{background:rgba(2,3,8,.7)}
+.wz-pop .wz-opt{margin:0;font-size:13px;font-weight:700;color:var(--blue-hi)}
+.wz-pop h3{margin:6px 0 0;font:600 24px/1.15 var(--f-display)}
+.wz-pop .wz-amt{margin:12px 0 0;font:600 22px/1.3 var(--f-display)}
+.wz-pop p{margin:12px 0 0;font-size:15px;line-height:1.5;color:var(--muted)}
+.wz-pop b.wz-k{display:block;margin-top:18px;font-size:14px}
+.wz-pop ul{margin:8px 0 0;padding-inline-start:18px;display:grid;gap:6px;font-size:15px}
+.wz-pop .btn{width:100%;justify-content:center;margin-top:22px}
+.wz-bank{display:flex;flex-wrap:wrap;gap:14px;align-items:center;justify-content:space-between;margin-top:16px;padding:20px 26px;border-radius:24px;background:#0D111F;box-shadow:inset 0 0 0 1px var(--line)}
+.wz-bank p{margin:0;font-size:16px;color:var(--fg)}
+.wz-bank div{display:flex;flex-wrap:wrap;gap:8px}
+.wz-pill{min-height:38px;padding:0 16px;border-radius:99px;border:1px solid var(--line-strong);background:none;color:var(--fg);font:600 14px/1 var(--f-body);cursor:pointer}
+.wz-note{margin:20px 0 0;font-size:13px;line-height:1.5;color:var(--dim)}
+.wz-cmp{display:grid;grid-template-columns:1.2fr 1fr;gap:16px;margin-top:56px}
+.wz-box{padding:32px;border-radius:32px;background:#0D111F;box-shadow:inset 0 0 0 1px var(--line)}
+.wz-box h3{margin:0 0 14px;font:600 22px/1.2 var(--f-display);color:var(--fg)}
+.wz-box dl{margin:0}
+.wz-box dl div{display:flex;justify-content:space-between;align-items:baseline;gap:14px;padding:12px 0;border-top:1px solid var(--line)}
+.wz-box dl div:first-child{border-top:0}
+.wz-box dt{color:var(--muted)}
+.wz-box dd{margin:0;font-weight:600;white-space:nowrap;color:var(--fg)}
+.wz-box .wz-total dd{font:600 32px/1 var(--f-display);letter-spacing:-.03em}
+.wz-big{margin:0;font:600 clamp(3.4rem,7vw,5.5rem)/1 var(--f-display);letter-spacing:-.055em;color:var(--blue-hi)}
+.wz-box p{margin:8px 0 0;color:var(--muted)}
+.wz-box .wz-unit{color:var(--fg)}
+.wz-box .wz-big{margin:0;color:var(--blue-hi)}
+.wz-order{max-width:760px;margin:88px auto 0;scroll-margin-top:90px}
+.wz-ohead{text-align:center}
+.wz .wz-ohead .wz-h{max-width:none;margin-inline:auto;text-align:center}
+.wz-ohead img{width:56px;height:56px;margin:0 auto 18px;display:block}
+.wz-ohead .wz-lead{max-width:34rem;margin-inline:auto}
+.wz .wz-form{display:grid;gap:18px;grid-template-columns:minmax(0,1fr);max-width:none;margin:36px 0 0;padding:36px;border:0;border-radius:32px;background:#0D111F;box-shadow:inset 0 0 0 1px var(--line);backdrop-filter:none}
+.wz fieldset{min-width:0;margin:0;padding:0;border:0}
+.wz legend,.wz-form label.wz-l>span{display:block;margin-bottom:6px;padding:0;font-size:14px;font-weight:600;color:var(--fg)}
+.wz-form label.wz-l{display:block;margin:0;min-width:0}
+.wz-form label.wz-l em{font-style:normal;font-weight:400;color:var(--muted)}
+.wz-aud{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px;padding:5px;border-radius:22px;background:rgba(255,255,255,.06)}
+.wz-aud label,.wz-pl{position:relative;display:block;margin:0;cursor:pointer}
+.wz-aud input,.wz-pl input{position:absolute;opacity:0;pointer-events:none}
+.wz-aud span{display:flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:0 6px;border-radius:17px;font-size:14.5px;font-weight:600;color:var(--muted);text-align:center}
+.wz-aud input:checked+span{background:#fff;color:#0a0b0f}
+.wz-aud input:focus-visible+span,.wz-pl input:focus-visible+span{outline:2px solid var(--blue-hi);outline-offset:2px}
+.wz-pls{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.wz-pl>span{display:grid;gap:6px;align-content:start;height:100%;padding:14px;border-radius:16px;background:rgba(255,255,255,.05);box-shadow:inset 0 0 0 1px transparent;font-size:13px;line-height:1.4;color:var(--muted)}
+.wz-pl b{font-size:16px;color:var(--fg)}
+.wz-pl input:checked+span{box-shadow:inset 0 0 0 2px var(--blue-hi);background:rgba(44,85,240,.12)}
+.wz-two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px 16px}
+.wz .wz-form .wz-field{width:100%;min-width:0;min-height:48px;margin:0;padding:12px 16px;border:0;border-radius:16px;background:#05070D;box-shadow:inset 0 0 0 1px var(--line-strong);color:var(--fg);font:400 16px/1.45 var(--f-body)}
+.wz .wz-form textarea.wz-field{min-height:104px;resize:vertical}
+.wz .wz-form .wz-field:focus{outline:none;box-shadow:inset 0 0 0 2px var(--blue-hi)}
+.wz .wz-form .wz-field[aria-invalid="true"]{box-shadow:inset 0 0 0 2px #E5484D}
+.wz-iso{margin:0;padding:14px 16px;border-radius:16px;background:rgba(44,85,240,.12);font-size:14.5px;color:var(--muted)}
+.wz-iso b{display:block;color:var(--fg)}
+.wz-group{display:grid;gap:18px}
+.wz-group[hidden]{display:none}
+.wz-hp{position:absolute!important;width:1px;height:1px;opacity:0;clip-path:inset(50%);pointer-events:none}
+.wz-send{display:flex;flex-wrap:wrap;gap:14px;align-items:center;justify-content:space-between}
+.wz-send p{margin:0;font-size:13px;color:var(--muted)}
+.wz-send a,.wz-q a{color:var(--blue-hi);text-decoration:underline}
+.wz-send .btn{border-radius:28px}
+.wz-say{margin:0;font-size:14px;font-weight:600;color:#FF8A8E}
+.wz-say:empty{display:none}
+.wz-say.ok{color:#5FE0A0}
+.wz-q{margin:20px 0 0;text-align:center;font-size:13px;color:var(--muted)}
 .wz-card.wz-hit{outline:2px solid var(--blue-hi);outline-offset:3px}
-@media (max-width:860px){.wz-grid{grid-template-columns:minmax(0,1fr)}.wz-line{min-height:0}}
+@media (max-width:900px){.wz-grid,.wz-cmp{grid-template-columns:minmax(0,1fr)}.wz-card{padding:26px}}
+@media (max-width:600px){.wz .wz-form{padding:22px}.wz-two,.wz-pls{grid-template-columns:minmax(0,1fr)}.wz-aud span{font-size:13px}.wz-box{padding:24px}}
 .aps-wrap .aps-plan{display:block;margin-top:56px;padding:0;border:0;background:none;max-width:none;scroll-margin-top:90px}.aps-prod{grid-template-columns:minmax(0,1fr)!important;grid-template-areas:"id" "facts" "fit"!important}
 </style>
 <style id="cur-css">
@@ -458,7 +536,7 @@ body.dg-lock{overflow:hidden}
 <style id="lsw-css">
 /* LSW-CSS */
 .lsw{position:relative;display:inline-flex;margin-inline-start:8px;flex:none}
-.lsw-b{display:inline-flex;align-items:center;justify-content:center;gap:6px;height:40px;min-width:40px;padding:0 10px;border-radius:999px;border:1px solid rgba(132,156,255,.32);background:rgba(10,14,25,.6);color:#EEF1FA;font:600 13px/1 "IBM Plex Sans",Arial,sans-serif;letter-spacing:.04em;cursor:pointer;-webkit-tap-highlight-color:transparent;transition:background .2s,border-color .2s,transform .12s}
+.lsw-b{display:inline-flex;align-items:center;justify-content:center;gap:6px;height:40px;min-width:40px;padding:0 10px;border-radius:999px;border:1px solid rgba(132,156,255,.32);background:rgba(10,14,25,.6);color:#EEF1FA;font:600 13px/1 "Inter Tight",Arial,sans-serif;letter-spacing:.04em;cursor:pointer;-webkit-tap-highlight-color:transparent;transition:background .2s,border-color .2s,transform .12s}
 .lsw-b:hover{border-color:#7B97FF;color:#fff}
 .lsw-b:focus-visible{outline:2px solid #7B97FF;outline-offset:2px}
 .lsw-b:active{transform:scale(.96)}
@@ -467,7 +545,7 @@ body.dg-lock{overflow:hidden}
 @media(min-width:720px){.lsw-b span{display:inline}.lsw-b{padding:0 14px}}
 .lsw-m{position:absolute;inset-inline-end:0;top:calc(100% + 10px);z-index:200;width:230px;max-height:min(70vh,480px);overflow:auto;background:#0A0E19;border:1px solid rgba(132,156,255,.32);border-radius:16px;padding:6px;box-shadow:0 18px 50px rgba(0,0,0,.55)}
 .lsw-m[hidden]{display:none}
-.lsw-m a{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px 12px;border-radius:10px;color:#C9CFDF;font:500 15px/1.2 "IBM Plex Sans",Arial,sans-serif;text-decoration:none}
+.lsw-m a{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px 12px;border-radius:10px;color:#C9CFDF;font:500 15px/1.2 "Inter Tight",Arial,sans-serif;text-decoration:none}
 .lsw-m a:hover,.lsw-m a:focus-visible{background:rgba(44,85,240,.18);color:#fff;outline:none}
 .lsw-m a[aria-current="true"]{color:#fff;background:rgba(44,85,240,.28)}
 .lsw-m a[aria-current="true"]::after{content:"✓";color:#7B97FF}
@@ -477,7 +555,7 @@ body.dg-lock{overflow:hidden}
 /* LSW-CSS-END */
 </style>
 <style id="aps-nav-css">
-.aps-nb{display:inline-flex;align-items:center;justify-content:center;gap:7px;height:40px;min-width:40px;padding:0 10px;margin-inline-start:8px;flex:none;border-radius:999px;border:1px solid rgba(132,156,255,.32);background:rgba(10,14,25,.6);color:#EEF1FA;font:600 13px/1 "IBM Plex Sans",Arial,sans-serif;letter-spacing:.02em;text-decoration:none;transition:background .2s,border-color .2s,transform .12s;-webkit-tap-highlight-color:transparent}
+.aps-nb{display:inline-flex;align-items:center;justify-content:center;gap:7px;height:40px;min-width:40px;padding:0 10px;margin-inline-start:8px;flex:none;border-radius:999px;border:1px solid rgba(132,156,255,.32);background:rgba(10,14,25,.6);color:#EEF1FA;font:600 13px/1 "Inter Tight",Arial,sans-serif;letter-spacing:.02em;text-decoration:none;transition:background .2s,border-color .2s,transform .12s;-webkit-tap-highlight-color:transparent}
 .aps-nb:hover{border-color:#7B97FF;color:#fff}
 .aps-nb:focus-visible{outline:2px solid #7B97FF;outline-offset:2px}
 .aps-nb:active{transform:scale(.96)}
@@ -621,7 +699,7 @@ body.dg-lock{overflow:hidden}
     <div class="aps-home"><ul class="aps-grid"><li><button type="button" class="aps-app" data-app="rooms" aria-label="Räume" aria-haspopup="dialog"><span class="aps-ico aps-ico-m"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path class="f" d="M4.5 6.5a2 2 0 0 1 2-2h11a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H11l-4.5 3.5v-3.5a2 2 0 0 1-2-2z"/></svg></span><span class="aps-lb">Räume</span></button></li><li><button type="button" class="aps-app" data-app="calls" aria-label="Anrufe" aria-haspopup="dialog"><span class="aps-ico aps-ico-m"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path class="f" d="M6.5 4h3l1.5 4-2 1.5a10 10 0 0 0 5.5 5.5L16 13l4 1.5v3a2 2 0 0 1-2.2 2A15.5 15.5 0 0 1 4.5 6.2 2 2 0 0 1 6.5 4z"/></svg></span><span class="aps-lb">Anrufe</span></button></li><li><button type="button" class="aps-app" data-app="network" aria-label="Network, Pro" aria-haspopup="dialog"><span class="aps-ico aps-ico-m"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle class="f" cx="12" cy="5.5" r="2.3"/><circle class="f" cx="5.5" cy="17.5" r="2.3"/><circle class="f" cx="18.5" cy="17.5" r="2.3"/><path d="M10.8 7.5L6.7 15.4M13.2 7.5l4.1 7.9M7.8 17.5h8.4"/></svg></span><span class="aps-bd">Pro</span><span class="aps-lb">Network</span></button></li><li><button type="button" class="aps-app" data-app="market" aria-label="Market, Pro" aria-haspopup="dialog"><span class="aps-ico aps-ico-m"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9l1.5-4.5h13L20 9"/><path class="f" d="M4 9h16v2a2.7 2.7 0 0 1-5.3 0 2.7 2.7 0 0 1-5.4 0A2.7 2.7 0 0 1 4 11z"/><path d="M5.5 13v6.5h13V13"/></svg></span><span class="aps-bd">Pro</span><span class="aps-lb">Market</span></button></li></ul></div>
   </section>
   </div>
-  <div class="aps-plan" id="plans"><p class="aps-match" id="aps-match" hidden>Für Ihren Anwendungsfall vorgeschlagen</p><div class="wz" data-bill="y"><p class="wz-anchor">Office-KI, Team-Chat und ein Chat-Assistent, einzeln gekauft, kosten etwa <span class="px" data-sgd="S$79" data-usd="US$58">S$79</span> pro Person und Monat. <b>Wise Office beginnt bei <span class="px" data-sgd="S$53" data-usd="US$39">S$53</span>.</b><small>Veröffentlichte Listenpreise bei jährlicher Zahlung, Dezember 2026.</small></p><div class="wz-bar"><div class="wz-bill" role="group" aria-label="Abrechnungszeitraum"><button type="button" data-bill="y" aria-pressed="true">Jährlich</button><button type="button" data-bill="m" aria-pressed="false">Monatlich, Team</button></div><div class="cur-tg" role="group" aria-label="Währung"><button type="button" data-cur="sgd" aria-pressed="true">S$ SGD</button><button type="button" data-cur="usd" aria-pressed="false">US$ USD</button></div></div><div class="wz-grid"><article class="wz-card" data-plan="Team"><h3>&#8288;Team<span>10 bis 50 Personen</span></h3><p class="wz-line">Die Arbeit Ihres Teams an einem Ort, und Stunden gewonnen.</p><div class="wz-price" data-b="y"><b><span class="px" data-sgd="S$53" data-usd="US$39">S$53</span></b><i>pro Person und Monat</i></div><div class="wz-price" data-b="m"><b><span class="px" data-sgd="S$66" data-usd="US$49">S$66</span></b><i>pro Person und Monat</i></div><p class="wz-billed" data-b="y">Jährliche Zahlung, mindestens <span class="px" data-sgd="S$530" data-usd="US$390">S$530</span> im Monat</p><p class="wz-billed" data-b="m">Monatliche Zahlung, mindestens <span class="px" data-sgd="S$660" data-usd="US$490">S$660</span> im Monat</p><p class="wz-sum" data-b="y">25 Personen: <span class="px" data-sgd="S$1,325" data-usd="US$975">S$1,325</span> im Monat</p><p class="wz-sum" data-b="m">25 Personen: <span class="px" data-sgd="S$1,650" data-usd="US$1,225">S$1,650</span> im Monat</p><ul><li>Alle Apps und Agenten</li><li>Auf jedem Gerät verschlüsselt</li><li>Einrichtung: <span class="px" data-sgd="S$2,025" data-usd="US$1,500">S$2,025</span> einmalig</li></ul><p class="wz-hw">Hardware ist nicht enthalten.</p><button type="button" class="btn btn-ghost" data-buy="office" data-plan="Team">Wise Office holen</button></article><article class="wz-card wz-main" data-plan="Business"><h3>&#8288;Business<span>Ab 25 Personen</span></h3><p class="wz-line">KI, gebaut um Ihre Abläufe.</p><div class="wz-price"><b><span class="px" data-sgd="S$66" data-usd="US$49">S$66</span></b><i>pro Person und Monat</i></div><p class="wz-billed">Jährliche Zahlung, mindestens <span class="px" data-sgd="S$1,650" data-usd="US$1,225">S$1,650</span> im Monat</p><p class="wz-sum">25 Personen: <span class="px" data-sgd="S$1,650" data-usd="US$1,225">S$1,650</span> im Monat</p><ul><li>Alles aus Team, plus eigener Knoten</li><li>Ihre Freigaberegeln und Abläufe</li><li>Einrichtung: <span class="px" data-sgd="S$6,615" data-usd="US$4,900">S$6,615</span> einmalig, erster Ablauf inklusive</li></ul><p class="wz-hw">Hardware für den Knoten separat: Sie kaufen und besitzen sie.</p><button type="button" class="btn btn-primary" data-buy="office" data-plan="Business">Wise Office holen</button></article><article class="wz-card" data-plan="Enterprise"><h3>&#8288;Enterprise<span>Ab 100 Personen</span></h3><p class="wz-line">Volle Kontrolle über Modelle und Daten.</p><div class="wz-price"><i>ab</i><b><span class="px" data-sgd="S$7,965" data-usd="US$5,900">S$7,965</span></b><i>pro Monat und Firma</i></div><p class="wz-billed">Jährliche Abrechnung</p><p class="wz-sum">Ein Preis für die Firma</p><ul><li>Eigene Modelle</li><li>Wir arbeiten mit Ihrer IT</li><li>Vertrag zu Ihren Bedingungen, Einrichtung nach Angebot</li></ul><p class="wz-hw">Hardware für Knoten und Modelle separat.</p><button type="button" class="btn btn-ghost" data-buy="office" data-plan="Enterprise">Wise Office holen</button></article></div><div class="wz-after"><p><b>Wir messen Ihren ersten Ablauf vorher und nachher.</b> Verfehlt er das schriftlich vereinbarte Ergebnis, arbeiten wir ohne Aufpreis weiter daran.</p><p>Banken und Behörden: <a href="/de/office/#start">sprechen Sie uns an</a></p></div></div></div>
+  <div class="aps-plan" id="plans"><p class="aps-match" id="aps-match" hidden>Für Ihren Anwendungsfall vorgeschlagen</p><div class="wz"><div class="wz-head"><div><p class="wz-eye">Tarife</p><h2 class="wz-h">Pay per person. Start with ten.</h2><p class="wz-lead">All apps, all agents and OnWise Free in each plan. Setup by our team and hardware are optional.</p></div><div class="cur-tg" role="group" aria-label="Währung"><button type="button" data-cur="sgd" aria-pressed="true">S$ SGD</button><button type="button" data-cur="usd" aria-pressed="false">US$ USD</button></div></div><div class="wz-grid"><article class="wz-card" data-plan="Team"><p class="wz-name"><span>&#8288;Team</span></p><h3 class="wz-out">Your day back.</h3><p class="wz-price"><span class="px" data-sgd="S$52.65" data-usd="US$39">S$52.65</span></p><p class="wz-unit">pro Person und Monat</p><p class="wz-bill"><span>Billed yearly, or</span> <span><span class="px" data-sgd="S$66.15" data-usd="US$49">S$66.15</span></span> <span>month to month</span></p><button type="button" class="btn btn-ghost" data-wz-plan="Team">Get Team</button><ul class="wz-facts"><li><svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="8"/><path d="M4.8 8.2l2.1 2.1 4.3-4.5"/></svg><span>For 10 to 50 people</span></li><li><svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="8"/><path d="M4.8 8.2l2.1 2.1 4.3-4.5"/></svg><span>Alle Apps und Agenten</span></li><li><svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="8"/><path d="M4.8 8.2l2.1 2.1 4.3-4.5"/></svg><span>OnWise for each person</span></li></ul><dl class="wz-sum"><div><dt>10 people, a month</dt><dd><span class="px" data-sgd="S$526.50" data-usd="US$390">S$526.50</span></dd></div></dl><details class="wz-more"><summary><span><b>Optional extras</b><small>Setup and hardware</small></span><i aria-hidden="true">+</i></summary><dl class="wz-sum"><div><dt><button type="button" class="wz-why" data-wz-pop="wz-pop-team" aria-haspopup="dialog">One-time setup</button></dt><dd><span class="px" data-sgd="S$2,025" data-usd="US$1,500">S$2,025</span></dd></div><div><dt><button type="button" class="wz-why" data-wz-pop="wz-pop-hw" aria-haspopup="dialog">NVIDIA DGX Spark</button></dt><dd>Quoted</dd></div></dl></details></article><article class="wz-card wz-main" data-plan="Business"><p class="wz-name"><span>&#8288;Business</span><span class="wz-tag">Recommended</span></p><h3 class="wz-out">AI that works your way.</h3><p class="wz-price"><span class="px" data-sgd="S$66.15" data-usd="US$49">S$66.15</span></p><p class="wz-unit">pro Person und Monat</p><p class="wz-bill"><span>Jährliche Abrechnung</span></p><button type="button" class="btn btn-primary" data-wz-plan="Business">Get Business</button><ul class="wz-facts"><li><svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="8"/><path d="M4.8 8.2l2.1 2.1 4.3-4.5"/></svg><span>For 25 people and up</span></li><li><svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="8"/><path d="M4.8 8.2l2.1 2.1 4.3-4.5"/></svg><span>Agents that follow your workflows</span></li><li><svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="8"/><path d="M4.8 8.2l2.1 2.1 4.3-4.5"/></svg><span>Approval rules for each team</span></li><li><svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="8"/><path d="M4.8 8.2l2.1 2.1 4.3-4.5"/></svg><span>Can run on your own node</span></li></ul><dl class="wz-sum"><div><dt>25 people, a month</dt><dd><span class="px" data-sgd="S$1,653.75" data-usd="US$1,225">S$1,653.75</span></dd></div></dl><details class="wz-more"><summary><span><b>Optional extras</b><small>Setup and hardware</small></span><i aria-hidden="true">+</i></summary><dl class="wz-sum"><div><dt><button type="button" class="wz-why" data-wz-pop="wz-pop-business" aria-haspopup="dialog">One-time setup</button></dt><dd><span class="px" data-sgd="S$6,615" data-usd="US$4,900">S$6,615</span></dd></div><div><dt><button type="button" class="wz-why" data-wz-pop="wz-pop-hw" aria-haspopup="dialog">NVIDIA DGX Spark</button></dt><dd>Quoted</dd></div></dl></details></article><article class="wz-card" data-plan="Enterprise"><p class="wz-name"><span>&#8288;Enterprise</span></p><h3 class="wz-out">Full control.</h3><p class="wz-price"><small>ab </small><span class="px" data-sgd="S$7,965" data-usd="US$5,900">S$7,965</span></p><p class="wz-unit">a month for the company</p><p class="wz-bill"><span>Billed yearly, by order form</span></p><button type="button" class="btn btn-ghost" data-wz-plan="Enterprise">Get Enterprise</button><ul class="wz-facts"><li><svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="8"/><path d="M4.8 8.2l2.1 2.1 4.3-4.5"/></svg><span>For 100 people and up</span></li><li><svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="8"/><path d="M4.8 8.2l2.1 2.1 4.3-4.5"/></svg><span>Your own nodes and AI models</span></li><li><svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="8"/><path d="M4.8 8.2l2.1 2.1 4.3-4.5"/></svg><span>Set up with your IT team</span></li><li><svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="8"/><path d="M4.8 8.2l2.1 2.1 4.3-4.5"/></svg><span>Own terms and DPA</span></li></ul><dl class="wz-sum"><div><dt>Company price</dt><dd>Per Bestellformular</dd></div></dl><details class="wz-more"><summary><span><b>Optional extras</b><small>Setup and hardware</small></span><i aria-hidden="true">+</i></summary><dl class="wz-sum"><div><dt><button type="button" class="wz-why" data-wz-pop="wz-pop-enterprise" aria-haspopup="dialog">One-time setup</button></dt><dd>Quoted</dd></div><div><dt><button type="button" class="wz-why" data-wz-pop="wz-pop-hw" aria-haspopup="dialog">NVIDIA DGX Spark</button></dt><dd>Quoted</dd></div></dl></details></article></div><dialog class="wz-pop" id="wz-pop-team"><p class="wz-opt">Optional</p><h3>One-time setup</h3><p class="wz-amt"><span class="px" data-sgd="S$2,025" data-usd="US$1,500">S$2,025</span></p><p>Optional. If you want us to do it, our team sets up your office before your people start. You pay for it once, separately from the monthly price.</p><b class="wz-k">What we do</b><ul><li>Your company and roles</li><li>Your AI departments</li><li>OnWise for each person</li></ul><p>Not included: hardware and outside AI providers you connect. You see their cost before you commit.</p><button type="button" class="btn btn-primary" data-wz-close>Got it</button></dialog><dialog class="wz-pop" id="wz-pop-business"><p class="wz-opt">Optional</p><h3>One-time setup</h3><p class="wz-amt"><span class="px" data-sgd="S$6,615" data-usd="US$4,900">S$6,615</span></p><p>Optional. If you want us to do it, our team sets up your office before your people start. You pay for it once, separately from the monthly price.</p><b class="wz-k">What we do</b><ul><li>Your company, roles and AI departments</li><li>Your first workflow, with agents set up around it</li><li>Approval rules for each team</li><li>Your own node</li></ul><p>Not included: hardware and outside AI providers you connect. You see their cost before you commit.</p><button type="button" class="btn btn-primary" data-wz-close>Got it</button></dialog><dialog class="wz-pop" id="wz-pop-enterprise"><p class="wz-opt">Optional</p><h3>One-time setup</h3><p class="wz-amt">Priced for your company, in the order form.</p><p>Optional. If you want us to do it, our team sets up your office before your people start. You pay for it once, separately from the monthly price.</p><b class="wz-k">What we do</b><ul><li>Your own nodes and AI models</li><li>Setup together with your IT team</li><li>Files moved, approval rules set, teams trained</li></ul><p>Not included: hardware and outside AI providers you connect. You see their cost before you commit.</p><button type="button" class="btn btn-primary" data-wz-close>Got it</button></dialog><dialog class="wz-pop" id="wz-pop-hw"><p class="wz-opt">Optional</p><h3>NVIDIA DGX Spark</h3><p>Optional. A compact AI computer that stands in your office and belongs to your company.</p><b class="wz-k">Why add it</b><ul><li>AI models run on your own machine</li><li>Prompts and files stay in-house</li></ul><p>Priced separately. You see the cost before you commit.</p><button type="button" class="btn btn-primary" data-wz-close>Got it</button></dialog><div class="wz-bank"><p>Bank or government? You get an isolated deployment on your own terms.</p><div><button type="button" class="wz-pill" data-wz-aud="bank">I’m a bank</button><button type="button" class="wz-pill" data-wz-aud="government">I’m from government</button></div></div><p class="wz-note">Billed in Singapore dollars. US dollar prices at <span data-nocur>US$1 = S$1.35</span>. Hardware and outside AI providers you connect are costed separately and stated before you commit.</p><div class="wz-cmp"><div class="wz-box"><h3>Bought one by one</h3><dl><div><dt>Microsoft 365 with Copilot</dt><dd><span data-nocur>US$23.50</span></dd></div><div><dt>Slack Business+</dt><dd><span data-nocur>US$15</span></dd></div><div><dt>ChatGPT Business</dt><dd><span data-nocur>US$20</span></dd></div><div class="wz-total"><dt>Per person a month</dt><dd><span data-nocur>US$58.50</span></dd></div></dl></div><div class="wz-box"><h3>Wise Office</h3><p class="wz-big" data-nocur>US$39</p><p class="wz-unit">pro Person und Monat</p><p>Office, agents and OnWise, in one place.</p></div></div><p class="wz-note">Public US list prices per person, paid yearly, December 2026: Microsoft 365 Business Standard with Copilot Business, Slack Business+, ChatGPT Business Standard seat. Features differ. Names are trademarks of their owners. Wise Office Team, from 10 people, optional setup and hardware not included.</p><div class="wz-order" id="order"><div class="wz-ohead"><img src="data:image/webp;base64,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" alt="" width="56" height="56"><p class="wz-eye">Bestellen</p><h2 class="wz-h">Wise Office holen</h2><p class="wz-lead">Choose a plan and tell us about your office. A person from Wise Data replies with the order form. No charge is made here.</p></div><form class="wz-form" novalidate data-key="b84ed68e-46ee-4709-a0e0-4530f626387f"><fieldset><legend>Who is this for?</legend><div class="wz-aud"><label><input type="radio" name="audience" value="company" checked><span>Unternehmen</span></label><label><input type="radio" name="audience" value="bank"><span>Bank</span></label><label><input type="radio" name="audience" value="government"><span>Behörden</span></label></div></fieldset><div class="wz-group" data-for="company"><fieldset><legend>Tarif</legend><div class="wz-pls"><label class="wz-pl"><input type="radio" name="plan" value="Team"><span><b>&#8288;Team</b><span><span><span class="px" data-sgd="S$52.65" data-usd="US$39">S$52.65</span></span> <span>pro Person und Monat</span></span><span>10 bis 50 Personen</span></span></label><label class="wz-pl"><input type="radio" name="plan" value="Business" checked><span><b>&#8288;Business</b><span><span><span class="px" data-sgd="S$66.15" data-usd="US$49">S$66.15</span></span> <span>pro Person und Monat</span></span><span>25 people and up</span></span></label><label class="wz-pl"><input type="radio" name="plan" value="Enterprise"><span><b>&#8288;Enterprise</b><span><span>ab</span> <span><span class="px" data-sgd="S$7,965" data-usd="US$5,900">S$7,965</span></span> <span>a month for the company</span></span><span>100 people and up</span></span></label></div></fieldset><div class="wz-two"><label class="wz-l"><span>Name</span><input class="wz-field" name="name" required autocomplete="name" maxlength="120"></label><label class="wz-l"><span>Geschäftliche E-Mail</span><input class="wz-field" name="email" required type="email" autocomplete="email" maxlength="200"></label><label class="wz-l"><span>Unternehmen</span><input class="wz-field" name="company" required autocomplete="organization" maxlength="160"></label><label class="wz-l"><span>Personen <em>(optional)</em></span><input class="wz-field" name="people" inputmode="numeric" maxlength="20"></label></div><label class="wz-l"><span>Über Ihr Büro <em>(optional)</em></span><textarea class="wz-field" name="about" maxlength="2000" placeholder="For example: a 20-person law firm, we want agents to prepare chronologies."></textarea></label></div><div class="wz-group" data-for="bank" hidden><p class="wz-iso"><b>Your own isolated deployment</b><span>On your terms, quoted for your bank. No plan to pick.</span></p><div class="wz-two"><label class="wz-l"><span>Name</span><input disabled class="wz-field" name="name" required autocomplete="name" maxlength="120"></label><label class="wz-l"><span>Geschäftliche E-Mail</span><input disabled class="wz-field" name="email" required type="email" autocomplete="email" maxlength="200"></label><label class="wz-l"><span>Bank or institution</span><input disabled class="wz-field" name="company" required autocomplete="organization" maxlength="160"></label><label class="wz-l"><span>Your role</span><input disabled class="wz-field" name="role" required maxlength="80" placeholder="For example: head of operations"></label><label class="wz-l"><span>Where should it run?</span><select disabled class="wz-field" name="deployment" required><option value="">Choose</option><option>Our own servers</option><option>A private cloud</option><option>Not decided yet</option></select></label><label class="wz-l"><span>Land</span><select disabled class="wz-field" name="country" required><option value="">Choose</option><option>Singapur</option><option>Indonesien</option><option>Malaysia</option><option>Thailand</option><option>Vietnam</option><option>Philippines</option><option>Sonstiges</option></select></label></div><label class="wz-l"><span>What should it help with?</span><textarea disabled class="wz-field" name="goal" maxlength="2000" placeholder="For example: prepare credit memos in our own template." required></textarea></label></div><div class="wz-group" data-for="government" hidden><p class="wz-iso"><b>Your own isolated deployment</b><span>On your terms, quoted for your agency. No plan to pick.</span></p><div class="wz-two"><label class="wz-l"><span>Name</span><input disabled class="wz-field" name="name" required autocomplete="name" maxlength="120"></label><label class="wz-l"><span>Geschäftliche E-Mail</span><input disabled class="wz-field" name="email" required type="email" autocomplete="email" maxlength="200"></label><label class="wz-l"><span>Ministry or agency</span><input disabled class="wz-field" name="company" required autocomplete="organization" maxlength="160"></label><label class="wz-l"><span>Department and role</span><input disabled class="wz-field" name="role" required maxlength="80" placeholder="For example: digital services, project lead"></label><label class="wz-l"><span>Where should it run?</span><select disabled class="wz-field" name="deployment" required><option value="">Choose</option><option>Our own servers</option><option>A private cloud</option><option>Not decided yet</option></select></label><label class="wz-l"><span>How will you buy?</span><select disabled class="wz-field" name="buying" required><option value="">Choose</option><option>Tender</option><option>Direct purchase</option><option>Start with a pilot</option><option>Not decided yet</option></select></label></div><label class="wz-l"><span>What does your agency need?</span><textarea disabled class="wz-field" name="goal" maxlength="2000" placeholder="For example: a private AI workspace for 200 officers." required></textarea></label></div><input type="checkbox" name="botcheck" class="wz-hp" tabindex="-1" autocomplete="off" aria-hidden="true"><p class="wz-say" role="status"></p><div class="wz-send"><p><span>We use your details only to reply about Wise Office.</span> <a href="/privacy/">Datenschutzerklärung</a></p><button type="submit" class="btn btn-primary"><span class="wz-b-order">Bestellung senden</span><span class="wz-b-talk" hidden>Kontakt</span></button></div></form><p class="wz-q"><span>Questions first? Write to</span> <a href="mailto:be@wisedata.sg">be@wisedata.sg</a></p></div></div></div>
   <section class="auc" id="use-cases" aria-labelledby="auc-h">
     <span class="hm-k">Anwendungsfälle</span>
     <h2 id="auc-h">Wiederkehrende Arbeit, die KI Ihrem Team abnimmt.</h2>
@@ -1029,30 +1107,6 @@ body.dg-lock{overflow:hidden}
   <ul class="aps-hl"><li><b>Angebote</b><span>Angebote anderer Firmen durchstöbern und beantworten.</span></li><li><b>Ihre öffentliche Seite</b><span>Profil, Angebote und Geschäfte an einem Ort.</span></li><li><b>Radar im Netzwerk</b><span>Radar durchsucht das Netzwerk und bringt Treffer.</span></li></ul>
 </article>
 </div>
-<div class="aps-m" id="aps-m" hidden data-key="b84ed68e-46ee-4709-a0e0-4530f626387f">
-  <div class="aps-mb" data-close></div>
-  <div class="aps-dlg" role="dialog" aria-modal="true" aria-labelledby="aps-mt">
-    <button type="button" class="aps-x" data-close aria-label="Schließen"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
-    <span class="aps-k">Bestellen</span>
-    <h2 id="aps-mt">Wise Office holen</h2>
-    <form id="aps-form" novalidate>
-      <fieldset class="aps-fs"><legend>Tarif</legend><label class="aps-opt"><input type="radio" name="plan" value="Team"><span><b>Team</b><b><span class="px" data-sgd="S$53" data-usd="US$39">S$53</span></b><i>pro Person und Monat</i><small>10 bis 50 Personen</small></span></label><label class="aps-opt"><input type="radio" name="plan" value="Business" checked><span><b>Unternehmen</b><b><span class="px" data-sgd="S$66" data-usd="US$49">S$66</span></b><i>pro Person und Monat</i><small>Ab 25 Personen</small></span></label><label class="aps-opt"><input type="radio" name="plan" value="Enterprise"><span><b>Enterprise</b><b><span class="px" data-sgd="S$7,965" data-usd="US$5,900">S$7,965</span></b><i>pro Monat und Firma</i><small>Ab 100 Personen</small></span></label></fieldset>
-      <div class="aps-two">
-        <label>Name<input name="name" autocomplete="name" required></label>
-        <label>Geschäftliche E-Mail<input name="email" type="email" autocomplete="email" required></label>
-      </div>
-      <div class="aps-two">
-        <label>Unternehmen<input name="company" autocomplete="organization"></label>
-        <label><span>Personen <span class="aps-o">(optional)</span></span><input name="people" inputmode="numeric"></label>
-      </div>
-      <label><span>Über Ihr Büro <span class="aps-o">(optional)</span></span><textarea name="usecase" rows="3"></textarea></label>
-      <input type="checkbox" name="botcheck" tabindex="-1" autocomplete="off" aria-hidden="true" class="aps-hp">
-      <button class="btn btn-primary" type="submit">Bestellung senden</button>
-      <p class="aps-note" id="aps-note" role="status"></p>
-      <p class="aps-fine">Wir antworten von be@wisedata.sg mit dem Bestellformular. Hier wird nichts berechnet. Siehe unsere <a href="/privacy/">Datenschutzerklärung</a>.</p>
-    </form>
-  </div>
-</div>
 <footer>
   <div class="wrap">
     <div class="ft">
@@ -1078,8 +1132,8 @@ function o(x){b.setAttribute('aria-expanded',String(x));m.hidden=!x;b.closest('.
 b.addEventListener('click',()=>o(m.hidden));m.addEventListener('click',ev=>{if(ev.target.closest('a'))o(false)});
 document.addEventListener('keydown',ev=>{if(ev.key==='Escape'&&!m.hidden){o(false);b.focus()}});
 document.addEventListener('click',ev=>{if(!m.hidden&&!ev.target.closest('.nav'))o(false)})})();
-/* Wise Store page: tabs (#l2, #l3 in the URL hash), the Wise Office plan picker, the app sheet
-   (an App Store style card opened from a home-screen icon) and the order dialog. */
+/* Wise Store page: tabs (#l2, #l3 in the URL hash), the Wise Office plan picker, and the app sheet
+   (an App Store style card opened from a home-screen icon). */
 (function () {
   var list = document.getElementById('aps-list');
   if (!list) return;
@@ -1142,37 +1196,18 @@ document.addEventListener('click',ev=>{if(!m.hidden&&!ev.target.closest('.nav'))
     if (!keepLock) { lock(false); sheetFrom && sheetFrom.focus(); }
   }
 
-  /* order dialog */
-  var modal = document.getElementById('aps-m'), form = document.getElementById('aps-form');
-  var note = document.getElementById('aps-note'), title = document.getElementById('aps-mt');
-  var defTitle = title.textContent, lastFocus = null, suggested = '';
-  var LIVE = location.protocol.indexOf('http') === 0 && !/claude\.ai|claudeusercontent|anthropic|localhost|127\.0\.0\.1/.test(location.hostname);
-
+  /* the order form sits on the page, under the plans (plans.py) */
   function openOrder(btn, opts) {
     opts = opts || {};
-    lastFocus = sheet.hidden ? btn : sheetFrom;
-    closeSheet(true);
-    title.textContent = opts.title || defTitle;
-    var r = form.querySelector('input[name="plan"][value="' + (opts.plan || plan) + '"]');
-    if (r) r.checked = true;
-    if (opts.usecase) form.elements.usecase.value = opts.usecase;
-    if (opts.people) form.elements.people.value = opts.people;
-    suggested = opts.summary || '';
-    note.textContent = ''; note.className = 'aps-note';
-    modal.hidden = false; lock(true); enter(modal);
-    setTimeout(function () { form.elements.name.focus(); }, 60);
-  }
-  function closeOrder() {
-    modal.hidden = true; lock(false);
-    lastFocus && lastFocus.focus();
+    closeSheet(true); lock(false);
+    window.wzOrder({ plan: opts.plan || plan, usecase: opts.usecase, people: opts.people, summary: opts.summary });
   }
 
   document.addEventListener('click', function (ev) {
-    var t = ev.target.closest('[data-filter],[data-buy],[data-close],[data-sclose],.aps-app,.aps-seg-b,[data-waitlist]');
+    var t = ev.target.closest('[data-filter],[data-buy],[data-sclose],.aps-app,.aps-seg-b,[data-waitlist]');
     if (!t) return;
     if (t.hasAttribute('data-waitlist')) { closeSheet(true); lock(false); return; }
         if (t.hasAttribute('data-buy')) { openOrder(t, { plan: t.getAttribute('data-plan') || plan }); return; }
-    if (t.hasAttribute('data-close')) { closeOrder(); return; }
     if (t.hasAttribute('data-sclose')) { closeSheet(); return; }
     if (t.classList.contains('aps-app')) { openSheet(t.getAttribute('data-app'), t); return; }
     apply(t.getAttribute('data-filter'), false);
@@ -1187,44 +1222,9 @@ document.addEventListener('click',ev=>{if(!m.hidden&&!ev.target.closest('.nav'))
     else if (!ev.shiftKey && document.activeElement === z) { ev.preventDefault(); a.focus(); }
   }
   document.addEventListener('keydown', function (ev) {
-    var box = !modal.hidden ? modal : !sheet.hidden ? sheet : null;
-    if (!box) return;
-    if (ev.key === 'Escape') { box === modal ? closeOrder() : closeSheet(); return; }
-    if (ev.key === 'Tab') trap(ev, box);
-  });
-
-  function say(t, ok) { note.textContent = t; note.className = 'aps-note' + (ok ? ' ok' : ''); }
-
-  form.addEventListener('submit', function (ev) {
-    ev.preventDefault();
-    var n = form.elements.name, m = form.elements.email, bad = null;
-    [n, m].forEach(function (i) {
-      var b = !i.value.trim() || (i.type === 'email' && !/^\S+@\S+\.\S+$/.test(i.value.trim()));
-      i.style.borderColor = b ? '#E5484D' : '';
-      if (b && !bad) bad = i;
-    });
-    if (bad) { bad.focus(); say('Bitte geben Sie Ihren Namen und eine gültige Arbeits-E-Mail an.'); return; }
-    var p = form.querySelector('input[name="plan"]:checked');
-    var label = 'Wise Office' + (p ? ' ' + p.value : '');
-    var data = {
-      access_key: modal.getAttribute('data-key'), subject: 'Wise Store order: ' + label, from_name: 'Wise Store',
-      name: n.value.trim(), email: m.value.trim(), replyto: m.value.trim(), Order: label,
-      Company: form.elements.company.value.trim(), People: form.elements.people.value.trim(),
-      'Über das Büro': form.elements.usecase.value.trim(), 'Vorgeschlagenes Setup': suggested, page: location.href
-    };
-    if (form.elements.botcheck.checked) data.botcheck = true;
-    if (!LIVE) { say('Vorschau: Auf wisedata.sg geht diese Bestellung an be@wisedata.sg.'); return; }
-    var btn = form.querySelector('button[type="submit"]'), txt = btn.textContent;
-    btn.disabled = true; btn.textContent = 'Wird gesendet…';
-    fetch('https://api.web3forms.com/submit', {
-      method: 'POST', headers: { 'Content-Type': 'application/json', Accept: 'application/json' }, body: JSON.stringify(data)
-    }).then(function (r) {
-      return r.json().catch(function () { return {}; }).then(function (j) { if (!r.ok || j.success === false) throw new Error('send failed'); });
-    }).then(function () {
-      form.reset(); say('Danke. Wir antworten von be@wisedata.sg mit dem Bestellformular.', true);
-    }).catch(function () {
-      say('Das hat gerade nicht geklappt. Bitte schreiben Sie an be@wisedata.sg.');
-    }).then(function () { btn.disabled = false; btn.textContent = txt; });
+    if (sheet.hidden) return;
+    if (ev.key === 'Escape') { closeSheet(); return; }
+    if (ev.key === 'Tab') trap(ev, sheet);
   });
 
   window.apsOrder = openOrder;
@@ -1429,8 +1429,44 @@ function toForm(){
   var f=document.querySelector('#hmForm input');if(f&&matchMedia('(pointer: fine)').matches)setTimeout(function(){f.focus({preventScroll:true})},50)}
 })();
 
-document.addEventListener('click',function(ev){var b=ev.target.closest('.wz-bill button');if(!b)return;var w=b.closest('.wz');
-w.setAttribute('data-bill',b.getAttribute('data-bill'));w.querySelectorAll('.wz-bill button').forEach(function(x){x.setAttribute('aria-pressed',String(x===b))})});
+(function(){
+function root(){return document.querySelector('.wz')}
+function form(){return document.querySelector('.wz-form')}
+var suggested='';
+function audience(v){var f=form();if(!f)return;var r=f.querySelector('input[name="audience"][value="'+v+'"]');if(r)r.checked=true;
+f.querySelectorAll('.wz-group').forEach(function(g){var on=g.getAttribute('data-for')===v;g.hidden=!on;g.querySelectorAll('input,select,textarea').forEach(function(i){i.disabled=!on})});
+var b=f.querySelector('button[type="submit"]');b.querySelector('.wz-b-order').hidden=v!=='company';b.querySelector('.wz-b-talk').hidden=v==='company'}
+window.wzOrder=function(o){o=o||{};var f=form();if(!f)return;audience(o.audience||'company');
+if(o.plan){var r=f.querySelector('input[name="plan"][value="'+o.plan+'"]');if(r)r.checked=true}
+var g=f.querySelector('.wz-group:not([hidden])');
+if(o.usecase&&g.querySelector('textarea'))g.querySelector('textarea').value=o.usecase;
+if(o.people&&g.querySelector('[name="people"]'))g.querySelector('[name="people"]').value=o.people;
+suggested=o.summary||'';
+document.getElementById('order').scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth',block:'start'})};
+document.addEventListener('click',function(ev){var t=ev.target.closest('[data-wz-plan],[data-wz-aud],[data-wz-pop],[data-wz-close]');if(!t)return;
+if(t.hasAttribute('data-wz-plan'))window.wzOrder({plan:t.getAttribute('data-wz-plan')});
+else if(t.hasAttribute('data-wz-aud'))window.wzOrder({audience:t.getAttribute('data-wz-aud')});
+else if(t.hasAttribute('data-wz-pop'))document.getElementById(t.getAttribute('data-wz-pop')).showModal();
+else t.closest('dialog').close()});
+document.addEventListener('change',function(ev){if(ev.target.name==='audience'&&ev.target.closest('.wz-form'))audience(ev.target.value)});
+document.addEventListener('submit',function(ev){var f=ev.target.closest('.wz-form');if(!f)return;ev.preventDefault();
+var note=f.querySelector('.wz-say'),bad=null;function say(t,ok){note.textContent=t;note.className='wz-say'+(ok?' ok':'')}
+var g=f.querySelector('.wz-group:not([hidden])');
+g.querySelectorAll('[required]').forEach(function(i){var b=!i.value.trim()||(i.type==='email'&&!/^\S+@\S+\.\S+$/.test(i.value.trim()));i.setAttribute('aria-invalid',String(b));if(b&&!bad)bad=i});
+if(bad){bad.focus();say('Please fill in the marked fields with a valid work email.');return}
+var aud=f.querySelector('input[name="audience"]:checked').value,p=f.querySelector('input[name="plan"]:checked');
+var label='Wise Office '+(aud==='company'?(p?p.value:''):'for '+aud);
+var data={access_key:f.getAttribute('data-key'),subject:'Wise Store order: '+label,from_name:'Wise Store',Order:label,page:location.href};
+g.querySelectorAll('input:not([type="radio"]),select,textarea').forEach(function(i){data[i.name]=i.value.trim()});
+data.replyto=data.email;if(suggested)data['Vorgeschlagenes Setup']=suggested;if(f.elements.botcheck.checked)data.botcheck=true;
+if(location.protocol.indexOf('http')!==0||/claude\.ai|claudeusercontent|anthropic|localhost|127\.0\.0\.1/.test(location.hostname)){say('Vorschau: Auf wisedata.sg geht diese Bestellung an be@wisedata.sg.',true);return}
+var btn=f.querySelector('button[type="submit"]');btn.disabled=true;
+fetch('https://api.web3forms.com/submit',{method:'POST',headers:{'Content-Type':'application/json',Accept:'application/json'},body:JSON.stringify(data)})
+.then(function(r){return r.json().catch(function(){return{}}).then(function(j){if(!r.ok||j.success===false)throw new Error('send failed')})})
+.then(function(){f.reset();audience('company');say('Thanks. We will reply from be@wisedata.sg.',true)})
+.catch(function(){say('Das hat gerade nicht geklappt. Bitte schreiben Sie an be@wisedata.sg.')})
+.then(function(){btn.disabled=false})});
+})();
 </script>
 <div class="sd-modal" id="sdModal" hidden>
   <div class="sd-back" data-sd-close></div>

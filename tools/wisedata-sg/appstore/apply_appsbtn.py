@@ -14,7 +14,7 @@ GRID = ('<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="cur
         '<rect x="13.5" y="4" width="6.5" height="6.5" rx="1.5"/><rect x="4" y="13.5" width="6.5" height="6.5" rx="1.5"/>'
         '<rect x="13.5" y="13.5" width="6.5" height="6.5" rx="1.5"/></svg>')
 CSS = """<style id="aps-nav-css">
-.aps-nb{display:inline-flex;align-items:center;justify-content:center;gap:7px;height:40px;min-width:40px;padding:0 10px;margin-inline-start:8px;flex:none;border-radius:999px;border:1px solid rgba(132,156,255,.32);background:rgba(10,14,25,.6);color:#EEF1FA;font:600 13px/1 "IBM Plex Sans",Arial,sans-serif;letter-spacing:.02em;text-decoration:none;transition:background .2s,border-color .2s,transform .12s;-webkit-tap-highlight-color:transparent}
+.aps-nb{display:inline-flex;align-items:center;justify-content:center;gap:7px;height:40px;min-width:40px;padding:0 10px;margin-inline-start:8px;flex:none;border-radius:999px;border:1px solid rgba(132,156,255,.32);background:rgba(10,14,25,.6);color:#EEF1FA;font:600 13px/1 "Inter Tight",Arial,sans-serif;letter-spacing:.02em;text-decoration:none;transition:background .2s,border-color .2s,transform .12s;-webkit-tap-highlight-color:transparent}
 .aps-nb:hover{border-color:#7B97FF;color:#fff}
 .aps-nb:focus-visible{outline:2px solid #7B97FF;outline-offset:2px}
 .aps-nb:active{transform:scale(.96)}
