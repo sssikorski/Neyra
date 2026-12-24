@@ -12,5 +12,8 @@
 | 6 | пт 8 января | 41 Hire Them | Your best candidate said yes. To someone else. Send this to whoever runs your hiring. |
 | 7 | пн 11 января | 27 Free Bank | You opened a bank by accident. You lend your clients money, and you charge them nothing. |
 | 8 | ср 13 января | 24 Expensive Assistant | The most expensive assistant in your company is you. What would you hand over first? |
+| 9 | пт 15 января | 51 Behind Every Door (в работе) | текст в CAPTIONS.md |
 
-Закрепить: 22, 37, 39. Дальше в ленту идут новые ролики OnWise: 43, 45, 47.
+Полные тексты постов: [CAPTIONS.md](CAPTIONS.md).
+
+Закрепить: 22, 37, 39; когда выйдет 51, поставить его вместо 22. Дальше в ленту идут новые ролики OnWise: 43, 45, 47.
