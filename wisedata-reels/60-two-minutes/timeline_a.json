@@ -1,10 +1,10 @@
 {
- "dur": 57.5,
+ "dur": 55.79,
  "t0": 0.03333333333333333,
  "cues": {
   "hook": {
    "start": 0.2,
-   "end": 4.417,
+   "end": 5.067,
    "text": "Teams spend a quarter of their working time looking for answers.",
    "words": [
     [
@@ -13,572 +13,572 @@
     ],
     [
      "spend",
-     0.583
+     0.632
     ],
     [
      "a",
-     0.967
+     1.152
     ],
     [
      "quarter",
-     1.35
+     1.512
     ],
     [
      "of",
-     1.733
+     1.772
     ],
     [
      "their",
-     2.117
+     2.012
     ],
     [
      "working",
-     2.5
+     2.112
     ],
     [
      "time",
-     2.883
+     2.512
     ],
     [
      "looking",
-     3.267
+     3.052
     ],
     [
      "for",
-     3.65
+     3.692
     ],
     [
      "answers.",
-     4.033
+     4.172
     ]
    ]
   },
   "loss": {
-   "start": 5.017,
-   "end": 13.849,
+   "start": 5.667,
+   "end": 14.472,
    "text": "In a company of a hundred, that's twenty-five salaries. At five thousand dollars a month, it's one and a half million dollars a year.",
    "words": [
     [
      "In",
-     5.017
+     5.736
     ],
     [
      "a",
-     5.385
+     5.796
     ],
     [
      "company",
-     5.753
+     5.936
     ],
     [
      "of",
-     6.121
+     6.196
     ],
     [
      "a",
-     6.489
+     6.516
     ],
     [
      "hundred,",
-     6.857
+     6.686
     ],
     [
      "that's",
-     7.225
+     7.416
     ],
     [
      "twenty-five",
-     7.593
+     7.836
     ],
     [
      "salaries.",
-     7.961
+     8.576
     ],
     [
      "At",
-     8.329
+     9.796
     ],
     [
      "five",
-     8.697
+     9.936
     ],
     [
      "thousand",
-     9.065
+     10.249
     ],
     [
      "dollars",
-     9.433
+     10.563
     ],
     [
      "a",
-     9.801
+     10.876
     ],
     [
      "month,",
-     10.169
+     11.336
     ],
     [
      "it's",
-     10.537
+     11.856
     ],
     [
      "one",
-     10.905
+     12.096
     ],
     [
      "and",
-     11.273
+     12.356
     ],
     [
      "a",
-     11.641
+     12.523
     ],
     [
      "half",
-     12.009
+     12.689
     ],
     [
      "million",
-     12.377
+     12.856
     ],
     [
      "dollars",
-     12.745
+     13.026
     ],
     [
      "a",
-     13.113
+     13.196
     ],
     [
      "year.",
-     13.481
+     13.956
     ]
    ]
   },
   "why": {
-   "start": 14.449,
-   "end": 19.815,
+   "start": 15.072,
+   "end": 18.884,
    "text": "It never appears in a report, because it happens ten minutes at a time.",
    "words": [
     [
      "It",
-     14.449
+     15.072
     ],
     [
      "never",
-     14.832
+     15.266
     ],
     [
      "appears",
-     15.215
+     15.526
     ],
     [
      "in",
-     15.599
+     15.906
     ],
     [
      "a",
-     15.982
+     16.066
     ],
     [
      "report,",
-     16.365
+     16.146
     ],
     [
      "because",
-     16.749
+     16.506
     ],
     [
      "it",
-     17.132
+     17.106
     ],
     [
      "happens",
-     17.515
+     17.246
     ],
     [
      "ten",
-     17.899
+     17.526
     ],
     [
      "minutes",
-     18.282
+     17.846
     ],
     [
      "at",
-     18.665
+     18.046
     ],
     [
      "a",
-     19.049
+     18.246
     ],
     [
      "time.",
-     19.432
+     18.346
     ]
    ]
   },
   "turn": {
-   "start": 20.615,
-   "end": 27.239,
+   "start": 19.684,
+   "end": 26.378,
    "text": "So we built a diagnosis, and it's free. Describe your company the way you would brief a consultant.",
    "words": [
     [
      "So",
-     20.615
+     19.698
     ],
     [
      "we",
-     20.983
+     20.098
     ],
     [
      "built",
-     21.351
+     20.458
     ],
     [
      "a",
-     21.719
+     20.738
     ],
     [
      "diagnosis,",
-     22.087
+     21.018
     ],
     [
      "and",
-     22.455
+     21.518
     ],
     [
      "it's",
-     22.823
+     22.198
     ],
     [
      "free.",
-     23.191
+     22.398
     ],
     [
      "Describe",
-     23.559
+     23.158
     ],
     [
      "your",
-     23.927
+     23.398
     ],
     [
      "company",
-     24.295
+     23.578
     ],
     [
      "the",
-     24.663
+     23.978
     ],
     [
      "way",
-     25.031
+     24.478
     ],
     [
      "you",
-     25.399
+     24.698
     ],
     [
      "would",
-     25.767
+     24.958
     ],
     [
      "brief",
-     26.135
+     25.098
     ],
     [
      "a",
-     26.503
+     25.478
     ],
     [
      "consultant.",
-     26.871
+     25.898
     ]
    ]
   },
   "res": {
-   "start": 27.739,
-   "end": 36.258,
+   "start": 26.878,
+   "end": 34.181,
    "text": "In two minutes, you see which processes AI can take over, which of our products cover them today, and what we would build for you.",
    "words": [
     [
      "In",
-     27.739
+     26.878
     ],
     [
      "two",
-     28.08
+     27.026
     ],
     [
      "minutes,",
-     28.421
+     27.246
     ],
     [
      "you",
-     28.762
+     27.626
     ],
     [
      "see",
-     29.102
+     28.046
     ],
     [
      "which",
-     29.443
+     28.306
     ],
     [
      "processes",
-     29.784
+     28.506
     ],
     [
      "AI",
-     30.125
+     29.026
     ],
     [
      "can",
-     30.465
+     29.406
     ],
     [
      "take",
-     30.806
+     29.746
     ],
     [
      "over,",
-     31.147
+     30.006
     ],
     [
      "which",
-     31.487
+     30.326
     ],
     [
      "of",
-     31.828
+     30.686
     ],
     [
      "our",
-     32.169
+     30.806
     ],
     [
      "products",
-     32.51
+     30.926
     ],
     [
      "cover",
-     32.85
+     31.366
     ],
     [
      "them",
-     33.191
+     31.846
     ],
     [
      "today,",
-     33.532
+     32.086
     ],
     [
      "and",
-     33.873
+     32.466
     ],
     [
      "what",
-     34.213
+     32.946
     ],
     [
      "we",
-     34.554
+     33.066
     ],
     [
      "would",
-     34.895
+     33.206
     ],
     [
      "build",
-     35.236
+     33.366
     ],
     [
      "for",
-     35.576
+     33.606
     ],
     [
      "you.",
-     35.917
+     33.886
     ]
    ]
   },
   "enc": {
-   "start": 36.758,
-   "end": 41.174,
+   "start": 34.681,
+   "end": 38.933,
    "text": "And when you begin, your files stay encrypted, on hardware you own.",
    "words": [
     [
      "And",
-     36.758
+     34.827
     ],
     [
      "when",
-     37.126
+     34.847
     ],
     [
      "you",
-     37.494
+     34.947
     ],
     [
      "begin,",
-     37.862
+     35.087
     ],
     [
      "your",
-     38.23
+     35.667
     ],
     [
      "files",
-     38.598
+     35.767
     ],
     [
      "stay",
-     38.966
+     36.167
     ],
     [
      "encrypted,",
-     39.334
+     36.527
     ],
     [
      "on",
-     39.702
+     37.047
     ],
     [
      "hardware",
-     40.07
+     37.587
     ],
     [
      "you",
-     40.438
+     38.007
     ],
     [
      "own.",
-     40.806
+     38.327
     ]
    ]
   },
   "dream": {
-   "start": 41.974,
-   "end": 47.828,
+   "start": 39.733,
+   "end": 46.786,
    "text": "Picture a company where someone asks a question, and the answer is already there.",
    "words": [
     [
      "Picture",
-     41.974
+     40.076
     ],
     [
      "a",
-     42.392
+     40.076
     ],
     [
      "company",
-     42.81
+     40.596
     ],
     [
      "where",
-     43.228
+     41.116
     ],
     [
      "someone",
-     43.647
+     41.636
     ],
     [
      "asks",
-     44.065
+     42.096
     ],
     [
      "a",
-     44.483
+     42.736
     ],
     [
      "question,",
-     44.901
+     43.116
     ],
     [
      "and",
-     45.319
+     43.636
     ],
     [
      "the",
-     45.737
+     44.236
     ],
     [
      "answer",
-     46.156
+     44.396
     ],
     [
      "is",
-     46.574
+     44.876
     ],
     [
      "already",
-     46.992
+     45.476
     ],
     [
      "there.",
-     47.41
+     46.016
     ]
    ]
   },
   "brand": {
-   "start": 49.228,
-   "end": 54.704,
+   "start": 48.186,
+   "end": 54.744,
    "text": "Find out where the time goes. Start with a free diagnosis at wisedata.sg.",
    "words": [
     [
      "Find",
-     49.228
+     48.248
     ],
     [
      "out",
-     49.628
+     48.428
     ],
     [
      "where",
-     50.028
+     48.668
     ],
     [
      "the",
-     50.428
+     48.908
     ],
     [
      "time",
-     50.828
+     49.108
     ],
     [
      "goes.",
-     51.228
+     49.388
     ],
     [
      "Start",
-     52.128
+     50.768
     ],
     [
      "with",
-     52.496
+     50.928
     ],
     [
      "a",
-     52.864
+     51.148
     ],
     [
      "free",
-     53.232
+     51.288
     ],
     [
      "diagnosis",
-     53.6
+     51.528
     ],
     [
      "at",
-     53.968
+     52.128
     ],
     [
      "wisedata.sg.",
-     54.336
+     52.748
     ]
    ]
   }
