@@ -1,0 +1,101 @@
+[
+ {
+  "id": "hook",
+  "cue": "hook",
+  "text": "Time kills deals. And yours just got eleven weeks longer.",
+  "viewer_feels": "укол",
+  "level": 8,
+  "pace": 2.3,
+  "pause_before": 0.2,
+  "direction": "Calm, measured and authoritative, a senior executive speaking plainly to one business owner, direct, unhurried, no salesmanship. A pause after the first sentence. Stress on 'eleven weeks'.",
+  "gain": 0
+ },
+ {
+  "id": "stat",
+  "cue": "stat",
+  "text": "A decade ago, due diligence took a hundred and twenty-four days. Now it takes two hundred and three.",
+  "viewer_feels": "узнавание",
+  "level": 7,
+  "pace": 2.5,
+  "pause_before": 0.6,
+  "direction": "Calm, measured and authoritative, a senior executive speaking plainly to one business owner, direct, unhurried, no salesmanship. Slow on both numbers. Stress on 'two hundred and three'.",
+  "gain": 0
+ },
+ {
+  "id": "loss",
+  "cue": "loss",
+  "text": "That's eleven more weeks for rates to move, for a rival to call, for somebody to change their mind.",
+  "viewer_feels": "тревога",
+  "level": 8,
+  "pace": 2.5,
+  "pause_before": 0.6,
+  "direction": "Calm, measured and authoritative, a senior executive speaking plainly to one business owner, direct, unhurried, no salesmanship. Three beats, each a little lower. Stress on 'change their mind'.",
+  "gain": 0
+ },
+ {
+  "id": "pain",
+  "cue": "pain",
+  "text": "Meanwhile your best people spend Sunday answering a question they already answered in March.",
+  "viewer_feels": "горечь узнавания",
+  "level": 7,
+  "pace": 2.5,
+  "pause_before": 0.6,
+  "direction": "Calm, measured and authoritative, a senior executive speaking plainly to one business owner, direct, unhurried, no salesmanship. Dry. Stress on 'already answered in March'.",
+  "gain": 0
+ },
+ {
+  "id": "turn",
+  "cue": "turn",
+  "text": "In OnWise, the deal lives in one encrypted room, and you decide who opens what.",
+  "viewer_feels": "облегчение",
+  "level": 6,
+  "pace": 2.5,
+  "pause_before": 0.8,
+  "direction": "Calm, measured and authoritative, a senior executive speaking plainly to one business owner, direct, unhurried, no salesmanship. Reassuring. Stress on 'you decide'.",
+  "gain": 0
+ },
+ {
+  "id": "work",
+  "cue": "work",
+  "text": "In Wise Office, an agent finds your March answer, drafts the reply, and shows you the source.",
+  "viewer_feels": "контроль",
+  "level": 6,
+  "pace": 2.6,
+  "pause_before": 0.4,
+  "direction": "Calm, measured and authoritative, a senior executive speaking plainly to one business owner, direct, unhurried, no salesmanship. Clear and even. Stress on 'shows you the source'.",
+  "gain": 0
+ },
+ {
+  "id": "dream",
+  "cue": "dream",
+  "text": "Next Sunday, there's another list. It's done before lunch. And nobody cancelled lunch.",
+  "viewer_feels": "свобода, пик",
+  "level": 9,
+  "pace": 2.3,
+  "pause_before": 1.0,
+  "direction": "Calm, measured and authoritative, a senior executive speaking plainly to one business owner, direct, unhurried, no salesmanship. Slow and warm. A quiet smile on the last sentence. Stress on 'nobody'.",
+  "gain": 0
+ },
+ {
+  "id": "offer",
+  "cue": "offer",
+  "text": "We agree the result in writing. If we miss it, we keep working, at no extra charge.",
+  "viewer_feels": "риска нет",
+  "level": 7,
+  "pace": 2.5,
+  "pause_before": 0.6,
+  "direction": "Calm, measured and authoritative, a senior executive speaking plainly to one business owner, direct, unhurried, no salesmanship. Stress on 'in writing' and 'no extra charge'. Said as a plain fact.",
+  "gain": 0
+ },
+ {
+  "id": "brand",
+  "cue": "brand",
+  "text": "Close it while they still want it. Start with a free diagnosis at wisedata.sg.",
+  "viewer_feels": "решимость",
+  "level": 7,
+  "pace": 2.4,
+  "pause_before": 0.8,
+  "direction": "Calm, measured and authoritative, a senior executive speaking plainly to one business owner, direct, unhurried, no salesmanship. Stress on 'still want it'. A short pause, then the invitation, warm and plain.",
+  "gain": 0
+ }
+]

@@ -1,0 +1,101 @@
+[
+ {
+  "id": "hook",
+  "cue": "hook",
+  "text": "You're paying for twenty accountants. You're getting fifteen.",
+  "viewer_feels": "укол",
+  "level": 8,
+  "pace": 2.3,
+  "pause_before": 0.2,
+  "direction": "Calm, measured and authoritative, a senior executive speaking plainly to one business owner, direct, unhurried, no salesmanship. Two plain statements with a pause between them. Stress on 'fifteen'.",
+  "gain": 0
+ },
+ {
+  "id": "stat",
+  "cue": "stat",
+  "text": "Accountants lose almost two hours a day to manual work. In a team of twenty, that's nearly five people, doing nothing a client would pay for.",
+  "viewer_feels": "удар",
+  "level": 8,
+  "pace": 2.6,
+  "pause_before": 0.6,
+  "direction": "Calm, measured and authoritative, a senior executive speaking plainly to one business owner, direct, unhurried, no salesmanship. Stress on 'two hours a day' and 'nearly five people'.",
+  "gain": 0
+ },
+ {
+  "id": "why",
+  "cue": "why",
+  "text": "So you hire. And the new people lose two hours a day as well.",
+  "viewer_feels": "горькая усмешка",
+  "level": 7,
+  "pace": 2.5,
+  "pause_before": 0.6,
+  "direction": "Calm, measured and authoritative, a senior executive speaking plainly to one business owner, direct, unhurried, no salesmanship. Dry and flat. Stress on 'as well'.",
+  "gain": 0
+ },
+ {
+  "id": "rival",
+  "cue": "rival",
+  "text": "Meanwhile, eight in ten firms in Singapore and Malaysia use AI every week.",
+  "viewer_feels": "тревога",
+  "level": 7,
+  "pace": 2.6,
+  "pause_before": 0.5,
+  "direction": "Calm, measured and authoritative, a senior executive speaking plainly to one business owner, direct, unhurried, no salesmanship. Stress on 'eight in ten'.",
+  "gain": 0
+ },
+ {
+  "id": "turn",
+  "cue": "turn",
+  "text": "In Wise Office, agents collect the records, prepare the reconciliation, and show you only what doesn't match.",
+  "viewer_feels": "облегчение",
+  "level": 6,
+  "pace": 2.6,
+  "pause_before": 0.8,
+  "direction": "Calm, measured and authoritative, a senior executive speaking plainly to one business owner, direct, unhurried, no salesmanship. Reassuring. Stress on 'only what doesn't match'.",
+  "gain": 0
+ },
+ {
+  "id": "sign",
+  "cue": "sign",
+  "text": "Your accountants sign it off. Client files stay encrypted, on hardware you own.",
+  "viewer_feels": "контроль",
+  "level": 5,
+  "pace": 2.6,
+  "pause_before": 0.4,
+  "direction": "Calm, measured and authoritative, a senior executive speaking plainly to one business owner, direct, unhurried, no salesmanship. Even and practical. Stress on 'hardware you own'.",
+  "gain": 0
+ },
+ {
+  "id": "dream",
+  "cue": "dream",
+  "text": "Same deadline. Same team. Nine in the evening, and the office is dark, because the work is done.",
+  "viewer_feels": "свобода, пик",
+  "level": 9,
+  "pace": 2.4,
+  "pause_before": 1.0,
+  "direction": "Calm, measured and authoritative, a senior executive speaking plainly to one business owner, direct, unhurried, no salesmanship. Slow and warm. Stress on 'dark' and 'done'.",
+  "gain": 0
+ },
+ {
+  "id": "offer",
+  "cue": "offer",
+  "text": "We agree the result in writing. If we miss it, we keep working, at no extra charge.",
+  "viewer_feels": "риска нет",
+  "level": 7,
+  "pace": 2.5,
+  "pause_before": 0.6,
+  "direction": "Calm, measured and authoritative, a senior executive speaking plainly to one business owner, direct, unhurried, no salesmanship. Stress on 'in writing' and 'no extra charge'. Said as a plain fact.",
+  "gain": 0
+ },
+ {
+  "id": "brand",
+  "cue": "brand",
+  "text": "Get your five people back. Start with a free diagnosis at wisedata.sg.",
+  "viewer_feels": "решимость",
+  "level": 7,
+  "pace": 2.4,
+  "pause_before": 0.8,
+  "direction": "Calm, measured and authoritative, a senior executive speaking plainly to one business owner, direct, unhurried, no salesmanship. Stress on 'five people'. A short pause, then the invitation, warm and plain.",
+  "gain": 0
+ }
+]

@@ -1,0 +1,101 @@
+[
+ {
+  "id": "hook",
+  "cue": "hook",
+  "text": "You trained for ten years to treat patients. And tonight, you're typing.",
+  "viewer_feels": "укол",
+  "level": 8,
+  "pace": 2.4,
+  "pause_before": 0.2,
+  "direction": "Calm, measured and authoritative, a senior executive speaking plainly to one business owner, direct, unhurried, no salesmanship. A pause between the sentences. Stress on 'typing'.",
+  "gain": 0
+ },
+ {
+  "id": "stat",
+  "cue": "stat",
+  "text": "Doctors lose about nine hours a week to admin. With four doctors, you're losing nearly one full doctor, every week.",
+  "viewer_feels": "удар",
+  "level": 8,
+  "pace": 2.5,
+  "pause_before": 0.6,
+  "direction": "Calm, measured and authoritative, a senior executive speaking plainly to one business owner, direct, unhurried, no salesmanship. Stress on 'nine hours a week' and 'one full doctor'.",
+  "gain": 0
+ },
+ {
+  "id": "loss",
+  "cue": "loss",
+  "text": "That's patients who book somewhere else, and a family that eats without you.",
+  "viewer_feels": "горечь",
+  "level": 8,
+  "pace": 2.3,
+  "pause_before": 0.6,
+  "direction": "Calm, measured and authoritative, a senior executive speaking plainly to one business owner, direct, unhurried, no salesmanship. Lower and warmer. Stress on 'without you'.",
+  "gain": 0
+ },
+ {
+  "id": "turn",
+  "cue": "turn",
+  "text": "You haven't used AI, because these are patients. Good. So we built it to stay inside your clinic.",
+  "viewer_feels": "вас понимают",
+  "level": 6,
+  "pace": 2.5,
+  "pause_before": 0.8,
+  "direction": "Calm, measured and authoritative, a senior executive speaking plainly to one business owner, direct, unhurried, no salesmanship. Understanding. A clear stop around 'Good'. Stress on 'inside your clinic'.",
+  "gain": 0
+ },
+ {
+  "id": "work",
+  "cue": "work",
+  "text": "Wise Office runs on your own computer, with every file encrypted. It drafts the referral, the summary and the insurance form.",
+  "viewer_feels": "облегчение",
+  "level": 6,
+  "pace": 2.6,
+  "pause_before": 0.5,
+  "direction": "Calm, measured and authoritative, a senior executive speaking plainly to one business owner, direct, unhurried, no salesmanship. Reassuring. Stress on 'your own computer'.",
+  "gain": 0
+ },
+ {
+  "id": "sign",
+  "cue": "sign",
+  "text": "You read it, correct it, and sign it.",
+  "viewer_feels": "контроль",
+  "level": 5,
+  "pace": 2.4,
+  "pause_before": 0.4,
+  "direction": "Calm, measured and authoritative, a senior executive speaking plainly to one business owner, direct, unhurried, no salesmanship. Three even beats.",
+  "gain": 0
+ },
+ {
+  "id": "dream",
+  "cue": "dream",
+  "text": "Tonight, the last patient leaves at six. And at home, somebody sets a place for you, because you're coming.",
+  "viewer_feels": "тепло, пик",
+  "level": 9,
+  "pace": 2.4,
+  "pause_before": 1.0,
+  "direction": "Calm, measured and authoritative, a senior executive speaking plainly to one business owner, direct, unhurried, no salesmanship. Slow and warm, simple. Stress on 'because you're coming'.",
+  "gain": 0
+ },
+ {
+  "id": "offer",
+  "cue": "offer",
+  "text": "We agree the result in writing. If we miss it, we keep working, at no extra charge.",
+  "viewer_feels": "риска нет",
+  "level": 7,
+  "pace": 2.5,
+  "pause_before": 0.6,
+  "direction": "Calm, measured and authoritative, a senior executive speaking plainly to one business owner, direct, unhurried, no salesmanship. Stress on 'in writing' and 'no extra charge'. Said as a plain fact.",
+  "gain": 0
+ },
+ {
+  "id": "brand",
+  "cue": "brand",
+  "text": "Finish when your patients do. Start with a free diagnosis at wisedata.sg.",
+  "viewer_feels": "решимость",
+  "level": 7,
+  "pace": 2.4,
+  "pause_before": 0.8,
+  "direction": "Calm, measured and authoritative, a senior executive speaking plainly to one business owner, direct, unhurried, no salesmanship. Stress on 'your patients'. A short pause, then the invitation, warm and plain.",
+  "gain": 0
+ }
+]

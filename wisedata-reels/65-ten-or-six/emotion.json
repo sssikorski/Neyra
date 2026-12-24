@@ -1,0 +1,101 @@
+[
+ {
+  "id": "hook",
+  "cue": "hook",
+  "text": "You hired ten relationship managers. You're getting six.",
+  "viewer_feels": "укол",
+  "level": 8,
+  "pace": 2.3,
+  "pause_before": 0.2,
+  "direction": "Calm, measured and authoritative, a senior executive speaking plainly to one business owner, direct, unhurried, no salesmanship. Two plain statements with a pause between them. Stress on 'six'.",
+  "gain": 0
+ },
+ {
+  "id": "stat",
+  "cue": "stat",
+  "text": "They spend forty-one percent of their time on operational work, while a client who asked on Monday is still waiting on Thursday.",
+  "viewer_feels": "узнавание",
+  "level": 7,
+  "pace": 2.6,
+  "pause_before": 0.6,
+  "direction": "Calm, measured and authoritative, a senior executive speaking plainly to one business owner, direct, unhurried, no salesmanship. Stress on 'forty-one percent' and 'Thursday'.",
+  "gain": 0
+ },
+ {
+  "id": "loss",
+  "cue": "loss",
+  "text": "And wealthy clients don't complain. They just take the meeting with somebody else.",
+  "viewer_feels": "тревога",
+  "level": 8,
+  "pace": 2.4,
+  "pause_before": 0.6,
+  "direction": "Calm, measured and authoritative, a senior executive speaking plainly to one business owner, direct, unhurried, no salesmanship. Lower and closer. Stress on 'somebody else'.",
+  "gain": 0
+ },
+ {
+  "id": "turn",
+  "cue": "turn",
+  "text": "You've seen what AI can do. You just won't put a family's wealth in someone else's cloud. Good. Neither would we.",
+  "viewer_feels": "вас понимают",
+  "level": 6,
+  "pace": 2.5,
+  "pause_before": 0.8,
+  "direction": "Calm, measured and authoritative, a senior executive speaking plainly to one business owner, direct, unhurried, no salesmanship. Understanding. A clear stop around 'Good'. Stress on 'neither would we'.",
+  "gain": 0
+ },
+ {
+  "id": "work",
+  "cue": "work",
+  "text": "Wise Office runs on hardware you own, encrypted, under your rules.",
+  "viewer_feels": "облегчение",
+  "level": 6,
+  "pace": 2.5,
+  "pause_before": 0.5,
+  "direction": "Calm, measured and authoritative, a senior executive speaking plainly to one business owner, direct, unhurried, no salesmanship. Reassuring. Stress on 'you own' and 'your rules'.",
+  "gain": 0
+ },
+ {
+  "id": "gate",
+  "cue": "gate",
+  "text": "Agents prepare the review and draft the instruction. No payment moves until a person approves it.",
+  "viewer_feels": "контроль",
+  "level": 6,
+  "pace": 2.6,
+  "pause_before": 0.4,
+  "direction": "Calm, measured and authoritative, a senior executive speaking plainly to one business owner, direct, unhurried, no salesmanship. Even. Stress on 'a person approves it'.",
+  "gain": 0
+ },
+ {
+  "id": "dream",
+  "cue": "dream",
+  "text": "Now the client calls, and the answer is on your screen before they finish the question.",
+  "viewer_feels": "уверенность, пик",
+  "level": 9,
+  "pace": 2.4,
+  "pause_before": 1.0,
+  "direction": "Calm, measured and authoritative, a senior executive speaking plainly to one business owner, direct, unhurried, no salesmanship. Slow and certain. Stress on 'before they finish the question'.",
+  "gain": 0
+ },
+ {
+  "id": "offer",
+  "cue": "offer",
+  "text": "We agree the result in writing. If we miss it, we keep working, at no extra charge.",
+  "viewer_feels": "риска нет",
+  "level": 7,
+  "pace": 2.5,
+  "pause_before": 0.6,
+  "direction": "Calm, measured and authoritative, a senior executive speaking plainly to one business owner, direct, unhurried, no salesmanship. Stress on 'in writing' and 'no extra charge'. Said as a plain fact.",
+  "gain": 0
+ },
+ {
+  "id": "brand",
+  "cue": "brand",
+  "text": "Give your clients all ten. Start with a free diagnosis at wisedata.sg.",
+  "viewer_feels": "решимость",
+  "level": 7,
+  "pace": 2.4,
+  "pause_before": 0.8,
+  "direction": "Calm, measured and authoritative, a senior executive speaking plainly to one business owner, direct, unhurried, no salesmanship. Stress on 'all ten'. A short pause, then the invitation, warm and plain.",
+  "gain": 0
+ }
+]

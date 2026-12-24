@@ -1,0 +1,101 @@
+[
+ {
+  "id": "hook",
+  "cue": "hook",
+  "text": "You shipped two million dollars of goods. And one wrong word is holding the money.",
+  "viewer_feels": "укол",
+  "level": 8,
+  "pace": 2.4,
+  "pause_before": 0.2,
+  "direction": "Calm, measured and authoritative, a senior executive speaking plainly to one business owner, direct, unhurried, no salesmanship. A pause between the sentences. Stress on 'one wrong word'.",
+  "gain": 0
+ },
+ {
+  "id": "stat",
+  "cue": "stat",
+  "text": "Around seven in ten document sets under letters of credit are refused the first time.",
+  "viewer_feels": "узнавание",
+  "level": 7,
+  "pace": 2.6,
+  "pause_before": 0.6,
+  "direction": "Calm, measured and authoritative, a senior executive speaking plainly to one business owner, direct, unhurried, no salesmanship. Stress on 'seven in ten' and 'the first time'.",
+  "gain": 0
+ },
+ {
+  "id": "loss",
+  "cue": "loss",
+  "text": "Every day it waits, you're financing somebody else's business with your cash.",
+  "viewer_feels": "потеря",
+  "level": 8,
+  "pace": 2.4,
+  "pause_before": 0.6,
+  "direction": "Calm, measured and authoritative, a senior executive speaking plainly to one business owner, direct, unhurried, no salesmanship. Lower and closer. Stress on 'your cash'.",
+  "gain": 0
+ },
+ {
+  "id": "pain",
+  "cue": "pain",
+  "text": "The mistake was sitting in your own files. Nobody had time to look.",
+  "viewer_feels": "горечь узнавания",
+  "level": 7,
+  "pace": 2.4,
+  "pause_before": 0.6,
+  "direction": "Calm, measured and authoritative, a senior executive speaking plainly to one business owner, direct, unhurried, no salesmanship. Dry. Stress on 'your own files'.",
+  "gain": 0
+ },
+ {
+  "id": "turn",
+  "cue": "turn",
+  "text": "In Wise Office, an agent lays the credit, the invoice and the bill of lading side by side, and marks every difference.",
+  "viewer_feels": "облегчение",
+  "level": 6,
+  "pace": 2.6,
+  "pause_before": 0.8,
+  "direction": "Calm, measured and authoritative, a senior executive speaking plainly to one business owner, direct, unhurried, no salesmanship. Clear. Stress on 'side by side' and 'every difference'.",
+  "gain": 0
+ },
+ {
+  "id": "work",
+  "cue": "work",
+  "text": "Your team corrects it and sends it. Your prices and buyers stay encrypted, on your own machine.",
+  "viewer_feels": "контроль",
+  "level": 5,
+  "pace": 2.6,
+  "pause_before": 0.4,
+  "direction": "Calm, measured and authoritative, a senior executive speaking plainly to one business owner, direct, unhurried, no salesmanship. Even and practical. Stress on 'encrypted'.",
+  "gain": 0
+ },
+ {
+  "id": "dream",
+  "cue": "dream",
+  "text": "Next cargo sails on Tuesday. And this time, the money sails with it.",
+  "viewer_feels": "азарт, пик",
+  "level": 9,
+  "pace": 2.3,
+  "pause_before": 1.0,
+  "direction": "Calm, measured and authoritative, a senior executive speaking plainly to one business owner, direct, unhurried, no salesmanship. Slow and certain. Stress on 'the money'.",
+  "gain": 0
+ },
+ {
+  "id": "offer",
+  "cue": "offer",
+  "text": "We agree the result in writing. If we miss it, we keep working, at no extra charge.",
+  "viewer_feels": "риска нет",
+  "level": 7,
+  "pace": 2.5,
+  "pause_before": 0.6,
+  "direction": "Calm, measured and authoritative, a senior executive speaking plainly to one business owner, direct, unhurried, no salesmanship. Stress on 'in writing' and 'no extra charge'. Said as a plain fact.",
+  "gain": 0
+ },
+ {
+  "id": "brand",
+  "cue": "brand",
+  "text": "Find it before the bank does. Start with a free diagnosis at wisedata.sg.",
+  "viewer_feels": "решимость",
+  "level": 7,
+  "pace": 2.4,
+  "pause_before": 0.8,
+  "direction": "Calm, measured and authoritative, a senior executive speaking plainly to one business owner, direct, unhurried, no salesmanship. Stress on 'before the bank'. A short pause, then the invitation, warm and plain.",
+  "gain": 0
+ }
+]

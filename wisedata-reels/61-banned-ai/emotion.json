@@ -1,0 +1,90 @@
+[
+ {
+  "id": "hook",
+  "cue": "hook",
+  "text": "If you've banned AI in your firm, you don't have a ban. You have a secret.",
+  "viewer_feels": "укол",
+  "level": 8,
+  "pace": 2.5,
+  "pause_before": 0.2,
+  "direction": "Calm, measured and authoritative, a senior executive speaking plainly to one business owner, direct, unhurried, no salesmanship. A pause before the last sentence. Stress on 'secret'.",
+  "gain": 0
+ },
+ {
+  "id": "stat",
+  "cue": "stat",
+  "text": "Nine in ten newly admitted lawyers in Singapore already use AI at work.",
+  "viewer_feels": "узнавание",
+  "level": 7,
+  "pace": 2.6,
+  "pause_before": 0.6,
+  "direction": "Calm, measured and authoritative, a senior executive speaking plainly to one business owner, direct, unhurried, no salesmanship. Stress on 'nine in ten'.",
+  "gain": 0
+ },
+ {
+  "id": "loss",
+  "cue": "loss",
+  "text": "So client files may be in tools you never approved. And the client won't call the software company. They'll call you.",
+  "viewer_feels": "тревога",
+  "level": 8,
+  "pace": 2.6,
+  "pause_before": 0.6,
+  "direction": "Calm, measured and authoritative, a senior executive speaking plainly to one business owner, direct, unhurried, no salesmanship. Lower and closer. Stress on 'you' at the end.",
+  "gain": 0
+ },
+ {
+  "id": "turn",
+  "cue": "turn",
+  "text": "Don't fight it. Give them something better. Wise Office runs inside your firm, every matter encrypted, outside AI switched off.",
+  "viewer_feels": "облегчение",
+  "level": 6,
+  "pace": 2.6,
+  "pause_before": 0.8,
+  "direction": "Calm, measured and authoritative, a senior executive speaking plainly to one business owner, direct, unhurried, no salesmanship. Reassuring. Stress on 'something better' and 'inside your firm'.",
+  "gain": 0
+ },
+ {
+  "id": "work",
+  "cue": "work",
+  "text": "It drafts a chronology from four thousand documents, and every line opens its source. A lawyer decides.",
+  "viewer_feels": "контроль",
+  "level": 6,
+  "pace": 2.6,
+  "pause_before": 0.5,
+  "direction": "Calm, measured and authoritative, a senior executive speaking plainly to one business owner, direct, unhurried, no salesmanship. Clear and even. Stress on 'opens its source'.",
+  "gain": 0
+ },
+ {
+  "id": "dream",
+  "cue": "dream",
+  "text": "Next time a client asks how you use AI, you don't change the subject. You win the work.",
+  "viewer_feels": "гордость, пик",
+  "level": 9,
+  "pace": 2.4,
+  "pause_before": 1.0,
+  "direction": "Calm, measured and authoritative, a senior executive speaking plainly to one business owner, direct, unhurried, no salesmanship. Slow and certain. Stress on 'win the work'.",
+  "gain": 0
+ },
+ {
+  "id": "offer",
+  "cue": "offer",
+  "text": "We agree the result in writing. If we miss it, we keep working, at no extra charge.",
+  "viewer_feels": "риска нет",
+  "level": 7,
+  "pace": 2.5,
+  "pause_before": 0.6,
+  "direction": "Calm, measured and authoritative, a senior executive speaking plainly to one business owner, direct, unhurried, no salesmanship. Stress on 'in writing' and 'no extra charge'. Said as a plain fact.",
+  "gain": 0
+ },
+ {
+  "id": "brand",
+  "cue": "brand",
+  "text": "Turn the secret into a selling point. Start with a free diagnosis at wisedata.sg.",
+  "viewer_feels": "решимость",
+  "level": 7,
+  "pace": 2.4,
+  "pause_before": 0.8,
+  "direction": "Calm, measured and authoritative, a senior executive speaking plainly to one business owner, direct, unhurried, no salesmanship. Stress on 'selling point'. A short pause, then the invitation, warm and plain.",
+  "gain": 0
+ }
+]

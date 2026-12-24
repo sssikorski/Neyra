@@ -1,0 +1,90 @@
+[
+ {
+  "id": "hook",
+  "cue": "hook",
+  "text": "Your client pays you for twelve months. They judge you on one phone call.",
+  "viewer_feels": "укол",
+  "level": 8,
+  "pace": 2.5,
+  "pause_before": 0.2,
+  "direction": "Calm, measured and authoritative, a senior executive speaking plainly to one business owner, direct, unhurried, no salesmanship. A pause between the sentences. Stress on 'one phone call'.",
+  "gain": 0
+ },
+ {
+  "id": "scene",
+  "cue": "scene",
+  "text": "The warehouse floods. They ask, am I covered? You say, let me get back to you.",
+  "viewer_feels": "стыд узнавания",
+  "level": 8,
+  "pace": 2.4,
+  "pause_before": 0.6,
+  "direction": "Calm, measured and authoritative, a senior executive speaking plainly to one business owner, direct, unhurried, no salesmanship. Lower. Three short beats, flat on 'let me get back to you'.",
+  "gain": 0
+ },
+ {
+  "id": "stat",
+  "cue": "stat",
+  "text": "Nearly seven in ten brokers spend over three hours a day on admin. In a team of ten, that's around twenty hours a day no client ever sees.",
+  "viewer_feels": "потеря",
+  "level": 7,
+  "pace": 2.7,
+  "pause_before": 0.6,
+  "direction": "Calm, measured and authoritative, a senior executive speaking plainly to one business owner, direct, unhurried, no salesmanship. Stress on 'seven in ten' and 'no client ever sees'.",
+  "gain": 0
+ },
+ {
+  "id": "turn",
+  "cue": "turn",
+  "text": "The answer was in the policy. You just couldn't reach it in time.",
+  "viewer_feels": "поворот",
+  "level": 7,
+  "pace": 2.4,
+  "pause_before": 0.8,
+  "direction": "Calm, measured and authoritative, a senior executive speaking plainly to one business owner, direct, unhurried, no salesmanship. Quiet and firm. Stress on 'in time'.",
+  "gain": 0
+ },
+ {
+  "id": "work",
+  "cue": "work",
+  "text": "In Wise Office, an agent reads the policy and shows you the clause. Your broker decides. The file stays encrypted, on your own machine.",
+  "viewer_feels": "облегчение",
+  "level": 6,
+  "pace": 2.6,
+  "pause_before": 0.5,
+  "direction": "Calm, measured and authoritative, a senior executive speaking plainly to one business owner, direct, unhurried, no salesmanship. Reassuring. Stress on 'shows you the clause'.",
+  "gain": 0
+ },
+ {
+  "id": "dream",
+  "cue": "dream",
+  "text": "Same flood. Same call. Now you say, I have your policy open. Good luck to whoever wants that client.",
+  "viewer_feels": "опора, пик",
+  "level": 9,
+  "pace": 2.4,
+  "pause_before": 1.0,
+  "direction": "Calm, measured and authoritative, a senior executive speaking plainly to one business owner, direct, unhurried, no salesmanship. Slow and certain. Stress on 'I have your policy open'. A quiet smile on the last sentence.",
+  "gain": 0
+ },
+ {
+  "id": "offer",
+  "cue": "offer",
+  "text": "We agree the result in writing. If we miss it, we keep working, at no extra charge.",
+  "viewer_feels": "риска нет",
+  "level": 7,
+  "pace": 2.5,
+  "pause_before": 0.6,
+  "direction": "Calm, measured and authoritative, a senior executive speaking plainly to one business owner, direct, unhurried, no salesmanship. Stress on 'in writing' and 'no extra charge'. Said as a plain fact.",
+  "gain": 0
+ },
+ {
+  "id": "brand",
+  "cue": "brand",
+  "text": "Be there when it counts. Start with a free diagnosis at wisedata.sg.",
+  "viewer_feels": "решимость",
+  "level": 7,
+  "pace": 2.4,
+  "pause_before": 0.8,
+  "direction": "Calm, measured and authoritative, a senior executive speaking plainly to one business owner, direct, unhurried, no salesmanship. Stress on 'when it counts'. A short pause, then the invitation, warm and plain.",
+  "gain": 0
+ }
+]
