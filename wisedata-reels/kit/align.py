@@ -4,6 +4,9 @@ from faster_whisper import WhisperModel
 a, sr = sf.read(sys.argv[2]); x = np.interp(np.arange(int(len(a) * 16000 / sr)) * sr / 16000, np.arange(len(a)), a).astype(np.float32)
 m = WhisperModel(sys.argv[1], device="cpu", compute_type="int8")
 heard = [(w.word.strip(), w.start, w.end) for s in m.transcribe(x, word_timestamps=True, beam_size=5)[0] for w in s.words]
+# Whisper sometimes stops before the last sentence: listen to the rest on its own
+if len(x) / 16000 - heard[-1][2] > 1.2:
+    o = heard[-1][2] + .05; heard += [(w.word.strip(), w.start + o, w.end + o) for s in m.transcribe(x[int(o * 16000):], word_timestamps=True, beam_size=5)[0] for w in s.words]
 # the voice says "On Wise" for OnWise and "on wise dot A I" for the address: join them back into one word
 j = []
 for w, s, e in heard:
