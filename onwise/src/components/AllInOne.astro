@@ -13,7 +13,7 @@ const from = [[-90, -70, -14], [-150, 30, 10], [-60, 90, -8], [-170, -20, 16], [
   <div class="container-site">
     <div class="max-w-3xl reveal">
       <p class="eyebrow">{data.eyebrow}</p>
-      <h2 id="aio-h" class="h-display mt-3">{data.title}</h2>
+      <h2 id="aio-h" class="h-display mt-3">{data.title.split(/(?<=\.) /).map((l: string) => <span class="block">{l} </span>)}</h2>
       <p class="lead mt-4 max-w-2xl">{data.lead}</p>
     </div>
 

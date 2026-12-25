@@ -10,25 +10,25 @@ const signIn = site.signup.signInUrl || '/start#sign-in';
   <nav class="container-site flex h-16 items-center justify-between gap-4" aria-label="Main">
     <a href="/" class="rounded-lg" aria-label="OnWise home"><Logo /></a>
 
-    <ul class="hidden items-center gap-1 md:flex">
+    <ul class="hidden items-center gap-1 lg:flex">
       {site.nav.map((item) => (
         <li>
           <a
             href={item.href}
-            class={`rounded-full px-3.5 py-2 text-[15px] font-medium transition-colors hover:bg-soft ${path === item.href ? 'text-ink' : 'text-ink-2'}`}
+            class={`rounded-full whitespace-nowrap px-3.5 py-2 text-[15px] font-medium transition-colors hover:bg-soft ${path === item.href ? 'text-ink' : 'text-ink-2'}`}
             aria-current={path === item.href ? 'page' : undefined}
           >{item.label}</a>
         </li>
       ))}
     </ul>
 
-    <div class="hidden items-center gap-2 md:flex">
+    <div class="hidden items-center gap-2 lg:flex">
       <ThemeToggle />
-      <a href={signIn} class="rounded-full px-3.5 py-2 text-[15px] font-medium text-ink-2 hover:bg-soft">Sign in</a>
+      <a href={signIn} class="rounded-full whitespace-nowrap px-3.5 py-2 text-[15px] font-medium text-ink-2 hover:bg-soft">Sign in</a>
       <CtaButton size="sm" />
     </div>
 
-    <div class="flex items-center gap-1.5 md:hidden">
+    <div class="flex items-center gap-1.5 lg:hidden">
     <ThemeToggle />
     <CtaButton size="sm" />
     <details class="nav-menu">

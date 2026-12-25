@@ -1,12 +1,71 @@
 {
   "seo": {
-    "title": "Security: where your data lives | OnWise",
-    "description": "Where OnWise data lives on each plan, who can see what, and how agents ask before they act."
+    "title": "Security: encryption, access and approval | OnWise",
+    "description": "How OnWise and Wise Office protect your company: encryption, roles, approval before money moves, and where your data lives."
   },
   "hero": {
     "eyebrow": "Security",
-    "title": "Know where your data lives and who sees it.",
-    "lead": "Plan by plan, in plain words."
+    "title": "No role, no access. No approval, no payment.",
+    "lead": "The rules are part of the architecture, so your company does not depend on people remembering them."
+  },
+  "rules": [
+    {
+      "t": "Access follows the role",
+      "d": "People and agents see what their role allows.",
+      "mood": "curious"
+    },
+    {
+      "t": "Actions follow approval",
+      "d": "Signing, paying and sharing confidential files wait for a person.",
+      "mood": "needs"
+    },
+    {
+      "t": "Content is encrypted",
+      "d": "Messages, calls, deals and documents.",
+      "mood": "encrypted"
+    }
+  ],
+  "crypto": {
+    "title": "What protects what",
+    "strong": "For your technical team.",
+    "lead": "The ciphers, where they apply and which product they belong to.",
+    "rows": [
+      {
+        "t": "Messages, calls, deals and documents",
+        "p": "OnWise",
+        "s": "Encrypted by default"
+      },
+      {
+        "t": "Files and documents on each device",
+        "p": "Wise Office",
+        "s": "AES-256-GCM"
+      },
+      {
+        "t": "Key exchange, in supported flows",
+        "p": "Wise Office",
+        "s": "X25519 + ML-KEM-768"
+      },
+      {
+        "t": "Mail between Wise Office mailboxes, subject included",
+        "p": "Wise Office",
+        "s": "X25519 + ML-KEM-768"
+      },
+      {
+        "t": "Origin records",
+        "p": "Wise Office",
+        "s": "ML-DSA-65 + Ed25519"
+      },
+      {
+        "t": "Video calls",
+        "p": "Wise Office",
+        "s": "Encrypted frame by frame"
+      }
+    ]
+  },
+  "quantum": {
+    "eyebrow": "Post-quantum",
+    "title": "Copied today. Opened years from now.",
+    "text": "Encrypted data can be copied now and kept until a stronger computer can open it. Contracts and client files stay sensitive for years, so Wise Office already uses hybrid post-quantum key exchange in supported flows."
   },
   "plans": [
     {

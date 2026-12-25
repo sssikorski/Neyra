@@ -7,7 +7,7 @@ const { data } = Astro.props;
   <div class="container-site">
     <div class="max-w-3xl reveal">
       <p class="eyebrow">{data.eyebrow}</p>
-      <h2 id="cmp-h" class="h-section mt-3">{data.title}</h2>
+      <h2 id="cmp-h" class="h-section mt-3">{data.title.split(/(?<=\.) /).map((l: string) => <span class="block">{l} </span>)}</h2>
       <p class="lead mt-4">{data.lead}</p>
     </div>
     <div class="vs mt-10 reveal">

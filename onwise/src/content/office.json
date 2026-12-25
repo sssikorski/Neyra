@@ -767,13 +767,13 @@
  },
  "fit": {
   "eyebrow": "Who it is for",
-  "title": "Built for companies that close deals.",
+  "title": "Built for companies with something to protect.",
   "yes": {
    "t": "A good fit if",
    "items": [
-    "You close deals with other companies",
-    "You want agents to do the work and people to approve it",
-    "You keep client and company data private",
+    "You hold client data, contracts or money that must stay private",
+    "You want AI at work without sending files to public tools",
+    "You want agents to prepare and people to approve",
     "You want partners with a record you can check"
    ]
   },

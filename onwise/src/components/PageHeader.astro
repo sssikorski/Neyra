@@ -9,7 +9,7 @@ const { agent, eyebrow, title, lead, center = true } = Astro.props;
   <div class={`container-site relative ${center ? 'text-center' : ''}`}>
     {agent && <div class="rise mb-5" style="--i:0"><Agent mood={agent} size="104px" /></div>}
     {eyebrow && <p class="eyebrow rise" style="--i:0">{eyebrow}</p>}
-    <h1 class={`h-display rise mt-3 ${center ? 'mx-auto' : ''} max-w-4xl`} style="--i:1">{title}</h1>
+    <h1 class={`h-display rise mt-3 ${center ? 'mx-auto' : ''} max-w-4xl`} style="--i:1">{title.split(/(?<=\.) (?=[A-Z])/).map((l) => <span class="block">{l} </span>)}</h1>
     {lead && <p class={`lead rise mt-5 max-w-2xl ${center ? 'mx-auto' : ''}`} style="--i:2">{lead}</p>}
     <div class="rise" style="--i:3"><slot /></div>
   </div>

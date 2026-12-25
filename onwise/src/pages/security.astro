@@ -1,5 +1,6 @@
 ---
 import Base from '../layouts/Base.astro';
+import Agent from '../components/Agent.astro';
 import PageHeader from '../components/PageHeader.astro';
 import c from '../content/security.json';
 import { site } from '../lib/site';
@@ -7,7 +8,41 @@ import { site } from '../lib/site';
 <Base title={c.seo.title} description={c.seo.description}>
   <PageHeader agent="encrypted" eyebrow={c.hero.eyebrow} title={c.hero.title} lead={c.hero.lead} />
 
-  <section class="pb-16 md:pb-24" aria-labelledby="where-h">
+  <section class="pb-16 md:pb-24" aria-label="Rules">
+    <div class="container-site">
+      <ul class="grid gap-3 md:grid-cols-3 md:gap-4">
+        {c.rules.map((r, i) => (
+          <li class="flat reveal p-6 md:p-8" style={`--d:${i * 80}ms`}>
+            <Agent mood={r.mood as 'needs'} size="72px" />
+            <h2 class="mt-6 text-[22px]">{r.t}</h2>
+            <p class="mt-2 text-ink-2">{r.d}</p>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </section>
+
+  <section class="section" aria-labelledby="crypto-h">
+    <div class="container-site">
+      <div class="split reveal">
+        <h2 id="crypto-h" class="h-big">{c.crypto.title}</h2>
+        <p class="lead"><b>{c.crypto.strong}</b> {c.crypto.lead}</p>
+      </div>
+      <ul class="crypt reveal">
+        {c.crypto.rows.map((r, i) => <li><span class="font-medium">{r.t}</span><small>{r.p}</small><span class="spec" data-decode={i * 90}>{r.s}</span></li>)}
+      </ul>
+    </div>
+  </section>
+
+  <section class="dark-section section" aria-labelledby="pq-h">
+    <div class="container-site reveal">
+      <p class="eyebrow text-[#9DB2FF]">{c.quantum.eyebrow}</p>
+      <h2 id="pq-h" class="h-big mt-3">{c.quantum.title.split(/(?<=\.) /).map((l) => <span class="block">{l} </span>)}</h2>
+      <p class="lead mt-6 max-w-2xl text-[#C5C9D3]">{c.quantum.text}</p>
+    </div>
+  </section>
+
+  <section class="section" aria-labelledby="where-h">
     <div class="container-site">
       <h2 id="where-h" class="h-section reveal">Where data lives</h2>
       <ul class="mt-8 grid gap-4 md:grid-cols-2 lg:grid-cols-4">

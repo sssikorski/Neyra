@@ -1,6 +1,7 @@
 ---
 import Crew from '../components/Crew.astro';
 import Demo from '../components/Demo.astro';
+import Sealed from '../components/Sealed.astro';
 import Departments from '../components/Departments.astro';
 import Agent from '../components/Agent.astro';
 import Base from '../layouts/Base.astro';
@@ -19,7 +20,7 @@ import Compare from '../components/Compare.astro';
 import home from '../content/home.json';
 import { EVENTS } from '../lib/site';
 
-const { hero, demo, outcomes, club, allInOne, story, limit, bento, compare, control, pricingTeaser, finalCta } = home;
+const { hero, demo, sealed, outcomes, club, allInOne, story, limit, bento, compare, control, pricingTeaser, finalCta } = home;
 ---
 <Base title={home.seo.title} description={home.seo.description}>
   <!-- Hero -->
@@ -44,12 +45,12 @@ const { hero, demo, outcomes, club, allInOne, story, limit, bento, compare, cont
         <ul class="hero-cards" aria-hidden="true">
           {hero.cards.slice(0, 2).map((c, i) => (
             <li class={`hero-card hero-card-${i}`}>
-              <Crew dept={(['sales', 'finance'] as const)[i]} size="42px" order={i} />
+              <Agent mood={c.mood as 'needs'} size="42px" still />
               <span class="min-w-0">
                 <span class="block text-[12px] font-semibold text-ink-2">{c.who}</span>
                 <span class="block truncate text-[14px] font-semibold">{c.what}</span>
               </span>
-              <span class={`hero-card-action ${c.action === 'Done' ? 'is-done' : ''}`}>{c.action}</span>
+              <span class={`hero-card-action ${c.mood === 'encrypted' ? 'is-done' : ''}`}>{c.action}</span>
             </li>
           ))}
         </ul>
@@ -63,10 +64,56 @@ const { hero, demo, outcomes, club, allInOne, story, limit, bento, compare, cont
 
   <Demo data={demo} />
 
-  <!-- Outcomes first, then the tool that delivers them, then how it differs from the apps people use now -->
-  <Departments />
+  <!-- What a founder worries about first: who can read it, what it costs to lose it, who gives the last word. Then the agents. -->
+  <Sealed data={sealed} />
 
   <Outcomes data={outcomes} />
+
+  <!-- You stay in control: the one dark section -->
+  <section class="dark-section section overflow-hidden" aria-labelledby="control-h">
+    <div class="container-site grid items-center gap-10 lg:grid-cols-[1.1fr_1fr]">
+      <div>
+        <div class="max-w-xl reveal">
+          <p class="eyebrow text-[#9DB2FF]">{control.eyebrow}</p>
+          <h2 id="control-h" class="h-big mt-3">{control.title.split(/(?<=\.) /).map((l) => <span class="block">{l} </span>)}</h2>
+          <p class="lead mt-4 text-[#C5C9D3]">{control.text}</p>
+        </div>
+      </div>
+
+      <div class="approve-stage reveal" aria-hidden="true">
+        <div class="approve-glow"></div>
+        {[
+          { src: 'Market, Merak agent', t: 'Merak Capital asks for your data room', d: 'Read-only for 14 days. Seed round, S$2M.', b: 'Share for 14 days' },
+          { src: 'Finance agent', t: 'Approve the Q4 forecast', d: 'Finance prepared it from 48 matched payments.', b: 'Approve' },
+          { src: 'Finance agent', t: 'Pay the Kinto Cloud invoice', d: 'S$4,200, due tomorrow.', b: 'Pay with Face ID' },
+        ].map((c, i) => (
+          <div class={`approve-card approve-card-${i}`}>
+            <p class="approve-top text-[12px] font-semibold text-ink-2"><Agent mood="needs" moods={['done']} size="44px" still /><span>{c.src}</span></p>
+            <p class="mt-1.5 text-[17px] font-semibold leading-tight tracking-[-0.02em] text-ink">{c.t}</p>
+            <p class="mt-1 text-[14px] text-ink-2">{c.d}</p>
+            <div class="mt-4 flex gap-2">
+              <span class="approve-btn">{c.b}<span class="approve-check">✓</span></span>
+              <span class="approve-ghost">Challenge</span>
+            </div>
+          </div>
+        ))}
+      </div>
+    </div>
+    <div class="container-site">
+      <ul class="mt-10 grid gap-2 sm:grid-cols-2 md:gap-3 lg:mt-14 lg:grid-cols-3">
+        {control.items.map((c, i) => (
+          <li class="reveal flex flex-col rounded-[20px] md:rounded-[24px] bg-white/[0.06] px-5 py-4 md:p-6 shadow-[inset_0_0_0_1px_rgb(255_255_255/0.08)] transition-colors hover:bg-white/[0.09]" style={`--d:${i * 70}ms`}>
+            <h3 class="text-[18px] tracking-[-0.02em]">{c.title}</h3>
+            <p class="mt-1 md:mt-2 text-[15px] text-[#C5C9D3]">{c.text}</p>
+            <p class="spec mt-auto pt-4 text-[#9DB2FF]" data-decode={i * 90}>{c.spec}</p>
+          </li>
+        ))}
+      </ul>
+      <a href={control.link.href} class="link-arrow mt-10 text-white">{control.link.label}</a>
+    </div>
+  </section>
+
+  <Departments />
 
   <AllInOne data={allInOne} />
 
@@ -123,7 +170,7 @@ const { hero, demo, outcomes, club, allInOne, story, limit, bento, compare, cont
     <div class="container-site">
       <div class="max-w-2xl reveal">
         <p class="eyebrow">{bento.eyebrow}</p>
-        <h2 id="bento-h" class="h-section mt-3">{bento.title}</h2>
+        <h2 id="bento-h" class="h-section mt-3">{bento.title.split(/(?<=\.) /).map((l) => <span class="block">{l} </span>)}</h2>
         <p class="lead mt-4">{bento.lead}</p>
       </div>
       <ul class="bento mt-12">
@@ -200,54 +247,13 @@ const { hero, demo, outcomes, club, allInOne, story, limit, bento, compare, cont
     </div>
   </section>
 
-  <!-- You stay in control: the one dark section -->
-  <section class="dark-section section overflow-hidden" aria-labelledby="control-h">
-    <div class="container-site grid items-center gap-14 lg:grid-cols-[1.1fr_1fr]">
-      <div>
-        <div class="max-w-xl reveal">
-          <p class="eyebrow text-[#9DB2FF]">{control.eyebrow}</p>
-          <h2 id="control-h" class="h-section mt-3">{control.title}</h2>
-          <p class="lead mt-4 text-[#C5C9D3]">{control.text}</p>
-        </div>
-        <ul class="mt-8 grid gap-2 sm:grid-cols-2 md:mt-10 md:gap-3">
-          {control.items.map((c, i) => (
-            <li class="reveal rounded-[20px] md:rounded-[24px] bg-white/[0.06] px-5 py-4 md:p-6 shadow-[inset_0_0_0_1px_rgb(255_255_255/0.08)] transition-colors hover:bg-white/[0.09]" style={`--d:${i * 70}ms`}>
-              <h3 class="text-[18px] tracking-[-0.02em]">{c.title}</h3>
-              <p class="mt-1 md:mt-2 text-[15px] text-[#C5C9D3]">{c.text}</p>
-            </li>
-          ))}
-        </ul>
-        <a href={control.link.href} class="link-arrow mt-10 text-white">{control.link.label}</a>
-      </div>
-
-      <div class="approve-stage reveal" aria-hidden="true">
-        <div class="approve-glow"></div>
-        {[
-          { src: 'Market, Merak agent', t: 'Merak Capital asks for your data room', d: 'Read-only for 14 days. Seed round, S$2M.', b: 'Share for 14 days' },
-          { src: 'Finance agent', t: 'Approve the Q4 forecast', d: 'Finance prepared it from 48 matched payments.', b: 'Approve' },
-          { src: 'Finance agent', t: 'Pay the Kinto Cloud invoice', d: 'S$4,200, due tomorrow.', b: 'Pay with Face ID' },
-        ].map((c, i) => (
-          <div class={`approve-card approve-card-${i}`}>
-            <p class="approve-top text-[12px] font-semibold text-ink-2"><Agent mood="needs" moods={['done']} size="44px" still /><span>{c.src}</span></p>
-            <p class="mt-1.5 text-[17px] font-semibold leading-tight tracking-[-0.02em] text-ink">{c.t}</p>
-            <p class="mt-1 text-[14px] text-ink-2">{c.d}</p>
-            <div class="mt-4 flex gap-2">
-              <span class="approve-btn">{c.b}<span class="approve-check">✓</span></span>
-              <span class="approve-ghost">Challenge</span>
-            </div>
-          </div>
-        ))}
-      </div>
-    </div>
-  </section>
-
   <!-- Pricing teaser -->
   <section class="section" aria-labelledby="pt-h">
     <div class="container-site">
       <div class="flex flex-col gap-4 md:flex-row md:items-end md:justify-between reveal">
         <div>
           <p class="eyebrow">{pricingTeaser.eyebrow}</p>
-          <h2 id="pt-h" class="h-section mt-3">{pricingTeaser.title}</h2>
+          <h2 id="pt-h" class="h-section mt-3">{pricingTeaser.title.split(/(?<=\.) /).map((l) => <span class="block">{l} </span>)}</h2>
         </div>
         <a href={pricingTeaser.link.href} class="link-arrow whitespace-nowrap text-accent">{pricingTeaser.link.label}</a>
       </div>

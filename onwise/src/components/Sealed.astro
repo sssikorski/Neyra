@@ -1,0 +1,41 @@
+---
+/** One chat, two views: the visitor drags the line between what they see and what an outsider sees. */
+import AppIcon from './AppIcon.astro';
+import { cipher } from '../lib/cipher';
+interface Props { data: any }
+const { data: d } = Astro.props;
+---
+<section id="sealed" class="section scroll-mt-12" aria-labelledby="sealed-h">
+  <div class="container-site">
+    <div class="split reveal">
+      <div>
+        <p class="eyebrow">{d.eyebrow}</p>
+        <h2 id="sealed-h" class="h-big mt-3">{d.title.split(/(?<=\.) /).map((l: string) => <span class="block">{l} </span>)}</h2>
+      </div>
+      <p class="lead"><b>{d.strong}</b> {d.lead}</p>
+    </div>
+    <div class="seal reveal" data-seal>
+      {['in', 'out'].map((side) => {
+        const c = (s: string) => (side === 'in' ? s : cipher(s));
+        const tx = side === 'in' ? {} : { 'data-cipher': '' };
+        return (
+          <div class={`seal-side is-${side}`} aria-hidden={side === 'out' ? 'true' : undefined}>
+            <span class="seal-who">{side === 'in' ? d.you : d.them}</span>
+            <div class="seal-chat">
+              <p class="seal-head"><span class="seal-ava">{side === 'in' ? 'TF' : ''}</span><span><b {...tx}>{c(d.room)}</b><small {...tx}>{c(d.sub)}</small></span></p>
+              <p class="seal-msg"><span {...tx}>{c(d.in)}</span></p>
+              <p class="seal-msg is-me"><span {...tx}>{c(d.out)}</span></p>
+              <p class="seal-card"><span class="seal-ico">{side === 'in' && <AppIcon id="docs" class="h-5 w-5" />}</span><span class="seal-row"><b {...tx}>{c(d.file)}</b><small {...tx}>{c(d.fileSub)}</small></span></p>
+              <p class="seal-card"><span class="seal-ico">{side === 'in' && <AppIcon id="deal" class="h-5 w-5" />}</span><span class="seal-row"><b {...tx}>{c(d.pay)}</b><small {...tx}>{c(d.paySub)}</small></span></p>
+            </div>
+          </div>
+        );
+      })}
+      <div class="seal-line" aria-hidden="true"><span class="seal-grip"><svg viewBox="0 0 24 24"><rect x="5.5" y="10.500" width="13" height="9.500" rx="3" fill="currentColor" /><path class="seal-shackle" d="M8.500 10.500V8a3.500 3.500 0 0 1 7 0v2.500" /></svg></span></div>
+      <input type="range" min="0" max="100" step="1" value="50" aria-label={d.slider} />
+    </div>
+    <ul class="seal-facts">
+      {d.facts.map((f: any, i: number) => <li class="reveal" style={`--d:${i * 80}ms`}><h3>{f.t}</h3><p>{f.d}</p></li>)}
+    </ul>
+  </div>
+</section>

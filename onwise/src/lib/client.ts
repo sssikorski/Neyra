@@ -1,6 +1,7 @@
 // Small client script shared by all pages. No framework.
 
 import { initAgents } from './agents';
+import { initSealed, initDecode } from './sealed';
 import { initDemo } from './demo';
 import { initAllInOne, initFinder, initLimit, initOffice, initStory } from './motion';
 
@@ -227,6 +228,8 @@ export function initSite() {
   initAllInOne();
   initFinder();
   initLimit();
+  initSealed();
+  initDecode();
   initStory();
   initOffice();
   initAgents();

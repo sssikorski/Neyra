@@ -1,45 +1,42 @@
 {
   "seo": {
-    "title": "OnWise: close deals faster in one encrypted chat",
-    "description": "Your team, your clients and your AI agents in one encrypted messenger. Agents draft, follow up and track. You approve and sign in the same chat."
+    "title": "OnWise: the encrypted messenger for companies, with AI inside",
+    "description": "Messages, calls, deals and documents, encrypted in one place. AI agents work within the role you give them. Payments and signatures wait for you."
   },
   "hero": {
     "eyebrow": "The encrypted messenger with an AI office inside",
-    "headline": "Close deals faster.",
-    "sub": "Go home on time.",
-    "line": "Your team, your clients and your AI agents in one encrypted chat. Agents do the work. You make the call.",
+    "headline": "Your business is private.",
+    "sub": "Keep it that way.",
+    "line": "Messages, calls, deals and documents, encrypted in one place. AI agents work inside it, and you decide what they see.",
     "primary": "Get OnWise",
     "secondary": "See how it works",
     "cards": [
       {
-        "who": "Sales agent",
-        "what": "Nusa Studio quote ready",
-        "action": "Approve"
+        "mood": "encrypted",
+        "who": "Nusa Studio, deal room",
+        "what": "Contract sent, encrypted",
+        "action": "Sealed"
       },
       {
+        "mood": "needs",
         "who": "Finance agent",
-        "what": "48 payments matched",
-        "action": "Done"
-      },
-      {
-        "who": "Promise",
-        "what": "Rina: numbers by Monday",
-        "action": "Nudge"
+        "what": "Pay S$4,200?",
+        "action": "Face ID"
       }
     ],
-    "note": "Comes with Wise Office. Encrypted by default."
+    "note": "Encrypted by default. Comes with Wise Office."
   },
   "demo": {
     "eyebrow": "See OnWise at work",
     "title": "From hello to signed.",
-    "strong": "One working day in OnWise.",
-    "lead": "Your agents prepare the work, you say yes, and you go home on time.",
+    "strong": "Encrypted from the first message.",
+    "lead": "See a deal move from hello to signature, with agents doing the work and you approving it.",
     "watch": "Play with sound",
     "length": "1:45"
   },
   "story": {
-    "eyebrow": "How it works",
-    "title": "Your OnWise morning.",
+    "eyebrow": "For the person in charge",
+    "title": "The company, in view.",
     "steps": [
       {
         "time": "07:02",
@@ -78,12 +75,12 @@
         "text": "Discover puts the best fit on top, by reputation."
       }
     ],
-    "lead": "Wake up to decisions, not to a pile of unread messages."
+    "lead": "Start the day with the decisions that carry money and risk."
   },
   "bento": {
-    "eyebrow": "Built for deals",
-    "title": "Not just talk. Deals that close.",
-    "lead": "From the first offer to the signature, in the chat where you already talk.",
+    "eyebrow": "Deals on record",
+    "title": "Agreed once. On record for both sides.",
+    "lead": "Price, terms and signature stay in the encrypted chat where you agreed them.",
     "tiles": [
       {
         "id": "start",
@@ -128,37 +125,43 @@
     ]
   },
   "control": {
-    "eyebrow": "Encrypted. In your control.",
-    "title": "Your data stays yours. So does the last word.",
-    "text": "Agents say what they will do, then wait for your yes.",
+    "eyebrow": "The architecture",
+    "title": "One way out. It goes through you.",
+    "text": "Agents prepare the work inside. Signing, paying and sharing confidential files wait for a person.",
     "items": [
       {
-        "title": "Encrypted by default",
-        "text": "Agents read what you allow, within their role."
+        "title": "No role, no access",
+        "text": "People and agents see what their role allows.",
+        "spec": "Founder / CEO / C-level / Employee"
       },
       {
-        "title": "You sign. You pay.",
-        "text": "Agents do neither without your approval."
+        "title": "No approval, no payment",
+        "text": "Agents prepare it. You release it.",
+        "spec": "Face ID"
       },
       {
-        "title": "Limits you set",
-        "text": "Outside them, you decide."
+        "title": "No consent, no AI",
+        "text": "AI joins a partner chat after both companies allow it.",
+        "spec": "Both offices agree"
       },
       {
-        "title": "Notes only you see",
-        "text": "The other side does not see your agent’s notes."
+        "title": "Your hardware, your data",
+        "text": "With a private node, Wise Office data stays inside your company.",
+        "spec": "Private node"
       },
       {
-        "title": "Both offices agree",
-        "text": "AI joins a partner chat after both companies allow it."
+        "title": "Post-quantum key exchange",
+        "text": "Hybrid, in supported Wise Office flows.",
+        "spec": "X25519 + ML-KEM-768"
       },
       {
-        "title": "You choose where AI runs",
-        "text": "Your node, an approved provider or a mix."
+        "title": "Signed at the source",
+        "text": "Wise Office origin records carry two signatures.",
+        "spec": "ML-DSA-65 + Ed25519"
       }
     ],
     "link": {
-      "label": "How security works",
+      "label": "See how security works",
       "href": "/security"
     }
   },
@@ -171,15 +174,15 @@
     }
   },
   "finalCta": {
-    "title": "Bring your company in.",
-    "lead": "Your team, your agents and the companies you deal with, in one encrypted place.",
+    "title": "Bring your company inside.",
+    "lead": "Your conversations, your agents and the companies you deal with, in one encrypted place.",
     "label": "Get OnWise",
     "note": "On Wise Office? Sign in with your work email. Not yet? We show you how to get it."
   },
   "allInOne": {
     "eyebrow": "All in one",
-    "title": "Ten apps become one chat.",
-    "lead": "From the first hello to the signature, your deal stays in one place.",
+    "title": "Ten apps. One place to protect.",
+    "lead": "Each extra tool keeps another copy of your business. Bring the work into one encrypted chat.",
     "chat": {
       "name": "Nusa Studio",
       "sub": "Your team, their team, your agents",
@@ -262,9 +265,9 @@
     ]
   },
   "limit": {
-    "eyebrow": "Agents that negotiate",
-    "title": "Stop haggling. Set your limit.",
-    "lead": "Your agent settles what fits and brings you the rest. Move the slider.",
+    "eyebrow": "Agents with limits",
+    "title": "Your agent negotiates. You hold the line.",
+    "lead": "It settles what fits your limit and brings you the rest. Move the slider.",
     "sliderLabel": "My agent may settle up to",
     "unit": "% off",
     "asks": [
@@ -290,8 +293,8 @@
   },
   "compare": {
     "eyebrow": "Versus WhatsApp, Telegram, Slack",
-    "title": "They move messages. OnWise moves the deal.",
-    "lead": "Keep them for chatting. Do business where it gets agreed, signed and delivered.",
+    "title": "They carry messages. OnWise protects the business.",
+    "lead": "Keep them for chatting. Move money, contracts and AI to a place built for it.",
     "cols": [
       "WhatsApp",
       "Telegram",
@@ -299,6 +302,33 @@
       "OnWise"
     ],
     "rows": [
+      {
+        "t": "Encrypted messages and calls",
+        "v": [
+          "yes",
+          "yes",
+          "yes",
+          "yes"
+        ]
+      },
+      {
+        "t": "AI on your own hardware, with a private node",
+        "v": [
+          "no",
+          "no",
+          "no",
+          "yes"
+        ]
+      },
+      {
+        "t": "AI agents that ask before they pay or sign",
+        "v": [
+          "no",
+          "no",
+          "part",
+          "yes"
+        ]
+      },
       {
         "t": "Price and terms on one shared card",
         "v": [
@@ -343,42 +373,6 @@
           "part",
           "yes"
         ]
-      },
-      {
-        "t": "Promises tracked, with a nudge",
-        "v": [
-          "part",
-          "part",
-          "part",
-          "yes"
-        ]
-      },
-      {
-        "t": "Email and calendar inside",
-        "v": [
-          "no",
-          "no",
-          "part",
-          "yes"
-        ]
-      },
-      {
-        "t": "AI that drafts replies",
-        "v": [
-          "part",
-          "part",
-          "yes",
-          "yes"
-        ]
-      },
-      {
-        "t": "Encrypted messages and calls",
-        "v": [
-          "yes",
-          "yes",
-          "yes",
-          "yes"
-        ]
       }
     ],
     "legend": {
@@ -389,36 +383,42 @@
     "note": "From public product information, December 2026. Features and encryption types vary by product, plan and country. WhatsApp, Telegram and Slack are trademarks of their owners."
   },
   "outcomes": {
-    "eyebrow": "What you get",
-    "title": "Buy back your day. Not another chat app.",
+    "eyebrow": "What is at stake",
+    "title": "Companies leak through ordinary chats. Close the gaps.",
     "before": "Today",
     "after": "With OnWise",
     "items": [
       {
-        "icon": "deal",
-        "title": "Deals that close.",
-        "today": "Terms lost in a long thread",
-        "with": "Price, terms and signature on one card"
-      },
-      {
-        "icon": "calendar",
-        "title": "Your evenings back.",
-        "today": "Quotes and replies after dinner",
-        "with": "Agents draft them, you approve"
+        "icon": "vault",
+        "title": "Secrets stay inside.",
+        "today": "Contracts and prices in personal chats",
+        "with": "Encrypted, and you choose who sees what"
       },
       {
         "icon": "assistant",
-        "title": "Promises kept.",
-        "today": "“Monday” came and went",
-        "with": "Each date is tracked, with a nudge"
+        "title": "AI without the leak.",
+        "today": "Client files pasted into public chatbots",
+        "with": "Agents read what you allow, within their role"
       },
       {
-        "icon": "vault",
-        "title": "Secrets kept in.",
-        "today": "Contracts in personal chats",
-        "with": "Encrypted, and you choose who sees what"
+        "icon": "deal",
+        "title": "Money waits for you.",
+        "today": "A fake invoice, paid in a hurry",
+        "with": "Payments wait for your Face ID"
+      },
+      {
+        "icon": "network",
+        "title": "You know who is writing.",
+        "today": "A familiar name on an unknown number",
+        "with": "Companies on Wise Office, with a record to check"
       }
-    ]
+    ],
+    "stat": {
+      "big": "Almost 9 in 10",
+      "text": "organisations surveyed in Singapore had a cyber incident in 2025.",
+      "source": "Cyber Security Agency of Singapore, Health Report 2025",
+      "href": "https://www.csa.gov.sg/news-events/press-releases/cyber-incidents-remain-widespread-new-helpline-launched-to-support-organisations/"
+    }
   },
   "club": {
     "eyebrow": "Who you meet here",
@@ -443,5 +443,36 @@
       }
     ],
     "link": "See Wise Office"
+  },
+  "sealed": {
+    "eyebrow": "Encryption",
+    "title": "You see the deal. Outsiders see this.",
+    "strong": "Move the line.",
+    "lead": "On the left, your chat. On the right, the same chat to someone you did not let in.",
+    "you": "You",
+    "them": "An outsider",
+    "slider": "Compare what you see with what an outsider sees",
+    "room": "Tidal Foods",
+    "sub": "Deal room",
+    "in": "We can do S$48k if this stays between us.",
+    "out": "Agreed. The contract is attached.",
+    "file": "Supply agreement.pdf",
+    "fileSub": "12 pages, for signature",
+    "pay": "Deposit, S$24,000",
+    "paySub": "Waiting for your Face ID",
+    "facts": [
+      {
+        "t": "Messages and calls",
+        "d": "Encrypted by default."
+      },
+      {
+        "t": "Deals and documents",
+        "d": "Encrypted, in the chat they belong to."
+      },
+      {
+        "t": "Post-quantum key exchange",
+        "d": "In supported Wise Office flows, because data copied today can be opened years from now."
+      }
+    ]
   }
 }

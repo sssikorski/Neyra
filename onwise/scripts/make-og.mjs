@@ -13,7 +13,7 @@ h1 span{color:#8C919C}
 
 </style></head><body>
 <div class="logo"><img src="data:image/png;base64,${mark}" width="52" height="52">OnWise</div>
-<h1>Your business, in one chat.<br><span>Agents do the work.<br>You make the call.</span></h1></body></html>`;
+<h1>Your business is private.<br><span>Keep it that way.</span></h1></body></html>`;
 const b = await chromium.launch();
 const p = await b.newPage({ viewport: { width: 1200, height: 630 } });
 await p.setContent(html);

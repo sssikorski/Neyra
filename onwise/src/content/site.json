@@ -1,6 +1,6 @@
 {
   "name": "OnWise",
-  "tagline": "Your business, in one chat.",
+  "tagline": "Your business is private. Keep it that way.",
   "company": {
     "legalName": "Wise Data Pte. Ltd.",
     "city": "Singapore",
@@ -30,6 +30,10 @@
     {
       "label": "Wise Office",
       "href": "/office"
+    },
+    {
+      "label": "Security",
+      "href": "/security"
     }
   ],
   "footer": [

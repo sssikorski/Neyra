@@ -1,8 +1,8 @@
 {
   "eyebrow": "Your AI office",
   "title": "Nine departments. It’s in their eyes.",
-  "strong": "Each department has a lead and its own agents.",
-  "lead": "Switch on the ones you need. They prepare the work, hand it over and wait for your yes.",
+  "strong": "They work inside your walls.",
+  "lead": "Switch on the departments you need. Each keeps to its role, prepares the work and waits for your yes.",
   "items": [
     { "id": "finance", "name": "Finance", "line": "Invoices, payments, close and forecasts.", "does": ["Matches payments to invoices", "Drafts reminders and the monthly close", "Prepares forecasts for your approval"], "head": "Payments, this week", "rows": [["Nusa Studio, S$14,000", "Matched"], ["Kawan Logistics, S$3,150", "Matched"], ["Kinto Cloud, S$4,200", "Needs you"]], "say": "Two matched. One is waiting for your yes." },
     { "id": "sales", "name": "Sales", "line": "Pipeline, deals and follow-ups.", "does": ["Keeps the CRM current and flags stalled deals", "Drafts follow-ups and proposals for your OK", "Finds leads that fit and brings a shortlist"], "head": "Deals, today", "rows": [["Nusa Studio, design sprint", "Quote ready"], ["Tidal Foods, supply", "Follow-up drafted"], ["Kinto Cloud, renewal", "Quiet for 9 days"]], "say": "The Nusa quote is ready. Shall I send it?" },
