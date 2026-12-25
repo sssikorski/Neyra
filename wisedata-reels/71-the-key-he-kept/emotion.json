@@ -1,0 +1,101 @@
+[
+ {
+  "id": "hook",
+  "cue": "hook",
+  "text": "He left the company. His key didn't.",
+  "viewer_feels": "укол",
+  "level": 8,
+  "pace": 2.2,
+  "pause_before": 0.2,
+  "direction": "Calm, measured and authoritative, a senior executive speaking plainly to one business owner, direct, unhurried, no salesmanship. Two plain statements with a pause between them. Stress on 'key'.",
+  "gain": 0
+ },
+ {
+  "id": "who",
+  "cue": "who",
+  "text": "A former employee of Coupang, Korea's biggest online retailer, still had a key to its systems. More than thirty-seven million people were exposed.",
+  "viewer_feels": "тревога",
+  "level": 7,
+  "pace": 2.6,
+  "pause_before": 0.6,
+  "direction": "Calm, measured and authoritative, a senior executive speaking plainly to one business owner, direct, unhurried, no salesmanship. The start of a true story, even. Slow on the number. Stress on 'thirty-seven million'.",
+  "gain": 0
+ },
+ {
+  "id": "cost",
+  "cue": "cost",
+  "text": "The chief executive resigned. The fine was four hundred and nine million dollars. A record.",
+  "viewer_feels": "удар",
+  "level": 9,
+  "pace": 2.3,
+  "pause_before": 0.6,
+  "direction": "Calm, measured and authoritative, a senior executive speaking plainly to one business owner, direct, unhurried, no salesmanship. Slow and heavy on the number. A pause before 'A record'.",
+  "gain": 0
+ },
+ {
+  "id": "way",
+  "cue": "way",
+  "text": "It wasn't a brilliant hack. It was a key nobody cancelled.",
+  "viewer_feels": "осознание",
+  "level": 8,
+  "pace": 2.4,
+  "pause_before": 0.7,
+  "direction": "Calm, measured and authoritative, a senior executive speaking plainly to one business owner, direct, unhurried, no salesmanship. Two plain statements. Stress on 'nobody cancelled'.",
+  "gain": 0
+ },
+ {
+  "id": "turn",
+  "cue": "turn",
+  "text": "So how many people left your company this year? And what can they still open?",
+  "viewer_feels": "узнавание себя",
+  "level": 9,
+  "pace": 2.4,
+  "pause_before": 0.8,
+  "direction": "Calm, measured and authoritative, a senior executive speaking plainly to one business owner, direct, unhurried, no salesmanship. Closer, direct to one person. A pause between the questions. Stress on 'your company' and 'still'.",
+  "gain": 0
+ },
+ {
+  "id": "work",
+  "cue": "work",
+  "text": "With Wise Data, access belongs to the company, never to the person.",
+  "viewer_feels": "твёрдость",
+  "level": 7,
+  "pace": 2.4,
+  "pause_before": 0.8,
+  "direction": "Calm, measured and authoritative, a senior executive speaking plainly to one business owner, direct, unhurried, no salesmanship. Firm and certain. Stress on 'the company' and 'never'.",
+  "gain": 0
+ },
+ {
+  "id": "shut",
+  "cue": "shut",
+  "text": "The day they leave, every door closes. All of them. At once.",
+  "viewer_feels": "опора",
+  "level": 8,
+  "pace": 2.2,
+  "pause_before": 0.5,
+  "direction": "Calm, measured and authoritative, a senior executive speaking plainly to one business owner, direct, unhurried, no salesmanship. Like a rule being read out. Three firm beats. Stress on 'every door' and 'at once'.",
+  "gain": 0
+ },
+ {
+  "id": "dream",
+  "cue": "dream",
+  "text": "This isn't a policy. It's the architecture. People will come and go. Your data stays.",
+  "viewer_feels": "сила, пик",
+  "level": 9,
+  "pace": 2.2,
+  "pause_before": 0.9,
+  "direction": "Calm, measured and authoritative, a senior executive speaking plainly to one business owner, direct, unhurried, no salesmanship. Slow and absolutely certain. Stress on 'architecture' and 'stays'.",
+  "gain": 0
+ },
+ {
+  "id": "brand",
+  "cue": "brand",
+  "text": "Find out who still has a key. Start with a free diagnosis at wisedata.sg.",
+  "viewer_feels": "решимость",
+  "level": 7,
+  "pace": 2.4,
+  "pause_before": 0.8,
+  "direction": "Calm, measured and authoritative, a senior executive speaking plainly to one business owner, direct, unhurried, no salesmanship. Stress on 'still has a key'. A short pause, then the invitation, warm and plain.",
+  "gain": 0
+ }
+]

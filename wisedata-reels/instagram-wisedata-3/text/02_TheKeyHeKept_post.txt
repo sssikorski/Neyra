@@ -1,0 +1,22 @@
+He left the company. His key didn't.
+
+Coupang is South Korea's biggest online retailer. In June 2026 the country's privacy regulator published what went wrong: a former employee had access to a signing key, and the company failed to replace it when that person left.
+
+More than 37 million people were exposed. The chief executive resigned. The fine was a record, reported at US$409 million, and most of it was for this breach.
+
+The regulator said it plainly: not sophisticated hacking.
+
+Now think about everyone who left your company this year. The accounts. The shared passwords. The keys nobody wrote down.
+
+With Wise Data, access belongs to the company, never to the person. The day someone leaves, every door closes, all at once.
+
+Before: you hope somebody remembered to switch them off.
+After: people come and go, and your data stays.
+
+Send this to the person who handles your leavers.
+
+Start with a free diagnosis: link in bio.
+
+Source: Personal Information Protection Commission, South Korea, 11 June 2026.
+
+#Singapore #CyberSecurity #DataProtection #WiseData
