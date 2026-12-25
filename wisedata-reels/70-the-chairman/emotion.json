@@ -1,0 +1,101 @@
+[
+ {
+  "id": "hook",
+  "cue": "hook",
+  "text": "A CEO in Singapore got a WhatsApp call from his chairman. There was a company to buy, and he should handle it.",
+  "viewer_feels": "интерес",
+  "level": 7,
+  "pace": 2.6,
+  "pause_before": 0.2,
+  "direction": "Calm, measured and authoritative, a senior executive speaking plainly to one business owner, direct, unhurried, no salesmanship. Quietly, as the start of a true story. Stress on 'his chairman'.",
+  "gain": 0
+ },
+ {
+  "id": "days",
+  "cue": "days",
+  "text": "In five days, thirty-six million US dollars left the company.",
+  "viewer_feels": "тревога",
+  "level": 8,
+  "pace": 2.4,
+  "pause_before": 0.6,
+  "direction": "Calm, measured and authoritative, a senior executive speaking plainly to one business owner, direct, unhurried, no salesmanship. Slow on the number. Stress on 'thirty-six million'.",
+  "gain": 0
+ },
+ {
+  "id": "truth",
+  "cue": "truth",
+  "text": "Then he asked the real chairman. There was no deal.",
+  "viewer_feels": "удар",
+  "level": 9,
+  "pace": 2.2,
+  "pause_before": 0.6,
+  "direction": "Calm, measured and authoritative, a senior executive speaking plainly to one business owner, direct, unhurried, no salesmanship. Lower. A long pause between the two sentences. Flat and heavy on 'no deal'.",
+  "gain": 0
+ },
+ {
+  "id": "way",
+  "cue": "way",
+  "text": "It didn't take a hack. It took a phone call.",
+  "viewer_feels": "осознание",
+  "level": 8,
+  "pace": 2.4,
+  "pause_before": 0.7,
+  "direction": "Calm, measured and authoritative, a senior executive speaking plainly to one business owner, direct, unhurried, no salesmanship. Two plain statements. Stress on 'phone call'.",
+  "gain": 0
+ },
+ {
+  "id": "turn",
+  "cue": "turn",
+  "text": "So if your voice called your finance team tonight, who would stop them?",
+  "viewer_feels": "узнавание себя",
+  "level": 9,
+  "pace": 2.4,
+  "pause_before": 0.8,
+  "direction": "Calm, measured and authoritative, a senior executive speaking plainly to one business owner, direct, unhurried, no salesmanship. Closer, direct to one person. Stress on 'your voice' and 'who'.",
+  "gain": 0
+ },
+ {
+  "id": "work",
+  "cue": "work",
+  "text": "In OnWise, an order comes through your own encrypted channel, or it isn't an order.",
+  "viewer_feels": "твёрдость",
+  "level": 7,
+  "pace": 2.5,
+  "pause_before": 0.8,
+  "direction": "Calm, measured and authoritative, a senior executive speaking plainly to one business owner, direct, unhurried, no salesmanship. Firm and certain. Stress on 'your own' and 'isn't an order'.",
+  "gain": 0
+ },
+ {
+  "id": "two",
+  "cue": "two",
+  "text": "No second approval, no payment. Not for a chairman. Not for anyone.",
+  "viewer_feels": "опора",
+  "level": 8,
+  "pace": 2.3,
+  "pause_before": 0.5,
+  "direction": "Calm, measured and authoritative, a senior executive speaking plainly to one business owner, direct, unhurried, no salesmanship. Like a rule being read out. Three firm beats. Stress on 'anyone'.",
+  "gain": 0
+ },
+ {
+  "id": "dream",
+  "cue": "dream",
+  "text": "This isn't a policy. It's the architecture. And it stands between your money and the next call.",
+  "viewer_feels": "сила, пик",
+  "level": 9,
+  "pace": 2.3,
+  "pause_before": 0.9,
+  "direction": "Calm, measured and authoritative, a senior executive speaking plainly to one business owner, direct, unhurried, no salesmanship. Slow and absolutely certain. Stress on 'architecture' and 'your money'.",
+  "gain": 0
+ },
+ {
+  "id": "brand",
+  "cue": "brand",
+  "text": "Let it be just a call. Start with a free diagnosis at wisedata.sg.",
+  "viewer_feels": "решимость",
+  "level": 7,
+  "pace": 2.4,
+  "pause_before": 0.8,
+  "direction": "Calm, measured and authoritative, a senior executive speaking plainly to one business owner, direct, unhurried, no salesmanship. Stress on 'just a call'. A short pause, then the invitation, warm and plain.",
+  "gain": 0
+ }
+]
