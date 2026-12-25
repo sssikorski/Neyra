@@ -1,5 +1,6 @@
 ---
 import Crew from '../components/Crew.astro';
+import HeroChat from '../components/HeroChat.astro';
 import Demo from '../components/Demo.astro';
 import Sealed from '../components/Sealed.astro';
 import Departments from '../components/Departments.astro';
@@ -42,29 +43,19 @@ const { hero, demo, sealed, outcomes, club, allInOne, story, limit, bento, compa
       </div>
 
       <div class="hero-phone relative mx-auto w-full max-w-[330px]">
-        <ul class="hero-cards" aria-hidden="true">
-          {hero.cards.slice(0, 2).map((c, i) => (
-            <li class={`hero-card hero-card-${i}`}>
-              <Agent mood={c.mood as 'needs'} size="42px" still />
-              <span class="min-w-0">
-                <span class="block text-[12px] font-semibold text-ink-2">{c.who}</span>
-                <span class="block truncate text-[14px] font-semibold">{c.what}</span>
-              </span>
-              <span class={`hero-card-action ${c.mood === 'encrypted' ? 'is-done' : ''}`}>{c.action}</span>
-            </li>
-          ))}
-        </ul>
         <button type="button" class="hero-agent" data-agent-play="listening happy curious loves surprised gotit excited" aria-label="Your agent. Tap for another mood.">
-          <Agent mood="listening" moods={['happy', 'curious', 'loves', 'surprised', 'gotit', 'excited']} size="100px" />
+          <Agent mood="listening" moods={['working', 'happy', 'curious', 'loves', 'surprised', 'gotit', 'excited']} size="100px" />
         </button>
-        <div class="phone-enter"><div class="phone-float"><PhoneFrame screen="deal" /></div></div>
+        <div class="phone-enter"><div class="phone-float"><HeroChat data={hero.chat} /></div></div>
       </div>
     </div>
   </section>
 
   <Demo data={demo} />
 
-  <!-- What a founder worries about first: who can read it, what it costs to lose it, who gives the last word. Then the agents. -->
+  <Departments />
+
+  <!-- What the agents do first, then what keeps it private and who gives the last word -->
   <Sealed data={sealed} />
 
   <Outcomes data={outcomes} />
@@ -113,7 +104,6 @@ const { hero, demo, sealed, outcomes, club, allInOne, story, limit, bento, compa
     </div>
   </section>
 
-  <Departments />
 
   <AllInOne data={allInOne} />
 

@@ -1,0 +1,36 @@
+---
+/**
+ * The hero phone: one chat where a partner, you and your agent finish a contract.
+ * The markup holds the finished scene; lib/hero-chat.ts plays it step by step (data-step 0..6).
+ */
+import Agent from './Agent.astro';
+import AppIcon from './AppIcon.astro';
+import Device from './Device.astro';
+interface Props { data: any }
+const { data: d } = Astro.props;
+const Lock = 'M5.5 7V5a2.500 2.500 0 0 1 5 0v2';
+---
+<figure class="hc-fig" role="img" aria-label={d.alt}>
+  <Device bg="#F4F5F7" dbg="#1B1C20">
+    <div class="hc" data-hero-chat data-step="6" aria-hidden="true">
+      <div class="hc-head">
+        <span class="hc-ava">{d.initials}</span>
+        <span class="hc-name"><b>{d.room}</b><small><svg viewBox="0 0 16 16"><rect x="3" y="7" width="10" height="7" rx="2" fill="currentColor"/><path d={Lock} fill="none" stroke="currentColor" stroke-width="1.600"/></svg>{d.sub}</small></span>
+      </div>
+      <p class="hc-it hc-msg" data-at="1"><small>{d.partner}</small>{d.ask}</p>
+      <p class="hc-it hc-msg is-me" data-at="2">{d.you}</p>
+      <div class="hc-it hc-agent" data-at="3">
+        <Agent mood="done" moods={['working', 'needs']} size="13.5cqw" still />
+        <span class="hc-lines"><b>{d.agent}</b><small class="hc-a">{d.working}<i></i><i></i><i></i></small><small class="hc-b">{d.ready}</small></span>
+      </div>
+      <div class="hc-it hc-doc" data-at="4">
+        <p class="hc-doc-h"><span class="hc-ico"><AppIcon id="docs" /></span><span class="hc-lines"><b>{d.doc}</b><small>{d.docSub}</small></span></p>
+        <ul>{d.checks.map((c: string, i: number) => <li style={`--j:${i}`}><svg viewBox="0 0 16 16"><path d="m4 8.300 2.600 2.600L12 5.500" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>{c}</li>)}</ul>
+        <p class="hc-btn"><span class="hc-sign">{d.sign}</span><span class="hc-signed">{d.signed}</span></p>
+      </div>
+      <p class="hc-it hc-seal" data-at="6"><svg viewBox="0 0 16 16"><rect x="3" y="7" width="10" height="7" rx="2" fill="currentColor"/><path d={Lock} fill="none" stroke="currentColor" stroke-width="1.600"/></svg>{d.seal}</p>
+      <p class="hc-it hc-msg hc-last" data-at="6"><small>{d.partner}</small>{d.reply}</p>
+      <p class="hc-bar">{d.field}</p>
+    </div>
+  </Device>
+</figure>

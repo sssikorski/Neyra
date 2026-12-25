@@ -2,6 +2,7 @@
 
 import { initAgents } from './agents';
 import { initSealed, initDecode } from './sealed';
+import { initHeroChat } from './hero-chat';
 import { initDemo } from './demo';
 import { initAllInOne, initFinder, initLimit, initOffice, initStory } from './motion';
 
@@ -229,6 +230,7 @@ export function initSite() {
   initFinder();
   initLimit();
   initSealed();
+  initHeroChat();
   initDecode();
   initStory();
   initOffice();

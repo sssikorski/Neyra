@@ -13,9 +13,45 @@ export function initSealed() {
     range.setAttribute('aria-valuetext', `${Math.round(Number(range.value))}% readable`);
   };
   let touched = false;
-  range.addEventListener('input', () => { touched = true; range.step = '1'; draw(); });
-  range.addEventListener('pointerdown', () => { touched = true; root.classList.add('is-held'); });
-  ['pointerup', 'pointercancel', 'blur'].forEach((e) => range.addEventListener(e, () => root.classList.remove('is-held')));
+  let raf = 0;
+  const set = (v: number) => { range.step = 'any'; range.value = String(Math.min(100, Math.max(0, v))); draw(); };
+  const glide = (to: number) => {
+    const from = Number(range.value);
+    const t0 = performance.now();
+    const go = (now: number) => { const k = Math.min(1, (now - t0) / 380); set(from + (to - from) * (1 - (1 - k) ** 3)); if (k < 1) raf = requestAnimationFrame(go); };
+    cancelAnimationFrame(raf);
+    if (calm()) set(to); else raf = requestAnimationFrame(go);
+  };
+  // The slider itself serves the keyboard. Fingers and mouse drag the lock, or the picture around it:
+  // phones let you pull a native slider only by its own small thumb.
+  range.addEventListener('input', () => { touched = true; cancelAnimationFrame(raf); range.step = '1'; draw(); });
+  range.addEventListener('keydown', () => { range.step = '1'; });
+  const at100 = (x: number) => { const r = root.getBoundingClientRect(); return ((x - r.left) / r.width) * 100; };
+  let drag: { id: number; x: number; off: number; moved: boolean; grip: boolean } | null = null;
+  root.addEventListener('pointerdown', (e) => {
+    if (e.button !== 0 || !e.isPrimary) return;
+    touched = true;
+    cancelAnimationFrame(raf);
+    const grip = !!(e.target as HTMLElement).closest('.seal-grip');
+    drag = { id: e.pointerId, x: e.clientX, off: Number(range.value) - at100(e.clientX), moved: false, grip };
+    root.setPointerCapture(e.pointerId);
+    if (grip) root.classList.add('is-held');
+  });
+  root.addEventListener('pointermove', (e) => {
+    if (!drag || e.pointerId !== drag.id) return;
+    if (!drag.moved && Math.abs(e.clientX - drag.x) < (drag.grip ? 1 : 6)) return;
+    drag.moved = true;
+    root.classList.add('is-held');
+    set(at100(e.clientX) + drag.off);
+  });
+  const drop = (e: PointerEvent) => {
+    if (!drag || e.pointerId !== drag.id) return;
+    if (e.type === 'pointerup' && !drag.moved && !drag.grip) glide(at100(e.clientX));
+    drag = null;
+    root.classList.remove('is-held');
+  };
+  root.addEventListener('pointerup', drop);
+  root.addEventListener('pointercancel', drop);
   draw();
   if (calm()) return;
 
@@ -27,7 +63,7 @@ export function initSealed() {
     for (let k = 0; k < Math.ceil(s.length / 12); k++) { const i = Math.floor(Math.random() * s.length); if (s[i] !== ' ') s[i] = glyph(); }
     t.textContent = s.join('');
   });
-  new IntersectionObserver(([e]) => { clearInterval(timer); if (e.isIntersecting) timer = window.setInterval(() => { if (!document.hidden) shift(); }, 110); }).observe(root);
+  new IntersectionObserver((es) => { const e = es[es.length - 1]; clearInterval(timer); if (e.isIntersecting) timer = window.setInterval(() => { if (!document.hidden) shift(); }, 110); }).observe(root);
 
   // The line crosses the chat once, so it is clear that it moves.
   const stops = [100, 100, 20, 50];
