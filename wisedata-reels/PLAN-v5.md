@@ -49,17 +49,19 @@
 
 *Руководителю компании в Сингапуре позвонил в WhatsApp председатель. Нужно купить компанию, и заняться этим должен он. За пять дней из компании ушло тридцать шесть миллионов долларов США. Потом он спросил настоящего председателя. Никакой сделки не было. Взлом не понадобился. Хватило звонка. Если сегодня вечером ваш голос позвонит в вашу бухгалтерию, кто их остановит? В OnWise распоряжение приходит по вашему зашифрованному каналу, или это не распоряжение. Нет второго подтверждения, нет платежа. Ни для председателя. Ни для кого. Это не инструкция. Это архитектура. И она стоит между вашими деньгами и следующим звонком. Пусть это будет просто звонок. Начните с бесплатной диагностики на wisedata.sg.*
 
-## 2. The Key He Kept
-> He left the company. His key didn't.
-> A former engineer at Coupang, Korea's biggest online retailer, still held a key to its systems. Regulators say more than thirty-seven million people were exposed.
-> The chief executive resigned. The fine was a record: four hundred and nine million dollars, most of it for this breach.
-> It wasn't a brilliant hack. It was a key nobody cancelled.
-> How many people have left your company this year? What can they still open?
-> With Wise Data, access belongs to the company, never to the person. The day they leave, every door closes. All of them. At once.
-> This isn't a policy. It's the architecture. Your data stays, whoever goes.
-> Start with a free diagnosis at wisedata.sg.
+## 2. The Key He Kept (ролик 71, готов)
 
-*Он ушёл, а его ключ остался. Coupang: затронуто больше 37 миллионов человек, CEO ушёл в отставку, штраф 409 миллионов. Это был не гениальный взлом, а неотозванный ключ. Кто уволился у вас и что он ещё может открыть? У нас доступ принадлежит компании. В день ухода закрываются все двери сразу.*
+> He left the company. His key didn't.
+> A former employee of Coupang, Korea's biggest online retailer, still had a key to its systems. More than thirty-seven million people were exposed.
+> The chief executive resigned. The fine was four hundred and nine million dollars. A record.
+> It wasn't a brilliant hack. It was a key nobody cancelled.
+> So how many people left your company this year? And what can they still open?
+> With Wise Data, access belongs to the company, never to the person.
+> The day they leave, every door closes. All of them. At once.
+> This isn't a policy. It's the architecture. People will come and go. Your data stays.
+> Find out who still has a key. Start with a free diagnosis at wisedata.sg.
+
+*Он ушёл из компании. А его ключ остался. У бывшего сотрудника Coupang, крупнейшего онлайн-ритейлера Кореи, остался ключ к системам. Под удар попали больше тридцати семи миллионов человек. Глава компании ушёл в отставку. Штраф: четыреста девять миллионов долларов. Рекорд. Это был не гениальный взлом. Это был ключ, который никто не отозвал. Сколько человек ушло из вашей компании в этом году? И что они ещё могут открыть? В Wise Data доступ принадлежит компании и никогда человеку. В день, когда человек уходит, закрывается каждая дверь. Все. Сразу. Это не инструкция. Это архитектура. Люди приходят и уходят. Ваши данные остаются. Узнайте, у кого ещё остался ключ. Начните с бесплатной диагностики на wisedata.sg.*
 
 ## 3. The Refund
 > Deloitte had to give the money back.
