@@ -1372,3 +1372,8 @@ html[data-theme="dark"] { --flat: #2A2B2F; --color-bg-top: #222326; }
   html:not(.no-js) .reveal h2 > .block:nth-child(2) { transition-delay: .28s; }
   html:not(.no-js) .reveal.is-in h2 > .block { transform: none; opacity: 1; }
 }
+@media (min-width: 768px) and (max-width: 1023px) {
+  .stat { grid-template-columns: 1fr auto; row-gap: 14px; }
+  .stat-t { grid-column: 1; grid-row: 2; }
+  .stat-dots { grid-column: 2; grid-row: 1 / 3; }
+}
